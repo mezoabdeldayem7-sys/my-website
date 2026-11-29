@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>المعمل الافتراضي للكهرباء</title>
+<title>المعمل الافتراضي للفيزياء</title>
 
 <style>
 *{box-sizing:border-box}
@@ -88,6 +88,67 @@ button.active{background:#176b50;border-color:#55dba6}
 .status.bad{border-color:#a64c55;color:#ff9ca3}
 .hint{color:#91a0b4;font-size:12px;line-height:1.8;margin-top:12px}
 
+
+
+
+.mech-graphs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.mech-graph-box{min-width:0;padding:9px;background:#0b121d;border:1px solid #2c3d52;border-radius:9px}
+.mech-graph-box strong{display:block;color:#eac46e;font-size:12px;margin-bottom:5px}
+.mech-graph-box canvas{display:block;width:100%;height:125px}
+body.light-mode .mech-graph-box{background:#f5f8fc;border-color:#cbd5e2}
+body.light-mode .mech-graph-box strong{color:#9b7429}
+@media(max-width:620px){.mech-graphs{grid-template-columns:1fr}}
+
+/* ===== معمل الميكانيكا المتكامل ===== */
+.mechanics-wrap{max-width:1450px;margin:auto;padding:18px}
+.mechanics-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.mechanics-head h2{margin:0;color:#eac46e}
+.mechanics-head p{margin:6px 0 0;color:#91a0b4;font-size:13px}
+.mech-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:14px;align-items:start}
+.mech-menu,.mech-panel,.mech-stage-card,.mech-theory{background:#111927;border:1px solid #34445a;border-radius:13px}
+.mech-menu{padding:12px;position:sticky;top:10px}
+.mech-menu h3,.mech-panel h3,.mech-theory h3{color:#eac46e;margin:4px 0 12px;font-size:16px}
+.mech-topic{width:100%;display:flex;align-items:center;gap:10px;text-align:right;margin:5px 0;padding:11px;background:#182538;border:1px solid #34445a;border-radius:9px;color:#e8edf5}
+.mech-topic span{font-size:22px;width:30px;text-align:center}
+.mech-topic small{display:block;color:#9eacc0;font-size:11px;margin-top:4px}
+.mech-topic.active{border-color:#eac46e;background:#3a3020}
+.mech-main{min-width:0;display:grid;gap:13px}
+.mech-top-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.8fr);gap:13px}
+.mech-stage-card{padding:12px;min-width:0}
+.mech-stage-title{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.mech-stage-title strong{color:#eac46e}
+.mech-canvas-wrap{height:350px;min-height:260px;background:#0b121d;border:1px solid #2c3d52;border-radius:10px;overflow:hidden;position:relative}
+#mechCanvas{width:100%;height:100%;display:block}
+.mech-stage-caption{font-size:12px;color:#91a0b4;line-height:1.7;margin:9px 2px 0}
+.mech-panel{padding:14px}
+.mech-control{margin:14px 0}
+.mech-control label{display:flex;justify-content:space-between;gap:8px;color:#bdc9d9;font-size:13px;margin-bottom:7px}
+.mech-control label strong{color:#eac46e;direction:ltr}
+.mech-control input{width:100%;accent-color:#eac46e}
+.mech-control select{width:100%;padding:9px;background:#0b111b;color:#fff;border:1px solid #42536a;border-radius:7px}
+.mech-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.mech-actions button{flex:1;min-width:95px}
+.mech-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.mech-metric{padding:12px 8px;background:#111927;border:1px solid #29394e;border-radius:10px;text-align:center;min-width:0}
+.mech-metric small{display:block;color:#9eacc0;font-size:12px}
+.mech-metric strong{display:block;color:#eac46e;font-size:18px;margin-top:7px;direction:ltr;overflow-wrap:anywhere}
+.mech-theory{padding:14px;color:#bdc9d9;line-height:1.9}
+.mech-theory p{margin:6px 0}
+.mech-formula{direction:ltr;text-align:center;color:#f0ce7e;background:#0b121d;border:1px solid #34445a;border-radius:8px;padding:10px;margin-top:9px;font-weight:bold}
+.mech-status{padding:10px 12px;border-radius:9px;background:#172437;border:1px solid #34445a;color:#bdc9d9;font-size:13px;line-height:1.7}
+body.light-mode .mech-menu,body.light-mode .mech-panel,body.light-mode .mech-stage-card,body.light-mode .mech-theory{background:#fff;border-color:#cbd5e2;color:#34445a}
+body.light-mode .mech-topic{background:#f2f6fa;color:#34445a;border-color:#cbd5e2}
+body.light-mode .mech-topic.active{background:#fff5dc;border-color:#b68b37}
+body.light-mode .mech-topic small,body.light-mode .mech-stage-caption,body.light-mode .mech-metric small{color:#68778c}
+body.light-mode .mech-canvas-wrap,body.light-mode .mech-formula{background:#f5f8fc;border-color:#cbd5e2}
+body.light-mode .mech-control label{color:#46566b}
+body.light-mode .mech-control select{background:#f7f9fc;color:#243247;border-color:#cbd5e2}
+body.light-mode .mech-metric{background:#f2f6fa;border-color:#cbd5e2}
+body.light-mode .mech-metric strong,body.light-mode .mechanics-head h2,body.light-mode .mech-panel h3,body.light-mode .mech-menu h3,body.light-mode .mech-theory h3{color:#9b7429}
+body.light-mode .mech-status{background:#f2f6fa;color:#46566b;border-color:#cbd5e2}
+@media(max-width:1000px){.mech-layout{grid-template-columns:1fr}.mech-menu{position:static}.mech-topic-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mech-topic{margin:0}.mech-top-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.mechanics-wrap{padding:10px}.mech-topic-list{grid-template-columns:repeat(2,minmax(0,1fr))}.mech-canvas-wrap{height:280px}.mech-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.mech-topic{padding:9px 6px;font-size:12px}.mech-topic span{font-size:19px;width:24px}}
+
 @media(max-width:750px){
  .app{grid-template-columns:1fr}
  .sidebar{border-left:0;border-bottom:1px solid #26354a}
@@ -156,10 +217,185 @@ body.light-mode .device.selected .device-name{color:#9b7429;font-weight:bold}
 body.light-mode .status.good{background:#e8f7ef;border-color:#8bc9a8;color:#176b50}
 body.light-mode .status.bad{background:#fff0f0;border-color:#dfa1a5;color:#9a343d}
 
+
+/* ===== واجهة المعمل الرئيسية ===== */
+.shell-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;background:#111927;border-bottom:1px solid #c49b43}
+.shell-brand{color:#eac46e;font-size:20px;font-weight:bold}
+.shell-actions{display:flex;gap:8px;align-items:center}
+.shell-actions button{min-width:94px}
+.home-screen{max-width:1180px;margin:0 auto;padding:28px 18px 45px}
+.home-intro{text-align:center;margin:12px auto 28px;max-width:760px}
+.home-intro h1{color:#eac46e;font-size:clamp(25px,4vw,38px);margin:0 0 12px}
+.home-intro p{color:#aab7c9;line-height:1.9;margin:0}
+.branch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.branch-card{min-height:155px;text-align:right;padding:19px;border:1px solid #34445a;border-radius:15px;background:linear-gradient(145deg,#172438,#101825);color:#eef3fa;cursor:pointer;transition:.2s}
+.branch-card:hover{transform:translateY(-3px);border-color:#eac46e}
+.branch-icon{font-size:30px;display:block;margin-bottom:12px}
+.branch-card strong{display:block;color:#eac46e;font-size:17px;margin-bottom:8px}
+.branch-card small{display:block;color:#aab7c9;line-height:1.7;font-size:12px}
+.branch-card.available{border-color:#8d713b}
+.branch-card:focus-visible{outline:2px solid #eac46e;outline-offset:3px}
+.workspace-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#101825;border-bottom:1px solid #26354a}
+.workspace-nav strong{color:#eac46e}
+#electricityWorkspace{display:none}
+body.light-mode .shell-top,body.light-mode .workspace-nav{background:#fff;border-color:#cbd5e2}
+body.light-mode .shell-brand,body.light-mode .home-intro h1,body.light-mode .branch-card strong,body.light-mode .workspace-nav strong{color:#9b7429}
+body.light-mode .home-intro p,body.light-mode .branch-card small{color:#68778c}
+body.light-mode .branch-card{background:linear-gradient(145deg,#fff,#edf2f8);border-color:#cbd5e2;color:#243247}
+@media(max-width:800px){.branch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.home-screen{padding:20px 12px}.branch-grid{grid-template-columns:1fr}.branch-card{min-height:125px}.shell-brand{font-size:17px}}
+
+
+/* ===== واجهة المعمل التعليمية الاحترافية ===== */
+.mag-heading{padding:23px 25px;border:1px solid #34465d;border-radius:18px;background:linear-gradient(115deg,#15263a,#101a29 60%,#202b3b);box-shadow:0 14px 35px #0002}
+.mag-heading h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.4px}
+.mag-heading p{max-width:760px;font-size:14px}
+.mag-launcher{border:1px solid var(--border,#34445a);border-radius:20px;padding:clamp(18px,3vw,30px);background:linear-gradient(145deg,#142338,#0e1928 70%);box-shadow:0 18px 45px #0003}
+.mag-launcher-intro{text-align:center;max-width:720px;margin:0 auto 24px}
+.mag-kicker{font-size:10px;letter-spacing:2px;color:#d6b36d;font-weight:800}
+.mag-launcher-intro h3{font-size:clamp(23px,3vw,32px);color:#f1d18e;margin:9px 0}
+.mag-launcher-intro p{color:#b9c7d8;line-height:1.9;margin:0}
+.mag-entry-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:950px;margin:auto}
+.mag-entry-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:230px;padding:23px;text-align:right;border-radius:16px;border:1px solid #465b73;background:linear-gradient(145deg,#1d3047,#152338);color:#edf4fb;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.mag-entry-card:hover{transform:translateY(-4px);border-color:#d5ad59;box-shadow:0 15px 35px #0004}
+.mag-entry-guided{background:linear-gradient(145deg,#25364a,#172b3b)}
+.mag-entry-open{background:linear-gradient(145deg,#282f3c,#192436)}
+.mag-entry-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#d6ad5b20;border:1px solid #d6ad5b66;color:#f0cf88;font-size:25px;margin-bottom:17px}
+.mag-entry-tag{font-size:11px;color:#d6b36d;margin-bottom:7px}
+.mag-entry-card strong{font-size:19px;margin-bottom:9px}
+.mag-entry-card small{font-size:13px;line-height:1.9;color:#b9c7d8;max-width:390px}
+.mag-entry-action{display:flex;justify-content:space-between;align-items:center;gap:25px;width:100%;margin-top:auto;padding-top:20px;color:#f1d18e;font-size:13px;font-weight:700}
+.mag-entry-action b{font-size:19px}
+.mag-launcher-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #ffffff18;margin-top:22px;padding-top:15px;color:#9fb0c4;font-size:11px}
+.mag-workspace-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:10px 13px;border:1px solid var(--border,#34445a);border-radius:12px;background:var(--panel,#111c2b)}
+.mag-workspace-toolbar button,.mag-guide-actions button{border:1px solid #52657c;background:#1c2c40;color:#e8eef7;border-radius:8px;padding:9px 13px;font-size:12px;cursor:pointer}
+.mag-workspace-toolbar span{color:#d7b66f;font-weight:700;font-size:12px}
+.mag-guide-panel{margin:0 0 16px;padding:19px 21px;border:1px solid #8a713e66;border-radius:16px;background:linear-gradient(125deg,#1c2d40,#152235);box-shadow:0 10px 26px #0002}
+.mag-guide-top{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.mag-guide-top h3{margin:5px 0;color:#f1d18e;font-size:19px}
+.mag-guide-top p{margin:0;color:#b9c7d8;font-size:12px;line-height:1.7}
+.mag-guide-step-count{white-space:nowrap;color:#f0d18e;background:#d5ad591a;border:1px solid #d5ad594d;padding:7px 10px;border-radius:8px;font-size:11px}
+.mag-guide-progress{height:5px;background:#ffffff17;border-radius:9px;margin:16px 0;overflow:hidden}
+.mag-guide-progress span{display:block;height:100%;width:20%;background:linear-gradient(90deg,#a98036,#f0d18e);border-radius:9px;transition:width .2s}
+.mag-guide-content{display:flex;align-items:center;gap:15px;min-height:66px}
+.mag-guide-number{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:13px;background:#d5ad5920;color:#f0d18e;font-weight:800;font-size:17px}
+.mag-guide-content strong{color:#f4f6fa;font-size:14px}
+.mag-guide-content p{margin:5px 0 0;color:#b9c7d8;font-size:13px;line-height:1.8}
+.mag-guide-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.mag-guide-actions button:disabled{opacity:.4;cursor:not-allowed}
+.mag-guide-actions .primary{background:#b58a43;color:#101a26;border-color:#d9b56a;font-weight:800}
+.mag-layout{grid-template-columns:225px minmax(0,1fr)}
+.mag-sidebar{position:sticky;top:12px}
+.mag-tab{width:100%;text-align:right;padding:12px 13px;border-radius:9px;margin:4px 0;border:1px solid transparent;background:transparent;color:var(--text,#edf2fa);cursor:pointer;transition:.15s}
+.mag-tab:hover{background:#ffffff0a;border-color:#ffffff20}
+.mag-tab.active{background:linear-gradient(90deg,#d5ad5922,#d5ad5908);border-color:#c49b5366;color:#f0d18e}
+.mag-stage-card,.mag-control-card,.mag-explain,.mag-3d-card{box-shadow:0 8px 24px #00000012}
+.mag-stage-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.mag-stage-head strong{font-size:15px}
+.mag-workbench-card{margin-bottom:16px}
+.mag-equipment{background:#0d1928;border-color:#33465d}
+.mag-equipment>strong{color:#f0d18e;margin-bottom:12px}
+.mag-equipment-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mag-equipment-item{position:relative;min-height:74px;display:grid;grid-template-columns:29px 1fr;grid-template-rows:auto auto;column-gap:7px;align-content:center;padding:9px;background:linear-gradient(145deg,#1b2d42,#142338);border-color:#3b5068;color:#eaf0f8;text-align:right}
+.mag-equipment-item span{grid-row:1/3;align-self:center;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#d5ad591b;color:#edca83;font-size:17px}
+.mag-equipment-item b{font-size:11px;font-weight:700}
+.mag-equipment-item small{font-size:9px;color:#9fb0c4;margin-top:4px}
+.mag-bench-viewport{min-height:390px;background:radial-gradient(ellipse at 48% 38%,#344a61 0,#1a2c41 48%,#0c1725 100%);border-color:#435a73}
+.mag-bench-grid{background-image:linear-gradient(#a9bfd51a 1px,transparent 1px),linear-gradient(90deg,#a9bfd51a 1px,transparent 1px);background-size:32px 32px}
+.mag-bench-label{font-size:10px;letter-spacing:2px;color:#b4c3d4}
+.mag-3d-coil{border-color:#d8b66e;box-shadow:0 0 0 5px #765a32,0 15px 24px #0008,inset 0 0 12px #f1d18e55}
+.mag-3d-meter,.mag-3d-supply{border-color:#8295aa;background:linear-gradient(145deg,#66788b,#1a2939 65%);box-shadow:0 15px 25px #000b}
+.mag-3d-footer{color:#9eafc2}
+.mag-control-card h3{font-size:17px}
+.mag-control{padding:10px 0;border-bottom:1px solid #ffffff12}
+.mag-control label{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.mag-control output{color:#eac46e;font-weight:700;direction:ltr}
+.mag-control input{width:100%;accent-color:#d2aa5e;margin-top:12px}
+.mag-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.mag-actions button{border-radius:9px;padding:10px 15px}
+.mag-readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+.mag-reading{padding:14px;border:1px solid var(--border,#34445a);border-radius:12px;background:var(--panel,#111c2b)}
+.mag-reading small{display:block;color:var(--muted,#aab7c9);font-size:11px;margin-bottom:7px}
+.mag-reading strong{font-size:16px;color:#eac46e;direction:ltr;display:block}
+body.light-mode .mag-launcher{background:linear-gradient(145deg,#f7f9fc,#eaf0f7);border-color:#d3dce8}
+body.light-mode .mag-launcher-intro p,body.light-mode .mag-launcher-foot{color:#596b80}
+body.light-mode .mag-entry-card{background:linear-gradient(145deg,#fff,#edf2f8);color:#243449;border-color:#cbd6e3}
+body.light-mode .mag-entry-card small{color:#5c6d81}
+body.light-mode .mag-workspace-toolbar,body.light-mode .mag-guide-panel{background:#fff;border-color:#d3dce8;color:#263449}
+body.light-mode .mag-workspace-toolbar button,.light-mode .mag-guide-actions button{background:#edf2f7;color:#263449;border-color:#cbd6e3}
+body.light-mode .mag-guide-content strong{color:#263449}
+body.light-mode .mag-guide-content p,.light-mode .mag-guide-top p{color:#5c6d81}
+body.light-mode .mag-equipment{background:#f2f5f9}
+body.light-mode .mag-equipment-item{background:#fff;color:#263449;border-color:#d3dce8}
+@media(max-width:900px){.mag-layout{grid-template-columns:1fr}.mag-sidebar{position:static}.mag-sidebar .mag-tip{display:none}.mag-sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.mag-sidebar h3{grid-column:1/-1}.mag-tab{margin:0}.mag-bench-viewport{min-height:330px}}
+@media(max-width:600px){.mag-wrap{padding:0 10px 24px}.mag-heading{padding:17px;align-items:flex-start;flex-direction:column}.mag-entry-cards{grid-template-columns:1fr}.mag-entry-card{min-height:205px;padding:19px}.mag-launcher{padding:17px}.mag-workspace-toolbar{flex-wrap:wrap}.mag-workspace-toolbar span{order:-1;width:100%}.mag-guide-panel{padding:15px}.mag-guide-top{flex-direction:column}.mag-readings{grid-template-columns:1fr 1fr}.mag-equipment-list{grid-template-columns:repeat(2,minmax(0,1fr))}.mag-bench-viewport{min-height:280px}.mag-3d-head{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 
 <body>
+<div class="shell-top">
+  <div class="shell-brand" id="shellBrand">⚛️ المعمل الافتراضي للفيزياء</div>
+  <div class="shell-actions">
+    <button id="languageBtn" type="button">English</button>
+    <button id="themeBtn" type="button">☀️ الوضع الفاتح</button>
+  </div>
+</div>
+
+<main class="home-screen" id="homeScreen">
+  <div class="home-intro">
+    <h1 id="homeTitle">اكتشف فروع الفيزياء داخل معمل واحد</h1>
+    <p id="homeDescription">اختر الفرع الذي تريد التجربة فيه. معمل الكهرباء الحالي محفوظ كما هو، وستُضاف بقية الفروع تدريجيًا.</p>
+  </div>
+  <section class="branch-grid" aria-label="فروع الفيزياء">
+    <button class="branch-card available" type="button" onclick="openBranch('electricity')">
+      <span class="branch-icon">⚡</span><strong data-ar="الكهرباء" data-en="Electricity">الكهرباء</strong>
+      <small data-ar="افتح معمل الكهرباء الحالي بأجهزته وتوصيلاته وأدوات التحليل." data-en="Open the existing electricity lab with its devices, wiring and analysis tools.">افتح معمل الكهرباء الحالي بأجهزته وتوصيلاته وأدوات التحليل.</small>
+    </button>
+    <button class="branch-card available" type="button" onclick="openBranch('mechanics')">
+      <span class="branch-icon">⚙️</span><strong data-ar="الميكانيكا" data-en="Mechanics">الميكانيكا</strong>
+      <small data-ar="الحركة والقوى والاحتكاك والتصادم والبكرات." data-en="Motion, forces, friction, collisions and pulleys.">الحركة والقوى والاحتكاك والتصادم والبكرات.</small>
+    </button>
+    <button class="branch-card available" type="button" onclick="openBranch('magnetism')">
+      <span class="branch-icon">🧲</span><strong data-ar="المغناطيسية" data-en="Magnetism">المغناطيسية</strong>
+      <small data-ar="المغناطيس والمجالات والملفات الكهرومغناطيسية." data-en="Magnets, fields and electromagnetic coils.">المغناطيس والمجالات والملفات الكهرومغناطيسية.</small>
+    </button>
+    <button class="branch-card" type="button" onclick="showComingSoon('optics')">
+      <span class="branch-icon">🔭</span><strong data-ar="البصريات" data-en="Optics">البصريات</strong>
+      <small data-ar="المرايا والعدسات والمنشور ومسارات الضوء." data-en="Mirrors, lenses, prisms and light paths.">المرايا والعدسات والمنشور ومسارات الضوء.</small>
+    </button>
+    <button class="branch-card" type="button" onclick="showComingSoon('waves')">
+      <span class="branch-icon">〰️</span><strong data-ar="الموجات والصوت" data-en="Waves & Sound">الموجات والصوت</strong>
+      <small data-ar="الاهتزازات والتداخل والحيود والرنين." data-en="Oscillations, interference, diffraction and resonance.">الاهتزازات والتداخل والحيود والرنين.</small>
+    </button>
+    <button class="branch-card" type="button" onclick="showComingSoon('thermal')">
+      <span class="branch-icon">🌡️</span><strong data-ar="الحرارة" data-en="Thermal Physics">الحرارة</strong>
+      <small data-ar="انتقال الحرارة والتمدد والتحولات الحرارية." data-en="Heat transfer, expansion and thermal changes.">انتقال الحرارة والتمدد والتحولات الحرارية.</small>
+    </button>
+    <button class="branch-card" type="button" onclick="showComingSoon('fluids')">
+      <span class="branch-icon">💧</span><strong data-ar="الموائع" data-en="Fluids">الموائع</strong>
+      <small data-ar="الضغط والكثافة والطفو ومبدأ برنولي." data-en="Pressure, density, buoyancy and Bernoulli's principle.">الضغط والكثافة والطفو ومبدأ برنولي.</small>
+    </button>
+    <button class="branch-card" type="button" onclick="showComingSoon('modern')">
+      <span class="branch-icon">⚛️</span><strong data-ar="الفيزياء الحديثة" data-en="Modern Physics">الفيزياء الحديثة</strong>
+      <small data-ar="الذرة والفوتونات والتأثير الكهروضوئي." data-en="Atoms, photons and the photoelectric effect.">الذرة والفوتونات والتأثير الكهروضوئي.</small>
+    </button>
+    <button class="branch-card" type="button" onclick="showComingSoon('nuclear')">
+      <span class="branch-icon">☢️</span><strong data-ar="الفيزياء النووية" data-en="Nuclear Physics">الفيزياء النووية</strong>
+      <small data-ar="النواة والنشاط الإشعاعي والتحولات النووية." data-en="Nuclei, radioactivity and nuclear transformations.">النواة والنشاط الإشعاعي والتحولات النووية.</small>
+    </button>
+    <button class="branch-card" type="button" onclick="showComingSoon('astronomy')">
+      <span class="branch-icon">🪐</span><strong data-ar="الفلك" data-en="Astronomy">الفلك</strong>
+      <small data-ar="الجاذبية والمدارات وحركة الكواكب." data-en="Gravity, orbits and planetary motion.">الجاذبية والمدارات وحركة الكواكب.</small>
+    </button>
+  </section>
+</main>
+
+<section id="electricityWorkspace">
+  <div class="workspace-nav">
+    <strong id="workspaceTitle">⚡ معمل الكهرباء</strong>
+    <button type="button" id="backHomeBtn">↩ العودة إلى فروع المعمل</button>
+  </div>
 <header>
  <h2>⚡ المعمل الافتراضي للكهرباء</h2>
  <p>كوّن دائرتك الكهربائية، وصّل الأجهزة، وشغّل المحاكاة</p>
@@ -234,8 +470,593 @@ body.light-mode .status.bad{background:#fff0f0;border-color:#dfa1a5;color:#9a343
   <p class="hint">الأميتر والجلفانومتر لقياس التيار، والفولتميتر لقياس فرق الجهد، والأوميتر لقياس المقاومة. هذه محاكاة تعليمية لدوائر DC وليست تعليمات لتوصيل أجهزة كهربائية حقيقية.</p>
  </main>
 </div>
+</section>
+
+
+
+<section id="mechanicsWorkspace" style="display:none">
+  <div class="workspace-nav">
+    <strong id="mechanicsTitle">⚙️ معمل الميكانيكا</strong>
+    <button type="button" id="backMechanicsBtn">↩ العودة إلى فروع المعمل</button>
+  </div>
+  <div class="mechanics-wrap">
+    <div class="mechanics-head">
+      <div><h2 id="mechMainTitle">معمل الميكانيكا التفاعلي</h2><p id="mechIntro">اختر التجربة، غيّر القيم، وشاهد الحركة والنتائج لحظيًا</p></div>
+    </div>
+    <div class="mech-layout">
+      <aside class="mech-menu">
+        <h3 id="mechExperimentsTitle">التجارب</h3>
+        <div class="mech-topic-list" id="mechTopicList">
+          <button class="mech-topic" data-topic="uniform"><span>🚆</span><div>الحركة المنتظمة<small>سرعة ثابتة وإزاحة</small></div></button>
+          <button class="mech-topic active" data-topic="linear"><span>🏎️</span><div>الحركة بعجلة منتظمة<small>سرعة ابتدائية وقوة واحتكاك</small></div></button>
+          <button class="mech-topic" data-topic="freefall"><span>🍎</span><div>السقوط الحر والقذف الرأسي<small>ارتفاع وسرعة وزمن</small></div></button>
+          <button class="mech-topic" data-topic="incline"><span>📐</span><div>المستوى المائل<small>المركبات والاحتكاك</small></div></button>
+          <button class="mech-topic" data-topic="pulley"><span>🪢</span><div>البكرات وأتود<small>الشد والعجلة</small></div></button>
+          <button class="mech-topic" data-topic="projectile"><span>⚽</span><div>المقذوفات<small>المدى والارتفاع</small></div></button>
+          <button class="mech-topic" data-topic="collision"><span>💥</span><div>التصادم والزخم<small>مرن وغير مرن</small></div></button>
+          <button class="mech-topic" data-topic="circular"><span>🎡</span><div>الحركة الدائرية<small>سرعة مركزية وقوة</small></div></button>
+          <button class="mech-topic" data-topic="energy"><span>⚡</span><div>الشغل والطاقة<small>طاقة وحفظ الطاقة</small></div></button>
+          <button class="mech-topic" data-topic="newton"><span>🧱</span><div>قوانين نيوتن<small>قوى ورد فعل واتزان</small></div></button>
+          <button class="mech-topic" data-topic="rotation"><span>⚙️</span><div>الحركة الدورانية<small>عزم وقصور ذاتي</small></div></button>
+          <button class="mech-topic" data-topic="spring"><span>〰️</span><div>الحركة الاهتزازية<small>نابض وحركة توافقية</small></div></button>
+          <button class="mech-topic" data-topic="gravity"><span>🪐</span><div>الجاذبية والمدارات<small>قوة الجذب والسرعة المدارية</small></div></button>
+        </div>
+      </aside>
+      <main class="mech-main">
+        <div class="mech-top-grid">
+          <div class="mech-stage-card">
+            <div class="mech-stage-title"><strong id="mechExperimentName">الحركة الخطية</strong><span id="mechRunState">جاهز للتجربة</span></div>
+            <div class="mech-canvas-wrap"><canvas id="mechCanvas" aria-label="منطقة محاكاة الميكانيكا"></canvas></div>
+            <div class="mech-graphs" id="mechGraphs">
+              <div class="mech-graph-box"><strong>منحنى الإزاحة – الزمن</strong><canvas id="positionGraph" height="125"></canvas></div>
+              <div class="mech-graph-box"><strong>منحنى السرعة المتجهة – الزمن</strong><canvas id="velocityGraph" height="125"></canvas></div>
+              <div class="mech-graph-box"><strong>منحنى مقدار السرعة – الزمن</strong><canvas id="speedGraph" height="125"></canvas></div>
+              <div class="mech-graph-box"><strong>منحنى العجلة – الزمن</strong><canvas id="accelerationGraph" height="125"></canvas></div>
+            </div>
+            <p class="mech-stage-caption" id="mechStageCaption">شاهد الجسم يتحرك على مسار أفقي تحت تأثير القوة والاحتكاك.</p>
+          </div>
+          <section class="mech-panel">
+            <h3 id="mechSettingsTitle">إعدادات التجربة</h3>
+            <div id="mechControls"></div>
+            <div class="mech-actions">
+              <button class="primary" id="mechRun" type="button">▶ تشغيل</button>
+              <button id="mechPause" type="button">Ⅱ إيقاف مؤقت</button>
+              <button id="mechReset" type="button">↻ إعادة ضبط</button>
+            </div>
+          </section>
+        </div>
+        <div class="mech-metrics" id="mechMetrics"></div>
+        <div class="mech-theory" id="motionDetails" style="display:none">
+          <h3>بيانات الحركة اللحظية</h3>
+          <div class="mech-metrics" id="motionExtraMetrics"></div>
+        </div>
+        <div class="mech-theory">
+          <h3 id="mechTheoryTitle">الفكرة الفيزيائية</h3>
+          <p id="mechTheoryText">توضح التجربة العلاقة بين القوى والحركة.</p>
+          <div class="mech-formula" id="mechFormula">ΣF = ma</div>
+        </div>
+        <div class="mech-status" id="mechStatus" role="status">اختر القيم ثم اضغط تشغيل لبدء المحاكاة.</div>
+      </main>
+    </div>
+  </div>
+</section>
+
+
+<section id="magnetismWorkspace" style="display:none">
+  <div class="workspace-nav">
+    <strong id="magnetismTitle">🧲 معمل المغناطيسية</strong>
+    <button type="button" id="backMagnetismBtn">↩ العودة إلى فروع المعمل</button>
+  </div>
+  <div class="mag-wrap">
+    <header class="mag-heading">
+      <div>
+        <h2>معمل المغناطيسية التفاعلي</h2>
+        <p>اختر تجربة أو استخدم المعمل المفتوح. تحكّم في المتغيرات، راقب المجال، واقرأ النتائج بوحدات النظام الدولي.</p>
+      </div>
+      <span class="mag-live">● محاكاة تفاعلية</span>
+    </header>
+
+    <section class="mag-launcher" id="magLauncher">
+      <div class="mag-launcher-intro">
+        <span class="mag-kicker">VIRTUAL PHYSICS LAB · GRADE 12</span>
+        <h3>ابدأ استكشاف المغناطيسية</h3>
+        <p>اختر طريقة العمل المناسبة لك. يمكنك التعلم بتجربة موجهة خطوة بخطوة، أو دخول معمل مفتوح والتحكم في أدواته بنفسك.</p>
+      </div>
+      <div class="mag-entry-cards">
+        <button type="button" class="mag-entry-card mag-entry-guided" id="magGuidedEntry">
+          <span class="mag-entry-icon">✦</span>
+          <span class="mag-entry-tag">مناسب للتعلم والمراجعة</span>
+          <strong>التجارب التعليمية الموجهة</strong>
+          <small>اختر تجربة، تعرّف على هدفها وأدواتها، ثم اتبع تعليمات واضحة حتى تصل إلى النتيجة.</small>
+          <span class="mag-entry-action">اختيار تجربة <b>←</b></span>
+        </button>
+        <button type="button" class="mag-entry-card mag-entry-open" id="magOpenEntry">
+          <span class="mag-entry-icon">⌘</span>
+          <span class="mag-entry-tag">حرية التجربة والاستكشاف</span>
+          <strong>المعمل المفتوح</strong>
+          <small>ابدأ بمنضدة فارغة، أضف الأجهزة ورتّبها وغيّر قيمها بحرية، ثم استكشف ما يحدث.</small>
+          <span class="mag-entry-action">دخول المعمل <b>←</b></span>
+        </button>
+      </div>
+      <div class="mag-launcher-foot"><span>● محاكاة تعليمية تفاعلية</span><span>واجهة عربية · متوافقة مع الهاتف والكمبيوتر</span></div>
+    </section>
+    <div class="mag-workspace-toolbar" id="magWorkspaceToolbar" style="display:none">
+      <button type="button" id="magBackToStart">← تغيير طريقة العمل</button>
+      <span id="magWorkspaceModeLabel">وضع التجارب الموجهة</span>
+      <button type="button" id="magHelpToggle">كيف أستخدم المعمل؟</button>
+    </div>
+    <section class="mag-quickstart" id="magQuickStart" style="display:none" aria-live="polite">
+      <div class="mag-quickstart-head">
+        <div><span class="mag-kicker">ابدأ من هنا</span><h3>أول مرة تستخدم المعمل؟ اتبع الخطوات دي</h3>
+        <p>مش محتاج تعرف كل الأدوات من البداية. اختار تجربة، غيّر القيم، وشغّل المحاكاة.</p></div>
+        <button type="button" id="magQuickStartHide" aria-label="إخفاء الإرشادات">إخفاء</button>
+      </div>
+      <div class="mag-quickstart-steps">
+        <div><b>١</b><strong>اختار التجربة</strong><span>من قائمة التجارب الموجودة على جانب الشاشة.</span></div>
+        <div><b>٢</b><strong>غيّر القيم</strong><span>حرّك المؤشرات في «إعدادات التجربة» أسفل الرسم.</span></div>
+        <div><b>٣</b><strong>شغّل المحاكاة</strong><span>اضغط زر «تشغيل» لمشاهدة المجال والقراءات.</span></div>
+        <div><b>٤</b><strong>افهم النتيجة</strong><span>اقرأ «ماذا تلاحظ؟» أسفل القراءات.</span></div>
+      </div>
+      <p class="mag-quickstart-note">على الموبايل: اضغط على اسم الأداة لإضافتها للمنضدة، أو اسحبها إذا كان السحب متاحًا. المنضدة مساحة استكشاف بصري؛ الحسابات العلمية تظهر في لوحة إعدادات التجربة والرسم.</p>
+    </section>
+    <section class="mag-guide-panel" id="magGuidePanel" style="display:none">
+      <div class="mag-guide-top">
+        <div><span class="mag-kicker">EXPERIMENT GUIDE</span><h3 id="magGuideTitle">دليل التجربة</h3><p id="magGuideObjective">هدف التجربة</p></div>
+        <span class="mag-guide-step-count" id="magGuideStepCount">الخطوة 1 من 5</span>
+      </div>
+      <div class="mag-guide-progress"><span id="magGuideProgress"></span></div>
+      <div class="mag-guide-content">
+        <div class="mag-guide-number" id="magGuideNumber">01</div>
+        <div><strong id="magGuideStepTitle">تعرّف على التجربة</strong><p id="magGuideStepText">اقرأ هدف التجربة قبل البدء.</p></div>
+      </div>
+      <div class="mag-guide-actions">
+        <button type="button" id="magGuidePrev" disabled>السابق</button>
+        <button type="button" class="primary" id="magGuideNext">الخطوة التالية</button>
+        <button type="button" id="magGuideFinish">إنهاء الإرشاد</button>
+      </div>
+    </section>
+    <div class="mag-layout" id="magMainLayout" style="display:none">
+      <aside class="mag-sidebar">
+        <h3>التجارب</h3>
+        <button class="mag-tab active" data-mag="circular">⭕ ملف دائري</button>
+        <button class="mag-tab" data-mag="wire">〰️ سلك مستقيم طويل</button>
+        <button class="mag-tab" data-mag="flux">🧭 كثافة الفيض المغناطيسي</button>
+        <button class="mag-tab" data-mag="solenoid">🌀 ملف لولبي</button>
+        <div class="mag-tip"><strong>طريقة الاستخدام</strong><p>اختر تجربة، حرّك المؤشرات، ثم راقب الرسم والقراءات. يمكنك إظهار البوصلة أو إخفاؤها في التجارب المناسبة.</p></div>
+      </aside>
+      <main class="mag-main">
+        <section class="mag-stage-card">
+          <div class="mag-stage-head"><strong id="magStageTitle">المجال المغناطيسي لمغناطيس قضيب</strong><span id="magStageState">جاهز</span></div>
+          <canvas id="magCanvas" aria-label="محاكاة المجال المغناطيسي"></canvas>
+          <div class="mag-legend"><span><i class="north-dot"></i> القطب الشمالي N</span><span><i class="south-dot"></i> القطب الجنوبي S</span><span><i class="field-line"></i> خطوط المجال</span></div>
+        </section>
+
+
+        <section class="mag-3d-card mag-workbench-card">
+          <div class="mag-3d-head">
+            <div><h3>منضدة التجارب</h3><p>اضغط على الأداة لإضافتها أو اسحبها إلى المنضدة. حرّكها بالماوس أو باللمس واحذفها من علامة ×.</p></div>
+            <div class="mag-view-switch"><button type="button" class="active" id="magView3d">منظور 3D</button><button type="button" id="magView2d">منظور 2D</button></div>
+          </div>
+          <div class="mag-bench-layout">
+            <aside class="mag-equipment">
+              <strong>خزانة الأجهزة</strong>
+              <p class="mag-equipment-help">اضغط على أي أداة لإضافتها للمنضدة، أو اسحبها إليها. ظهور الأداة على المنضدة لا يعني توصيلها كهربائيًا؛ التحكم والحساب يتمان من إعدادات التجربة.</p>
+              <div class="mag-equipment-list" id="magEquipmentList">
+                <button class="mag-equipment-item" draggable="true" data-equip="supply"><span>▣</span><b>مصدر تيار</b><small>تغذية الدائرة</small></button>
+                <button class="mag-equipment-item" draggable="true" data-equip="coil"><span>◎</span><b>ملف دائري</b><small>مجال عند المركز</small></button>
+                <button class="mag-equipment-item" draggable="true" data-equip="solenoid"><span>▤</span><b>ملف لولبي</b><small>مجال داخل الملف</small></button>
+                <button class="mag-equipment-item" draggable="true" data-equip="wire"><span>│</span><b>سلك مستقيم</b><small>مجال حول السلك</small></button>
+                <button class="mag-equipment-item" draggable="true" data-equip="magnet"><span>◧</span><b>مغناطيس قضيب</b><small>قطبان شمالي وجنوبي</small></button>
+                <button class="mag-equipment-item" draggable="true" data-equip="compass"><span>⌖</span><b>بوصلة</b><small>تحديد الاتجاه</small></button>
+                <button class="mag-equipment-item" draggable="true" data-equip="ammeter"><span>A</span><b>أميتر</b><small>قياس التيار</small></button>
+                <button class="mag-equipment-item" draggable="true" data-equip="tesla"><span>B</span><b>مقياس تسلا</b><small>قياس المجال</small></button>
+                <button class="mag-equipment-item" draggable="true" data-equip="rheostat"><span>↗</span><b>مقاومة متغيرة</b><small>ضبط التيار</small></button>
+                <button class="mag-equipment-item" draggable="true" data-equip="switch"><span>⏻</span><b>مفتاح</b><small>فتح وغلق الدائرة</small></button>
+              </div>
+              <button type="button" class="mag-clear-bench" id="magClearBench">إزالة كل الأدوات</button>
+            </aside>
+            <div class="mag-bench-viewport" id="magBenchViewport">
+              <div class="mag-bench-scene" id="magBenchScene">
+                <div class="mag-bench-grid"></div>
+                <div class="mag-bench-label">MAGNETISM LAB · سطح العمل</div>
+                <div class="mag-3d-apparatus" id="mag3dApparatus">
+                  <div class="mag-3d-coil" id="mag3dCoil"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="mag-3d-magnet" id="mag3dMagnet"><b>N</b><b>S</b></div>
+                  <div class="mag-3d-wire" id="mag3dWire"></div>
+                  <div class="mag-3d-compass" id="mag3dCompass"><span></span></div>
+                  <div class="mag-3d-meter" id="mag3dMeter"><small>FIELD METER</small><strong id="mag3dMeterValue">0.00 mT</strong></div>
+                  <div class="mag-3d-supply" id="mag3dSupply"><small>DC SUPPLY</small><strong id="mag3dSupplyValue">2.0 A</strong><i></i></div>
+                </div>
+                <div class="mag-placed-items" id="magPlacedItems"></div>
+              </div>
+              <div class="mag-bench-hint" id="magBenchHint">اضغط على أداة من الخزانة أو اسحبها إلى هنا</div>
+            </div>
+          </div>
+          <div class="mag-3d-footer"><span id="magBenchStatus">سطح العمل جاهز</span><span>اسحب على المساحة الفارغة لتدوير المنظور</span></div>
+        </section>
+        <section class="mag-control-card">
+          <h3>إعدادات التجربة</h3>
+          <div id="magControls"></div>
+          <div class="mag-actions">
+            <button type="button" class="primary" id="magRun">▶ تشغيل</button>
+            <button type="button" id="magPause">Ⅱ إيقاف مؤقت</button>
+            <button type="button" id="magReset">↻ إعادة ضبط</button>
+          </div>
+        </section>
+        <section class="mag-readings" id="magReadings"></section>
+        <section class="mag-explain">
+          <h3 id="magExplainTitle">ماذا تلاحظ؟</h3>
+          <p id="magExplain">تخرج خطوط المجال خارج المغناطيس من القطب الشمالي وتتجه إلى القطب الجنوبي، وتكون أكثر تقاربًا قرب القطبين.</p>
+          <div class="mag-note" id="magNote">اتجاه الأسهم يوضح اتجاه المجال المغناطيسي خارج المغناطيس.</div>
+        </section>
+      </main>
+    </div>
+  </div>
+</section>
+<style>
+
+.mag-quickstart{margin:0 0 15px;padding:18px;border:1px solid #b58a4355;border-radius:15px;background:linear-gradient(135deg,#1b2b40,#142033);color:#edf2fa}
+.mag-quickstart-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.mag-quickstart h3{margin:5px 0;color:#f0d18e;font-size:18px}
+.mag-quickstart p{margin:4px 0;color:#bdc9d8;line-height:1.7;font-size:13px}
+.mag-quickstart-head button{background:#263a50;border:1px solid #52657c;color:#fff;border-radius:8px;padding:7px 11px;cursor:pointer}
+.mag-quickstart-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}
+.mag-quickstart-steps>div{display:flex;flex-direction:column;gap:5px;padding:12px;background:#ffffff09;border:1px solid #ffffff17;border-radius:11px}
+.mag-quickstart-steps b{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#d2aa5b;color:#172235}
+.mag-quickstart-steps strong{font-size:13px;color:#f4d99e}
+.mag-quickstart-steps span{font-size:12px;color:#c1ccda;line-height:1.6}
+.mag-quickstart .mag-quickstart-note{margin-top:12px;padding-top:10px;border-top:1px solid #ffffff1c}
+.mag-equipment-help{font-size:11px;line-height:1.7;color:var(--muted,#aab7c9);margin:7px 0 12px;padding:9px;background:#ffffff08;border-radius:8px}
+.mag-equipment-item{cursor:pointer}
+.mag-equipment-item:focus-visible,.mag-tab:focus-visible,.mag-actions button:focus-visible{outline:2px solid #eac46e;outline-offset:2px}
+body.light-mode .mag-quickstart{background:#fff;border-color:#d8c18f;color:#263449}
+body.light-mode .mag-quickstart p,body.light-mode .mag-quickstart-steps span{color:#526176}
+body.light-mode .mag-quickstart-steps>div{background:#f5f7fa;border-color:#dce3eb}
+body.light-mode .mag-quickstart-steps strong{color:#74551e}
+body.light-mode .mag-quickstart-head button{background:#edf2f7;color:#263449;border-color:#cbd6e3}
+@media(max-width:850px){.mag-quickstart-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mag-quickstart{padding:13px}.mag-quickstart-head{flex-direction:column}.mag-quickstart-steps{grid-template-columns:1fr 1fr}.mag-quickstart-steps>div{padding:10px}}
+
+.mag-wrap{max-width:1450px;margin:18px auto;padding:0 18px 30px;color:var(--text,#edf2fa)}
+.mag-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:12px 0 18px}
+.mag-heading h2{margin:0 0 7px;color:#eac46e;font-size:24px}.mag-heading p{margin:0;color:var(--muted,#aab7c9);line-height:1.7}
+.mag-live{font-size:12px;color:#62d6a2;background:#17392f;padding:8px 12px;border-radius:30px;white-space:nowrap}
+.mag-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:16px;align-items:start}
+.mag-sidebar,.mag-stage-card,.mag-control-card,.mag-explain{background:var(--panel,#111c2b);border:1px solid var(--border,#34445a);border-radius:15px;padding:16px}
+.mag-sidebar h3,.mag-control-card h3,.mag-explain h3{margin:0 0 14px;color:#eac46e}
+.mag-tab{width:100%;display:block;text-align:right;padding:13px 12px;margin:7px 0;border:1px solid var(--border,#34445a);border-radius:10px;background:transparent;color:inherit;cursor:pointer;line-height:1.5}
+.mag-tab.active,.mag-tab:hover{border-color:#c69b43;background:rgba(198,155,67,.13);color:#eac46e}
+.mag-tip{margin-top:18px;padding:12px;border-radius:10px;background:rgba(198,155,67,.09);font-size:12px;line-height:1.8;color:var(--muted,#aab7c9)}
+.mag-tip strong{color:#eac46e}.mag-tip p{margin:5px 0 0}
+.mag-main{display:grid;gap:14px;min-width:0}.mag-stage-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.mag-stage-head strong{color:#eac46e}.mag-stage-head span{font-size:12px;color:#62d6a2}
+#magCanvas{width:100%;height:390px;display:block;border-radius:11px;background:#0a1422;border:1px solid #26374d}
+.mag-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted,#aab7c9)}
+.mag-legend span{display:flex;align-items:center;gap:6px}.north-dot,.south-dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:#e65d5d}.south-dot{background:#5b9de8}.field-line{width:20px;height:2px;background:#eac46e;display:inline-block}
+#magControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.mag-control{padding:11px;border:1px solid var(--border,#34445a);border-radius:10px}.mag-control label{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:8px}.mag-control output{color:#eac46e;font-weight:bold}.mag-control input{width:100%;accent-color:#d4aa55}
+.mag-check{display:flex;align-items:center;gap:8px;font-size:13px;padding:10px}.mag-check input{accent-color:#d4aa55}
+.mag-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.mag-actions button,.workspace-nav button{border:1px solid var(--border,#34445a);border-radius:9px;padding:10px 14px;background:#1a2a3f;color:inherit;cursor:pointer}.mag-actions button.primary{background:#b78b38;color:#101722;border-color:#b78b38;font-weight:bold}
+.mag-readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mag-reading{background:var(--panel,#111c2b);border:1px solid var(--border,#34445a);border-radius:12px;padding:13px}.mag-reading small{display:block;color:var(--muted,#aab7c9);margin-bottom:7px}.mag-reading strong{color:#eac46e;font-size:20px}
+.mag-explain p{line-height:1.9;margin:0 0 10px}.mag-formula{font-size:21px;color:#eac46e;text-align:center;padding:12px;direction:ltr}.mag-calculation{font-size:13px;line-height:1.9;text-align:center;color:var(--muted,#aab7c9);direction:ltr;overflow-wrap:anywhere}.mag-note{padding:10px 12px;border-right:3px solid #c69b43;background:rgba(198,155,67,.09);border-radius:7px;font-size:13px;line-height:1.8}
+body.light-mode .mag-sidebar,body.light-mode .mag-stage-card,body.light-mode .mag-control-card,body.light-mode .mag-explain,body.light-mode .mag-reading{background:#fff;border-color:#d3dce8;color:#263449}
+body.light-mode .mag-tip{color:#58677b}body.light-mode .mag-tab{color:#263449;border-color:#d3dce8}body.light-mode .mag-actions button{background:#edf2f8;color:#263449;border-color:#cbd5e2}
+@media(max-width:850px){.mag-layout{grid-template-columns:1fr}.mag-sidebar{order:0}.mag-sidebar .mag-tab{display:inline-block;width:auto;margin:5px 3px}.mag-tip{display:none}}
+@media(max-width:560px){.mag-wrap{padding:0 10px 20px}.mag-heading{align-items:flex-start;flex-direction:column}.mag-heading h2{font-size:20px}#magCanvas{height:300px}#magControls{grid-template-columns:1fr}.mag-readings{grid-template-columns:repeat(2,minmax(0,1fr))}.mag-tab{font-size:12px;padding:9px}}
+
+.mag-3d-card{background:var(--panel,#111c2b);border:1px solid var(--border,#34445a);border-radius:15px;padding:16px;min-width:0}
+.mag-3d-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.mag-3d-head h3{margin:0 0 5px;color:#eac46e}.mag-3d-head p{margin:0;color:var(--muted,#aab7c9);font-size:12px;line-height:1.7}
+.mag-view-switch{display:flex;gap:5px}.mag-view-switch button{padding:7px 13px;border:1px solid var(--border,#34445a);background:transparent;color:inherit;border-radius:8px}.mag-view-switch button.active{background:#a77c2e;color:#101722;border-color:#d9b45e}
+.mag-bench-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px}
+.mag-equipment{background:rgba(5,12,22,.35);border:1px solid var(--border,#34445a);border-radius:11px;padding:10px;min-width:0}
+.mag-equipment>strong{display:block;color:#eac46e;font-size:13px;margin:2px 0 9px}
+.mag-equipment-list{display:grid;grid-template-columns:1fr;gap:6px}
+.mag-equipment-item{display:flex;align-items:center;gap:8px;text-align:right;padding:8px;border:1px solid var(--border,#34445a);border-radius:8px;background:rgba(90,110,140,.10);color:inherit;font-size:12px;cursor:grab;touch-action:manipulation}
+.mag-equipment-item span{font-size:18px;width:25px;text-align:center}
+.mag-equipment-item:active{cursor:grabbing;border-color:#eac46e}
+.mag-clear-bench{width:100%;margin-top:9px;background:#572f37;border:1px solid #87515b;color:#fff;border-radius:8px;padding:8px;font-size:12px}
+.mag-bench-viewport{height:360px;position:relative;overflow:hidden;border-radius:11px;border:1px solid #33465f;background:radial-gradient(ellipse at 50% 35%,#263b54 0,#111e30 55%,#09111d 100%);perspective:900px;touch-action:pan-y}
+.mag-bench-scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(53deg) rotateZ(-8deg) scale(.88);transition:transform .15s ease}
+.mag-bench-grid{position:absolute;inset:-20%;background-image:linear-gradient(#9db2cc22 1px,transparent 1px),linear-gradient(90deg,#9db2cc22 1px,transparent 1px);background-size:28px 28px;border:1px solid #8ba1bd33;box-shadow:0 18px 45px #0009}
+.mag-bench-label{position:absolute;top:4%;left:5%;transform:rotateZ(8deg) rotateX(-53deg);color:#c4d2e4;font-size:12px;text-shadow:0 2px 4px #000}
+.mag-3d-apparatus{position:absolute;inset:0;transform-style:preserve-3d}
+.mag-3d-coil{position:absolute;width:180px;height:180px;left:calc(50% - 90px);top:calc(50% - 90px);border:7px solid #c89d50;border-radius:50%;transform:rotateX(90deg) translateZ(20px);box-shadow:0 0 0 5px #644a28,0 10px 18px #0009}
+.mag-3d-coil i{position:absolute;width:7px;height:7px;background:#f2d38d;border-radius:50%;top:50%;left:50%;transform-origin:0 0}
+.mag-3d-magnet{position:absolute;left:calc(50% - 105px);top:calc(50% - 22px);width:210px;height:44px;display:flex;transform:translateZ(30px) rotateX(-90deg);border-radius:6px;overflow:hidden;box-shadow:0 9px 14px #0009}
+.mag-3d-magnet b{width:50%;display:grid;place-items:center;color:#fff;font-size:20px;text-shadow:0 2px 4px #000}.mag-3d-magnet b:first-child{background:linear-gradient(#f06c6c,#a92e3a);border-right:2px solid #5e1c29}.mag-3d-magnet b:last-child{background:linear-gradient(#68a9ef,#285d9a)}
+.mag-3d-wire{position:absolute;left:calc(50% - 3px);top:12%;height:76%;width:6px;background:linear-gradient(90deg,#aab5c1,#f5f7fa,#697989);transform:translateZ(24px);border-radius:8px;box-shadow:0 0 12px #9ab4d7}
+.mag-3d-compass{position:absolute;left:14%;top:28%;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f8fafc,#7e8fa4 68%,#26384d);border:5px solid #d0d8e2;transform:translateZ(34px) rotateX(-90deg);box-shadow:0 10px 15px #0009}
+.mag-3d-compass:before{content:"";position:absolute;left:50%;top:8px;width:3px;height:45px;background:linear-gradient(#d74444 0 50%,#263e65 50%);transform:translateX(-50%) rotate(28deg);transform-origin:center}
+.mag-3d-meter,.mag-3d-supply{position:absolute;right:10%;top:22%;width:125px;padding:10px;background:linear-gradient(145deg,#526273,#1b2734 65%);border:2px solid #8c9cad;border-radius:9px;transform:translateZ(35px) rotateX(-90deg);box-shadow:0 12px 18px #000b;color:#e8f2ff;text-align:center}
+.mag-3d-meter small,.mag-3d-supply small{display:block;font-size:9px;letter-spacing:1px;color:#b7c7d8}.mag-3d-meter strong,.mag-3d-supply strong{display:block;margin:8px 0 3px;padding:7px 3px;background:#061710;color:#55f0a4;border:1px solid #3a8669;border-radius:4px;font: bold 14px monospace;direction:ltr}
+.mag-3d-supply{right:auto;left:9%;top:67%;width:115px;background:linear-gradient(145deg,#596879,#202d3b)}
+.mag-3d-supply i{display:block;width:12px;height:12px;border-radius:50%;background:#4be0a0;margin:6px auto 0;box-shadow:0 0 9px #4be0a0}
+.mag-placed-items{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
+.mag-placed-chip{position:absolute;min-width:78px;padding:7px 9px;border-radius:8px;background:linear-gradient(145deg,#344c65,#142235);border:1px solid #9eb4ca;color:#f4f7fb;font-size:11px;text-align:center;box-shadow:0 8px 12px #0008;transform:translateZ(55px) rotateX(-90deg);pointer-events:auto;cursor:grab;user-select:none}
+.mag-placed-chip button{border:0;background:transparent;color:#ffb4b4;font-size:13px;padding:0 3px}
+.mag-bench-hint{position:absolute;bottom:10px;right:12px;left:12px;text-align:center;color:#aebed0;font-size:11px;pointer-events:none;text-shadow:0 1px 3px #000}
+.mag-3d-footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted,#aab7c9);font-size:11px;margin-top:10px}
+.mag-bench-viewport.is-2d .mag-bench-scene{transform:rotateX(0deg) rotateZ(0deg) scale(.9)}
+.mag-bench-viewport.is-2d .mag-3d-coil{transform:rotateX(0deg) translateZ(15px)}
+.mag-bench-viewport.is-2d .mag-3d-magnet{transform:translateZ(30px)}
+.mag-bench-viewport.is-2d .mag-3d-compass,.mag-bench-viewport.is-2d .mag-3d-meter,.mag-bench-viewport.is-2d .mag-3d-supply{transform:translateZ(35px)}
+.mag-bench-viewport.drag-over{outline:2px dashed #eac46e;outline-offset:-5px}
+body.light-mode .mag-3d-card{background:#fff;border-color:#d3dce8;color:#263449}
+body.light-mode .mag-equipment{background:#f2f5f9;border-color:#d3dce8}
+body.light-mode .mag-equipment-item{color:#263449;border-color:#cbd5e2;background:#fff}
+@media(max-width:850px){.mag-bench-layout{grid-template-columns:1fr}.mag-equipment-list{grid-template-columns:repeat(2,minmax(0,1fr))}.mag-bench-viewport{height:320px}}
+@media(max-width:500px){.mag-equipment-list{grid-template-columns:1fr 1fr}.mag-bench-viewport{height:270px}.mag-3d-head{align-items:flex-start}}
+
+</style>
+
 
 <script>
+
+/* ===== التنقل بين فروع المعمل واللغة والمظهر ===== */
+let shellLanguage = "ar";
+function openBranch(branch){
+  if(!["electricity","mechanics","magnetism"].includes(branch)) return;
+  document.getElementById("homeScreen").style.display = "none";
+  document.getElementById("electricityWorkspace").style.display = branch === "electricity" ? "block" : "none";
+  document.getElementById("mechanicsWorkspace").style.display = branch === "mechanics" ? "block" : "none";
+  document.getElementById("magnetismWorkspace").style.display = branch === "magnetism" ? "block" : "none";
+  document.getElementById("homeScreen").setAttribute("aria-hidden","true");
+  if(branch === "electricity") {
+    document.getElementById("workspaceTitle").textContent = shellLanguage === "ar" ? "⚡ معمل الكهرباء" : "⚡ Electricity Lab";
+    document.getElementById("backHomeBtn").textContent = shellLanguage === "ar" ? "↩ العودة إلى فروع المعمل" : "↩ Back to lab branches";
+    requestAnimationFrame(()=>window.dispatchEvent(new Event("resize")));
+  } else if(branch === "mechanics") {
+    document.getElementById("mechanicsTitle").textContent = shellLanguage === "ar" ? "⚙️ معمل الميكانيكا" : "⚙️ Mechanics Lab";
+    document.getElementById("backMechanicsBtn").textContent = shellLanguage === "ar" ? "↩ العودة إلى فروع المعمل" : "↩ Back to lab branches";
+    updateMechanicsLanguage();
+    requestAnimationFrame(mechResizeCanvas);
+  } else {
+    document.getElementById("magnetismTitle").textContent = shellLanguage === "ar" ? "🧲 معمل المغناطيسية" : "🧲 Magnetism Lab";
+    document.getElementById("backMagnetismBtn").textContent = shellLanguage === "ar" ? "↩ العودة إلى فروع المعمل" : "↩ Back to lab branches";
+    requestAnimationFrame(magResize);
+  }
+}
+function showComingSoon(branch){
+  const names = {
+    mechanics:["الميكانيكا","Mechanics"], magnetism:["المغناطيسية","Magnetism"],
+    optics:["البصريات","Optics"], waves:["الموجات والصوت","Waves & Sound"],
+    thermal:["الحرارة","Thermal Physics"], fluids:["الموائع","Fluids"],
+    modern:["الفيزياء الحديثة","Modern Physics"], nuclear:["الفيزياء النووية","Nuclear Physics"],
+    astronomy:["الفلك","Astronomy"]
+  };
+  const name = names[branch] || ["هذا الفرع","This branch"];
+  alert(shellLanguage === "ar" ? `قسم ${name[0]} قيد التجهيز، وسيُضاف في المراحل القادمة.` : `${name[1]} is being prepared and will be added in a later stage.`);
+}
+function returnToBranches(){
+  if(typeof mechStop==="function")mechStop();
+  document.getElementById("electricityWorkspace").style.display = "none";
+  document.getElementById("mechanicsWorkspace").style.display = "none";
+  document.getElementById("magnetismWorkspace").style.display = "none";
+  magPause();
+  document.getElementById("homeScreen").style.display = "block";
+  document.getElementById("homeScreen").setAttribute("aria-hidden","false");
+}
+document.getElementById("backHomeBtn").addEventListener("click",returnToBranches);
+document.getElementById("backMechanicsBtn").addEventListener("click",returnToBranches);
+document.getElementById("backMagnetismBtn").addEventListener("click",returnToBranches);
+document.getElementById("languageBtn").addEventListener("click",()=>{
+  shellLanguage = shellLanguage === "ar" ? "en" : "ar";
+  const english = shellLanguage === "en";
+  document.documentElement.lang = shellLanguage;
+  document.documentElement.dir = english ? "ltr" : "rtl";
+  document.getElementById("languageBtn").textContent = english ? "العربية" : "English";
+  document.getElementById("shellBrand").textContent = english ? "⚛️ Virtual Physics Lab" : "⚛️ المعمل الافتراضي للفيزياء";
+  document.getElementById("homeTitle").textContent = english ? "Explore physics in one virtual lab" : "اكتشف فروع الفيزياء داخل معمل واحد";
+  document.getElementById("homeDescription").textContent = english ? "Choose a field to explore. The existing electricity lab is preserved, and other fields will be added gradually." : "اختر الفرع الذي تريد التجربة فيه. معمل الكهرباء الحالي محفوظ كما هو، وستُضاف بقية الفروع تدريجيًا.";
+  document.querySelectorAll("[data-ar][data-en]").forEach(el=>{el.textContent=el.dataset[shellLanguage];});
+  document.getElementById("workspaceTitle").textContent = english ? "⚡ Electricity Lab" : "⚡ معمل الكهرباء";
+  document.getElementById("backHomeBtn").textContent = english ? "↩ Back to lab branches" : "↩ العودة إلى فروع المعمل";
+  document.getElementById("mechanicsTitle").textContent = english ? "⚙️ Mechanics Lab" : "⚙️ معمل الميكانيكا";
+  document.getElementById("backMechanicsBtn").textContent = english ? "↩ Back to lab branches" : "↩ العودة إلى فروع المعمل";
+  updateMechanicsLanguage();
+});
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  const light = !document.body.classList.contains("light-mode");
+  document.body.classList.toggle("light-mode",light);
+  try{localStorage.setItem("theme",light?"light":"dark");}catch(error){}
+  document.getElementById("themeBtn").textContent = light
+    ? (shellLanguage==="ar" ? "🌙 الوضع الداكن" : "🌙 Dark mode")
+    : (shellLanguage==="ar" ? "☀️ الوضع الفاتح" : "☀️ Light mode");
+});
+(function initShellTheme(){
+  let saved="dark";
+  try{saved=localStorage.getItem("theme")||"dark";}catch(error){}
+  document.body.classList.toggle("light-mode",saved==="light");
+  document.getElementById("themeBtn").textContent = saved==="light" ? "🌙 الوضع الداكن" : "☀️ الوضع الفاتح";
+})();
+
+
+
+/* ===== محرك معمل الميكانيكا متعدد التجارب ===== */
+const mechCanvas=document.getElementById("mechCanvas");
+const mechCtx=mechCanvas.getContext("2d");
+const mechControls=document.getElementById("mechControls");
+const mechMetricsBox=document.getElementById("mechMetrics");
+const mechStatus=document.getElementById("mechStatus");
+const mechTopicList=document.getElementById("mechTopicList");
+let mechTopic="linear", mechRunning=false, mechRAF=0, mechLast=0, mechTime=0, mechState={}, mechParams={}, mechHistory=[];
+const mechDefaults={
+ uniform:{title:"الحركة المنتظمة",caption:"جسم يتحرك بسرعة متجهة ثابتة؛ غيّر السرعة الابتدائية وشاهد الإزاحة مع الزمن.",theory:"في الحركة المنتظمة على خط مستقيم تكون السرعة المتجهة ثابتة والعجلة تساوي صفرًا. الإزاحة تساوي السرعة المتجهة مضروبة في الزمن، وقد تكون سالبة إذا كان الاتجاه عكس الاتجاه الموجب.",formula:"a = 0   |   v = ثابت   |   x = x₀ + vt",controls:[["speed","السرعة المتجهة","m/s",-30,30,.5,5]],metrics:["السرعة المتجهة","العجلة","الإزاحة","المسافة المقطوعة"]},
+ linear:{title:"الحركة بعجلة منتظمة",caption:"شاهد الجسم يتحرك على مسار أفقي تحت تأثير القوة والاحتكاك.",theory:"تبدأ الحركة بسرعة ابتدائية تختارها. تُحسب محصلة القوة مع مراعاة اتجاه الاحتكاك، ثم تتغير السرعة والإزاحة مع الزمن. يمكن أن تكون السرعة والإزاحة موجبتين أو سالبتين حسب الاتجاه المختار.",formula:"ΣF = ma   |   v = u + at   |   x = x₀ + ut + ½at²",controls:[["mass","الكتلة","kg",1,100,.5,2],["initialVelocity","السرعة الابتدائية","m/s",-30,30,.5,0],["force","القوة المؤثرة (يمين +)","N",-200,200,1,18],["friction","قوة الاحتكاك","N",0,100,1,4]],metrics:["القوة المحصلة","العجلة","السرعة اللحظية","الإزاحة"]},
+ freefall:{title:"السقوط الحر والقذف الرأسي",caption:"أطلق جسمًا رأسيًا لأعلى أو اتركه يسقط، وتابع ارتفاعه وسرعته حتى يصل إلى الأرض.",theory:"نهمل مقاومة الهواء. نعتبر الاتجاه لأعلى موجبًا، لذلك عجلة الجاذبية = −g. يمكن بدء التجربة من ارتفاع ابتدائي وبسرعة رأسية موجبة أو سالبة.",formula:"v = u − gt   |   y = h + ut − ½gt²   |   v² = u² − 2g(y−h)",controls:[["height","الارتفاع الابتدائي","m",1,100,1,20],["speed","السرعة الرأسية الابتدائية","m/s",-20,30,1,0],["g","عجلة الجاذبية","m/s²",1,15,.1,9.8]],metrics:["الارتفاع اللحظي","السرعة الرأسية","زمن الوصول للأرض","أقصى ارتفاع"]},
+ incline:{title:"الحركة على مستوى مائل",caption:"غيّر زاوية الميل والكتلة ومعامل الاحتكاك لملاحظة انزلاق الجسم.",theory:"وزن الجسم يتحلل إلى مركبة موازية للمستوى mg sinθ ومركبة عمودية mg cosθ. قوة الاحتكاك الحركي تساوي μN وتعاند الحركة.",formula:"a = g(sinθ − μ cosθ)   |   N = mg cosθ",controls:[["mass","الكتلة","kg",1,20,.5,5],["angle","زاوية الميل","°",0,60,1,30],["mu","معامل الاحتكاك","",0,1,.01,.2]],metrics:["القوة الموازية","القوة العمودية","العجلة","السرعة"]},
+ pulley:{title:"نظام أتود والبكرات",caption:"كتلتان معلقتان متصلتان بخيط خفيف يمر على بكرة مثالية.",theory:"في نظام أتود المثالي تكون العجلة ناتجة عن فرق الوزنين، والشد متساوٍ في طرفي الخيط. النموذج يفترض بكرة وخيطًا مثاليين.",formula:"a = (m₂ − m₁)g / (m₁ + m₂)   |   T = m₁(g + a)",controls:[["m1","الكتلة الأولى","kg",.5,20,.5,3],["m2","الكتلة الثانية","kg",.5,20,.5,5],["g","عجلة الجاذبية","m/s²",1,15,.1,9.8]],metrics:["العجلة","قوة الشد","السرعة","الإزاحة"]},
+ projectile:{title:"حركة المقذوفات",caption:"اقذف جسمًا بسرعة ابتدائية وزاوية مختلفة وشاهد مساره ومداه.",theory:"نهمل مقاومة الهواء. الحركة الأفقية بسرعة ثابتة، والرأسية بعجلة الجاذبية لأسفل. المدى لأرض على نفس مستوى الإطلاق.",formula:"T = 2u sinθ/g   |   H = u²sin²θ/2g   |   R = u²sin2θ/g",controls:[["speed","سرعة القذف","m/s",2,40,1,20],["angle","زاوية القذف","°",5,85,1,45],["g","عجلة الجاذبية","m/s²",1,15,.1,9.8]],metrics:["زمن الطيران","أقصى ارتفاع","المدى الأفقي","السرعة الابتدائية"]},
+ collision:{title:"التصادم والزخم",caption:"غيّر كتلتي الجسمين وسرعتيهما ونوع التصادم، ثم شغّل التصادم.",theory:"الزخم كمية متجهة p=mv. في نظام معزول يحفظ الزخم الكلي. التصادم المرن يحفظ الطاقة الحركية أيضًا، أما غير المرن تمامًا فيتحرك الجسمان معًا بعد التصادم.",formula:"m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂",controls:[["m1","كتلة الجسم الأول","kg",1,15,.5,2],["u1","سرعة الجسم الأول","m/s",-15,15,.5,6],["m2","كتلة الجسم الثاني","kg",1,15,.5,3],["u2","سرعة الجسم الثاني","m/s",-15,15,.5,-2],["elastic","نوع التصادم","",0,1,1,1,"select"]],metrics:["الزخم قبل التصادم","الزخم بعد التصادم","سرعة الأول بعده","سرعة الثاني بعده"]},
+ circular:{title:"الحركة الدائرية",caption:"تحكم في نصف قطر المسار والسرعة والكتلة وشاهد متجهات الحركة.",theory:"يتغير اتجاه السرعة باستمرار في الحركة الدائرية المنتظمة، لذلك توجد عجلة مركزية نحو المركز وقوة محصلة مركزية.",formula:"aᶜ = v²/r   |   Fᶜ = mv²/r   |   ω = v/r",controls:[["mass","الكتلة","kg",.5,20,.5,2],["speed","السرعة","m/s",1,30,.5,8],["radius","نصف القطر","m",.5,10,.5,3]],metrics:["العجلة المركزية","القوة المركزية","السرعة الزاوية","الزمن الدوري"]},
+ energy:{title:"الشغل والطاقة",caption:"ارفع الجسم أو غيّر القوة والمسافة لمتابعة الشغل والطاقة.",theory:"الشغل يساوي حاصل ضرب القوة في الإزاحة في اتجاهها. طاقة الوضع الثقالية mgh وطاقة الحركة ½mv². عند إهمال الفقد تتحول الطاقة بين الصورتين.",formula:"W = F s cosθ   |   K = ½mv²   |   U = mgh",controls:[["mass","الكتلة","kg",.5,20,.5,2],["height","الارتفاع","m",0,20,.5,5],["speed","السرعة","m/s",0,30,.5,6],["force","القوة","N",0,100,1,20],["distance","الإزاحة","m",0,20,.5,4]],metrics:["الشغل","طاقة الحركة","طاقة الوضع","الطاقة الميكانيكية"]},
+ newton:{title:"قوانين نيوتن والاتزان",caption:"أضف قوتين متعاكستين أو غيّر زاوية القوة لتشاهد المحصلة.",theory:"القانون الأول: يبقى الجسم على حالته ما لم تؤثر محصلة قوة. القانون الثاني ΣF=ma. القانون الثالث: لكل فعل رد فعل مساوٍ له في المقدار ومضاد في الاتجاه ويؤثر في جسم آخر.",formula:"ΣFₓ = F₁ cosθ₁ + F₂ cosθ₂   |   a = ΣF/m",controls:[["mass","الكتلة","kg",1,20,.5,4],["f1","القوة الأولى","N",0,100,1,30],["angle1","زاوية القوة الأولى","°",0,360,1,0],["f2","القوة الثانية","N",0,100,1,20],["angle2","زاوية القوة الثانية","°",0,360,1,180]],metrics:["المحصلة الأفقية","المحصلة الرأسية","مقدار المحصلة","العجلة"]},
+ rotation:{title:"الحركة الدورانية",caption:"غيّر القوة وذراع العزم والكتلة لرؤية دوران قرص حول محور ثابت.",theory:"عزم القوة هو مقياس قدرتها على إحداث دوران. في هذا النموذج قرص منتظم حول محوره، وعزم القصور الذاتي I=½mr². نهمل الاحتكاك عند المحور.",formula:"τ = Fr sinθ   |   I = ½mr²   |   α = τ/I",controls:[["mass","كتلة القرص","kg",1,20,.5,4],["radius","نصف القطر","m",.2,5,.1,1],["force","القوة المماسية","N",0,100,1,12],["angle","زاوية القوة","°",0,90,1,90]],metrics:["عزم القوة","عزم القصور","العجلة الزاوية","السرعة الزاوية"]},
+ spring:{title:"الحركة الاهتزازية",caption:"غيّر الكتلة وثابت النابض والسعة لمشاهدة الاهتزاز التوافقي البسيط.",theory:"في نابض مثالي تكون قوة الإرجاع متناسبة مع الإزاحة وعكس اتجاهها. التردد الزاوي يعتمد على ثابت النابض والكتلة، مع إهمال مقاومة الوسط.",formula:"ω = √(k/m)   |   T = 2π√(m/k)   |   x = A cos(ωt)",controls:[["mass","الكتلة","kg",.2,10,.1,1],["stiffness","ثابت النابض","N/m",1,100,1,25],["amplitude","السعة","m",.05,1,.05,.4]],metrics:["التردد الزاوي","الزمن الدوري","الإزاحة اللحظية","السرعة العظمى"]},
+ gravity:{title:"الجاذبية والمدارات",caption:"استكشف قوة التجاذب وسرعة جسم في مدار دائري حول كوكب.",theory:"كل جسمين ماديين يتجاذبان بقوة تتناسب طرديًا مع حاصل ضرب كتلتيهما وعكسيًا مع مربع المسافة بين مركزيهما. المدار الدائري يتطلب قوة جاذبية مركزية.",formula:"F = Gm₁m₂/r²   |   v = √(GM/r)   |   T = 2π√(r³/GM)",controls:[["m1","كتلة الجسم الأول","kg",1,100,1,10],["m2","كتلة الجسم الثاني","kg",1,100,1,20],["radius","المسافة بين المركزين","m",1,100,1,10]],metrics:["قوة التجاذب","مجال الجاذبية","السرعة المدارية","الزمن الدوري"]}}
+;
+function mechFmt(n,unit=""){return (Number.isFinite(n)?n:0).toFixed(2).replace(/\.?0+$/,"")+ (unit?" "+unit:"");}
+function mechReadParams(){
+ const cfg=mechDefaults[mechTopic], p={};
+ cfg.controls.forEach(c=>{const el=document.getElementById("mp_"+c[0]);p[c[0]]=c[7]==="select"?Number(el.value):Number(el.value);});
+ return p;
+}
+function mechBuildControls(){
+ const cfg=mechDefaults[mechTopic];mechControls.innerHTML="";
+ cfg.controls.forEach(c=>{
+  const wrap=document.createElement("div");wrap.className="mech-control";
+  const label=document.createElement("label");label.htmlFor="mp_"+c[0];
+  const name=document.createElement("span");name.textContent=c[1];
+  const value=document.createElement("strong");value.id="mpv_"+c[0];value.textContent=c[7]==="select"?"مرن":c[6]+" "+c[2];
+  label.append(name,value);wrap.append(label);
+  let input;
+  if(c[7]==="select"){
+   input=document.createElement("select");input.id="mp_"+c[0];
+   [["1","مرن"],["0","غير مرن تمامًا"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;input.append(o);});
+  }else{
+   input=document.createElement("input");input.type="range";input.id="mp_"+c[0];input.min=c[3];input.max=c[4];input.step=c[5];input.value=c[6];
+  }
+  input.addEventListener("input",()=>{const val=Number(input.value);value.textContent=c[7]==="select"?(val?"مرن":"غير مرن تمامًا"):mechFmt(val,c[2]);mechStop();mechParams=mechReadParams();mechTime=0;mechHistory=[];if(mechTopic==="linear")mechResetLinearState();else if(mechTopic==="uniform")mechState={v:mechParams.speed||0,x:0,distance:0,a:0};else mechState={};mechCalculate(false);mechDraw();mechDrawGraphs();});
+  wrap.append(input);mechControls.append(wrap);
+ });
+ mechParams=mechReadParams();if(mechTopic==="linear")mechResetLinearState();mechCalculate(false);mechDraw();mechDrawGraphs();
+}
+function mechMetrics(items){
+ mechMetricsBox.innerHTML="";
+ items.forEach(([label,value,unit])=>{const card=document.createElement("div");card.className="mech-metric";const s=document.createElement("small");s.textContent=label;const b=document.createElement("strong");b.textContent=mechFmt(value,unit);card.append(s,b);mechMetricsBox.append(card);});
+}
+
+function mechDrawGraph(canvasId,key,color,unit){
+ const canvas=document.getElementById(canvasId);if(!canvas)return;
+ const ctx=canvas.getContext("2d"),w=canvas.clientWidth||canvas.parentElement.clientWidth||300,h=125,dpr=window.devicePixelRatio||1;
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const light=document.body.classList.contains("light-mode"),grid=light?"#dce4ef":"#26364a",ink=light?"#526176":"#aab7c9";
+ ctx.strokeStyle=grid;ctx.lineWidth=1;for(let i=1;i<5;i++){let y=i*h/5;ctx.beginPath();ctx.moveTo(28,y);ctx.lineTo(w-8,y);ctx.stroke();}
+ ctx.fillStyle=ink;ctx.font="10px Arial";ctx.fillText("0",8,h-8);ctx.fillText("t (s)",w-32,h-7);
+ if(mechHistory.length<2)return;
+ const vals=mechHistory.map(v=>v[key]),min=Math.min(0,...vals),max=Math.max(0,...vals),span=max-min||1;
+ const tmax=Math.max(1,mechHistory[mechHistory.length-1].t);
+ ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();
+ mechHistory.forEach((v,i)=>{const x=28+(w-38)*(v.t/tmax),y=8+(h-20)*(1-(v[key]-min)/span);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
+ ctx.fillStyle=ink;ctx.fillText(unit,w-35,12);
+}
+function mechDrawGraphs(){
+ if(!["linear","uniform"].includes(mechTopic)){document.getElementById("mechGraphs").style.display="none";document.getElementById("motionDetails").style.display="none";return;}
+ document.getElementById("mechGraphs").style.display="grid";document.getElementById("motionDetails").style.display="block";
+ mechDrawGraph("positionGraph","x","#eac46e","m");mechDrawGraph("velocityGraph","v","#4cdda1","m/s");mechDrawGraph("speedGraph","speed","#69b9ff","m/s");mechDrawGraph("accelerationGraph","a","#d58cff","m/s²");
+ const extra=document.getElementById("motionExtraMetrics");extra.innerHTML="";
+ [["الزمن المنقضي",mechTime,"s"],["المسافة المقطوعة",mechState.distance||0,"m"],["السرعة المتجهة",mechState.v||0,"m/s"],["اتجاه الحركة",(mechState.v||0)>0.001?"يمين":(mechState.v||0)<-0.001?"يسار":"سكون",""]].forEach(([label,value,unit])=>{const card=document.createElement("div");card.className="mech-metric";const a=document.createElement("small");a.textContent=label;const b=document.createElement("strong");b.textContent=typeof value==="number"?mechFmt(value,unit):value;card.append(a,b);extra.append(card);});
+}
+function mechResetLinearState(){
+ if(mechTopic!=="linear")return;
+ mechTime=0;mechHistory=[{t:0,x:0,v:mechParams.initialVelocity||0,speed:Math.abs(mechParams.initialVelocity||0),a:0}];
+ mechState={x:0,v:mechParams.initialVelocity||0,distance:0,a:0,net:0};
+}
+
+function mechCalculate(reset=true){
+ const p=mechReadParams(),g=9.8;mechParams=p;
+ if(reset){mechTime=0;mechState={};}
+ let vals=[],status="";
+ switch(mechTopic){
+ case "uniform":{const v=p.speed,x=v*mechTime;vals=[["السرعة المتجهة",v,"m/s"],["العجلة",0,"m/s²"],["الإزاحة",x,"m"],["المسافة المقطوعة",Math.abs(x),"m"]];mechState={v,x,distance:Math.abs(x),a:0};status="السرعة ثابتة والعجلة تساوي صفرًا في نموذج الحركة المنتظمة.";break;}
+ case "freefall":{const u=p.speed,g=p.g,h=p.height,disc=Math.sqrt(u*u+2*g*h),flight=(u+disc)/g,t=Math.min(mechTime,flight),y=Math.max(0,h+u*t-.5*g*t*t),v=u-g*t,maxH=h+(u>0?u*u/(2*g):0);vals=[["الارتفاع اللحظي",y,"m"],["السرعة الرأسية",v,"m/s"],["زمن الوصول للأرض",flight,"s"],["أقصى ارتفاع",maxH,"m"]];mechState={y,v,flight,maxH,t};status=u>0?"الجسم يصعد أولًا ثم يهبط تحت تأثير الجاذبية.":u<0?"الجسم يبدأ في الهبوط بسرعة ابتدائية لأسفل.":"الجسم يسقط من السكون تحت تأثير الجاذبية.";break;}
+ case "linear":{
+  const oldV=mechState.v??p.initialVelocity,moving=Math.abs(oldV)>1e-5,staticHold=!moving&&Math.abs(p.force)<=p.friction;
+  const direction=moving?Math.sign(oldV):Math.sign(p.force);
+  const frictionForce=staticHold?p.force:(direction===0?0:p.friction*direction);
+  const net=p.force-frictionForce,a=net/p.mass;
+  const v=oldV,x=mechState.x||0,distance=mechState.distance||0;
+  vals=[["القوة المحصلة",net,"N"],["العجلة",a,"m/s²"],["السرعة اللحظية",v,"m/s"],["الإزاحة",x,"m"]];
+  mechState={...mechState,a,net,v,x,distance};
+  status=staticHold?"الاحتكاك السكوني يمنع الجسم من بدء الحركة.":(v>0?"الجسم يتحرك إلى اليمين.":v<0?"الجسم يتحرك إلى اليسار.":"الجسم يبدأ من السكون.");
+  break;
+ }
+ case "incline":{const th=p.angle*Math.PI/180,N=p.mass*g*Math.cos(th),parallel=p.mass*g*Math.sin(th),fr=p.mu*N,a=g*(Math.sin(th)-p.mu*Math.cos(th));const actual=Math.max(0,a);vals=[["القوة الموازية",parallel,"N"],["القوة العمودية",N,"N"],["العجلة",a,"m/s²"],["السرعة",actual*mechTime,"m/s"]];mechState={a:actual,v:actual*mechTime,s:.5*actual*mechTime**2};status=a>0?"مركبة الوزن الموازية أكبر من الاحتكاك؛ الجسم ينزلق لأسفل.":"الاحتكاك يمنع الانزلاق في هذا النموذج.";break;}
+ case "pulley":{const a=(p.m2-p.m1)*p.g/(p.m1+p.m2),T=p.m1*(p.g+a),v=Math.abs(a)*mechTime,s=.5*Math.abs(a)*mechTime**2;vals=[["العجلة",a,"m/s²"],["قوة الشد",T,"N"],["السرعة",v,"m/s"],["الإزاحة",s,"m"]];mechState={a,v,s};status="النموذج يفترض خيطًا غير قابل للتمدد وبكرة عديمة الكتلة والاحتكاك.";break;}
+ case "projectile":{const th=p.angle*Math.PI/180,ux=p.speed*Math.cos(th),uy=p.speed*Math.sin(th),T=2*uy/p.g,H=uy*uy/(2*p.g),R=ux*T;vals=[["زمن الطيران",T,"s"],["أقصى ارتفاع",H,"m"],["المدى الأفقي",R,"m"],["السرعة الابتدائية",p.speed,"m/s"]];mechState={ux,uy,T,H,R};status="تم إهمال مقاومة الهواء، ومستوى السقوط يساوي مستوى الإطلاق.";break;}
+ case "collision":{const e=p.elastic,den=p.m1+p.m2;let v1,v2;if(e){v1=((p.m1-p.m2)*p.u1+2*p.m2*p.u2)/den;v2=((p.m2-p.m1)*p.u2+2*p.m1*p.u1)/den;}else{v1=v2=(p.m1*p.u1+p.m2*p.u2)/den;}const before=p.m1*p.u1+p.m2*p.u2,after=p.m1*v1+p.m2*v2;vals=[["الزخم قبل التصادم",before,"kg·m/s"],["الزخم بعد التصادم",after,"kg·m/s"],["سرعة الأول بعده",v1,"m/s"],["سرعة الثاني بعده",v2,"m/s"]];mechState={v1,v2,before,after};status=e?"تصادم مرن مثالي: الزخم والطاقة الحركية محفوظان.":"تصادم غير مرن تمامًا: يتحرك الجسمان بسرعة مشتركة بعد التصادم.";break;}
+ case "circular":{const ac=p.speed*p.speed/p.radius,F=p.mass*ac,w=p.speed/p.radius,T=2*Math.PI/w;vals=[["العجلة المركزية",ac,"m/s²"],["القوة المركزية",F,"N"],["السرعة الزاوية",w,"rad/s"],["الزمن الدوري",T,"s"]];mechState={ac,F,w,T};status="اتجاه العجلة والقوة المركزية دائمًا نحو مركز الدائرة.";break;}
+ case "energy":{const W=p.force*p.distance,K=.5*p.mass*p.speed*p.speed,U=p.mass*g*p.height;vals=[["الشغل",W,"J"],["طاقة الحركة",K,"J"],["طاقة الوضع",U,"J"],["الطاقة الميكانيكية",K+U,"J"]];mechState={W,K,U,total:K+U};status="الطاقة الميكانيكية هنا مجموع طاقة الحركة وطاقة الوضع الثقالية.";break;}
+ case "newton":{const r=p=>p*Math.PI/180,fx=p.f1*Math.cos(r(p.angle1))+p.f2*Math.cos(r(p.angle2)),fy=p.f1*Math.sin(r(p.angle1))+p.f2*Math.sin(r(p.angle2)),F=Math.hypot(fx,fy);vals=[["المحصلة الأفقية",fx,"N"],["المحصلة الرأسية",fy,"N"],["مقدار المحصلة",F,"N"],["العجلة",F/p.mass,"m/s²"]];mechState={fx,fy,F,a:F/p.mass};status=F<.01?"الجسم في اتزان انتقالي؛ محصلة القوى تساوي صفرًا.":"المحصلة غير صفرية، لذلك يكتسب الجسم عجلة في اتجاهها.";break;}
+ case "rotation":{const tau=p.force*p.radius*Math.sin(p.angle*Math.PI/180),I=.5*p.mass*p.radius*p.radius,alpha=tau/I,omega=alpha*mechTime;vals=[["عزم القوة",tau,"N·m"],["عزم القصور",I,"kg·m²"],["العجلة الزاوية",alpha,"rad/s²"],["السرعة الزاوية",omega,"rad/s"]];mechState={tau,I,alpha,omega};status="قرص منتظم يدور حول محور ثابت، مع إهمال عزم الاحتكاك.";break;}
+ case "spring":{const omega=Math.sqrt(p.stiffness/p.mass),T=2*Math.PI/omega,x=p.amplitude*Math.cos(omega*mechTime),vmax=omega*p.amplitude;vals=[["التردد الزاوي",omega,"rad/s"],["الزمن الدوري",T,"s"],["الإزاحة اللحظية",x,"m"],["السرعة العظمى",vmax,"m/s"]];mechState={omega,T,x,vmax};status="الحركة توافقية بسيطة مثالية؛ الطاقة تتبادل بين طاقة حركة وطاقة وضع مرونية.";break;}
+ case "gravity":{const G=6.674e-11,F=G*p.m1*p.m2/(p.radius*p.radius),g=G*p.m1/(p.radius*p.radius),v=Math.sqrt(G*p.m1/p.radius),T=2*Math.PI*Math.sqrt(Math.pow(p.radius,3)/(G*p.m1));vals=[["قوة التجاذب",F,"N"],["مجال الجاذبية",g,"N/kg"],["السرعة المدارية",v,"m/s"],["الزمن الدوري",T,"s"]];mechState={F,g,v,T};status="استخدمت قيمة ثابت الجذب العام G = 6.674×10⁻¹¹ بوحدات النظام الدولي، والمدار دائري مثالي.";break;}
+ }
+ mechMetrics(vals);mechStatus.textContent=status;mechDrawGraphs();
+}
+function mechResizeCanvas(){const r=mechCanvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;mechCanvas.width=Math.max(1,Math.round(r.width*dpr));mechCanvas.height=Math.max(1,Math.round(r.height*dpr));mechCtx.setTransform(dpr,0,0,dpr,0,0);mechDraw();}
+function mechDraw(){
+ const ctx=mechCtx,w=mechCanvas.clientWidth,h=mechCanvas.clientHeight;if(!w||!h)return;
+ ctx.clearRect(0,0,w,h);ctx.save();
+ ctx.strokeStyle=document.body.classList.contains("light-mode")?"#e0e7f0":"#233247";ctx.lineWidth=1;
+ for(let x=0;x<w;x+=25){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+ for(let y=0;y<h;y+=25){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+ const gold="#eac46e",green="#4cdda1",blue="#69b9ff",ink=document.body.classList.contains("light-mode")?"#34445a":"#e8edf5";
+ const line=(x1,y1,x2,y2,color=ink,width=3)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();};
+ const txt=(t,x,y,color=ink,size=13)=>{ctx.fillStyle=color;ctx.font=`${size}px Arial`;ctx.fillText(t,x,y);};
+ const block=(x,y,ww=45,hh=35)=>{ctx.fillStyle=gold;ctx.strokeStyle="#fff0bd";ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x-ww/2,y-hh/2,ww,hh,6);ctx.fill();ctx.stroke();};
+ if(mechTopic==="uniform"){const y=h*.72,scale=Math.min(14,(w-150)/Math.max(12,Math.abs(mechState.x||0)+5)),x=Math.max(55,Math.min(w-55,w*.5+(mechState.x||0)*scale));line(25,y+25,w-25,y+25,"#8293aa",6);line(w*.5,y-28,w*.5,y+34,"#64748b",1);block(x,y);txt("v = "+mechFmt(mechState.v||0,"m/s"),25,30,green);txt("x = "+mechFmt(mechState.x||0,"m"),25,50);txt("سرعة ثابتة",25,y+55);}
+ else if(mechTopic==="linear"){const y=h*.72,scale=Math.min(14,(w-150)/Math.max(12,Math.abs(mechState.x||0)+5)),x=Math.max(55,Math.min(w-55,w*.5+(mechState.x||0)*scale));line(25,y+25,w-25,y+25,"#8293aa",6);line(w*.5,y-28,w*.5,y+34,"#64748b",1);block(x,y);const dir=Math.sign(mechParams.force||mechState.v||1);line(x,y-42,x+dir*55,y-42,green,4);txt("F",x+dir*60,y-37,green,15);txt("x = "+mechFmt(mechState.x||0,"m"),25,25);txt("v = "+mechFmt(mechState.v||0,"m/s"),25,44,green);txt("مسار الحركة",25,y+55);}
+ else if(mechTopic==="incline"){const a=mechParams.angle*Math.PI/180,x0=w*.18,y0=h*.78,L=Math.min(w*.62,h*.55/Math.max(.2,Math.sin(a)||.2)),x1=x0+L*Math.cos(a),y1=y0-L*Math.sin(a);line(x0,y0,x1,y1,"#8293aa",7);const bx=x0+(x1-x0)*.58,by=y0+(y1-y0)*.58-18;ctx.save();ctx.translate(bx,by);ctx.rotate(-a);block(0,0,48,34);ctx.restore();line(bx,by,bx+55*Math.cos(a+Math.PI/2),by+55*Math.sin(a+Math.PI/2),green,3);txt("mg sinθ",bx+8,by+62,green);txt("θ",x0+35,y0-10,gold,17);}
+ else if(mechTopic==="pulley"){const cx=w/2,cy=h*.3,r=31;ctx.strokeStyle=gold;ctx.lineWidth=6;ctx.beginPath();ctx.arc(cx,cy,r,Math.PI,0);ctx.stroke();line(cx-r,cy,cx-r,h*.67,gold,3);line(cx+r,cy,cx+r,h*.67,gold,3);block(cx-r,h*.67,44,40);block(cx+r,h*.67,44,40);txt("m₁",cx-r-9,h*.67+5);txt("m₂",cx+r-9,h*.67+5);txt("بكرة مثالية",cx-35,cy-48);}
+ else if(mechTopic==="freefall"){const ground=h*.82,top=35,usable=ground-top,scale=usable/Math.max(1,mechParams.height+Math.max(0,mechParams.speed*mechParams.speed/(2*mechParams.g))),yy=ground-(mechState.y||0)*scale;line(20,ground,w-20,ground,"#8293aa",5);ctx.fillStyle=gold;ctx.beginPath();ctx.arc(w*.5,Math.max(top,Math.min(ground-9,yy)),9,0,Math.PI*2);ctx.fill();txt("h = "+mechFmt(mechState.y||0,"m"),w*.5+18,Math.max(top+10,yy),green);txt("g ↓",w*.5+25,ground-28,ink);}
+ else if(mechTopic==="projectile"){const {ux=0,uy=0}=mechState,scale=Math.min(w/Math.max(12,(mechState.R||10)*1.3),h/Math.max(8,(mechState.H||5)*1.8)),x0=35,y0=h-35;line(x0,y0,w-15,y0,"#8293aa",3);ctx.strokeStyle=green;ctx.lineWidth=3;ctx.beginPath();for(let t=0;t<=(mechState.T||0);t+=Math.max(.03,(mechState.T||1)/100)){const x=x0+ux*t*scale,y=y0-(uy*t-.5*mechParams.g*t*t)*scale;if(t===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();const t=Math.min(mechTime,mechState.T||0),x=x0+ux*t*scale,y=y0-(uy*t-.5*mechParams.g*t*t)*scale;ctx.fillStyle=gold;ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.fill();txt("مسار المقذوف",20,22,ink);}
+ else if(mechTopic==="collision"){const mid=w/2,offset=Math.min(90,mechTime*45);line(20,h*.75,w-20,h*.75,"#8293aa",3);block(mid-75-offset,h*.75,48,38);block(mid+75+offset,h*.75,48,38);txt("m₁",mid-85-offset,h*.75-30);txt("m₂",mid+65+offset,h*.75-30);txt(mechParams.elastic?"تصادم مرن":"تصادم غير مرن",mid-45,35,gold);}
+ else if(mechTopic==="circular"){const cx=w/2,cy=h/2,r=Math.min(w,h)*.29,a=mechTime*1.5,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);ctx.strokeStyle="#8293aa";ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.fillStyle=gold;ctx.beginPath();ctx.arc(x,y,11,0,Math.PI*2);ctx.fill();line(x,y,cx,cy,green,3);txt("F المركزية",cx+5,cy-12,green);ctx.fillStyle=blue;ctx.beginPath();ctx.arc(cx,cy,5,0,Math.PI*2);ctx.fill();}
+ else if(mechTopic==="energy"){const ground=h*.8,bottom=ground-12,hh=Math.min(h*.55,mechParams.height*18);line(20,ground,w-20,ground,"#8293aa",5);block(w*.48,bottom-hh);line(w*.48+35,bottom-hh,w*.48+35,bottom,gold,2);txt("h = "+mechFmt(mechParams.height,"m"),w*.48+45,bottom-hh/2,gold);txt("طاقة وضع",w*.48-30,bottom-hh-30,green);}
+ else if(mechTopic==="newton"){const cx=w/2,cy=h/2;block(cx,cy,65,50);const drawVec=(angle,mag,color,label)=>{const a=angle*Math.PI/180,L=mag*1.3,x=cx+Math.cos(a)*L,y=cy-Math.sin(a)*L;line(cx,cy,x,y,color,4);ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();txt(label,x+5,y-5,color);};drawVec(mechParams.angle1,mechParams.f1,green,"F₁");drawVec(mechParams.angle2,mechParams.f2,blue,"F₂");}
+ else if(mechTopic==="rotation"){const cx=w/2,cy=h/2,r=Math.min(w,h)*.23,a=Math.min(mechTime*1.2,Math.PI*5);ctx.strokeStyle=gold;ctx.lineWidth=7;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.fillStyle=blue;ctx.beginPath();ctx.arc(cx,cy,7,0,Math.PI*2);ctx.fill();line(cx,cy,cx+r*Math.cos(a),cy+r*Math.sin(a),green,4);txt("τ",cx+r+12,cy,gold,18);}
+ else if(mechTopic==="spring"){const cy=h/2,x0=35,x1=w-55,mid=x0+(x1-x0)*.48,displacement=(mechState.x||0)*100;line(15,cy+28,w-15,cy+28,"#8293aa",3);line(x0,cy-35,x0,cy+35,gold,4);const end=mid+displacement;ctx.strokeStyle=green;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x0,cy);for(let i=1;i<=24;i++){const xx=x0+(end-x0)*i/24,yy=cy+(i%2? -1:1)*10;ctx.lineTo(xx,yy);}ctx.lineTo(end,cy);ctx.stroke();block(end+25,cy,48,38);txt("x = "+mechFmt(mechState.x||0,"m"),end-20,cy-35,gold);}
+ else if(mechTopic==="gravity"){const cx=w/2,cy=h/2,r=Math.min(w,h)*.29;ctx.fillStyle="#3e75a7";ctx.beginPath();ctx.arc(cx,cy,34,0,Math.PI*2);ctx.fill();ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();const a=mechTime*.7,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);ctx.fillStyle=green;ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.fill();line(x,y,cx,cy,green,2);txt("مدار دائري",cx+42,cy-r-12,gold);}
+ ctx.restore();
+}
+function mechSetTopic(topic){
+ if(!mechDefaults[topic])return;
+ mechStop();mechTopic=topic;mechTime=0;mechState={};mechHistory=[];
+ document.querySelectorAll(".mech-topic").forEach(b=>b.classList.toggle("active",b.dataset.topic===topic));
+ const c=mechDefaults[topic];document.getElementById("mechExperimentName").textContent=c.title;document.getElementById("mechStageCaption").textContent=c.caption;document.getElementById("mechTheoryText").textContent=c.theory;document.getElementById("mechFormula").textContent=c.formula;
+ mechBuildControls();if(mechTopic==="uniform")mechHistory=[{t:0,x:0,v:mechParams.speed||0,speed:Math.abs(mechParams.speed||0),a:0}];document.getElementById("mechRunState").textContent="جاهز للتجربة";mechDrawGraphs();
+}
+function mechStop(){mechRunning=false;if(mechRAF)cancelAnimationFrame(mechRAF);mechRAF=0;mechLast=0;}
+function mechFrameTick(ts){
+ if(!mechRunning)return;if(!mechLast)mechLast=ts;const dt=Math.min((ts-mechLast)/1000,.04);mechLast=ts;mechTime+=dt;
+ if(mechTopic==="uniform"){const p=mechReadParams();mechState={v:p.speed,x:p.speed*mechTime,distance:Math.abs(p.speed*mechTime),a:0};if(mechHistory.length===0||mechTime-mechHistory[mechHistory.length-1].t>=.08)mechHistory.push({t:mechTime,x:mechState.x,v:mechState.v,speed:Math.abs(mechState.v),a:0});}
+ if(mechTopic==="linear"){
+  const p=mechReadParams(),v=mechState.v||0,staticHold=Math.abs(v)<1e-5&&Math.abs(p.force)<=p.friction,dir=Math.abs(v)>1e-5?Math.sign(v):Math.sign(p.force);
+  const friction=staticHold?p.force:(dir===0?0:p.friction*dir),net=p.force-friction,a=net/p.mass;
+  if(staticHold){mechState.v=0;mechState.a=0;mechState.net=0;}
+  else{mechState.a=a;mechState.net=net;mechState.v=v+a*dt;if(v*mechState.v<0&&Math.abs(p.force)<=p.friction){mechState.v=0;mechState.a=0;mechState.net=0;}}
+  const dx=mechState.v*dt;mechState.x=(mechState.x||0)+dx;mechState.distance=(mechState.distance||0)+Math.abs(dx);
+  if(mechHistory.length===0||mechTime-mechHistory[mechHistory.length-1].t>=.08)mechHistory.push({t:mechTime,x:mechState.x,v:mechState.v,speed:Math.abs(mechState.v),a:mechState.a||0});
+  if(mechHistory.length>500)mechHistory.shift();
+ }
+ mechCalculate(false);mechDraw();
+ if(mechTopic==="projectile"&&mechTime>mechState.T){mechStop();document.getElementById("mechRunState").textContent="انتهت التجربة";return;}
+ if(mechTopic==="freefall"&&mechTime>mechState.flight){mechStop();document.getElementById("mechRunState").textContent="وصل الجسم إلى الأرض";return;}
+ if(mechTopic==="uniform"&&mechTime>30){mechStop();document.getElementById("mechRunState").textContent="انتهت مدة العرض (30 ثانية)";return;}
+ if(mechTopic==="linear"&&mechTime>30){mechStop();document.getElementById("mechRunState").textContent="انتهت مدة العرض (30 ثانية)";return;}
+ if(mechTopic==="incline"&&mechTime>10){mechStop();document.getElementById("mechRunState").textContent="انتهت التجربة";return;}
+ mechRAF=requestAnimationFrame(mechFrameTick);
+}
+document.getElementById("mechRun").addEventListener("click",()=>{if(mechRunning)return;mechRunning=true;mechLast=0;document.getElementById("mechRunState").textContent="التجربة تعمل";mechRAF=requestAnimationFrame(mechFrameTick);});
+document.getElementById("mechPause").addEventListener("click",()=>{mechStop();document.getElementById("mechRunState").textContent="متوقفة مؤقتًا";});
+document.getElementById("mechReset").addEventListener("click",()=>{mechStop();mechTime=0;mechParams=mechReadParams();mechHistory=[];if(mechTopic==="linear")mechResetLinearState();else if(mechTopic==="uniform"){mechState={v:mechParams.speed||0,x:0,distance:0,a:0};mechHistory=[{t:0,x:0,v:mechState.v,speed:Math.abs(mechState.v),a:0}];}else mechState={};mechCalculate(false);mechDraw();mechDrawGraphs();document.getElementById("mechRunState").textContent="تمت إعادة الضبط";});
+mechTopicList.addEventListener("click",e=>{const b=e.target.closest("[data-topic]");if(b)mechSetTopic(b.dataset.topic);});
+window.addEventListener("resize",mechResizeCanvas);
+document.getElementById("backMechanicsBtn").addEventListener("click",()=>mechStop());
+function updateMechanicsLanguage(){
+ const en=shellLanguage==="en";
+ document.getElementById("mechMainTitle").textContent=en?"Interactive Mechanics Laboratory":"معمل الميكانيكا التفاعلي";
+ document.getElementById("mechIntro").textContent=en?"Choose an experiment, adjust the values and observe the simulation":"اختر التجربة، غيّر القيم، وشاهد الحركة والنتائج لحظيًا";
+ document.getElementById("mechExperimentsTitle").textContent=en?"Experiments":"التجارب";
+ document.getElementById("mechSettingsTitle").textContent=en?"Experiment settings":"إعدادات التجربة";
+ document.getElementById("mechTheoryTitle").textContent=en?"Physics concept":"الفكرة الفيزيائية";
+ document.getElementById("mechRun").textContent=en?"▶ Run":"▶ تشغيل";
+ document.getElementById("mechPause").textContent=en?"Ⅱ Pause":"Ⅱ إيقاف مؤقت";
+ document.getElementById("mechReset").textContent=en?"↻ Reset":"↻ إعادة ضبط";
+}
+mechSetTopic("linear");
+
 const lab=document.getElementById("lab");
 const wireLayer=document.getElementById("wireLayer");
 const toolsBox=document.getElementById("tools");
@@ -1065,6 +1886,269 @@ window.addEventListener("resize",()=>{
   });
   window.addEventListener("pageshow", applySavedTheme);
 })();
+</script>
+
+
+<script>
+/* ===== التجارب الكمية لمعمل المغناطيسية ===== */
+const magCanvas=document.getElementById("magCanvas");
+const magCtx=magCanvas.getContext("2d");
+const MU0=4*Math.PI*1e-7;
+let magMode="circular",magTimer=null,magPhase=0;
+const magDefaults={
+ circular:{N:20,I:2,r:0.10},
+ wire:{I:5,d:0.02},
+ flux:{phi:2,A:20},
+ solenoid:{N:500,I:2,L:0.25}
+};
+let magValues={...magDefaults.circular};
+const magSpecs={
+ circular:{
+  title:"كثافة الفيض عند مركز ملف دائري",
+  explain:"ضع ملفًا دائريًا يمر به تيار. غيّر عدد اللفات أو شدة التيار أو نصف قطر الملف، ثم لاحظ كيف تتغير كثافة الفيض عند مركزه. زيادة عدد اللفات أو التيار تزيد المجال، بينما زيادة نصف القطر تقلله.",
+  note:"المجال المحسوب عند مركز ملف دائري عدد لفاته N ونصف قطره r، ويمر به تيار I."
+ },
+ wire:{
+  title:"كثافة الفيض حول سلك مستقيم طويل",
+  explain:"يمر تيار في سلك مستقيم طويل، ويُحسب المجال المغناطيسي عند نقطة تبعد مسافة d عن السلك. غيّر التيار أو المسافة ولاحظ أثرهما في قيمة المجال.",
+  note:"المجال يتناسب طرديًا مع شدة التيار وعكسيًا مع البعد عن السلك."
+ },
+ flux:{
+  title:"كثافة الفيض من الفيض والمساحة",
+  explain:"تخيّل سطحًا مساحته A يخترقه فيض مغناطيسي Φ عموديًا عليه. غيّر الفيض أو مساحة السطح وشاهد كيف تتغير كثافة الفيض B.",
+  note:"هذه التجربة تطبق العلاقة B = Φ/A عندما يكون المجال عموديًا على السطح."
+ },
+ solenoid:{
+  title:"كثافة الفيض داخل ملف لولبي",
+  explain:"مرّر تيارًا في ملف لولبي. غيّر عدد اللفات أو طول الملف أو شدة التيار، ثم لاحظ كثافة الفيض داخل الملف. زيادة عدد اللفات أو التيار تزيد المجال، وزيادة طول الملف تقلله عند ثبات باقي القيم.",
+  note:"الحساب يفترض ملفًا طويلًا تقريبًا وقلبًا هوائيًا، كما في العلاقة الموجودة بملاحظاتك."
+ }
+};
+function magControl(id,label,min,max,step,value,unit,digits=2){
+ return `<div class="mag-control"><label for="mag-${id}"><span>${label}</span><output id="mag-${id}-out">${Number(value).toFixed(digits)} ${unit}</output></label><input id="mag-${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}" oninput="magSet('${id}',this.value,'${unit}',${digits})"></div>`;
+}
+function magBuildControls(){
+ const v=magValues;let s="";
+ if(magMode==="circular")s=magControl("N","عدد اللفات N",1,200,1,v.N,"لفة",0)+magControl("I","شدة التيار I",0.1,10,0.1,v.I,"A",1)+magControl("r","نصف القطر r",0.02,0.5,0.01,v.r,"m",2);
+ if(magMode==="wire")s=magControl("I","شدة التيار I",0.1,50,0.1,v.I,"A",1)+magControl("d","البعد عن السلك d",0.005,0.2,0.005,v.d,"m",3);
+ if(magMode==="flux")s=magControl("phi","الفيض المغناطيسي Φ",0.1,100,0.1,v.phi,"mWb",1)+magControl("A","المساحة A",1,200,1,v.A,"cm²",0);
+ if(magMode==="solenoid")s=magControl("N","عدد اللفات N",10,2000,10,v.N,"لفة",0)+magControl("I","شدة التيار I",0.1,10,0.1,v.I,"A",1)+magControl("L","طول الملف L",0.05,2,0.01,v.L,"m",2);
+ document.getElementById("magControls").innerHTML=s;
+}
+function magSet(key,value,unit,digits){magValues[key]=+value;document.getElementById("mag-"+key+"-out").textContent=Number(value).toFixed(digits)+" "+unit;magDraw()}
+function magResult(){
+ const v=magValues;
+ if(magMode==="circular")return {B:MU0*v.N*v.I/(2*v.r),formula:"B = μ₀ N I / 2r",sub:`B = (4π × 10⁻⁷ × ${v.N} × ${v.I.toFixed(1)}) / (2 × ${v.r.toFixed(2)})`};
+ if(magMode==="wire")return {B:MU0*v.I/(2*Math.PI*v.d),formula:"B = μ₀ I / 2πd",sub:`B = (4π × 10⁻⁷ × ${v.I.toFixed(1)}) / (2π × ${v.d.toFixed(3)})`};
+ if(magMode==="flux"){const phi=v.phi*1e-3,A=v.A*1e-4;return {B:phi/A,formula:"B = Φ / A",sub:`B = (${v.phi.toFixed(1)} × 10⁻³) / (${v.A} × 10⁻⁴)`};}
+ return {B:MU0*v.N*v.I/v.L,formula:"B = μ₀ N I / L = μ₀ n I",sub:`B = (4π × 10⁻⁷ × ${v.N} × ${v.I.toFixed(1)}) / ${v.L.toFixed(2)}`};
+}
+function magFmt(x){if(!Number.isFinite(x))return "—";if(x===0)return "0";return x.toExponential(4)}
+function magChoose(mode){
+ magPause();magMode=mode;magValues={...magDefaults[mode]};
+ document.querySelectorAll(".mag-tab").forEach(b=>b.classList.toggle("active",b.dataset.mag===mode));
+ const spec=magSpecs[mode];document.getElementById("magStageTitle").textContent=spec.title;
+ document.getElementById("magExplain").textContent=spec.explain;
+ document.getElementById("magNote").textContent=spec.note;
+ document.getElementById("magStageState").textContent="جاهز";
+ magBuildControls();magDraw();
+}
+function magResize(){const r=magCanvas.getBoundingClientRect(),d=Math.max(1,window.devicePixelRatio||1);magCanvas.width=Math.round(r.width*d);magCanvas.height=Math.round(r.height*d);magCtx.setTransform(d,0,0,d,0,0);magDraw()}
+function magLine(x1,y1,x2,y2,color="#eac46e",width=1.5){magCtx.beginPath();magCtx.moveTo(x1,y1);magCtx.lineTo(x2,y2);magCtx.strokeStyle=color;magCtx.lineWidth=width;magCtx.stroke()}
+function magArrow(x,y,a,color="#eac46e"){magCtx.save();magCtx.translate(x,y);magCtx.rotate(a);magCtx.beginPath();magCtx.moveTo(-6,-4);magCtx.lineTo(0,0);magCtx.lineTo(-6,4);magCtx.strokeStyle=color;magCtx.lineWidth=2;magCtx.stroke();magCtx.restore()}
+function magText(t,x,y,color="#e8edf5",size=14){magCtx.fillStyle=color;magCtx.font=`${size}px Arial`;magCtx.textAlign="center";magCtx.fillText(t,x,y)}
+function magDraw(){
+ if(!magCanvas.width)return;
+ const w=magCanvas.clientWidth,h=magCanvas.clientHeight,cx=w/2,cy=h/2,v=magValues;
+ magCtx.clearRect(0,0,w,h);magCtx.fillStyle="#0a1422";magCtx.fillRect(0,0,w,h);
+ for(let x=20;x<w;x+=30)magLine(x,0,x,h,"rgba(120,150,180,.08)",1);
+ for(let y=20;y<h;y+=30)magLine(0,y,w,y,"rgba(120,150,180,.08)",1);
+ if(magMode==="circular"){
+  const rad=Math.min(105,w*.24),loops=Math.max(8,Math.min(24,v.N));
+  magCtx.strokeStyle="#d9b56a";magCtx.lineWidth=3;magCtx.beginPath();magCtx.arc(cx,cy,rad,0,Math.PI*2);magCtx.stroke();
+  for(let i=0;i<loops;i++){const a=2*Math.PI*i/loops,x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a);magCtx.beginPath();magCtx.arc(x,y,3,0,Math.PI*2);magCtx.fillStyle="#e9c36d";magCtx.fill()}
+  for(let r=18;r<Math.min(w,h)*.42;r+=22){magCtx.beginPath();magCtx.arc(cx,cy,r,0,Math.PI*2);magCtx.strokeStyle="rgba(234,196,110,.30)";magCtx.stroke()}
+  magText("مركز الملف",cx,cy-12,"#eac46e",13);magText("N = "+v.N+" لفة",cx,cy+rad+28);
+  magText("I = "+v.I.toFixed(1)+" A",cx,cy+rad+48,"#b9c7d8",12);
+ }else if(magMode==="wire"){
+  const r=Math.min(75,w*.17);
+  for(let i=0;i<7;i++){const rr=r+i*24;magCtx.beginPath();magCtx.arc(cx,cy,rr,0,Math.PI*2);magCtx.strokeStyle=`rgba(234,196,110,${.75-i*.07})`;magCtx.lineWidth=1.5;magCtx.stroke();magArrow(cx+rr,cy,Math.PI/2)}
+  magCtx.beginPath();magCtx.arc(cx,cy,14,0,Math.PI*2);magCtx.fillStyle="#e8edf5";magCtx.fill();
+  magText("•",cx,cy+6,"#d94d4d",25);magText("السلك",cx,cy+35);
+  magText("I = "+v.I.toFixed(1)+" A",cx,cy+r+185,"#eac46e",13);
+ }else if(magMode==="flux"){
+  const rw=Math.min(240,w*.58),rh=120,x=cx-rw/2,y=cy-rh/2;
+  magCtx.strokeStyle="#d9b56a";magCtx.lineWidth=3;magCtx.strokeRect(x,y,rw,rh);
+  for(let i=-3;i<=3;i++){const xx=cx+i*22;magLine(xx,cy-rh/2-70,xx,cy+rh/2+70,"rgba(234,196,110,.65)",1.5);magArrow(xx,cy-rh/2-25,Math.PI/2)}
+  magText("سطح مساحته A",cx,cy+rh/2+100,"#eac46e",14);
+  magText("فيض مغناطيسي Φ",cx,cy-8,"#edf2fa",14);
+ }else{
+  const len=Math.min(330,w*.72),left=cx-len/2;
+  for(let i=0;i<18;i++){const x=left+i*len/17;magCtx.beginPath();magCtx.ellipse(x,cy,7,62,0,0,Math.PI*2);magCtx.strokeStyle="#d9b56a";magCtx.lineWidth=2;magCtx.stroke()}
+  magCtx.fillStyle="rgba(145,165,190,.23)";magCtx.fillRect(left,cy-10,len,20);
+  for(let y=-3;y<=3;y++){magLine(left+8,cy+y*8,left+len-8,cy+y*8,"rgba(234,196,110,.8)",1.2);magArrow(left+len*.75,cy+y*8,0)}
+  magText("N",left-17,cy+5,"#e77979",17);magText("S",left+len+17,cy+5,"#79afe7",17);
+  magText("طول الملف L = "+v.L.toFixed(2)+" m",cx,cy+105,"#eac46e",13);
+ }
+ magUpdateReadings();
+}
+function magUpdateReadings(){
+ const v=magValues,res=magResult(),B=res.B;
+ let items=[];
+ if(magMode==="circular")items=[["كثافة الفيض B",magFmt(B)+" T"],["عدد اللفات N",v.N+" لفة"],["نصف القطر r",v.r.toFixed(2)+" m"]];
+ if(magMode==="wire")items=[["كثافة الفيض B",magFmt(B)+" T"],["شدة التيار I",v.I.toFixed(1)+" A"],["البعد d",v.d.toFixed(3)+" m"]];
+ if(magMode==="flux")items=[["كثافة الفيض B",B.toFixed(4)+" T"],["الفيض Φ",v.phi.toFixed(1)+" mWb"],["المساحة A",v.A+" cm²"]];
+ if(magMode==="solenoid")items=[["كثافة الفيض B",magFmt(B)+" T"],["كثافة اللفات n",Math.round(v.N/v.L)+" لفة/m"],["طول الملف L",v.L.toFixed(2)+" m"]];
+ document.getElementById("magReadings").innerHTML=items.map(a=>`<div class="mag-reading"><small>${a[0]}</small><strong>${a[1]}</strong></div>`).join("");
+ document.getElementById("magFormula").textContent=res.formula;
+ document.getElementById("magCalculation").textContent=res.sub+" = "+magFmt(B)+" T";
+}
+function magRun(){magPause();document.getElementById("magStageState").textContent="المحاكاة تعمل";magTimer=setInterval(()=>{magPhase+=.08;magDraw()},60)}
+function magPause(){if(magTimer){clearInterval(magTimer);magTimer=null}const el=document.getElementById("magStageState");if(el)el.textContent="متوقف مؤقتًا"}
+function magReset(){magPause();magValues={...magDefaults[magMode]};magBuildControls();magDraw();document.getElementById("magStageState").textContent="تمت إعادة الضبط"}
+document.querySelectorAll(".mag-tab").forEach(b=>b.addEventListener("click",()=>magChoose(b.dataset.mag)));
+document.getElementById("magRun").addEventListener("click",magRun);
+document.getElementById("magPause").addEventListener("click",magPause);
+document.getElementById("magReset").addEventListener("click",magReset);
+window.addEventListener("resize",()=>{if(document.getElementById("magnetismWorkspace").style.display!=="none")magResize()});
+magBuildControls();
+
+/* ===== أدوات المنضدة ثلاثية الأبعاد والتفاعل بالسحب ===== */
+(function initMagBench(){
+ const viewport=document.getElementById("magBenchViewport");
+ const scene=document.getElementById("magBenchScene");
+ const placed=document.getElementById("magPlacedItems");
+ const status=document.getElementById("magBenchStatus");
+ const hint=document.getElementById("magBenchHint");
+ if(!viewport||!scene||!placed)return;
+ const names={supply:"مصدر تيار",coil:"ملف دائري",solenoid:"ملف لولبي",wire:"سلك مستقيم",magnet:"مغناطيس",compass:"بوصلة",ammeter:"أميتر",tesla:"مقياس تسلا",rheostat:"مقاومة متغيرة",switch:"مفتاح"};
+ const icons={supply:"🔋",coil:"🌀",solenoid:"〰️",wire:"〽️",magnet:"🧲",compass:"🧭",ammeter:"Ⓐ",tesla:"⊙",rheostat:"🎚️",switch:"⏻"};
+ let items=[],rotX=53,rotZ=-8,dragging=false,lastX=0,lastY=0;
+ function updateScene(){scene.style.transform=`rotateX(${rotX}deg) rotateZ(${rotZ}deg) scale(${(viewport.classList.contains("is-2d") ? 0.9 : 0.88)})`;}
+ function add(type,x=.5,y=.5){
+  const id=Date.now()+Math.random();
+  items.push({id,type,x,y});
+  render();
+ }
+ function render(){
+  placed.innerHTML="";
+  items.forEach((it)=>{
+   const el=document.createElement("div");el.className="mag-placed-chip";el.style.left=(it.x*100)+"%";el.style.top=(it.y*100)+"%";el.innerHTML=`${icons[it.type]} ${names[it.type]} <button type="button" aria-label="حذف">×</button>`;
+   el.querySelector("button").addEventListener("click",()=>{items=items.filter(x=>x.id!==it.id);render()});
+   el.addEventListener("pointerdown",e=>{if(e.target.tagName==="BUTTON")return;e.stopPropagation();el.setPointerCapture(e.pointerId);const rect=viewport.getBoundingClientRect();const move=ev=>{it.x=Math.max(.04,Math.min(.94,(ev.clientX-rect.left)/rect.width));it.y=Math.max(.08,Math.min(.88,(ev.clientY-rect.top)/rect.height));el.style.left=it.x*100+"%";el.style.top=it.y*100+"%"};const end=()=>{el.removeEventListener("pointermove",move);el.removeEventListener("pointerup",end)};el.addEventListener("pointermove",move);el.addEventListener("pointerup",end)});
+   placed.appendChild(el);
+  });
+  status.textContent=items.length?`على المنضدة ${items.length} أداة — الأدوات للترتيب البصري`:"لا توجد أدوات مضافة بعد";
+  hint.style.display=items.length?"none":"block";
+ }
+ document.querySelectorAll(".mag-equipment-item").forEach(btn=>{
+  btn.addEventListener("click",()=>{add(btn.dataset.equip,.25+Math.random()*.5,.25+Math.random()*.5);const n=names[btn.dataset.equip];hint.textContent=`تمت إضافة ${n}. يمكنك تحريكها أو حذفها من علامة ×.`;});
+  btn.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",btn.dataset.equip);e.dataTransfer.effectAllowed="copy"});
+ });
+ viewport.addEventListener("dragover",e=>{e.preventDefault();viewport.classList.add("drag-over")});
+ viewport.addEventListener("dragleave",()=>viewport.classList.remove("drag-over"));
+ viewport.addEventListener("drop",e=>{e.preventDefault();viewport.classList.remove("drag-over");const type=e.dataTransfer.getData("text/plain");if(!names[type])return;const r=viewport.getBoundingClientRect();add(type,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)});
+ document.getElementById("magClearBench").addEventListener("click",()=>{items=[];render()});
+ document.getElementById("magView3d").addEventListener("click",()=>{viewport.classList.remove("is-2d");document.getElementById("magView3d").classList.add("active");document.getElementById("magView2d").classList.remove("active");updateScene()});
+ document.getElementById("magView2d").addEventListener("click",()=>{viewport.classList.add("is-2d");document.getElementById("magView2d").classList.add("active");document.getElementById("magView3d").classList.remove("active");updateScene()});
+ viewport.addEventListener("pointerdown",e=>{if(e.target.closest(".mag-placed-chip"))return;dragging=true;lastX=e.clientX;lastY=e.clientY;viewport.setPointerCapture(e.pointerId)});
+ viewport.addEventListener("pointermove",e=>{if(!dragging)return;rotZ+=(e.clientX-lastX)*.45;rotX=Math.max(15,Math.min(78,rotX-(e.clientY-lastY)*.35));lastX=e.clientX;lastY=e.clientY;updateScene()});
+ viewport.addEventListener("pointerup",()=>dragging=false);
+ viewport.addEventListener("pointercancel",()=>dragging=false);
+ const oldDraw=window.magDraw;
+ if(typeof oldDraw==="function"){
+  window.magDraw=function(){oldDraw();const res=magResult();document.getElementById("mag3dMeterValue").textContent=(res.B*1000).toPrecision(3)+" mT";document.getElementById("mag3dSupplyValue").textContent=(magValues.I??0).toFixed(1)+" A";};
+ }
+ render();updateScene();
+})();
+
+
+/* ===== نظام الدخول والإرشاد الواضح ===== */
+(function(){
+ const launcher=document.getElementById("magLauncher");
+ const layout=document.getElementById("magMainLayout");
+ const toolbar=document.getElementById("magWorkspaceToolbar");
+ const guide=document.getElementById("magGuidePanel");
+ const quick=document.getElementById("magQuickStart");
+ if(!launcher||!layout)return;
+ const guides={
+  circular:{title:"المجال عند مركز ملف دائري",objective:"اكتشف كيف يؤثر عدد اللفات وشدة التيار ونصف قطر الملف في كثافة الفيض عند المركز.",steps:[
+   ["افهم الهدف","هنشوف المجال المغناطيسي عند مركز ملف دائري يمر به تيار. قيمة المجال هتظهر في الرسم والقراءات."],
+   ["اختار الأدوات","من خزانة الأجهزة اضغط على «ملف دائري» و«مصدر تيار» و«مقياس تسلا» لإضافتها للمنضدة. الأداة تُضاف بالضغط أو بالسحب."],
+   ["اضبط القيم","انزل إلى «إعدادات التجربة». غيّر عدد اللفات N أو التيار I أو نصف القطر r. غيّر قيمة واحدة فقط كل مرة."],
+   ["شغّل المحاكاة","اضغط زر «تشغيل» تحت إعدادات التجربة. راقب الرسم وقيمة كثافة الفيض B في بطاقات القراءات."],
+   ["استنتج بنفسك","زِد التيار مع تثبيت باقي القيم، ثم شغّل مرة أخرى وقارن B. بعد ذلك جرّب تغيير نصف القطر."]
+  ]},
+  wire:{title:"المجال حول سلك مستقيم طويل",objective:"لاحظ اعتماد المجال المغناطيسي حول السلك على شدة التيار والبعد عن السلك.",steps:[
+   ["افهم الهدف","هندرس المجال المغناطيسي الدائري حول سلك مستقيم يمر به تيار."],
+   ["اختار الأدوات","أضف سلكًا مستقيمًا ومصدر تيار وبوصلة أو مقياس تسلا من خزانة الأجهزة."],
+   ["اضبط المتغيرات","من إعدادات التجربة غيّر شدة التيار I أو البعد d عن السلك. ابدأ بتغيير قيمة واحدة."],
+   ["شغّل وراقب","اضغط «تشغيل»، ثم لاحظ شكل خطوط المجال وقيمة B في القراءات."],
+   ["اختبر النتيجة","ضاعف التيار وقارن القراءة، ثم زِد المسافة وقارن مرة أخرى."]
+  ]},
+  flux:{title:"كثافة الفيض المغناطيسي",objective:"افهم العلاقة بين الفيض المغناطيسي ومساحة السطح عندما يكون المجال عموديًا عليه.",steps:[
+   ["افهم الهدف","في هذه التجربة هنحسب كثافة الفيض B من الفيض Φ ومساحة السطح A."],
+   ["تعرّف على الحالة","النموذج يفترض أن المجال عمودي على السطح؛ لذلك لا تحتاج لتوصيل أجهزة على المنضدة."],
+   ["أدخل القيم","في إعدادات التجربة غيّر الفيض Φ والمساحة A. تأكد من الوحدات المعروضة بجوار كل قيمة."],
+   ["اقرأ النتيجة","اضغط «تشغيل» لمشاهدة قيمة B بوحدة التسلا."],
+   ["قارن","ثبّت الفيض وزِد المساحة، ثم ثبّت المساحة وزِد الفيض ولاحظ الفرق."]
+  ]},
+  solenoid:{title:"المجال داخل ملف لولبي",objective:"استكشف تأثير عدد اللفات وطول الملف وشدة التيار في المجال داخل الملف اللولبي.",steps:[
+   ["افهم الهدف","هنلاحظ المجال المغناطيسي داخل ملف لولبي طويل تقريبًا."],
+   ["اختار الأدوات","أضف ملفًا لولبيًا ومصدر تيار ومقياس تسلا من خزانة الأجهزة."],
+   ["اضبط المتغيرات","غيّر عدد اللفات N أو طول الملف L أو شدة التيار I من لوحة إعدادات التجربة."],
+   ["شغّل وراقب","اضغط «تشغيل» وتابع خطوط المجال والقراءة B."],
+   ["استنتج","غيّر متغيرًا واحدًا كل مرة، وسجّل هل زادت كثافة الفيض أم قلت."]
+  ]}
+ };
+ let guideMode=false,step=0,current="circular";
+ const $=id=>document.getElementById(id);
+ function setModeLabel(){ $("magWorkspaceModeLabel").textContent=guideMode?"وضع التجارب الموجهة":"المعمل المفتوح"; }
+ function openWorkspace(guided){
+  guideMode=guided;launcher.style.display="none";layout.style.display="grid";toolbar.style.display="flex";
+  guide.style.display=guided?"block":"none";quick.style.display=guided?"none":"block";
+  $("magHelpToggle").style.display="inline-block";
+  current="circular";step=0;magChoose(current);setModeLabel();
+  if(guided)renderGuide();
+  setTimeout(()=>{if(typeof magResize==="function")magResize()},80);
+ }
+ function renderGuide(){
+  const g=guides[current];if(!g)return;
+  const s=g.steps[step],pct=((step+1)/g.steps.length)*100;
+  $("magGuideTitle").textContent=g.title;$("magGuideObjective").textContent=g.objective;
+  $("magGuideStepCount").textContent=`الخطوة ${step+1} من ${g.steps.length}`;
+  $("magGuideProgress").style.width=pct+"%";$("magGuideNumber").textContent=String(step+1).padStart(2,"0");
+  $("magGuideStepTitle").textContent=s[0];$("magGuideStepText").textContent=s[1];
+  $("magGuidePrev").disabled=step===0;
+  $("magGuideNext").textContent=step===g.steps.length-1?"إعادة الخطوات من البداية":"الخطوة التالية";
+  document.querySelectorAll(".mag-tab").forEach(b=>b.classList.toggle("active",b.dataset.mag===current));
+ }
+ $("magGuidedEntry").addEventListener("click",()=>openWorkspace(true));
+ $("magOpenEntry").addEventListener("click",()=>openWorkspace(false));
+ $("magBackToStart").addEventListener("click",()=>{
+  if(typeof magPause==="function")magPause();
+  layout.style.display="none";toolbar.style.display="none";guide.style.display="none";quick.style.display="none";launcher.style.display="block";
+ });
+ $("magGuideNext").addEventListener("click",()=>{const g=guides[current];step=step<g.steps.length-1?step+1:0;renderGuide()});
+ $("magGuidePrev").addEventListener("click",()=>{if(step>0)step--;renderGuide()});
+ $("magGuideFinish").addEventListener("click",()=>{guide.style.display="none";guideMode=false;quick.style.display="block";setModeLabel()});
+ $("magHelpToggle").addEventListener("click",()=>{
+  if(guideMode){guide.style.display=guide.style.display==="none"?"block":"none";if(guide.style.display==="block")renderGuide();}
+  else quick.style.display=quick.style.display==="none"?"block":"none";
+ });
+ $("magQuickStartHide").addEventListener("click",()=>quick.style.display="none");
+ // The experiment buttons must work in BOTH guided and open modes.
+ document.querySelectorAll(".mag-tab").forEach(btn=>btn.addEventListener("click",()=>{
+  current=btn.dataset.mag;magChoose(current);
+  document.querySelectorAll(".mag-tab").forEach(b=>b.classList.toggle("active",b===btn));
+  if(guideMode){step=0;renderGuide();}
+ }));
+ // Keep the guide synchronized if the student changes experiment by another UI control.
+ window.addEventListener("magnetism:experiment-changed",e=>{
+  if(!e.detail||!guides[e.detail])return;current=e.detail;step=0;if(guideMode)renderGuide();
+ });
+})();
+
 </script>
 
 </body>
