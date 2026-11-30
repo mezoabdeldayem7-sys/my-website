@@ -1,59 +1,145 @@
-// ===============================
-// 🌙 نظام الوضع الليلي والفاتح
-// ===============================
 
-function toggleTheme() {
+// ==========================================
+// نظام المظهر الموحد لجميع صفحات الموقع
+// Nova Tec
+// ==========================================
 
-    document.body.classList.toggle("light-mode");
+(function () {
+    "use strict";
 
-    const isLight =
-        document.body.classList.contains("light-mode");
+    // استرجاع المظهر المحفوظ
+    const savedTheme = localStorage.getItem("theme") || "dark";
 
-    localStorage.setItem(
-        "theme",
-        isLight ? "light" : "dark"
-    );
+    // تطبيق المظهر
+    function applyTheme(theme) {
+        const isLight = theme === "light";
 
-    updateThemeButton();
-}
+        document.body.classList.toggle("light-mode", isLight);
 
+        localStorage.setItem("theme", isLight ? "light" : "dark");
 
-// ===============================
-// 🔘 تحديث زر الإضاءة
-// ===============================
-
-function updateThemeButton() {
-
-    const button =
-        document.querySelector(".theme-button");
-
-    if (!button) return;
-
-    if (
-        document.body.classList.contains("light-mode")
-    ) {
-
-        button.textContent = "🌙";
-
-    } else {
-
-        button.textContent = "☀️";
-
+        updateThemeButton();
     }
-}
 
+    // تغيير المظهر
+    window.toggleTheme = function () {
+        const isLight = document.body.classList.contains("light-mode");
 
-// ===============================
-// 💾 استرجاع الوضع المحفوظ
-// ===============================
+        applyTheme(isLight ? "dark" : "light");
+    };
 
-const savedTheme =
-    localStorage.getItem("theme");
+    // تحديث شكل الزر
+    function updateThemeButton() {
+        const button = document.querySelector(".theme-button");
 
-if (savedTheme === "light") {
+        if (!button) return;
 
-    document.body.classList.add("light-mode");
+        const isLight = document.body.classList.contains("light-mode");
 
-}
+        button.textContent = isLight ? "🌙" : "☀️";
+        button.setAttribute(
+            "aria-label",
+            isLight ? "تفعيل الوضع الداكن" : "تفعيل الوضع الفاتح"
+        );
 
-updateThemeButton();
+        button.title = isLight ? "الوضع الداكن" : "الوضع الفاتح";
+    }
+
+    // إنشاء تصميم الزر الموحد
+    function addThemeButtonStyle() {
+        if (document.getElementById("unified-theme-style")) return;
+
+        const style = document.createElement("style");
+
+        style.id = "unified-theme-style";
+
+        style.textContent = `
+            .theme-button {
+                position: fixed !important;
+                bottom: 22px !important;
+                left: 22px !important;
+                right: auto !important;
+                top: auto !important;
+
+                width: 52px !important;
+                height: 52px !important;
+
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+
+                border: 1px solid #d4af37 !important;
+                border-radius: 50% !important;
+
+                background: #171717 !important;
+                color: #ffffff !important;
+
+                font-size: 24px !important;
+                cursor: pointer !important;
+
+                box-shadow: 0 5px 20px rgba(0,0,0,0.35) !important;
+
+                z-index: 99999 !important;
+
+                transition: 0.25s ease !important;
+            }
+
+            .theme-button:hover {
+                transform: translateY(-4px) scale(1.05) !important;
+                background: #d4af37 !important;
+                color: #111 !important;
+            }
+
+            body.light-mode .theme-button {
+                background: #ffffff !important;
+                color: #111111 !important;
+                border-color: #b58b18 !important;
+            }
+
+            @media (max-width: 600px) {
+                .theme-button {
+                    width: 46px !important;
+                    height: 46px !important;
+                    bottom: 16px !important;
+                    left: 16px !important;
+                    font-size: 21px !important;
+                }
+            }
+        `;
+
+        document.head.appendChild(style);
+    }
+
+    // تجهيز الزر
+    function setupThemeButton() {
+        addThemeButtonStyle();
+
+        let button = document.querySelector(".theme-button");
+
+        if (!button) {
+            button = document.createElement("button");
+            button.className = "theme-button";
+            button.type = "button";
+
+            document.body.appendChild(button);
+        }
+
+        // توحيد وظيفة الزر في جميع الصفحات
+        button.onclick = window.toggleTheme;
+
+        updateThemeButton();
+    }
+
+    // بدء النظام
+    function initializeTheme() {
+        applyTheme(savedTheme);
+        setupThemeButton();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initializeTheme);
+    } else {
+        initializeTheme();
+    }
+
+})();
