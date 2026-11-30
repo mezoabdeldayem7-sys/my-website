@@ -1,414 +1,502 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>الفيزياء ⚛️</title>
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #0b0b0b;
-            color: white;
-        }
-
-        /* ===== الشريط العلوي ===== */
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-
-            padding: 18px 8%;
-
-            background: #141414;
-
-            border-bottom: 1px solid #333;
-        }
-
-        header h2 {
-            margin: 0;
-            color: gold;
-        }
-
-        header a {
-            color: white;
-            text-decoration: none;
-
-            padding: 10px 18px;
-
-            border: 1px solid #444;
-            border-radius: 20px;
-
-            transition: 0.3s;
-        }
-
-        header a:hover {
-            color: black;
-            background: gold;
-        }
-
-        /* ===== الصفحة الرئيسية ===== */
-
-        .hero {
-            min-height: 70vh;
-
-            display: flex;
-            flex-direction: column;
-
-            justify-content: center;
-            align-items: center;
-
-            text-align: center;
-
-            padding: 30px 20px;
-
-            background:
-                radial-gradient(
-                    circle at center,
-                    #252000 0%,
-                    #0b0b0b 55%
-                );
-        }
-
-        .hero h1 {
-            font-size: 55px;
-            margin: 10px 0;
-        }
-
-        .hero h1 span {
-            color: gold;
-        }
-
-        .hero p {
-            color: #ccc;
-            font-size: 20px;
-            line-height: 1.8;
-        }
-
-        /* ===== الاختيارات ===== */
-
-        .choices {
-            padding: 70px 8%;
-            text-align: center;
-        }
-
-        .choices h2 {
-            font-size: 38px;
-        }
-
-        .choices h2 span {
-            color: gold;
-        }
-
-        .cards {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 25px;
-
-            margin-top: 40px;
-        }
-
-        .card {
-            width: 250px;
-
-            padding: 30px;
-
-            background: #181818;
-
-            border: 1px solid #333;
-
-            border-radius: 18px;
-
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: gold;
-        }
-
-        .icon {
-            font-size: 45px;
-        }
-
-        .card h3 {
-            color: gold;
-            font-size: 23px;
-        }
-
-        .card p {
-            color: #bbb;
-            line-height: 1.7;
-        }
-
-        .main-button {
-            padding: 12px 25px;
-
-            border: none;
-            border-radius: 25px;
-
-            background: gold;
-            color: black;
-
-            font-size: 16px;
-            font-weight: bold;
-
-            cursor: pointer;
-
-            transition: 0.3s;
-        }
-
-        .main-button:hover {
-            transform: scale(1.05);
-            background: white;
-        }
-
-        footer {
-            padding: 25px;
-
-            text-align: center;
-
-            background: #080808;
-
-            color: #888;
-        }
-
-        /* ===== الموبايل ===== */
-
-        @media (max-width: 700px) {
-
-            header {
-                padding: 15px 5%;
-            }
-
-            .hero h1 {
-                font-size: 38px;
-            }
-
-            .hero p {
-                font-size: 17px;
-            }
-
-            .card {
-                width: 90%;
-                max-width: 300px;
-            }
-
-        }
-body.light-mode {
-    background: #f5f5f5;
-    color: #111;
-}
-
-body.light-mode header {
-    background: white;
-    border-bottom-color: #ddd;
-}
-
-body.light-mode header a {
-    color: #111;
-    border-color: #ccc;
-}
-
-body.light-mode .hero {
-    background: #f5f5f5;
-}
-
-body.light-mode .hero p {
-    color: #555;
-}
-
-body.light-mode .card {
-    background: white;
-    border-color: #ddd;
-}
-
-body.light-mode .card p {
-    color: #555;
-}
-
-body.light-mode footer {
-    background: #eee;
-    color: #666;
-}
-
-    </style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="بوابتك لتعلم الفيزياء: الدروس والقوانين والتدريب والمعامل الافتراضية.">
+  <title>الفيزياء ⚛️ | منصة مذاكرة</title>
+
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #121722;
+      --surface-2: #171e2a;
+      --text: #f5f5f5;
+      --muted: #aab1bd;
+      --gold: #e8bd58;
+      --gold-2: #c99732;
+      --border: rgba(232, 189, 88, .19);
+      --shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Tahoma, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 80% 0%, rgba(185,139,39,.10), transparent 34%),
+        var(--bg);
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+
+    a { color: inherit; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 15px clamp(18px, 7vw, 110px);
+      background: rgba(13, 16, 23, .91);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--gold);
+      font-size: 21px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(232,189,88,.08);
+      font-size: 23px;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .home-link, .theme-control {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 9px 17px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      font: inherit;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .home-link:hover, .theme-control:hover {
+      color: #17130a;
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 440px;
+      display: grid;
+      place-items: center;
+      padding: 82px 22px 75px;
+      text-align: center;
+      isolation: isolate;
+    }
+
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(232,189,88,.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before { width: 430px; height: 430px; top: -235px; right: -110px; }
+    .hero::after { width: 300px; height: 300px; bottom: -210px; left: -55px; }
+
+    .hero-content { width: min(850px, 100%); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(232,189,88,.07);
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin: 22px 0 12px;
+      font-size: clamp(35px, 6vw, 62px);
+      line-height: 1.25;
+      letter-spacing: -.8px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      text-shadow: 0 0 35px rgba(232,189,88,.15);
+    }
+
+    .hero p {
+      max-width: 690px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(16px, 2.1vw, 19px);
+      line-height: 1.95;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .primary-link, .secondary-link {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 48px;
+      padding: 11px 23px;
+      border-radius: 13px;
+      text-decoration: none;
+      font-weight: 800;
+      transition: .2s ease;
+    }
+
+    .primary-link {
+      color: #17130a;
+      background: linear-gradient(135deg, #f3d47e, #d6a63f);
+      box-shadow: 0 8px 25px rgba(214,166,63,.17);
+    }
+
+    .secondary-link {
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.025);
+    }
+
+    .primary-link:hover, .secondary-link:hover { transform: translateY(-3px); }
+    .secondary-link:hover { border-color: var(--gold); color: var(--gold); }
+
+    .section {
+      width: min(1160px, 88%);
+      margin: 0 auto;
+      padding: 45px 0 75px;
+    }
+
+    .section-heading { margin-bottom: 28px; text-align: center; }
+
+    .section-heading .small-title {
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .section-heading h2 {
+      margin: 7px 0;
+      font-size: clamp(27px, 4vw, 38px);
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 290px;
+      padding: 25px 22px 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 20px;
+      background: linear-gradient(155deg, var(--surface-2), var(--surface));
+      box-shadow: var(--shadow);
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      top: -80px;
+      left: -65px;
+      border-radius: 50%;
+      background: rgba(232,189,88,.08);
+      transition: transform .3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(232,189,88,.55);
+    }
+
+    .card:hover::before { transform: scale(1.7); }
+
+    .card-icon {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      margin-bottom: 17px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: rgba(232,189,88,.08);
+      font-size: 29px;
+    }
+
+    .card h3 { margin: 0 0 8px; color: var(--gold); font-size: 22px; }
+    .card p { flex: 1; margin: 0 0 20px; color: var(--muted); line-height: 1.85; }
+
+    .card-link, .coming-soon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 43px;
+      padding: 9px 13px;
+      border: 1px solid var(--gold-2);
+      border-radius: 11px;
+      color: var(--gold);
+      background: transparent;
+      text-decoration: none;
+      font: inherit;
+      font-weight: 800;
+      transition: .2s ease;
+    }
+
+    .card-link:hover { color: #17130a; background: var(--gold); }
+    .coming-soon { border-color: rgba(255,255,255,.12); color: #9299a5; cursor: default; }
+
+    .lab-banner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 25px;
+      margin-top: 28px;
+      padding: 28px 30px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 10% 50%, rgba(232,189,88,.12), transparent 34%),
+        var(--surface);
+    }
+
+    .lab-banner h3 { margin: 0 0 6px; color: var(--gold); font-size: 24px; }
+    .lab-banner p { margin: 0; color: var(--muted); }
+    .lab-icon { font-size: 48px; }
+
+    .study-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-top: 24px;
+      padding: 17px 19px;
+      border-right: 3px solid var(--gold);
+      border-radius: 12px;
+      background: rgba(232,189,88,.055);
+      color: var(--muted);
+    }
+
+    .study-note strong { color: var(--text); }
+
+    footer {
+      padding: 24px 15px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      background: #07090d;
+      color: #858c98;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* الوضع الفاتح - متوافق مع theme.js */
+    body.light-mode {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-2: #ffffff;
+      --text: #17191e;
+      --muted: #606875;
+      --border: rgba(167,124,30,.24);
+      --shadow: 0 14px 35px rgba(25,30,40,.07);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body.light-mode .site-header {
+      background: rgba(255,255,255,.92);
+      border-bottom-color: #e3e4e7;
+    }
+
+    body.light-mode .home-link,
+    body.light-mode .theme-control,
+    body.light-mode .secondary-link {
+      color: #20232a;
+      border-color: #d7d9de;
+    }
+
+    body.light-mode .card { border-color: #e1e3e8; }
+    body.light-mode .lab-banner { border-color: #e4d5ae; }
+    body.light-mode footer { background: #e9ebef; color: #646b76; }
+    body.light-mode .study-note strong { color: #17191e; }
+
+    @media (max-width: 950px) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .site-header { padding: 12px 5%; }
+      .brand { font-size: 18px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .home-link, .theme-control { min-height: 39px; padding: 8px 12px; font-size: 14px; }
+      .hero { min-height: 400px; padding: 65px 18px; }
+      .section { width: 90%; padding: 35px 0 55px; }
+      .cards { grid-template-columns: 1fr; gap: 14px; }
+      .card { min-height: 255px; }
+      .lab-banner { grid-template-columns: 1fr; padding: 23px; }
+      .lab-banner .primary-link { width: 100%; }
+      .lab-icon { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 
-
 <body>
-
-
-    <!-- ===== الشريط العلوي ===== -->
-
-    <header>
-
-    <h2>⚛️ الفيزياء</h2>
-
-    <a href="index.html">
-        الرئيسية
+  <header class="site-header">
+    <a class="brand" href="physics.html" aria-label="صفحة الفيزياء">
+      <span class="brand-mark">⚛️</span>
+      <span>عالم الفيزياء</span>
     </a>
 
-    
-</header>
+    <div class="header-actions">
+      <a class="home-link" href="index.html">⌂ الرئيسية</a>
+    </div>
+  </header>
 
-
-    <!-- ===== المقدمة ===== -->
-
-    <section class="hero">
-
-        <h1>
-
-            أهلاً بيك في
-            <span>عالم الفيزياء</span> ⚛️
-
-        </h1>
-
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-content">
+        <span class="eyebrow">⚡ بوابتك إلى فهم الفيزياء</span>
+        <h1>اكتشف أسرار <span>عالم الفيزياء</span></h1>
         <p>
-
-            هنا هنبدأ رحلة الفيزياء مع بعض،
-            من الأساسيات لحد حل أصعب المسائل 🚀
-
+          من فهم الفكرة والقانون، إلى التدريب وحل المسائل؛
+          هنمشي معاك خطوة بخطوة عشان تتعلم الفيزياء بفهم وثقة.
         </p>
-
-    </section>
-
-
-    <!-- ===== الاختيارات ===== -->
-
-    <section class="choices">
-
-        <h2>
-
-            ماذا تريد أن
-            <span>تتعلم؟</span>
-
-        </h2>
-
-
-        <div class="cards">
-
-
-            <!-- الدروس -->
-
-            <div class="card">
-
-                <div class="icon">
-                    📚
-                </div>
-
-                <h3>
-                    الدروس
-                </h3>
-
-                <p>
-                    شرح الدروس بطريقة بسيطة ومنظمة.
-                </p>
-
-                <a href="lessons.html" class="main-button">
-    دخول الدروس
-</a>
-
-            </div>
-
-
-            <!-- القوانين -->
-
-            <div class="card">
-
-                <div class="icon">
-                    📐
-                </div>
-
-                <h3>
-                    القوانين
-                </h3>
-
-                <p>
-                    أهم قوانين الفيزياء بطريقة سهلة.
-                </p>
-
-                <a href="laws.html" class="main-button">
-    القوانين
-</a>
-            </div>
-
-
-            <!-- المسائل -->
-
-            <div class="card">
-
-                <div class="icon">
-                    📝
-                </div>
-
-                <h3>
-                    حل المسائل
-                </h3>
-
-                <p>
-                    تدرب على حل مسائل الفيزياء.
-                </p>
-
-                <button class="main-button">
-                    ابدأ الحل
-                </button>
-
-            </div>
-
-
-            <!-- الاختبارات -->
-
-            <div class="card">
-
-                <div class="icon">
-                    🧠
-                </div>
-
-                <h3>
-                    الاختبارات
-                </h3>
-
-                <p>
-                    اختبر نفسك وشوف مستواك.
-                </p>
-
-                <button class="main-button">
-                    ابدأ الاختبار
-                </button>
-
-            </div>
-
-
+        <div class="hero-actions">
+          <a class="primary-link" href="#learning">ابدأ رحلتك التعليمية</a>
+          <a class="secondary-link" href="lab.html">اكتشف المعمل الافتراضي</a>
         </div>
-
+      </div>
     </section>
 
+    <section class="section" id="learning">
+      <div class="section-heading">
+        <span class="small-title">اختر طريقك</span>
+        <h2>ماذا تريد أن <span style="color:var(--gold)">تتعلم اليوم؟</span></h2>
+        <p>كل أدواتك التعليمية في مكان واحد، اختار القسم وابدأ.</p>
+      </div>
 
-    <!-- ===== الفوتر ===== -->
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon">📚</div>
+          <h3>الدروس</h3>
+          <p>شرح منظم للدروس، يبدأ من الفكرة الأساسية ويتدرج إلى التطبيقات والأمثلة.</p>
+          <a class="card-link" href="lessons.html">دخول الدروس ←</a>
+        </article>
 
-    <footer>
+        <article class="card">
+          <div class="card-icon">📐</div>
+          <h3>القوانين</h3>
+          <p>راجع قوانين الفيزياء ومعاني الرموز والعلاقات المهمة بطريقة مرتبة.</p>
+          <a class="card-link" href="laws.html">استعراض القوانين ←</a>
+        </article>
 
-        جميع الحقوق محفوظة © 2026
+        <article class="card">
+          <div class="card-icon">📝</div>
+          <h3>حل المسائل</h3>
+          <p>مساحة للتدريب على المسائل وتطبيق القوانين، مع خطوات الحل والتصحيح.</p>
+          <span class="coming-soon" aria-label="قريبًا">قريبًا</span>
+        </article>
 
-    </footer>
+        <article class="card">
+          <div class="card-icon">🧠</div>
+          <h3>الاختبارات</h3>
+          <p>اختبر فهمك وتابع تقدمك من خلال تدريبات واختبارات على أجزاء المنهج.</p>
+          <span class="coming-soon" aria-label="قريبًا">قريبًا</span>
+        </article>
+      </div>
 
-<script src="theme.js"></script>
+      <div class="lab-banner">
+        <div>
+          <h3>⚡ المعمل الافتراضي</h3>
+          <p>حوّل المفاهيم الفيزيائية إلى تجارب تفاعلية، واستكشف الأدوات والتوصيلات بنفسك.</p>
+          <div style="margin-top:18px">
+            <a class="primary-link" href="lab.html">دخول المعمل الافتراضي ←</a>
+          </div>
+        </div>
+        <div class="lab-icon" aria-hidden="true">🔬</div>
+      </div>
 
+      <div class="study-note">
+        <span aria-hidden="true">💡</span>
+        <div><strong>نصيحة للمذاكرة:</strong> ابدأ بفهم الدرس، وبعدها راجع القوانين، ثم انتقل لحل المسائل. الفهم والتدريب بيكملوا بعض.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>جميع الحقوق محفوظة © 2026 | منصة مذاكرة</footer>
+
+  <script src="theme.js"></script>
+  <script>
+    // زر المظهر يستخدم دالة theme.js إن كانت متاحة، وإلا يبدّل الوضع محليًا.
+    (function () {
+      const button = document.getElementById("themeButton");
+
+      button.addEventListener("click", function () {
+        if (typeof window.toggleTheme === "function") {
+          window.toggleTheme();
+          return;
+        }
+
+        document.body.classList.toggle("light-mode");
+        try {
+          localStorage.setItem(
+            "theme",
+            document.body.classList.contains("light-mode") ? "light" : "dark"
+          );
+        } catch (error) {
+          // يظل تبديل المظهر متاحًا حتى إذا كان التخزين غير متاح.
+        }
+      });
+
+      try {
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "light") document.body.classList.add("light-mode");
+        if (savedTheme === "dark") document.body.classList.remove("light-mode");
+      } catch (error) {
+        // تجاهل تعذر قراءة التخزين المحلي.
+      }
+    })();
+  </script>
 </body>
-
 </html>

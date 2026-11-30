@@ -1,305 +1,437 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="theme-color" content="#0b0d12">
     <title>دروس الفيزياء ⚛️</title>
 
     <style>
-
-        * {
-            box-sizing: border-box;
+        :root {
+            --bg: #090c12;
+            --surface: #121722;
+            --surface-2: #171f2c;
+            --text: #f5f5f5;
+            --muted: #aab2c0;
+            --gold: #e7bd45;
+            --gold-2: #f5d777;
+            --border: rgba(231, 189, 69, .2);
+            --shadow: 0 18px 45px rgba(0,0,0,.22);
         }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
 
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background: #0b0b0b;
-            color: white;
+            background:
+                radial-gradient(ellipse at 50% -15%, rgba(231,189,69,.12), transparent 42%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            transition: background .25s, color .25s;
         }
 
+        a { color: inherit; }
+
         header {
+            min-height: 76px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-
-            padding: 18px 8%;
-
-            background: #141414;
-
-            border-bottom: 1px solid #333;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px clamp(18px, 7vw, 100px);
+            background: rgba(15, 19, 27, .92);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(12px);
         }
 
         header h2 {
             margin: 0;
-            color: gold;
+            color: var(--gold);
+            font-size: 22px;
         }
 
-        header a {
-            color: white;
+        .back-link {
             text-decoration: none;
-
-            padding: 10px 18px;
-
-            border: 1px solid #444;
-            border-radius: 20px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 9px 17px;
+            color: var(--text);
+            transition: .2s;
+            white-space: nowrap;
         }
 
-        header a:hover {
-            background: gold;
-            color: black;
+        .back-link:hover {
+            background: var(--gold);
+            color: #17130a;
+            border-color: var(--gold);
         }
 
         .hero {
             text-align: center;
-            padding: 70px 20px 40px;
+            padding: 76px 20px 58px;
+            max-width: 1000px;
+            margin: auto;
+        }
 
-            background:
-                radial-gradient(
-                    circle at center,
-                    #252000 0%,
-                    #0b0b0b 55%
-                );
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold-2);
+            border: 1px solid var(--border);
+            background: rgba(231,189,69,.07);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 14px;
         }
 
         .hero h1 {
-            font-size: 45px;
-            margin: 10px 0;
+            margin: 20px 0 12px;
+            font-size: clamp(34px, 5vw, 54px);
+            line-height: 1.25;
         }
 
-        .hero h1 span {
-            color: gold;
-        }
+        .hero h1 span { color: var(--gold); }
 
         .hero p {
-            color: #ccc;
-            font-size: 19px;
+            color: var(--muted);
+            font-size: clamp(16px, 2vw, 19px);
+            max-width: 650px;
+            margin: 0 auto;
         }
 
-        .lessons {
-            padding: 50px 8%;
+        .hero-note {
+            display: inline-block;
+            margin-top: 25px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        main {
+            width: min(1100px, 90%);
+            margin: 0 auto 80px;
+        }
+
+        .section-heading {
+            margin: 0 0 22px;
             text-align: center;
         }
 
-        .card {
-            max-width: 500px;
-
-            margin: 30px auto;
-
-            padding: 35px;
-
-            background: #181818;
-
-            border: 1px solid #333;
-
-            border-radius: 20px;
-
-            transition: 0.3s;
+        .section-heading h2 {
+            margin: 0 0 7px;
+            font-size: clamp(25px, 3vw, 34px);
         }
 
-        .card:hover {
-            transform: translateY(-8px);
-            border-color: gold;
+        .section-heading h2 span { color: var(--gold); }
+
+        .section-heading p {
+            margin: 0;
+            color: var(--muted);
         }
 
-        .icon {
-            font-size: 60px;
+        .chapter {
+            background: linear-gradient(145deg, var(--surface), var(--surface-2));
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
         }
 
-        .card h2 {
-            color: gold;
-            font-size: 30px;
+        .chapter-summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 23px 25px;
+            display: flex;
+            align-items: center;
+            gap: 17px;
         }
 
-        .card p {
-            color: #bbb;
-            line-height: 1.8;
-            font-size: 17px;
+        .chapter-summary::-webkit-details-marker { display: none; }
+
+        .chapter-icon {
+            width: 55px;
+            height: 55px;
+            flex: 0 0 55px;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            background: rgba(231,189,69,.11);
+            font-size: 28px;
         }
 
-        .main-button {
-            display: inline-block;
+        .chapter-title {
+            flex: 1;
+            min-width: 0;
+        }
 
-            margin-top: 15px;
+        .chapter-title strong {
+            display: block;
+            color: var(--gold-2);
+            font-size: 20px;
+        }
 
-            padding: 13px 28px;
+        .chapter-title small {
+            display: block;
+            color: var(--muted);
+            margin-top: 3px;
+        }
 
-            background: gold;
-            color: black;
+        .chapter-count {
+            color: var(--muted);
+            font-size: 13px;
+            white-space: nowrap;
+        }
 
-            text-decoration: none;
+        .chevron {
+            color: var(--gold);
+            font-size: 21px;
+            transition: transform .2s;
+        }
 
-            border-radius: 25px;
+        .chapter[open] .chevron { transform: rotate(180deg); }
 
+        .lesson-list {
+            padding: 0 24px 24px;
+            display: grid;
+            gap: 14px;
+        }
+
+        .lesson-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 19px;
+            border-radius: 17px;
+            background: var(--bg);
+            border: 1px solid rgba(255,255,255,.07);
+            transition: transform .2s, border-color .2s, background .2s;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold);
+        }
+
+        .lesson-number {
+            width: 46px;
+            height: 46px;
+            flex: 0 0 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: rgba(231,189,69,.12);
+            color: var(--gold-2);
             font-weight: bold;
         }
 
-        .main-button:hover {
-            background: white;
+        .lesson-info { flex: 1; min-width: 0; }
+
+        .lesson-info h3 {
+            margin: 0 0 4px;
+            font-size: 18px;
         }
+
+        .lesson-info p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .lesson-status {
+            display: inline-block;
+            margin-top: 8px;
+            color: #9ed8ad;
+            font-size: 12px;
+        }
+
+        .lesson-link {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--gold);
+            color: #17130a;
+            font-weight: bold;
+            padding: 10px 17px;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: .2s;
+        }
+
+        .lesson-link:hover {
+            background: var(--gold-2);
+            transform: translateY(-1px);
+        }
+
+        .study-tip {
+            margin-top: 25px;
+            padding: 19px 22px;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            background: rgba(231,189,69,.055);
+            color: var(--muted);
+        }
+
+        .study-tip strong { color: var(--gold-2); }
 
         footer {
-            margin-top: 50px;
-
-            padding: 25px;
-
             text-align: center;
-
-            background: #080808;
-
-            color: #888;
+            padding: 25px 15px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            background: rgba(0,0,0,.15);
+            font-size: 14px;
         }
+
+        /* الوضع الفاتح */
         body.light-mode {
-    background: #f5f5f5;
-    color: #111;
-}
+            --bg: #f3f5f8;
+            --surface: #ffffff;
+            --surface-2: #f8f9fb;
+            --text: #171a20;
+            --muted: #626b78;
+            --gold: #a87908;
+            --gold-2: #8a6508;
+            --border: rgba(168,121,8,.23);
+            --shadow: 0 18px 45px rgba(30,40,55,.08);
+            background:
+                radial-gradient(ellipse at 50% -15%, rgba(231,189,69,.15), transparent 42%),
+                var(--bg);
+        }
 
-body.light-mode header {
-    background: white;
-    border-bottom-color: #ddd;
-}
+        body.light-mode header {
+            background: rgba(255,255,255,.92);
+        }
 
-body.light-mode header a {
-    color: #111;
-    border-color: #ccc;
-}
+        body.light-mode .lesson-card {
+            background: #f5f6f8;
+            border-color: #e2e5ea;
+        }
 
-body.light-mode .hero {
-    background: #f5f5f5;
-}
+        body.light-mode footer { background: #e9edf2; }
 
-body.light-mode .hero p {
-    color: #555;
-}
+        @media (max-width: 650px) {
+            header {
+                padding: 13px 5%;
+                min-height: 68px;
+            }
 
-body.light-mode .card {
-    background: white;
-    border-color: #ddd;
-}
+            header h2 { font-size: 18px; }
+            .back-link { padding: 8px 12px; font-size: 13px; }
 
-body.light-mode .card p {
-    color: #555;
-}
+            .hero { padding: 55px 18px 42px; }
 
-body.light-mode footer {
-    background: #eee;
-    color: #666;
-}
+            .chapter-summary {
+                padding: 17px;
+                gap: 11px;
+            }
 
+            .chapter-icon {
+                width: 45px;
+                height: 45px;
+                flex-basis: 45px;
+                font-size: 23px;
+            }
+
+            .chapter-title strong { font-size: 16px; }
+            .chapter-title small { font-size: 12px; }
+            .chapter-count { display: none; }
+
+            .lesson-list { padding: 0 13px 16px; }
+
+            .lesson-card {
+                align-items: flex-start;
+                flex-wrap: wrap;
+                padding: 15px;
+                gap: 11px;
+            }
+
+            .lesson-number {
+                width: 40px;
+                height: 40px;
+                flex-basis: 40px;
+            }
+
+            .lesson-info { flex-basis: calc(100% - 55px); }
+            .lesson-info h3 { font-size: 16px; }
+            .lesson-info p { font-size: 13px; }
+
+            .lesson-link {
+                margin-right: 51px;
+                padding: 9px 16px;
+                font-size: 14px;
+            }
+        }
     </style>
-
 </head>
 
-
 <body>
-
-
     <header>
-
         <h2>⚛️ دروس الفيزياء</h2>
-
-        <a href="physics.html">
-            ← العودة للفيزياء
-        </a>
-
+        <a class="back-link" href="physics.html">← العودة للفيزياء</a>
     </header>
 
-
     <section class="hero">
-
-        <h1>
-            📚 <span>دروس الفيزياء</span>
-        </h1>
-
-        <p>
-            اختر الدرس الذي تريد البدء به 🚀
-        </p>
-
+        <span class="eyebrow">📚 مكتبة دروس الفيزياء</span>
+        <h1>ابدأ رحلتك في <span>تعلم الفيزياء</span></h1>
+        <p>اختر الباب والدرس الذي تريد دراسته، وتقدم خطوة بخطوة من فهم الفكرة إلى تطبيق القوانين وحل المسائل.</p>
+        <span class="hero-note">محتوى منظم يساعدك تتابع دراستك بسهولة 🚀</span>
     </section>
 
-
-    <section class="lessons">
-
-
-        <div class="card">
-
-            <div class="icon">
-                ⚡
-            </div>
-
-            <h2>
-                الدرس الأول: التيار الكهربي
-            </h2>
-
-            <p>
-                تعرف على مفهوم التيار الكهربي،
-                وكيفية حسابه، ووحدات قياسه.
-            </p>
-
-            <a href="electric-current.html" class="main-button">
-    ابدأ الدرس
-</a>
-
+    <main>
+        <div class="section-heading">
+            <h2>أبواب <span>المنهج</span></h2>
+            <p>افتح الباب للوصول إلى الدروس المتاحة بداخله.</p>
         </div>
 
-        <div class="card">
+        <details class="chapter" open>
+            <summary class="chapter-summary">
+                <span class="chapter-icon">⚡</span>
+                <span class="chapter-title">
+                    <strong>الباب الأول: التيار الكهربي وقانون أوم</strong>
+                    <small>دروس الكهرباء الأساسية</small>
+                </span>
+                <span class="chapter-count">درسان متاحان</span>
+                <span class="chevron">⌄</span>
+            </summary>
 
-            <div class="icon">
-                ⚡
+            <div class="lesson-list">
+                <article class="lesson-card">
+                    <span class="lesson-number">01</span>
+                    <div class="lesson-info">
+                        <h3>الدرس الأول: التيار الكهربي</h3>
+                        <p>تعرف على مفهوم التيار الكهربي، وكيفية حسابه، ووحدات قياسه.</p>
+                        <span class="lesson-status">● متاح للدراسة</span>
+                    </div>
+                    <a href="electric-current.html" class="lesson-link">ابدأ الدرس ←</a>
+                </article>
+
+                <article class="lesson-card">
+                    <span class="lesson-number">02</span>
+                    <div class="lesson-info">
+                        <h3>الدرس الثاني: شدة التيار الكهربي</h3>
+                        <p>تعرف على شدة التيار الكهربي والعلاقات الرياضية المرتبطة بها.</p>
+                        <span class="lesson-status">● متاح للدراسة</span>
+                    </div>
+                    <a href="lesson2.html" class="lesson-link">ابدأ الدرس ←</a>
+                </article>
             </div>
+        </details>
 
-            <h2>
-                الدرس الثاني: شدة التيار الكهربي
-            </h2>
-
-            <p>
-                تعرف على مفهوم شدة التيار الكهربي،
-                وكيفية حسابه، ووحدات قياسه.
-            </p>
-
-            <a href="lesson2.html" class="main-button">
-    ابدأ الدرس
-</a>
-
+        <div class="study-tip">
+            <strong>💡 نصيحة للمذاكرة:</strong>
+            ادرس الدروس بالترتيب، وحاول فهم الفكرة والقانون قبل الانتقال إلى حل المسائل.
         </div>
-
-
- 
-    </section>
-
+    </main>
 
     <footer>
-
-<a
-    class="whatsapp-button"
-    href="https://wa.me/201098714097"
-    target="_blank">
-
-    <svg
-        class="whatsapp-icon"
-        viewBox="0 0 24 24"
-        fill="green">
-
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-
-        <path d="M20.52 3.449C18.24 1.16 15.208-.002 11.98 0 5.3 0 .03 5.266.027 11.944c-.001 2.096.547 4.142 1.588 5.946L0 24l6.204-1.59a11.88 11.88 0 0 0 5.77 1.47h.005c6.68 0 11.949-5.267 11.952-11.945.001-3.227-1.252-6.257-3.411-8.486zM11.98 21.884h-.004a9.92 9.92 0 0 1-5.057-1.385l-.363-.215-3.682.943.983-3.591-.236-.369a9.92 9.92 0 0 1-1.522-5.322C2.1 6.372 6.527 1.946 11.984 1.946c2.64 0 5.12 1.03 6.985 2.898a9.83 9.83 0 0 1 2.897 6.987c-.003 5.457-4.43 9.884-9.886 9.884z"/>
-
-    </svg>
-
-    تواصل معي على واتساب
-
-</a>
-
         جميع الحقوق محفوظة © 2026
-
     </footer>
 
-<script src="theme.js"></script>
-
- 
+    <script src="theme.js"></script>
 </body>
 </html>

@@ -1,420 +1,331 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>موقعي 🚀</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقعي 🚀 | منصة مذاكرة</title>
+\
+<meta name="description" content="منصة تعليمية تجمع المواد الدراسية في مكان واحد، مع الشرح والتدريبات والأدوات التفاعلية.">
+<style>
+:root{
+--bg:#080b11;--panel:#111824;--panel2:#151e2b;--text:#f4f6fa;--muted:#aeb9c9;
+--gold:#e9c46a;--gold2:#c89b3c;--border:rgba(233,196,106,.20);--shadow:0 18px 50px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:1000;background:rgba(8,11,17,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:21px}
+nav{display:flex;align-items:center;gap:22px}
+nav a{color:var(--muted);font-size:15px;transition:.2s}
+nav a:hover,nav a.active{color:var(--gold)}
+.nav-tools{display:flex;align-items:center;gap:8px}
+.icon-btn,.menu-btn{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:12px;padding:9px 12px;cursor:pointer}
+.menu-btn{display:none}
+.hero{position:relative;overflow:hidden;padding:85px 0 76px}
+.hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(203,157,58,.15),transparent 68%);top:-190px;right:-180px;pointer-events:none}
+.hero:after{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(48,99,155,.10),transparent 68%);bottom:-210px;left:-100px;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(233,196,106,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.25;margin:20px 0 15px}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:18px;color:var(--muted);max-width:620px;margin:0 0 26px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:13px;font-weight:bold;transition:.22s;border:1px solid transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--gold),#c99b3c);color:#101010;box-shadow:0 8px 24px rgba(201,155,60,.18)}
+.btn-secondary{background:var(--panel);border-color:var(--border);color:var(--text)}
+.hero-art{min-height:340px;display:grid;place-items:center;position:relative}
+.orbit{width:min(330px,75vw);aspect-ratio:1;border:1px solid rgba(233,196,106,.26);border-radius:50%;position:relative;display:grid;place-items:center;box-shadow:0 0 70px rgba(233,196,106,.05)}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(233,196,106,.16);border-radius:50%;inset:28px;transform:rotate(35deg) scaleX(.72)}
+.orbit:after{transform:rotate(-35deg) scaleX(.72)}
+.atom{font-size:105px;filter:drop-shadow(0 0 24px rgba(233,196,106,.25));z-index:1}
+.floating{position:absolute;background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:12px 15px;box-shadow:var(--shadow);font-size:14px}
+.float-one{top:15px;right:5px}.float-two{bottom:18px;left:2px}
+.float-three{top:48%;left:-15px;color:var(--gold)}
+.section{padding:70px 0}
+.section-alt{background:linear-gradient(180deg,transparent,rgba(255,255,255,.018),transparent)}
+.section-head{text-align:center;max-width:720px;margin:0 auto 34px}
+.section-head .eyebrow{margin-bottom:12px}
+.section-head h2{font-size:clamp(27px,4vw,38px);margin:5px 0 10px}
+.section-head h2 span{color:var(--gold)}
+.section-head p{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:20px;padding:24px;transition:.25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-5px);border-color:rgba(233,196,106,.55);box-shadow:var(--shadow)}
+.card-icon{width:54px;height:54px;display:grid;place-items:center;font-size:28px;border-radius:16px;background:rgba(233,196,106,.1);border:1px solid var(--border);margin-bottom:17px}
+.card h3{margin:0 0 9px;font-size:21px;color:var(--gold)}
+.card p{margin:0;color:var(--muted);font-size:15px;min-height:76px}
+.card .card-link{display:inline-flex;margin-top:18px;color:var(--gold);font-weight:bold;align-items:center;gap:7px}
+.subject-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.subject-card{min-height:245px;display:flex;flex-direction:column}
+.subject-card p{flex:1}
+.subject-card-soon{border-style:dashed}
+.coming-soon{opacity:.72;cursor:default}
 
-    <style>
-        * {
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #0b0b0b;
-            color: white;
-            transition: 0.4s;
-        }
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 18px 8%;
-            background: rgba(20, 20, 20, 0.95);
-            border-bottom: 1px solid #333;
-            backdrop-filter: blur(10px);
-        }
-
-        header h2 {
-            margin: 0;
-            color: gold;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 12px;
-            font-size: 17px;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: gold;
-        }
-
-        .hero {
-            min-height: 90vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 30px 20px;
-            background: radial-gradient(circle at center, #252000 0%, #0b0b0b 55%);
-        }
-
-        .hero h1 {
-            font-size: 55px;
-            margin: 10px 0;
-            animation: appear 1s ease;
-        }
-
-        .hero h1 span {
-            color: gold;
-        }
-
-        .hero p {
-            font-size: 21px;
-            color: #ccc;
-            max-width: 650px;
-            line-height: 1.8;
-        }
-
-        .main-button {
-            display: inline-block;
-            padding: 16px 35px;
-            margin-top: 20px;
-            border: none;
-            border-radius: 30px;
-            background: gold;
-            color: black;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .main-button:hover {
-            transform: scale(1.08);
-            background: white;
-        }
-
-        section {
-            padding: 90px 8%;
-            text-align: center;
-        }
-
-        section h2 {
-            font-size: 38px;
-            margin-bottom: 20px;
-        }
-
-        section h2 span {
-            color: gold;
-        }
-
-        .about {
-            background: #151515;
-        }
-
-        .profile-image {
-            width: 180px;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 4px solid gold;
-            margin: 20px auto;
-            display: block;
-            box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
-        }
-
-        .about p {
-            max-width: 700px;
-            margin: auto;
-            color: #ccc;
-            font-size: 19px;
-            line-height: 2;
-        }
-
-        .cards {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 25px;
-            margin-top: 40px;
-        }
-
-        .card {
-            width: 260px;
-            padding: 30px;
-            background: #181818;
-            border: 1px solid #333;
-            border-radius: 18px;
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: gold;
-        }
-
-        .card .icon {
-            font-size: 45px;
-        }
-
-        .card h3 {
-            color: gold;
-            font-size: 23px;
-        }
-
-        .card p {
-            color: #bbb;
-            line-height: 1.7;
-        }
-
-        footer {
-            padding: 30px;
-            text-align: center;
-            background: #080808;
-            color: #888;
-        }
-
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        body.light-mode {
-            background: #f5f5f5;
-            color: #111;
-        }
-
-        body.light-mode header {
-            background: rgba(255, 255, 255, 0.95);
-            border-bottom: 1px solid #ddd;
-        }
-
-        body.light-mode nav a {
-            color: #111;
-        }
-
-        body.light-mode nav a:hover {
-            color: #b8860b;
-        }
-
-        body.light-mode .hero {
-            background: radial-gradient(circle at center, #fff8c7 0%, #f5f5f5 55%);
-        }
-
-        body.light-mode .hero p {
-            color: #444;
-        }
-
-        body.light-mode .about {
-            background: #e9e9e9;
-        }
-
-        body.light-mode .about p {
-            color: #444;
-        }
-
-        body.light-mode .card {
-            background: white;
-            border-color: #ddd;
-        }
-
-        body.light-mode .card p {
-            color: #444;
-        }
-
-        body.light-mode footer {
-            background: #ddd;
-            color: #555;
-        }
-
-        @media (max-width: 700px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            nav {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            nav a {
-                font-size: 14px;
-                margin: 5px;
-            }
-
-            .hero h1 {
-                font-size: 38px;
-            }
-
-            .hero p {
-                font-size: 17px;
-            }
-
-            .profile-image {
-                width: 150px;
-                height: 150px;
-            }
-        }
-    </style>
+.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}
+.feature{display:flex;gap:12px;align-items:center;border:1px solid var(--border);background:var(--panel);padding:16px;border-radius:15px}
+.feature b{color:var(--gold);font-size:20px}
+.feature span{color:var(--muted);font-size:14px}
+.about-box{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center;background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:30px}
+.profile-wrap{display:grid;place-items:center}
+.profile-image{width:180px;height:180px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 35px rgba(233,196,106,.13)}
+.profile-placeholder{width:180px;height:180px;border-radius:50%;border:1px dashed var(--gold);display:grid;place-items:center;font-size:58px;background:rgba(233,196,106,.06)}
+.about-copy h2{font-size:29px;margin:0 0 12px}
+.about-copy h2 span{color:var(--gold)}
+.about-copy p{color:var(--muted);margin:0;line-height:2}
+.callout{border:1px solid var(--border);background:linear-gradient(120deg,rgba(233,196,106,.09),var(--panel));border-radius:22px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.callout h3{margin:0 0 7px;font-size:24px}.callout p{color:var(--muted);margin:0}
+footer{border-top:1px solid var(--border);padding:24px 0;color:var(--muted);font-size:14px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+footer strong{color:var(--gold)}
+body.light-mode{
+--bg:#f4f6fa;--panel:#fff;--panel2:#fff;--text:#172033;--muted:#586579;--gold:#a77b20;--gold2:#c99b3c;--border:rgba(167,123,32,.22);--shadow:0 18px 45px rgba(35,45,65,.09)
+}
+body.light-mode header{background:rgba(244,246,250,.9)}
+body.light-mode .hero:before{background:radial-gradient(circle,rgba(203,157,58,.13),transparent 68%)}
+body.light-mode .btn-secondary{background:#fff}
+body.light-mode .orbit{border-color:rgba(167,123,32,.25)}
+body.light-mode .orbit:before,body.light-mode .orbit:after{border-color:rgba(167,123,32,.18)}
+@media(max-width:850px){
+.subject-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero-grid{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}
+.actions{justify-content:center}.hero-art{min-height:290px}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.about-box{grid-template-columns:1fr;text-align:center}
+.feature-strip{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+.subject-cards{grid-template-columns:1fr}
+.header-inner{min-height:66px}.menu-btn{display:block}
+nav{display:none;position:absolute;top:66px;right:4%;left:4%;padding:15px;background:var(--panel);border:1px solid var(--border);border-radius:16px;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
+nav.open{display:flex}
+.hero{padding:55px 0 45px}.hero h1{font-size:36px}.hero p{font-size:16px}
+.hero-art{min-height:250px}.orbit{width:245px}.atom{font-size:78px}
+.floating{font-size:12px;padding:9px 10px}.float-one{right:0}.float-two{left:0}
+.section{padding:52px 0}.cards{grid-template-columns:1fr}
+.card p{min-height:auto}.about-box{padding:22px}
+.callout{flex-direction:column;text-align:center;align-items:stretch}
+.callout .btn{width:100%}
+}
+</style>
 </head>
-
 <body>
+<header>
+<div class="container header-inner">
+<a class="brand" href="#home"><span class="brand-mark">🚀</span><span>موقعي</span></a>
+<nav id="mainNav">
+<a href="#home">الرئيسية</a>
+<a href="#subjects">الأقسام التعليمية</a>
+<a href="#about">عن الموقع</a>
+<a href="#services">مميزات الموقع</a>
+<a href="setting.html" title="الإعدادات">⚙️ الإعدادات</a>
+</nav>
+<div class="nav-tools">
+<button class="menu-btn" id="menuBtn" type="button" aria-label="فتح القائمة">☰</button>
+</div>
+</div>
+</header>
+<br>
+<main>
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<span class="eyebrow">✨ منصة تعليمية في تطور مستمر</span>
+<h1>ابدأ رحلتك في<br><span>التعلّم والتفوّق</span></h1>
+<p>موادك الدراسية في مكان واحد، مع شرح مبسّط وتدريبات وأدوات تساعدك تفهم وتطبّق خطوة بخطوة.</p>
+<div class="actions">
+<a href="#subjects" class="btn btn-primary">ابدأ المذاكرة <span>←</span></a>
+<a href="#about" class="btn btn-secondary">اكتشف الموقع</a>
+</div>
+</div>
+<div class="hero-art" aria-hidden="true">
+<div class="orbit"><div class="atom">⚛️</div>
+<div class="floating float-one">📘 شرح مبسّط</div>
+<div class="floating float-two">🧪 تجارب تفاعلية</div>
+<div class="floating float-three">⚡ تعلّم بالفهم</div>
+</div>
+</div>
+</div>
+</section>
+<br>
+<section class="section section-alt" id="subjects">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">اختار طريقك</span>
+<h2>المواد <span>الدراسية</span></h2>
+<p>اختار المادة اللي عايز تذاكرها، وهتلاقي محتواها متجمع في مكان واحد.</p>
+</div>
+<div class="cards subject-cards">
+<article class="card subject-card">
+  <div class="card-icon">⚛️</div>
+  <h3>الفيزياء</h3>
+  <p>شرح الدروس والقوانين والمسائل والتجارب التفاعلية.</p>
+  <a class="card-link" href="physics.html">دخول قسم الفيزياء ←</a>
+</article>
+<article class="card subject-card subject-card-soon">
+  <div class="card-icon">🧪</div>
+  <h3>الكيمياء</h3>
+  <p>شرح المفاهيم والمعادلات والتفاعلات والتدريبات.</p>
+  <span class="card-link coming-soon">قريبًا</span>
+</article>
+<article class="card subject-card subject-card-soon">
+  <div class="card-icon">🧬</div>
+  <h3>الأحياء</h3>
+  <p>دراسة المفاهيم والعمليات الحيوية مع الرسومات والتدريبات.</p>
+  <span class="card-link coming-soon">قريبًا</span>
+</article>
+<article class="card subject-card subject-card-soon">
+  <div class="card-icon">📐</div>
+  <h3>الرياضيات</h3>
+  <p>شرح القواعد والأفكار الرياضية مع أمثلة ومسائل متنوعة.</p>
+  <span class="card-link coming-soon">قريبًا</span>
+</article>
+<article class="card subject-card subject-card-soon">
+  <div class="card-icon">📚</div>
+  <h3>اللغة العربية</h3>
+  <p>النحو والبلاغة والأدب والنصوص والقراءة.</p>
+  <span class="card-link coming-soon">قريبًا</span>
+</article>
+<article class="card subject-card subject-card-soon">
+  <div class="card-icon">🇬🇧</div>
+  <h3>اللغة الإنجليزية</h3>
+  <p>القواعد والكلمات والقراءة والترجمة والتدريبات.</p>
+  <span class="card-link coming-soon">قريبًا</span>
+</article>
+<article class="card subject-card subject-card-soon">
+  <div class="card-icon">📖</div>
+  <h3>القرآن الكريم</h3>
+  <p>مراجعة المقرر والتدريب على الحفظ والفهم.</p>
+  <span class="card-link coming-soon">قريبًا</span>
+</article>
+<article class="card subject-card subject-card-soon">
+  <div class="card-icon">☪️</div>
+  <h3>التفسير</h3>
+  <p>دراسة موضوعات التفسير ومعاني الآيات.</p>
+  <span class="card-link coming-soon">قريبًا</span>
+</article>
+<article class="card subject-card subject-card-soon">
+  <div class="card-icon">🕌</div>
+  <h3>الحديث</h3>
+  <p>دراسة الأحاديث ومعانيها وما يستفاد منها.</p>
+  <span class="card-link coming-soon">قريبًا</span>
+</article>
+<article class="card subject-card subject-card-soon">
+  <div class="card-icon">✨</div>
+  <h3>التوحيد</h3>
+  <p>شرح موضوعات التوحيد والمفاهيم الأساسية.</p>
+  <span class="card-link coming-soon">قريبًا</span>
+</article>
+<article class="card subject-card subject-card-soon">
+  <div class="card-icon">⚖️</div>
+  <h3>الفقه</h3>
+  <p>دراسة المسائل الفقهية وأحكامها.</p>
+  <span class="card-link coming-soon">قريبًا</span>
+</article>
+<article class="card subject-card subject-card-soon">
+  <div class="card-icon">✍️</div>
+  <h3>النحو والصرف</h3>
+  <p>القواعد والتطبيقات اللغوية والتدريبات.</p>
+  <span class="card-link coming-soon">قريبًا</span>
+</article>
+<article class="card subject-card subject-card-soon">
+  <div class="card-icon">🗣️</div>
+  <h3>البلاغة</h3>
+  <p>فهم الأساليب البلاغية والتطبيق عليها.</p>
+  <span class="card-link coming-soon">قريبًا</span>
+</article>
+<article class="card subject-card subject-card-soon">
+  <div class="card-icon">📝</div>
+  <h3>الأدب والنصوص</h3>
+  <p>دراسة النصوص والأدب وتحليل الأفكار.</p>
+  <span class="card-link coming-soon">قريبًا</span>
+</article>
+</div>
+<div class="feature-strip">
+<div class="feature"><b>📖</b><span>شرح ومراجعة للمحتوى الدراسي</span></div>
+<div class="feature"><b>🧮</b><span>قوانين وأمثلة تساعد على التطبيق</span></div>
+<div class="feature"><b>🔬</b><span>تجربة واستكشاف تفاعلي</span></div>
+</div>
+</div>
+</section>
+<br>
+<section class="section" id="learning-tools">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">أدوات تعليمية</span>
+<h2>تعلّم بطريقة <span>تفاعلية</span></h2>
+<p>أدوات تساعدك على التطبيق والاستكشاف بجانب مذاكرتك.</p>
+</div>
+<div class="cards">
+<article class="card">
+<div class="card-icon">🔬</div>
+<h3>المعمل الافتراضي</h3>
+<p>استكشف التجارب والمحاكاة، وغيّر القيم وشاهد كيف تتغير النتائج.</p>
+<a class="card-link" href="lab.html">دخول المعمل ←</a>
+</article>
+</div>
+</div>
+</section>
 
-    <header>
-        <h2>موقعي 🚀</h2>
-
-        <nav>
-            <a href="#home">الرئيسية</a>
-            <a href="#about">عني</a>
-            <a href="#services">الخدمات</a>
-            <a href="setting.html">⚙️</a>
-        </nav>
-    </header>
-
-    <section class="hero" id="home">
-
-        <h1>
-            <span>أهلاً بيك في</span>
-            <span>موقعي</span>
-        </h1>
-
-        <p>
-            ده أول موقع بعمله من الصفر،
-            ودي مجرد البداية 🚀
-        </p>
-
-        <a href="#physics" class="main-button">
-            ابدأ الآن
-        </a>
-
-    </section>
-
-    <section class="about" id="about">
-
-        <h2>من أنا؟</h2>
-
-        <img
-            src="profile.jpg"
-            alt="صورتي الشخصية"
-            class="profile-image">
-
-        <p>
-            أهلاً بيك في موقعي. انا moazwaleed المطور الرسمي للموقع.
-            ولسه هنطوره مع بعض ونضيف له حاجات أكتر.
-            أنا ضيفت فيه شرح مواد 3 ثانوي على قد ما أقدر.
-            يلا ابدأ رحلتك في المذاكرة! 🔥
-        </p>
-
-    </section>
-
-    <section id="services">
-
-        <h2>ماذا أقدم؟</h2>
-
-        <div class="cards">
-
-            <div class="card">
-                <div class="icon">💻</div>
-
-                <h3>شرح دروس الصف الثالث الثانوي</h3>
-
-                <p>
-                    شرح مفصل مع حل الأمثلة والمسائل.
-                </p>
-            </div>
-
-            <div class="card">
-                <div class="icon">🔣</div>
-
-                <h3>قوانين ومعادلات الفيزياء</h3>
-
-                <p>
-                    كل قوانين المنهج بشكل مفصل والتحويلات.
-                </p>
-            </div>
-
-            <div class="card">
-                <div class="icon">🚀</div>
-
-                <h3>تطوير المواقع</h3>
-
-                <p>
-                    إضافة خصائص وحركات وتطوير الموقع باستمرار.
-                </p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <section id="physics">
-
-        <h2>
-            ابدأ <span>رحلتك</span> 🚀
-        </h2>
-
-        <div class="cards">
-
-            <div class="card">
-
-                <div class="icon">⚛️</div>
-
-                <h3>فيزياء</h3>
-
-                <p>
-                    ابدأ رحلتك في عالم الفيزياء
-                    وتعلم القوانين وحل المسائل.
-                </p>
-
-                <a href="physics.html" class="main-button">
-                    دخول الفيزياء
-                </a>
-
-            </div>
-
-            <div class="card">
-
-                <div class="icon">🔬</div>
-
-                <h3>المعمل الافتراضي</h3>
-
-                <p>
-                    نفّذ التجارب الفيزيائية بنفسك
-                    واكتشف القوانين من خلال المحاكاة.
-                </p>
-
-                <a href="lab.html" class="main-button">
-                    دخول المعمل
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <footer>
-        جميع الحقوق محفوظة © 2026
-    </footer>
-
-    <script src="theme.js"></script>
-
+<section class="section" id="about">
+<div class="container">
+<div class="about-box">
+<div class="profile-wrap">
+<img src="profile.jpg" alt="صورة صاحب الموقع" class="profile-image" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+<div class="profile-placeholder" style="display:none">👨‍💻</div>
+</div>
+<div class="about-copy">
+<h2>حكاية <span>الموقع</span></h2>
+<p>أهلاً بيك! ده موقع تعليمي بدأ من فكرة بسيطة واتطور خطوة بخطوة. الهدف إن المحتوى الدراسي يبقى أوضح وأسهل، مع إضافة أدوات تساعد على الفهم والتطبيق. الموقع لسه بيتطور، ورحلتنا فيه مستمرة 🚀</p>
+</div>
+</div>
+</div>
+</section>
+<br>
+<section class="section section-alt" id="services">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">ماذا ستجد هنا؟</span>
+<h2>أدوات تساعدك <span>تفهم وتطبّق</span></h2>
+<p>مش مجرد صفحات؛ بنحاول نخلي رحلة المذاكرة أكثر تنظيمًا وتفاعلية.</p>
+</div>
+<div class="cards">
+<article class="card"><div class="card-icon">📝</div><h3>شرح الدروس</h3><p>تدرّج في شرح الأفكار الأساسية وربطها ببعضها، مع أمثلة توضيحية.</p></article>
+<article class="card"><div class="card-icon">📐</div><h3>القوانين</h3><p>مراجعة القوانين والعلاقات الرياضية واستخدامها في حل المسائل.</p></article>
+<article class="card"><div class="card-icon">🎯</div><h3>التطبيق العملي</h3><p>محاكاة وتجارب تفاعلية تساعدك تربط القوانين بالظواهر الفيزيائية.</p></article>
+</div>
+</div>
+</section>
+<br>
+<section class="section">
+<div class="container">
+<div class="callout">
+<div><h3>جاهز تبدأ؟</h3><p>اختار المادة اللي محتاجها وابدأ رحلتك في المذاكرة.</p></div>
+<a href="#subjects" class="btn btn-primary">استعرض المواد الدراسية ←</a>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="container footer-inner">
+<span>جميع الحقوق محفوظة © 2026</span>
+<span>صُنع للتعلّم والتطوير <strong>🚀</strong></span>
+</div>
+</footer>
+<script src="theme.js"></script>
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const nav=document.getElementById('mainNav');
+menuBtn?.addEventListener('click',()=>nav.classList.toggle('open'));
+nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('themeQuickBtn')?.addEventListener('click',()=>{
+if(typeof toggleTheme==='function') toggleTheme();
+else document.body.classList.toggle('light-mode');
+});
+</script>
 </body>
 </html>
