@@ -1,890 +1,405 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>التيار الكهربي ⚡</title>
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #0b0b0b;
-            color: white;
-            line-height: 1.9;
-            transition: 0.4s;
-        }
-
-        /* ===== الهيدر ===== */
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-
-            padding: 18px 8%;
-
-            background: rgba(20, 20, 20, 0.95);
-
-            border-bottom: 1px solid #333;
-
-            text-align: center;
-
-            backdrop-filter: blur(10px);
-        }
-
-        header h1 {
-            margin: 0;
-            color: gold;
-            font-size: 28px;
-        }
-
-        /* ===== محتوى الدرس ===== */
-
-        .lesson {
-            max-width: 950px;
-            margin: auto;
-            padding: 50px 20px;
-        }
-
-        .title {
-            text-align: center;
-            margin-bottom: 45px;
-        }
-
-        .title h2 {
-            font-size: 45px;
-            margin: 0 0 10px;
-        }
-
-        .title h2 span {
-            color: gold;
-        }
-
-        .title p {
-            color: #aaa;
-            font-size: 19px;
-        }
-
-        /* ===== كروت الشرح ===== */
-
-        .card {
-            background: #181818;
-            border: 1px solid #333;
-            border-radius: 18px;
-
-            padding: 30px;
-
-            margin-bottom: 25px;
-
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            border-color: gold;
-            transform: translateY(-3px);
-        }
-
-        .card h3 {
-            color: gold;
-            font-size: 26px;
-            margin-top: 0;
-        }
-
-        .card p {
-            color: #ddd;
-            font-size: 18px;
-        }
-
-        /* ===== النقاط ===== */
-
-        .points {
-            padding: 0;
-            list-style: none;
-        }
-
-        .points li {
-            background: #111;
-            border-right: 4px solid gold;
-
-            padding: 12px 18px;
-
-            margin: 12px 0;
-
-            border-radius: 8px;
-
-            color: #ddd;
-        }
-
-        /* ===== القوانين ===== */
-
-        .formula {
-            text-align: center;
-
-            background: #101010;
-
-            border: 1px solid gold;
-
-            border-radius: 15px;
-
-            padding: 22px;
-
-            margin: 20px 0;
-        }
-
-        .formula .equation {
-            color: gold;
-            font-size: 32px;
-            font-weight: bold;
-        }
-
-        .formula small {
-            display: block;
-            color: #aaa;
-            margin-top: 8px;
-        }
-
-        /* ===== مثال ===== */
-
-        .example {
-            background: #101010;
-
-            border-right: 5px solid gold;
-
-            padding: 22px;
-
-            margin-top: 20px;
-
-            border-radius: 10px;
-        }
-
-        .example h4 {
-            color: gold;
-            margin-top: 0;
-            font-size: 21px;
-        }
-
-        .answer {
-            color: gold;
-            font-weight: bold;
-            font-size: 22px;
-        }
-
-        /* ===== تنبيه ===== */
-
-        .note {
-            background: #241f00;
-
-            border: 1px solid #665900;
-
-            border-radius: 15px;
-
-            padding: 20px;
-
-            margin-top: 20px;
-        }
-
-        .note strong {
-            color: gold;
-        }
-
-        /* ===== جدول ===== */
-
-        .table-container {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-
-        th,
-        td {
-            padding: 14px;
-            border: 1px solid #444;
-            text-align: center;
-        }
-
-        th {
-            background: #252000;
-            color: gold;
-        }
-
-        td {
-            color: #ddd;
-        }
-
-        /* ===== زر الرجوع ===== */
-
-        .back-button {
-            display: block;
-
-            width: fit-content;
-
-            margin: 45px auto 10px;
-
-            padding: 14px 30px;
-
-            background: gold;
-
-            color: black;
-
-            text-decoration: none;
-
-            font-weight: bold;
-
-            border-radius: 30px;
-
-            transition: 0.3s;
-        }
-
-        .back-button:hover {
-            background: white;
-            transform: scale(1.05);
-        }
-
-        /* ===== الوضع الفاتح ===== */
-
-        body.light-mode {
-            background: #f5f5f5;
-            color: #111;
-        }
-
-        body.light-mode header {
-            background: rgba(255, 255, 255, 0.95);
-            border-color: #ddd;
-        }
-
-        body.light-mode .card {
-            background: white;
-            border-color: #ddd;
-        }
-
-        body.light-mode .card p,
-        body.light-mode .points li,
-        body.light-mode td {
-            color: #333;
-        }
-
-        body.light-mode .points li {
-            background: #f2f2f2;
-        }
-
-        body.light-mode .formula,
-        body.light-mode .example {
-            background: #eeeeee;
-        }
-
-        body.light-mode .note {
-            background: #fff8c7;
-            border-color: #d5bd45;
-        }
-
-        /* ===== الموبايل ===== */
-
-        @media (max-width: 700px) {
-
-            .lesson {
-                padding: 35px 15px;
-            }
-
-            .title h2 {
-                font-size: 34px;
-            }
-
-            .card {
-                padding: 22px;
-            }
-
-            .card h3 {
-                font-size: 22px;
-            }
-
-            .card p {
-                font-size: 17px;
-            }
-
-            .formula .equation {
-                font-size: 26px;
-            }
-
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0e14">
+<title>الدرس الأول | التيار الكهربي ⚡</title>
+<style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--gold);font-size:18px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link,.theme-fallback{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
+.progress-wrap{height:3px;background:#222b38}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
+.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
+.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"⚡";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
+.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:720px;color:var(--muted);margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
+.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+.nav-list{display:grid;gap:5px}
+.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
+.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
+.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px}
+.content{min-width:0}
+.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:17px;box-shadow:0 8px 25px #0002}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
+h2.section-title{font-size:22px;margin:0;color:var(--gold2)}
+.lesson-section p{color:#d5dce7;margin:10px 0}
+.points{list-style:none;padding:0;margin:12px 0}
+.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.points li:before{content:"✓";position:absolute;right:13px;color:var(--gold);font-weight:bold}
+.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:#3b3014;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
+.callout strong{color:var(--gold2)}
+.formula{margin:16px 0;padding:19px;text-align:center;border-radius:14px;background:#090e17;border:1px solid #80682d}
+.formula .eq{font-size:clamp(23px,4vw,31px);font-weight:800;color:var(--gold2);direction:ltr;unicode-bidi:isolate}
+.formula small{display:block;color:var(--muted);margin-top:6px}
+.example{margin-top:15px;padding:17px;border-radius:13px;background:var(--panel2);border-right:4px solid var(--gold)}
+.example h3{margin:0 0 8px;color:var(--gold2);font-size:17px}
+.solution{padding:10px 13px;margin-top:10px;background:#ffffff08;border-radius:9px;color:#dce4ef}
+.answer{color:var(--gold2);font-weight:bold}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:450px}
+th,td{padding:12px;border:1px solid var(--line);text-align:center}
+th{background:#e8bd4c18;color:var(--gold2)}
+td{color:#d9e0eb}
+.quiz-intro{color:var(--muted);font-size:14px}
+.question{padding:17px;margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:13px}
+.question h3{font-size:16px;margin:0 0 12px}
+.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;margin:7px 0;border:1px solid #293548;border-radius:9px;cursor:pointer;color:#dbe2ec}
+.option:hover{border-color:#9c7c32;background:#e8bd4c0b}
+.option input{margin-top:7px;accent-color:var(--gold)}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:11px 19px;font-weight:bold;cursor:pointer}
+.primary-btn{background:var(--gold);color:#16120a}
+.secondary-btn{background:#273244;color:#eef2f7}
+#quiz-result{display:none;margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--line);background:#ffffff08}
+#quiz-result strong{color:var(--gold2)}
+.quiz-feedback{font-size:13px;color:var(--muted);margin-top:10px}
+.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode td,body.light-mode .option{color:#344052}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .formula{background:#f8f8f5}
+body.light-mode .example{background:#f7f8fa}
+body.light-mode .callout{color:#574719}
+body.light-mode .option{border-color:#d9dee7}
+body.light-mode .secondary-btn{background:#e2e7ef;color:#17202d}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:600px){.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link,.theme-fallback{padding:7px 9px;font-size:11px}.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-heading{align-items:flex-start}.section-title{font-size:19px!important}.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}.hero-card:after{font-size:75px}.formula{padding:14px}}
+</style>
 </head>
-
-
 <body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">⚛️ أكاديمية الفيزياء</div>
+    <div class="top-actions">
+      <a class="top-link" href="lessons.html">← قائمة الدروس</a>
+      <a class="top-link" href="physics.html">صفحة الفيزياء</a>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="readingProgress"></div></div>
+</header>
 
+<section class="hero">
+  <div class="hero-card">
+    <span class="eyebrow">الباب الأول · المحاضرة الأولى</span>
+    <h1>التيار <span>الكهربي</span> ⚡</h1>
+    <p>ابدأ بفهم أساسيات الكهرباء، وطبيعة الشحنات وحركتها، ثم تعرّف على المواد الموصلة والمقاومة والشحنة واتجاه التيار.</p>
+    <div class="hero-meta">
+      <span class="meta-chip">📘 شرح منظم</span>
+      <span class="meta-chip">🧮 أمثلة محلولة</span>
+      <span class="meta-chip">📝 اختبار تفاعلي</span>
+      <span class="meta-chip">⏱️ تقدّم القراءة</span>
+    </div>
+  </div>
+</section>
 
-    <!-- ===== الهيدر ===== -->
+<div class="layout">
+  <aside class="sidebar">
+    <h2>محتويات الدرس</h2>
+    <nav class="nav-list" id="lessonNav">
+      <a href="#intro">01 · الفيزياء والكهرباء</a>
+      <a href="#current">02 · التيار الكهربي</a>
+      <a href="#field">03 · المجال الكهربي</a>
+      <a href="#materials">04 · أنواع المواد</a>
+      <a href="#electrons">05 · الإلكترونات الحرة</a>
+      <a href="#density">06 · الكثافة العددية</a>
+      <a href="#conditions">07 · شروط مرور التيار</a>
+      <a href="#resistance">08 · المقاومة</a>
+      <a href="#charge">09 · الشحنة الكهربية</a>
+      <a href="#direction">10 · اتجاه التيار</a>
+      <a href="#battery">11 · البطاريات</a>
+      <a href="#examples">12 · أمثلة الاتجاه</a>
+      <a href="#summary">13 · ملخص الدرس</a>
+      <a href="#quiz">14 · اختبر نفسك</a>
+    </nav>
+    <div class="sidebar-note">💡 نصيحة: اقرأ الفكرة أولًا، ثم راجع القانون وحاول حل المثال بنفسك قبل مشاهدة خطوات الحل.</div>
+  </aside>
 
-    <header>
+  <main class="content">
+    <section class="lesson-section" id="intro">
+      <div class="section-heading"><span class="section-number">01</span><h2 class="section-title">الفيزياء والكهرباء</h2></div>
+      <p>الفيزياء تهتم بدراسة الظواهر الطبيعية والقوانين التي تفسرها، ومن فروعها الفيزياء الكهربية التي تدرس الظواهر المرتبطة بالشحنات والمجالات والتيار الكهربي.</p>
+      <p>وتنقسم الكهرباء إلى قسمين رئيسيين:</p>
+      <ul class="points">
+        <li><strong>الكهربية الاستاتيكية:</strong> تهتم بدراسة الشحنات الكهربية وهي في حالة سكون.</li>
+        <li><strong>الكهربية التيارية:</strong> تهتم بدراسة الظواهر الناتجة عن حركة الشحنات.</li>
+      </ul>
+    </section>
 
-        <h1>⚡ المحاضرة الأولى — التيار الكهربي</h1>
+    <section class="lesson-section" id="current">
+      <div class="section-heading"><span class="section-number">02</span><h2 class="section-title">ما هو التيار الكهربي؟</h2></div>
+      <p>التيار الكهربي هو سريان الشحنات الكهربية خلال موصل. ولكي يستمر سريان التيار في دائرة كهربية، يلزم وجود مسار مغلق ومصدر يحافظ على فرق الجهد.</p>
+      <div class="callout"><strong>معلومة مهمة:</strong> وجود شحنات حرة وحده لا يكفي لمرور تيار مستمر؛ يجب أن تتوافر الظروف التي تجعل الشحنات تتحرك حركة منظمة داخل مسار مغلق.</div>
+    </section>
 
-    </header>
+    <section class="lesson-section" id="field">
+      <div class="section-heading"><span class="section-number">03</span><h2 class="section-title">المجال الكهربي واتجاهه</h2></div>
+      <p>المجال الكهربي هو المنطقة المحيطة بالشحنة التي يظهر فيها تأثير القوة الكهربية.</p>
+      <ul class="points">
+        <li>الشحنة الموجبة تتحرك في اتجاه المجال الكهربي إذا أثرت عليها القوة وحدها.</li>
+        <li>الشحنة السالبة تتحرك عكس اتجاه المجال الكهربي إذا أثرت عليها القوة وحدها.</li>
+        <li>اتجاه المجال الكهربي يُعرّف بأنه اتجاه القوة المؤثرة على شحنة اختبار موجبة، ويكون من الشحنة الموجبة إلى الشحنة السالبة.</li>
+      </ul>
+      <div class="callout"><strong>انتبه:</strong> عند الحديث عن حركة الإلكترونات في موصل، يكون اتجاه انجرافها عكس اتجاه المجال الكهربي.</div>
+    </section>
 
+    <section class="lesson-section" id="materials">
+      <div class="section-heading"><span class="section-number">04</span><h2 class="section-title">المواد من حيث توصيل الكهرباء</h2></div>
+      <p>تختلف قدرة المواد على توصيل التيار الكهربي حسب طبيعة الشحنات الموجودة بها وقدرتها على الحركة.</p>
+      <ul class="points">
+        <li><strong>الموصلات:</strong> تحتوي على شحنات حرة قابلة للحركة، مثل النحاس والألومنيوم.</li>
+        <li><strong>أشباه الموصلات:</strong> خواصها في التوصيل تقع بين الموصلات والعوازل، وتتأثر بعوامل مثل درجة الحرارة والإضافة الشائبة.</li>
+        <li><strong>العوازل:</strong> لا تسمح بمرور التيار بسهولة؛ لأن الشحنات فيها ليست حرة الحركة بدرجة كافية.</li>
+      </ul>
+    </section>
 
-    <main class="lesson">
+    <section class="lesson-section" id="electrons">
+      <div class="section-heading"><span class="section-number">05</span><h2 class="section-title">الإلكترونات الحرة</h2></div>
+      <p>في المعادن توجد إلكترونات حرة يمكنها الحركة داخل المادة عند وجود مجال كهربي.</p>
+      <p>وتتحرك الإلكترونات الحرة في اتجاه معاكس لاتجاه المجال الكهربي، بينما يكون اتجاه التيار الاصطلاحي في الاتجاه الذي تتحرك فيه الشحنات الموجبة.</p>
+    </section>
 
-
-        <!-- ===== عنوان الدرس ===== -->
-
-        <div class="title">
-
-            <h2>
-                التيار <span>الكهربي</span> ⚡
-            </h2>
-
-            <p>
-                المحاضرة الأولى في الكهرباء التيارية
-            </p>
-
+    <section class="lesson-section" id="density">
+      <div class="section-heading"><span class="section-number">06</span><h2 class="section-title">الكثافة العددية للإلكترونات</h2></div>
+      <p>الكثافة العددية هي عدد الإلكترونات الحرة الموجودة في وحدة الحجوم من المادة.</p>
+      <div class="formula"><div class="eq">n = N ÷ V</div><small>n: الكثافة العددية · N: عدد الإلكترونات · V: الحجم</small></div>
+      <div class="example">
+        <h3>🧮 مثال محلول</h3>
+        <p>مكعب من النحاس طول ضلعه 2 cm، وعدد الإلكترونات الحرة فيه 16 × 10²⁰ إلكترون. احسب الكثافة العددية للإلكترونات.</p>
+        <div class="solution">
+          <p><strong>أولًا: نحسب حجم المكعب</strong></p>
+          <p class="answer" dir="ltr">V = 2 × 2 × 2 = 8 cm³</p>
+          <p><strong>ثانيًا: نطبق القانون</strong></p>
+          <p class="answer" dir="ltr">n = N ÷ V = (16 × 10²⁰) ÷ 8</p>
+          <p class="answer" dir="ltr">n = 2 × 10²⁰ electron/cm³</p>
         </div>
+      </div>
+    </section>
 
+    <section class="lesson-section" id="conditions">
+      <div class="section-heading"><span class="section-number">07</span><h2 class="section-title">شروط مرور تيار كهربي</h2></div>
+      <p>لكي يمر تيار كهربي مستمر في دائرة يجب توافر مجموعة من الشروط الأساسية:</p>
+      <ul class="points">
+        <li>وجود مسار موصل مغلق.</li>
+        <li>وجود مصدر للطاقة الكهربية يحافظ على فرق الجهد.</li>
+        <li>وجود شحنات حرة قابلة للحركة داخل الموصل.</li>
+      </ul>
+    </section>
 
-        <!-- ===== مقدمة ===== -->
+    <section class="lesson-section" id="resistance">
+      <div class="section-heading"><span class="section-number">08</span><h2 class="section-title">المقاومة الكهربية</h2></div>
+      <p>المقاومة الكهربية هي ممانعة الموصل لمرور التيار الكهربي خلاله، وتقاس بوحدة الأوم.</p>
+      <div class="formula"><div class="eq">R → Ω</div><small>R: المقاومة الكهربية · Ω: الأوم</small></div>
+      <div class="callout"><strong>ملاحظة:</strong> في أشباه الموصلات تزداد قابلية التوصيل عادةً بزيادة درجة الحرارة، بينما تختلف استجابة المواد الموصلة عن ذلك.</div>
+    </section>
 
-        <div class="card">
-
-            <h3>📚 أولًا: الفيزياء والكهرباء</h3>
-
-            <p>
-                الفيزياء تهتم بدراسة الظواهر الطبيعية والقوانين
-                التي تفسرها، ومن فروعها الفيزياء الكهربية التي
-                تدرس الظواهر المرتبطة بالشحنات والمجالات والتيار الكهربي.
-            </p>
-
-            <p>
-                وتنقسم الكهرباء إلى قسمين رئيسيين:
-            </p>
-
-            <ul class="points">
-
-                <li>
-                    ⚡ <strong>الكهربية الاستاتيكية:</strong>
-                    تهتم بدراسة الشحنات الكهربية وهي في حالة سكون.
-                </li>
-
-                <li>
-                    🔌 <strong>الكهربية التيارية:</strong>
-                    تهتم بدراسة الظواهر الناتجة عن حركة الشحنات.
-                </li>
-
-            </ul>
-
+    <section class="lesson-section" id="charge">
+      <div class="section-heading"><span class="section-number">09</span><h2 class="section-title">الشحنة الكهربية</h2></div>
+      <p>يمكن حساب مقدار الشحنة الكهربية لمجموعة من الإلكترونات من العلاقة التالية:</p>
+      <div class="formula"><div class="eq">|Q| = N × e</div><small>|Q|: مقدار الشحنة · N: عدد الإلكترونات · e: مقدار شحنة الإلكترون</small></div>
+      <div class="formula"><div class="eq">e = 1.6 × 10⁻¹⁹ C</div><small>مقدار شحنة الإلكترون الواحد</small></div>
+      <div class="callout"><strong>دقة علمية مهمة:</strong> شحنة الإلكترون سالبة؛ لذلك إذا كان المطلوب الشحنة الجبرية لمجموعة إلكترونات فإن <b dir="ltr">Q = −Ne</b>، أما القانون <b dir="ltr">|Q| = Ne</b> فيحسب مقدار الشحنة فقط.</div>
+      <div class="example">
+        <h3>🧮 مثال محلول</h3>
+        <p>احسب مقدار الشحنة والشحنة الجبرية لـ 5 × 10¹⁹ إلكترون.</p>
+        <div class="solution">
+          <p class="answer" dir="ltr">|Q| = 5 × 10¹⁹ × 1.6 × 10⁻¹⁹ = 8 C</p>
+          <p class="answer" dir="ltr">Q = −8 C</p>
         </div>
+      </div>
+    </section>
 
+    <section class="lesson-section" id="direction">
+      <div class="section-heading"><span class="section-number">10</span><h2 class="section-title">اتجاه التيار الكهربي</h2></div>
+      <p>يوجد اتجاهان مهمان يجب التمييز بينهما:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>النوع</th><th>الاتجاه</th></tr></thead>
+        <tbody>
+          <tr><td>التيار الاصطلاحي</td><td>اتجاه حركة الشحنات الموجبة، من القطب الموجب إلى القطب السالب خارج المصدر.</td></tr>
+          <tr><td>الاتجاه الإلكتروني</td><td>اتجاه حركة الإلكترونات، ويكون عكس اتجاه التيار الاصطلاحي.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout"><strong>احفظها:</strong> اتجاه حركة الإلكترونات عكس اتجاه التيار الاصطلاحي في الموصلات المعدنية.</div>
+    </section>
 
-        <!-- ===== التيار الكهربي ===== -->
+    <section class="lesson-section" id="battery">
+      <div class="section-heading"><span class="section-number">11</span><h2 class="section-title">البطاريات</h2></div>
+      <p>البطارية تعمل كمصدر للطاقة الكهربية في الدائرة، وتوفر فرق الجهد الذي يساعد على حركة الشحنات.</p>
+      <div class="callout"><strong>ملاحظة مهمة:</strong> عند توصيل مصدرين مثاليين متساويين في القوة الدافعة الكهربية ومتضادين على التوالي، تكون محصلة القوة الدافعة الكهربية صفرًا. وفي دائرة لا تحتوي على مصادر أخرى، لا ينشأ تيار بسبب هذين المصدرين.</div>
+    </section>
 
-        <div class="card">
+    <section class="lesson-section" id="examples">
+      <div class="section-heading"><span class="section-number">12</span><h2 class="section-title">أمثلة على اتجاه التيار</h2></div>
+      <div class="example"><h3>مثال 1</h3><p>إذا كان القطب الموجب للمصدر في جهة والقطب السالب في الجهة الأخرى، فإن التيار الاصطلاحي يخرج من القطب الموجب ويمر خلال عناصر الدائرة ثم يعود إلى القطب السالب.</p></div>
+      <div class="example"><h3>مثال 2</h3><p>الإلكترونات تتحرك داخل الموصل في الاتجاه المعاكس للاتجاه الاصطلاحي للتيار.</p></div>
+    </section>
 
-            <h3>⚡ ثانيًا: ما هو التيار الكهربي؟</h3>
+    <section class="lesson-section" id="summary">
+      <div class="section-heading"><span class="section-number">13</span><h2 class="section-title">ملخص الدرس</h2></div>
+      <ul class="points">
+        <li>التيار الكهربي ينتج عن سريان الشحنات.</li>
+        <li>الشحنة الموجبة تتأثر بقوة في اتجاه المجال، والسالبة في عكسه.</li>
+        <li>الموصلات تحتوي على شحنات حرة قابلة للحركة.</li>
+        <li>الكثافة العددية: <strong dir="ltr">n = N ÷ V</strong>.</li>
+        <li>مقدار الشحنة: <strong dir="ltr">|Q| = N × e</strong>.</li>
+        <li>شحنة الإلكترون الجبرية سالبة، ومقدارها <strong dir="ltr">1.6 × 10⁻¹⁹ C</strong>.</li>
+        <li>اتجاه التيار الاصطلاحي عكس اتجاه حركة الإلكترونات.</li>
+        <li>يلزم مسار مغلق ومصدر يحافظ على فرق الجهد لمرور تيار مستمر.</li>
+      </ul>
+    </section>
 
-            <p>
-                التيار الكهربي هو حركة أو سريان للشحنات
-                الكهربية داخل موصل.
-            </p>
-
-            <div class="note">
-
-                <strong>معلومة مهمة:</strong>
-
-                لكي يسري تيار كهربي يجب أن تتحرك الشحنات
-                داخل مجال كهربي مؤثر عليها.
-
-            </div>
-
+    <section class="lesson-section" id="quiz">
+      <div class="section-heading"><span class="section-number">14</span><h2 class="section-title">اختبر فهمك للدرس</h2></div>
+      <p class="quiz-intro">اختر إجابة واحدة لكل سؤال، ثم اضغط «تصحيح الإجابات» لمعرفة نتيجتك والتغذية الراجعة.</p>
+      <form id="quizForm">
+        <div class="question" data-answer="b">
+          <h3>1) تتحرك الشحنة الموجبة تحت تأثير المجال الكهربي في اتجاه:</h3>
+          <label class="option"><input type="radio" name="q1" value="a"> عكس اتجاه المجال</label>
+          <label class="option"><input type="radio" name="q1" value="b"> نفس اتجاه المجال</label>
+          <label class="option"><input type="radio" name="q1" value="c"> عموديًا على المجال دائمًا</label>
         </div>
-
-
-        <!-- ===== المجال الكهربي ===== -->
-
-        <div class="card">
-
-            <h3>🧲 ثالثًا: المجال الكهربي واتجاهه</h3>
-
-            <p>
-                المجال الكهربي هو المنطقة المحيطة بالشحنة
-                التي يظهر فيها تأثير القوة الكهربية.
-            </p>
-
-            <ul class="points">
-
-                <li>
-                    الشحنة الموجبة تتحرك في اتجاه المجال الكهربي.
-                </li>
-
-                <li>
-                    الشحنة السالبة تتحرك عكس اتجاه المجال الكهربي.
-                </li>
-
-                <li>
-                    اتجاه المجال الكهربي يكون من الشحنة الموجبة
-                    إلى الشحنة السالبة.
-                </li>
-
-            </ul>
-
+        <div class="question" data-answer="c">
+          <h3>2) أي المواد التالية تحتوي عادةً على إلكترونات حرة تساعد على التوصيل؟</h3>
+          <label class="option"><input type="radio" name="q2" value="a"> الزجاج</label>
+          <label class="option"><input type="radio" name="q2" value="b"> المطاط</label>
+          <label class="option"><input type="radio" name="q2" value="c"> النحاس</label>
         </div>
-
-
-        <!-- ===== المواد ===== -->
-
-        <div class="card">
-
-            <h3>🔌 رابعًا: المواد من حيث توصيل الكهرباء</h3>
-
-            <p>
-                تختلف قدرة المواد على توصيل التيار الكهربي
-                حسب طبيعة الشحنات الموجودة بها وقدرتها على الحركة.
-            </p>
-
-            <ul class="points">
-
-                <li>
-                    🟢 <strong>الموصلات:</strong>
-                    تحتوي على إلكترونات حرة يمكنها الحركة، مثل النحاس والألومنيوم.
-                </li>
-
-                <li>
-                    🟡 <strong>أشباه الموصلات:</strong>
-                    خواصها في التوصيل تقع بين الموصلات والعوازل،
-                    وتتأثر ظروف توصيلها بعوامل مختلفة.
-                </li>
-
-                <li>
-                    🔴 <strong>العوازل:</strong>
-                    لا تسمح بمرور التيار بسهولة بسبب عدم وجود
-                    شحنات حرة قابلة للحركة بدرجة كافية.
-                </li>
-
-            </ul>
-
+        <div class="question" data-answer="a">
+          <h3>3) إذا كان عدد الإلكترونات 12 × 10²⁰ في حجم 4 cm³، فإن الكثافة العددية تساوي:</h3>
+          <label class="option"><input type="radio" name="q3" value="a"> 3 × 10²⁰ إلكترون/cm³</label>
+          <label class="option"><input type="radio" name="q3" value="b"> 48 × 10²⁰ إلكترون/cm³</label>
+          <label class="option"><input type="radio" name="q3" value="c"> 8 × 10²⁰ إلكترون/cm³</label>
         </div>
-
-
-        <!-- ===== الإلكترونات الحرة ===== -->
-
-        <div class="card">
-
-            <h3>🔵 خامسًا: الإلكترونات الحرة</h3>
-
-            <p>
-                في المعادن توجد إلكترونات حرة يمكنها الحركة
-                داخل المادة عند وجود مجال كهربي.
-            </p>
-
-            <p>
-                وتتحرك الإلكترونات الحرة في اتجاه معاكس
-                لاتجاه المجال الكهربي.
-            </p>
-
+        <div class="question" data-answer="b">
+          <h3>4) اتجاه حركة الإلكترونات في موصل معدني يكون بالنسبة للتيار الاصطلاحي:</h3>
+          <label class="option"><input type="radio" name="q4" value="a"> نفس الاتجاه</label>
+          <label class="option"><input type="radio" name="q4" value="b"> عكس الاتجاه</label>
+          <label class="option"><input type="radio" name="q4" value="c"> لا توجد علاقة بينهما</label>
         </div>
-
-
-        <!-- ===== الكثافة العددية ===== -->
-
-        <div class="card">
-
-            <h3>📊 سادسًا: الكثافة العددية للإلكترونات</h3>
-
-            <p>
-                الكثافة العددية هي عدد الإلكترونات الحرة الموجودة
-                في وحدة الحجوم من المادة.
-            </p>
-
-            <div class="formula">
-
-                <div class="equation">
-                    n = N ÷ Vol
-                </div>
-
-                <small>
-                    n = الكثافة العددية &nbsp; | &nbsp;
-                    N = عدد الإلكترونات &nbsp; | &nbsp;
-                    Vol = الحجم
-                </small>
-
-            </div>
-
-            <div class="example">
-
-                <h4>🧮 مثال</h4>
-
-                <p>
-                    مكعب من النحاس طول ضلعه 2 cm،
-                    وعدد الإلكترونات الحرة فيه
-                    16 × 10²⁰ إلكترون.
-                </p>
-
-                <p>
-                    حجم المكعب:
-                </p>
-
-                <p>
-                    Vol = 2 × 2 × 2 = 8 cm³
-                </p>
-
-                <p>
-                    إذن:
-                </p>
-
-                <p class="answer">
-                    n = (16 × 10²⁰) ÷ 8
-                    = 2 × 10²⁰ إلكترون/cm³
-                </p>
-
-            </div>
-
+        <div class="question" data-answer="c">
+          <h3>5) الشحنة الجبرية لـ 2 × 10¹⁹ إلكترون تساوي:</h3>
+          <label class="option"><input type="radio" name="q5" value="a"> +3.2 C</label>
+          <label class="option"><input type="radio" name="q5" value="b"> −1.6 C</label>
+          <label class="option"><input type="radio" name="q5" value="c"> −3.2 C</label>
         </div>
-
-
-        <!-- ===== شروط مرور التيار ===== -->
-
-        <div class="card">
-
-            <h3>🔋 سابعًا: شروط مرور تيار كهربي</h3>
-
-            <p>
-                لكي يمر تيار كهربي مستمر في دائرة يجب توافر
-                مجموعة من الشروط الأساسية.
-            </p>
-
-            <ul class="points">
-
-                <li>
-                    وجود مسار مغلق للتيار.
-                </li>
-
-                <li>
-                    وجود مصدر للطاقة الكهربية.
-                </li>
-
-                <li>
-                    وجود مادة موصلة تسمح بحركة الشحنات.
-                </li>
-
-            </ul>
-
+        <div class="quiz-actions">
+          <button class="primary-btn" type="button" id="gradeQuiz">تصحيح الإجابات</button>
+          <button class="secondary-btn" type="button" id="resetQuiz">إعادة الاختبار</button>
         </div>
-
-
-        <!-- ===== المقاومة ===== -->
-
-        <div class="card">
-
-            <h3>Ω ثامنًا: المقاومة الكهربية</h3>
-
-            <p>
-                المقاومة الكهربية هي الممانعة التي يلقاها
-                التيار الكهربي أثناء مروره في موصل.
-            </p>
-
-            <div class="formula">
-
-                <div class="equation">
-                    وحدة المقاومة = Ω
-                </div>
-
-                <small>
-                    وتسمى الأوم
-                </small>
-
-            </div>
-
-            <div class="note">
-
-                <strong>ملاحظة:</strong>
-
-                في أشباه الموصلات تزداد قابلية التوصيل
-                عادةً بزيادة درجة الحرارة، بينما تختلف
-                سلوكيات المواد الموصلة عن ذلك.
-
-            </div>
-
-        </div>
-
-
-        <!-- ===== الشحنة ===== -->
-
-        <div class="card">
-
-            <h3>🔋 تاسعًا: الشحنة الكهربية</h3>
-
-            <p>
-                يمكن حساب مقدار الشحنة الكهربية الكلية
-                لمجموعة من الإلكترونات من العلاقة:
-            </p>
-
-            <div class="formula">
-
-                <div class="equation">
-                    Q = N × e
-                </div>
-
-                <small>
-                    Q = الشحنة الكلية
-                    &nbsp; | &nbsp;
-                    N = عدد الإلكترونات
-                    &nbsp; | &nbsp;
-                    e = شحنة الإلكترون
-                </small>
-
-            </div>
-
-            <div class="formula">
-
-                <div class="equation">
-                    e = 1.6 × 10⁻¹⁹ C
-                </div>
-
-                <small>
-                    مقدار شحنة الإلكترون
-                </small>
-
-            </div>
-
-        </div>
-
-
-        <!-- ===== اتجاه التيار ===== -->
-
-        <div class="card">
-
-            <h3>🔄 عاشرًا: اتجاه التيار الكهربي</h3>
-
-            <p>
-                يوجد اتجاهان مهمان يجب التمييز بينهما:
-            </p>
-
-            <div class="table-container">
-
-                <table>
-
-                    <tr>
-                        <th>النوع</th>
-                        <th>الاتجاه</th>
-                    </tr>
-
-                    <tr>
-                        <td>التيار الاصطلاحي</td>
-
-                        <td>
-                            اتجاه حركة الشحنات الموجبة،
-                            من القطب الموجب إلى القطب السالب خارج المصدر.
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>الاتجاه الإلكتروني</td>
-
-                        <td>
-                            اتجاه حركة الإلكترونات،
-                            ويكون عكس اتجاه التيار الاصطلاحي.
-                        </td>
-                    </tr>
-
-                </table>
-
-            </div>
-
-            <div class="note">
-
-                <strong>احفظها:</strong>
-
-                اتجاه حركة الشحنة السالبة يكون عكس اتجاه
-                حركة الشحنة الموجبة.
-
-            </div>
-
-        </div>
-
-
-        <!-- ===== البطاريات ===== -->
-
-        <div class="card">
-
-            <h3>🔋 الحادية عشرة: البطاريات</h3>
-
-            <p>
-                البطارية تعمل كمصدر للطاقة الكهربية في الدائرة،
-                وتوفر فرق الجهد الذي يساعد على حركة الشحنات.
-            </p>
-
-            <div class="note">
-
-                <strong>ملاحظة مهمة:</strong>
-
-                عند وجود بطاريتين متساويتين ومتضادتين في دائرة،
-                يمكن أن تكون محصلة القوة الدافعة الكهربية صفرًا،
-                وبالتالي لا يمر تيار في الدائرة.
-
-            </div>
-
-        </div>
-
-
-        <!-- ===== أمثلة الاتجاه ===== -->
-
-        <div class="card">
-
-            <h3>🧮 أمثلة على اتجاه التيار</h3>
-
-            <div class="example">
-
-                <h4>مثال 1</h4>
-
-                <p>
-                    إذا كان المصدر موضحًا بحيث يكون قطبه الموجب
-                    في جهة والقطب السالب في الجهة الأخرى،
-                    فإن التيار الاصطلاحي يخرج من القطب الموجب
-                    ويمر خلال عناصر الدائرة ثم يعود إلى القطب السالب.
-                </p>
-
-            </div>
-
-            <div class="example">
-
-                <h4>مثال 2</h4>
-
-                <p>
-                    الإلكترونات تتحرك داخل الدائرة في الاتجاه
-                    المعاكس للاتجاه الاصطلاحي للتيار.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- ===== ملخص ===== -->
-
-        <div class="card">
-
-            <h3>🧠 ملخص الدرس</h3>
-
-            <ul class="points">
-
-                <li>
-                    التيار الكهربي ينتج عن حركة الشحنات.
-                </li>
-
-                <li>
-                    الشحنة الموجبة تتحرك مع اتجاه المجال.
-                </li>
-
-                <li>
-                    الإلكترونات تتحرك عكس اتجاه المجال.
-                </li>
-
-                <li>
-                    الموصلات تحتوي على شحنات حرة قابلة للحركة.
-                </li>
-
-                <li>
-                    الكثافة العددية:
-                    <strong>n = N ÷ Vol</strong>
-                </li>
-
-                <li>
-                    الشحنة الكلية:
-                    <strong>Q = N × e</strong>
-                </li>
-
-                <li>
-                    شحنة الإلكترون:
-                    <strong>e = 1.6 × 10⁻¹⁹ C</strong>
-                </li>
-
-                <li>
-                    اتجاه التيار الاصطلاحي عكس اتجاه حركة الإلكترونات.
-                </li>
-
-                <li>
-                    يجب أن تكون الدائرة مغلقة لمرور تيار مستمر.
-                </li>
-
-            </ul>
-
-        </div>
-
-
-        <!-- ===== سؤال تدريبي ===== -->
-
-        <div class="card">
-
-            <h3>📝 اختبر نفسك</h3>
-
-            <div class="example">
-
-                <h4>السؤال الأول</h4>
-
-                <p>
-                    إذا تحركت الشحنات الموجبة في موصل،
-                    فما اتجاه حركتها بالنسبة لاتجاه المجال الكهربي؟
-                </p>
-
-                <p>
-                    أ) عكس اتجاه المجال
-                    <br>
-                    ب) مع اتجاه المجال
-                    <br>
-                    ج) عمودي على المجال
-                </p>
-
-            </div>
-
-            <div class="example">
-
-                <h4>السؤال الثاني</h4>
-
-                <p>
-                    احسب الشحنة الكلية لـ
-                    5 × 10¹⁹ إلكترون.
-                </p>
-
-                <p>
-                    استخدم:
-                </p>
-
-                <p class="answer">
-                    Q = N × e
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- ===== العودة ===== -->
-
-        <a href="physics.html" class="back-button">
-            ← العودة إلى صفحة الفيزياء
-        </a>
-
-
-    </main>
-
-
-    <!-- ===== نظام الوضع الليلي والفاتح ===== -->
-
-    <script src="theme.js"></script>
-
+      </form>
+      <div id="quiz-result" aria-live="polite"></div>
+    </section>
+
+    <a class="back-button" href="physics.html">← العودة إلى صفحة الفيزياء</a>
+  </main>
+</div>
+<footer class="footer">جميع الحقوق محفوظة © 2026 · منصة التعلم</footer>
+
+<script>
+/* شريط تقدم القراءة */
+const progressBar=document.getElementById('readingProgress');
+function updateReadingProgress(){
+  const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+  const percent=scrollable>0?(window.scrollY/scrollable)*100:0;
+  progressBar.style.width=Math.min(100,Math.max(0,percent))+'%';
+}
+window.addEventListener('scroll',updateReadingProgress,{passive:true});
+window.addEventListener('resize',updateReadingProgress);
+updateReadingProgress();
+
+/* تمييز الجزء الظاهر في فهرس الدرس */
+const navLinks=[...document.querySelectorAll('#lessonNav a')];
+const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+      }
+    });
+  },{rootMargin:'-20% 0px -65% 0px'});
+  sections.forEach(section=>observer.observe(section));
+}
+
+/* اختبار الدرس */
+const quizForm = document.getElementById('quizForm');
+const resultBox = document.getElementById('quiz-result');
+const gradeButton = document.getElementById('gradeQuiz');
+const resetButton = document.getElementById('resetQuiz');
+
+const correctAnswers = {
+  q1: { value: 'b', why: 'الشحنة الموجبة تتحرك في اتجاه المجال الكهربي.' },
+  q2: { value: 'c', why: 'النحاس من المواد الموصلة ويحتوي على إلكترونات حرة.' },
+  q3: { value: 'a', why: 'n = N ÷ V = (12 × 10²⁰) ÷ 4 = 3 × 10²⁰ إلكترون/cm³.' },
+  q4: { value: 'b', why: 'الإلكترونات سالبة، ولذلك يكون اتجاه حركتها عكس التيار الاصطلاحي.' },
+  q5: { value: 'c', why: 'مقدار الشحنة = 2 × 10¹⁹ × 1.6 × 10⁻¹⁹ = 3.2 C، والشحنة الجبرية سالبة.' }
+};
+
+function gradeQuiz() {
+  let score = 0;
+  let answered = 0;
+  let details = '';
+
+  Object.keys(correctAnswers).forEach((name, index) => {
+    const selected = quizForm.querySelector('input[name="' + name + '"]:checked');
+    if (selected) answered++;
+
+    const isCorrect = Boolean(selected && selected.value === correctAnswers[name].value);
+    if (isCorrect) score++;
+
+    const status = isCorrect
+      ? '<span style="color:#43c98b;font-weight:bold">إجابة صحيحة ✓</span>'
+      : '<span style="color:#ff7373;font-weight:bold">' +
+        (selected ? 'إجابة غير صحيحة ✗' : 'لم تتم الإجابة') + '</span>';
+
+    details += '<div style="padding:9px 0;border-bottom:1px solid var(--line)">' +
+      '<div>' + (index + 1) + ') ' + status + '</div>' +
+      '<div style="color:var(--muted);margin-top:4px">' + correctAnswers[name].why + '</div>' +
+      '</div>';
+  });
+
+  resultBox.style.display = 'block';
+  resultBox.innerHTML =
+    '<div style="font-size:22px;font-weight:bold;color:var(--gold2)">نتيجتك: ' +
+    score + ' من 5</div>' +
+    '<div class="quiz-feedback">أجبت عن ' + answered + ' من 5 أسئلة.</div>' +
+    '<div style="margin-top:12px">' + details + '</div>';
+
+  resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+gradeButton.addEventListener('click', gradeQuiz);
+
+quizForm.addEventListener('submit', function(event) {
+  event.preventDefault();
+  gradeQuiz();
+});
+
+resetButton.addEventListener('click', function() {
+  quizForm.reset();
+  resultBox.style.display = 'none';
+  resultBox.innerHTML = '';
+});
+/* التوافق مع theme.js الموحد بالموقع */
+</script>
+<script src="theme.js"></script>
 </body>
-
 </html>
