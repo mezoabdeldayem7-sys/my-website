@@ -41,9 +41,167 @@
         }
 
         .container {
-            max-width: 950px;
+            max-width: 1050px;
             margin: auto;
-            padding: 20px;
+            padding: 24px 20px;
+        }
+
+        .lesson-nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px;
+            background: rgba(12, 12, 12, .94);
+            border-bottom: 1px solid #493f20;
+            backdrop-filter: blur(10px);
+        }
+
+        .lesson-nav a {
+            color: #e8d48b;
+            text-decoration: none;
+            padding: 7px 12px;
+            border: 1px solid #4c4224;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .lesson-nav a:hover {
+            background: #d4af37;
+            color: #111;
+        }
+
+        .intro {
+            text-align: center;
+            color: #c9c9c9;
+            margin: 0 auto 22px;
+            max-width: 760px;
+        }
+
+        .section-kicker {
+            color: #d4af37;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: .3px;
+        }
+
+        .card {
+            scroll-margin-top: 85px;
+        }
+
+        .formula {
+            overflow-x: auto;
+            overflow-wrap: normal;
+        }
+
+        .formula small {
+            line-height: 1.7;
+        }
+
+        .graph-box svg {
+            min-width: 230px;
+        }
+
+        .step-list {
+            counter-reset: steps;
+            list-style: none;
+            padding: 0;
+        }
+
+        .step-list li {
+            counter-increment: steps;
+            position: relative;
+            padding: 10px 48px 10px 12px;
+            margin: 10px 0;
+            background: #101010;
+            border: 1px solid #333;
+            border-radius: 10px;
+        }
+
+        .step-list li::before {
+            content: counter(steps);
+            position: absolute;
+            right: 12px;
+            top: 10px;
+            width: 26px;
+            height: 26px;
+            display: grid;
+            place-items: center;
+            color: #111;
+            background: #d4af37;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        .interactive {
+            background: #111a20;
+            border: 1px solid #315064;
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 18px;
+        }
+
+        .interactive label {
+            display: block;
+            margin: 10px 0 5px;
+            color: #ddd;
+        }
+
+        .interactive input {
+            width: 100%;
+            max-width: 320px;
+            padding: 11px;
+            border: 1px solid #52616b;
+            border-radius: 8px;
+            background: #080d11;
+            color: white;
+            font-size: 16px;
+        }
+
+        .action-btn {
+            border: 0;
+            border-radius: 9px;
+            padding: 11px 18px;
+            margin-top: 12px;
+            background: #d4af37;
+            color: #111;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .action-btn:hover {
+            background: #f0cf5c;
+        }
+
+        .result {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 9px;
+            background: #0b1115;
+            border: 1px solid #34434b;
+            min-height: 48px;
+        }
+
+        .question-option {
+            display: block;
+            padding: 9px 12px;
+            margin: 8px 0;
+            border: 1px solid #444;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .question-option input {
+            width: auto;
+            margin-left: 8px;
+        }
+
+        .footer a {
+            color: #d4af37;
         }
 
         .card {
@@ -208,15 +366,6 @@
             margin: 7px 0;
         }
 
-        .page-label {
-            display: inline-block;
-            background: #d4af37;
-            color: #111;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-weight: bold;
-            margin-bottom: 12px;
-        }
 
         .back {
             display: block;
@@ -262,8 +411,16 @@
         }
 
         @media(max-width:600px) {
+            header {
+                padding: 23px 12px;
+            }
+
             header h1 {
                 font-size: 25px;
+            }
+
+            header p {
+                font-size: 16px;
             }
 
             .container {
@@ -272,12 +429,173 @@
 
             .card {
                 padding: 16px;
+                border-radius: 13px;
             }
 
             .formula {
-                font-size: 24px;
+                font-size: 22px;
+                padding: 14px 9px;
+            }
+
+            .equation {
+                font-size: 19px;
+                overflow-x: auto;
+            }
+
+            .triangle {
+                width: 165px;
+                height: 145px;
+            }
+
+            .lesson-nav {
+                position: static;
+            }
+
+            .lesson-nav a {
+                font-size: 13px;
+                padding: 6px 9px;
+            }
+
+            .example-title {
+                font-size: 17px;
+            }
+
+            .graph-box {
+                padding: 8px;
             }
         }
+
+        /* الوضع الفاتح - متوافق مع theme.js المستخدم في باقي صفحات الموقع */
+        body.light-mode {
+            background: #f3f3f3;
+            color: #222;
+        }
+
+        body.light-mode header {
+            background: linear-gradient(135deg, #fff, #e9e9e9);
+            border-bottom-color: #c9a227;
+        }
+
+        body.light-mode header p,
+        body.light-mode .intro {
+            color: #444;
+        }
+
+        body.light-mode .card,
+        body.light-mode .mini-card {
+            background: #fff;
+            color: #222;
+            border-color: #ddd;
+            box-shadow: 0 5px 18px rgba(0,0,0,.07);
+        }
+
+        body.light-mode .card h2 {
+            color: #9a7410;
+            border-bottom-color: #e5d8ae;
+        }
+
+        body.light-mode .card h3,
+        body.light-mode .note-title {
+            color: #8a6810;
+        }
+
+        body.light-mode .formula {
+            background: #f2f2f2;
+            color: #171717;
+            border-color: #d5d5d5;
+        }
+
+        body.light-mode .formula small {
+            color: #555;
+        }
+
+        body.light-mode .definition {
+            background: #e8f4fa;
+            color: #183747;
+            border-right-color: #48a9d6;
+        }
+
+        body.light-mode .important {
+            background: #fff6dc;
+            color: #493b16;
+            border-right-color: #c49a20;
+        }
+
+        body.light-mode .warning {
+            background: #fff0f0;
+            color: #542626;
+        }
+
+        body.light-mode .example {
+            background: #fff9e9;
+            color: #292313;
+            border-color: #dfca83;
+        }
+
+        body.light-mode .example-title {
+            color: #80600c;
+        }
+
+        body.light-mode .answer {
+            background: #eaf7ed;
+            color: #173b20;
+        }
+
+        body.light-mode .lesson-nav {
+            background: rgba(255,255,255,.95);
+            border-bottom-color: #ddd;
+        }
+
+        body.light-mode .lesson-nav a {
+            color: #70540a;
+            border-color: #d8c78f;
+        }
+
+        body.light-mode .lesson-nav a:hover {
+            background: #d4af37;
+            color: #111;
+        }
+
+        body.light-mode .interactive {
+            background: #edf5f8;
+            color: #202b30;
+            border-color: #b7d0dc;
+        }
+
+        body.light-mode .interactive label {
+            color: #263238;
+        }
+
+        body.light-mode .interactive input {
+            background: #fff;
+            color: #222;
+            border-color: #bdcbd1;
+        }
+
+        body.light-mode .result {
+            background: #fff;
+            color: #222;
+            border-color: #cbd5da;
+        }
+
+        body.light-mode .question-option {
+            border-color: #cbd5da;
+        }
+
+        body.light-mode .step-list li {
+            background: #fff;
+            border-color: #ddd;
+        }
+
+        body.light-mode .footer {
+            color: #666;
+            border-top-color: #ddd;
+        }
+
+        body.light-mode .back {
+            color: #111;
+        }
+
     </style>
 </head>
 
@@ -288,15 +606,19 @@
     <p>شدة التيار الكهربي ⚡</p>
 </header>
 
+<nav class="lesson-nav" aria-label="التنقل داخل الدرس">
+    <a href="#basics">مفهوم التيار</a>
+    <a href="#relations">القوانين</a>
+    <a href="#graphs">الرسوم البيانية</a>
+    <a href="#examples">الأمثلة</a>
+    <a href="#practice">تدريب تفاعلي</a>
+</nav>
+
 <div class="container">
+    <p class="intro">في هذا الدرس سنتعرف إلى معنى شدة التيار الكهربي، والعلاقات الرياضية المرتبطة به، وكيفية قراءة الرسوم البيانية وحل المسائل.</p>
 
-    <!-- الصفحة 11 -->
-
-    <div class="card">
-
-        <span class="page-label">الصفحة 11</span>
-
-        <h2>📘 شدة التيار الكهربي</h2>
+    <div class="card" id="basics">
+<h2>📘 شدة التيار الكهربي</h2>
 
         <div class="definition">
             شدة التيار الكهربي هي <strong>معدل مرور الشحنات عبر مقطع الموصل</strong>.
@@ -371,14 +693,8 @@
 
     </div>
 
-
-    <!-- الصفحة 12 -->
-
-    <div class="card">
-
-        <span class="page-label">الصفحة 12</span>
-
-        <h2>📐 العلاقات بين Q و N و e و I و t</h2>
+    <div class="card" id="relations">
+<h2>📐 العلاقات بين Q و N و e و I و t</h2>
 
         <div class="triangle-row">
 
@@ -503,7 +819,7 @@
         </div>
 
         <div class="equation">
-            I = NevA / V<sub>ol</sub>
+            I = NevA / V
         </div>
 
         <div class="equation">
@@ -512,8 +828,16 @@
 
         <div class="important">
             حيث:
-            <br>
-            <strong>n</strong> = عدد الإلكترونات في وحدة الحجم.
+            <ul class="list">
+                <li><strong>n</strong> = كثافة الإلكترونات الحرة (عدد الإلكترونات في وحدة الحجم).</li>
+                <li><strong>e</strong> = مقدار شحنة الإلكترون.</li>
+                <li><strong>v</strong> = السرعة الانجرافية للإلكترونات.</li>
+                <li><strong>A</strong> = مساحة مقطع السلك.</li>
+                <li><strong>V</strong> = حجم الجزء من السلك، ويساوي <span class="ltr">A × x</span>.</li>
+            </ul>
+            وبما أن <span class="ltr">n = N / V</span>، إذن:
+            <div class="formula">I = n e v A</div>
+            <small>ملحوظة: الرمز A هنا لمساحة المقطع، أما الأمبير فيكتب A كوحدة لشدة التيار ويُفهم من سياق المسألة.</small>
         </div>
 
         <h3>📊 رسم توضيحي للموصل</h3>
@@ -557,14 +881,8 @@
 
     </div>
 
-
-    <!-- الصفحة 13 -->
-
-    <div class="card">
-
-        <span class="page-label">الصفحة 13</span>
-
-        <h2>📌 شدة التيار في الموصل الواحد</h2>
+    <div class="card" id="graphs">
+<h2>📌 شدة التيار في الموصل الواحد</h2>
 
         <div class="important">
             شدة التيار في الموصل الواحد ثابتة:
@@ -611,7 +929,7 @@
         </div>
 
 
-        <h2>📈 رسومات بيانية هامة</h2>
+        <h2>📈 الرسوم البيانية المهمة</h2>
 
         <div class="grid">
 
@@ -695,7 +1013,7 @@
         </div>
 
 
-        <h2>🧮 أمثلة</h2>
+        <h2 id="examples-heading">🧮 أمثلة محلولة</h2>
 
         <div class="example">
 
@@ -797,14 +1115,8 @@
 
     </div>
 
-
-    <!-- الصفحة 14 -->
-
-    <div class="card">
-
-        <span class="page-label">الصفحة 14</span>
-
-        <h2>📊 التعامل مع سؤال الرسم البياني</h2>
+    <div class="card" id="examples">
+<h2>📊 التعامل مع سؤال الرسم البياني</h2>
 
         <div class="definition">
 
@@ -817,4 +1129,123 @@
                 I = Q / t
             </div>
 
-            فإن <strong>مي
+            فإن ميل الخط المستقيم في منحنى (الشحنة Q – الزمن t) يساوي شدة التيار:
+            <div class="formula">الميل = ΔQ / Δt = I</div>
+            <p>أي نحسب التغير في الشحنة بين نقطتين، ثم نقسمه على التغير في الزمن بين النقطتين.</p>
+        </div>
+
+        <div class="graph-box">
+            <div class="graph-title">منحنى الشحنة الكهربية Q مع الزمن t</div>
+            <svg viewBox="0 0 420 270" role="img" aria-label="رسم بياني يوضح زيادة الشحنة خطيًا مع الزمن">
+                <defs>
+                    <marker id="axisArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L7,3 z" fill="#222"/>
+                    </marker>
+                </defs>
+                <line x1="55" y1="220" x2="55" y2="25" stroke="#222" stroke-width="2.5" marker-end="url(#axisArrow)"/>
+                <line x1="55" y1="220" x2="385" y2="220" stroke="#222" stroke-width="2.5" marker-end="url(#axisArrow)"/>
+                <line x1="55" y1="220" x2="320" y2="55" stroke="#a04444" stroke-width="4"/>
+                <circle cx="135" cy="170" r="5" fill="#a04444"/>
+                <circle cx="270" cy="86" r="5" fill="#a04444"/>
+                <line x1="135" y1="170" x2="135" y2="220" stroke="#777" stroke-dasharray="5 5"/>
+                <line x1="270" y1="86" x2="270" y2="220" stroke="#777" stroke-dasharray="5 5"/>
+                <text x="35" y="35" font-size="18" fill="#111">Q</text>
+                <text x="390" y="242" font-size="18" fill="#111">t</text>
+                <text x="125" y="242" font-size="14" fill="#111">t₁</text>
+                <text x="260" y="242" font-size="14" fill="#111">t₂</text>
+                <text x="18" y="174" font-size="14" fill="#111">Q₁</text>
+                <text x="18" y="90" font-size="14" fill="#111">Q₂</text>
+            </svg>
+        </div>
+
+        <div class="important">
+            <strong>طريقة الحل من الرسم البياني:</strong>
+            <ol class="step-list">
+                <li>اختَر نقطتين واضحتين على الخط المستقيم.</li>
+                <li>احسب فرق الشحنة: <span class="ltr">ΔQ = Q₂ − Q₁</span>.</li>
+                <li>احسب فرق الزمن: <span class="ltr">Δt = t₂ − t₁</span>.</li>
+                <li>احسب شدة التيار من العلاقة: <span class="ltr">I = ΔQ / Δt</span>.</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <div class="card" id="practice">
+        <h2>🧠 اختبر فهمك</h2>
+        <p>أجب عن السؤال التالي، ثم اضغط على «تصحيح الإجابة» لمعرفة النتيجة.</p>
+
+        <div class="interactive">
+            <strong>السؤال الأول:</strong>
+            <p>مرت شحنة مقدارها 24 كولوم خلال موصل في زمن قدره 6 ثوانٍ. فما شدة التيار؟</p>
+            <label class="question-option"><input type="radio" name="q1" value="2"> 2 أمبير</label>
+            <label class="question-option"><input type="radio" name="q1" value="4"> 4 أمبير</label>
+            <label class="question-option"><input type="radio" name="q1" value="6"> 6 أمبير</label>
+            <button class="action-btn" type="button" onclick="checkQuestion()">تصحيح الإجابة</button>
+            <div class="result" id="quizResult" aria-live="polite">نتيجتك ستظهر هنا.</div>
+        </div>
+
+        <div class="interactive">
+            <strong>حاسبة شدة التيار</strong>
+            <p>أدخل كمية الشحنة والزمن لتحسب شدة التيار مباشرة.</p>
+            <label for="chargeInput">كمية الشحنة Q (كولوم)</label>
+            <input id="chargeInput" type="number" min="0" step="any" placeholder="مثال: 20">
+            <label for="timeInput">الزمن t (ثانية)</label>
+            <input id="timeInput" type="number" min="0" step="any" placeholder="مثال: 4">
+            <br>
+            <button class="action-btn" type="button" onclick="calculateCurrent()">احسب شدة التيار</button>
+            <div class="result" id="calcResult" aria-live="polite">أدخل القيم لعرض الناتج.</div>
+        </div>
+    </div>
+
+    <a class="back" href="physics.html">العودة إلى صفحة الفيزياء</a>
+
+</div>
+
+<footer class="footer">
+    <p>انتهى الدرس الثاني | شدة التيار الكهربي ⚡</p>
+</footer>
+
+<script src="theme.js"></script>
+
+<script>
+    function checkQuestion() {
+        const selected = document.querySelector('input[name="q1"]:checked');
+        const result = document.getElementById("quizResult");
+
+        if (!selected) {
+            result.textContent = "اختر إجابة أولًا.";
+            return;
+        }
+
+        if (selected.value === "4") {
+            result.textContent = "إجابة صحيحة! I = Q ÷ t = 24 ÷ 6 = 4 A.";
+            result.style.borderColor = "#5ba86a";
+        } else {
+            result.textContent = "ليست الإجابة الصحيحة. استخدم القانون I = Q ÷ t، ثم عوّض: 24 ÷ 6.";
+            result.style.borderColor = "#b84b4b";
+        }
+    }
+
+    function calculateCurrent() {
+        const charge = Number(document.getElementById("chargeInput").value);
+        const time = Number(document.getElementById("timeInput").value);
+        const result = document.getElementById("calcResult");
+
+        if (document.getElementById("chargeInput").value === "" ||
+            document.getElementById("timeInput").value === "" ||
+            !Number.isFinite(charge) || !Number.isFinite(time) ||
+            charge < 0 || time <= 0) {
+            result.textContent = "من فضلك أدخل شحنة غير سالبة وزمنًا أكبر من صفر.";
+            return;
+        }
+
+        const current = charge / time;
+        result.textContent = "شدة التيار I = Q ÷ t = " + current.toLocaleString("en-US", {
+            maximumFractionDigits: 8
+        }) + " A";
+        result.style.borderColor = "#5ba86a";
+    }
+</script>
+
+</body>
+</html>
