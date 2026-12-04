@@ -110,6 +110,19 @@ nav.open{display:flex}
 .callout{flex-direction:column;text-align:center;align-items:stretch}
 .callout .btn{width:100%}
 }
+
+/* إعلان الموقع */
+.ad-slot{width:min(1160px,92%);margin:22px auto}
+.ad-list{display:grid;gap:16px}
+.ad-card{overflow:hidden;background:var(--panel);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}
+.ad-card a{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,34%);align-items:center;gap:18px}
+.ad-card img{display:block;width:100%;height:190px;object-fit:cover}
+.ad-copy{padding:18px 22px}
+.ad-copy h3{margin:0 0 7px;color:var(--gold)}
+.ad-copy p{margin:0;color:var(--muted)}
+.ad-empty{display:none}
+@media(max-width:650px){.ad-card a{grid-template-columns:1fr}.ad-card img{height:170px}.ad-copy{padding:14px}}
+
 </style>
 </head>
 <body>
@@ -151,6 +164,7 @@ nav.open{display:flex}
 </div>
 </section>
 <br>
+<div id="ads-home-top" class="ad-slot" aria-label="إعلانات"></div>
 <section class="section section-alt" id="subjects">
 <div class="container">
 <div class="section-head">
@@ -338,6 +352,7 @@ nav.open{display:flex}
 </div>
 </div>
 </section>
+<div id="ads-home-bottom" class="ad-slot" aria-label="إعلانات"></div>
 </main>
 <footer>
 <div class="container footer-inner">
@@ -345,6 +360,99 @@ nav.open{display:flex}
 <span>صُنع للتعلّم والتطوير <strong>🚀</strong></span>
 </div>
 </footer>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const ADS_SUPABASE_URL = 'https://zfxxvxoysxfmpyywtwpv.supabase.co';
+const ADS_SUPABASE_KEY = 'sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp';
+const adsClient = createClient(ADS_SUPABASE_URL, ADS_SUPABASE_KEY);
+
+function adIsCurrent(ad, now) {
+  if (ad.active !== true || ad.status !== 'published') return false;
+  if (ad.start_at && new Date(ad.start_at) > now) return false;
+  if (ad.end_at && new Date(ad.end_at) < now) return false;
+  return true;
+}
+
+function renderAd(ad) {
+  const card = document.createElement('article');
+  card.className = 'ad-card';
+
+  const link = document.createElement('a');
+  link.href = ad.link_url || '#';
+  if (ad.link_url) {
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  }
+
+  if (ad.image_url) {
+    const img = document.createElement('img');
+    img.src = ad.image_url;
+    img.alt = ad.title || 'إعلان';
+    img.loading = 'lazy';
+    link.appendChild(img);
+  }
+
+  const copy = document.createElement('div');
+  copy.className = 'ad-copy';
+  if (ad.title) {
+    const title = document.createElement('h3');
+    title.textContent = ad.title;
+    copy.appendChild(title);
+  }
+  if (ad.description) {
+    const description = document.createElement('p');
+    description.textContent = ad.description;
+    copy.appendChild(description);
+  }
+  link.appendChild(copy);
+  card.appendChild(link);
+  return card;
+}
+
+async function loadHomeAds() {
+  const placements = {
+    'home-top': document.getElementById('ads-home-top'),
+    'home-middle': document.getElementById('ads-home-middle'),
+    'home-bottom': document.getElementById('ads-home-bottom')
+  };
+
+  try {
+    const { data, error } = await adsClient
+      .from('ads')
+      .select('id,title,description,image_url,link_url,placement,status,active,start_at,end_at')
+      .eq('active', true)
+      .eq('status', 'published')
+      .in('placement', ['home-top', 'home-middle', 'home-bottom', 'all-pages']);
+
+    if (error) throw error;
+    const now = new Date();
+    const currentAds = (data || []).filter(ad => adIsCurrent(ad, now));
+
+    for (const [placement, container] of Object.entries(placements)) {
+      if (!container) continue;
+      const matching = currentAds.filter(ad =>
+        ad.placement === placement || ad.placement === 'all-pages'
+      );
+      if (!matching.length) {
+        container.remove();
+        continue;
+      }
+      const list = document.createElement('div');
+      list.className = 'ad-list';
+      matching.forEach(ad => list.appendChild(renderAd(ad)));
+      container.appendChild(list);
+    }
+  } catch (error) {
+    console.error('تعذر تحميل الإعلانات:', error.message || error);
+    Object.values(placements).forEach(el => el?.remove());
+  }
+}
+
+loadHomeAds();
+</script>
+
 <script src="theme.js"></script>
 <script>
 const menuBtn=document.getElementById('menuBtn');
@@ -356,5 +464,6 @@ if(typeof toggleTheme==='function') toggleTheme();
 else document.body.classList.toggle('light-mode');
 });
 </script>
+<script type="module" src="visitor-tracker.js"></script>
 </body>
 </html>
