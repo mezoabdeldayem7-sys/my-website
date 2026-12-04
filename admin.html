@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم الرئيسية | إدارة المنصة</title>
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--panel2:#172238;--gold:#d7ad55;--gold2:#f0cf83;--text:#f5f2e9;--muted:#aab4c5;--line:#29364d;--red:#ef7272;--green:#55c99a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top right,#17243a 0,#080d18 48%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}
+.card{background:linear-gradient(145deg,rgba(23,34,56,.97),rgba(14,22,37,.97));border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 50px #0005}
+.login{max-width:440px;margin:9vh auto}
+h1{font-size:clamp(24px,4vw,34px);margin:0;color:var(--gold2)}
+h2{font-size:20px;margin:0 0 18px}
+label{display:block;color:var(--muted);font-size:14px;margin:14px 0 7px}
+input,textarea,select{width:100%;background:#0b1322;color:var(--text);border:1px solid #34435d;border-radius:10px;padding:12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+textarea{min-height:90px;resize:vertical}
+.btn{border:0;border-radius:10px;padding:11px 17px;cursor:pointer;font-weight:bold;background:var(--gold);color:#17120a}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.secondary{background:#263650;color:var(--text);border:1px solid #40516e}
+.btn.danger{background:#612b35;color:#fff}
+.btn.small{padding:7px 11px;font-size:13px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.hidden{display:none!important}
+.notice{padding:12px 14px;border-radius:10px;background:#25334a;color:#dce6f7;margin:14px 0;font-size:14px;line-height:1.7}
+.notice.error{background:#482630;color:#ffd9dc}
+.notice.success{background:#173d35;color:#c8f5e5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+.list{display:grid;gap:12px}
+.ad{background:#0d1626;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:100px 1fr;gap:15px;align-items:center}
+.ad img{width:100px;height:78px;object-fit:cover;border-radius:9px;background:#1a2940}
+.ad h3{margin:0 0 7px;font-size:17px}
+.ad p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.pill{display:inline-block;padding:4px 9px;border-radius:30px;font-size:12px;margin:8px 0 0 5px;background:#263650;color:#dce6f7}
+.pill.on{background:#164a3b;color:#b9f4db}.pill.off{background:#542d35;color:#ffd0d5}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #43516a;border-radius:12px}
+.smallmuted{color:var(--muted);font-size:12px;line-height:1.7}
+.image-upload{display:grid;gap:10px;padding:14px;background:#0b1322;border:1px dashed #40516e;border-radius:12px}
+.image-upload input[type=file]{padding:9px;background:#111a2b}
+.image-preview{display:none;max-width:100%;width:260px;max-height:180px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#080d18}
+.image-preview.visible{display:block}
+.admin-layout{width:min(1440px,100%);min-height:100vh;margin:auto;display:grid;grid-template-columns:255px minmax(0,1fr)}
+.sidebar{background:#0b1322;border-left:1px solid var(--line);padding:25px 16px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 26px;border-bottom:1px solid var(--line)}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#f0cf83,#b88732);color:#17120a;display:grid;place-items:center;font-size:23px;font-weight:bold}
+.brand strong,.brand small{display:block}.brand small{color:var(--muted);font-size:11px;margin-top:5px}
+.side-nav{display:grid;gap:7px;margin-top:23px}
+.nav-item{border:1px solid transparent;background:transparent;color:#c1cada;text-align:right;padding:12px;border-radius:11px;cursor:pointer;display:flex;align-items:center;gap:12px}
+.nav-item span{width:23px;text-align:center;color:var(--gold2);font-size:18px}
+.nav-item:hover,.nav-item.active{background:#1b2940;border-color:#34445f;color:#fff}
+.nav-item.active{box-shadow:inset -3px 0 var(--gold)}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding:18px 8px 4px;color:#d9e2ef;font-size:12px;line-height:2}
+.sidebar-bottom small{color:var(--muted)}.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#55c99a;margin-left:7px}
+.main-area{min-width:0;padding:28px clamp(14px,3vw,38px) 50px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:25px}
+.topbar h1{font-size:27px;margin-top:4px}.eyebrow{font-size:11px;color:var(--gold);letter-spacing:.4px}
+.top-actions{display:flex;align-items:center;gap:12px}.admin-label{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:9px 12px;border-radius:30px}
+.menu-toggle{display:none;background:#1b2940;color:white;border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+.dashboard-section>.card{margin-bottom:18px}
+.welcome-panel{border:1px solid #594a2d;border-radius:18px;padding:27px;background:linear-gradient(115deg,#1b2940,#111a2b 70%,#302718);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.welcome-panel h2{font-size:24px;margin:8px 0}.welcome-panel p{color:#c0cada;margin:0;line-height:1.8;font-size:14px}.welcome-symbol{font-size:66px;color:var(--gold);opacity:.85;padding:0 20px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:17px 0}
+.stat-card{background:linear-gradient(145deg,#172238,#101827);border:1px solid var(--line);border-radius:15px;padding:19px}
+.stat-card span,.stat-card small{display:block;color:var(--muted);font-size:12px}.stat-card strong{display:block;color:var(--gold2);font-size:30px;margin:10px 0}.stat-card small{font-size:11px}
+.quick-card{margin-top:16px}.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.quick-link{background:#0d1626;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:right;cursor:pointer}
+.quick-link:hover{border-color:var(--gold)}.quick-link b,.quick-link span,.quick-link small{display:block}.quick-link b{font-size:23px;color:var(--gold);margin-bottom:9px}.quick-link span{font-weight:bold}.quick-link small{color:var(--muted);font-size:11px;margin-top:6px}
+.future-card{text-align:center;padding:48px 24px;max-width:850px;margin:25px auto!important}.future-icon{font-size:42px;color:var(--gold);margin-bottom:12px}.future-card h2{font-size:23px}.future-card p{max-width:650px;margin:0 auto 20px;color:var(--muted);line-height:2}
+.future-tag{display:inline-block;border:1px solid #65502d;background:#302718;color:#f0cf83;border-radius:30px;padding:8px 13px;font-size:12px}
+@media(max-width:900px){.admin-layout{grid-template-columns:220px minmax(0,1fr)}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.admin-layout{display:block}.sidebar{position:fixed;z-index:20;right:0;top:0;width:270px;transform:translateX(105%);transition:transform .2s;box-shadow:-15px 0 40px #0008}.sidebar.open{transform:translateX(0)}.main-area{padding:18px 13px 35px}.menu-toggle{display:block}.topbar{justify-content:flex-start}.topbar h1{font-size:22px}.top-actions{margin-right:auto}.admin-label{display:none}.stats-grid{grid-template-columns:1fr}.welcome-symbol{font-size:42px;padding:0}.welcome-panel{padding:20px}.quick-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.ad{grid-template-columns:1fr}.ad img{width:100%;height:150px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:17px}}
+</style>
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">م</span><div><strong>إدارة المنصة</strong><small>لوحة التحكم الرئيسية</small></div></div>
+    <nav class="side-nav" aria-label="القائمة الرئيسية">
+      <button class="nav-item active" data-section="overview"><span>⌂</span> الرئيسية</button>
+      <button class="nav-item" data-section="content"><span>▤</span> المواد والدروس</button>
+      <button class="nav-item" data-section="users"><span>♙</span> المستخدمون</button>
+      <button class="nav-item" data-section="ads"><span>▣</span> الإعلانات</button>
+      <button class="nav-item" data-section="teachers"><span>✧</span> المدرسون والسناتر</button>
+      <button class="nav-item" data-section="quizzes"><span>☷</span> الاختبارات والأسئلة</button>
+      <button class="nav-item" data-section="reports"><span>▥</span> الإحصائيات والتقارير</button>
+      <button class="nav-item" data-section="settings"><span>⚙</span> إعدادات الموقع</button>
+      <button class="nav-item" data-section="security"><span>◇</span> الصلاحيات والأمان</button>
+    </nav>
+    <div class="sidebar-bottom"><span class="live-dot"></span> اتصال Supabase<br><small id="connectionLabel">بانتظار التحقق من الجلسة</small></div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+      <div><div class="eyebrow">مساحة إدارة الموقع</div><h1 id="pageHeading">الرئيسية</h1></div>
+      <div class="top-actions"><span class="admin-label">مدير المنصة</span><button id="logoutBtn" class="btn secondary hidden">تسجيل الخروج</button></div>
+    </header>
+
+    <section id="loginView" class="card login">
+      <h2>دخول المسؤول</h2>
+      <p class="smallmuted">سجّل الدخول بحساب المسؤول الذي أنشأته في Supabase. لا يوجد إنشاء حساب من هذه الصفحة.</p>
+      <form id="loginForm">
+        <label for="email">البريد الإلكتروني</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label for="password">كلمة المرور</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <div class="actions"><button class="btn" id="loginBtn" type="submit">تسجيل الدخول</button></div>
+      </form>
+      <div id="loginMessage" class="notice hidden" role="status"></div>
+    </section>
+
+    <main id="dashboard" class="hidden">
+      <section class="dashboard-section" id="section-overview">
+        <div class="welcome-panel">
+          <div><div class="eyebrow">نظرة عامة</div><h2>أهلاً بك في لوحة إدارة المنصة</h2><p>من هنا ستدير محتوى الموقع وخدماته وإعداداته من مكان واحد.</p></div>
+          <div class="welcome-symbol">✦</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>إجمالي الإعلانات</span><strong id="statAds">—</strong><small>المحفوظة في قاعدة البيانات</small></article>
+          <article class="stat-card"><span>الإعلانات المنشورة والمفعّلة</span><strong id="statActiveAds">—</strong><small>حسب حالة الإعلان</small></article>
+          <article class="stat-card"><span>أقسام الإدارة</span><strong>8</strong><small>أقسام رئيسية قابلة للتطوير</small></article>
+        </div>
+        <section class="card quick-card"><h2>الوصول السريع</h2><div class="quick-grid">
+          <button class="quick-link" data-go="ads"><b>▣</b><span>إدارة الإعلانات</span><small>إضافة وتعديل وإيقاف</small></button>
+          <button class="quick-link" data-go="content"><b>▤</b><span>المواد والدروس</span><small>هيكل إدارة المحتوى</small></button>
+          <button class="quick-link" data-go="users"><b>♙</b><span>المستخدمون</span><small>قسم الإدارة المستقبلي</small></button>
+          <button class="quick-link" data-go="settings"><b>⚙</b><span>إعدادات الموقع</span><small>إحصائيات الزوار</small></button>
+        </div></section>
+        <div class="notice">مهم: الإعلانات وإحصائيات الزيارات متصلتان بقاعدة البيانات حاليًا. بقية الأقسام ما زالت هياكل جاهزة للتطوير.</div>
+      </section>
+
+      <section class="dashboard-section hidden" id="section-ads">
+        <section class="card">
+          <h2 id="formTitle">إضافة إعلان جديد</h2>
+          <form id="adForm">
+            <input id="adId" type="hidden">
+            <div class="grid">
+              <div><label for="title">عنوان الإعلان *</label><input id="title" maxlength="100" required></div>
+              <div><label for="placement">مكان الظهور</label><select id="placement"><option value="home-top">أعلى الصفحة الرئيسية</option><option value="home-middle">وسط الصفحة الرئيسية</option><option value="home-bottom">أسفل الصفحة الرئيسية</option><option value="all-pages">كل الصفحات</option></select></div>
+              <div class="full"><label for="description">وصف الإعلان</label><textarea id="description" maxlength="500"></textarea></div>
+              <div class="full">
+                <label for="imageFile">صورة الإعلان</label>
+                <div class="image-upload">
+                  <input id="imageFile" type="file" accept="image/*">
+                  <img id="imagePreview" class="image-preview" alt="معاينة صورة الإعلان">
+                  <div id="imageHelp" class="smallmuted">اختر صورة من جهازك (حتى 5 ميجابايت). سيتم رفعها إلى Supabase عند حفظ الإعلان. إذا كنت تعدّل إعلانًا ولم تختر صورة جديدة، ستظل الصورة الحالية كما هي.</div>
+                </div>
+              </div>
+              <div class="full"><label for="linkUrl">الرابط عند الضغط على الإعلان</label><input id="linkUrl" type="url" placeholder="https://example.com"></div>
+              <div><label for="startAt">تاريخ بداية العرض</label><input id="startAt" type="date"></div>
+              <div><label for="endAt">تاريخ نهاية العرض</label><input id="endAt" type="date"></div>
+              <div><label for="status">حالة النشر</label><select id="status"><option value="published">منشور</option><option value="draft">مسودة</option></select></div>
+              <div><label for="active">التفعيل</label><select id="active"><option value="true">مفعّل</option><option value="false">متوقف</option></select></div>
+            </div>
+            <div class="actions"><button class="btn" id="saveBtn" type="submit">حفظ الإعلان</button><button class="btn secondary hidden" id="cancelEditBtn" type="button">إلغاء التعديل</button></div>
+            <div id="formMessage" class="notice hidden" role="status"></div>
+          </form>
+        </section>
+        <section class="card" style="margin-top:20px">
+          <div class="toolbar"><div><h2 style="margin:0">الإعلانات الحالية</h2><div class="smallmuted">يمكنك تعديل الإعلان أو حذفه أو إيقافه.</div></div><button id="refreshBtn" class="btn secondary" type="button">تحديث القائمة</button></div>
+          <div id="adsList" class="list"><div class="empty">جارٍ تحميل الإعلانات...</div></div>
+        </section>
+      </section>
+
+      <section class="dashboard-section hidden" id="section-content"><section class="card future-card"><div class="future-icon">▤</div><h2>إدارة المواد والدروس</h2><p>سيكون هذا القسم مخصصًا لإضافة المواد الدراسية والفصول والدروس، وتعديل الشروحات والملفات والصور وترتيب المحتوى المنشور على الموقع.</p><span class="future-tag">هيكل القسم جاهز — الوظائف قيد التطوير</span></section></section>
+      <section class="dashboard-section hidden" id="section-users"><section class="card future-card"><div class="future-icon">♙</div><h2>إدارة المستخدمين</h2><p>إدارة حسابات الطلاب، ومراجعة بيانات الحسابات، وحالة الحسابات، والصلاحيات المسموح بها لكل فئة.</p><span class="future-tag">هيكل القسم جاهز — الوظائف قيد التطوير</span></section></section>
+      <section class="dashboard-section hidden" id="section-teachers"><section class="card future-card"><div class="future-icon">✧</div><h2>المدرسون والسناتر</h2><p>إضافة ملفات المدرسين والسناتر، وتعديل بيانات التواصل والتخصصات، وإدارة ظهورهم في دليل الموقع.</p><span class="future-tag">هيكل القسم جاهز — الوظائف قيد التطوير</span></section></section>
+      <section class="dashboard-section hidden" id="section-quizzes"><section class="card future-card"><div class="future-icon">☷</div><h2>الاختبارات والأسئلة</h2><p>إدارة بنوك الأسئلة والاختبارات، وتحديد الدرجات والإجابات الصحيحة والتفسيرات، ومراجعة نتائج الطلاب.</p><span class="future-tag">هيكل القسم جاهز — الوظائف قيد التطوير</span></section></section>
+      <section class="dashboard-section hidden" id="section-reports"><section class="card future-card"><div class="future-icon">▥</div><h2>الإحصائيات والتقارير</h2><p>عرض مؤشرات استخدام المنصة، ومتابعة نشاط الطلاب والمحتوى والإعلانات بعد ربط مصادر البيانات.</p><span class="future-tag">هيكل القسم جاهز — الوظائف قيد التطوير</span></section></section>
+
+      <section class="dashboard-section hidden" id="section-settings">
+        <section class="card">
+          <div class="toolbar"><div><h2 style="margin:0">إحصائيات زوار الموقع</h2><div class="smallmuted">بيانات الزيارات المسجلة في Supabase.</div></div><button id="refreshVisitors" class="btn secondary" type="button">تحديث الإحصائيات</button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><span>إجمالي الزيارات</span><strong id="visitorCount">—</strong><small>عدد مرات تسجيل الزيارة</small></article>
+            <article class="stat-card"><span>آخر زيارة مسجلة</span><strong id="lastVisit" style="font-size:16px;line-height:1.7">—</strong><small>حسب آخر تحديث في قاعدة البيانات</small></article>
+            <article class="stat-card"><span>حالة الاتصال</span><strong id="visitorStatus" style="font-size:20px">لم يتم الفحص</strong><small>حالة قراءة سجل الزيارات</small></article>
+          </div>
+          <div id="visitorMessage" class="notice hidden" role="status"></div>
+          <p class="smallmuted">ملاحظة: العداد يحسب مرات فتح الصفحات التي تحتوي على كود التتبع، وليس عدد الأشخاص المختلفين. يجب تثبيت كود التتبع على كل صفحة تريد احتساب زياراتها.</p>
+        </section>
+        <section class="card">
+          <h2>إعدادات عامة</h2>
+          <p class="smallmuted">سيتم إضافة التحكم في اسم المنصة ومظهرها والروابط العامة ورسائل التنبيه والخصائص العامة في مرحلة لاحقة.</p>
+          <span class="future-tag">باقي إعدادات الموقع قيد التطوير</span>
+        </section>
+      </section>
+
+      <section class="dashboard-section hidden" id="section-security"><section class="card future-card"><div class="future-icon">◇</div><h2>الصلاحيات والأمان</h2><p>تحديد حسابات الإدارة والمشرفين، وتنظيم صلاحيات الوصول، ومراجعة إعدادات الحماية وقواعد قاعدة البيانات.</p><span class="future-tag">هيكل القسم جاهز — الوظائف قيد التطوير</span></section></section>
+    </main>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+/* بيانات مشروع Supabase العامة */
+const SUPABASE_URL = "https://zfxxvxoysxfmpyywtwpv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
+const ADMIN_UID = "6eecbabc-389c-4592-ac9d-259915cc007c";
+const AD_IMAGE_BUCKET = "ad-images";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+
+const sectionTitles = {
+  overview:"الرئيسية",content:"المواد والدروس",users:"المستخدمون",ads:"الإعلانات",
+  teachers:"المدرسون والسناتر",quizzes:"الاختبارات والأسئلة",
+  reports:"الإحصائيات والتقارير",settings:"إعدادات الموقع",security:"الصلاحيات والأمان"
+};
+
+function openSection(name) {
+  document.querySelectorAll(".dashboard-section").forEach(section => {
+    section.classList.toggle("hidden", section.id !== "section-" + name);
+  });
+  document.querySelectorAll(".nav-item").forEach(button => {
+    button.classList.toggle("active", button.dataset.section === name);
+  });
+  $("pageHeading").textContent = sectionTitles[name] || "لوحة الإدارة";
+  $("sidebar").classList.remove("open");
+  if (name === "settings") loadVisitorStats();
+}
+
+document.querySelectorAll("[data-section]").forEach(button =>
+  button.addEventListener("click", () => openSection(button.dataset.section))
+);
+document.querySelectorAll("[data-go]").forEach(button =>
+  button.addEventListener("click", () => openSection(button.dataset.go))
+);
+$("menuToggle").addEventListener("click", () => $("sidebar").classList.toggle("open"));
+
+const loginView = $("loginView");
+const dashboard = $("dashboard");
+const logoutBtn = $("logoutBtn");
+let currentUser = null;
+let adsCache = [];
+let authCheckInProgress = false;
+let selectedImageFile = null;
+let currentImageUrl = "";
+
+function message(id, text, type = "") {
+  const element = $(id);
+  element.textContent = text;
+  element.className = "notice" + (type ? " " + type : "");
+  element.classList.remove("hidden");
+}
+function clearMessage(id) {
+  $(id).classList.add("hidden");
+}
+function setConnection(text) {
+  $("connectionLabel").textContent = text;
+}
+
+/* معاينة الصورة المختارة والاحتفاظ برابط الصورة الحالية أثناء التعديل */
+function clearImageSelection() {
+  selectedImageFile = null;
+  $("imageFile").value = "";
+  if (currentImageUrl) {
+    $("imagePreview").src = currentImageUrl;
+    $("imagePreview").classList.add("visible");
+  } else {
+    $("imagePreview").removeAttribute("src");
+    $("imagePreview").classList.remove("visible");
+  }
+  $("imageHelp").textContent = currentImageUrl
+    ? "الصورة الحالية محفوظة. اختر صورة جديدة فقط إذا أردت استبدالها."
+    : "اختر صورة من جهازك (حتى 5 ميجابايت). سيتم رفعها إلى Supabase عند حفظ الإعلان.";
+}
+$("imageFile").addEventListener("change", () => {
+  const file = $("imageFile").files?.[0] || null;
+  if (!file) {
+    selectedImageFile = null;
+    clearImageSelection();
+    return;
+  }
+  if (!file.type.startsWith("image/")) {
+    $("imageFile").value = "";
+    selectedImageFile = null;
+    message("formMessage", "الملف المختار ليس صورة صالحة.", "error");
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    $("imageFile").value = "";
+    selectedImageFile = null;
+    message("formMessage", "حجم الصورة أكبر من 5 ميجابايت. اختر صورة أصغر.", "error");
+    return;
+  }
+  selectedImageFile = file;
+  const reader = new FileReader();
+  reader.onload = () => {
+    $("imagePreview").src = String(reader.result);
+    $("imagePreview").classList.add("visible");
+    $("imageHelp").textContent = "معاينة الصورة الجديدة — سيتم رفعها عند الضغط على حفظ الإعلان.";
+  };
+  reader.readAsDataURL(file);
+});
+
+function showCurrentImage(url) {
+  currentImageUrl = url || "";
+  if (currentImageUrl) {
+    $("imagePreview").src = currentImageUrl;
+    $("imagePreview").classList.add("visible");
+  } else {
+    $("imagePreview").removeAttribute("src");
+    $("imagePreview").classList.remove("visible");
+  }
+  clearImageSelection();
+}
+
+/* رفع الصورة إلى Storage وإرجاع رابطها العام */
+async function uploadAdImage(file) {
+  const originalExt = (file.name.split(".").pop() || "jpg").toLowerCase();
+  const safeExt = /^[a-z0-9]{1,8}$/.test(originalExt) ? originalExt : "jpg";
+  const path = `${crypto.randomUUID()}.${safeExt}`;
+  const { error: uploadError } = await supabase.storage
+    .from(AD_IMAGE_BUCKET)
+    .upload(path, file, {
+      cacheControl: "3600",
+      contentType: file.type,
+      upsert: false
+    });
+  if (uploadError) throw uploadError;
+  const { data } = supabase.storage.from(AD_IMAGE_BUCKET).getPublicUrl(path);
+  if (!data?.publicUrl) throw new Error("تم رفع الصورة لكن تعذر إنشاء رابطها العام.");
+  return data.publicUrl;
+}
+
+function friendlyError(error) {
+  const code = error?.code || "";
+  const msg = String(error?.message || "");
+  if (code === "invalid_credentials" || /invalid login credentials/i.test(msg)) {
+    return "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+  }
+  if (/email not confirmed/i.test(msg)) {
+    return "يجب تأكيد البريد الإلكتروني لحساب Supabase أولًا.";
+  }
+  if (/permission denied|row-level security|rls/i.test(msg)) {
+    return "تم رفض العملية بسبب صلاحيات قاعدة البيانات. راجع سياسات RLS التي أعددناها.";
+  }
+  if (/failed to fetch|network/i.test(msg)) {
+    return "تعذر الاتصال. تحقق من الإنترنت ورابط Supabase ثم حاول مجددًا.";
+  }
+  if (/relation .* does not exist|could not find the table/i.test(msg)) {
+    return "جدول مطلوب غير موجود في Supabase. تأكد من تنفيذ أوامر SQL السابقة.";
+  }
+  return msg || "حدث خطأ غير متوقع. حاول مرة أخرى.";
+}
+
+async function verifyAdmin(user) {
+  if (!user || user.id !== ADMIN_UID) return false;
+
+  const { data, error } = await supabase
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error) throw error;
+  return Boolean(data);
+}
+
+function showDashboard(user) {
+  currentUser = user;
+  loginView.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  logoutBtn.classList.remove("hidden");
+  setConnection("تم التحقق من حساب الأدمن");
+  openSection("overview");
+  loadAds();
+}
+function showLogin() {
+  currentUser = null;
+  loginView.classList.remove("hidden");
+  dashboard.classList.add("hidden");
+  logoutBtn.classList.add("hidden");
+  setConnection("بانتظار تسجيل الدخول");
+}
+
+async function handleSession(session) {
+  if (authCheckInProgress) return;
+  authCheckInProgress = true;
+  try {
+    const user = session?.user;
+    if (!user) {
+      showLogin();
+      return;
+    }
+
+    const allowed = await verifyAdmin(user);
+    if (!allowed) {
+      await supabase.auth.signOut();
+      showLogin();
+      message("loginMessage", "هذا الحساب غير موجود ضمن حسابات الإدارة المصرح بها.", "error");
+      return;
+    }
+    showDashboard(user);
+  } catch (error) {
+    showLogin();
+    message("loginMessage", friendlyError(error), "error");
+  } finally {
+    authCheckInProgress = false;
+  }
+}
+
+/* استعادة جلسة الدخول عند فتح الصفحة */
+const { data: sessionResult, error: sessionError } = await supabase.auth.getSession();
+if (sessionError) {
+  showLogin();
+  message("loginMessage", friendlyError(sessionError), "error");
+} else {
+  await handleSession(sessionResult.session);
+}
+
+/* متابعة تسجيل الدخول والخروج */
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "TOKEN_REFRESHED") {
+    setTimeout(() => handleSession(session), 0);
+  }
+});
+
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage("loginMessage");
+  const button = $("loginBtn");
+  button.disabled = true;
+  button.textContent = "جارٍ التحقق...";
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: $("email").value.trim(),
+      password: $("password").value
+    });
+    if (error) throw error;
+
+    const allowed = await verifyAdmin(data.user);
+    if (!allowed) {
+      await supabase.auth.signOut();
+      throw new Error("هذا الحساب ليس ضمن حسابات المسؤولين المصرح لهم.");
+    }
+    showDashboard(data.user);
+  } catch (error) {
+    message("loginMessage", friendlyError(error), "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "تسجيل الدخول";
+  }
+});
+
+logoutBtn.addEventListener("click", async () => {
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    message("loginMessage", friendlyError(error), "error");
+    return;
+  }
+  showLogin();
+});
+
+/* إحصائيات الزوار من جدول site_stats */
+async function loadVisitorStats() {
+  if (!currentUser || currentUser.id !== ADMIN_UID) return;
+
+  const countElement = $("visitorCount");
+  const dateElement = $("lastVisit");
+  const statusElement = $("visitorStatus");
+  const refreshButton = $("refreshVisitors");
+
+  countElement.textContent = "…";
+  dateElement.textContent = "جارٍ التحميل";
+  statusElement.textContent = "جارٍ الفحص";
+  clearMessage("visitorMessage");
+  refreshButton.disabled = true;
+
+  try {
+    const { data, error } = await supabase
+      .from("site_stats")
+      .select("total_visits,last_visit")
+      .eq("id", 1)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      countElement.textContent = "0";
+      dateElement.textContent = "لا يوجد سجل زيارات";
+      statusElement.textContent = "متصل";
+      message("visitorMessage", "تم الاتصال بقاعدة البيانات، لكن سجل الزيارات غير موجود. تأكد من وجود صف في جدول site_stats بمعرّف id يساوي 1.", "error");
+      return;
+    }
+
+    countElement.textContent = Number(data.total_visits || 0).toLocaleString("ar-EG");
+    dateElement.textContent = data.last_visit
+      ? new Date(data.last_visit).toLocaleString("ar-EG")
+      : "لم تُسجل زيارة بعد";
+
+    statusElement.textContent = "متصل";
+    message("visitorMessage", "تم تحديث إحصائيات الزوار بنجاح من Supabase.", "success");
+  } catch (error) {
+    countElement.textContent = "—";
+    dateElement.textContent = "تعذر التحميل";
+    statusElement.textContent = "خطأ";
+    message("visitorMessage", friendlyError(error), "error");
+  } finally {
+    refreshButton.disabled = false;
+  }
+}
+$("refreshVisitors").addEventListener("click", loadVisitorStats);
+
+/* تجهيز بيانات الإعلان وتحويل أسماء الحقول إلى صيغة Supabase */
+function getFormData() {
+  const start = $("startAt").value;
+  const end = $("endAt").value;
+  if (start && end && end < start) {
+    throw new Error("تاريخ نهاية الإعلان يجب أن يكون بعد تاريخ البداية.");
+  }
+
+  const linkUrl = $("linkUrl").value.trim();
+  if (linkUrl && !/^https:\/\//i.test(linkUrl)) throw new Error("رابط الإعلان يجب أن يبدأ بـ https://");
+
+  return {
+    title: $("title").value.trim(),
+    description: $("description").value.trim(),
+    image_url: currentImageUrl,
+    link_url: linkUrl,
+    placement: $("placement").value,
+    start_at: start || null,
+    end_at: end || null,
+    status: $("status").value,
+    active: $("active").value === "true",
+    updated_at: new Date().toISOString()
+  };
+}
+
+$("adForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage("formMessage");
+
+  if (!currentUser || currentUser.id !== ADMIN_UID) {
+    return message("formMessage", "انتهت صلاحية الجلسة. سجّل الدخول مرة أخرى.", "error");
+  }
+
+  const button = $("saveBtn");
+  button.disabled = true;
+  button.textContent = "جارٍ الحفظ...";
+  try {
+    const data = getFormData();
+    if (!data.title) throw new Error("اكتب عنوان الإعلان أولًا.");
+    if (selectedImageFile) {
+      $("saveBtn").textContent = "جارٍ رفع الصورة...";
+      data.image_url = await uploadAdImage(selectedImageFile);
+    }
+
+    const id = $("adId").value;
+    let error;
+
+    if (id) {
+      ({ error } = await supabase.from("ads").update(data).eq("id", id));
+    } else {
+      ({ error } = await supabase.from("ads").insert(data));
+    }
+    if (error) throw error;
+
+    resetForm();
+    message("formMessage", id ? "تم تحديث الإعلان بنجاح." : "تمت إضافة الإعلان بنجاح.", "success");
+    await loadAds();
+  } catch (error) {
+    message("formMessage", friendlyError(error), "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "حفظ الإعلان";
+  }
+});
+
+function resetForm() {
+  $("adForm").reset();
+  $("adId").value = "";
+  currentImageUrl = "";
+  selectedImageFile = null;
+  clearImageSelection();
+  $("formTitle").textContent = "إضافة إعلان جديد";
+  $("saveBtn").textContent = "حفظ الإعلان";
+  $("cancelEditBtn").classList.add("hidden");
+}
+$("cancelEditBtn").addEventListener("click", resetForm);
+
+function escapeHtml(value = "") {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[character]));
+}
+
+function renderAds() {
+  $("statAds").textContent = adsCache.length.toLocaleString("ar-EG");
+  $("statActiveAds").textContent = adsCache
+    .filter(item => item.active === true && item.status === "published")
+    .length.toLocaleString("ar-EG");
+
+  const host = $("adsList");
+  if (!adsCache.length) {
+    host.innerHTML = '<div class="empty">لا توجد إعلانات حتى الآن. أضف أول إعلان من النموذج بالأعلى.</div>';
+    return;
+  }
+
+  host.innerHTML = adsCache.map(data => {
+    const isActive = data.active && data.status === "published";
+    const image = data.image_url
+      ? `<img src="${escapeHtml(data.image_url)}" alt="" loading="lazy" onerror="this.style.display='none'">`
+      : `<div class="empty" style="padding:10px">بدون صورة</div>`;
+
+    return `<article class="ad">${image}<div>
+      <h3>${escapeHtml(data.title || "إعلان بدون عنوان")}</h3>
+      <p>${escapeHtml(data.description || "لا يوجد وصف")}</p>
+      <span class="pill ${isActive ? "on" : "off"}">${isActive ? "مفعّل ومنشور" : "متوقف أو مسودة"}</span>
+      <span class="pill">${escapeHtml(data.placement || "غير محدد")}</span>
+      <div class="actions">
+        <button class="btn small secondary" data-edit="${data.id}">تعديل</button>
+        <button class="btn small ${data.active ? "danger" : "secondary"}" data-toggle="${data.id}">${data.active ? "إيقاف" : "تشغيل"}</button>
+        <button class="btn small danger" data-delete="${data.id}">حذف</button>
+      </div>
+    </div></article>`;
+  }).join("");
+
+  host.querySelectorAll("[data-edit]").forEach(button =>
+    button.addEventListener("click", () => editAd(button.dataset.edit))
+  );
+  host.querySelectorAll("[data-toggle]").forEach(button =>
+    button.addEventListener("click", () => toggleAd(button.dataset.toggle))
+  );
+  host.querySelectorAll("[data-delete]").forEach(button =>
+    button.addEventListener("click", () => removeAd(button.dataset.delete))
+  );
+}
+
+async function loadAds() {
+  if (!currentUser || currentUser.id !== ADMIN_UID) return;
+  const host = $("adsList");
+  host.innerHTML = '<div class="empty">جارٍ تحميل الإعلانات...</div>';
+
+  try {
+    const { data, error } = await supabase
+      .from("ads")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+    adsCache = data || [];
+    renderAds();
+  } catch (error) {
+    host.innerHTML = `<div class="notice error">${escapeHtml(friendlyError(error))}<br>تحقق من اتصال Supabase وسياسات صلاحيات جدول ads.</div>`;
+  }
+}
+
+function editAd(id) {
+  const data = adsCache.find(item => item.id === id);
+  if (!data) return;
+
+  $("adId").value = id;
+  $("title").value = data.title || "";
+  $("description").value = data.description || "";
+  showCurrentImage(data.image_url || "");
+  $("linkUrl").value = data.link_url || "";
+  $("placement").value = data.placement || "home-top";
+  $("startAt").value = data.start_at || "";
+  $("endAt").value = data.end_at || "";
+  $("status").value = data.status || "draft";
+  $("active").value = String(data.active === true);
+  $("formTitle").textContent = "تعديل الإعلان";
+  $("saveBtn").textContent = "حفظ التعديلات";
+  $("cancelEditBtn").classList.remove("hidden");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+async function toggleAd(id) {
+  const ad = adsCache.find(item => item.id === id);
+  if (!ad) return;
+
+  try {
+    const { error } = await supabase
+      .from("ads")
+      .update({ active: !ad.active, updated_at: new Date().toISOString() })
+      .eq("id", id);
+
+    if (error) throw error;
+    await loadAds();
+  } catch (error) {
+    alert(friendlyError(error));
+  }
+}
+
+async function removeAd(id) {
+  if (!confirm("هل أنت متأكد من حذف هذا الإعلان نهائيًا؟")) return;
+
+  try {
+    const { error } = await supabase.from("ads").delete().eq("id", id);
+    if (error) throw error;
+    await loadAds();
+  } catch (error) {
+    alert(friendlyError(error));
+  }
+}
+
+$("refreshBtn").addEventListener("click", loadAds);
+</script>
+</body>
+</html>

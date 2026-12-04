@@ -5,77 +5,180 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b11">
 <title>التاريخ | الصف الثالث الثانوي</title>
+
 <style>
-:root{--bg:#080b11;--panel:#111824;--panel2:#151e2b;--text:#f4f6fa;--muted:#aeb9c9;--gold:#e9c46a;--gold2:#c89b3c;--border:rgba(233,196,106,.20);--shadow:0 18px 50px rgba(0,0,0,.28)}
+:root{
+--bg:#080b11;--panel:#111824;--panel2:#151e2b;--text:#f4f6fa;
+--muted:#aeb9c9;--gold:#e9c46a;--gold2:#c89b3c;
+--border:rgba(233,196,106,.20);--shadow:0 18px 50px rgba(0,0,0,.28)
+}
 *{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 80% 0%,rgba(185,139,39,.10),transparent 34%),var(--bg);color:var(--text);line-height:1.7}
+body{
+margin:0;font-family:Arial,Tahoma,sans-serif;
+background:radial-gradient(ellipse at 80% 0%,rgba(185,139,39,.10),transparent 34%),var(--bg);
+color:var(--text);line-height:1.7
+}
 a{color:inherit;text-decoration:none}
 .container{width:min(1160px,92%);margin:auto}
-.site-header{position:sticky;top:0;z-index:20;background:rgba(8,11,17,.91);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.site-header{
+position:sticky;top:0;z-index:20;background:rgba(8,11,17,.91);
+backdrop-filter:blur(14px);border-bottom:1px solid var(--border)
+}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--gold)}
-.brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111}
+.brand-mark{
+width:39px;height:39px;display:grid;place-items:center;border-radius:12px;
+background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111
+}
 .header-actions{display:flex;gap:9px;align-items:center}
-.home-link,.theme-control{display:inline-flex;align-items:center;justify-content:center;min-height:41px;padding:8px 15px;border:1px solid var(--border);border-radius:999px;background:var(--panel);color:var(--text);font:inherit;cursor:pointer}
+.home-link,.theme-control{
+display:inline-flex;align-items:center;justify-content:center;min-height:41px;
+padding:8px 15px;border:1px solid var(--border);border-radius:999px;
+background:var(--panel);color:var(--text);font:inherit;cursor:pointer
+}
 .home-link:hover,.theme-control:hover{background:var(--gold);color:#111}
 .hero{position:relative;overflow:hidden;padding:68px 0 55px;text-align:center}
-.hero:before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(203,157,58,.13),transparent 68%);top:-260px;right:-100px;pointer-events:none}
+.hero:before{
+content:"";position:absolute;width:480px;height:480px;border-radius:50%;
+background:radial-gradient(circle,rgba(203,157,58,.13),transparent 68%);
+top:-260px;right:-100px;pointer-events:none
+}
 .hero-content{position:relative;max-width:850px;margin:auto}
-.eyebrow{display:inline-flex;padding:7px 14px;border:1px solid var(--border);border-radius:999px;background:rgba(233,196,106,.07);color:var(--gold);font-size:14px;font-weight:700}
+.eyebrow{
+display:inline-flex;padding:7px 14px;border:1px solid var(--border);border-radius:999px;
+background:rgba(233,196,106,.07);color:var(--gold);font-size:14px;font-weight:700
+}
 h1{font-size:clamp(34px,5vw,54px);line-height:1.3;margin:18px 0 10px}
-h1 span{color:var(--gold)}
+h1 span,.section-head h2 span{color:var(--gold)}
 .hero p{max-width:700px;margin:0 auto;color:var(--muted);font-size:17px}
 .section{padding:22px 0 75px}
 .section-head{text-align:center;margin-bottom:28px}
 .section-head h2{font-size:clamp(25px,4vw,34px);margin:7px 0}
-.section-head h2 span{color:var(--gold)}
 .section-head p{color:var(--muted);margin:0}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{display:flex;flex-direction:column;min-height:255px;padding:23px;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);transition:.23s}
+.card{
+display:flex;flex-direction:column;min-height:255px;padding:23px;
+background:linear-gradient(145deg,var(--panel2),var(--panel));
+border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);transition:.23s
+}
 .card:hover{transform:translateY(-5px);border-color:rgba(233,196,106,.58)}
 .card-top{display:flex;align-items:center;gap:13px;margin-bottom:13px}
-.card-icon{width:49px;height:49px;display:grid;place-items:center;border:1px solid var(--border);border-radius:15px;background:rgba(233,196,106,.09);font-size:25px;flex:none}
+.card-icon{
+width:49px;height:49px;display:grid;place-items:center;border:1px solid var(--border);
+border-radius:15px;background:rgba(233,196,106,.09);font-size:25px;flex:none
+}
 .card h3{margin:0;color:var(--gold);font-size:19px;line-height:1.5}
 .card p{color:var(--muted);margin:0 0 20px;flex:1;font-size:15px}
-.card-link,.pending{display:flex;align-items:center;justify-content:center;min-height:43px;padding:9px 13px;border:1px solid var(--gold2);border-radius:11px;color:var(--gold);font-weight:800;text-align:center}
+.card-link{
+display:flex;align-items:center;justify-content:center;min-height:43px;padding:9px 13px;
+border:1px solid var(--gold2);border-radius:11px;color:var(--gold);
+font-weight:800;text-align:center;transition:.2s
+}
 .card-link:hover{background:var(--gold);color:#111}
-.pending{border-color:rgba(255,255,255,.13);color:#9299a5;border-style:dashed}
-.note{margin-top:25px;padding:17px 19px;border-right:3px solid var(--gold);border-radius:12px;background:rgba(233,196,106,.055);color:var(--muted)}
+.note{
+margin-top:25px;padding:17px 19px;border-right:3px solid var(--gold);
+border-radius:12px;background:rgba(233,196,106,.055);color:var(--muted)
+}
 footer{padding:23px 0;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:14px}
-body.light-mode{--bg:#f4f6fa;--panel:#fff;--panel2:#fff;--text:#172033;--muted:#586579;--gold:#a77b20;--gold2:#c99b3c;--border:rgba(167,123,32,.22);--shadow:0 18px 45px rgba(35,45,65,.09);background:var(--bg);color:var(--text)}
+body.light-mode{
+--bg:#f4f6fa;--panel:#fff;--panel2:#fff;--text:#172033;--muted:#586579;
+--gold:#a77b20;--gold2:#c99b3c;--border:rgba(167,123,32,.22);
+--shadow:0 18px 45px rgba(35,45,65,.09);background:var(--bg);color:var(--text)
+}
 body.light-mode .site-header{background:rgba(244,246,250,.92)}
 body.light-mode .home-link,body.light-mode .theme-control{background:#fff;color:#172033}
-body.light-mode .pending{color:#687181;border-color:#d7dce5}
 @media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.header-inner{min-height:65px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}.home-link,.theme-control{padding:7px 10px;font-size:13px}.hero{padding:50px 0 35px}.cards{grid-template-columns:1fr}.card{min-height:220px}.section{padding-bottom:50px}}
+@media(max-width:600px){
+.header-inner{min-height:65px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}
+.home-link,.theme-control{padding:7px 10px;font-size:13px}
+.hero{padding:50px 0 35px}.cards{grid-template-columns:1fr}
+.card{min-height:220px}.section{padding-bottom:50px}
+}
 </style>
 </head>
 <body>
-<header class="site-header"><div class="container header-inner">
+<header class="site-header">
+<div class="container header-inner">
 <a class="brand" href="index.html"><span class="brand-mark">🚀</span><span>موقعي</span></a>
 <div class="header-actions"><a class="home-link" href="index.html">⌂ الرئيسية</a></div>
-</div></header>
+</div>
+</header>
+
 <main>
-<section class="hero"><div class="container hero-content">
+<section class="hero">
+<div class="container hero-content">
 <span class="eyebrow">🏛️ المواد الأدبية · الصف الثالث الثانوي</span>
 <h1>قسم <span>التاريخ</span></h1>
 <p>تاريخ مصر والعرب الحديث والمعاصر. اختر الفصل الذي تريد مذاكرته، وانتقل إلى الشرح والمراجعة والتدريبات.</p>
-</div></section>
-<section class="section"><div class="container">
-<div class="section-head"><span class="eyebrow">محتوى المنهج</span><h2>فصول <span>الكتاب</span></h2><p>الفصل الأول متاح للمذاكرة حاليًا، وباقي الفصول ستُجهز تباعًا.</p></div>
-<div class="cards">
-<article class="card"><div class="card-top"><div class="card-icon">⚔️</div><h3>الفصل الأول<br>الحملة الفرنسية على مصر والشام</h3></div><p>أسباب الحملة، أحوال المجتمع المصري، المقاومة، جلاء الحملة وآثار الوجود الفرنسي.</p><a class="card-link" href="history-chapter1.html">دخول الفصل الأول ←</a></article>
-<article class="card"><div class="card-top"><div class="card-icon">🏗️</div><h3>الفصل الثاني<br>بناء الدولة الحديثة في مصر</h3></div><p>بناء الدولة الحديثة في مصر خلال القرن التاسع عشر وحتى الثورة العرابية.</p><span class="pending">قيد التجهيز</span></article>
-<article class="card"><div class="card-top"><div class="card-icon">📜</div><h3>الفصل الثالث<br>مصر منذ الثورة العرابية حتى الحرب العالمية الأولى</h3></div><p>التطورات السياسية في مصر حتى الحرب العالمية الأولى.</p><span class="pending">قيد التجهيز</span></article>
-<article class="card"><div class="card-top"><div class="card-icon">🌍</div><h3>الفصل الرابع<br>مصر بعد الحرب العالمية الأولى</h3></div><p>أهم الأحداث والتطورات في مصر بعد الحرب العالمية الأولى.</p><span class="pending">قيد التجهيز</span></article>
-<article class="card"><div class="card-top"><div class="card-icon">🗺️</div><h3>الفصل الخامس<br>التوسع الاستعماري في البلاد العربية قبل الحرب العالمية الأولى</h3></div><p>التوسع الاستعماري في البلاد العربية قبل الحرب العالمية الأولى وحتى الاستقلال.</p><span class="pending">قيد التجهيز</span></article>
-<article class="card"><div class="card-top"><div class="card-icon">🧭</div><h3>الفصل السادس<br>التوسع الاستعماري في البلاد العربية بعد الحرب العالمية الأولى</h3></div><p>التوسع الاستعماري في البلاد العربية تحت الحكم العثماني بعد الحرب العالمية الأولى وحتى الاستقلال.</p><span class="pending">قيد التجهيز</span></article>
-<article class="card"><div class="card-top"><div class="card-icon">🤝</div><h3>الفصل السابع<br>مصر وقضايا العالم العربي المعاصر</h3></div><p>دور مصر في قضايا العالم العربي المعاصر.</p><span class="pending">قيد التجهيز</span></article>
-<article class="card"><div class="card-top"><div class="card-icon">🇪🇬</div><h3>الفصل الثامن<br>ثورتا 25 يناير 2011 و30 يونيو 2013</h3></div><p>الأحداث والتطورات المرتبطة بالثورتين.</p><span class="pending">قيد التجهيز</span></article>
 </div>
-<div class="note">ملاحظة: سنضيف شرح كل فصل وتدريباته اعتمادًا على كتاب المنهج، مع الحفاظ على نفس شكل الموقع في جميع الصفحات.</div>
-</div></section>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">محتوى المنهج</span>
+<h2>فصول <span>الكتاب</span></h2>
+<p>اختر أي فصل لفتح صفحة الشرح والمراجعة والتدريبات الخاصة به.</p>
+</div>
+
+<div class="cards">
+<article class="card">
+<div class="card-top"><div class="card-icon">⚔️</div><h3>الفصل الأول<br>الحملة الفرنسية على مصر والشام</h3></div>
+<p>أسباب الحملة، أحوال المجتمع المصري، المقاومة، جلاء الحملة وآثار الوجود الفرنسي.</p>
+<a class="card-link" href="history-chapter1.html">دخول الفصل الأول ←</a>
+</article>
+
+<article class="card">
+<div class="card-top"><div class="card-icon">🏗️</div><h3>الفصل الثاني<br>بناء الدولة الحديثة في مصر</h3></div>
+<p>بناء الدولة الحديثة في مصر خلال القرن التاسع عشر وحتى الثورة العرابية.</p>
+<a class="card-link" href="history-chapter2.html">دخول الفصل الثاني ←</a>
+</article>
+
+<article class="card">
+<div class="card-top"><div class="card-icon">📜</div><h3>الفصل الثالث<br>مصر منذ الثورة العرابية حتى الحرب العالمية الأولى</h3></div>
+<p>التطورات السياسية في مصر حتى الحرب العالمية الأولى.</p>
+<a class="card-link" href="history-chapter3.html">دخول الفصل الثالث ←</a>
+</article>
+
+<article class="card">
+<div class="card-top"><div class="card-icon">🌍</div><h3>الفصل الرابع<br>مصر بعد الحرب العالمية الأولى</h3></div>
+<p>ثورة 1919، تصريح 28 فبراير، دستور 1923، ومعاهدة 1936.</p>
+<a class="card-link" href="history-chapter4.html">دخول الفصل الرابع ←</a>
+</article>
+
+<article class="card">
+<div class="card-top"><div class="card-icon">🗺️</div><h3>الفصل الخامس<br>التوسع الاستعماري في البلاد العربية قبل الحرب العالمية الأولى</h3></div>
+<p>التوسع الاستعماري في البلاد العربية قبل الحرب العالمية الأولى وحتى الاستقلال.</p>
+<a class="card-link" href="history-chapter5.html">دخول الفصل الخامس ←</a>
+</article>
+
+<article class="card">
+<div class="card-top"><div class="card-icon">🧭</div><h3>الفصل السادس<br>التوسع الاستعماري في البلاد العربية بعد الحرب العالمية الأولى</h3></div>
+<p>التوسع الاستعماري في البلاد العربية بعد الحرب العالمية الأولى وحتى الاستقلال.</p>
+<a class="card-link" href="history-chapter6.html">دخول الفصل السادس ←</a>
+</article>
+
+<article class="card">
+<div class="card-top"><div class="card-icon">🤝</div><h3>الفصل السابع<br>مصر وقضايا العالم العربي المعاصر</h3></div>
+<p>دور مصر في قضايا العالم العربي المعاصر.</p>
+<a class="card-link" href="history-chapter7.html">دخول الفصل السابع ←</a>
+</article>
+
+<article class="card">
+<div class="card-top"><div class="card-icon">🇪🇬</div><h3>الفصل الثامن<br>ثورتا 25 يناير 2011 و30 يونيو 2013</h3></div>
+<p>الأحداث والتطورات المرتبطة بالثورتين.</p>
+<a class="card-link" href="history-chapter8.html">دخول الفصل الثامن ←</a>
+</article>
+</div>
+
+<div class="note">
+ملاحظة: تم تفعيل روابط الفصول الثمانية. تأكد من رفع ملفات الفصول بجانب ملف history.html داخل GitHub Pages وبنفس أسماء الملفات المكتوبة في الروابط.
+</div>
+</div>
+</section>
 </main>
+
 <footer>جميع الحقوق محفوظة © 2026</footer>
 <script src="theme.js"></script>
-</body></html>
+</body>
+</html>
