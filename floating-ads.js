@@ -174,7 +174,7 @@ function renderFloatingAd(ad) {
     const wrapper = document.createElement(ad.link_url ? 'a' : 'div');
     wrapper.className = 'floating-ad-link';
 
-    if (ad.link_url) {
+    if (ad.link_url && /^https:\/\//i.test(ad.link_url)) {
         wrapper.href = ad.link_url;
         wrapper.target = '_blank';
         wrapper.rel = 'noopener noreferrer';

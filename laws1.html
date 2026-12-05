@@ -1,663 +1,95 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>قوانين الباب الأول ⚡</title>
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #0b0b0b;
-            color: white;
-        }
-
-        /* ===== الشريط العلوي ===== */
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-
-            padding: 18px 8%;
-
-            background: #141414;
-
-            border-bottom: 1px solid #333;
-        }
-
-        header h2 {
-            margin: 0;
-            color: gold;
-        }
-
-        header a {
-            color: white;
-            text-decoration: none;
-
-            padding: 10px 18px;
-
-            border: 1px solid #444;
-            border-radius: 20px;
-
-            transition: 0.3s;
-        }
-
-        header a:hover {
-            color: black;
-            background: gold;
-        }
-
-        /* ===== الصفحة ===== */
-
-        .laws {
-            padding: 60px 8%;
-            text-align: center;
-        }
-
-        .laws h1 {
-            font-size: 40px;
-            margin-bottom: 10px;
-        }
-
-        .laws h1 span {
-            color: gold;
-        }
-
-        .laws > p {
-            color: #bbb;
-            font-size: 18px;
-            margin-bottom: 40px;
-        }
-
-        /* ===== كروت القوانين ===== */
-
-        .law-card {
-
-            max-width: 700px;
-
-            margin: 20px auto;
-
-            padding: 25px;
-
-            background: #181818;
-
-            border: 1px solid #333;
-
-            border-radius: 18px;
-
-            transition: 0.3s;
-        }
-
-        .law-card:hover {
-            border-color: gold;
-            transform: translateY(-4px);
-        }
-
-        .law-card h3 {
-            color: gold;
-
-            font-size: 24px;
-
-            margin-bottom: 20px;
-        }
-
-        /* ===== المعادلة ===== */
-
-        .formula {
-
-            direction: ltr;
-
-            font-size: 28px;
-
-            font-weight: bold;
-
-            color: white;
-
-            background: #101010;
-
-            border: 1px solid #333;
-
-            border-radius: 12px;
-
-            padding: 18px;
-
-            margin-top: 10px;
-
-            overflow-x: auto;
-        }
-
-        /* ===== شرح الرموز ===== */
-
-        .symbols {
-
-            margin-top: 15px;
-
-            color: #bbb;
-
-            line-height: 1.8;
-
-            font-size: 16px;
-        }
-
-        /* ===== الفوتر ===== */
-
-        footer {
-
-            padding: 25px;
-
-            text-align: center;
-
-            background: #080808;
-
-            color: #888;
-        }
-
-        /* ===== الوضع الفاتح ===== */
-
-        body.light-mode {
-            background: #f5f5f5;
-            color: #111;
-        }
-
-        body.light-mode header {
-            background: white;
-            border-bottom-color: #ddd;
-        }
-
-        body.light-mode header a {
-            color: #111;
-            border-color: #ccc;
-        }
-
-        body.light-mode .laws > p {
-            color: #555;
-        }
-
-        body.light-mode .law-card {
-            background: white;
-            border-color: #ddd;
-        }
-
-        body.light-mode .formula {
-            background: #f1f1f1;
-            color: #111;
-            border-color: #ccc;
-        }
-
-        body.light-mode .symbols {
-            color: #555;
-        }
-
-        body.light-mode footer {
-            background: #eee;
-            color: #666;
-        }
-
-        /* ===== الموبايل ===== */
-
-        @media (max-width: 700px) {
-
-            header {
-                padding: 15px 5%;
-            }
-
-            header h2 {
-                font-size: 20px;
-            }
-
-            .laws {
-                padding: 45px 5%;
-            }
-
-            .laws h1 {
-                font-size: 30px;
-            }
-
-            .law-card {
-                padding: 20px 15px;
-            }
-
-            .law-card h3 {
-                font-size: 20px;
-            }
-
-            .formula {
-                font-size: 23px;
-                padding: 15px 10px;
-            }
-
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b11">
+<title>قوانين الباب الأول ⚡</title>
+<style>
+:root{--bg:#080b11;--panel:#111824;--panel2:#151e2b;--text:#f4f6fa;--muted:#aeb9c9;--gold:#e9c46a;--gold2:#c89b3c;--border:rgba(233,196,106,.20);--shadow:0 18px 50px rgba(0,0,0,.28);--code:#0b1018}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 80% 0%,rgba(185,139,39,.10),transparent 34%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,92%);margin:auto}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(8,11,17,.91);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--gold)}
+.brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111}
+.header-actions{display:flex;gap:9px;align-items:center}
+.home-link,.theme-control{display:inline-flex;align-items:center;justify-content:center;min-height:41px;padding:8px 15px;border:1px solid var(--border);border-radius:999px;background:var(--panel);color:var(--text);font:inherit;cursor:pointer}
+.home-link:hover,.theme-control:hover{background:var(--gold);color:#111}
+.hero{position:relative;overflow:hidden;padding:60px 0 40px;text-align:center}
+.hero:before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(203,157,58,.13),transparent 68%);top:-260px;right:-100px;pointer-events:none}
+.hero-content{position:relative;max-width:850px;margin:auto}
+.eyebrow{display:inline-flex;padding:7px 14px;border:1px solid var(--border);border-radius:999px;background:rgba(233,196,106,.07);color:var(--gold);font-size:14px;font-weight:700}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.3;margin:18px 0 10px}
+h1 span{color:var(--gold)}
+.hero p{max-width:700px;margin:0 auto;color:var(--muted);font-size:17px}
+.section{padding:10px 0 70px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;min-height:255px;padding:23px;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);transition:.23s}
+.card:hover,.law-card:hover{transform:translateY(-4px);border-color:rgba(233,196,106,.58)}
+.card-top{display:flex;align-items:center;gap:13px;margin-bottom:13px}
+.card-icon{width:49px;height:49px;display:grid;place-items:center;border:1px solid var(--border);border-radius:15px;background:rgba(233,196,106,.09);font-size:25px;flex:none}
+.card h3{margin:0;color:var(--gold);font-size:19px}
+.card p{color:var(--muted);margin:0 0 20px;flex:1;font-size:15px}
+.card-link{display:flex;align-items:center;justify-content:center;min-height:43px;padding:9px 13px;border:1px solid var(--gold2);border-radius:11px;color:var(--gold);font-weight:800;text-align:center;transition:.2s}
+.card-link:hover{background:var(--gold);color:#111}
+.laws-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.law-card{padding:22px;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);transition:.23s;min-width:0}
+.law-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.law-num{width:36px;height:36px;display:grid;place-items:center;flex:none;border-radius:11px;background:rgba(233,196,106,.1);border:1px solid var(--border);color:var(--gold);font-weight:800;font-size:15px}
+.law-card h3{margin:0;color:var(--gold);font-size:18px;line-height:1.5}
+.formula{direction:ltr;text-align:center;font-size:25px;font-weight:bold;color:var(--text);background:var(--code);border:1px solid var(--border);border-radius:13px;padding:14px;margin-top:10px;overflow-x:auto}
+.symbols{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.symbols span{padding:5px 11px;border-radius:999px;background:rgba(233,196,106,.07);border:1px solid var(--border);color:var(--muted);font-size:14px}
+footer{padding:23px 0;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:14px}
+body.light-mode{--bg:#f4f6fa;--panel:#fff;--panel2:#fff;--text:#172033;--muted:#586579;--gold:#a77b20;--gold2:#c99b3c;--border:rgba(167,123,32,.22);--shadow:0 18px 45px rgba(35,45,65,.09);--code:#f3f5f9;background:var(--bg);color:var(--text)}
+body.light-mode .site-header{background:rgba(244,246,250,.92)}
+body.light-mode .home-link,body.light-mode .theme-control{background:#fff;color:#172033}
+@media(max-width:850px){.laws-grid,.cards{grid-template-columns:1fr}}
+@media(max-width:600px){.header-inner{min-height:65px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}.home-link,.theme-control{padding:7px 10px;font-size:13px}.hero{padding:44px 0 28px}.law-card{padding:18px 14px}.formula{font-size:21px;padding:12px 8px}.law-card h3{font-size:17px}}
+</style>
 </head>
-
-
 <body>
-
-
-    <!-- ===== الشريط العلوي ===== -->
-
-    <header>
-
-        <h2>⚡ قوانين الباب الأول</h2>
-
-        <a href="laws.html">
-            رجوع
-        </a>
-
-    </header>
-
-
-    <!-- ===== المحتوى ===== -->
-
-    <section class="laws">
-
-        <h1>
-            قوانين <span>الباب الأول</span> ⚡
-        </h1>
-
-        <p>
-            قوانين التيار الكهربي وقانون أوم وقوانين كيرشوف
-        </p>
-
-
-        <!-- ===== قانون 1 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                شدة التيار الكهربي
-            </h3>
-
-            <div class="formula">
-                I = Q / t
-            </div>
-
-            <div class="symbols">
-                I = شدة التيار &nbsp; | &nbsp;
-                Q = كمية الكهربية &nbsp; | &nbsp;
-                t = الزمن
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 2 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                كمية الكهربية
-            </h3>
-
-            <div class="formula">
-                Q = I × t
-            </div>
-
-            <div class="symbols">
-                Q = كمية الكهربية &nbsp; | &nbsp;
-                I = شدة التيار &nbsp; | &nbsp;
-                t = الزمن
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 3 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                فرق الجهد الكهربي
-            </h3>
-
-            <div class="formula">
-                V = W / Q
-            </div>
-
-            <div class="symbols">
-                V = فرق الجهد &nbsp; | &nbsp;
-                W = الشغل &nbsp; | &nbsp;
-                Q = كمية الكهربية
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 4 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                قانون أوم
-            </h3>
-
-            <div class="formula">
-                V = I × R
-            </div>
-
-            <div class="symbols">
-                V = فرق الجهد &nbsp; | &nbsp;
-                I = شدة التيار &nbsp; | &nbsp;
-                R = المقاومة
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 5 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                المقاومة
-            </h3>
-
-            <div class="formula">
-                R = V / I
-            </div>
-
-            <div class="symbols">
-                R = المقاومة &nbsp; | &nbsp;
-                V = فرق الجهد &nbsp; | &nbsp;
-                I = شدة التيار
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 6 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                المقاومة النوعية
-            </h3>
-
-            <div class="formula">
-                R = ρ × L / A
-            </div>
-
-            <div class="symbols">
-                ρ = المقاومة النوعية &nbsp; | &nbsp;
-                L = طول الموصل &nbsp; | &nbsp;
-                A = مساحة المقطع
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 7 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                مساحة مقطع السلك عند معرفة القطر
-            </h3>
-
-            <div class="formula">
-                A = πd² / 4
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 8 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                المقاومة المكافئة على التوالي
-            </h3>
-
-            <div class="formula">
-                Req = R₁ + R₂ + R₃ + ...
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 9 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                المقاومة المكافئة لمقاومتين على التوازي
-            </h3>
-
-            <div class="formula">
-                Req = R₁ × R₂ / (R₁ + R₂)
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 10 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                المقاومة المكافئة على التوازي
-            </h3>
-
-            <div class="formula">
-                1 / Req = 1 / R₁ + 1 / R₂ + 1 / R₃ + ...
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 11 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                القوة الدافعة الكهربية
-            </h3>
-
-            <div class="formula">
-                ε = W / Q
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 12 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                تيار الدائرة مع المقاومة الداخلية
-            </h3>
-
-            <div class="formula">
-                I = ε / (R + r)
-            </div>
-
-            <div class="symbols">
-                ε = القوة الدافعة الكهربية &nbsp; | &nbsp;
-                R = المقاومة الخارجية &nbsp; | &nbsp;
-                r = المقاومة الداخلية
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 13 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                فرق الجهد الطرفي للبطارية
-            </h3>
-
-            <div class="formula">
-                V = ε - Ir
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 14 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                البطاريات المتماثلة على التوالي
-            </h3>
-
-            <div class="formula">
-                εeq = nε
-            </div>
-
-            <div class="formula">
-                req = nr
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 15 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                البطاريات المتماثلة على التوازي
-            </h3>
-
-            <div class="formula">
-                εeq = ε
-            </div>
-
-            <div class="formula">
-                req = r / n
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 16 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                قانون كيرشوف الأول
-            </h3>
-
-            <div class="formula">
-                ΣI الداخل = ΣI الخارج
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 17 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                قانون كيرشوف الثاني
-            </h3>
-
-            <div class="formula">
-                Σε = ΣIR
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 18 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                القدرة الكهربية
-            </h3>
-
-            <div class="formula">
-                P = VI
-            </div>
-
-            <div class="formula">
-                P = I²R
-            </div>
-
-            <div class="formula">
-                P = V² / R
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 19 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                الطاقة الكهربية
-            </h3>
-
-            <div class="formula">
-                E = Pt
-            </div>
-
-            <div class="formula">
-                E = VIt
-            </div>
-
-            <div class="formula">
-                E = I²Rt
-            </div>
-
-            <div class="formula">
-                E = V²t / R
-            </div>
-
-        </div>
-
-
-        <!-- ===== قانون 20 ===== -->
-
-        <div class="law-card">
-
-            <h3>
-                تحويل الطاقة الكهربائية
-            </h3>
-
-            <div class="formula">
-                1 kWh = 3.6 × 10⁶ J
-            </div>
-
-        </div>
-
-
-    </section>
-
-
-    <!-- ===== الفوتر ===== -->
-
-    <footer>
-
-        جميع الحقوق محفوظة © 2026
-
-    </footer>
-
-
-    <script src="theme.js"></script>
-
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="index.html"><span class="brand-mark">🚀</span><span>موقعي</span></a>
+<div class="header-actions"><a class="home-link" href="laws.html">→ رجوع</a><a class="home-link" href="index.html">⌂ الرئيسية</a></div>
+</div>
+</header>
+<main>
+<section class="hero"><div class="container hero-content">
+<span class="eyebrow">⚡ الباب الأول · الكهربية</span>
+<h1>قوانين <span>الباب الأول</span></h1>
+<p>قوانين التيار الكهربي وقانون أوم وقوانين كيرشوف</p>
+</div></section>
+<section class="section"><div class="container">
+<div class="laws-grid">
+<article class="law-card" id="law1"><div class="law-head"><span class="law-num">1</span><h3>شدة التيار الكهربي</h3></div><div class="formula">I = Q / t</div><div class="symbols"><span>I = شدة التيار</span><span>Q = كمية الكهربية</span><span>t = الزمن</span></div></article>
+<article class="law-card" id="law2"><div class="law-head"><span class="law-num">2</span><h3>كمية الكهربية</h3></div><div class="formula">Q = I × t</div><div class="symbols"><span>Q = كمية الكهربية</span><span>I = شدة التيار</span><span>t = الزمن</span></div></article>
+<article class="law-card" id="law3"><div class="law-head"><span class="law-num">3</span><h3>فرق الجهد الكهربي</h3></div><div class="formula">V = W / Q</div><div class="symbols"><span>V = فرق الجهد</span><span>W = الشغل</span><span>Q = كمية الكهربية</span></div></article>
+<article class="law-card" id="law4"><div class="law-head"><span class="law-num">4</span><h3>قانون أوم</h3></div><div class="formula">V = I × R</div><div class="symbols"><span>V = فرق الجهد</span><span>I = شدة التيار</span><span>R = المقاومة</span></div></article>
+<article class="law-card" id="law5"><div class="law-head"><span class="law-num">5</span><h3>المقاومة</h3></div><div class="formula">R = V / I</div><div class="symbols"><span>R = المقاومة</span><span>V = فرق الجهد</span><span>I = شدة التيار</span></div></article>
+<article class="law-card" id="law6"><div class="law-head"><span class="law-num">6</span><h3>المقاومة النوعية</h3></div><div class="formula">R = ρ × L / A</div><div class="symbols"><span>ρ = المقاومة النوعية</span><span>L = طول الموصل</span><span>A = مساحة المقطع</span></div></article>
+<article class="law-card" id="law7"><div class="law-head"><span class="law-num">7</span><h3>مساحة مقطع السلك عند معرفة القطر</h3></div><div class="formula">A = πd² / 4</div></article>
+<article class="law-card" id="law8"><div class="law-head"><span class="law-num">8</span><h3>المقاومة المكافئة على التوالي</h3></div><div class="formula">Req = R₁ + R₂ + R₃ + ...</div></article>
+<article class="law-card" id="law9"><div class="law-head"><span class="law-num">9</span><h3>المقاومة المكافئة لمقاومتين على التوازي</h3></div><div class="formula">Req = R₁ × R₂ / (R₁ + R₂)</div></article>
+<article class="law-card" id="law10"><div class="law-head"><span class="law-num">10</span><h3>المقاومة المكافئة على التوازي</h3></div><div class="formula">1 / Req = 1 / R₁ + 1 / R₂ + 1 / R₃ + ...</div></article>
+<article class="law-card" id="law11"><div class="law-head"><span class="law-num">11</span><h3>القوة الدافعة الكهربية</h3></div><div class="formula">ε = W / Q</div></article>
+<article class="law-card" id="law12"><div class="law-head"><span class="law-num">12</span><h3>تيار الدائرة مع المقاومة الداخلية</h3></div><div class="formula">I = ε / (R + r)</div><div class="symbols"><span>ε = القوة الدافعة الكهربية</span><span>R = المقاومة الخارجية</span><span>r = المقاومة الداخلية</span></div></article>
+<article class="law-card" id="law13"><div class="law-head"><span class="law-num">13</span><h3>فرق الجهد الطرفي للبطارية</h3></div><div class="formula">V = ε - Ir</div></article>
+<article class="law-card" id="law14"><div class="law-head"><span class="law-num">14</span><h3>البطاريات المتماثلة على التوالي</h3></div><div class="formula">εeq = nε</div><div class="formula">req = nr</div></article>
+<article class="law-card" id="law15"><div class="law-head"><span class="law-num">15</span><h3>البطاريات المتماثلة على التوازي</h3></div><div class="formula">εeq = ε</div><div class="formula">req = r / n</div></article>
+<article class="law-card" id="law16"><div class="law-head"><span class="law-num">16</span><h3>قانون كيرشوف الأول</h3></div><div class="formula">ΣI الداخل = ΣI الخارج</div></article>
+<article class="law-card" id="law17"><div class="law-head"><span class="law-num">17</span><h3>قانون كيرشوف الثاني</h3></div><div class="formula">Σε = ΣIR</div></article>
+<article class="law-card" id="law18"><div class="law-head"><span class="law-num">18</span><h3>القدرة الكهربية</h3></div><div class="formula">P = VI</div><div class="formula">P = I²R</div><div class="formula">P = V² / R</div></article>
+<article class="law-card" id="law19"><div class="law-head"><span class="law-num">19</span><h3>الطاقة الكهربية</h3></div><div class="formula">E = Pt</div><div class="formula">E = VIt</div><div class="formula">E = I²Rt</div><div class="formula">E = V²t / R</div></article>
+<article class="law-card" id="law20"><div class="law-head"><span class="law-num">20</span><h3>تحويل الطاقة الكهربائية</h3></div><div class="formula">1 kWh = 3.6 × 10⁶ J</div></article>
+</div>
+</div></section>
+</main>
+<footer>جميع الحقوق محفوظة © 2026</footer>
+<script src="theme.js"></script>
 </body>
-
 </html>

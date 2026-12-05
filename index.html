@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>موقعي 🚀 | منصة مذاكرة</title>
 <meta name="description" content="منصة تعليمية تجمع المواد الدراسية في مكان واحد، مع الشرح والتدريبات والأدوات التفاعلية.">
+<meta name="theme-color" content="#080b11">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="موقعي | منصة مذاكرة">
+<meta property="og:description" content="منصة تعليمية تجمع المواد الدراسية في مكان واحد، مع الشرح والتدريبات والأدوات التفاعلية.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="موقعي | منصة مذاكرة">
+<meta name="twitter:description" content="منصة تعليمية تجمع المواد الدراسية في مكان واحد، مع الشرح والتدريبات والأدوات التفاعلية.">
+<meta name="twitter:image" content="og-image.png">
 <style>
 :root{
 --bg:#080b11;--panel:#111824;--panel2:#151e2b;--text:#f4f6fa;--muted:#aeb9c9;
@@ -123,6 +134,12 @@ nav.open{display:flex}
 .ad-empty{display:none}
 @media(max-width:650px){.ad-card a{grid-template-columns:1fr}.ad-card img{height:170px}.ad-copy{padding:14px}}
 
+.subject-card-soon{opacity:.55;filter:grayscale(1)}
+.soon-pill{display:inline-flex;align-self:flex-start;width:fit-content;margin-top:18px;padding:4px 14px;border-radius:999px;background:rgba(174,185,201,.18);border:1px solid rgba(174,185,201,.35);color:var(--muted);font-size:13px;font-weight:bold}
+.track-filter{display:flex;justify-content:center;gap:10px;margin:0 0 26px;flex-wrap:wrap}
+.track-btn{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 26px;font:inherit;font-weight:bold;cursor:pointer;transition:.2s}
+.track-btn.active,.track-btn:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+.subject-card[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -134,6 +151,7 @@ nav.open{display:flex}
 <a href="#subjects">الأقسام التعليمية</a>
 <a href="#about">عن الموقع</a>
 <a href="#services">مميزات الموقع</a>
+<a href="translator.html">🌐 المترجم</a>
 <a href="setting.html" title="الإعدادات">⚙️ الإعدادات</a>
 </nav>
 <div class="nav-tools">
@@ -152,6 +170,7 @@ nav.open{display:flex}
 <div class="actions">
 <a href="#subjects" class="btn btn-primary">ابدأ المذاكرة <span>←</span></a>
 <a href="#about" class="btn btn-secondary">اكتشف الموقع</a>
+<a id="resume-btn" href="#" class="btn btn-primary" hidden>كمّل من حيث وقفت</a>
 </div>
 </div>
 <div class="hero-art" aria-hidden="true">
@@ -172,120 +191,125 @@ nav.open{display:flex}
 <h2>المواد <span>الدراسية</span></h2>
 <p>اختار المادة اللي عايز تذاكرها، وهتلاقي محتواها متجمع في مكان واحد.</p>
 </div>
+<div class="track-filter" role="group" aria-label="تصفية المواد">
+<button type="button" class="track-btn active" data-filter="all">الكل</button>
+<button type="button" class="track-btn" data-filter="sci">علمي</button>
+<button type="button" class="track-btn" data-filter="lit">أدبي</button>
+</div>
 <div class="cards subject-cards">
-<article class="card subject-card">
+<article data-track="sci" class="card subject-card">
   <div class="card-icon">⚛️</div>
   <h3>الفيزياء</h3>
   <p>شرح الدروس والقوانين والمسائل والتجارب التفاعلية.</p>
   <a class="card-link" href="physics.html">دخول قسم الفيزياء ←</a>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="sci" class="card subject-card subject-card-soon">
   <div class="card-icon">🧪</div>
   <h3>الكيمياء</h3>
   <p>شرح المفاهيم والمعادلات والتفاعلات والتدريبات.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="sci" class="card subject-card subject-card-soon">
   <div class="card-icon">🧬</div>
   <h3>الأحياء</h3>
   <p>دراسة المفاهيم والعمليات الحيوية مع الرسومات والتدريبات.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="sci" class="card subject-card subject-card-soon">
   <div class="card-icon">📐</div>
   <h3>الرياضيات</h3>
   <p>شرح القواعد والأفكار الرياضية مع أمثلة ومسائل متنوعة.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
-<article class="card subject-card">
+<article data-track="lit" class="card subject-card">
   <div class="card-icon">🏛️</div>
   <h3>التاريخ</h3>
   <p>شرح منهج تاريخ مصر والعرب الحديث والمعاصر، مع الفصول والدروس والتدريبات.</p>
   <a class="card-link" href="history.html">دخول قسم التاريخ ←</a>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="lit" class="card subject-card subject-card-soon">
   <div class="card-icon">🌍</div>
   <h3>الجغرافيا</h3>
   <p>فهم الظواهر الجغرافية والسكانية والاقتصادية والخرائط.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="lit" class="card subject-card subject-card-soon">
   <div class="card-icon">🧠</div>
   <h3>الفلسفة والمنطق</h3>
   <p>التعرّف على الأفكار الفلسفية ومهارات التفكير والاستدلال المنطقي.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="lit" class="card subject-card subject-card-soon">
   <div class="card-icon">👥</div>
   <h3>علم النفس والاجتماع</h3>
   <p>فهم السلوك الإنساني والعلاقات والظواهر الاجتماعية.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="lit" class="card subject-card subject-card-soon">
   <div class="card-icon">📊</div>
   <h3>الإحصاء</h3>
   <p>تنظيم البيانات وقراءتها وتحليلها وحل المسائل الإحصائية.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="both" class="card subject-card subject-card-soon">
   <div class="card-icon">📚</div>
   <h3>اللغة العربية</h3>
   <p>النحو والبلاغة والأدب والنصوص والقراءة.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="both" class="card subject-card subject-card-soon">
   <div class="card-icon">🇬🇧</div>
   <h3>اللغة الإنجليزية</h3>
   <p>القواعد والكلمات والقراءة والترجمة والتدريبات.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="both" class="card subject-card subject-card-soon">
   <div class="card-icon">📖</div>
   <h3>القرآن الكريم</h3>
   <p>مراجعة المقرر والتدريب على الحفظ والفهم.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="both" class="card subject-card subject-card-soon">
   <div class="card-icon">☪️</div>
   <h3>التفسير</h3>
   <p>دراسة موضوعات التفسير ومعاني الآيات.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="both" class="card subject-card subject-card-soon">
   <div class="card-icon">🕌</div>
   <h3>الحديث</h3>
   <p>دراسة الأحاديث ومعانيها وما يستفاد منها.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="both" class="card subject-card subject-card-soon">
   <div class="card-icon">✨</div>
   <h3>التوحيد</h3>
   <p>شرح موضوعات التوحيد والمفاهيم الأساسية.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="both" class="card subject-card subject-card-soon">
   <div class="card-icon">⚖️</div>
   <h3>الفقه</h3>
   <p>دراسة المسائل الفقهية وأحكامها.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="both" class="card subject-card subject-card-soon">
   <div class="card-icon">✍️</div>
   <h3>النحو والصرف</h3>
   <p>القواعد والتطبيقات اللغوية والتدريبات.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="both" class="card subject-card subject-card-soon">
   <div class="card-icon">🗣️</div>
   <h3>البلاغة</h3>
   <p>فهم الأساليب البلاغية والتطبيق عليها.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
-<article class="card subject-card subject-card-soon">
+<article data-track="lit" class="card subject-card subject-card-soon">
   <div class="card-icon">📝</div>
   <h3>الأدب والنصوص</h3>
   <p>دراسة النصوص والأدب وتحليل الأفكار.</p>
-  <span class="card-link coming-soon">قريبًا</span>
+  <span class="soon-pill">قريباً</span>
 </article>
 </div>
 <div class="feature-strip">
@@ -309,6 +333,12 @@ nav.open{display:flex}
 <h3>المعمل الافتراضي</h3>
 <p>استكشف التجارب والمحاكاة، وغيّر القيم وشاهد كيف تتغير النتائج.</p>
 <a class="card-link" href="lab.html">دخول المعمل ←</a>
+</article>
+<article class="card">
+<div class="card-icon">🌐</div>
+<h3>المترجم</h3>
+<p>ترجم النصوص بين العربية والإنجليزية والفرنسية والألمانية والإسبانية بسهولة.</p>
+<a class="card-link" href="translator.html">افتح المترجم ←</a>
 </article>
 </div>
 </div>
@@ -380,8 +410,9 @@ function renderAd(ad) {
   card.className = 'ad-card';
 
   const link = document.createElement('a');
-  link.href = ad.link_url || '#';
-  if (ad.link_url) {
+  const safeLink = ad.link_url && /^https:\/\//i.test(ad.link_url);
+  link.href = safeLink ? ad.link_url : '#';
+  if (safeLink) {
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
   }
@@ -453,7 +484,20 @@ async function loadHomeAds() {
 loadHomeAds();
 </script>
 
+<script>
+document.querySelectorAll('.track-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var f=btn.dataset.filter;
+    document.querySelectorAll('.track-btn').forEach(function(b){b.classList.toggle('active',b===btn)});
+    document.querySelectorAll('.subject-card[data-track]').forEach(function(c){
+      var t=c.dataset.track;
+      c.hidden=!(f==='all'||t==='both'||t===f);
+    });
+  });
+});
+</script>
 <script src="theme.js"></script>
+<script src="progress.js"></script>
 <script>
 const menuBtn=document.getElementById('menuBtn');
 const nav=document.getElementById('mainNav');

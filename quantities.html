@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="الكميات الفيزيائية الواردة بالمنهج ورموزها ووحدات قياسها.">
+  <title>الكميات الفيزيائية 📏 | منصة مذاكرة</title>
+
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #121722;
+      --surface-2: #171e2a;
+      --text: #f5f5f5;
+      --muted: #aab1bd;
+      --gold: #e8bd58;
+      --gold-2: #c99732;
+      --border: rgba(232, 189, 88, .19);
+      --shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Tahoma, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 80% 0%, rgba(185,139,39,.10), transparent 34%),
+        var(--bg);
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+
+    a { color: inherit; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 15px clamp(18px, 7vw, 110px);
+      background: rgba(13, 16, 23, .91);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--gold);
+      font-size: 21px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(232,189,88,.08);
+      font-size: 23px;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .home-link, .theme-control {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 9px 17px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      font: inherit;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .home-link:hover, .theme-control:hover {
+      color: #17130a;
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 66px 22px 58px;
+      text-align: center;
+      isolation: isolate;
+    }
+
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(232,189,88,.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before { width: 430px; height: 430px; top: -235px; right: -110px; }
+    .hero::after { width: 300px; height: 300px; bottom: -210px; left: -55px; }
+
+    .hero-content { width: min(850px, 100%); margin: 0 auto; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(232,189,88,.07);
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin: 22px 0 12px;
+      font-size: clamp(32px, 5.4vw, 54px);
+      line-height: 1.25;
+      letter-spacing: -.8px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      text-shadow: 0 0 35px rgba(232,189,88,.15);
+    }
+
+    .hero p {
+      max-width: 690px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.95;
+    }
+
+    .section {
+      width: min(1000px, 92%);
+      margin: 0 auto;
+      padding: 10px 0 75px;
+    }
+
+    .search-wrap {
+      position: sticky;
+      top: 74px;
+      z-index: 10;
+      margin-bottom: 30px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(18, 23, 34, .95);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .search-box .search-icon { color: var(--gold); font-size: 19px; }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 16px;
+    }
+
+    .search-box input::placeholder { color: var(--muted); }
+
+    .table-section { margin-bottom: 44px; }
+
+    .table-section h2 {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 16px;
+      font-size: clamp(21px, 3vw, 27px);
+      color: var(--gold);
+    }
+
+    .table-section h2 .count {
+      padding: 3px 11px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(232,189,88,.07);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .table-card {
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 18px;
+      background: linear-gradient(155deg, var(--surface-2), var(--surface));
+      box-shadow: var(--shadow);
+    }
+
+    .table-scroll { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+
+    th, td {
+      padding: 13px 16px;
+      text-align: right;
+      vertical-align: middle;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: rgba(232,189,88,.10);
+      color: var(--gold);
+      font-size: 14.5px;
+      font-weight: 800;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr { transition: background .15s ease; }
+    tbody tr:hover { background: rgba(232,189,88,.045); }
+
+    td.qty { font-weight: 700; }
+
+    td.sym {
+      white-space: nowrap;
+      color: var(--gold);
+      font-family: "Times New Roman", serif;
+      font-size: 19px;
+      font-style: italic;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    td.sym .latin { font-style: italic; }
+
+    td.unit { color: var(--muted); }
+
+    .unit-ar { display: block; }
+    .unit-eq {
+      display: block;
+      margin-top: 3px;
+      color: var(--text);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13.5px;
+      direction: ltr;
+      text-align: right;
+      unicode-bidi: plaintext;
+    }
+
+    .no-results {
+      display: none;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .study-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-top: 24px;
+      padding: 17px 19px;
+      border-right: 3px solid var(--gold);
+      border-radius: 12px;
+      background: rgba(232,189,88,.055);
+      color: var(--muted);
+    }
+
+    .study-note strong { color: var(--text); }
+
+    footer {
+      padding: 24px 15px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      background: #07090d;
+      color: #858c98;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    mark {
+      background: rgba(232,189,88,.35);
+      color: inherit;
+      border-radius: 3px;
+      padding: 0 1px;
+    }
+
+    /* الوضع الفاتح - متوافق مع theme.js */
+    body.light-mode {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-2: #ffffff;
+      --text: #17191e;
+      --muted: #606875;
+      --border: rgba(167,124,30,.24);
+      --shadow: 0 14px 35px rgba(25,30,40,.07);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body.light-mode .site-header {
+      background: rgba(255,255,255,.92);
+      border-bottom-color: #e3e4e7;
+    }
+
+    body.light-mode .home-link,
+    body.light-mode .theme-control { color: #20232a; border-color: #d7d9de; }
+    body.light-mode .search-box { background: rgba(255,255,255,.95); }
+    body.light-mode .table-card { border-color: #e1e3e8; }
+    body.light-mode th, body.light-mode td { border-bottom-color: #eceef1; }
+    body.light-mode thead th { background: rgba(232,189,88,.16); }
+    body.light-mode tbody tr:hover { background: rgba(232,189,88,.09); }
+    body.light-mode footer { background: #e9ebef; color: #646b76; }
+    body.light-mode .study-note strong { color: #17191e; }
+    body.light-mode mark { background: rgba(232,189,88,.55); }
+
+    @media (max-width: 600px) {
+      .site-header { padding: 12px 5%; }
+      .brand { font-size: 18px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .home-link, .theme-control { min-height: 39px; padding: 8px 12px; font-size: 14px; }
+      .hero { padding: 52px 18px 46px; }
+      .section { width: 94%; }
+      .search-wrap { top: 66px; }
+      th, td { padding: 11px 12px; font-size: 14.5px; }
+      td.sym { font-size: 17px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="physics.html" aria-label="صفحة الفيزياء">
+      <span class="brand-mark">⚛️</span>
+      <span>عالم الفيزياء</span>
+    </a>
+
+    <div class="header-actions">
+      <a class="home-link" href="index.html">⌂ الرئيسية</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-content">
+        <span class="eyebrow">📏 مرجع سريع</span>
+        <h1>الكميات <span>الفيزيائية</span></h1>
+        <p>
+          الكميات الفيزيائية الواردة بالمنهج ورموزها ووحدات قياسها،
+          وبعض الوحدات المكافئة لها.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="search-wrap">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="searchInput" type="search" placeholder="ابحث عن كمية أو رمز أو وحدة… مثال: مقاومة، Ω، فولت" aria-label="ابحث في الجداول">
+        </div>
+      </div>
+
+      <div class="no-results" id="noResults">لا توجد نتائج مطابقة لبحثك.</div>
+
+      <section class="table-section" id="sec-electricity">
+        <h2>⚡ الكهربية التيارية <span class="count" data-count></span></h2>
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>الكمية الفيزيائية</th>
+                  <th>الرمز</th>
+                  <th>وحدة القياس، وبعض الوحدات المكافئة لها</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="qty">الشغل المبذول</td>
+                  <td class="sym">W</td>
+                  <td class="unit">
+                    <span class="unit-ar">جول ≡ وات.ثانية ≡ فولت.كولوم</span>
+                    <span class="unit-eq">J ≡ Watt.s ≡ V.C</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">كمية الشحنة الكهربية</td>
+                  <td class="sym">Q</td>
+                  <td class="unit">
+                    <span class="unit-ar">كولوم ≡ جول.فولت<sup>⁻¹</sup> ≡ أمبير.ثانية ≡ فولت.ثانية.أوم<sup>⁻¹</sup></span>
+                    <span class="unit-eq">C ≡ J.V<sup>-1</sup> ≡ A.s ≡ V.s.Ω<sup>-1</sup></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">شدة التيار الكهربى</td>
+                  <td class="sym">I</td>
+                  <td class="unit">
+                    <span class="unit-ar">أمبير ≡ كولوم.ثانية<sup>⁻¹</sup> ≡ فولت.أوم<sup>⁻¹</sup></span>
+                    <span class="unit-eq">A ≡ C.s<sup>-1</sup> ≡ V.Ω<sup>-1</sup></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">فرق الجهد الكهربى</td>
+                  <td class="sym">V</td>
+                  <td class="unit">
+                    <span class="unit-ar">فولت ≡ جول.كولوم<sup>⁻¹</sup> ≡ أمبير.أوم</span>
+                    <span class="unit-eq">V ≡ J.C<sup>-1</sup> ≡ A.Ω</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">المقاومة الكهربية لموصل</td>
+                  <td class="sym">R</td>
+                  <td class="unit">
+                    <span class="unit-ar">أوم ≡ فولت.أمبير<sup>⁻¹</sup></span>
+                    <span class="unit-eq">Ω ≡ V.A<sup>-1</sup></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">الطول</td>
+                  <td class="sym">ℓ</td>
+                  <td class="unit">
+                    <span class="unit-ar">متر</span>
+                    <span class="unit-eq">m</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">المساحة</td>
+                  <td class="sym">A</td>
+                  <td class="unit">
+                    <span class="unit-ar">متر مربع</span>
+                    <span class="unit-eq">m<sup>2</sup></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">المقاومة النوعية</td>
+                  <td class="sym">ρ<sub>e</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">أوم.متر ≡ فولت.أمبير<sup>⁻¹</sup>.متر</span>
+                    <span class="unit-eq">Ω.m ≡ V.A<sup>-1</sup>.m</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">التوصيلية الكهربية «سيجما»</td>
+                  <td class="sym">σ</td>
+                  <td class="unit">
+                    <span class="unit-ar">أوم<sup>⁻¹</sup>.متر<sup>⁻¹</sup> ≡ فولت<sup>⁻¹</sup>.أمبير.متر<sup>⁻¹</sup></span>
+                    <span class="unit-eq">Ω<sup>-1</sup>.m<sup>-1</sup> ≡ V<sup>-1</sup>.A.m<sup>-1</sup></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">القوة الدافعة الكهربية لبطارية</td>
+                  <td class="sym">V<sub>B</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">فولت</span>
+                    <span class="unit-eq">V</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">المقاومة الداخلية لبطارية</td>
+                  <td class="sym">r</td>
+                  <td class="unit">
+                    <span class="unit-ar">أوم</span>
+                    <span class="unit-eq">Ω</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">الفيض المغناطيسى</td>
+                  <td class="sym">φ<sub>m</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">ويبر ≡ نيوتن.متر/أمبير ≡ فولت.ثانية ≡ تسلا.متر<sup>²</sup></span>
+                    <span class="unit-eq">Weber ≡ N.m/A ≡ V.s ≡ T.m<sup>2</sup></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">كثافة الفيض المغناطيسى</td>
+                  <td class="sym">B</td>
+                  <td class="unit">
+                    <span class="unit-ar">تسلا ≡ نيوتن/أمبير.متر ≡ ويبر/متر<sup>²</sup> ≡ فولت.ثانية.متر<sup>⁻²</sup></span>
+                    <span class="unit-eq">Tesla ≡ N/A.m ≡ Weber/m<sup>2</sup> ≡ V.s.m<sup>-2</sup></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="table-section" id="sec-magnetism">
+        <h2>🧲 المغناطيسية والحث والتيار المتردد <span class="count" data-count></span></h2>
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>الكمية الفيزيائية</th>
+                  <th>الرمز</th>
+                  <th>وحدة القياس، وبعض الوحدات المكافئة لها</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="qty">معامل النفاذية المغناطيسية «ميو»</td>
+                  <td class="sym">μ</td>
+                  <td class="unit">
+                    <span class="unit-ar">ويبر/أمبير.متر ≡ تسلا.متر/أمبير</span>
+                    <span class="unit-eq">Weber/A.m ≡ T.m/A</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">القوة المغناطيسية</td>
+                  <td class="sym">F</td>
+                  <td class="unit">
+                    <span class="unit-ar">نيوتن ≡ كجم.متر/ثانية<sup>²</sup></span>
+                    <span class="unit-eq">N ≡ kg.m/s<sup>2</sup></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">عزم الازدواج المغناطيسى «تاو»</td>
+                  <td class="sym">τ</td>
+                  <td class="unit">
+                    <span class="unit-ar">نيوتن.متر ≡ كجم.متر<sup>²</sup>/ثانية<sup>²</sup></span>
+                    <span class="unit-eq">N.m ≡ kg.m<sup>2</sup>/s<sup>2</sup></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">عزم ثنائى القطب المغناطيسى</td>
+                  <td class="sym">|m<sub>d</sub>|</td>
+                  <td class="unit">
+                    <span class="unit-ar">نيوتن.متر/تسلا ≡ كجم.متر<sup>²</sup>/ثانية<sup>²</sup>.تسلا ≡ أمبير.متر<sup>²</sup></span>
+                    <span class="unit-eq">N.m/T ≡ kg.m<sup>2</sup>/s<sup>2</sup>.T ≡ A.m<sup>2</sup></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">مقاومة مجزئ التيار</td>
+                  <td class="sym">R<sub>s</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">أوم</span>
+                    <span class="unit-eq">Ω</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">مقاومة مضاعف الجهد</td>
+                  <td class="sym">R<sub>m</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">أوم</span>
+                    <span class="unit-eq">Ω</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">القوة الدافعة الكهربية المستحثة اللحظية</td>
+                  <td class="sym">emf</td>
+                  <td class="unit">
+                    <span class="unit-ar">فولت</span>
+                    <span class="unit-eq">V</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">معامل الحث المتبادل بين ملفين</td>
+                  <td class="sym">M</td>
+                  <td class="unit">
+                    <span class="unit-ar">هنرى ≡ ويبر/أمبير ≡ تسلا.متر<sup>²</sup>/أمبير ≡ فولت.ثانية/أمبير ≡ أوم.ثانية</span>
+                    <span class="unit-eq">H ≡ Weber/A ≡ T.m<sup>2</sup>/A ≡ V.s/A ≡ Ω.s</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">معامل الحث الذاتى لملف</td>
+                  <td class="sym">L</td>
+                  <td class="unit">
+                    <span class="unit-ar">هنرى ≡ ويبر/أمبير ≡ تسلا.متر<sup>²</sup>/أمبير ≡ فولت.ثانية/أمبير ≡ أوم.ثانية</span>
+                    <span class="unit-eq">H ≡ Weber/A ≡ T.m<sup>2</sup>/A ≡ V.s/A ≡ Ω.s</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">السرعة الزاوية «أوميجا»</td>
+                  <td class="sym">ω</td>
+                  <td class="unit">
+                    <span class="unit-ar">راديان/ثانية</span>
+                    <span class="unit-eq">rad/s</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">التردد (عدد دورات الملف فى الثانية)</td>
+                  <td class="sym">f</td>
+                  <td class="unit">
+                    <span class="unit-ar">هيرتز ≡ ثانية<sup>⁻¹</sup></span>
+                    <span class="unit-eq">Hz ≡ s<sup>-1</sup></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">القوة الدافعة الكهربية الفعالة</td>
+                  <td class="sym">(emf)<sub>eff</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">فولت</span>
+                    <span class="unit-eq">V</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">القيمة الفعالة للتيار المتردد</td>
+                  <td class="sym">I<sub>eff</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">أمبير</span>
+                    <span class="unit-eq">A</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">كفاءة المحول الكهربى «إيتا»</td>
+                  <td class="sym">η</td>
+                  <td class="unit">
+                    <span class="unit-ar">بدون وحدة (نسبة)</span>
+                    <span class="unit-eq">—</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">المفاعلة الحثية لملف</td>
+                  <td class="sym">X<sub>L</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">أوم</span>
+                    <span class="unit-eq">Ω</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">سعة المكثف</td>
+                  <td class="sym">C</td>
+                  <td class="unit">
+                    <span class="unit-ar">فاراد ≡ كولوم/فولت</span>
+                    <span class="unit-eq">F ≡ C/V</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">المفاعلة السعوية لمكثف</td>
+                  <td class="sym">X<sub>C</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">أوم</span>
+                    <span class="unit-eq">Ω</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">المعاوقة</td>
+                  <td class="sym">Z</td>
+                  <td class="unit">
+                    <span class="unit-ar">أوم</span>
+                    <span class="unit-eq">Ω</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="table-section" id="sec-modern">
+        <h2>⚛️ الفيزياء الحديثة وأشباه الموصلات <span class="count" data-count></span></h2>
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>الكمية الفيزيائية</th>
+                  <th>الرمز</th>
+                  <th>وحدة القياس، وبعض الوحدات المكافئة لها</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="qty">الطول الموجى عند أقصى شدة إشعاع</td>
+                  <td class="sym">λ<sub>m</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">متر</span>
+                    <span class="unit-eq">m</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">طاقة الفوتون</td>
+                  <td class="sym">E</td>
+                  <td class="unit">
+                    <span class="unit-ar">جول</span>
+                    <span class="unit-eq">J</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">التردد الحرج «نيو»</td>
+                  <td class="sym">υ<sub>c</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">هيرتز ≡ ثانية<sup>⁻¹</sup></span>
+                    <span class="unit-eq">Hz ≡ s<sup>-1</sup></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">دالة الشغل لسطح</td>
+                  <td class="sym">E<sub>w</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">جول</span>
+                    <span class="unit-eq">J</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">كتلة الإلكترون</td>
+                  <td class="sym">m<sub>e</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">كجم</span>
+                    <span class="unit-eq">kg</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">شحنة الإلكترون</td>
+                  <td class="sym">e</td>
+                  <td class="unit">
+                    <span class="unit-ar">كولوم</span>
+                    <span class="unit-eq">C</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">ثابت بلانك</td>
+                  <td class="sym">h</td>
+                  <td class="unit">
+                    <span class="unit-ar">جول.ثانية ≡ كجم.متر<sup>²</sup>.ثانية<sup>⁻¹</sup></span>
+                    <span class="unit-eq">J.s ≡ kg.m<sup>2</sup>.s<sup>-1</sup></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">كمية الحركة الخطية</td>
+                  <td class="sym">P<sub>L</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">كجم.متر/ثانية</span>
+                    <span class="unit-eq">kg.m/s</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">القوة المؤثرة من حزمة فوتونات</td>
+                  <td class="sym">F</td>
+                  <td class="unit">
+                    <span class="unit-ar">نيوتن</span>
+                    <span class="unit-eq">N</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">القدرة</td>
+                  <td class="sym">P<sub>w</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">وات ≡ جول.ثانية<sup>⁻¹</sup> ≡ أمبير<sup>²</sup>.أوم ≡ فولت.أمبير ≡ فولت<sup>²</sup>/أوم</span>
+                    <span class="unit-eq">Watt ≡ J.s<sup>-1</sup> ≡ A<sup>2</sup>.Ω ≡ V.A ≡ V<sup>2</sup>/Ω</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">تركيز الإلكترونات الحرة</td>
+                  <td class="sym">n</td>
+                  <td class="unit">
+                    <span class="unit-ar">سم<sup>⁻³</sup></span>
+                    <span class="unit-eq">cm<sup>-3</sup></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">تركيز الفجوات</td>
+                  <td class="sym">p</td>
+                  <td class="unit">
+                    <span class="unit-ar">سم<sup>⁻³</sup></span>
+                    <span class="unit-eq">cm<sup>-3</sup></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">تركيز أيونات الشوائب المعطية</td>
+                  <td class="sym">N<sup>+</sup><sub>D</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">سم<sup>⁻³</sup></span>
+                    <span class="unit-eq">cm<sup>-3</sup></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">تركيز أيونات الشوائب المستقبلة</td>
+                  <td class="sym">N<sup>−</sup><sub>A</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">سم<sup>⁻³</sup></span>
+                    <span class="unit-eq">cm<sup>-3</sup></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">نسبة التوزيع «ألفا»</td>
+                  <td class="sym">α<sub>e</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">بدون وحدة (نسبة)</span>
+                    <span class="unit-eq">—</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">نسبة تكبير الترانزستور «بيتا»</td>
+                  <td class="sym">β<sub>e</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">بدون وحدة (نسبة)</span>
+                    <span class="unit-eq">—</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">تيار الباعث</td>
+                  <td class="sym">I<sub>E</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">أمبير</span>
+                    <span class="unit-eq">A</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">تيار المجمع</td>
+                  <td class="sym">I<sub>C</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">أمبير</span>
+                    <span class="unit-eq">A</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="qty">تيار القاعدة</td>
+                  <td class="sym">I<sub>B</sub></td>
+                  <td class="unit">
+                    <span class="unit-ar">أمبير</span>
+                    <span class="unit-eq">A</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="study-note">
+        <span aria-hidden="true">💡</span>
+        <div><strong>نصيحة للمذاكرة:</strong> احفظ الوحدة الأساسية لكل كمية، والوحدات المكافئة هتساعدك تحل أسئلة «أثبت أن» وتتحقق من صحة القانون بتحليل الوحدات.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>جميع الحقوق محفوظة © 2026 | منصة مذاكرة</footer>
+
+  <script src="theme.js"></script>
+  <script>
+    (function () {
+      var input = document.getElementById("searchInput");
+      var noResults = document.getElementById("noResults");
+      var sections = Array.prototype.slice.call(document.querySelectorAll(".table-section"));
+
+      function updateCounts() {
+        sections.forEach(function (section) {
+          var rows = Array.prototype.slice.call(section.querySelectorAll("tbody tr"));
+          var visible = rows.filter(function (row) { return row.style.display !== "none"; });
+          var badge = section.querySelector("[data-count]");
+          if (badge) badge.textContent = visible.length + " " + (visible.length >= 3 && visible.length <= 10 ? "كميات" : "كمية");
+          section.style.display = visible.length ? "" : "none";
+        });
+      }
+
+      function filter() {
+        var q = input.value.trim();
+        sections.forEach(function (section) {
+          Array.prototype.slice.call(section.querySelectorAll("tbody tr")).forEach(function (row) {
+            row.style.display = !q || row.textContent.indexOf(q) !== -1 ? "" : "none";
+          });
+        });
+        updateCounts();
+        var anyVisible = sections.some(function (s) { return s.style.display !== "none"; });
+        noResults.style.display = anyVisible ? "none" : "block";
+      }
+
+      input.addEventListener("input", filter);
+      updateCounts();
+    })();
+  </script>
+  <script>
+    // زر المظهر يستخدم دالة theme.js إن كانت متاحة، وإلا يبدّل الوضع محليًا.
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "light") document.body.classList.add("light-mode");
+        if (savedTheme === "dark") document.body.classList.remove("light-mode");
+      } catch (error) {
+        // تجاهل تعذر قراءة التخزين المحلي.
+      }
+    })();
+  </script>
+</body>
+</html>
