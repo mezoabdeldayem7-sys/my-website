@@ -378,6 +378,74 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
+
+    /* ===== الأبواب ===== */
+    .chapter-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 0 20px;
+    }
+
+    .chapter-stat {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(232,189,88,.05);
+    }
+
+    .chapter-stat b { color: var(--gold); font-size: 15px; }
+
+    .chapters-list { display: grid; gap: 16px; }
+
+    .chapter-card {
+      flex-direction: row;
+      align-items: center;
+      gap: 22px;
+      min-height: 0;
+      padding: 24px 26px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .chapter-card .card-icon {
+      margin-bottom: 0;
+      flex: 0 0 58px;
+    }
+
+    .chapter-card-body { flex: 1; min-width: 0; }
+
+    .chapter-card-body h3 { margin: 0 0 6px; font-size: 19px; }
+
+    .chapter-card-body p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .chapter-meta {
+      display: inline-block;
+      margin-top: 9px;
+      color: #9ed8ad;
+      font-size: 12.5px;
+    }
+
+    .chapter-card .card-link {
+      width: auto;
+      min-width: 155px;
+      flex: 0 0 auto;
+    }
+
+    .chapter-card:hover .card-link { color: #17130a; background: var(--gold); }
+
+    @media (max-width: 700px) {
+      .chapter-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        padding: 20px 18px;
+      }
+      .chapter-card .card-link { width: 100%; }
+      .chapter-card-body h3 { font-size: 17px; }
+    }
   </style>
 </head>
 
@@ -409,7 +477,33 @@
       </div>
     </section>
 
+    <section class="section" id="chapters">
+      <div class="section-heading">
+        <span class="small-title">المنهج</span>
+        <h2>أبواب <span style="color:var(--gold)">الفيزياء</span></h2>
+        <p>دوس على الباب تشوف دروسه، وجنب كل درس الشرح والمختصر.</p>
+      </div>
+
+      <div class="chapter-stats">
+        <span class="chapter-stat">الأبواب المتاحة <b>1</b></span>
+        <span class="chapter-stat">الدروس <b>2</b></span>
+      </div>
+
+      <div class="chapters-list">
+        <a class="card chapter-card" href="lessons.html">
+          <div class="card-icon">⚡</div>
+          <div class="chapter-card-body">
+            <h3>الباب الأول: التيار الكهربي وقانون أوم</h3>
+            <p>التيار الكهربي وقانون أوم، وتوصيل المقاومات. مع كل درس الشرح والمختصر.</p>
+            <span class="chapter-meta">● درسان متاحان</span>
+          </div>
+          <span class="card-link">افتح الباب ←</span>
+        </a>
+      </div>
+    </section>
+
     <section class="section" id="learning">
+
       <div class="section-heading">
         <span class="small-title">اختر طريقك</span>
         <h2>ماذا تريد أن <span style="color:var(--gold)">تتعلم اليوم؟</span></h2>
