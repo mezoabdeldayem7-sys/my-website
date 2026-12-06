@@ -250,16 +250,20 @@
             font-size: 12px;
         }
 
-        .lesson-link {
+        .lesson-link,
+        .lesson-link-alt {
             display: inline-block;
             text-decoration: none;
-            background: var(--gold);
-            color: #17130a;
             font-weight: bold;
             padding: 10px 17px;
             border-radius: 999px;
             white-space: nowrap;
             transition: .2s;
+        }
+
+        .lesson-link {
+            background: var(--gold);
+            color: #17130a;
         }
 
         .lesson-link:hover {
@@ -360,11 +364,34 @@
             .lesson-info h3 { font-size: 16px; }
             .lesson-info p { font-size: 13px; }
 
-            .lesson-link {
+            .lesson-link,
+            .lesson-link-alt {
                 margin-right: 51px;
                 padding: 9px 16px;
                 font-size: 14px;
             }
+
+            .lesson-actions { margin-right: 51px; }
+            .lesson-actions .lesson-link,
+            .lesson-actions .lesson-link-alt { margin-right: 0; }
+        }
+
+        .lesson-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .lesson-link-alt {
+            background: transparent;
+            color: var(--gold-2);
+            border: 1px solid rgba(231,189,69,.45);
+        }
+
+        .lesson-link-alt:hover {
+            background: rgba(231,189,69,.12);
+            color: var(--gold-2);
         }
     </style>
 </head>
@@ -384,8 +411,8 @@
 
     <main>
         <div class="section-heading">
-            <h2>أبواب <span>المنهج</span></h2>
-            <p>افتح الباب للوصول إلى الدروس المتاحة بداخله.</p>
+            <h2>دروس <span>المنهج</span></h2>
+            <p>اختر الدرس، وابدأ بالشرح أو راجع المختصر.</p>
         </div>
 
         <details class="chapter" open>
@@ -403,21 +430,27 @@
                 <article class="lesson-card">
                     <span class="lesson-number">01</span>
                     <div class="lesson-info">
-                        <h3>الدرس الأول: التيار الكهربي</h3>
-                        <p>تعرف على مفهوم التيار الكهربي، وكيفية حسابه، ووحدات قياسه.</p>
+                        <h3>الدرس الأول: التيار الكهربي وقانون أوم</h3>
+                        <p>مفهوم التيار الكهربي، ووحدات قياسه، وقانون أوم والعلاقات الرياضية المرتبطة به.</p>
                         <span class="lesson-status">● متاح للدراسة</span>
                     </div>
-                    <a href="electric-current.html" class="lesson-link">ابدأ الدرس ←</a>
+                    <div class="lesson-actions">
+                        <a href="electric-current.html" class="lesson-link">الشرح ←</a>
+                        <a href="summary.html" class="lesson-link-alt">المختصر ←</a>
+                    </div>
                 </article>
 
                 <article class="lesson-card">
                     <span class="lesson-number">02</span>
                     <div class="lesson-info">
-                        <h3>الدرس الثاني: شدة التيار الكهربي</h3>
-                        <p>تعرف على شدة التيار الكهربي والعلاقات الرياضية المرتبطة بها.</p>
+                        <h3>الدرس الثاني: توصيل المقاومات</h3>
+                        <p>التوالي والتوازي، توزيع الجهد والتيار، اختزال المقاومات، طريقة النقاط، الاتزان الكهربي وحالات المفتاح.</p>
                         <span class="lesson-status">● متاح للدراسة</span>
                     </div>
-                    <a href="lesson2.html" class="lesson-link">ابدأ الدرس ←</a>
+                    <div class="lesson-actions">
+                        <a href="lesson2-explained.html" class="lesson-link">الشرح ←</a>
+                        <a href="summary.html" class="lesson-link-alt">المختصر ←</a>
+                    </div>
                 </article>
             </div>
         </details>

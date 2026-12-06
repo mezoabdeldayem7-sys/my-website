@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0e14">
+<title>مختصر الدرس الثاني | توصيل المقاومات</title>
+<style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--gold);font-size:18px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link,.theme-fallback{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
+.progress-wrap{height:3px;background:#222b38}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
+.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
+.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"⚡";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
+.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:720px;color:var(--muted);margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
+.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+.nav-list{display:grid;gap:5px}
+.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
+.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
+.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px}
+.content{min-width:0}
+.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:17px;box-shadow:0 8px 25px #0002}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
+h2.section-title{font-size:22px;margin:0;color:var(--gold2)}
+.lesson-section p{color:#d5dce7;margin:10px 0}
+.points{list-style:none;padding:0;margin:12px 0}
+.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.points li:before{content:"✓";position:absolute;right:13px;color:var(--gold);font-weight:bold}
+.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:#3b3014;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
+.callout strong{color:var(--gold2)}
+.formula{margin:16px 0;padding:19px;text-align:center;border-radius:14px;background:#090e17;border:1px solid #80682d}
+.formula .eq{font-size:clamp(23px,4vw,31px);font-weight:800;color:var(--gold2);direction:ltr;unicode-bidi:isolate}
+.formula small{display:block;color:var(--muted);margin-top:6px}
+.example{margin-top:15px;padding:17px;border-radius:13px;background:var(--panel2);border-right:4px solid var(--gold)}
+.example h3{margin:0 0 8px;color:var(--gold2);font-size:17px}
+.solution{padding:10px 13px;margin-top:10px;background:#ffffff08;border-radius:9px;color:#dce4ef}
+.answer{color:var(--gold2);font-weight:bold}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:450px}
+th,td{padding:12px;border:1px solid var(--line);text-align:center}
+th{background:#e8bd4c18;color:var(--gold2)}
+td{color:#d9e0eb}
+.quiz-intro{color:var(--muted);font-size:14px}
+.question{padding:17px;margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:13px}
+.question h3{font-size:16px;margin:0 0 12px}
+.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;margin:7px 0;border:1px solid #293548;border-radius:9px;cursor:pointer;color:#dbe2ec}
+.option:hover{border-color:#9c7c32;background:#e8bd4c0b}
+.option input{margin-top:7px;accent-color:var(--gold)}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:11px 19px;font-weight:bold;cursor:pointer}
+.primary-btn{background:var(--gold);color:#16120a}
+.secondary-btn{background:#273244;color:#eef2f7}
+#quiz-result{display:none;margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--line);background:#ffffff08}
+#quiz-result strong{color:var(--gold2)}
+.quiz-feedback{font-size:13px;color:var(--muted);margin-top:10px}
+.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode td,body.light-mode .option{color:#344052}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .formula{background:#f8f8f5}
+body.light-mode .example{background:#f7f8fa}
+body.light-mode .callout{color:#574719}
+body.light-mode .option{border-color:#d9dee7}
+body.light-mode .secondary-btn{background:#e2e7ef;color:#17202d}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:600px){.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link,.theme-fallback{padding:7px 9px;font-size:11px}.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-heading{align-items:flex-start}.section-title{font-size:19px!important}.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}.hero-card:after{font-size:75px}.formula{padding:14px}}
+@media(max-width:600px){table{min-width:0}th,td{padding:8px 6px;font-size:13px}.table-wrap{overflow-x:visible}}
+</style>
+<style>
+.m{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.solution p{unicode-bidi:normal;direction:rtl;text-align:right}
+.example p{direction:rtl}
+td{unicode-bidi:normal;direction:rtl}
+.points li{unicode-bidi:normal;direction:rtl}
+.formula small{unicode-bidi:plaintext}
+</style>
+<style>
+
+.note{font-size:13.5px;color:var(--muted);margin:8px 0;line-height:1.75}
+.formula{margin:10px 0;padding:13px 16px}
+.formula .eq{font-size:clamp(19px,3.2vw,24px)}
+.formula small{margin-top:4px;font-size:12.5px}
+.lesson-section{padding:20px 22px;margin-bottom:13px}
+table{min-width:0}
+th,td{padding:9px 10px;font-size:14px}
+
+
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  html,body{background:#fff!important;color:#000!important;line-height:1.85!important}
+  .topbar,.progress-wrap,.hero,.sidebar,.footer,.back-button,.toast,.actions,.picker,.lesson-badge{display:none!important}
+  .layout{display:block!important;max-width:none!important;padding:0!important;margin:0!important;grid-template-columns:none!important}
+  .content{max-width:none!important;min-width:0!important}
+  .lesson-panel[hidden]{display:none!important}
+  .lesson-panel::before{content:attr(data-print-title);display:block;font-size:13pt;font-weight:bold;color:#000;border-bottom:2px solid #b8860b;padding-bottom:5px;margin-bottom:9px}
+  .lesson-section{background:#fff!important;border:1px solid #cfcfcf!important;box-shadow:none!important;border-radius:7px!important;padding:16px 18px!important;margin:0 0 12px!important;scroll-margin:0!important}
+  .section-heading{margin-bottom:5px!important;gap:8px!important}
+  .section-number{background:#f4ebd0!important;color:#6d5210!important;border:1px solid #d9c48a!important;width:28px!important;height:28px!important;border-radius:7px!important;font-size:10pt!important}
+  h2.section-title{color:#111!important;font-size:14pt!important}
+  .lesson-section p{color:#111!important;margin:7px 0!important;font-size:11pt!important}
+  .note{color:#333!important;font-size:10pt!important;margin:7px 0!important}
+  .points{margin:4px 0!important}
+  .points li{background:#fafafa!important;border:1px solid #dcdcdc!important;color:#111!important;padding:9px 28px 9px 12px!important;margin:6px 0!important;font-size:11pt!important;line-height:1.75!important}
+  .points li:before{color:#8a6a1a!important;right:8px!important}
+  .callout{background:#fdf7e6!important;border:1px solid #d9c48a!important;color:#3a2c05!important;padding:11px 13px!important;margin:9px 0!important;font-size:11pt!important;border-radius:7px!important}
+  .callout strong{color:#6d5210!important}
+  .formula{background:#fff!important;border:1px solid #9a9a9a!important;padding:13px 15px!important;margin:9px 0!important;border-radius:7px!important}
+  .formula .eq{color:#000!important;font-size:14pt!important}
+  .formula small{color:#444!important;margin-top:4px!important;font-size:10pt!important}
+  table{min-width:0!important;width:100%!important;font-size:11pt!important}
+  .table-wrap{overflow:visible!important;margin-top:5px!important}
+  th{background:#f4ebd0!important;color:#111!important}
+  th,td{border:1px solid #b5b5b5!important;color:#111!important;padding:9px 10px!important}
+  a{text-decoration:none!important;color:#000!important}
+  h2,h3{break-after:avoid;page-break-after:avoid}
+  .formula{break-inside:avoid;page-break-inside:avoid}
+  .formula small{break-before:avoid;page-break-before:avoid}
+  .callout{break-inside:avoid;page-break-inside:avoid}
+  .note{break-inside:avoid;page-break-inside:avoid}
+  .section-heading{break-inside:avoid;break-after:avoid;page-break-after:avoid}
+  .sec-head{break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}
+  .lesson-section p{break-inside:avoid;page-break-inside:avoid}
+  .lesson-section{break-inside:auto;page-break-inside:auto}
+  .points{break-inside:avoid;page-break-inside:avoid}
+  .section-heading + p,.section-heading + .callout,.section-heading + .formula,.section-heading + .points,.section-heading + .table-wrap{break-after:avoid;page-break-after:avoid}
+  .table-wrap{break-inside:avoid;page-break-inside:avoid}
+  tr,li{break-inside:avoid;page-break-inside:avoid}
+  .lesson-section p,.points li,.callout,.formula{orphans:3;widows:3}
+  body.light-mode{--bg:#fff;--panel:#fff;--panel2:#fff;--text:#000;--muted:#333;--line:#bbb}
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">⚛️ أكاديمية الفيزياء</div>
+    <div class="top-actions">
+      <a class="top-link" href="lessons.html">← قائمة الدروس</a>
+      <a class="top-link" href="summary.html">كل المختصرات</a>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="readingProgress"></div></div>
+</header>
+
+<section class="hero">
+  <div class="hero-card">
+    <span class="eyebrow">الباب الأول · الدرس الثاني · مختصر مركز</span>
+    <h1>مختصر الدرس الثاني: <span>توصيل المقاومات</span></h1>
+    <p>قواعد التوالي والتوازي وطريقة النقاط والاتزان وحالات المفتاح في ورقتين، بكل القوانين والأرقام.</p>
+    <div class="hero-meta"><span class="meta-chip">📄 مختصر مركز</span><span class="meta-chip">🔀 توالي وتوازي</span><span class="meta-chip">⚠️ مصائد الامتحان</span></div>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>محتويات المختصر</h2>
+    <nav class="nav-list" id="lessonNav">
+      <a href="#series">01 · الفكرة والتوالي</a>
+      <a href="#parallel">02 · التوازي</a>
+      <a href="#compare">03 · جدول المقارنة</a>
+      <a href="#examples">04 · أمثلة بأرقامها</a>
+      <a href="#points">05 · طريقة النقاط</a>
+      <a href="#zero">06 · السلك الفاضي والمفتاح المغلق</a>
+      <a href="#infinite">07 · الفولتميتر والمفتاح المفتوح</a>
+      <a href="#balance">08 · الاتزان</a>
+      <a href="#switches">09 · حالات المفتاح</a>
+      <a href="#formulas">10 · كل القوانين</a>
+      <a href="#keypoints">11 · أهم النقاط والمصائد</a>
+    </nav>
+    <div class="sidebar-note">💡 القوانين في صندوق «كل القوانين»، والمصائد في آخر صفحة. اقرأهم قبل الامتحان.</div>
+  </aside>
+
+  <main class="content">
+    <section class="lesson-section" id="series">
+      <div class="sec-head"><div class="section-heading"><span class="section-number">01</span><h2 class="section-title">الفكرة والتوالي</h2></div></div>
+<div class="callout"><strong>المقاومة المكافئة:</strong> مقاومة واحدة تحل مكان مجموعة مقاومات، فتشتغل الدائرة بنفس التيار ونفس فرق الجهد.</div><p>في التوالي مسار واحد للتيار، فكل الشحنة تمر في كل مقاومة، ولذلك تكون المقاومة الكلية أكبر من أكبر مقاومة.</p><div class="formula"><div class="eq">I<sub>t</sub> = I₁ = I₂ = I₃</div><small>التيار واحد في كل المقاومات (مسار واحد)</small></div><div class="formula"><div class="eq">V<sub>t</sub> = V₁ + V₂ + V₃</div><small>الجهد الكلي = مجموع الجهود</small></div><div class="formula"><div class="eq">R<sub>t</sub> = R₁ + R₂ + R₃</div><small>المقاومة الكلية = مجموع المقاومات</small></div><div class="formula"><div class="eq">V₁ : V₂ : V₃ = R₁ : R₂ : R₃</div><small>الجهد يتوزع بنسب المقاومات</small></div><ul class="points"><li>التيار واحد في كل المقاومات، فالأكبر مقاومة يقع عليها أكبر جهد، والقدرة <span class="m">Pw = I²R</span> تكبر مع R.</li><li>المقاومة الكلية = مجموع المقاومات، فهي أكبر من أكبر مقاومة في المجموعة.</li><li>ميزة التوالي: الحصول على مقاومة كبيرة من عدة مقاومات صغيرة.</li></ul>
+    </section>
+    <section class="lesson-section" id="parallel">
+      <div class="sec-head"><div class="section-heading"><span class="section-number">02</span><h2 class="section-title">التوازي</h2></div><p>في التوازي كل مقاومة متصلة بطرفي المصدر، فالجهد واحد على الجميع، والتيار ينقسم بينها بنسب مقلوبات المقاومات.</p></div>
+<div class="formula"><div class="eq">V<sub>t</sub> = V₁ = V₂ = V₃</div><small>الجهد واحد على كل المقاومات</small></div><div class="formula"><div class="eq">I<sub>t</sub> = I₁ + I₂ + I₃</div><small>التيار الكلي = مجموع التيارات</small></div><div class="formula"><div class="eq">1/R<sub>t</sub> = 1/R₁ + 1/R₂ + 1/R₃</div><small>مقلوب المقاومة الكلية = مجموع المقلوبات</small></div><div class="formula"><div class="eq">R = R₁R₂/(R₁ + R₂)</div><small>لمقاومتين فقط</small></div><div class="formula"><div class="eq">R = R/N</div><small>لـ N مقاومة متساوية، و R أصغر من أصغر مقاومة</small></div><div class="formula"><div class="eq">I₁ : I₂ : I₃ = 1/R₁ : 1/R₂ : 1/R₃</div><small>التيار يتوزع عكس نسب المقاومات</small></div><ul class="points"><li>كل مقاومة يمر بها <span class="m">I = V/R</span> على حدة، فالأصغر مقاومة يمر بها أكبر تيار.</li><li>المقاومة الكلية أصغر من أصغر مقاومة في المجموعة.</li><li>ميزة التوازي: الحصول على مقاومة صغيرة من عدة مقاومات كبيرة.</li></ul>
+    </section>
+    <section class="lesson-section" id="compare">
+      <div class="sec-head"><div class="section-heading"><span class="section-number">03</span><h2 class="section-title">جدول المقارنة</h2></div></div>
+<div class="table-wrap"><table><tr><th>وجه المقارنة</th><th>التوالي</th><th>التوازي</th></tr><tr><td>شدة التيار</td><td>ثابت</td><td>منقسم</td></tr><tr><td>فرق الجهد</td><td>منقسم</td><td>ثابت</td></tr><tr><td>المقاومة الكلية</td><td>أكبر من أكبر مقاومة</td><td>أصغر من أصغر مقاومة</td></tr><tr><td>الغرض</td><td>مقاومة كبيرة من صغيرة</td><td>مقاومة صغيرة من كبيرة</td></tr><tr><td>المفتاح</td><td>يفصل الدائرة كلها</td><td>يفصل فرعه فقط</td></tr></table></div><p class="note">التوالي يزيد المقاومة الكلية، والتوازي يقلّلها؛ وكل مقاومة إضافية على التوازي تقلل المقاومة الكلية.</p>
+    </section>
+    <section class="lesson-section" id="examples">
+      <div class="sec-head"><div class="section-heading"><span class="section-number">04</span><h2 class="section-title">أمثلة بأرقامها</h2></div></div>
+<div class="table-wrap"><table><tr><th>المعطيات</th><th>النتيجة</th></tr><tr><td>6 Ω و 3 Ω على التوالي</td><td><span class="m">R = 9 Ω</span></td></tr><tr><td>6 Ω و 3 Ω على التوازي</td><td><span class="m">R = 2 Ω</span></td></tr><tr><td>4 مقاومات متساوية 20 Ω توازي</td><td><span class="m">R = 5 Ω</span></td></tr><tr><td>3 Ω و 6 Ω توالي ثم 12 Ω و 6 Ω توازي</td><td><span class="m">9 Ω</span> · <span class="m">4 Ω</span></td></tr><tr><td><span class="m">12 Ω ∥ 6 Ω</span></td><td><span class="m">4 Ω</span></td></tr><tr><td><span class="m">(1+2+3) Ω ∥ 4 Ω</span></td><td><span class="m">6 ∥ 4 = 2.4 Ω</span></td></tr></table></div>
+    </section>
+    <section class="lesson-section" id="points">
+      <div class="sec-head"><div class="section-heading"><span class="section-number">05</span><h2 class="section-title">طريقة النقاط</h2></div><p>الفكرة: كل نقطة في الدائرة لها جهد واحد، فالنقط المتصلة بسلك واحد تُعتبر نقطة واحدة، ثم تُضغط المقاومات الواقعة بين نفس النقطتين في مقاومة واحدة.</p></div>
+<ul class="points"><li>كل نقطة بين مقاومتين خُد لها حرف، والنقط المتصلة بسلك واحد = نقطة واحدة.</li><li>ارسم من جديد: كل مقاومة بين نقطتين، ثم اضغط كل مقاومة بين نفس النقطتين في مقاومة واحدة.</li><li>ابدأ من أبعد نقطتين عن المصدر، وقلّل خطوة خطوة.</li></ul><div class="table-wrap"><table><tr><th>الحالة</th><th>النتيجة</th></tr><tr><td>مقاومتان بين نفس النقطتين</td><td><span class="m">R₁R₂/(R₁+R₂)</span></td></tr><tr><td>مقاومة بين نقطتين متصلتين بسلك</td><td>تُلغى (تكون قصيرة)</td></tr><tr><td>مقاومة معلقة من طرف واحد</td><td>تُلغى</td></tr><tr><td>دائرة جسرية متوازنة</td><td>المقاومة الوسطى تُلغى</td></tr></table></div>
+    </section>
+    <section class="lesson-section" id="zero">
+      <div class="sec-head"><div class="section-heading"><span class="section-number">06</span><h2 class="section-title">السلك الفاضي والمفتاح المغلق</h2></div><p>السلك الفاضي والأميتر المثالي والمفتاح المغلق مقاومتهم صفر، فأي مقاومة على التوازي معهم تُلغى.</p></div>
+<ul class="points"><li><strong>السلك الفاضي:</strong> مقاومته صفر، فأي مقاومة موصولة على التوازي معه تُلغى ويمر التيار كله من السلك.</li><li><strong>الأميتر المثالي:</strong> مقاومته مهملة، فيُعامل كسلك فاضي ويُختصر الدائرة.</li><li><strong>المفتاح المغلق:</strong> مقاومته صفر، فأي مقاومة على التوازي معه تُلغى.</li></ul><p class="note">القاعدة: مقاومة على التوازي مع مقاومة صفر ← الناتج صفر، والمقاومة الكلية تقل.</p>
+    </section>
+    <section class="lesson-section" id="infinite">
+      <div class="sec-head"><div class="section-heading"><span class="section-number">07</span><h2 class="section-title">الفولتميتر والمفتاح المفتوح</h2></div><p>الفولتميتر المثالي مقاومته لا نهائية فلا يمر به تيار، والمفتاح المفتوح يقطع فرعه فيصبح تياره صفرًا.</p></div>
+<ul class="points"><li><strong>الفولتميتر المثالي:</strong> مقاومته لا نهائية، فيُعامل كسلك مقطوع ولا يمر به تيار.</li><li><strong>المفتاح المفتوح:</strong> يقطع فرعه، فأي مقاومة على التوالي معه لا يمر بها تيار وتُلغى من الحساب.</li></ul><div class="formula"><div class="eq">R = ∞ &nbsp;⇒&nbsp; I = 0</div><small>على الفرع المفتوح فقط؛ وباقي الدائرة تعمل</small></div>
+    </section>
+    <section class="lesson-section" id="balance">
+      <div class="sec-head"><div class="section-heading"><span class="section-number">08</span><h2 class="section-title">الاتزان و«ليست حالات اتزان»</h2></div></div>
+<div class="callout"><strong>الاتزان الكهربي:</strong> نقطتان لهما نفس الجهد ← فرق الجهد بينهما صفر ← لا يمر تيار في المقاومة الواصلة بينهما.</div><ul class="points"><li><strong>علامات الإلغاء:</strong> مقاومة بين نقطتين متساويتي الجهد تُلغى، ومقاومة معلقة من طرف واحد تُلغى، ومقاومة على التوازي مع سلك فاضي تُلغى.</li><li><strong>ليست حالات اتزان:</strong> وجود مقاومة بين نقطتين <strong>لا</strong> يعني أنها ملغاة؛ الإلغاء يحتاج تساوي الجهد أو سلك/مفتاح مغلق أو تعليق من طرف.</li><li><strong>أشكال الاتزان:</strong> الشكل المتماثل (جسر متوازن) تُلغى فيه المقاومة الوسطى، ثم تُحسب الدائرة توالي/توازي عادي.</li></ul>
+    </section>
+    <section class="lesson-section" id="switches">
+      <div class="sec-head"><div class="section-heading"><span class="section-number">09</span><h2 class="section-title">حالات المفتاح</h2></div></div>
+<div class="table-wrap"><table><tr><th>الحالة</th><th>النتيجة</th></tr><tr><td>المفتاح مفتوح على التوالي مع مقاومة</td><td>الفرع مقطوع: لا تيار فيه، والمقاومة تُلغى من الحساب</td></tr><tr><td>المفتاح مغلق على التوازي مع مقاومة</td><td>المقاومة تُلغى، والمقاومة الكلية تقل والتيار الكلي يزيد</td></tr><tr><td>المفتاح مغلق على التوالي مع مقاومة</td><td>المقاومة تعود للدائرة، والمقاومة الكلية تزيد</td></tr><tr><td>مفتاح يوصل مقاومتين على التوازي</td><td>غلقه يقلل المقاومة الكلية ويزيد التيار الكلي</td></tr><tr><td>مفتاح يفصل جزءًا من الدائرة</td><td>افتحه ← احسب الدائرة الباقية فقط</td></tr><tr><td>مفتاحان معًا (حالات ٥ و٦ و٧)</td><td>افتح/غلق كل مفتاح على حدة ثم قارن المقاومة الكلية والتيار</td></tr><tr><td>مفتاح بين نقطتين متساويتي الجهد</td><td>فتحه أو غلقه لا يغيّر شيئًا في قراءات الأميتر</td></tr></table></div><div class="callout"><strong>لاحظ:</strong> عند غلق المفتاح المقاومة قلت، والتيار الكلي زاد، وفرق الجهد على كل مقاومة يتغير حسب موقعها في الدائرة.</div>
+    </section>
+    <section class="lesson-section" id="formulas">
+      <div class="sec-head"><div class="section-heading"><span class="section-number">10</span><h2 class="section-title">كل القوانين</h2></div></div>
+<div class="formula"><div class="eq">R<sub>t</sub> = R₁ + R₂ + R₃</div><small>التوالي: المقاومة الكلية</small></div><div class="formula"><div class="eq">I<sub>t</sub> = I₁ = I₂ = I₃</div><small>التوالي: التيار واحد</small></div><div class="formula"><div class="eq">V<sub>t</sub> = V₁ + V₂ + V₃</div><small>التوالي: الجهد الكلي</small></div><div class="formula"><div class="eq">1/R<sub>t</sub> = 1/R₁ + 1/R₂ + 1/R₃</div><small>التوازي: مقلوب المقاومة الكلية</small></div><div class="formula"><div class="eq">R = R₁R₂/(R₁ + R₂)</div><small>مقاومتان على التوازي</small></div><div class="formula"><div class="eq">R = R/N</div><small>N مقاومة متساوية على التوازي</small></div><div class="formula"><div class="eq">V₁ : V₂ = R₁ : R₂</div><small>توزيع الجهد في التوالي</small></div><div class="formula"><div class="eq">I₁ : I₂ = R₂ : R₁</div><small>توزيع التيار في التوازي</small></div>
+    </section>
+    <section class="lesson-section" id="keypoints">
+      <div class="sec-head"><div class="section-heading"><span class="section-number">11</span><h2 class="section-title">أهم النقاط ومصائد الامتحان</h2></div></div>
+<ul class="points"><li>التوالي: التيار ثابت والجهد ينقسم. التوازي: الجهد ثابت والتيار ينقسم.</li><li>المقاومة الكلية في التوالي أكبر من أكبر مقاومة، وفي التوازي أصغر من أصغر مقاومة.</li><li>مقاومة على التوازي مع سلك فاضي أو مفتاح مغلق تُلغى؛ ومقاومة على التوالي مع مفتاح مفتوح تُلغى.</li><li>الفولتميتر المثالي لا يمر به تيار (R = ∞)، والأميتر المثالي كسلك فاضي (R = 0).</li><li>لا تعتبر مقاومة ملغاة إلا بسبب: تساوي الجهد، أو سلك/مفتاح مغلق، أو تعليق من طرف واحد.</li><li>«مقاومتان متساويتان على التوازي» ← نصف المقاومة، و«N متساوية» ← R/N.</li><li>عند غلق مفتاح: المقاومة تقل والتيار يزيد؛ وعند فتحه: العكس.</li><li>مقاومة معلقة من طرف واحد لا يمر بها تيار فتُلغى، ولو لم تكن بين نقطتين متساويتي الجهد.</li><li>احسب فرق الجهد على كل مقاومة من <span class="m">V = IR</span> بعد إيجاد التيار المار فيها.</li></ul>
+    </section>
+    <a class="back-button" href="lessons.html">← العودة إلى قائمة الدروس</a>
+  </main>
+</div>
+<footer class="footer">جميع الحقوق محفوظة © 2026 · منصة التعلم</footer>
+<script>
+const progressBar=document.getElementById('readingProgress');
+function updateReadingProgress(){
+  const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+  const percent=scrollable>0?(window.scrollY/scrollable)*100:0;
+  progressBar.style.width=Math.min(100,Math.max(0,percent))+'%';
+}
+window.addEventListener('scroll',updateReadingProgress,{passive:true});
+window.addEventListener('resize',updateReadingProgress);
+updateReadingProgress();
+const navLinks=[...document.querySelectorAll('#lessonNav a')];
+const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+      }
+    });
+  },{rootMargin:'-20% 0px -65% 0px'});
+  sections.forEach(section=>observer.observe(section));
+}
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

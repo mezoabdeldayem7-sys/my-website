@@ -1,1250 +1,923 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="شرح كامل للدرس الثاني: توصيل المقاومات - التوالي والتوازي، اختزال المقاومات، طريقة النقاط، الاتزان الكهربي وحالات المفتاح.">
+<title>الدرس الثاني | توصيل المقاومات 🔌</title>
+<style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--gold);font-size:18px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link,.theme-fallback{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
+.progress-wrap{height:3px;background:#222b38}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
+.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
+.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"⚡";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
+.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:720px;color:var(--muted);margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
+.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+.nav-list{display:grid;gap:5px}
+.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
+.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
+.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px}
+.content{min-width:0}
+.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:17px;box-shadow:0 8px 25px #0002}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
+h2.section-title{font-size:22px;margin:0;color:var(--gold2)}
+.lesson-section p{color:#d5dce7;margin:10px 0}
+.points{list-style:none;padding:0;margin:12px 0}
+.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.points li:before{content:"✓";position:absolute;right:13px;color:var(--gold);font-weight:bold}
+.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:#3b3014;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
+.callout strong{color:var(--gold2)}
+.formula{margin:16px 0;padding:19px;text-align:center;border-radius:14px;background:#090e17;border:1px solid #80682d}
+.formula .eq{font-size:clamp(23px,4vw,31px);font-weight:800;color:var(--gold2);direction:ltr;unicode-bidi:isolate}
+.formula small{display:block;color:var(--muted);margin-top:6px}
+.example{margin-top:15px;padding:17px;border-radius:13px;background:var(--panel2);border-right:4px solid var(--gold)}
+.example h3{margin:0 0 8px;color:var(--gold2);font-size:17px}
+.solution{padding:10px 13px;margin-top:10px;background:#ffffff08;border-radius:9px;color:#dce4ef}
+.answer{color:var(--gold2);font-weight:bold}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:450px}
+th,td{padding:12px;border:1px solid var(--line);text-align:center}
+th{background:#e8bd4c18;color:var(--gold2)}
+td{color:#d9e0eb}
+.quiz-intro{color:var(--muted);font-size:14px}
+.question{padding:17px;margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:13px}
+.question h3{font-size:16px;margin:0 0 12px}
+.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;margin:7px 0;border:1px solid #293548;border-radius:9px;cursor:pointer;color:#dbe2ec}
+.option:hover{border-color:#9c7c32;background:#e8bd4c0b}
+.option input{margin-top:7px;accent-color:var(--gold)}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:11px 19px;font-weight:bold;cursor:pointer}
+.primary-btn{background:var(--gold);color:#16120a}
+.secondary-btn{background:#273244;color:#eef2f7}
+#quiz-result{display:none;margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--line);background:#ffffff08}
+#quiz-result strong{color:var(--gold2)}
+.quiz-feedback{font-size:13px;color:var(--muted);margin-top:10px}
+.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode td,body.light-mode .option{color:#344052}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .formula{background:#f8f8f5}
+body.light-mode .example{background:#f7f8fa}
+body.light-mode .callout{color:#574719}
+body.light-mode .option{border-color:#d9dee7}
+body.light-mode .secondary-btn{background:#e2e7ef;color:#17202d}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:600px){.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link,.theme-fallback{padding:7px 9px;font-size:11px}.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-heading{align-items:flex-start}.section-title{font-size:19px!important}.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}.hero-card:after{font-size:75px}.formula{padding:14px}}
+</style>
+<style>
+.m{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.solution p{unicode-bidi:plaintext;text-align:right}
+td{unicode-bidi:plaintext}
+.points li{unicode-bidi:plaintext}
+.formula small{unicode-bidi:plaintext}
+.td{unicode-bidi:normal;direction:rtl}
+.solution p{unicode-bidi:normal;direction:rtl;text-align:right}
+.example p{direction:rtl}
+
+.fig{margin:16px 0;padding:14px;border-radius:14px;background:#090e17;border:1px solid var(--line);text-align:center}
+.fig svg{width:100%;max-width:420px;height:auto}
+.fig figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+body.light-mode .fig{background:#f8f8f5}
+@media(max-width:600px){table{min-width:0}th,td{padding:8px 6px;font-size:13px}.table-wrap{overflow-x:visible}}
+</style>
 
-    <title>الدرس الثاني | شدة التيار الكهربي</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, Tahoma, sans-serif;
-            background: #0b0b0b;
-            color: #fff;
-            line-height: 1.9;
-        }
-
-        header {
-            padding: 28px 15px;
-            text-align: center;
-            background: linear-gradient(135deg, #111, #1b1b1b);
-            border-bottom: 2px solid #c9a227;
-        }
-
-        header h1 {
-            margin: 0;
-            color: #d4af37;
-            font-size: 32px;
-        }
-
-        header p {
-            color: #ddd;
-            margin: 8px 0 0;
-            font-size: 18px;
-        }
-
-        .container {
-            max-width: 1050px;
-            margin: auto;
-            padding: 24px 20px;
-        }
-
-        .lesson-nav {
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            padding: 10px;
-            background: rgba(12, 12, 12, .94);
-            border-bottom: 1px solid #493f20;
-            backdrop-filter: blur(10px);
-        }
-
-        .lesson-nav a {
-            color: #e8d48b;
-            text-decoration: none;
-            padding: 7px 12px;
-            border: 1px solid #4c4224;
-            border-radius: 20px;
-            font-size: 14px;
-        }
-
-        .lesson-nav a:hover {
-            background: #d4af37;
-            color: #111;
-        }
-
-        .intro {
-            text-align: center;
-            color: #c9c9c9;
-            margin: 0 auto 22px;
-            max-width: 760px;
-        }
-
-        .section-kicker {
-            color: #d4af37;
-            font-size: 14px;
-            font-weight: bold;
-            letter-spacing: .3px;
-        }
-
-        .card {
-            scroll-margin-top: 85px;
-        }
-
-        .formula {
-            overflow-x: auto;
-            overflow-wrap: normal;
-        }
-
-        .formula small {
-            line-height: 1.7;
-        }
-
-        .graph-box svg {
-            min-width: 230px;
-        }
-
-        .step-list {
-            counter-reset: steps;
-            list-style: none;
-            padding: 0;
-        }
-
-        .step-list li {
-            counter-increment: steps;
-            position: relative;
-            padding: 10px 48px 10px 12px;
-            margin: 10px 0;
-            background: #101010;
-            border: 1px solid #333;
-            border-radius: 10px;
-        }
-
-        .step-list li::before {
-            content: counter(steps);
-            position: absolute;
-            right: 12px;
-            top: 10px;
-            width: 26px;
-            height: 26px;
-            display: grid;
-            place-items: center;
-            color: #111;
-            background: #d4af37;
-            border-radius: 50%;
-            font-weight: bold;
-        }
-
-        .interactive {
-            background: #111a20;
-            border: 1px solid #315064;
-            border-radius: 14px;
-            padding: 18px;
-            margin-top: 18px;
-        }
-
-        .interactive label {
-            display: block;
-            margin: 10px 0 5px;
-            color: #ddd;
-        }
-
-        .interactive input {
-            width: 100%;
-            max-width: 320px;
-            padding: 11px;
-            border: 1px solid #52616b;
-            border-radius: 8px;
-            background: #080d11;
-            color: white;
-            font-size: 16px;
-        }
-
-        .action-btn {
-            border: 0;
-            border-radius: 9px;
-            padding: 11px 18px;
-            margin-top: 12px;
-            background: #d4af37;
-            color: #111;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 15px;
-        }
-
-        .action-btn:hover {
-            background: #f0cf5c;
-        }
-
-        .result {
-            margin-top: 12px;
-            padding: 12px;
-            border-radius: 9px;
-            background: #0b1115;
-            border: 1px solid #34434b;
-            min-height: 48px;
-        }
-
-        .question-option {
-            display: block;
-            padding: 9px 12px;
-            margin: 8px 0;
-            border: 1px solid #444;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        .question-option input {
-            width: auto;
-            margin-left: 8px;
-        }
-
-        .footer a {
-            color: #d4af37;
-        }
-
-        .card {
-            background: #151515;
-            border: 1px solid #333;
-            border-radius: 16px;
-            padding: 22px;
-            margin-bottom: 22px;
-            box-shadow: 0 5px 20px rgba(0,0,0,.3);
-        }
-
-        .card h2 {
-            color: #d4af37;
-            margin-top: 0;
-            border-bottom: 1px solid #493f20;
-            padding-bottom: 8px;
-        }
-
-        .card h3 {
-            color: #f0cf5c;
-        }
-
-        .definition {
-            background: #102331;
-            border-right: 5px solid #48a9d6;
-            padding: 15px;
-            border-radius: 10px;
-        }
-
-        .important {
-            background: #302611;
-            border-right: 5px solid #d4af37;
-            padding: 15px;
-            border-radius: 10px;
-        }
-
-        .warning {
-            background: #301818;
-            border-right: 5px solid #b84b4b;
-            padding: 15px;
-            border-radius: 10px;
-        }
-
-        .formula {
-            direction: ltr;
-            text-align: center;
-            font-size: 30px;
-            color: #fff;
-            background: #090909;
-            padding: 18px;
-            border-radius: 12px;
-            margin: 15px 0;
-            border: 1px solid #444;
-            font-family: "Times New Roman", serif;
-        }
-
-        .formula small {
-            display: block;
-            direction: rtl;
-            font-family: Arial;
-            font-size: 15px;
-            color: #aaa;
-            margin-top: 8px;
-        }
-
-        .unit {
-            color: #d4af37;
-            font-weight: bold;
-        }
-
-        .example {
-            background: #242216;
-            border: 1px solid #675c2d;
-            border-radius: 14px;
-            padding: 18px;
-            margin-top: 15px;
-        }
-
-        .example-title {
-            color: #f0cf5c;
-            font-size: 20px;
-            font-weight: bold;
-        }
-
-        .answer {
-            background: #0e1e14;
-            border-right: 4px solid #5ba86a;
-            padding: 12px;
-            margin-top: 12px;
-            border-radius: 8px;
-        }
-
-        .graph-box {
-            background: #f4f0e8;
-            color: #111;
-            border-radius: 14px;
-            padding: 12px;
-            margin: 18px 0;
-            overflow-x: auto;
-        }
-
-        .graph-title {
-            text-align: center;
-            font-weight: bold;
-            color: #222;
-            margin-bottom: 5px;
-        }
-
-        svg {
-            display: block;
-            width: 100%;
-            max-width: 650px;
-            height: auto;
-            margin: auto;
-        }
-
-        .triangle-row {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-            margin: 20px 0;
-        }
-
-        .triangle {
-            position: relative;
-            width: 190px;
-            height: 165px;
-            background: #eee8dc;
-            color: #222;
-            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: "Times New Roman", serif;
-            font-size: 25px;
-        }
-
-        .triangle-content {
-            margin-top: 35px;
-            text-align: center;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 18px;
-        }
-
-        .mini-card {
-            background: #101010;
-            border: 1px solid #333;
-            border-radius: 12px;
-            padding: 16px;
-        }
-
-        .list {
-            padding-right: 25px;
-        }
-
-        .list li {
-            margin: 7px 0;
-        }
-
-
-        .back {
-            display: block;
-            width: fit-content;
-            margin: 30px auto 10px;
-            padding: 12px 28px;
-            border-radius: 10px;
-            text-decoration: none;
-            color: #111;
-            background: #d4af37;
-            font-weight: bold;
-        }
-
-        .back:hover {
-            background: #f0cf5c;
-        }
-
-        .footer {
-            text-align: center;
-            color: #777;
-            padding: 30px 10px;
-            border-top: 1px solid #333;
-            margin-top: 20px;
-        }
-
-        .ltr {
-            direction: ltr;
-            display: inline-block;
-            font-family: "Times New Roman", serif;
-        }
-
-        .equation {
-            direction: ltr;
-            text-align: center;
-            font-size: 22px;
-            font-family: "Times New Roman", serif;
-            margin: 12px 0;
-        }
-
-        .note-title {
-            color: #d4af37;
-            font-weight: bold;
-        }
-
-        @media(max-width:600px) {
-            header {
-                padding: 23px 12px;
-            }
-
-            header h1 {
-                font-size: 25px;
-            }
-
-            header p {
-                font-size: 16px;
-            }
-
-            .container {
-                padding: 12px;
-            }
-
-            .card {
-                padding: 16px;
-                border-radius: 13px;
-            }
-
-            .formula {
-                font-size: 22px;
-                padding: 14px 9px;
-            }
-
-            .equation {
-                font-size: 19px;
-                overflow-x: auto;
-            }
-
-            .triangle {
-                width: 165px;
-                height: 145px;
-            }
-
-            .lesson-nav {
-                position: static;
-            }
-
-            .lesson-nav a {
-                font-size: 13px;
-                padding: 6px 9px;
-            }
-
-            .example-title {
-                font-size: 17px;
-            }
-
-            .graph-box {
-                padding: 8px;
-            }
-        }
-
-        /* الوضع الفاتح - متوافق مع theme.js المستخدم في باقي صفحات الموقع */
-        body.light-mode {
-            background: #f3f3f3;
-            color: #222;
-        }
-
-        body.light-mode header {
-            background: linear-gradient(135deg, #fff, #e9e9e9);
-            border-bottom-color: #c9a227;
-        }
-
-        body.light-mode header p,
-        body.light-mode .intro {
-            color: #444;
-        }
-
-        body.light-mode .card,
-        body.light-mode .mini-card {
-            background: #fff;
-            color: #222;
-            border-color: #ddd;
-            box-shadow: 0 5px 18px rgba(0,0,0,.07);
-        }
-
-        body.light-mode .card h2 {
-            color: #9a7410;
-            border-bottom-color: #e5d8ae;
-        }
-
-        body.light-mode .card h3,
-        body.light-mode .note-title {
-            color: #8a6810;
-        }
-
-        body.light-mode .formula {
-            background: #f2f2f2;
-            color: #171717;
-            border-color: #d5d5d5;
-        }
-
-        body.light-mode .formula small {
-            color: #555;
-        }
-
-        body.light-mode .definition {
-            background: #e8f4fa;
-            color: #183747;
-            border-right-color: #48a9d6;
-        }
-
-        body.light-mode .important {
-            background: #fff6dc;
-            color: #493b16;
-            border-right-color: #c49a20;
-        }
-
-        body.light-mode .warning {
-            background: #fff0f0;
-            color: #542626;
-        }
-
-        body.light-mode .example {
-            background: #fff9e9;
-            color: #292313;
-            border-color: #dfca83;
-        }
-
-        body.light-mode .example-title {
-            color: #80600c;
-        }
-
-        body.light-mode .answer {
-            background: #eaf7ed;
-            color: #173b20;
-        }
-
-        body.light-mode .lesson-nav {
-            background: rgba(255,255,255,.95);
-            border-bottom-color: #ddd;
-        }
-
-        body.light-mode .lesson-nav a {
-            color: #70540a;
-            border-color: #d8c78f;
-        }
-
-        body.light-mode .lesson-nav a:hover {
-            background: #d4af37;
-            color: #111;
-        }
-
-        body.light-mode .interactive {
-            background: #edf5f8;
-            color: #202b30;
-            border-color: #b7d0dc;
-        }
-
-        body.light-mode .interactive label {
-            color: #263238;
-        }
-
-        body.light-mode .interactive input {
-            background: #fff;
-            color: #222;
-            border-color: #bdcbd1;
-        }
-
-        body.light-mode .result {
-            background: #fff;
-            color: #222;
-            border-color: #cbd5da;
-        }
-
-        body.light-mode .question-option {
-            border-color: #cbd5da;
-        }
-
-        body.light-mode .step-list li {
-            background: #fff;
-            border-color: #ddd;
-        }
-
-        body.light-mode .footer {
-            color: #666;
-            border-top-color: #ddd;
-        }
-
-        body.light-mode .back {
-            color: #111;
-        }
-
-    </style>
 </head>
-
 <body>
-
-<header>
-    <h1>المحاضرة الثانية</h1>
-    <p>شدة التيار الكهربي ⚡</p>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">⚛️ أكاديمية الفيزياء</div>
+    <div class="top-actions">
+      <a class="top-link" href="lessons.html">← قائمة الدروس</a>
+      <a class="top-link" href="physics.html">صفحة الفيزياء</a>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="readingProgress"></div></div>
 </header>
 
-<nav class="lesson-nav" aria-label="التنقل داخل الدرس">
-    <a href="#basics">مفهوم التيار</a>
-    <a href="#relations">القوانين</a>
-    <a href="#graphs">الرسوم البيانية</a>
-    <a href="#examples">الأمثلة</a>
-    <a href="#practice">تدريب تفاعلي</a>
-</nav>
-
-<div class="container">
-    <p class="intro">في هذا الدرس سنتعرف إلى معنى شدة التيار الكهربي، والعلاقات الرياضية المرتبطة به، وكيفية قراءة الرسوم البيانية وحل المسائل.</p>
-
-    <div class="card" id="basics">
-<h2>📘 شدة التيار الكهربي</h2>
-
-        <div class="definition">
-            شدة التيار الكهربي هي <strong>معدل مرور الشحنات عبر مقطع الموصل</strong>.
-            <br><br>
-            وهي مقدار الشحنة الكهربية المارة عبر مقطع الموصل خلال زمن قدره ثانية واحدة.
-        </div>
-
-        <h3>القانون الأساسي</h3>
-
-        <div class="formula">
-            I = Q / t
-            <small>
-                شدة التيار = كمية الشحنة المارة عبر مقطع الموصل ÷ زمن مرور الشحنة
-            </small>
-        </div>
-
-        <h3>🔹 شدة التيار الكهربي</h3>
-
-        <ul class="list">
-            <li>هي معدل مرور الشحنات عبر مقطع الموصل.</li>
-            <li>هي مقدار الشحنة الكهربية المارة عبر مقطع الموصل خلال زمن قدره 1 sec.</li>
-        </ul>
-
-        <h3>📐 وحدة قياس شدة التيار</h3>
-
-        <div class="definition">
-            تقاس شدة التيار بوحدة <span class="unit">الأمبير (A)</span>.
-            <br>
-            والأمبير يكافئ كولوم / ثانية.
-        </div>
-
-        <div class="formula">
-            1 A = 1 C / 1 s
-        </div>
-
-        <h3>⚡ الأمبير</h3>
-
-        <div class="important">
-            الأمبير هو شدة التيار الكهربي المار في موصل عند مرور شحنة قدرها
-            <strong>1 C</strong> خلال زمن قدره <strong>1 sec</strong>.
-        </div>
-
-        <h3>🤔 ما معنى قولنا أن شدة التيار في موصل = 5A ؟</h3>
-
-        <div class="important">
-            أي أنه في كل مقطع من الموصل تمر شحنة قدرها
-            <strong>5 C</strong>
-            كل ثانية.
-        </div>
-
-        <h3>📌 لاحظ</h3>
-
-        <div class="important">
-
-            <div class="equation">
-                Q = N e
-            </div>
-
-            حيث:
-
-            <ul class="list">
-                <li><strong>Q</strong> = كمية الشحنة الكهربية.</li>
-                <li><strong>N</strong> = عدد الإلكترونات.</li>
-                <li><strong>e</strong> = شحنة الإلكترون.</li>
-            </ul>
-
-            <div class="formula">
-                e = 1.6 × 10<sup>-19</sup> C
-            </div>
-
-        </div>
-
+<section class="hero">
+  <div class="hero-card">
+    <span class="eyebrow">الباب الأول · الدرس الثاني · شرح كامل</span>
+    <h1>توصيل المقاومات <span>وحالات المفتاح</span> 🔌</h1>
+    <p>الدرس من أوله لآخره: التوالي والتوازي وقوانينهم، توزيع الجهد والتيار، اختزال المقاومات، طريقة النقاط، السلك الفاضي والأميتر المثالي، فكرة الاتزان الكهربي، وأخيرًا حالات المفتاح كلها.</p>
+    <div class="hero-meta">
+      <span class="meta-chip">📘 شرح مرتب كالكتاب</span>
+      <span class="meta-chip">🧮 كل مثال في الكتاب محلول</span>
+      <span class="meta-chip">🧩 طريقة النقاط والاتزان</span>
+      <span class="meta-chip">📝 اختبار تفاعلي</span>
     </div>
+  </div>
+</section>
 
-    <div class="card" id="relations">
-<h2>📐 العلاقات بين Q و N و e و I و t</h2>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>محتويات الشرح</h2>
+    <nav class="nav-list" id="lessonNav">
+      <a href="#s01">01 · الفكرة الأساسية</a>
+      <a href="#s02">02 · التوالي وقواعده</a>
+      <a href="#s03">03 · توزيع الجهد</a>
+      <a href="#s04">04 · أمثلة التوالي</a>
+      <a href="#s05">05 · التوازي وقواعده</a>
+      <a href="#s06">06 · أمثلة التوازي</a>
+      <a href="#s07">07 · مقاومتان والمتساوية</a>
+      <a href="#s08">08 · مقارنة التوالي والتوازي</a>
+      <a href="#s09">09 · أمثلة الاختزال</a>
+      <a href="#s10">10 · طريقة النقاط</a>
+      <a href="#s11">11 · أمثلة طريقة النقاط</a>
+      <a href="#s12">12 · السلك الفاضي والأميتر</a>
+      <a href="#s13">13 · المفتاح والفولتميتر</a>
+      <a href="#s14">14 · فكرة الاتزان</a>
+      <a href="#s15">15 · علامات إلغاء المقاومة</a>
+      <a href="#s16">16 · ليست حالات اتزان</a>
+      <a href="#s17">17 · أشكال الاتزان</a>
+      <a href="#s18">18 · حالات المفتاح ١-٤</a>
+      <a href="#s19">19 · حالات المفتاح ٥-٧</a>
+      <a href="#s20">20 · صندوق القوانين</a>
+      <a href="#s21">21 · أهم النقاط والأخطاء</a>
+      <a href="#s22">22 · اختبر نفسك</a>
+    </nav>
+    <div class="sidebar-note">💡 القاعدة الذهبية في الدرس ده: ارسم النقاط الأول، وشوف مين متصل بمين، وبعدين لمّس الأرقام. أغلب المسألة بتتحل قبل أول عملية حسابية.</div>
+  </aside>
 
-        <div class="triangle-row">
+  <main class="content">
 
-            <div>
-                <div class="triangle">
-                    <div class="triangle-content">
-                        Q<br>
-                        <hr>
-                        N &nbsp;&nbsp; e
-                    </div>
-                </div>
+    <section class="lesson-section" id="s01">
+      <div class="section-heading"><span class="section-number">01</span><h2 class="section-title">الفكرة الأساسية: ليه بنوصل مقاومات؟</h2></div>
+      <p>مش دايمًا بتلاقي المقاومة اللي محتاجها بقيمتها الجاهزة. ساعات تكون عايز <strong>مقاومة كبيرة</strong> وعندك مقاومات صغيرة، وساعات العكس: عايز <strong>مقاومة صغيرة</strong> وعندك مقاومات أكبر منها. الحل إنك تجمعهم مع بعض بطريقة معينة، فتحصل على قيمة جديدة.</p>
+      <p>القيمة الجديدة دي اسمها <strong>المقاومة المكافئة</strong>: مقاومة واحدة لو حطيتها مكان المجموعة كلها، الدائرة تشتغل بنفس التيار ونفس فرق الجهد بالظبط، من غير ما تحس بفرق.</p>
+      <div class="callout"><strong>فيه طريقتين أساسيتين للتوصيل:</strong> التوالي (المقاومات واحدة ورا التانية في مسار واحد)، والتوازي (المقاومات بين نفس النقطتين في مسارات متفرعة). وكل طريقة ليها قوانينها.</div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>وجه المقارنة</th><th>التوالي</th><th>التوازي</th></tr>
+          <tr><td>اللي بيفضل ثابت</td><td>شدة التيار</td><td>فرق الجهد</td></tr>
+          <tr><td>اللي بيتوزع</td><td>فرق الجهد</td><td>شدة التيار</td></tr>
+          <tr><td>المقاومة الكلية</td><td>أكبر من أكبر مقاومة</td><td>أصغر من أصغر مقاومة</td></tr>
+          <tr><td>الغرض من التوصيل</td><td>مقاومة كبيرة من مقاومات صغيرة</td><td>مقاومة صغيرة من مقاومات كبيرة</td></tr>
+        </table>
+      </div>
+      <div class="callout">لو مسك القاعدة دي من أول الدرس، مش هتغلط في أي سؤال: <strong>في التوالي التيار واحد والجهد بيتقسم، وفي التوازي الجهد واحد والتيار بيتقسم</strong>.</div>
+    </section>
 
-                <div class="equation">
-                    N = Q / e
-                </div>
+    <section class="lesson-section" id="s02">
+      <div class="section-heading"><span class="section-number">02</span><h2 class="section-title">توصيل المقاومات على التوالي</h2></div>
+      <p><strong>الفرض:</strong> الحصول على مقاومة كبيرة من عدة مقاومات أصغر منها.</p>
+      <p><strong>المعنى:</strong> توصيل المقاومات الواحدة تلو الأخرى، أي في مسار واحد للتيار.</p>
+      <figure class="fig">
+        <svg viewBox="0 0 360 120" role="img" aria-label="ثلاث مقاومات على التوالي">
+          <g stroke="#e8bd4c" stroke-width="2" fill="none">
+            <path d="M40 30 H320 V90 H40 Z"/>
+          </g>
+          <g fill="#090e17" stroke="#e8bd4c" stroke-width="2">
+            <rect x="100" y="22" width="46" height="16"/>
+            <rect x="170" y="22" width="46" height="16"/>
+            <rect x="240" y="22" width="46" height="16"/>
+            <rect x="158" y="80" width="46" height="20" stroke="none"/>
+          </g>
+          <g stroke="#e8bd4c" stroke-width="2">
+            <path d="M172 76 V104"/>
+            <path d="M188 82 V98"/>
+          </g>
+          <g fill="#ffdf83" font-size="12" font-family="Tahoma,Arial" text-anchor="middle">
+            <text x="123" y="16">R₁</text>
+            <text x="193" y="16">R₂</text>
+            <text x="263" y="16">R₃</text>
+            <text x="30" y="64">I</text>
+          </g>
+        </svg>
+        <figcaption>مسار واحد للتيار: نفس شدة التيار بتمر في المقاومات الثلاثة بالترتيب.</figcaption>
+      </figure>
+      <p>في الشكل اللي في الكتاب، كل مقاومة موصول معاها <strong>أميتر على التوالي</strong> لقياس شدة التيار المار فيها، و<strong>فولتميتر على التوازي</strong> مع كل مقاومة لقياس فرق الجهد بين طرفيها. لما تقرا القراءات، هتلاقي الأمبيرات كلها بتقرا نفس القيمة، والفولتات بتختلف.</p>
+      <div class="formula"><div class="eq">Iₜ = I₁ = I₂ = I₃</div><small>شدة التيار متساوية في جميع المقاومات، لأنه لا يحدث تفرع للتيار في مسار واحد</small></div>
+      <div class="formula"><div class="eq">Vₜ = V₁ + V₂ + V₃</div><small>الجهد الكلي بين طرفي المجموعة = مجموع الجهود على المقاومات، ويتجزأ بينها بنفس نسب المقاومات</small></div>
+      <div class="formula"><div class="eq">Rₜ = R₁ + R₂ + R₃</div><small>المقاومة الكلية = مجموع المقاومات</small></div>
+      <div class="formula"><div class="eq">V₁ : V₂ : V₃ = R₁ : R₂ : R₃</div><small>نسب الجهود المستفادة في كل مقاومة هي نفسها نسب المقاومات</small></div>
+      <p><strong>منين جت قاعدة المقاومة الكلية؟</strong> من قانون أوم على كل مقاومة: <span class="m">V₁ = I R₁</span> و<span class="m">V₂ = I R₂</span> و<span class="m">V₃ = I R₃</span>. وبما إن الجهد الكلي مجموعهم، يبقى <span class="m">I Rₜ = I R₁ + I R₂ + I R₃</span>، ونقسم الطرفين على <span class="m">I</span> (والتيار مش صفر) فنحصل على <span class="m">Rₜ = R₁ + R₂ + R₃</span>.</p>
+      <div class="callout"><strong>خد بالك:</strong> المقاومة الكلية في التوالي <strong>أكبر</strong> من أكبر مقاومة في المجموعة، لأن الطريق بقى أطول والتيار بيعدي على عوائق أكتر.</div>
+      <p><strong>التمثيل البياني:</strong> من قانون أوم <span class="m">V = I R</span>، ولو شدة التيار ثابتة فإن <span class="m">V ∝ R</span>. يعني العلاقة بين الجهد المستفاد في كل مقاومة وقيمة المقاومة نفسها خط مستقيم يمر بنقطة الأصل، وميله = شدة التيار الثابتة <span class="m">I</span>.</p>
+    </section>
 
-                <div class="equation">
-                    Q = Ne
-                </div>
-
-                <div class="equation">
-                    e = Q / N
-                </div>
-            </div>
-
-            <div>
-                <div class="triangle">
-                    <div class="triangle-content">
-                        Q<br>
-                        <hr>
-                        I &nbsp;&nbsp; t
-                    </div>
-                </div>
-
-                <div class="equation">
-                    I = Q / t
-                </div>
-
-                <div class="equation">
-                    Q = It
-                </div>
-
-                <div class="equation">
-                    t = Q / I
-                </div>
-            </div>
-
+    <section class="lesson-section" id="s03">
+      <div class="section-heading"><span class="section-number">03</span><h2 class="section-title">توزيع الجهد على المقاومات الموصلة على التوالي</h2></div>
+      <p>أهم فكرة في التوالي: الجهد بيتقسم. والمقاومة الأكبر بتاخد نصيب أكبر من الجهد. النسبة بين أي جهدين = النسبة بين المقاومتين بتوعهم.</p>
+      <div class="formula"><div class="eq">V₁ / V₂ = R₁ / R₂</div><small>لأن التيار واحد في المقاومتين: V₁ = I R₁ و V₂ = I R₂</small></div>
+      <div class="example">
+        <h3>مثال ١ (من الكتاب)</h3>
+        <p>مقاومتان <span class="m">5 Ω</span> و<span class="m">10 Ω</span> موصلتان على التوالي. إذا كان فرق الجهد بين طرفي المقاومة الأولى <span class="m">V₁ = 100 V</span>، أوجد فرق الجهد بين طرفي المقاومة الثانية <span class="m">V₂</span>.</p>
+        <div class="solution">
+          <p><strong>الحل:</strong> تذكر أن <span class="m">V₁ : V₂ = R₁ : R₂ = 1 : 2</span>.</p>
+          <p>يعني الجهد على الثانية ضعف الجهد على الأولى، لأن مقاومتها ضعف مقاومتها.</p>
+          <p><span class="m">V₂ = 2 × 100 = <span class="answer">200 V</span></span></p>
         </div>
-
-        <h3>📌 ومن العلاقات السابقة نستنتج</h3>
-
-        <div class="grid">
-
-            <div class="mini-card">
-                <h3>عدد الإلكترونات</h3>
-                <div class="formula">
-                    N = Q / e
-                </div>
-                <div class="formula">
-                    N = It / e
-                </div>
-            </div>
-
-            <div class="mini-card">
-                <h3>كمية الشحنة</h3>
-                <div class="formula">
-                    Q = Ne
-                </div>
-                <div class="formula">
-                    Q = It
-                </div>
-            </div>
-
-            <div class="mini-card">
-                <h3>شدة التيار</h3>
-                <div class="formula">
-                    I = Q / t
-                </div>
-                <div class="formula">
-                    I = Ne / t
-                </div>
-            </div>
-
+      </div>
+      <div class="example">
+        <h3>مثال ٢ (من الكتاب) — بنفس الدائرة</h3>
+        <p>ثلاث مقاومات <span class="m">5 Ω</span> و<span class="m">10 Ω</span> و<span class="m">20 Ω</span> على التوالي. الفولتميتر <span class="m">V₁</span> موصول على المقاومة <span class="m">10 Ω</span> وقراءته <span class="m">4 V</span>، والفولتميتر <span class="m">V₂</span> موصول على المجموعة كلها. أوجد قراءة <span class="m">V₂</span>.</p>
+        <div class="solution">
+          <p><strong>الطريقة الأولى (نسبة الجهود):</strong></p>
+          <p><span class="m">V₁ / V₂ = R₁ / Rₜ</span> ⇒ <span class="m">4 / V₂ = 10 / 35</span></p>
+          <p><span class="m">V₂ = (35 × 4) / 10 = <span class="answer">14 V</span></span></p>
+          <p><strong>الطريقة الثانية (من التيار):</strong> نحسب التيار من المقاومة اللي عارفين جهدها، وهو نفس التيار في الدائرة كلها.</p>
+          <p><span class="m">I = V₁ / R₁ = 4 / 10 = 0.4 A</span></p>
+          <p><span class="m">V₂ = I × Rₜ = 0.4 × 35 = <span class="answer">14 V</span></span></p>
+          <p><strong>الطريقة الثالثة (توزيع الجهد بالنسب):</strong> المقاومة <span class="m">10 Ω</span> عليها <span class="m">4 V</span>، يبقى كل <span class="m">5 Ω</span> عليها <span class="m">2 V</span>.</p>
+          <p><span class="m">V(100) : V(50) = 2 : 1</span> ⇒ <span class="m">V(50) = 2 V</span> ، و<span class="m">V(100) : V(200) = 1 : 2</span> ⇒ <span class="m">V(200) = 8 V</span></p>
+          <p>∴ <span class="m">Vₜ = 2 + 4 + 8 = <span class="answer">14 V</span></span></p>
         </div>
+      </div>
+      <div class="callout"><strong>لاحظ:</strong> الطرق الثلاثة بتوصل لنفس الرقم. اختار الأسرع ليك في الامتحان، لكن الطريقة التانية (احسب التيار الأول) هي الأضمن لو الأرقام مش سهلة.</div>
+    </section>
 
-        <h2>📏 العلاقة باستخدام سرعة الإلكترونات</h2>
-
-        <div class="definition">
-
-            السرعة الانجرافية:
-
-            <div class="formula">
-                v = x / t
-            </div>
-
-            ومنه:
-
-            <div class="formula">
-                t = x / v
-            </div>
-
+    <section class="lesson-section" id="s04">
+      <div class="section-heading"><span class="section-number">04</span><h2 class="section-title">مثال الكتاب الهام وأشكال التوالي</h2></div>
+      <div class="example">
+        <h3>مثال هام (من الكتاب)</h3>
+        <p>دائرة فيها مقاومتان <span class="m">R₁</span> و<span class="m">R₂</span> على التوالي مع بطارية مقاومتها الداخلية <span class="m">r = 0</span>. فولتميتر <span class="m">V₁</span> على <span class="m">R₁</span>، وفولتميتر <span class="m">V₂</span> على <span class="m">R₂</span>، وفولتميتر <span class="m">V₃</span> على البطارية. إذا زادت قيمة <span class="m">R₂</span> فإن:</p>
+        <div class="solution">
+          <p><strong>١) <span class="m">V₁</span> يقل و<span class="m">V₂</span> يزداد:</strong> زيادة <span class="m">R₂</span> بتزوّد المقاومة الكلية، فالتيار يقل، وبالتالي <span class="m">V₁ = I R₁</span> يقل. أما <span class="m">V₂</span> فبياخد نصيب أكبر من الجهد لأن نسبته من المقاومة الكلية زادت.</p>
+          <p><strong>٢) النسبة <span class="m">V₁ / V₂</span> تقل:</strong> لأن <span class="m">V₁ / V₂ = R₁ / R₂</span>، والمقام زاد والبسط ثابت.</p>
+          <p><strong>٣) <span class="m">V₃ = V₁ + V₂</span> تظل ثابتة القيمة:</strong> في حالة <span class="m">r = 0</span> يكون الجهد الكلي على المجموعة مساويًا للقوة الدافعة للبطارية، ومش بيتأثر بتغير المقاومات.</p>
         </div>
+      </div>
+      <p><strong>أشكال توصيل على التوالي:</strong> الكتاب عرض أربع أشكال مختلفة لنفس التوصيل، والمقاومة الكلية فيها واحدة:</p>
+      <div class="formula"><div class="eq">Rₜ = 1 + 2 + 3 = 6 Ω</div><small>الشكل اتغير، لكن المسار لسه واحد والمقاومات لسه على التوالي: ١ Ω ثم ٢ Ω ثم ٣ Ω</small></div>
+      <div class="callout"><strong>درس مهم:</strong> الشكل المرسوم مش هو اللي بيحدد نوع التوصيل. اللي بيحدده هو المسار: لو التيار بيعدي على المقاومات واحدة ورا التانية من غير ما يتفرع، يبقى توالي حتى لو الرسمة شكلها غريب أو ملتوية.</div>
+    </section>
+    <section class="lesson-section" id="s05">
+      <div class="section-heading"><span class="section-number">05</span><h2 class="section-title">توصيل المقاومات على التوازي</h2></div>
+      <p><strong>الفرض:</strong> الحصول على مقاومة صغيرة من عدة مقاومات أكبر منها، وتكون المحصلة أقل من أصغر مقاومة في المجموعة.</p>
+      <p><strong>المعنى:</strong> توصيل المقاومات بين نفس النقطتين، أي كل مقاومة ليها مسارها الخاص بين نفس الطرفين.</p>
+      <figure class="fig">
+        <svg viewBox="0 0 360 130" role="img" aria-label="ثلاث مقاومات على التوازي">
+          <g stroke="#e8bd4c" stroke-width="2" fill="none">
+            <path d="M60 25 V105"/>
+            <path d="M300 25 V105"/>
+            <path d="M60 40 H155"/><path d="M205 40 H300"/>
+            <path d="M60 65 H155"/><path d="M205 65 H300"/>
+            <path d="M60 90 H155"/><path d="M205 90 H300"/>
+          </g>
+          <g fill="#090e17" stroke="#e8bd4c" stroke-width="2">
+            <rect x="155" y="32" width="50" height="16"/>
+            <rect x="155" y="57" width="50" height="16"/>
+            <rect x="155" y="82" width="50" height="16"/>
+          </g>
+          <g fill="#ffdf83" font-size="12" font-family="Tahoma,Arial" text-anchor="middle">
+            <text x="228" y="36">R₁</text>
+            <text x="228" y="61">R₂</text>
+            <text x="228" y="86">R₃</text>
+            <text x="60" y="18">a</text>
+            <text x="300" y="18">b</text>
+          </g>
+        </svg>
+        <figcaption>الطرفان a و b مشتركان بين المقاومات الثلاثة: نفس فرق الجهد، والتيار بيتوزع على المسارات.</figcaption>
+      </figure>
+      <div class="formula"><div class="eq">Vₜ = V₁ = V₂ = V₃</div><small>فرق الجهد متساوٍ في جميع المقاومات، لأنها موصولة بين نفس النقطتين</small></div>
+      <div class="formula"><div class="eq">Iₜ = I₁ + I₂ + I₃</div><small>يتجزأ التيار الكلي على المقاومات حسب قيمة كل مقاومة</small></div>
+      <div class="formula"><div class="eq">1/Rₜ = 1/R₁ + 1/R₂ + 1/R₃</div><small>مقلوب المقاومة الكلية يساوي مجموع مقلوبات المقاومات</small></div>
+      <div class="formula"><div class="eq">I₁ : I₂ : I₃ = 1/R₁ : 1/R₂ : 1/R₃</div><small>نسب شدة التيار عكس نسب المقاومات: المقاومة الأصغر بيعدي فيها تيار أكبر</small></div>
+      <p><strong>منين جت القاعدة؟</strong> من قانون أوم على كل فرع: <span class="m">I₁ = V/R₁</span> و<span class="m">I₂ = V/R₂</span> و<span class="m">I₃ = V/R₃</span>. والتيار الكلي مجموعهم، يبقى <span class="m">V/Rₜ = V/R₁ + V/R₂ + V/R₃</span>، ونقسم على <span class="m">V</span> فنحصل على قاعدة المقلوبات.</p>
+      <div class="callout"><strong>خد بالك:</strong> المقاومة الكلية في التوازي <strong>أصغر</strong> من أصغر مقاومة في المجموعة. وده منطقي: كل مقاومة إضافية بتفتح طريق جديد قدام التيار، فالمرور يبقى أسهل.</div>
+      <div class="callout">في الشكل اللي في الكتاب، كل مقاومة موصول معاها <strong>أميتر على التوالي</strong> مع فرعها لقياس تيارها، وفولتميتر واحد على التوازي على المجموعة كلها. هتلاقي الفولتميتر بيقرا نفس القراءة على كل فرع، والأمبيرات بتختلف.</div>
+    </section>
 
-        <div class="equation">
-            I = Ne / t
+    <section class="lesson-section" id="s06">
+      <div class="section-heading"><span class="section-number">06</span><h2 class="section-title">أمثلة الكتاب على التوازي</h2></div>
+      <div class="example">
+        <h3>مثال ١ (من الكتاب)</h3>
+        <p>مقاومتان <span class="m">16 Ω</span> و<span class="m">16 Ω</span> و<span class="m">8 Ω</span> موصلة على التوازي. احسب المقاومة الكلية.</p>
+        <div class="solution">
+          <p><span class="m">1/Rₜ = 1/16 + 1/16 + 1/8 = 4/16</span></p>
+          <p>نقلب الكسر: <span class="m">Rₜ = 16/4 = <span class="answer">4 Ω</span></span></p>
         </div>
-
-        <div class="equation">
-            I = Ne / (x / v)
+      </div>
+      <div class="example">
+        <h3>مثال ٢ (من الكتاب)</h3>
+        <p>ثلاث مقاومات <span class="m">8 Ω</span> و<span class="m">24 Ω</span> و<span class="m">12 Ω</span> على التوازي. احسب المقاومة الكلية.</p>
+        <div class="solution">
+          <p>نوحّد المقامات على <span class="m">24</span>:</p>
+          <p><span class="m">1/Rₜ = 3/24 + 1/24 + 2/24 = 6/24 = 1/4</span></p>
+          <p><span class="m">Rₜ = <span class="answer">4 Ω</span></span></p>
         </div>
-
-        <div class="equation">
-            I = Nev / x
+      </div>
+      <div class="example">
+        <h3>مثال ٣ (من الكتاب)</h3>
+        <p>خمس مقاومات <span class="m">15 Ω</span> و<span class="m">10 Ω</span> و<span class="m">20 Ω</span> و<span class="m">30 Ω</span> و<span class="m">60 Ω</span> على التوازي. احسب المقاومة الكلية.</p>
+        <div class="solution">
+          <p>نوحّد المقامات على <span class="m">60</span>:</p>
+          <p><span class="m">1/Rₜ = 4/60 + 6/60 + 3/60 + 2/60 + 1/60 = 16/60 = 4/15</span></p>
+          <p><span class="m">Rₜ = 15/4 = <span class="answer">3.75 Ω</span></span></p>
         </div>
+      </div>
+      <div class="callout"><strong>ملاحظة:</strong> لاحظ إن <span class="m">3.75 Ω</span> أصغر من أصغر مقاومة في المجموعة (<span class="m">10 Ω</span>). لو طلع الناتج أكبر من أصغر مقاومة، يبقى فيه غلط في الحساب.</div>
+    </section>
 
-        <p>
-            وبالضرب في مساحة المقطع <strong>A</strong>:
-        </p>
-
-        <div class="equation">
-            I = NevA / xA
+    <section class="lesson-section" id="s07">
+      <div class="section-heading"><span class="section-number">07</span><h2 class="section-title">حالة مقاومتين فقط وحالة المقاومات المتساوية</h2></div>
+      <p>لو عندك <strong>مقاومتين بس</strong> على التوازي، فيه اختصار أسرع من المقلوبات، اسمه «المضروب على المجموع»:</p>
+      <div class="formula"><div class="eq">Rₜ = R₁ R₂ / (R₁ + R₂)</div><small>حالة مقاومتين فقط: اضربهم في بعض واقسم على مجموعهم. الاختصار ده لا يصلح لأكتر من مقاومتين.</small></div>
+      <div class="example">
+        <h3>أمثلة سريعة (من الكتاب)</h3>
+        <div class="solution">
+          <p><strong>١)</strong> <span class="m">6 Ω</span> و<span class="m">3 Ω</span>: <span class="m">(6 × 3) / (6 + 3) = 18/9 = <span class="answer">2 Ω</span></span></p>
+          <p><strong>٢)</strong> <span class="m">12 Ω</span> و<span class="m">6 Ω</span>: <span class="m">(12 × 6) / (12 + 6) = 72/18 = <span class="answer">4 Ω</span></span></p>
+          <p><strong>٣)</strong> <span class="m">12 Ω</span> و<span class="m">4 Ω</span>: <span class="m">(12 × 4) / (12 + 4) = 48/16 = <span class="answer">3 Ω</span></span></p>
+          <p><strong>٤)</strong> <span class="m">20 Ω</span> و<span class="m">5 Ω</span>: <span class="m">(20 × 5) / (20 + 5) = 100/25 = <span class="answer">4 Ω</span></span></p>
         </div>
-
-        <div class="equation">
-            I = NevA / V
+      </div>
+      <div class="example">
+        <h3>مثال ٥ (من الكتاب) — اختزال على مراحل</h3>
+        <p>أربع مقاومات <span class="m">12 Ω</span> و<span class="m">4 Ω</span> و<span class="m">6 Ω</span> و<span class="m">2 Ω</span>، بحيث تكون كل مقاومة موازية للمجموعة اللي بعدها. احسب المقاومة الكلية.</p>
+        <div class="solution">
+          <p>نبدأ بالزوج الأول: <span class="m">12 ∥ 4 = (12 × 4)/(12 + 4) = 3 Ω</span></p>
+          <p>يبقى عندنا <span class="m">3 Ω</span> موازية <span class="m">6 Ω</span>: <span class="m">(3 × 6)/(3 + 6) = 2 Ω</span></p>
+          <p>وأخيرًا <span class="m">2 Ω</span> موازية <span class="m">2 Ω</span>: <span class="m">(2 × 2)/(2 + 2) = <span class="answer">1 Ω</span></span></p>
         </div>
+      </div>
+      <p><strong>حالة المقاومات المتساوية:</strong> لو كل المقاومات ليها نفس القيمة <span class="m">R</span> وعددها <span class="m">N</span>، فيه قاعدتين سريعتين:</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>الحالة</th><th>القانون</th><th>مثال</th></tr>
+          <tr><td>توالي — مقاومات متساوية</td><td><span class="m">Rₜ = N R</span></td><td>أربع مقاومات <span class="m">5 Ω</span> توالي ⇒ <span class="m">4 × 5 = 20 Ω</span></td></tr>
+          <tr><td>توازي — مقاومات متساوية</td><td><span class="m">Rₜ = R / N</span></td><td>أربع مقاومات <span class="m">20 Ω</span> توازي ⇒ <span class="m">20/4 = 5 Ω</span></td></tr>
+        </table>
+      </div>
+      <div class="callout"><strong>لاحظ التناظر:</strong> في التوالي بتضرب في العدد، وفي التوازي بتقسم على العدد. ونفس الفكرة دي هي اللي بتخلي مقاومة <span class="m">N</span> مقاومة متساوية على التوازي أصغر بكتير من مقاومة واحدة.</div>
+    </section>
 
-        <div class="equation">
-            I = nevA
+    <section class="lesson-section" id="s08">
+      <div class="section-heading"><span class="section-number">08</span><h2 class="section-title">مقارنة كاملة بين التوالي والتوازي</h2></div>
+      <p>الجدول ده أهم جدول في الدرس، وهو موجود في الكتاب بنفس الترتيب. لو حفظته مش هتخلط بين القانونين.</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>وجه المقارنة</th><th>توصيل على التوالي</th><th>توصيل على التوازي</th></tr>
+          <tr><td>الفرض</td><td>الحصول على مقاومة كبيرة من عدة مقاومات أصغر منها، وتكون المحصلة أكبر من أكبر مقاومة</td><td>الحصول على مقاومة صغيرة من عدة مقاومات أكبر منها، وتكون المحصلة أصغر من أصغر مقاومة</td></tr>
+          <tr><td>الشكل</td><td>المقاومات واحدة تلو الأخرى في مسار واحد</td><td>المقاومات بين نفس النقطتين في مسارات متفرعة</td></tr>
+          <tr><td>القواعد</td><td><span class="m">Iₜ = I₁ = I₂ = I₃</span><br><span class="m">Vₜ = V₁ + V₂ + V₃</span><br><span class="m">Rₜ = R₁ + R₂ + R₃</span><br><span class="m">V₁:V₂:V₃ = R₁:R₂:R₃</span></td><td><span class="m">Vₜ = V₁ = V₂ = V₃</span><br><span class="m">Iₜ = I₁ + I₂ + I₃</span><br><span class="m">1/Rₜ = 1/R₁ + 1/R₂ + 1/R₃</span><br><span class="m">I₁:I₂:I₃ = 1/R₁:1/R₂:1/R₃</span></td></tr>
+          <tr><td>حالة تساوي المقاومات</td><td><span class="m">Rₜ = N R</span></td><td><span class="m">Rₜ = R / N</span></td></tr>
+          <tr><td>حالة مقاومتين فقط</td><td><span class="m">Rₜ = R₁ + R₂</span></td><td><span class="m">Rₜ = R₁R₂/(R₁ + R₂)</span></td></tr>
+        </table>
+      </div>
+      <div class="callout"><strong>أسرع طريقة تتذكر بيها:</strong> اسأل نفسك سؤال واحد: «التيار بيتفرع؟» لو الإجابة لا، يبقى توالي والتيار ثابت. لو الإجابة آه، يبقى توازي والجهد ثابت.</div>
+    </section>
+
+    <section class="lesson-section" id="s09">
+      <div class="section-heading"><span class="section-number">09</span><h2 class="section-title">أمثلة متدرجة على اختزال المقاومات</h2></div>
+      <p>المطلوب في كل دائرة: احسب المقاومة المكافئة بين طرفي الدائرة. الطريقة واحدة دايمًا: ابدأ من أبعد جزء، اختصره، وارجع خطوة لورا، لغاية ما تفضل مقاومة واحدة.</p>
+      <div class="example">
+        <h3>مثال ١ (من الكتاب)</h3>
+        <p>بين النقطتين <span class="m">K</span> و<span class="m">L</span>: المسار الخارجي فيه <span class="m">1 Ω</span> و<span class="m">2 Ω</span> و<span class="m">3 Ω</span> على التوالي، ومقاومة <span class="m">4 Ω</span> موصولة بين نفس النقطتين.</p>
+        <div class="solution">
+          <p>المسار الخارجي بالكامل على التوالي: <span class="m">1 + 2 + 3 = 6 Ω</span></p>
+          <p>والمقاومة <span class="m">4 Ω</span> موازية للمسار ده (نفس البداية ونفس النهاية):</p>
+          <p><span class="m">Rₜ = (4 × 6)/(4 + 6) = 24/10 = <span class="answer">2.4 Ω</span></span></p>
         </div>
-
-        <div class="important">
-            حيث:
-            <ul class="list">
-                <li><strong>n</strong> = كثافة الإلكترونات الحرة (عدد الإلكترونات في وحدة الحجم).</li>
-                <li><strong>e</strong> = مقدار شحنة الإلكترون.</li>
-                <li><strong>v</strong> = السرعة الانجرافية للإلكترونات.</li>
-                <li><strong>A</strong> = مساحة مقطع السلك.</li>
-                <li><strong>V</strong> = حجم الجزء من السلك، ويساوي <span class="ltr">A × x</span>.</li>
-            </ul>
-            وبما أن <span class="ltr">n = N / V</span>، إذن:
-            <div class="formula">I = n e v A</div>
-            <small>ملحوظة: الرمز A هنا لمساحة المقطع، أما الأمبير فيكتب A كوحدة لشدة التيار ويُفهم من سياق المسألة.</small>
+      </div>
+      <div class="example">
+        <h3>مثال ٢ (من الكتاب)</h3>
+        <p>دائرة بين <span class="m">K</span> و<span class="m">L</span> فيها <span class="m">2 Ω</span> و<span class="m">6 Ω</span> و<span class="m">30 Ω</span> و<span class="m">10 Ω</span>.</p>
+        <div class="solution">
+          <p>بعد اختزال الفروع خطوة بخطوة (زي ما هو مرسوم في الكتاب) بتوصل لمقاومة <span class="m">12 Ω</span> موازية لمقاومة <span class="m">6 Ω</span>:</p>
+          <p><span class="m">Rₜ = (12 × 6)/(12 + 6) = 72/18 = <span class="answer">4 Ω</span></span></p>
         </div>
-
-        <h3>📊 رسم توضيحي للموصل</h3>
-
-        <div class="graph-box">
-
-            <svg viewBox="0 0 700 230">
-
-                <defs>
-                    <marker id="arrow" markerWidth="10" markerHeight="10"
-                        refX="8" refY="3" orient="auto">
-                        <path d="M0,0 L0,6 L9,3 z" fill="#111"/>
-                    </marker>
-                </defs>
-
-                <ellipse cx="130" cy="115" rx="38" ry="70"
-                         fill="none" stroke="#111" stroke-width="3"/>
-
-                <path d="M130 45 L600 45
-                         C640 45 640 185 600 185
-                         L130 185"
-                      fill="none" stroke="#111" stroke-width="3"/>
-
-                <ellipse cx="130" cy="115" rx="38" ry="70"
-                         fill="#ddd" stroke="#111" stroke-width="3"/>
-
-                <line x1="60" y1="115" x2="540" y2="115"
-                      stroke="#111" stroke-width="3"
-                      marker-end="url(#arrow)"/>
-
-                <circle cx="70" cy="115" r="17"
-                        fill="none" stroke="#111" stroke-width="3"/>
-
-                <text x="63" y="122" font-size="24">+</text>
-
-                <text x="350" y="35" font-size="22">A</text>
-
-            </svg>
-
+      </div>
+      <div class="example">
+        <h3>مثال ٣ (من الكتاب)</h3>
+        <p>دائرة فيها <span class="m">18 Ω</span> و<span class="m">9 Ω</span> على التوازي، ومعهما على التوالي <span class="m">2 Ω</span> و<span class="m">6 Ω</span>.</p>
+        <div class="solution">
+          <p>أولًا التوازي: <span class="m">(18 × 9)/(18 + 9) = 162/27 = 6 Ω</span></p>
+          <p>ثم نجمع التوالي: <span class="m">Rₜ = 6 + 2 + 6 = <span class="answer">8 Ω</span></span></p>
         </div>
-
-    </div>
-
-    <div class="card" id="graphs">
-<h2>📌 شدة التيار في الموصل الواحد</h2>
-
-        <div class="important">
-            شدة التيار في الموصل الواحد ثابتة:
-            <div class="formula">
-                I₁ = I₂ = I₃
-            </div>
+      </div>
+      <div class="example">
+        <h3>مثال ٤ (من الكتاب)</h3>
+        <p>دائرة فيها <span class="m">6 Ω</span> و<span class="m">12 Ω</span> على التوازي، ومعهما على التوالي <span class="m">4 Ω</span> و<span class="m">4 Ω</span>.</p>
+        <div class="solution">
+          <p><span class="m">6 ∥ 12 = (6 × 12)/(6 + 12) = 72/18 = 4 Ω</span></p>
+          <p><span class="m">Rₜ = 4 + 4 + 4 = <span class="answer">8 Ω</span></span></p>
         </div>
-
-        <div class="graph-box">
-
-            <svg viewBox="0 0 750 190">
-
-                <defs>
-                    <marker id="arr2" markerWidth="10" markerHeight="10"
-                        refX="8" refY="3" orient="auto">
-                        <path d="M0,0 L0,6 L9,3 z" fill="#111"/>
-                    </marker>
-                </defs>
-
-                <path d="M80 70 L260 70
-                         C310 70 330 110 390 115
-                         C460 120 500 120 550 115
-                         L650 115"
-                      fill="none" stroke="#222" stroke-width="5"/>
-
-                <line x1="40" y1="70" x2="100" y2="70"
-                      stroke="#111" stroke-width="3"
-                      marker-end="url(#arr2)"/>
-
-                <line x1="300" y1="100" x2="350" y2="110"
-                      stroke="#111" stroke-width="3"
-                      marker-end="url(#arr2)"/>
-
-                <line x1="590" y1="115" x2="690" y2="115"
-                      stroke="#111" stroke-width="3"
-                      marker-end="url(#arr2)"/>
-
-                <text x="55" y="55" font-size="22">I₁</text>
-                <text x="305" y="92" font-size="22">I₂</text>
-                <text x="665" y="105" font-size="22">I₃</text>
-
-            </svg>
-
+      </div>
+      <div class="example">
+        <h3>مثال ٥ (من الكتاب)</h3>
+        <p>دائرة فيها <span class="m">15 Ω</span> و<span class="m">5 Ω</span> على التوازي، ومعهما على التوالي <span class="m">1 Ω</span>.</p>
+        <div class="solution">
+          <p><span class="m">5 ∥ 15 = (5 × 15)/(5 + 15) = 75/20 = 3.75 Ω</span></p>
+          <p><span class="m">Rₜ = 3.75 + 1 = <span class="answer">4.75 Ω</span></span></p>
         </div>
-
-
-        <h2>📈 الرسوم البيانية المهمة</h2>
-
-        <div class="grid">
-
-            <div class="graph-box">
-
-                <div class="graph-title">العلاقة بين N و t</div>
-
-                <svg viewBox="0 0 300 230">
-
-                    <line x1="55" y1="190" x2="55" y2="30"
-                          stroke="#111" stroke-width="3"/>
-                    <line x1="55" y1="190" x2="260" y2="190"
-                          stroke="#111" stroke-width="3"/>
-
-                    <line x1="55" y1="190" x2="220" y2="65"
-                          stroke="#9a5555" stroke-width="4"/>
-
-                    <text x="35" y="40" font-size="22">N</text>
-                    <text x="250" y="215" font-size="22">t</text>
-
-                </svg>
-
-                <div class="equation">
-                    Slope = ΔN / Δt = I / e
-                </div>
-
-            </div>
-
-
-            <div class="graph-box">
-
-                <div class="graph-title">تيار مستمر لا يتغير</div>
-
-                <svg viewBox="0 0 300 230">
-
-                    <line x1="55" y1="190" x2="55" y2="30"
-                          stroke="#111" stroke-width="3"/>
-                    <line x1="55" y1="190" x2="260" y2="190"
-                          stroke="#111" stroke-width="3"/>
-
-                    <line x1="55" y1="90" x2="220" y2="90"
-                          stroke="#9a5555" stroke-width="4"/>
-
-                    <text x="35" y="40" font-size="22">I</text>
-                    <text x="250" y="215" font-size="22">t</text>
-
-                </svg>
-
-                <p>
-                    ثابت الشدة والاتجاه.
-                </p>
-
-            </div>
-
-
-            <div class="graph-box">
-
-                <div class="graph-title">العلاقة بين Q و t</div>
-
-                <svg viewBox="0 0 300 230">
-
-                    <line x1="55" y1="190" x2="55" y2="30"
-                          stroke="#111" stroke-width="3"/>
-                    <line x1="55" y1="190" x2="260" y2="190"
-                          stroke="#111" stroke-width="3"/>
-
-                    <line x1="55" y1="190" x2="220" y2="55"
-                          stroke="#9a5555" stroke-width="4"/>
-
-                    <text x="35" y="40" font-size="22">Q</text>
-                    <text x="250" y="215" font-size="22">t</text>
-
-                </svg>
-
-                <div class="equation">
-                    Slope = ΔQ / Δt = I
-                </div>
-
-            </div>
-
+      </div>
+      <div class="example">
+        <h3>مثال ٦ (من الكتاب)</h3>
+        <p>دائرة فيها ثلاث مقاومات <span class="m">12 Ω</span> على التوازي، ومجموعة تانية زييها، وبينهم <span class="m">4 Ω</span> على التوالي.</p>
+        <div class="solution">
+          <p>كل مجموعة: <span class="m">12 ∥ 12 ∥ 12 = 12/3 = 4 Ω</span></p>
+          <p>ونجمع على التوالي: <span class="m">Rₜ = 4 + 4 + 4 = <span class="answer">12 Ω</span></span></p>
         </div>
+      </div>
+      <div class="callout"><strong>قاعدة عملية:</strong> لو لقيت نفسك بتحسب في مقاومتين متوازيتين بقيمتين بعيدين عن بعض (<span class="m">1 Ω</span> و<span class="m">100 Ω</span> مثلًا)، فاعرف إن الناتج قريب جدًا من الأصغر. التوازي دايمًا بيشد الناتج لتحت.</div>
+    </section>
 
-
-        <h2 id="examples-heading">🧮 أمثلة محلولة</h2>
-
-        <div class="example">
-
-            <div class="example-title">1️⃣ احسب شدة التيار الناتجة عن مرور 20 nC خلال 4 μsec</div>
-
-            <div class="equation">
-                I = Q / t
-            </div>
-
-            <div class="equation">
-                I = (20 × 10<sup>-9</sup>) / (4 × 10<sup>-6</sup>)
-            </div>
-
-            <div class="equation">
-                I = 5 × 10<sup>-3</sup> A
-            </div>
-
-            <div class="answer">
-                <strong>I = 5 mA = 5000 μA</strong>
-            </div>
-
+    <section class="lesson-section" id="s10">
+      <div class="section-heading"><span class="section-number">10</span><h2 class="section-title">طريقة النقاط: الفكرة والخطوات</h2></div>
+      <p>لما الدائرة تبقى معقدة وفيها أسلاك توصيل بتلف حوالين المقاومات، الرسم بيبقى مخادع. هنا بنستخدم <strong>طريقة النقاط</strong>: بنرقّم النقاط بدل ما نتوه في شكل الخطوط.</p>
+      <div class="callout"><strong>فكرة طريقة النقاط:</strong> تستخدم لتبسيط الدائرة في حالة وجود سلك توصيل في الدائرة. كل النقط اللي بيوصل بينها سلك واحد من غير مقاومة بتعتبر <strong>نفس النقطة</strong>، وكل مقاومة ليها بداية ونهاية، واللي ليه نفس البداية ونفس النهاية يبقى <strong>توازي</strong>.</div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>العنصر</th><th>بين نقطتين مختلفتين X و Y</th><th>بين نفس النقطة X و X</th></tr>
+          <tr><td>مقاومة</td><td>مقاومة حقيقية تُحسب</td><td>تلغى، لأن طرفيها نفس النقطة</td></tr>
+          <tr><td>بطارية</td><td>مصدر الجهد في الدائرة</td><td>—</td></tr>
+          <tr><td>مفتاح مغلق</td><td>سلك توصيل، مقاومته صفر</td><td>نفس النقطة، لا تأثير</td></tr>
+          <tr><td>فولتميتر مثالي</td><td>مقاومته لا نهائية، لا يمر منه تيار</td><td>لا يمر منه تيار</td></tr>
+          <tr><td>أميتر مثالي</td><td>مقاومته مهملة، يعامل كسلك توصيل</td><td>نفس النقطة، لا تأثير</td></tr>
+        </table>
+      </div>
+      <p><strong>إزاي تحل بطريقة النقاط؟</strong> ثلاث خطوات بالترتيب:</p>
+      <ul class="points">
+        <li><strong>١) ضع النقاط على الرسم:</strong> سمّي كل نقطة بحرف، وكل نقطتين بيوصل بينهم سلك من غير مقاومة خدهم نفس الحرف.</li>
+        <li><strong>٢) أعد رسم الدائرة:</strong> ارسمها من جديد بمراعاة أن المقاومات اللي ليها نفس البداية ونفس النهاية تكون على التوازي.</li>
+        <li><strong>٣) احسب المقاومة الكلية:</strong> بنفس القوانين اللي اتعلمناها فوق.</li>
+      </ul>
+      <div class="example">
+        <h3>المثال الأساسي (من الكتاب)</h3>
+        <p>دائرة فيها <span class="m">6 Ω</span> و<span class="m">12 Ω</span> و<span class="m">4 Ω</span>، والسلك بيوصل بين طرفين فبيخلي نقطتين من النقط نفس النقطة. احسب المقاومة المكافئة بين <span class="m">a</span> و<span class="m">b</span>.</p>
+        <div class="solution">
+          <p>لما تحدد النقاط، هتلاقي إن المقاومات الثلاثة كلها بتبدأ من <span class="m">a</span> وتنتهي عند <span class="m">b</span>، يعني الثلاثة على التوازي.</p>
+          <p><span class="m">1/Rₜ = 1/6 + 1/12 + 1/4 = 2/12 + 1/12 + 3/12 = 6/12 = 1/2</span></p>
+          <p><span class="m">Rₜ = <span class="answer">2 Ω</span></span></p>
         </div>
+      </div>
+      <div class="callout"><strong>ليه الطريقة دي بتنجح؟</strong> لأن اللي بيحدد التوصيل هو النقط اللي التيار بيدخل ويخرج منها، مش شكل الخط في الورقة. سلك التوصيل مش بيعمل أي حاجة غير إنه بيخلي النقطتين نقطة واحدة.</div>
+    </section>
 
-
-        <div class="example">
-
-            <div class="example-title">2️⃣ احسب شدة التيار الناتجة عن مرور 5 × 10²⁰ إلكترون خلال 4 sec</div>
-
-            <div class="equation">
-                I = Ne / t
-            </div>
-
-            <div class="equation">
-                I =
-                (5 × 10<sup>20</sup> × 1.6 × 10<sup>-19</sup>) / 4
-            </div>
-
-            <div class="answer">
-                <strong>I = 20 A</strong>
-            </div>
-
+    <section class="lesson-section" id="s11">
+      <div class="section-heading"><span class="section-number">11</span><h2 class="section-title">أمثلة طريقة النقاط من الكتاب</h2></div>
+      <p>في الكتاب ثمانية أمثلة على طريقة النقاط، وكلهم بيمشوا بنفس الخطوات. دي نتائجهم زي ما هي مطبوعة في الكتاب:</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>المثال</th><th>المقاومة المكافئة</th><th>الفكرة</th></tr>
+          <tr><td>١</td><td><span class="m">R' = 2 Ω</span></td><td>مجموعة مقاومات بترجع لنفس النقطتين فتصبح توازي</td></tr>
+          <tr><td>٢</td><td><span class="m">R' = 3.75 Ω</span></td><td><span class="m">R' = (5 × 15)/(5 + 15)</span></td></tr>
+          <tr><td>٣</td><td><span class="m">R' = 17 Ω</span></td><td><span class="m">R' = 8 + 5 + 4</span></td></tr>
+          <tr><td>٤</td><td><span class="m">R' = 5 Ω</span></td><td><span class="m">R' = 2.5 + 2.5</span></td></tr>
+          <tr><td>٥</td><td><span class="m">R' = 2 Ω</span></td><td><span class="m">8 ∥ 4 ∥ 8 = 2 Ω</span></td></tr>
+          <tr><td>٦</td><td><span class="m">Rₜ = 12 Ω</span></td><td>مجموعتين كل واحدة <span class="m">12 ∥ 6 ∥ 12 = 3 Ω</span> وبينهم <span class="m">6 Ω</span> توالي</td></tr>
+          <tr><td>٧</td><td><span class="m">R' = 2.5 Ω</span></td><td>اختزال متتابع للفروع</td></tr>
+          <tr><td>٨</td><td><span class="m">R' = 12 Ω</span></td><td>إعادة رسم الدائرة بعد تحديد النقاط</td></tr>
+        </table>
+      </div>
+      <div class="example">
+        <h3>مثال ٦ بالتفصيل (من الكتاب)</h3>
+        <p>دائرة فيها مجموعتين، كل مجموعة ثلاث مقاومات <span class="m">12 Ω</span> و<span class="m">6 Ω</span> و<span class="m">12 Ω</span> متصلة بين نفس النقطتين، والمجموعتين متصلين ببعض على التوالي مع مقاومة <span class="m">6 Ω</span> بينهم.</p>
+        <div class="solution">
+          <p>كل مجموعة على حدة: <span class="m">12 ∥ 6 ∥ 12</span>. المقاومتين <span class="m">12 Ω</span> مع بعض = <span class="m">6 Ω</span>، وبعدين مع الـ<span class="m">6 Ω</span>: <span class="m">(6 × 6)/(6 + 6) = 3 Ω</span></p>
+          <p>يبقى كل مجموعة تساوي <span class="m">3 Ω</span>، والمجموعتين والمقاومة اللي بينهم على التوالي:</p>
+          <p><span class="m">Rₜ = 3 + 6 + 3 = <span class="answer">12 Ω</span></span></p>
         </div>
-
-
-        <div class="example">
-
-            <div class="example-title">
-                3️⃣ احسب شدة التيار الناتجة عن مرور
-                5 × 10²⁰ إلكترون في سلك طوله 20 m بسرعة 0.25 m/sec
-            </div>
-
-            <div class="equation">
-                I = Nev / x
-            </div>
-
-            <div class="equation">
-                I =
-                (5 × 10<sup>20</sup> × 1.6 × 10<sup>-19</sup> × 0.25) / 20
-            </div>
-
-            <div class="answer">
-                <strong>I = 1 A</strong>
-            </div>
-
+      </div>
+      <p><strong>ملاحظة الكتاب المهمة:</strong> إذا استخدمت طريقة النقاط واتضح أن بداية المقاومة ونهايتها في اسم النقطة واحد، فإن المقاومة <strong>تُلغى</strong> لأن طرفيها نفس النقطة، يعني فرق الجهد بينهما صفر ولا يمر بها تيار. وده موضوع القسم اللي بعده.</p>
+      <div class="example">
+        <h3>أمثلة الإلغاء (من الكتاب)</h3>
+        <div class="solution">
+          <p><strong>١)</strong> مقاومة <span class="m">4 Ω</span> طرفيها نفس النقطة <span class="m">a</span> (سلك توصيل فوقها) ⇒ تلغى <span class="m">4 Ω</span>، ويتبقى <span class="m">Rₜ = <span class="answer">6 Ω</span></span></p>
+          <p><strong>٢)</strong> مقاومتين <span class="m">30 Ω</span> بينهما سلك، فطرفيهم نفس النقطة ⇒ تلغى <span class="m">30 Ω</span> و<span class="m">30 Ω</span>، ويتبقى <span class="m">Rₜ = <span class="answer">15 Ω</span></span></p>
+          <p><strong>٣)</strong> مقاومة <span class="m">15 Ω</span> بين نقطتين اسمهم <span class="m">b</span> ⇒ تلغى، ويتبقى <span class="m">Rₜ = <span class="answer">10 Ω</span></span></p>
+          <p><strong>٤)</strong> مقاومتين <span class="m">6 Ω</span> كل واحدة بين نقطتين اسمهم <span class="m">a</span> ⇒ تلغى الاثنين، ويتبقى <span class="m">Rₜ = <span class="answer">0</span></span> (الدائرة قصيرة من غير مقاومة)</p>
         </div>
-
-
-        <div class="example">
-
-            <div class="example-title">
-                4️⃣ إذا كان التيار شدته 5A
-            </div>
-
-            <div class="equation">
-                ΔQ / Δt = I = 5 C/s
-            </div>
-
-            <p>
-                أي أن معدل مرور الشحنات من مقطع الموصل =
-                <strong>5 C/s</strong>.
-            </p>
-
-            <div class="equation">
-                ΔN / Δt = I / e
-            </div>
-
-            <div class="equation">
-                ΔN / Δt =
-                5 / (1.6 × 10<sup>-19</sup>)
-            </div>
-
-            <div class="answer">
-                <strong>
-                    = 3.125 × 10<sup>19</sup> إلكترون / ثانية
-                </strong>
-            </div>
-
+      </div>
+      <div class="callout"><strong>الدرس المستفاد:</strong> قبل أي حساب، شوف المقاومة اللي طرفيها نفس النقطة واشطبها. كتير من المسائل الطويلة بتقصر للنص بمجرد الخطوة دي.</div>
+    </section>
+    <section class="lesson-section" id="s12">
+      <div class="section-heading"><span class="section-number">12</span><h2 class="section-title">فكرة السلك الفاضي والأميتر المثالي</h2></div>
+      <p>فيه ثلاثة عناصر في الدائرة مقاومتهم بتتعامل على إنها <strong>صفر</strong>، ولازم تعرفهم قبل أي مسألة:</p>
+      <div class="formula"><div class="eq">R(مفتاح مغلق) = 0 &nbsp;&nbsp;·&nbsp;&nbsp; R(أميتر مثالي) = R(سلك فاضي) ≈ 0</div><small>العناصر دي بتتعامل كأنها سلك توصيل عادي مقاومته مهملة</small></div>
+      <div class="callout"><strong>القاعدة:</strong> إذا وُصل على التوازي مع مقاومة سلك فاضي (أو أميتر مثالي، أو مفتاح مغلق)، فإن المقاومة <strong>تُلغى</strong> ويمر التيار من السلك الفاضي، لأن التيار بيسلك أسهل طريق (أقل مقاومة).</div>
+      <div class="example">
+        <h3>مثال ١ (من الكتاب)</h3>
+        <p>مقاومة <span class="m">5 Ω</span> موصولة على التوازي مع سلك فاضي.</p>
+        <div class="solution">
+          <p>تلغى المقاومة <span class="m">5 Ω</span> لأن السلك الفاضي على التوازي معها، فيمر التيار كله من السلك الفاضي.</p>
         </div>
-
-    </div>
-
-    <div class="card" id="examples">
-<h2>📊 التعامل مع سؤال الرسم البياني</h2>
-
-        <div class="definition">
-
-            إذا كان الرسم البياني يمثل العلاقة بين كمية الشحنة
-            <strong>Q</strong>
-            والزمن
-            <strong>t</strong>:
-
-            <div class="formula">
-                I = Q / t
-            </div>
-
-            فإن ميل الخط المستقيم في منحنى (الشحنة Q – الزمن t) يساوي شدة التيار:
-            <div class="formula">الميل = ΔQ / Δt = I</div>
-            <p>أي نحسب التغير في الشحنة بين نقطتين، ثم نقسمه على التغير في الزمن بين النقطتين.</p>
+      </div>
+      <div class="example">
+        <h3>مثال ٢ (من الكتاب)</h3>
+        <p>مقاومة <span class="m">5 Ω</span> موصولة على التوازي مع أميتر مثالي.</p>
+        <div class="solution">
+          <p>تلغى المقاومة <span class="m">5 Ω</span> ويمر التيار من فرع الأميتر، لأن الأميتر المثالي مقاومته مهملة ويعامل كسلك فاضي. الأميتر بيقرا التيار الكلي للدائرة.</p>
         </div>
-
-        <div class="graph-box">
-            <div class="graph-title">منحنى الشحنة الكهربية Q مع الزمن t</div>
-            <svg viewBox="0 0 420 270" role="img" aria-label="رسم بياني يوضح زيادة الشحنة خطيًا مع الزمن">
-                <defs>
-                    <marker id="axisArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                        <path d="M0,0 L0,6 L7,3 z" fill="#222"/>
-                    </marker>
-                </defs>
-                <line x1="55" y1="220" x2="55" y2="25" stroke="#222" stroke-width="2.5" marker-end="url(#axisArrow)"/>
-                <line x1="55" y1="220" x2="385" y2="220" stroke="#222" stroke-width="2.5" marker-end="url(#axisArrow)"/>
-                <line x1="55" y1="220" x2="320" y2="55" stroke="#a04444" stroke-width="4"/>
-                <circle cx="135" cy="170" r="5" fill="#a04444"/>
-                <circle cx="270" cy="86" r="5" fill="#a04444"/>
-                <line x1="135" y1="170" x2="135" y2="220" stroke="#777" stroke-dasharray="5 5"/>
-                <line x1="270" y1="86" x2="270" y2="220" stroke="#777" stroke-dasharray="5 5"/>
-                <text x="35" y="35" font-size="18" fill="#111">Q</text>
-                <text x="390" y="242" font-size="18" fill="#111">t</text>
-                <text x="125" y="242" font-size="14" fill="#111">t₁</text>
-                <text x="260" y="242" font-size="14" fill="#111">t₂</text>
-                <text x="18" y="174" font-size="14" fill="#111">Q₁</text>
-                <text x="18" y="90" font-size="14" fill="#111">Q₂</text>
-            </svg>
+      </div>
+      <div class="example">
+        <h3>مثال ٣ (من الكتاب)</h3>
+        <p>دائرة فيها بطارية <span class="m">30 V</span> وأميتر مثالي ومقاومتان <span class="m">5 Ω</span>، والأميتر موصول على التوازي مع إحدى المقاومتين.</p>
+        <div class="solution">
+          <p>الأميتر المثالي مقاومته مهملة، ويعامل كأنه سلك فاضي. لذلك لما يوصل على التوازي مع مقاومة، يمر التيار من فرع الأميتر ولا يمر من المقاومة، فتلغى الـ<span class="m">5 Ω</span>.</p>
+          <p><span class="m">Rₜ = 10 Ω</span> ⇒ <span class="m">I = 30/10 = <span class="answer">3 A</span></span></p>
         </div>
-
-        <div class="important">
-            <strong>طريقة الحل من الرسم البياني:</strong>
-            <ol class="step-list">
-                <li>اختَر نقطتين واضحتين على الخط المستقيم.</li>
-                <li>احسب فرق الشحنة: <span class="ltr">ΔQ = Q₂ − Q₁</span>.</li>
-                <li>احسب فرق الزمن: <span class="ltr">Δt = t₂ − t₁</span>.</li>
-                <li>احسب شدة التيار من العلاقة: <span class="ltr">I = ΔQ / Δt</span>.</li>
-            </ol>
+      </div>
+      <div class="example">
+        <h3>مثال ٤ (من الكتاب) — المفتاح المغلق</h3>
+        <p>نفس الدائرة لكن مع مفتاح مغلق موصول على التوازي مع مقاومة <span class="m">5 Ω</span>.</p>
+        <div class="solution">
+          <p>المفتاح المغلق يمر فيه التيار ولا يمر في المقاومة، ويعامل كأنه سلك فاضي لأنه متوازٍ مع المقاومة، فتلغى المقاومة.</p>
+          <p><span class="m">Rₜ = 15 Ω</span> ⇒ <span class="m">I = 30/15 = <span class="answer">2 A</span></span></p>
         </div>
-
-    </div>
-
-    <div class="card" id="practice">
-        <h2>🧠 اختبر فهمك</h2>
-        <p>أجب عن السؤال التالي، ثم اضغط على «تصحيح الإجابة» لمعرفة النتيجة.</p>
-
-        <div class="interactive">
-            <strong>السؤال الأول:</strong>
-            <p>مرت شحنة مقدارها 24 كولوم خلال موصل في زمن قدره 6 ثوانٍ. فما شدة التيار؟</p>
-            <label class="question-option"><input type="radio" name="q1" value="2"> 2 أمبير</label>
-            <label class="question-option"><input type="radio" name="q1" value="4"> 4 أمبير</label>
-            <label class="question-option"><input type="radio" name="q1" value="6"> 6 أمبير</label>
-            <button class="action-btn" type="button" onclick="checkQuestion()">تصحيح الإجابة</button>
-            <div class="result" id="quizResult" aria-live="polite">نتيجتك ستظهر هنا.</div>
+      </div>
+      <div class="example">
+        <h3>مثال الكتاب الجامع</h3>
+        <p>دائرة فيها <span class="m">30 V</span> ومقاومة <span class="m">10 Ω</span> وأميتر ومفتاح وثلاث مقاومات <span class="m">5 Ω</span>. أوجد قراءة الأميتر في الحالتين: المفتاح مفتوح، والمفتاح مغلق.</p>
+        <div class="solution">
+          <p><strong>المفتاح مفتوح:</strong> المقاومة الموازية للمفتاح المفتوح بتفضل في الدائرة، والمقاومات الموازية للسلك الفاضي وللأميتر بتلغى.</p>
+          <p><span class="m">Rₜ = 10 + 5 = 15 Ω</span> ⇒ <span class="m">I = 30/15 = <span class="answer">2 A</span></span></p>
+          <p><strong>المفتاح مغلق:</strong> المفتاح المغلق بيلغي المقاومة اللي على التوازي معاه كمان، فالـ<span class="m">5 Ω</span> بتلغى.</p>
+          <p><span class="m">Rₜ = 10 Ω</span> ⇒ <span class="m">I = 30/10 = <span class="answer">3 A</span></span></p>
         </div>
+      </div>
+      <div class="callout"><strong>لاحظ أنه عند غلق المفتاح المقاومة قلت:</strong> لأن المفتاح المغلق بيلغي مقاومة كانت في الدائرة، فالمقاومة الكلية بتنقص والتيار بيزيد. القاعدة دي هتتكرر معاك في كل حالات المفتاح في آخر الدرس.</div>
+    </section>
 
-        <div class="interactive">
-            <strong>حاسبة شدة التيار</strong>
-            <p>أدخل كمية الشحنة والزمن لتحسب شدة التيار مباشرة.</p>
-            <label for="chargeInput">كمية الشحنة Q (كولوم)</label>
-            <input id="chargeInput" type="number" min="0" step="any" placeholder="مثال: 20">
-            <label for="timeInput">الزمن t (ثانية)</label>
-            <input id="timeInput" type="number" min="0" step="any" placeholder="مثال: 4">
-            <br>
-            <button class="action-btn" type="button" onclick="calculateCurrent()">احسب شدة التيار</button>
-            <div class="result" id="calcResult" aria-live="polite">أدخل القيم لعرض الناتج.</div>
+    <section class="lesson-section" id="s13">
+      <div class="section-heading"><span class="section-number">13</span><h2 class="section-title">فكرة المفتاح المفتوح والفولتميتر المثالي</h2></div>
+      <p>الفولتميتر المثالي هو عكس الأميتر: مقاومته <strong>لا نهائية</strong>، فبيعامل كأنه <strong>مفتاح مفتوح</strong> لا يمر منه تيار.</p>
+      <div class="callout"><strong>القاعدة:</strong> إذا اتصل فولتميتر مثالي أو مفتاح مفتوح على التوازي مع مقاومة، فإنه <strong>لا يؤثر</strong> على تيار الدائرة. المقاومة بتفضل شغالة عادي والتيار بيمر فيها زي ما هو.</div>
+      <div class="example">
+        <h3>مثال (من الكتاب)</h3>
+        <p>دائرة فيها بطارية <span class="m">30 V</span> ومقاومة <span class="m">10 Ω</span>، وفولتميتر مثالي موصول على التوازي مع المقاومة.</p>
+        <div class="solution">
+          <p>الفولتميتر مقاومته لا نهائية، فمش بياخد أي تيار، والتيار كله بيمر في المقاومة.</p>
+          <p><span class="m">I = 30/10 = <span class="answer">3 A</span></span></p>
+          <p>وقراءة الفولتميتر = <span class="m">30 V</span> لأنه على طرفي المقاومة اللي عليها الجهد كله.</p>
         </div>
-    </div>
+      </div>
+      <div class="example">
+        <h3>مثال الدائرة الكبيرة (من الكتاب)</h3>
+        <p>دائرة فيها بطارية <span class="m">30 V</span>، وفيها فولتميتر وأميتر ومفتاح مغلق وأربع مقاومات <span class="m">5 Ω</span>. احسب تيار الدائرة.</p>
+        <div class="solution">
+          <p>نشوف كل عنصر بيوصل على التوازي مع إيه:</p>
+          <p>• الفولتميتر المثالي: لا يمر منه تيار، فالمقاومة اللي على التوازي معاه بتفضل شغالة.</p>
+          <p>• الأميتر المثالي: مقاومته مهملة، فبيلغي المقاومة اللي على التوازي معاه.</p>
+          <p>• المفتاح المغلق: كمان بيلغي المقاومة اللي على التوازي معاه.</p>
+          <p>تلغى المقاومات الموازية للسلك الفاضي وللأميتر وللمفتاح المغلق، ويتبقى:</p>
+          <p><span class="m">Rₜ = 10 Ω</span> ⇒ <span class="m">I = 30/10 = <span class="answer">3 A</span></span></p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>العنصر</th><th>مقاومته</th><th>يعامل كأنه</th><th>تأثيره على المقاومة الموازية له</th></tr>
+          <tr><td>أميتر مثالي</td><td>≈ صفر</td><td>سلك فاضي</td><td>يلغيها</td></tr>
+          <tr><td>مفتاح مغلق</td><td>صفر</td><td>سلك فاضي</td><td>يلغيها</td></tr>
+          <tr><td>فولتميتر مثالي</td><td>لا نهائية</td><td>مفتاح مفتوح</td><td>لا يؤثر عليها</td></tr>
+          <tr><td>مفتاح مفتوح</td><td>لا نهائية</td><td>فولتميتر مثالي</td><td>لا يؤثر عليها</td></tr>
+        </table>
+      </div>
+    </section>
 
-    <a class="back" href="physics.html">العودة إلى صفحة الفيزياء</a>
+    <section class="lesson-section" id="s14">
+      <div class="section-heading"><span class="section-number">14</span><h2 class="section-title">فكرة الاتزان الكهربي</h2></div>
+      <p>دي أهم فكرة في آخر الدرس، وهي اللي بتخلي مسائل كتير تنحل في سطر واحد.</p>
+      <div class="callout"><strong>فكرة الاتزان الكهربي:</strong> لا يمر تيار في مقاومة تصل بين نقطتين لهما <strong>نفس الجهد</strong>.</div>
+      <p>لو النقطتين <span class="m">c</span> و<span class="m">d</span> لهما نفس الجهد، يكون فرق الجهد بينهما صفرًا، ولا يمر تيار في المقاومة <span class="m">10 Ω</span> اللي بينهم، وبالتالي <strong>تُلغى</strong> من الحساب.</p>
+      <div class="callout"><strong>خد بالك:</strong> الجهد نفسه مش لازم يكون صفر. ممكن النقطتين يكونوا على <span class="m">35 V</span> أو <span class="m">40 V</span>، لكن المهم إن الاتنين <strong>متساويين</strong>. التيار بيمشي من الأعلى للأقل، فلو مفيش فرق مفيش تيار.</div>
+      <p>في أشكال الكتاب، الفولتميتر فوق وتحت بيقرا نفس القراءة (مثلًا <span class="m">35 V</span> و<span class="m">35 V</span>)، والقراءتين على اليمين والشمال (مثلًا <span class="m">50 V</span> و<span class="m">20 V</span>). لما الفرق بين نقطتي المقاومة الوسطى يطلع صفر، المقاومة الوسطى تُلغى.</p>
+      <div class="example">
+        <h3>أشكال الاتزان في الكتاب</h3>
+        <div class="solution">
+          <p><strong>الشكل ١:</strong> مقاومتين <span class="m">5 Ω</span> فوق ومقاومتين <span class="m">5 Ω</span> تحت، والوسطى <span class="m">10 Ω</span>. الفولتميتر فوق <span class="m">35 V</span> وتحت <span class="m">35 V</span> ⇒ النقطتين لهما نفس الجهد ⇒ تلغى المقاومة <span class="m">10 Ω</span>.</p>
+          <p><strong>الشكل ٢:</strong> نفس الفكرة بأرقام مختلفة: فوق <span class="m">3 Ω</span> و<span class="m">6 Ω</span>، تحت <span class="m">4 Ω</span> و<span class="m">8 Ω</span>، والفولتميتر <span class="m">40 V</span> فوق وتحت ⇒ تلغى المقاومة الوسطى <span class="m">10 Ω</span>.</p>
+          <p><strong>الشكل ٣:</strong> فوق <span class="m">5 Ω</span> و<span class="m">10 Ω</span>، تحت <span class="m">5 Ω</span> و<span class="m">10 Ω</span>، والفولتميتر <span class="m">40 V</span> فوق وتحت ⇒ تلغى المقاومة الوسطى <span class="m">10 Ω</span>.</p>
+        </div>
+      </div>
+      <div class="callout"><strong>إمتى أعرف إن فيه اتزان؟</strong> مش لازم الفولتميتر. كفاية إن نسبة المقاومة اللي فوق لنسبة اللي تحتها تكون متساوية في الفرعين. القسم الجاي فيه العلامات الرسمية.</div>
+    </section>
 
+    <section class="lesson-section" id="s15">
+      <div class="section-heading"><span class="section-number">15</span><h2 class="section-title">علامات إلغاء المقاومة في حالة الاتزان</h2></div>
+      <p>الكتاب حدد علامتين لازم الاتنين يتحققوا مع بعض قبل ما تلغي أي مقاومة:</p>
+      <ul class="points">
+        <li><strong>١) تساوي نسبة المقاومات:</strong> نسبة المقاومة في الفرع العلوي لازم تساوي نسبة المقاومة المقابلة في الفرع السفلي.</li>
+        <li><strong>٢) ألا تتصل بمدخل أو مخرج التيار:</strong> المقاومة اللي عايز تلغيها لازم تكون في الوسط، مش طرف من أطراف الدائرة اللي التيار بيدخل أو يخرج منها.</li>
+      </ul>
+      <div class="example">
+        <h3>مثال ١ (من الكتاب)</h3>
+        <p>دائرة على شكل معين: فوق <span class="m">3 Ω</span> و<span class="m">6 Ω</span>، تحت <span class="m">6 Ω</span> و<span class="m">12 Ω</span>، وفي الوسط <span class="m">10 Ω</span>. احسب <span class="m">R</span> للمجموعة.</p>
+        <div class="solution">
+          <p><strong>التحقق:</strong> المقاومة <span class="m">10 Ω</span> تُلغى ولا يمر تيار كهربي فيها، نظرًا لتساوي نسب المقاومات (فوق وتحت) بنسبة <span class="m">1 : 2</span>، ولأن الـ<span class="m">10 Ω</span> غير متصلة بمخرج أو مدخل التيار.</p>
+          <p><strong>طريقة الحل الأولى (توالي ثم توازي):</strong></p>
+          <p>الفرع العلوي: <span class="m">3 + 6 = 9 Ω</span> ، الفرع السفلي: <span class="m">6 + 12 = 18 Ω</span></p>
+          <p><span class="m">R' = (9 × 18)/(9 + 18) = 162/27 = <span class="answer">6 Ω</span></span></p>
+          <p><strong>طريقة الحل الثانية (توازي مباشر):</strong></p>
+          <p><span class="m">3 ∥ 6 = 2 Ω</span> ، <span class="m">6 ∥ 12 = 4 Ω</span> ، ثم <span class="m">R' = 2 + 4 = <span class="answer">6 Ω</span></span></p>
+        </div>
+      </div>
+      <div class="example">
+        <h3>مثال ٢ (من الكتاب)</h3>
+        <p>شكل مثلث فيه أربع مقاومات <span class="m">10 Ω</span>. احسب <span class="m">R</span> للمجموعة.</p>
+        <div class="solution">
+          <p>المقاومات الأربعة متساوية، فالشكل متماثل ويحدث اتزان، والنتيجة بطريقتين:</p>
+          <p><strong>الطريقة الأولى:</strong> كل ضلعين متساويين بيتوزعوا بالتساوي، <span class="m">10 ∥ 10 = 5 Ω</span>، ثم نجمع ونختزل لغاية ما نوصل لـ <span class="m">R' = <span class="answer">5 Ω</span></span></p>
+          <p><strong>الطريقة الثانية:</strong> نتعامل مع الضلعين كوحدة واحدة: <span class="m">10 + 10 = 20 Ω</span> في كل اتجاه، ثم <span class="m">20 ∥ 20 = 10 Ω</span>، وأخيرًا <span class="m">10 ∥ 10 = <span class="answer">5 Ω</span></span></p>
+        </div>
+      </div>
+      <div class="callout"><strong>خد بالك:</strong> الطريقتين لازم يوصلوا لنفس الناتج. لو النتيجتين مختلفتين، يبقى فيه مقاومة اتلغت بالغلط.</div>
+    </section>
+
+    <section class="lesson-section" id="s16">
+      <div class="section-heading"><span class="section-number">16</span><h2 class="section-title">هذه ليست حالات اتزان!</h2></div>
+      <p>أخطر غلطة في الدرس: تشوف شكل معين وتفتكر إنه اتزان وتلغي المقاومة الوسطى. الشكل المشابه مش دليل. لازم تتحقق من النسب الأول.</p>
+      <div class="example">
+        <h3>مثال ١ (من الكتاب) — ليست حالة اتزان</h3>
+        <p>شكل معين فيه خمس مقاومات كلها <span class="m">5 Ω</span>، منها مقاومة في الوسط.</p>
+        <div class="solution">
+          <p>الشكل شبه شكل الاتزان، لكنه <strong>مش</strong> حالة اتزان، فمينفعش تلغي المقاومة الوسطى. لازم تحسبها معاهم:</p>
+          <p><span class="m">R' = 2.5 Ω</span></p>
+        </div>
+      </div>
+      <div class="example">
+        <h3>مثال ٢ (من الكتاب) — ليست حالة اتزان</h3>
+        <p>سلسلة أشكال متتابعة فيها مقاومات <span class="m">5 Ω</span>، وبيتم اختزالها خطوة بخطوة.</p>
+        <div class="solution">
+          <p>بعد الاختزال نوصل لمقاومة <span class="m">25/3 Ω</span> موازية لمقاومة <span class="m">5 Ω</span>:</p>
+          <p><span class="m">R' = (25/3 × 5) / (25/3 + 5) = <span class="answer">3.125 Ω</span></span></p>
+        </div>
+      </div>
+      <div class="callout"><strong>الفرق بين الحالتين:</strong> في حالة الاتزان النسب متساوية والفرق بين النقطتين صفر، فالمقاومة الوسطى بتلغى. في الحالة اللي مش اتزان، الفرق مش صفر، فالمقاومة الوسطى <strong>بتتحسب</strong> وبتدخل في الاختزال عادي.</div>
+    </section>
+
+    <section class="lesson-section" id="s17">
+      <div class="section-heading"><span class="section-number">17</span><h2 class="section-title">أشكال الاتزان</h2></div>
+      <p>في الكتاب صفحة كاملة لأشكال الاتزان. القاعدة اللي فوقها: <strong>في كل شكل مما يلي كل المقاومات قيمتها متساوية <span class="m">R</span>، وفي كل منها يحدث اتزان وتُحذف المقاومة المشار إليها.</strong></p>
+      <p>الأشكال الستة في الكتاب، وكل واحد فيهم المقاومة المظللة هي اللي بتُلغى:</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>الشكل</th><th>وصف التوصيل</th><th>المقاومة التي تُلغى</th></tr>
+          <tr><td>١</td><td>مقاومتان على التوازي فوق بعض، ومقاومة ثالثة بين نقطتين متساويتي الجهد</td><td>المقاومة المتصلة بين النقطتين المتماثلتين</td></tr>
+          <tr><td>٢</td><td>شكل مستطيل: مقاومتان على التوازي مع مقاومة بينهما</td><td>المقاومة الوسطى الرأسية</td></tr>
+          <tr><td>٣</td><td>معين كامل بأربع مقاومات متساوية ومقاومة قطرية</td><td>المقاومة القطرية</td></tr>
+          <tr><td>٤</td><td>مقاومتان على التوالي مع مقاومة بين نقطتين متماثلتين</td><td>المقاومة الجانبية</td></tr>
+          <tr><td>٥</td><td>شكل مستطيل بمقاومتين علويتين ومقاومتين سفليتين ومقاومة رأسية في الوسط</td><td>المقاومة الرأسية الوسطى</td></tr>
+          <tr><td>٦</td><td>شكل مثلث فيه مقاومة على أحد الأضلاع بين نقطتين متماثلتين</td><td>مقاومة الضلع المشار إليها</td></tr>
+        </table>
+      </div>
+      <div class="callout"><strong>الفكرة الموحدة:</strong> في كل الأشكال دي المقاومات متساوية، فالنقط المتماثلة بتبقى عندها نفس الجهد، وبالتالي المقاومة اللي بينهم بتبقى من غير تيار وتُلغى. لو القيم مش متساوية، ارجع لنسب المقاومات.</div>
+    </section>
+
+    <section class="lesson-section" id="s18">
+      <div class="section-heading"><span class="section-number">18</span><h2 class="section-title">حالات المفتاح (١ إلى ٤)</h2></div>
+      <p>الحالات دي كلها بتدور حول سؤال واحد: <strong>المفتاح ده لما يتغير، بيلغي مقاومة ولا لأ؟</strong> ومكان المفتاح في الدائرة هو اللي بيحدد الإجابة.</p>
+      <div class="example">
+        <h3>الحالة ١ — المفتاح ليس له أي تأثير</h3>
+        <p>مقاومة <span class="m">20 Ω</span> موصولة على التوازي مع مفتاح، وفي الدائرة <span class="m">10 Ω</span> كمان.</p>
+        <div class="solution">
+          <p><strong>① مفتوح:</strong> تلغى <span class="m">20 Ω</span> (المفتاح المفتوح بيمنع مرور التيار في فرعها) ⇒ <span class="m">R = 10 Ω</span></p>
+          <p><strong>② مغلق:</strong> كمان تلغى <span class="m">20 Ω</span> (المفتاح المغلق بيعمل سلك فاضي بيقصي المقاومة) ⇒ <span class="m">R = 10 Ω</span></p>
+          <p>النتيجة واحدة في الحالتين، فالمفتاح هنا <strong>ليس له أي تأثير</strong> على المقاومة الكلية.</p>
+        </div>
+      </div>
+      <div class="example">
+        <h3>الحالة ٢ — نفس الفكرة بشكل مختلف</h3>
+        <p>دائرة فيها <span class="m">10 Ω</span> و<span class="m">10 Ω</span> و<span class="m">20 Ω</span> و<span class="m">10 Ω</span>، والمفتاح في فرع الـ<span class="m">20 Ω</span>.</p>
+        <div class="solution">
+          <p><strong>① مفتوح:</strong> تلغى <span class="m">20 Ω</span> ⇒ <span class="m">R = 10 Ω</span></p>
+          <p><strong>② مغلق:</strong> تلغى <span class="m">20 Ω</span> ⇒ <span class="m">R = 10 Ω</span></p>
+          <p>الشكل اتغير لكن المنطق واحد: الفرع اللي فيه الـ<span class="m">20 Ω</span> في الحالتين مش بيساهم في المقاومة الكلية.</p>
+        </div>
+      </div>
+      <div class="example">
+        <h3>الحالة ٣ — المفتاح في مسار رئيسي</h3>
+        <p>دائرة فيها بطارية <span class="m">30 V</span> ومقاومات <span class="m">6 Ω</span> و<span class="m">4 Ω</span> و<span class="m">5 Ω</span>، والمفتاح في المسار الرئيسي.</p>
+        <div class="solution">
+          <p><strong>① مفتوح:</strong> الدائرة مفتوحة تمامًا، فلا يمر تيار.</p>
+          <p><span class="m">R = ∞</span> ، <span class="m">I = 0</span></p>
+          <p><strong>② مغلق:</strong> الدائرة بقت مغلقة، والمقاومات على التوالي:</p>
+          <p><span class="m">R = 6 + 4 + 5 = 15 Ω</span> ⇒ <span class="m">I = 30/15 = <span class="answer">2 A</span></span></p>
+        </div>
+      </div>
+      <div class="example">
+        <h3>الحالة ٤ — المفتاح في مسار فرعي متصل بمقاومة</h3>
+        <p>مقاومتان <span class="m">12 Ω</span> و<span class="m">6 Ω</span>، ومفتاح في فرع فيه مقاومة <span class="m">4 Ω</span> على التوازي مع الـ<span class="m">12 Ω</span>.</p>
+        <div class="solution">
+          <p><strong>① مفتوح:</strong> تلغى <span class="m">4 Ω</span> لأن فرعها مفتوح، ويتبقى التوالي:</p>
+          <p><span class="m">R = 12 + 6 = 18 Ω</span></p>
+          <p><strong>② مغلق:</strong> الـ<span class="m">4 Ω</span> بقت في الدائرة وموازية للـ<span class="m">12 Ω</span>:</p>
+          <p><span class="m">R = (12 × 4)/(12 + 4) + 6 = 3 + 6 = <span class="answer">9 Ω</span></span></p>
+        </div>
+      </div>
+      <div class="callout"><strong>لاحظ أنه عند غلق المفتاح المقاومة قلت:</strong> في الحالة الرابعة المقاومة نزلت من <span class="m">18 Ω</span> لـ<span class="m">9 Ω</span>، لأن الغلق ضاف مسار جديد للتيار (توازي) فسهّل المرور. وفي الحالة التالتة الغلق هو اللي خلّى الدائرة تشتغل أصلًا.</div>
+    </section>
+
+    <section class="lesson-section" id="s19">
+      <div class="section-heading"><span class="section-number">19</span><h2 class="section-title">حالات المفتاح (٥ إلى ٧)</h2></div>
+      <div class="example">
+        <h3>الحالة ٥ — المفتاح في مسار فرعي متصل بسلك</h3>
+        <p>مقاومتان <span class="m">4 Ω</span> و<span class="m">6 Ω</span>، والمفتاح في فرع موازٍ للـ<span class="m">4 Ω</span> بسلك فاضي.</p>
+        <div class="solution">
+          <p><strong>① مفتوح:</strong> تلغى <span class="m">4 Ω</span>، ويتبقى:</p>
+          <p><span class="m">R = 4 + 6 = 10 Ω</span></p>
+          <p><strong>② مغلق:</strong> المفتاح المغلق بيعمل سلك فاضي على التوازي مع الـ<span class="m">4 Ω</span>، فتلغى برضه:</p>
+          <p><span class="m">R = <span class="answer">6 Ω</span></span></p>
+        </div>
+      </div>
+      <div class="example">
+        <h3>الحالة ٦ — المفتاح يغير شكل التوصيل دون إلغاء مقاومات</h3>
+        <p>دائرة فيها <span class="m">6 Ω</span> و<span class="m">3 Ω</span> فوق، و<span class="m">3 Ω</span> و<span class="m">6 Ω</span> تحت، والمفتاح بين النقطتين الوسطيتين.</p>
+        <div class="solution">
+          <p><strong>① مفتوح:</strong> التيار بيمشي في مسارين: (<span class="m">6 + 3</span>) و(<span class="m">3 + 6</span>)، والمسارين على التوازي:</p>
+          <p><span class="m">R = 9/2 = <span class="answer">4.5 Ω</span></span></p>
+          <p><strong>② مغلق:</strong> الغلق بيخلي المقاومتين اللي فوق مع بعض توازي، واللي تحت مع بعض توازي، والمجموعتين على التوالي:</p>
+          <p><span class="m">6 ∥ 3 = 2 Ω</span> ، <span class="m">3 ∥ 6 = 2 Ω</span> ⇒ <span class="m">R = 2 + 2 = <span class="answer">4 Ω</span></span></p>
+        </div>
+      </div>
+      <div class="callout"><strong>لاحظ أنه عند غلق المفتاح المقاومة قلت:</strong> من <span class="m">4.5 Ω</span> لـ<span class="m">4 Ω</span>. وهنا المفتاح <strong>مش</strong> بيلغي أي مقاومة، لكنه غيّر شكل التوصيل من توالي/توازي لتوازي/توالي، فقلّت المقاومة.</div>
+      <div class="example">
+        <h3>الحالة ٧ — المفتاح له طريقان في الغلق</h3>
+        <p>دائرة فيها <span class="m">10 Ω</span> و<span class="m">4 Ω</span> و<span class="m">6 Ω</span> و<span class="m">3 Ω</span>، والمفتاح يقدر يغلق في اتجاه (١) أو اتجاه (٢).</p>
+        <div class="solution">
+          <p><strong>① إذا أغلق في الاتجاه (١):</strong> فإن <span class="m">4 Ω</span> و<span class="m">3 Ω</span> تلغى (المسار بقى سلك فاضي بيقصيهم):</p>
+          <p><span class="m">R = 10 + 6 = <span class="answer">16 Ω</span></span></p>
+          <p><strong>② إذا أغلق في الاتجاه (٢):</strong> كل المقاومات محسوبة، والـ<span class="m">6 Ω</span> و<span class="m">3 Ω</span> بقوا على التوازي:</p>
+          <p><span class="m">R = 10 + 4 + (6 × 3)/(6 + 3) = 10 + 4 + 2 = <span class="answer">16 Ω</span></span></p>
+          <p><strong>③ إذا تم فتح المفتاح في الاتجاهين:</strong> فإن <span class="m">3 Ω</span> تلغى (فرعها مفتوح)، ويتبقى:</p>
+          <p><span class="m">R = 10 + 4 + 6 = <span class="answer">20 Ω</span></span></p>
+        </div>
+      </div>
+      <div class="callout"><strong>لاحظ:</strong> الطريقين (١) و(٢) وصلوا لنفس المقاومة <span class="m">16 Ω</span> بطريقتين مختلفتين. وده معناه إن الغلق في أي اتجاه بيعمل نفس التأثير على المقاومة الكلية، والفتح هو اللي بيرفعها لـ<span class="m">20 Ω</span>.</div>
+    </section>
+    <section class="lesson-section" id="s20">
+      <div class="section-heading"><span class="section-number">20</span><h2 class="section-title">صندوق القوانين</h2></div>
+      <div class="formula"><div class="eq">Rₜ = R₁ + R₂ + R₃</div><small>المقاومة الكلية في التوالي: مجموع المقاومات</small></div>
+      <div class="formula"><div class="eq">Iₜ = I₁ = I₂ = I₃</div><small>التيار متساوٍ في كل مقاومات التوالي</small></div>
+      <div class="formula"><div class="eq">Vₜ = V₁ + V₂ + V₃</div><small>الجهد الكلي في التوالي = مجموع الجهود</small></div>
+      <div class="formula"><div class="eq">V₁ : V₂ : V₃ = R₁ : R₂ : R₃</div><small>نسب الجهود في التوالي = نسب المقاومات</small></div>
+      <div class="formula"><div class="eq">1/Rₜ = 1/R₁ + 1/R₂ + 1/R₃</div><small>المقاومة الكلية في التوازي: مجموع المقلوبات</small></div>
+      <div class="formula"><div class="eq">Rₜ = R₁R₂ / (R₁ + R₂)</div><small>حالة مقاومتين فقط على التوازي (المضروب على المجموع)</small></div>
+      <div class="formula"><div class="eq">Vₜ = V₁ = V₂ = V₃</div><small>الجهد متساوٍ في كل مقاومات التوازي</small></div>
+      <div class="formula"><div class="eq">Iₜ = I₁ + I₂ + I₃</div><small>التيار الكلي في التوازي = مجموع تيارات الفروع</small></div>
+      <div class="formula"><div class="eq">I₁ : I₂ : I₃ = 1/R₁ : 1/R₂ : 1/R₃</div><small>نسب التيار في التوازي عكس نسب المقاومات</small></div>
+      <div class="formula"><div class="eq">Rₜ = N R &nbsp;&nbsp;·&nbsp;&nbsp; Rₜ = R / N</div><small>مقاومات متساوية: التوالي = العدد × المقاومة، التوازي = المقاومة ÷ العدد</small></div>
+      <div class="formula"><div class="eq">V = I R</div><small>قانون أوم، وهو أساس كل قواعد التوصيل</small></div>
+    </section>
+
+    <section class="lesson-section" id="s21">
+      <div class="section-heading"><span class="section-number">21</span><h2 class="section-title">أهم النقاط والأخطاء الشائعة</h2></div>
+      <ul class="points">
+        <li>في التوالي: التيار ثابت والجهد بيتقسم. في التوازي: الجهد ثابت والتيار بيتقسم. أي خلط بينهم بيفسد المسألة من أولها.</li>
+        <li>المقاومة الكلية في التوالي أكبر من أكبر مقاومة، وفي التوازي أصغر من أصغر مقاومة. استخدم الفحص ده للتحقق من إجابتك.</li>
+        <li>قاعدة «المضروب على المجموع» للمقاومتين فقط. لو عندك ثلاث مقاومات، ارجع لقاعدة المقلوبات.</li>
+        <li>في التوازي، المقاومة الأصغر بيعدي فيها التيار الأكبر، لأن النسبة عكسية. كتير بيقلبوا النسبة في السؤال.</li>
+        <li>أميتر مثالي = سلك فاضي: بيلغي المقاومة اللي على التوازي معاه. فولتميتر مثالي = مفتاح مفتوح: مش بيأثر على التيار.</li>
+        <li>المفتاح في المسار الرئيسي وهو مفتوح معناها الدائرة مفتوحة والتيار صفر، مش مقاومة كبيرة وبس.</li>
+        <li>المفتاح في مسار فرعي متصل بسلك: تلغى المقاومة سواء المفتاح مفتوح أو مغلق، والنتيجة واحدة.</li>
+        <li>المفتاح اللي بيغير شكل التوصيل مش بيلغي مقاومة، لكنه بيغيّر ترتيب التوالي والتوازي، والمقاومة بتتغير معاه.</li>
+        <li>مش كل شكل معين أو مثلث يبقى حالة اتزان. لازم تتحقق من تساوي النسب، وإن المقاومة مش متصلة بمدخل أو مخرج التيار.</li>
+        <li>حالة الاتزان معناها فرق الجهد بين النقطتين صفر، مش إن الجهد نفسه صفر. ممكن النقطتين على 40 V والاتنين متساويين.</li>
+        <li>في طريقة النقاط، أي عنصر طرفيه نفس الحرف يُلغى فورًا. اعمل الخطوة دي قبل أي حساب، بتوفر وقت كبير.</li>
+        <li>سلك التوصيل مش مقاومة. لو لقيته بيربط نقطتين، النقطتين بقوا نقطة واحدة، ومش بتحسبه في المجموع.</li>
+        <li>عند غلق المفتاح المقاومة بتقل غالبًا، لكن مش دايمًا: في الحالة اللي المفتاح في المسار الرئيسي، الغلق هو اللي بيخلي الدائرة تشتغل من الأساس.</li>
+        <li>راجع الناتج: لو مقاومة توازي طلعت أكبر من أصغر مقاومة، أو مقاومة توالي طلعت أصغر من أكبر مقاومة، يبقى فيه غلط حسابي.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" id="s22">
+      <div class="section-heading"><span class="section-number">22</span><h2 class="section-title">اختبر نفسك</h2></div>
+      <p class="quiz-intro">اختر إجابة واحدة لكل سؤال، ثم اضغط «تصحيح الإجابات» لمعرفة نتيجتك والتغذية الراجعة.</p>
+      <form id="quizForm">
+        <div class="question">
+          <h3>1) مقاومتان <span class="m">6 Ω</span> و<span class="m">3 Ω</span> موصولتان على التوالي، المقاومة الكلية تساوي:</h3>
+          <label class="option"><input type="radio" name="q1" value="a"> 2 Ω</label>
+          <label class="option"><input type="radio" name="q1" value="b"> 9 Ω</label>
+          <label class="option"><input type="radio" name="q1" value="c"> 4.5 Ω</label>
+        </div>
+        <div class="question">
+          <h3>2) نفس المقاومتين (<span class="m">6 Ω</span> و<span class="m">3 Ω</span>) لكن على التوازي، المقاومة الكلية تساوي:</h3>
+          <label class="option"><input type="radio" name="q2" value="a"> 9 Ω</label>
+          <label class="option"><input type="radio" name="q2" value="b"> 3 Ω</label>
+          <label class="option"><input type="radio" name="q2" value="c"> 2 Ω</label>
+        </div>
+        <div class="question">
+          <h3>3) أربع مقاومات متساوية <span class="m">20 Ω</span> موصولة على التوازي، المقاومة الكلية تساوي:</h3>
+          <label class="option"><input type="radio" name="q3" value="a"> 80 Ω</label>
+          <label class="option"><input type="radio" name="q3" value="b"> 5 Ω</label>
+          <label class="option"><input type="radio" name="q3" value="c"> 20 Ω</label>
+        </div>
+        <div class="question">
+          <h3>4) في توصيل على التوالي، المقاومة الأكبر:</h3>
+          <label class="option"><input type="radio" name="q4" value="a"> يمر فيها تيار أكبر</label>
+          <label class="option"><input type="radio" name="q4" value="b"> يمر فيها نفس التيار، ويقع عليها أكبر فرق جهد</label>
+          <label class="option"><input type="radio" name="q4" value="c"> يقع عليها أصغر فرق جهد</label>
+        </div>
+        <div class="question">
+          <h3>5) أميتر مثالي موصول على التوازي مع مقاومة، فإن:</h3>
+          <label class="option"><input type="radio" name="q5" value="a"> المقاومة تُلغى ويمر التيار من فرع الأميتر</label>
+          <label class="option"><input type="radio" name="q5" value="b"> المقاومة تفضل زي ما هي والأميتر مش بيأثر</label>
+          <label class="option"><input type="radio" name="q5" value="c"> المقاومة تتضاعف</label>
+        </div>
+        <div class="question">
+          <h3>6) مقاومة موصولة بين نقطتين لهما نفس الجهد، فإن التيار المار فيها:</h3>
+          <label class="option"><input type="radio" name="q6" value="a"> يساوي صفرًا وتُلغى من الحساب</label>
+          <label class="option"><input type="radio" name="q6" value="b"> يتضاعف</label>
+          <label class="option"><input type="radio" name="q6" value="c"> يساوي التيار الكلي</label>
+        </div>
+        <div class="quiz-actions">
+          <button class="primary-btn" type="button" id="gradeQuiz">تصحيح الإجابات</button>
+          <button class="secondary-btn" type="button" id="resetQuiz">إعادة الاختبار</button>
+        </div>
+      </form>
+      <div id="quiz-result" aria-live="polite"></div>
+    </section>
+
+    <a class="back-button" href="lessons.html">← العودة إلى قائمة الدروس</a>
+  </main>
 </div>
-
-<footer class="footer">
-    <p>انتهى الدرس الثاني | شدة التيار الكهربي ⚡</p>
-</footer>
+<footer class="footer">جميع الحقوق محفوظة © 2026 · منصة التعلم</footer>
 
 <script src="theme.js"></script>
-
 <script>
-    function checkQuestion() {
-        const selected = document.querySelector('input[name="q1"]:checked');
-        const result = document.getElementById("quizResult");
+/* شريط تقدم القراءة */
+const progressBar=document.getElementById('readingProgress');
+function updateReadingProgress(){
+  const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+  const percent=scrollable>0?(window.scrollY/scrollable)*100:0;
+  progressBar.style.width=Math.min(100,Math.max(0,percent))+'%';
+}
+window.addEventListener('scroll',updateReadingProgress,{passive:true});
+window.addEventListener('resize',updateReadingProgress);
+updateReadingProgress();
 
-        if (!selected) {
-            result.textContent = "اختر إجابة أولًا.";
-            return;
-        }
+/* تمييز الجزء الظاهر في فهرس الشرح */
+const navLinks=[...document.querySelectorAll('#lessonNav a')];
+const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+      }
+    });
+  },{rootMargin:'-20% 0px -65% 0px'});
+  sections.forEach(section=>observer.observe(section));
+}
 
-        if (selected.value === "4") {
-            result.textContent = "إجابة صحيحة! I = Q ÷ t = 24 ÷ 6 = 4 A.";
-            result.style.borderColor = "#5ba86a";
-        } else {
-            result.textContent = "ليست الإجابة الصحيحة. استخدم القانون I = Q ÷ t، ثم عوّض: 24 ÷ 6.";
-            result.style.borderColor = "#b84b4b";
-        }
-    }
+/* اختبار الدرس */
+const quizForm=document.getElementById('quizForm');
+const resultBox=document.getElementById('quiz-result');
+const gradeButton=document.getElementById('gradeQuiz');
+const resetButton=document.getElementById('resetQuiz');
 
-    function calculateCurrent() {
-        const charge = Number(document.getElementById("chargeInput").value);
-        const time = Number(document.getElementById("timeInput").value);
-        const result = document.getElementById("calcResult");
+const correctAnswers={
+  q1:{value:'b',why:'في التوالي نجمع: R = 6 + 3 = 9 Ω.'},
+  q2:{value:'c',why:'في التوازي: R = (6 × 3)/(6 + 3) = 18/9 = 2 Ω، وهي أصغر من أصغر مقاومة.'},
+  q3:{value:'b',why:'مقاومات متساوية على التوازي: R = R/N = 20/4 = 5 Ω.'},
+  q4:{value:'b',why:'التيار واحد في التوالي، والجهد يتوزع بنسب المقاومات، فالأكبر مقاومة يقع عليها أكبر جهد (V = I R).'},
+  q5:{value:'a',why:'الأميتر المثالي مقاومته مهملة ويعامل كسلك فاضي، فيلغى المقاومة الموازية له ويمر التيار من فرعه.'},
+  q6:{value:'a',why:'فكرة الاتزان الكهربي: لا يمر تيار في مقاومة بين نقطتين لهما نفس الجهد، لأن فرق الجهد بينهما صفر.'}
+};
 
-        if (document.getElementById("chargeInput").value === "" ||
-            document.getElementById("timeInput").value === "" ||
-            !Number.isFinite(charge) || !Number.isFinite(time) ||
-            charge < 0 || time <= 0) {
-            result.textContent = "من فضلك أدخل شحنة غير سالبة وزمنًا أكبر من صفر.";
-            return;
-        }
+function gradeQuiz(){
+  let score=0,answered=0,details='';
+  Object.keys(correctAnswers).forEach((name,index)=>{
+    const selected=quizForm.querySelector('input[name="'+name+'"]:checked');
+    if(selected) answered++;
+    const isCorrect=Boolean(selected&&selected.value===correctAnswers[name].value);
+    if(isCorrect) score++;
+    const status=isCorrect
+      ? '<span style="color:#43c98b;font-weight:bold">إجابة صحيحة ✓</span>'
+      : '<span style="color:#ff7373;font-weight:bold">'+(selected?'إجابة غير صحيحة ✗':'لم تتم الإجابة')+'</span>';
+    details+='<div style="margin-top:9px;padding-top:9px;border-top:1px solid #ffffff14">'+
+      '<strong>سؤال '+(index+1)+':</strong> '+status+
+      '<div class="quiz-feedback">'+correctAnswers[name].why+'</div></div>';
+  });
+  const percent=Math.round((score/6)*100);
+  resultBox.style.display='block';
+  resultBox.innerHTML='<strong>نتيجتك: '+score+' من 6 ('+percent+'%)</strong>'+
+    '<div class="quiz-feedback">'+(answered<6?'فيه أسئلة لم تتم الإجابة عليها. ':'')+
+    (score===6?'ممتاز، الدرس متثبت عندك 👏':'راجع الأجزاء اللي غلطت فيها من الصفحة فوق ثم أعد الاختبار.')+
+    '</div>'+details;
+  resultBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
 
-        const current = charge / time;
-        result.textContent = "شدة التيار I = Q ÷ t = " + current.toLocaleString("en-US", {
-            maximumFractionDigits: 8
-        }) + " A";
-        result.style.borderColor = "#5ba86a";
-    }
+function resetQuiz(){
+  quizForm.reset();
+  resultBox.style.display='none';
+  resultBox.innerHTML='';
+}
+
+gradeButton.addEventListener('click',gradeQuiz);
+resetButton.addEventListener('click',resetQuiz);
 </script>
 
 </body>
