@@ -235,7 +235,7 @@ body.light-mode .stage{background:#f7f9fc;border-color:#d3dce8}
 .stage.b3d .b3d-wrap{display:block}
 .b3d-wrap canvas{display:block;width:100%!important;height:100%!important;touch-action:none;cursor:grab}
 .b3d-labels{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
-.b3d-label{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;font:bold 11.5px Arial,Tahoma,sans-serif;color:#eac46e;background:rgba(9,15,24,.86);border:1px solid rgba(196,155,83,.6);border-radius:7px;padding:2px 7px;white-space:nowrap;display:none;font-family:inherit}
+.b3d-label{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;font:bold 12.5px Arial,Tahoma,sans-serif;color:#eac46e;background:rgba(9,15,24,.86);border:1px solid rgba(196,155,83,.6);border-radius:7px;padding:2px 7px;white-space:nowrap;display:none;font-family:inherit}
 body.light-mode .b3d-label{background:rgba(255,255,255,.94);color:#8a6a1f;border-color:#d9c79a}
 .b3d-hint{position:absolute;top:8px;left:11px;max-width:58%;font-size:10.5px;color:#7d8ea6;pointer-events:none;z-index:4}
 .b3d-leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
@@ -245,7 +245,7 @@ body.light-mode .b3d-load{background:rgba(247,249,252,.7);color:#8a6a1f}
 body.light-mode .b3d-fallback{background:rgba(255,255,255,.95);color:#8a6a1f;border-color:#d9c79a}
 .b3d-attrib{font-size:10.5px;color:#6f8098;line-height:1.6;margin-top:8px}
 .b3d-attrib a{color:#c49b53}
-@media(max-width:640px){.stage-tall{height:520px}}
+@media(max-width:640px){.stage-tall{height:520px}.b3d-hint{display:none}}
 body.light-mode .feature{background:linear-gradient(120deg,#fff,#eef3f9);border-color:#cbd5e2}
 body.light-mode .feature h2{color:#8a6a25}
 body.light-mode .feature p{color:#596b80}
@@ -9467,8 +9467,8 @@ hand_muscles_r:["عضلات اليد","بتدي الأصابع حركة دقيق
 abdominal_muscles:["عضلات جدار البطن","المستقيمة والمائلة، بتثني الجذع وبتضغط على الأحشاء وبتساعد التنفس."],
 back_muscles_l:["عضلات الظهر","منها الظهرية العريضة اللي بتسحب الذراع للأسفل وللخلف."],
 back_muscles_r:["عضلات الظهر","منها الظهرية العريضة اللي بتسحب الذراع للأسفل وللخلف."],
-trapezius_l:["الشبه منحرفة","بترفع الكتف وبتلف الرقبة وبتثبت لوح الكتف."],
-trapezius_r:["الشبه منحرفة","بترفع الكتف وبتلف الرقبة وبتثبت لوح الكتف."],
+trapezius_l:["شبه المنحرفة","بترفع الكتف وبتلف الرقبة وبتثبت لوح الكتف."],
+trapezius_r:["شبه المنحرفة","بترفع الكتف وبتلف الرقبة وبتثبت لوح الكتف."],
 neck_muscles_l:["عضلات الرقبة","بتحرك الرأس وبتثبته، ومنها القصية الترقوية الحلمية."],
 neck_muscles_r:["عضلات الرقبة","بتحرك الرأس وبتثبته، ومنها القصية الترقوية الحلمية."],
 intercostals_l:["العضلات الوربية","بين الضلوع، بترفع الضلوع في الشهيق وبترجعها في الزفير."],
@@ -9537,7 +9537,7 @@ esophagus:["المريء","أنبوبة عضلية بتدفع الطعام من 
 reproductive:["الأعضاء التناسلية الذكرية","بتنتج الحيوانات المنوية وهرمون التستوستيرون."],
 prostate:["البروستاتا","غدة بتفرز سائل بيغذي الحيوانات المنوية."],
 spinal_cord:["النخاع الشوكي","ممر للسيالات العصبية بين المخ والجسم، ومركز للمنعكسات."],
-cranial_nerves:["الأعصاب القحفانية","12 زوج بتخرج من المخ، منها العصب البصري والسمعي."],
+cranial_nerves:["الأعصاب القحفية","12 زوج بتخرج من المخ، منها العصب البصري والسمعي."],
 arteries_head:["شرايين الرأس والرقبة","بتغذي المخ والوجه والرقبة بالدم المؤكسج."],
 arteries_thorax:["شرايين الصدر","فروع من الأورطي بتغذي جدار الصدر والأعضاء."],
 arteries_abdomen:["شرايين البطن","بتغذي الكبد والأمعاء والكليتين."],
@@ -9586,20 +9586,23 @@ function startLoad(){
       if(ev.total) pctEl.textContent=Math.round(ev.loaded/ev.total*100)+"%";
       else if(ev.loaded) pctEl.textContent=(Math.round(ev.loaded/104857.6)/10).toFixed(1)+" م.ب";
     },
-    function(){ if(loadEl) loadEl.style.display="none"; fail(); });
+    function(err){ if(loadEl) loadEl.style.display="none"; fail(err); });
 }
 var LABEL_KEYS=["brain","heart","lung_l","liver","stomach","kidney_l","colon","skull","sternum","ribs_l","humerus_l","pelvis","femur_l","patella_l","deltoid_l","chest_muscles_l","abdominal_muscles","quadriceps_l","calf_l","back_muscles_l","aorta","spinal_cord"];
 
 function layerOn(k){ var e=document.getElementById("ly-"+k); return e? !!e.checked : false; }
+function skinOpaque(){ return layerOn("skin") && layerOp("skin")>=0.95; }
 function layerOp(k){ var e=document.getElementById("op-"+k); return e? Math.max(0,Math.min(1,Number(e.value)/100)) : 1; }
 
 function matFor(key){
   var c=CAT[key], sys=c?c.system:"muscles";
   var col=new THREE.Color(c?c.color:"#b9c6d4");
   var m=new THREE.MeshStandardMaterial({color:col,roughness:.62,metalness:.06,side:THREE.DoubleSide});
-  if(sys==="skin"){ m.color=new THREE.Color("#e6b092"); m.roughness=.9; m.metalness=.02; m.transparent=true; m.opacity=.18; m.depthWrite=false; }
-  if(sys==="skeleton"){ m.roughness=.52; m.metalness=.02; }
+  if(sys==="skin"){ m.color=new THREE.Color("#d9a17b"); m.roughness=.86; m.metalness=0; m.transparent=false; m.opacity=1; m.depthWrite=true; m.polygonOffset=true; m.polygonOffsetFactor=-1.5; m.polygonOffsetUnits=-1.5; }
+  if(sys==="skeleton"){ m.color=new THREE.Color("#ded2b6"); m.roughness=.72; m.metalness=0; }
   if(sys==="vessels"||sys==="nerves"){ m.roughness=.5; m.metalness=.05; }
+  /* three r147 keeps colours as authored; convert so the sRGB output pass does not wash them out */
+  if(m.color&&m.color.convertSRGBToLinear) m.color.convertSRGBToLinear();
   return m;
 }
 
@@ -9615,11 +9618,11 @@ function init(){
   scene=new THREE.Scene();
   camera=new THREE.PerspectiveCamera(32,1,0.02,60);
   camera.position.set(0,1.05,3.2);
-  scene.add(new THREE.HemisphereLight(0xdfeeff,0x1b2531,0.5));
-  var key=new THREE.DirectionalLight(0xfff6ea,0.95); key.position.set(1.5,3.0,2.6); scene.add(key);
-  var rim=new THREE.DirectionalLight(0xffd9a3,0.32); rim.position.set(-2.4,1.6,-1.8); scene.add(rim);
-  var fill=new THREE.DirectionalLight(0xa9c8ff,0.22); fill.position.set(-1.6,0.7,2.4); scene.add(fill);
-  var under=new THREE.DirectionalLight(0x88a0c0,0.12); under.position.set(0,-1.5,0.6); scene.add(under);
+  scene.add(new THREE.HemisphereLight(0xe8f1ff,0x1b2531,0.34));
+  var key=new THREE.DirectionalLight(0xfff6ea,0.62); key.position.set(1.5,3.0,2.6); scene.add(key);
+  var rim=new THREE.DirectionalLight(0xffd9a3,0.20); rim.position.set(-2.4,1.6,-1.8); scene.add(rim);
+  var fill=new THREE.DirectionalLight(0xa9c8ff,0.14); fill.position.set(-1.6,0.7,2.4); scene.add(fill);
+  var under=new THREE.DirectionalLight(0x88a0c0,0.07); under.position.set(0,-1.5,0.6); scene.add(under);
   controls=new THREE.OrbitControls(camera,renderer.domElement);
   controls.enablePan=false; controls.enableDamping=true; controls.dampingFactor=.085;
   controls.rotateSpeed=.8; controls.zoomSpeed=.85; controls.minDistance=0.9; controls.maxDistance=6;
@@ -9631,6 +9634,7 @@ function init(){
   if(window.MeshoptDecoder){ loader.setMeshoptDecoder(MeshoptDecoder); }
   loadStarted=false;
   startLoad();
+  renderer.domElement.addEventListener("webglcontextlost",function(){ try{ console.error("[b3d] WebGL context lost"); }catch(e){} });
   renderer.domElement.addEventListener("pointerdown",onDown);
   renderer.domElement.addEventListener("pointerup",onUp);
   if(resetBtn) resetBtn.addEventListener("click",resetView);
@@ -9649,7 +9653,8 @@ function init(){
   tick();
 }
 
-function fail(){
+function fail(err){
+  try{ console.error("[b3d] 3D model failed to load:",(err&&(err.message||err))||"unknown error",err); }catch(e){}
   var le=document.getElementById("b3dLoad"); if(le) le.style.display="none";
   stage.classList.remove("b3d");
   if(fb) fb.style.display="block";
@@ -9673,6 +9678,16 @@ function onLoad(gltf){
     if(!k){ o.visible=false; return; }
     o.userData.key=k;
     o.material=matFor(k);
+    if(CAT[k]&&CAT[k].system==="skin"){
+      /* grow the skin 4% about its own centre so it really encloses the muscle surface
+         (object-level scale: the meshopt buffers are interleaved, geometry.scale corrupts them) */
+      var sbb=new THREE.Box3().setFromObject(o), sctr=sbb.getCenter(new THREE.Vector3());
+      var lp=o.parent.worldToLocal(sctr.clone()), sg=1.05;
+      o.position.set(lp.x+(o.position.x-lp.x)*sg, lp.y+(o.position.y-lp.y)*sg, lp.z+(o.position.z-lp.z)*sg);
+      o.scale.multiplyScalar(sg);
+      o.updateMatrixWorld(true);
+    }
+    o.userData.base={pos:o.position.clone(),scale:o.scale.clone()};
     if(CAT[k]&&CAT[k].system==="skin"){ o.renderOrder=6; }
     if(!meshesByKey[k]) meshesByKey[k]=[];
     meshesByKey[k].push(o);
@@ -9689,9 +9704,9 @@ function onLoad(gltf){
   home.target=new THREE.Vector3(0,h*0.52,0);
   home.pos=new THREE.Vector3(0,h*0.54,dist);
   resetView();
+  ready=true; active=true; resize();
   buildLabels();
   applyLayers();
-  ready=true;
   window.__bio3d={centers:centers,meshes:meshesByKey,labels:function(){return labels;},select:selectKey,cam:function(){return {p:camera.position.toArray(),t:controls.target.toArray()};}};
   stage.classList.add("b3d");
   if(fb) fb.style.display="none";
@@ -9711,6 +9726,26 @@ function resetView(){
   controls.update();
 }
 
+function tuckInner(on){
+  /* the skin shell in this model is a little tighter than the muscle surface at the feet,
+     so while the skin is opaque we pull the inner layers inside it (object-level scale only:
+     the meshopt buffers are interleaved and geometry.scale corrupts them). */
+  Object.keys(meshesByKey).forEach(function(k){
+    var c=CAT[k]; if(!c||(c.system!=="muscles"&&c.system!=="skeleton"&&c.system!=="organs")) return;
+    meshesByKey[k].forEach(function(m){
+      var b=m.userData.base; if(!b) return;
+      m.position.copy(b.pos); m.scale.copy(b.scale); m.updateMatrixWorld(true);
+      if(!on) return;
+      var nm=(m.name||"").toLowerCase(), hard=/foot|shin_muscles|calf|lower_leg|neck|trapezius|larynx|trachea|pharynx|esophagus|spine_cervical|mandible|teeth|skull|salivary_glands|tongue/.test(nm);
+      var f=hard?0.02:(c.system==="muscles"?0.80:1.0);
+      if(f>0.999) return;
+      var bb=new THREE.Box3().setFromObject(m), ctr=bb.getCenter(new THREE.Vector3());
+      var lp=m.parent.worldToLocal(ctr.clone());
+      m.position.set(lp.x+(m.position.x-lp.x)*f, lp.y+(m.position.y-lp.y)*f, lp.z+(m.position.z-lp.z)*f);
+      m.scale.multiplyScalar(f); m.updateMatrixWorld(true);
+    });
+  });
+}
 function applyLayers(){
   if(!ready) return;
   LAYERS.forEach(function(layer){
@@ -9721,12 +9756,16 @@ function applyLayers(){
         var vis=on&&op>0.02;
         m.visible=vis;
         if(!vis) return;
-        if(sys==="skin"){ m.material.opacity=Math.max(0.06,op*0.9); }
+        if(sys==="skin"){
+          if(op>=0.95){ m.material.transparent=false; m.material.opacity=1; m.material.depthWrite=true; }
+          else { m.material.transparent=true; m.material.opacity=Math.max(0.08,op*0.9); m.material.depthWrite=false; }
+        }
         else if(op<0.98){ m.material.transparent=true; m.material.opacity=op; m.material.depthWrite=op>0.75; }
         else if(m.material.transparent&&sys!=="skin"){ m.material.transparent=false; m.material.opacity=1; m.material.depthWrite=true; }
       });
     });
   });
+  tuckInner(skinOpaque());
   occlAt=0; occlCache={};
   updateLabelSet();
   setTag();
@@ -9900,7 +9939,9 @@ function resize(){
 
 function tick(){
   requestAnimationFrame(tick);
-  if(!active||!renderer) return;
+  if(!renderer||!ready) return;
+  if(!wrap.clientWidth||!wrap.clientHeight) return;
+  active=true;
   controls.update();
   renderer.render(scene,camera);
   updateLabels();
@@ -9923,6 +9964,7 @@ if(window.MODS&&MODS.body){
 }
 document.addEventListener("visibilitychange",function(){ if(!document.hidden&&ready) resize(); });
 window.addEventListener("pageshow",function(){ if(ready) setTimeout(resize,120); });
+if((location.hash||"").replace("#","")==="body"){ setTimeout(function(){ if(ready) show(); else startLoad(); },0); }
 
 init();
 })();
