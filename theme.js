@@ -136,10 +136,35 @@
         setupThemeButton();
     }
 
+
+    // ==========================================
+    // تحميل محرك الإعلانات الموحد (ads.js)
+    // ملف مستقل: أي خطأ أو غياب للملف لا يؤثر على الصفحة
+    // ==========================================
+    function loadAdsEngine() {
+        if (window.SiteAdsEngine) return;
+
+        if (document.querySelector('script[data-site-ads]')) return;
+
+        const script = document.createElement("script");
+
+        script.src = "ads.js";
+        script.async = true;
+        script.setAttribute("data-site-ads", "1");
+
+        script.onerror = function () {
+            // لا شيء: الموقع يعمل عادي بدون إعلانات
+        };
+
+        (document.head || document.documentElement).appendChild(script);
+    }
+
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", initializeTheme);
     } else {
         initializeTheme();
     }
+
+    loadAdsEngine();
 
 })();
