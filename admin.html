@@ -405,7 +405,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 /* بيانات مشروع Supabase العامة */
 const SUPABASE_URL = "https://zfxxvxoysxfmpyywtwpv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
-const ADMIN_UID = "6eecbabc-389c-4592-ac9d-259915cc007c";
+let ADMIN_UID = "6eecbabc-389c-4592-ac9d-259915cc007c";
 const AD_IMAGE_BUCKET = "ad-images";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -645,7 +645,7 @@ function friendlyError(error) {
 }
 
 async function verifyAdmin(user) {
-  if (!user || user.id !== ADMIN_UID) return false;
+  if (!user) return false;
 
   const { data, error } = await supabase
     .from("admin_users")
@@ -654,7 +654,9 @@ async function verifyAdmin(user) {
     .maybeSingle();
 
   if (error) throw error;
-  return Boolean(data);
+  if (!data) return false;
+  ADMIN_UID = user.id;
+  return true;
 }
 
 function showDashboard(user) {
