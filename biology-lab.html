@@ -1121,7 +1121,7 @@ body.light-mode .feature p{color:#596b80}
             <button class="btn" type="button" id="b3dReset">↻ إعادة ضبط الزاوية</button>
             <button class="btn" type="button" id="b3dLabelsBtn">الملصقات: تشغيل</button>
           </div>
-          <p class="b3d-attrib">المجسم: Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0)؛ تعديل وإعادة بناء بواسطة open-anatomy-3d (CC BY 4.0). النموذج ثلاثي الأبعاد لجسم ذكر بالغ في وضع تشريحي أمامي.</p>
+          <p class="b3d-attrib">المجسم: Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0)؛ أعضاء الأنثى: Human Reference Atlas 3D Reference Organs، HuBMAP (CC BY 4.0)؛ جسم الأنثى: MakeHuman (CC0). تعديل وإعادة بناء بواسطة open-anatomy-3d (https://github.com/MervinR07/open-anatomy-3d) برخصة CC BY 4.0، وتم في هذه الصفحة تغيير الألوان وترتيب الطبقات وشد الطبقات الداخلية تحت الجلد. النموذج ثلاثي الأبعاد لجسم أنثى بالغة في وضع تشريحي أمامي.</p>
         </section>
 
         <section class="card">
@@ -9536,6 +9536,13 @@ thymus:["الغدة التيموسية","بتتخلق فيها الخلايا ا
 esophagus:["المريء","أنبوبة عضلية بتدفع الطعام من البلعوم للمعدة بالحركة الدودية."],
 reproductive:["الأعضاء التناسلية الذكرية","بتنتج الحيوانات المنوية وهرمون التستوستيرون."],
 prostate:["البروستاتا","غدة بتفرز سائل بيغذي الحيوانات المنوية."],
+breast_l:["الثدي","غدة لبنية بتفرز اللبن بعد الولادة لإرضاع الطفل."],
+breast_r:["الثدي","غدة لبنية بتفرز اللبن بعد الولادة لإرضاع الطفل."],
+uterus:["الرحم","عضو عضلي أجوف في الحوض، بيتثبت فيه الجنين ويكبر مع الحمل."],
+ovary_l:["المبيض","غدة تناسلية أنثوية بتفرز البويضات وهرموني الإستروجين والبروجسترون."],
+ovary_r:["المبيض","غدة تناسلية أنثوية بتفرز البويضات وهرموني الإستروجين والبروجسترون."],
+fallopian_tubes:["قناتا فالوب","أنبوبتان بيوصلوا المبيض بالرحم، وفيهم بيحصل الإخصاب."],
+vagina:["المهبل","قناة عضلية بتربط الرحم بالخارج، ومخرج الحيض والولادة."],
 spinal_cord:["النخاع الشوكي","ممر للسيالات العصبية بين المخ والجسم، ومركز للمنعكسات."],
 cranial_nerves:["الأعصاب القحفية","12 زوج بتخرج من المخ، منها العصب البصري والسمعي."],
 arteries_head:["شرايين الرأس والرقبة","بتغذي المخ والوجه والرقبة بالدم المؤكسج."],
@@ -9580,7 +9587,7 @@ function startLoad(){
   loadStarted=true;
   var loadEl=document.getElementById("b3dLoad"), pctEl=document.getElementById("b3dPct");
   if(loadEl) loadEl.style.display="flex";
-  loader.load("anatomy-male.glb",function(g){ if(loadEl) loadEl.style.display="none"; onLoad(g); },
+  loader.load("anatomy-female.glb",function(g){ if(loadEl) loadEl.style.display="none"; onLoad(g); },
     function(ev){
       if(!pctEl||!ev) return;
       if(ev.total) pctEl.textContent=Math.round(ev.loaded/ev.total*100)+"%";
@@ -9588,7 +9595,7 @@ function startLoad(){
     },
     function(err){ if(loadEl) loadEl.style.display="none"; fail(err); });
 }
-var LABEL_KEYS=["brain","heart","lung_l","liver","stomach","kidney_l","colon","skull","sternum","ribs_l","humerus_l","pelvis","femur_l","patella_l","deltoid_l","chest_muscles_l","abdominal_muscles","quadriceps_l","calf_l","back_muscles_l","aorta","spinal_cord"];
+var LABEL_KEYS=["brain","heart","lung_l","liver","stomach","kidney_l","colon","skull","sternum","ribs_l","humerus_l","pelvis","femur_l","patella_l","deltoid_l","chest_muscles_l","abdominal_muscles","quadriceps_l","calf_l","back_muscles_l","aorta","spinal_cord","uterus","ovary_l"];
 
 function layerOn(k){ var e=document.getElementById("ly-"+k); return e? !!e.checked : false; }
 function skinOpaque(){ return layerOn("skin") && layerOp("skin")>=0.95; }
@@ -9727,20 +9734,19 @@ function resetView(){
 }
 
 function tuckInner(on){
-  /* the skin shell in this model is a little tighter than the muscle surface at the feet,
-     so while the skin is opaque we pull the inner layers inside it (object-level scale only:
-     the meshopt buffers are interleaved and geometry.scale corrupts them). */
+  /* while the skin is opaque nothing under it can be seen, but this model's skin shell is a little
+     tighter than the inner surfaces at the chest sides, hands, groin, ankles and neck, so inner
+     meshes poke through as red and blue flecks. Pull every inner layer inside the skin; each mesh is
+     restored from its saved base the moment the skin stops being opaque.
+     (object-level scale only: the meshopt buffers are interleaved and geometry.scale corrupts them) */
   Object.keys(meshesByKey).forEach(function(k){
-    var c=CAT[k]; if(!c||(c.system!=="muscles"&&c.system!=="skeleton"&&c.system!=="organs")) return;
+    var c=CAT[k]; if(!c||c.system==="skin") return;
     meshesByKey[k].forEach(function(m){
       var b=m.userData.base; if(!b) return;
       m.position.copy(b.pos); m.scale.copy(b.scale); m.updateMatrixWorld(true);
       if(!on) return;
-      var nm=(m.name||"").toLowerCase(), hard=/foot|shin_muscles|calf|lower_leg|neck|trapezius|larynx|trachea|pharynx|esophagus|spine_cervical|mandible|teeth|skull|salivary_glands|tongue/.test(nm);
-      var f=hard?0.02:(c.system==="muscles"?0.80:1.0);
-      if(f>0.999) return;
       var bb=new THREE.Box3().setFromObject(m), ctr=bb.getCenter(new THREE.Vector3());
-      var lp=m.parent.worldToLocal(ctr.clone());
+      var lp=m.parent.worldToLocal(ctr.clone()), f=0.02;
       m.position.set(lp.x+(m.position.x-lp.x)*f, lp.y+(m.position.y-lp.y)*f, lp.z+(m.position.z-lp.z)*f);
       m.scale.multiplyScalar(f); m.updateMatrixWorld(true);
     });
