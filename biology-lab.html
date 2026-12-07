@@ -1121,7 +1121,7 @@ body.light-mode .feature p{color:#596b80}
             <button class="btn" type="button" id="b3dReset">↻ إعادة ضبط الزاوية</button>
             <button class="btn" type="button" id="b3dLabelsBtn">الملصقات: تشغيل</button>
           </div>
-          <p class="b3d-attrib">المجسم: Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0)؛ أعضاء الأنثى: Human Reference Atlas 3D Reference Organs، HuBMAP (CC BY 4.0)؛ جسم الأنثى: MakeHuman (CC0). تعديل وإعادة بناء بواسطة open-anatomy-3d (https://github.com/MervinR07/open-anatomy-3d) برخصة CC BY 4.0، وتم في هذه الصفحة تغيير الألوان وترتيب الطبقات وشد الطبقات الداخلية تحت الجلد. النموذج ثلاثي الأبعاد لجسم أنثى بالغة في وضع تشريحي أمامي.</p>
+          <p class="b3d-attrib">المجسم: Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0)؛ تعديل وإعادة بناء بواسطة open-anatomy-3d (https://github.com/MervinR07/open-anatomy-3d) برخصة CC BY 4.0، وتم في هذه الصفحة تغيير الألوان وترتيب الطبقات وشد الطبقات الداخلية تحت الجلد وإضافة سروال تغطية. النموذج ثلاثي الأبعاد لجسم ذكر بالغ في وضع تشريحي أمامي.</p>
         </section>
 
         <section class="card">
@@ -9581,13 +9581,13 @@ var PILL2KEY={skull:"skull",spine:"spine_thoracic",sternum:"sternum",ribs:"ribs_
 var renderer, scene, camera, controls, root, model;
 var raycaster=new THREE.Raycaster(), mouse=new THREE.Vector2();
 var pickables=[], meshesByKey={}, centers={}, home={pos:null,target:null};
-var selected=null, ready=false, active=false, labelsOn=true, labels=[], labelEls={}, loader=null, loadStarted=false;
+var selected=null, ready=false, active=false, labelsOn=true, labels=[], labelEls={}, loader=null, loadStarted=false, garment=null;
 function startLoad(){
   if(loadStarted||!loader) return;
   loadStarted=true;
   var loadEl=document.getElementById("b3dLoad"), pctEl=document.getElementById("b3dPct");
   if(loadEl) loadEl.style.display="flex";
-  loader.load("anatomy-female.glb",function(g){ if(loadEl) loadEl.style.display="none"; onLoad(g); },
+  loader.load("anatomy-male.glb",function(g){ if(loadEl) loadEl.style.display="none"; onLoad(g); },
     function(ev){
       if(!pctEl||!ev) return;
       if(ev.total) pctEl.textContent=Math.round(ev.loaded/ev.total*100)+"%";
@@ -9706,6 +9706,7 @@ function onLoad(gltf){
     var c=new THREE.Vector3(); b.getCenter(c);
     centers[k]=c;
   });
+  buildGarment();
   var h=size.y, fov=camera.fov*Math.PI/180;
   var dist=(h*0.5)/Math.tan(fov/2)*1.07;
   home.target=new THREE.Vector3(0,h*0.52,0);
@@ -9724,6 +9725,158 @@ function setTag(){
   var n=0; LAYERS.forEach(function(k){ if(layerOn(k)) n++; });
   if(tagEl) tagEl.textContent=(selected&&AR[selected]?AR[selected][0]:"مجسم ثلاثي الأبعاد")+" · "+n+" طبقات ظاهرة";
   var el=document.getElementById("bodyVisible"); if(el) el.textContent=String(n);
+}
+
+function buildGarment(){
+  /* One continuous covering: a copy of the body's own skin surface, pushed out along its normals,
+     kept only between the navel and just above the knee, and clipped flat at those two heights so
+     the waist and the hems are clean straight edges. Because it is the body's own surface there is
+     no seam at the hip and no join at the crotch: one piece wrapping the hips, the groin and both
+     thighs, and it cannot clip through the thighs. It is then relaxed (a few Laplacian passes, never
+     closer than 5 mm to the skin) so the groin and the buttock cleft read as fabric rather than as an
+     anatomy outline. The piece is found by walking the surface outward from the pelvis, so the hands
+     and forearms that hang beside the hips are never picked up. */
+  var skinM=[];
+  Object.keys(meshesByKey).forEach(function(k){ var c=CAT[k]; if(c&&c.system==="skin") skinM=skinM.concat(meshesByKey[k]); });
+  if(!skinM.length) return;
+  function bboxOf(k){ var b=new THREE.Box3(); (meshesByKey[k]||[]).forEach(function(m){ b.expandByObject(m); }); return b; }
+  var pb=bboxOf("pelvis"), kb=bboxOf("patella_l");
+  var waistY=isFinite(pb.max.y)?pb.max.y+0.028:1.06;
+  var hemY=isFinite(kb.max.y)?kb.max.y+0.022:0.52;
+  if(!(hemY<waistY-0.2)) return;
+  var OFF=0.013, MINOUT=0.010, PASSES=12, LAM=0.7;
+  var inv=new THREE.Matrix4().copy(model.matrixWorld).invert();
+  var v=new THREE.Vector3(), nn=new THREE.Vector3(), nm=new THREE.Matrix3();
+  var PX=[], PY=[], PZ=[], NX=[], NY=[], NZ=[], idx=[], nverts=0;
+  skinM.forEach(function(m){
+    var g=m.geometry, a=g&&g.attributes?g.attributes.position:null, na=g&&g.attributes?g.attributes.normal:null, ix=g?g.index:null;
+    if(!a||!na||!ix) return;
+    nm.getNormalMatrix(m.matrixWorld);
+    var W=[], N=[], i, t;
+    for(i=0;i<a.count;i++){
+      v.fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld);
+      nn.fromBufferAttribute(na,i).applyMatrix3(nm).normalize();
+      W.push([v.x,v.y,v.z]); N.push([nn.x,nn.y,nn.z]);
+    }
+    var tri=ix.array, nt=tri.length/3;
+    function inBand(b){ var y0=W[tri[b]][1], y1=W[tri[b+1]][1], y2=W[tri[b+2]][1]; return Math.min(y0,y1,y2)<waistY && Math.max(y0,y1,y2)>hemY; }
+    var vTri={}, t, b, q, vi;
+    for(t=0;t<nt;t++){ b=t*3; if(!inBand(b)) continue; for(q=0;q<3;q++){ vi=tri[b+q]; if(!vTri[vi]) vTri[vi]=[]; vTri[vi].push(t); } }
+    var keep=new Uint8Array(nt), stack=[];
+    for(t=0;t<nt;t++){
+      b=t*3; if(!inBand(b)) continue;
+      var inside=true, mid=true;
+      for(q=0;q<3;q++){ var p2=W[tri[b+q]]; if(p2[1]>waistY||p2[1]<hemY) inside=false; if(Math.abs(p2[0])>0.10) mid=false; }
+      if(inside&&mid){ keep[t]=1; stack.push(t); }
+    }
+    while(stack.length){
+      var t0=stack.pop(), b0=t0*3;
+      for(q=0;q<3;q++){ var nb=vTri[tri[b0+q]]||[]; for(var r=0;r<nb.length;r++){ if(!keep[nb[r]]){ keep[nb[r]]=1; stack.push(nb[r]); } } }
+    }
+    function mk(oi){ var p=W[oi], n=N[oi]; return {x:p[0],y:p[1],z:p[2],nx:n[0],ny:n[1],nz:n[2],oi:oi,id:null}; }
+    var cutMap={}, cutObj={};
+    function clip(poly, planeY, keepBelow){
+      var out=[], i2;
+      for(i2=0;i2<poly.length;i2++){
+        var A=poly[i2], B=poly[(i2+1)%poly.length];
+        var aIn=keepBelow?A.y<=planeY:A.y>=planeY, bIn=keepBelow?B.y<=planeY:B.y>=planeY;
+        if(aIn) out.push(A);
+        if(aIn!==bIn){
+          var ka=A.id!==null?("i"+A.id):("o"+A.oi), kb2=B.id!==null?("i"+B.id):("o"+B.oi);
+          var key=(ka<kb2?ka+"_"+kb2:kb2+"_"+ka)+"@"+planeY.toFixed(4);
+          if(cutMap[key]!==undefined){ out.push(cutObj[key]); continue; }
+          var f=(planeY-A.y)/(B.y-A.y);
+          var px=A.x+(B.x-A.x)*f, pz=A.z+(B.z-A.z)*f;
+          var nx=A.nx+(B.nx-A.nx)*f, ny=A.ny+(B.ny-A.ny)*f, nz=A.nz+(B.nz-A.nz)*f;
+          var ln=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;
+          var id=nverts++;
+          PX.push(px); PY.push(planeY); PZ.push(pz);
+          NX.push(nx/ln); NY.push(ny/ln); NZ.push(nz/ln);
+          var it2={x:px,y:planeY,z:pz,nx:nx/ln,ny:ny/ln,nz:nz/ln,oi:null,id:id};
+          cutMap[key]=id; cutObj[key]=it2;
+          out.push(it2);
+        }
+      }
+      return out;
+    }
+    function reg(oi){
+      if(cutMap["o"+oi]!==undefined) return cutMap["o"+oi];
+      var id=nverts++, p=W[oi], n=N[oi];
+      PX.push(p[0]); PY.push(p[1]); PZ.push(p[2]);
+      NX.push(n[0]); NY.push(n[1]); NZ.push(n[2]);
+      cutMap["o"+oi]=id;
+      return id;
+    }
+    for(t=0;t<nt;t++){
+      if(!keep[t]) continue;
+      var b4=t*3;
+      var poly=[mk(tri[b4]),mk(tri[b4+1]),mk(tri[b4+2])];
+      poly=clip(poly, waistY, true); if(poly.length<3) continue;
+      poly=clip(poly, hemY, false); if(poly.length<3) continue;
+      var ids=[];
+      for(var k2=0;k2<poly.length;k2++){ var it=poly[k2]; ids.push(it.id!==null?it.id:reg(it.oi)); }
+      for(var f2=1;f2<ids.length-1;f2++) idx.push(ids[0],ids[f2],ids[f2+1]);
+    }
+  });
+  if(!idx.length) return;
+  var PW=new Array(nverts*3), i3;
+  for(i3=0;i3<nverts;i3++){ PW[i3*3]=PX[i3]+NX[i3]*OFF; PW[i3*3+1]=PY[i3]+NY[i3]*OFF; PW[i3*3+2]=PZ[i3]+NZ[i3]*OFF; }
+  var pinned=new Uint8Array(nverts), planeY=new Array(nverts);
+  for(i3=0;i3<nverts;i3++){ if(PY[i3]>=waistY-1e-5||PY[i3]<=hemY+1e-5){ pinned[i3]=1; planeY[i3]=PY[i3]>=waistY-1e-5?waistY:hemY; } }
+  var adj=[], j;
+  for(i3=0;i3<nverts;i3++) adj.push([]);
+  for(var t4=0;t4<idx.length;t4+=3){
+    var A4=idx[t4], B4=idx[t4+1], C4=idx[t4+2];
+    adj[A4].push(B4,C4); adj[B4].push(A4,C4); adj[C4].push(A4,B4);
+  }
+  var WGT=new Array(nverts);
+  for(i3=0;i3<nverts;i3++){
+    var ax=Math.abs(PX[i3]);
+    var wx=1-ax/0.135; if(wx<0) wx=0; if(wx>1) wx=1;
+    var wy=1;
+    if(PY[i3]>0.985) wy=1-(PY[i3]-0.985)/0.06; else if(PY[i3]<0.815) wy=1-(0.815-PY[i3])/0.10;
+    if(wy<0) wy=0; if(wy>1) wy=1;
+    var w=wx*wx*(3-2*wx)*wy*wy*(3-2*wy);
+    WGT[i3]=w;
+  }
+  for(var pass=0;pass<PASSES;pass++){
+    var np=PW.slice();
+    for(i3=0;i3<nverts;i3++){
+      if(pinned[i3]||WGT[i3]<=0) continue;
+      var nb2=adj[i3], c2=nb2.length, sx=0, sy=0, sz=0, o2;
+      if(!c2) continue;
+      for(j=0;j<c2;j++){ o2=nb2[j]*3; sx+=PW[o2]; sy+=PW[o2+1]; sz+=PW[o2+2]; }
+      var l=LAM*WGT[i3];
+      np[i3*3]=PW[i3*3]*(1-l)+sx/c2*l;
+      np[i3*3+1]=PW[i3*3+1]*(1-l)+sy/c2*l;
+      np[i3*3+2]=PW[i3*3+2]*(1-l)+sz/c2*l;
+    }
+    PW=np;
+  }
+  var pos=[];
+  for(i3=0;i3<nverts;i3++){
+    var o3=i3*3, px2, py2, pz2;
+    var dx=PW[o3]-PX[i3], dy=PW[o3+1]-PY[i3], dz=PW[o3+2]-PZ[i3];
+    var dd=dx*NX[i3]+dy*NY[i3]+dz*NZ[i3];
+    if(dd<MINOUT&&!pinned[i3]){ px2=PX[i3]+NX[i3]*MINOUT; py2=PY[i3]+NY[i3]*MINOUT; pz2=PZ[i3]+NZ[i3]*MINOUT; }
+    else { px2=PW[o3]; py2=PW[o3+1]; pz2=PW[o3+2]; }
+    if(pinned[i3]) py2=planeY[i3];
+    else { if(py2>waistY) py2=waistY; if(py2<hemY) py2=hemY; }
+    v.set(px2,py2,pz2).applyMatrix4(inv);
+    pos.push(v.x,v.y,v.z);
+  }
+  var gg=new THREE.BufferGeometry();
+  gg.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  gg.setIndex(idx);
+  gg.computeVertexNormals();
+  var mat=new THREE.MeshStandardMaterial({color:new THREE.Color("#6b5228"),roughness:.93,metalness:.03,side:THREE.DoubleSide});
+  if(mat.color&&mat.color.convertSRGBToLinear) mat.color.convertSRGBToLinear();
+  garment=new THREE.Mesh(gg,mat);
+  garment.name="awrah_cover";
+  garment.userData.garment=true;
+  garment.renderOrder=4;
+  model.add(garment);
+  garment.updateMatrixWorld(true);
 }
 
 function resetView(){
@@ -9771,6 +9924,9 @@ function applyLayers(){
       });
     });
   });
+  if(garment){
+    garment.visible=(layerOn("skin")&&layerOp("skin")>0.02)||(layerOn("muscle")&&layerOp("muscle")>0.02);
+  }
   tuckInner(skinOpaque());
   occlAt=0; occlCache={};
   updateLabelSet();
