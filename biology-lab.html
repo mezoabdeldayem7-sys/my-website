@@ -8595,9 +8595,9 @@ MODS.body={
 				rotateEnd.set( event.clientX, event.clientY );
 				rotateDelta.subVectors( rotateEnd, rotateStart ).multiplyScalar( scope.rotateSpeed );
 				const element = scope.domElement;
-				rotateLeft( 2 * Math.PI * rotateDelta.x / element.clientHeight ); // yes, height
+				rotateLeft( 2 * Math.PI * rotateDelta.x / element.clientWidth ); // width: a full swipe is a full turn on any screen
 
-				rotateUp( 2 * Math.PI * rotateDelta.y / element.clientHeight );
+				rotateUp( Math.PI * rotateDelta.y / element.clientHeight );
 				rotateStart.copy( rotateEnd );
 				scope.update();
 
@@ -8790,9 +8790,9 @@ MODS.body={
 
 				rotateDelta.subVectors( rotateEnd, rotateStart ).multiplyScalar( scope.rotateSpeed );
 				const element = scope.domElement;
-				rotateLeft( 2 * Math.PI * rotateDelta.x / element.clientHeight ); // yes, height
+				rotateLeft( 2 * Math.PI * rotateDelta.x / element.clientWidth ); // width: a full swipe is a full turn on any screen
 
-				rotateUp( 2 * Math.PI * rotateDelta.y / element.clientHeight );
+				rotateUp( Math.PI * rotateDelta.y / element.clientHeight );
 				rotateStart.copy( rotateEnd );
 
 			}
@@ -9632,7 +9632,7 @@ function init(){
   var under=new THREE.DirectionalLight(0x88a0c0,0.07); under.position.set(0,-1.5,0.6); scene.add(under);
   controls=new THREE.OrbitControls(camera,renderer.domElement);
   controls.enablePan=false; controls.enableDamping=true; controls.dampingFactor=.085;
-  controls.rotateSpeed=.8; controls.zoomSpeed=.85; controls.minDistance=0.9; controls.maxDistance=6;
+  controls.rotateSpeed=1; controls.enableDamping=false; controls.zoomSpeed=.85; controls.minDistance=0.9; controls.maxDistance=6;
   root=new THREE.Group(); scene.add(root);
   resize();
   if(window.ResizeObserver){ new ResizeObserver(resize).observe(wrap); }
