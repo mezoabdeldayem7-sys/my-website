@@ -1,0 +1,729 @@
+/*!
+ * ads.js — محرك الإعلانات الموحد لمنصة مذاكرة
+ * يقرأ الإعلانات من Supabase ويعرض كل الأماكن (home-top / home-middle /
+ * home-bottom / all-pages / floating) على كل صفحات الموقع.
+ *
+ * قواعد ثابتة:
+ *  - لا يعطّل الصفحة أبدًا: أي خطأ أو بطء في الشبكة = لا إعلانات، بدون أثر.
+ *  - لا يظهر أي إعلان في admin.html.
+ *  - لا يغيّر تصميم الصفحة: يستخدم متغيّرات الألوان الموجودة في كل صفحة.
+ */
+(function () {
+  "use strict";
+
+  if (window.SiteAdsEngine) return;
+  window.SiteAdsEngine = true;
+
+  var CFG = {
+    rest: "https://zfxxvxoysxfmpyywtwpv.supabase.co/rest/v1/ads",
+    key: "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp",
+    timeout: 5000,
+    rotate: Number(window.SITE_ADS_ROTATE_MS) > 0 ? Number(window.SITE_ADS_ROTATE_MS) : 12000,
+    debug: window.SITE_ADS_DEBUG === true
+  };
+
+  var HOME_PLACEMENTS = ["home-top", "home-middle", "home-bottom"];
+  var ALL_PLACEMENTS = ["home-top", "home-middle", "home-bottom", "all-pages", "floating"];
+
+  /* ---------------- أدوات صغيرة ---------------- */
+
+  function pageFile() {
+    var parts = (location.pathname || "/").split("/");
+    return (parts[parts.length - 1] || "index.html").toLowerCase();
+  }
+
+  function isHomePage() {
+    var file = pageFile();
+    return file === "" || file === "index.html";
+  }
+
+  function isExcludedPage() {
+    var file = pageFile();
+    if (file === "admin.html" || file === "admin.htm") return true;
+    if (document.documentElement.hasAttribute("data-no-ads")) return true;
+    if (document.body && document.body.hasAttribute("data-no-ads")) return true;
+    return false;
+  }
+
+  function warn() {
+    if (!CFG.debug) return;
+    try {
+      console.warn.apply(console, ["[ads]"].concat([].slice.call(arguments)));
+    } catch (e) {}
+  }
+
+  function sessionGet(key) {
+    try { return sessionStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function sessionSet(key, value) {
+    try { sessionStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function nowMs() {
+    return Date.now();
+  }
+
+  // تواريخ العرض في قاعدة البيانات من نوع date (بدون وقت):
+  // البداية تبدأ من أول اليوم محليًا، والنهاية تنتهي في آخر اليوم محليًا.
+  function boundary(value, endOfDay) {
+    if (!value) return null;
+    var raw = String(value).trim();
+    if (!raw) return null;
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+      var parts = raw.split("-");
+      var year = Number(parts[0]);
+      var month = Number(parts[1]) - 1;
+      var day = Number(parts[2]);
+      return endOfDay
+        ? new Date(year, month, day, 23, 59, 59, 999)
+        : new Date(year, month, day, 0, 0, 0, 0);
+    }
+
+    var date = new Date(raw);
+    return isNaN(date.getTime()) ? null : date;
+  }
+
+  function isLive(ad, now) {
+    if (!ad) return false;
+    if (ad.active !== true) return false;
+    if (String(ad.status || "") !== "published") return false;
+
+    var start = boundary(ad.start_at, false);
+    if (start && now < start) return false;
+
+    var end = boundary(ad.end_at, true);
+    if (end && now > end) return false;
+
+    return true;
+  }
+
+  function safeLink(url) {
+    if (!url) return "";
+    var value = String(url).trim();
+    return /^https:\/\//i.test(value) ? value : "";
+  }
+
+  function safeImage(url) {
+    if (!url) return "";
+    var value = String(url).trim();
+    return /^https:\/\//i.test(value) ? value : "";
+  }
+
+  function listOf(value) {
+    if (!value) return null;
+    if (Array.isArray(value)) return value.map(function (item) { return String(item).trim(); }).filter(Boolean);
+    return String(value).split(",").map(function (item) { return item.trim(); }).filter(Boolean);
+  }
+
+  function deviceKind() {
+    var width = window.innerWidth || document.documentElement.clientWidth || 0;
+    var touch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
+    return (width <= 820 || (touch && width <= 1024)) ? "mobile" : "desktop";
+  }
+
+  // حقول المرحلة الثانية (أولوية / أجهزة / صفحات) تُقرأ إن وُجدت،
+  // وتُتجاهل بهدوء إن لم تكن الأعمدة موجودة بعد في قاعدة البيانات.
+  function matchesDevice(ad, kind) {
+    var devices = listOf(ad.devices || ad.device || ad.target_device);
+    if (!devices || !devices.length) return true;
+    if (devices.indexOf("all") !== -1) return true;
+    return devices.indexOf(kind) !== -1;
+  }
+
+  function matchesPage(ad, file) {
+    var pages = listOf(ad.pages || ad.target_pages);
+    if (!pages || !pages.length) return true;
+    if (pages.indexOf("all") !== -1) return true;
+    var bare = file.replace(/\.html?$/i, "");
+    for (var i = 0; i < pages.length; i += 1) {
+      var candidate = pages[i].replace(/^\/+/, "").replace(/\.html?$/i, "").toLowerCase();
+      if (candidate === bare || candidate === file) return true;
+    }
+    return false;
+  }
+
+  function priorityOf(ad) {
+    var value = Number(ad.priority);
+    return isFinite(value) ? value : 0;
+  }
+
+  /* ---------------- التنسيقات ---------------- */
+
+  function addStyles() {
+    if (document.getElementById("site-ads-styles")) return;
+
+    var style = document.createElement("style");
+    style.id = "site-ads-styles";
+    style.textContent = [
+      ".site-ads-slot{",
+      "  display:block;width:100%;max-width:1120px;margin:22px auto;padding:0 12px;",
+      "  box-sizing:border-box;direction:rtl;text-align:right;font-family:inherit;",
+      "}",
+      ".site-ads-slot[data-state=loading]{min-height:186px}",
+      ".site-ads-slot:empty{display:none}",
+
+      ".site-ad-card{",
+      "  position:relative;overflow:hidden;border-radius:18px;",
+      "  background:var(--panel,var(--surface,#111824));",
+      "  border:1px solid var(--border,var(--line,rgba(233,196,106,.22)));",
+      "  box-shadow:var(--shadow,0 12px 30px rgba(0,0,0,.22));",
+      "  transition:border-color .2s ease,box-shadow .2s ease;",
+      "  animation:siteAdIn .28s ease both;",
+      "}",
+      ".site-ad-card:hover{border-color:var(--gold,#e9c46a)}",
+      ".site-ad-card.is-light{background:#fff;border-color:rgba(167,124,30,.26);box-shadow:0 10px 26px rgba(25,30,40,.08)}",
+
+      ".site-ad-link{",
+      "  display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,38%);",
+      "  align-items:stretch;color:inherit;text-decoration:none;gap:0;",
+      "}",
+      ".site-ad-link.no-media{grid-template-columns:minmax(0,1fr)}",
+
+      ".site-ad-copy{",
+      "  padding:16px 20px 18px;min-width:0;",
+      "  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;",
+      "}",
+      ".site-ad-copy h3{",
+      "  margin:0 0 6px;font-size:18px;line-height:1.5;font-weight:800;",
+      "  color:var(--gold,#e9c46a);font-family:inherit;",
+      "}",
+      ".site-ad-card.is-light .site-ad-copy h3{color:#8d6914}",
+      ".site-ad-copy p{",
+      "  margin:0;font-size:14px;line-height:1.8;",
+      "  color:var(--muted,#aeb9c9);font-family:inherit;",
+      "  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;",
+      "}",
+      ".site-ad-card.is-light .site-ad-copy p{color:#586579}",
+
+      ".site-ad-media{",
+      "  position:relative;background:rgba(0,0,0,.22);",
+      "  display:flex;align-items:center;justify-content:center;",
+      "}",
+      ".site-ad-card.is-light .site-ad-media{background:#f1f3f7}",
+      ".site-ad-media img{",
+      "  display:block;width:100%;height:100%;min-height:180px;max-height:230px;",
+      "  object-fit:contain;",
+      "}",
+
+      ".site-ad-tag{",
+      "  display:inline-block;margin:0 0 7px;padding:1px 9px;border-radius:999px;",
+      "  font-size:11px;line-height:1.9;font-family:inherit;letter-spacing:.2px;",
+      "  color:#f6e7bd;background:rgba(233,196,106,.12);",
+      "  border:1px solid rgba(233,196,106,.4);",
+      "}",
+      ".site-ad-card.is-light .site-ad-tag{color:#7d5f16;background:rgba(167,124,30,.12);border-color:rgba(167,124,30,.42)}",
+
+      ".site-ad-close{",
+      "  position:absolute;top:8px;left:8px;z-index:4;",
+      "  width:30px;height:30px;padding:0;border-radius:50%;cursor:pointer;",
+      "  display:flex;align-items:center;justify-content:center;",
+      "  border:1px solid rgba(255,255,255,.45);background:rgba(8,11,17,.62);",
+      "  color:#fff;font-size:18px;line-height:1;font-family:inherit;",
+      "  opacity:.8;transition:opacity .15s ease,background .15s ease;",
+      "}",
+      ".site-ad-close:hover,.site-ad-close:focus-visible{opacity:1;background:rgba(8,11,17,.92)}",
+      ".site-ad-card.is-light .site-ad-close{border-color:rgba(20,26,36,.25);background:rgba(255,255,255,.9);color:#2b3341}",
+      ".site-ad-card.is-light .site-ad-close:hover,.site-ad-card.is-light .site-ad-close:focus-visible{background:#fff}",
+
+      "@keyframes siteAdIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}",
+
+      "@media (max-width:760px){",
+      "  .site-ads-slot{margin:16px auto;padding:0 10px}",
+      "  .site-ads-slot[data-state=loading]{min-height:214px}",
+      "  .site-ad-link{grid-template-columns:minmax(0,1fr)}",
+      "  .site-ad-media{order:-1}",
+      "  .site-ad-media img{height:150px;min-height:0;max-height:150px}",
+      "  .site-ad-copy{padding:11px 14px 13px;align-items:stretch}",
+      "  .site-ad-copy h3{font-size:15px;margin-bottom:4px}",
+      "  .site-ad-copy p{font-size:12.5px;line-height:1.7;-webkit-line-clamp:2}",
+      "  .site-ad-tag{font-size:10px;margin-bottom:5px}",
+      "  .site-ad-close{top:6px;left:6px;width:32px;height:32px;font-size:19px}",
+      "}",
+
+      /* الإعلان العائم */
+      "#site-floating-ad{",
+      "  position:fixed;z-index:99999;right:22px;bottom:22px;",
+      "  width:min(360px,calc(100vw - 30px));max-height:45vh;overflow:hidden;",
+      "  background:var(--panel,#101827);",
+      "  border:1px solid rgba(215,173,85,.7);border-radius:16px;",
+      "  box-shadow:0 12px 38px rgba(0,0,0,.4);",
+      "  direction:rtl;color:var(--text,#fff);font-family:inherit;",
+      "  animation:siteAdIn .28s ease both;",
+      "}",
+      "#site-floating-ad .site-ad-close{top:8px;left:8px}",
+      "#site-floating-ad .site-ad-link{display:block;color:inherit;text-decoration:none}",
+      "#site-floating-ad .site-ad-media img{",
+      "  display:block;width:100%;height:auto;min-height:0;max-height:34vh;object-fit:contain;",
+      "}",
+      "#site-floating-ad .site-ad-copy{padding:10px 13px 12px;align-items:flex-start}",
+      "#site-floating-ad .site-ad-copy h3{margin:0 0 5px;font-size:16px}",
+      "#site-floating-ad .site-ad-copy p{font-size:13px;-webkit-line-clamp:3}",
+      "@media (max-width:680px){",
+      "  #site-floating-ad{right:12px;left:12px;bottom:10px;width:auto;max-height:34vh}",
+      "  #site-floating-ad .site-ad-media img{max-height:22vh}",
+      "  #site-floating-ad .site-ad-copy{padding:8px 11px 10px}",
+      "  #site-floating-ad .site-ad-copy h3{font-size:14px}",
+      "  #site-floating-ad .site-ad-copy p{font-size:12px}",
+      "}"
+    ].join("\n");
+
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  /* ---------------- بناء بطاقة الإعلان ---------------- */
+
+  /* ---------------- لون البطاقة حسب مظهر الصفحة ---------------- */
+
+  function luminance(color) {
+    var match = /rgba?\(([^)]+)\)/.exec(color || "");
+    if (!match) return null;
+    var parts = match[1].split(",");
+    var r = Number(parts[0]);
+    var g = Number(parts[1]);
+    var b = Number(parts[2]);
+    var alpha = parts.length > 3 ? Number(parts[3]) : 1;
+    if (!isFinite(r) || !isFinite(g) || !isFinite(b) || alpha === 0) return null;
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  }
+
+  function pageIsLight() {
+    var value = null;
+
+    // عنصر مؤقت بياخد لون الخلفية من متغيّرات الصفحة نفسها.
+    // بنستخدمه بدل لون body لأن body بيعمل transition وقت تبديل المظهر،
+    // فلحظة التبديل بيرجّع اللون القديم.
+    if (document.body) {
+      var probe = document.createElement("div");
+      probe.style.cssText = "position:absolute;left:-9999px;top:0;width:1px;height:1px;" +
+        "padding:0;margin:0;border:0;background:var(--bg,transparent);pointer-events:none";
+      document.body.appendChild(probe);
+      value = luminance(window.getComputedStyle(probe).backgroundColor);
+      if (probe.parentNode) probe.parentNode.removeChild(probe);
+    }
+
+    if (value === null) {
+      var target = document.querySelector("main") || document.body;
+      if (target) value = luminance(window.getComputedStyle(target).backgroundColor);
+    }
+
+    if (value === null && document.body) {
+      value = luminance(window.getComputedStyle(document.body).backgroundColor);
+    }
+
+    if (value === null) return false;
+    return value > 0.55;
+  }
+
+  function applyTone(card) {
+    if (!card) return;
+    var light = pageIsLight();
+    if (CFG.debug) {
+      try {
+        console.warn("[ads] tone", light, document.body ? document.body.className : "no-body",
+          window.getComputedStyle(document.body).backgroundColor);
+      } catch (e) {}
+    }
+    card.classList.toggle("is-light", light);
+  }
+
+  function refreshTones() {
+    var cards = document.querySelectorAll(".site-ad-card");
+    for (var i = 0; i < cards.length; i += 1) applyTone(cards[i]);
+  }
+
+  // بعد ما المتصفح يحسب ستايل الصفحة (بعد تبديل المظهر) نضبط لون البطاقة
+  function scheduleToneRefresh() {
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(refreshTones);
+      });
+    } else {
+      setTimeout(refreshTones, 16);
+    }
+    // تبديل المظهر في بعض الصفحات بيعمل حركة انتقالية على لون الخلفية
+    setTimeout(refreshTones, 500);
+  }
+
+  // تغيير المظهر بعد تحميل الإعلانات (زر الوضع الفاتح) يحدّث شكل البطاقة
+  function watchTheme() {
+    if (!window.MutationObserver || !document.body) return;
+    var observer = new MutationObserver(refreshTones);
+    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  function buildCard(ad, placement) {
+    var card = document.createElement("article");
+    card.className = "site-ad-card";
+
+    var href = safeLink(ad.link_url);
+    var wrapper = document.createElement(href ? "a" : "div");
+    wrapper.className = "site-ad-link";
+
+    if (href) {
+      wrapper.href = href;
+      wrapper.target = "_blank";
+      wrapper.rel = "noopener noreferrer";
+    }
+
+    var copy = document.createElement("div");
+    copy.className = "site-ad-copy";
+
+    var tag = document.createElement("span");
+    tag.className = "site-ad-tag";
+    tag.textContent = "إعلان";
+    copy.appendChild(tag);
+
+    if (ad.title) {
+      var title = document.createElement("h3");
+      title.textContent = String(ad.title);
+      copy.appendChild(title);
+    }
+
+    if (ad.description) {
+      var description = document.createElement("p");
+      description.textContent = String(ad.description);
+      copy.appendChild(description);
+    }
+
+    wrapper.appendChild(copy);
+
+    var image = safeImage(ad.image_url);
+    if (image) {
+      var media = document.createElement("div");
+      media.className = "site-ad-media";
+
+      var img = document.createElement("img");
+      img.src = image;
+      img.alt = ad.title ? String(ad.title) : "إعلان";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      // لو الصورة مش موجودة أو الرابط بايظ: البطاقة تفضل نصية بدون فراغ
+      img.addEventListener("error", function () {
+        media.remove();
+        wrapper.classList.add("no-media");
+      });
+
+      media.appendChild(img);
+      wrapper.appendChild(media);
+    } else {
+      wrapper.classList.add("no-media");
+    }
+
+    card.appendChild(wrapper);
+
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "site-ad-close";
+    close.textContent = "×";
+    close.setAttribute("aria-label", "إغلاق الإعلان");
+    close.title = "إغلاق الإعلان";
+    close.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      closeSlot(placement);
+    });
+    card.appendChild(close);
+
+    applyTone(card);
+
+    return card;
+  }
+
+  /* ---------------- أماكن العرض ---------------- */
+
+  function findMain() {
+    return document.querySelector("main") || document.querySelector('[role="main"]');
+  }
+
+  function isHeroLike(node) {
+    if (!node || node.nodeType !== 1) return false;
+    if (node.tagName === "HEADER") return true;
+    var cls = " " + (node.className || "") + " ";
+    return / hero |hero-|banner|page-head|hero\b/.test(cls) || node.classList.contains("hero");
+  }
+
+  function makeSlot(placement) {
+    var slot = document.createElement("div");
+    slot.className = "site-ads-slot";
+    slot.setAttribute("data-ad-slot", placement);
+    slot.setAttribute("data-state", "loading");
+    slot.setAttribute("role", "complementary");
+    slot.setAttribute("aria-label", "إعلان");
+    return slot;
+  }
+
+  function placeSlot(slot, placement) {
+    var main = findMain();
+    var footer = document.querySelector("footer");
+
+    if (placement === "all-pages") {
+      if (!main) {
+        if (footer && footer.parentNode) footer.parentNode.insertBefore(slot, footer);
+        else (document.body || document.documentElement).appendChild(slot);
+        return;
+      }
+      var first = main.firstElementChild;
+      if (isHeroLike(first) && first.nextSibling) {
+        main.insertBefore(slot, first.nextSibling);
+      } else {
+        main.insertBefore(slot, main.firstChild);
+      }
+      return;
+    }
+
+    if (placement === "home-top") {
+      if (!main) {
+        (document.body || document.documentElement).insertBefore(slot, document.body.firstChild);
+        return;
+      }
+      var hero = main.querySelector(":scope > .hero, :scope > section.hero, :scope > header");
+      if (hero && hero.parentNode) hero.parentNode.insertBefore(slot, hero.nextSibling);
+      else main.insertBefore(slot, main.firstChild);
+      return;
+    }
+
+    if (placement === "home-middle") {
+      if (!main) {
+        (document.body || document.documentElement).appendChild(slot);
+        return;
+      }
+      var anchor = document.getElementById("subjects") ||
+        main.querySelector(":scope > section:nth-of-type(2)");
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(slot, anchor.nextSibling);
+      else main.appendChild(slot);
+      return;
+    }
+
+    // home-bottom
+    if (footer && footer.parentNode) footer.parentNode.insertBefore(slot, footer);
+    else if (main) main.appendChild(slot);
+    else (document.body || document.documentElement).appendChild(slot);
+  }
+
+  function existingSlot(placement) {
+    var byData = document.querySelector('[data-ad-slot="' + placement + '"]');
+    if (byData) return byData;
+    return document.getElementById("ads-" + placement);
+  }
+
+  function getSlot(placement) {
+    var slot = existingSlot(placement);
+    if (slot) {
+      slot.classList.add("site-ads-slot");
+      if (!slot.getAttribute("data-ad-slot")) slot.setAttribute("data-ad-slot", placement);
+      if (!slot.getAttribute("data-state")) slot.setAttribute("data-state", "loading");
+      return slot;
+    }
+    slot = makeSlot(placement);
+    placeSlot(slot, placement);
+    return slot;
+  }
+
+  function removeSlot(placement) {
+    var slot = existingSlot(placement);
+    if (!slot) return;
+    if (slot.__timer) clearInterval(slot.__timer);
+    if (slot.parentNode) slot.parentNode.removeChild(slot);
+    else slot.remove();
+  }
+
+  function closeSlot(placement) {
+    sessionSet("site-ad-slot-closed:" + placement, "1");
+    if (placement === "floating") sessionSet("site-floating-ad-dismissed", "1");
+    removeSlot(placement);
+  }
+
+  function slotClosed(placement) {
+    if (sessionGet("site-ad-slot-closed:" + placement) === "1") return true;
+    if (placement === "floating" && sessionGet("site-floating-ad-dismissed") === "1") return true;
+    return false;
+  }
+
+  /* ---------------- الرسم ---------------- */
+
+  function paint(slot, placement, ad, animate) {
+    while (slot.firstChild) slot.removeChild(slot.firstChild);
+    var card = buildCard(ad, placement);
+    if (animate) {
+      card.style.animation = "none";
+      // إعادة تشغيل حركة الظهور عند التبديل
+      void card.offsetWidth;
+      card.style.animation = "";
+    }
+    slot.appendChild(card);
+    slot.setAttribute("data-state", "ready");
+    scheduleToneRefresh();
+  }
+
+  function mount(placement, ads) {
+    var slot = getSlot(placement);
+    if (!slot) return;
+
+    slot.__ads = ads.slice();
+    slot.__index = 0;
+    paint(slot, placement, slot.__ads[0], false);
+
+    if (slot.__ads.length > 1) {
+      if (slot.__timer) clearInterval(slot.__timer);
+      slot.__timer = setInterval(function () {
+        if (document.hidden) return;
+        var box = slot.getBoundingClientRect();
+        if (box.bottom < -40 || box.top > (window.innerHeight || 0) + 40) return;
+        slot.__index = (slot.__index + 1) % slot.__ads.length;
+        paint(slot, placement, slot.__ads[slot.__index], true);
+      }, CFG.rotate);
+    }
+  }
+
+  // على الشاشات الصغيرة: لو في إعلان داخل الصفحة ظاهر فعلاً،
+  // منعرضش الإعلان العائم في نفس الشاشة (الاتنين مع بعض بيبقوا كتير).
+  function suppressFloatingOnSmallScreen() {
+    if ((window.innerWidth || document.documentElement.clientWidth || 0) > 680) return false;
+
+    var slots = document.querySelectorAll(".site-ads-slot");
+    for (var i = 0; i < slots.length; i += 1) {
+      if (slots[i].querySelector(".site-ad-card")) return true;
+    }
+    return false;
+  }
+
+  function mountFloating(ads) {
+    if (document.getElementById("site-floating-ad")) return;
+    var slot = document.createElement("aside");
+    slot.id = "site-floating-ad";
+    slot.setAttribute("aria-label", "إعلان عائم");
+    slot.__ads = ads.slice();
+    slot.__index = 0;
+    document.body.appendChild(slot);
+    paint(slot, "floating", slot.__ads[0], false);
+
+    if (slot.__ads.length > 1) {
+      slot.__timer = setInterval(function () {
+        if (document.hidden) return;
+        slot.__index = (slot.__index + 1) % slot.__ads.length;
+        paint(slot, "floating", slot.__ads[slot.__index], true);
+      }, CFG.rotate);
+    }
+  }
+
+  /* ---------------- التشغيل ---------------- */
+
+  var started = false;
+
+  function start(rows) {
+    if (started) return;
+    started = true;
+
+    var now = new Date(nowMs());
+    var kind = deviceKind();
+    var file = pageFile();
+
+    var live = (rows || []).filter(function (ad) {
+      return isLive(ad, now) && matchesDevice(ad, kind) && matchesPage(ad, file);
+    });
+
+    live.sort(function (a, b) {
+      return priorityOf(b) - priorityOf(a);
+    });
+
+    var wanted = isHomePage() ? HOME_PLACEMENTS : ["all-pages"];
+    var wantedWithFloating = wanted.concat(["floating"]);
+
+    ALL_PLACEMENTS.forEach(function (placement) {
+      var list = live.filter(function (ad) { return String(ad.placement || "") === placement; });
+      var needed = wantedWithFloating.indexOf(placement) !== -1;
+
+      if (!needed || !list.length || slotClosed(placement)) {
+        // لا شيء ليُعرض: نزيل أي مساحة محفوظة أو هيكل محجوز حتى لا يبقى فراغ
+        if (existingSlot(placement)) removeSlot(placement);
+        return;
+      }
+
+      if (placement === "floating") {
+        if (!suppressFloatingOnSmallScreen()) mountFloating(list);
+      } else {
+        mount(placement, list);
+      }
+    });
+  }
+
+  function cleanup() {
+    ALL_PLACEMENTS.forEach(function (placement) {
+      var slot = existingSlot(placement);
+      if (slot && slot.getAttribute("data-state") === "loading") removeSlot(placement);
+    });
+  }
+
+  function load() {
+    if (isExcludedPage()) return;
+    if (!window.fetch) return;
+
+    addStyles();
+    watchTheme();
+
+    if (document.readyState !== "complete") {
+      window.addEventListener("load", refreshTones, { once: true });
+    }
+
+    // حجز مساحة الأماكن المطلوبة قبل وصول الإعلانات، لمنع القفزة في الصفحة
+    var reserve = isHomePage() ? HOME_PLACEMENTS : ["all-pages"];
+    reserve.forEach(function (placement) {
+      if (slotClosed(placement)) return;
+      getSlot(placement);
+    });
+
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = setTimeout(function () {
+      if (controller) controller.abort();
+      cleanup();
+    }, CFG.timeout);
+
+    var url = CFG.rest +
+      "?select=*" +
+      "&active=eq.true" +
+      "&status=eq.published" +
+      "&order=created_at.asc.nullslast";
+
+    fetch(url, {
+      method: "GET",
+      headers: {
+        apikey: CFG.key,
+        Authorization: "Bearer " + CFG.key,
+        Accept: "application/json"
+      },
+      credentials: "omit",
+      cache: "no-store",
+      signal: controller ? controller.signal : undefined
+    }).then(function (response) {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.json();
+    }).then(function (rows) {
+      clearTimeout(timer);
+      if (!Array.isArray(rows)) throw new Error("unexpected payload");
+      start(rows);
+    }).catch(function (error) {
+      clearTimeout(timer);
+      warn("تعذر تحميل الإعلانات:", error && error.message);
+      cleanup();
+    });
+  }
+
+  window.SiteAds = {
+    version: "1.0.0",
+    isLightPage: pageIsLight,
+    refresh: function () {
+      started = false;
+      load();
+    },
+    close: closeSlot
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", load, { once: true });
+  } else {
+    load();
+  }
+})();
