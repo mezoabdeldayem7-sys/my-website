@@ -14,6 +14,24 @@
   if (window.SiteAdsEngine) return;
   window.SiteAdsEngine = true;
 
+  /* ---------------- عدّاد المشاهدات (site-analytics.js) ----------------
+   * المحرك بيحمّل العدّاد، والعدّاد بيحمّل المحرك في الصفحات اللي مفيهاش
+   * theme.js. الحمايتين دول بيمنعوا أي تحميل مكرر. */
+  function loadAnalytics() {
+    if (window.SiteAnalytics) return;
+    if (document.querySelector('script[data-site-analytics]')) return;
+
+    var script = document.createElement("script");
+    script.src = "site-analytics.js";
+    script.async = true;
+    script.setAttribute("data-site-analytics", "1");
+    script.onerror = function () {};
+
+    (document.head || document.documentElement).appendChild(script);
+  }
+
+  loadAnalytics();
+
   var CFG = {
     rest: "https://zfxxvxoysxfmpyywtwpv.supabase.co/rest/v1/ads",
     key: "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp",
@@ -238,13 +256,13 @@
       "  .site-ad-copy{padding:11px 14px 13px;align-items:stretch}",
       "  .site-ad-copy h3{font-size:15px;margin-bottom:4px}",
       "  .site-ad-copy p{font-size:12.5px;line-height:1.7;-webkit-line-clamp:2}",
-      "  .site-ad-tag{font-size:10px;margin-bottom:5px}",
+      "  .site-ad-tag{font-size:10px;margin-bottom:5px;align-self:flex-start}",
       "  .site-ad-close{top:6px;left:6px;width:32px;height:32px;font-size:19px}",
       "}",
 
       /* الإعلان العائم */
       "#site-floating-ad{",
-      "  position:fixed;z-index:99999;right:22px;bottom:22px;",
+      "  position:fixed;z-index:99999;right:22px;bottom:22px;top:auto;left:auto;",
       "  width:min(360px,calc(100vw - 30px));max-height:45vh;overflow:hidden;",
       "  background:var(--panel,#101827);",
       "  border:1px solid rgba(215,173,85,.7);border-radius:16px;",
@@ -261,7 +279,7 @@
       "#site-floating-ad .site-ad-copy h3{margin:0 0 5px;font-size:16px}",
       "#site-floating-ad .site-ad-copy p{font-size:13px;-webkit-line-clamp:3}",
       "@media (max-width:680px){",
-      "  #site-floating-ad{right:12px;left:12px;bottom:10px;width:auto;max-height:34vh}",
+      "  #site-floating-ad{right:12px;left:12px;bottom:10px;top:auto;width:auto;max-height:34vh}",
       "  #site-floating-ad .site-ad-media img{max-height:22vh}",
       "  #site-floating-ad .site-ad-copy{padding:8px 11px 10px}",
       "  #site-floating-ad .site-ad-copy h3{font-size:14px}",
@@ -353,9 +371,53 @@
     observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
   }
 
+  /* ---------------- قياس الظهور والضغط ----------------
+   * الظهور بيتحسب لما الإعلان يبان فعلاً في الشاشة (مش بمجرد تحميله). */
+  var impressionObserver = null;
+  var countedImpressions = {};
+
+  function track(kind, adId) {
+    try {
+      var api = window.SiteAnalytics;
+      if (api && typeof api[kind] === "function") api[kind](adId);
+    } catch (e) {}
+  }
+
+  function watchImpression(card, adId) {
+    if (!adId) return;
+
+    if (!("IntersectionObserver" in window)) {
+      if (!countedImpressions[String(adId)]) {
+        countedImpressions[String(adId)] = true;
+        track("impression", adId);
+      }
+      return;
+    }
+
+    if (!impressionObserver) {
+      impressionObserver = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i += 1) {
+          var entry = entries[i];
+          if (!entry.isIntersecting) continue;
+          if (document.hidden) continue;
+
+          var id = entry.target.getAttribute("data-ad-id");
+          if (!id || countedImpressions[id]) continue;
+
+          countedImpressions[id] = true;
+          impressionObserver.unobserve(entry.target);
+          track("impression", id);
+        }
+      }, { threshold: 0.5 });
+    }
+
+    impressionObserver.observe(card);
+  }
+
   function buildCard(ad, placement) {
     var card = document.createElement("article");
     card.className = "site-ad-card";
+    if (ad && ad.id !== undefined && ad.id !== null) card.setAttribute("data-ad-id", String(ad.id));
 
     var href = safeLink(ad.link_url);
     var wrapper = document.createElement(href ? "a" : "div");
@@ -365,6 +427,9 @@
       wrapper.href = href;
       wrapper.target = "_blank";
       wrapper.rel = "noopener noreferrer";
+      wrapper.addEventListener("click", function () {
+        track("click", ad.id);
+      });
     }
 
     var copy = document.createElement("div");
@@ -555,6 +620,7 @@
     }
     slot.appendChild(card);
     slot.setAttribute("data-state", "ready");
+    watchImpression(card, ad && ad.id);
     scheduleToneRefresh();
   }
 
