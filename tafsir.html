@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b11">
+<meta name="description" content="مادة التفسير للصف الثالث الثانوي الأزهري: تيسير تفسير النسفي للمقرر من جزء الذاريات، شرح كل سورة وموضوعاتها.">
+<title>التفسير | الصف الثالث الثانوي</title>
+
+<style>
+:root{
+--bg:#080b11;--panel:#111824;--panel2:#151e2b;--text:#f4f6fa;
+--muted:#aeb9c9;--gold:#e9c46a;--gold2:#c89b3c;
+--border:rgba(233,196,106,.20);--shadow:0 18px 50px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+margin:0;font-family:Arial,Tahoma,sans-serif;
+background:radial-gradient(ellipse at 80% 0%,rgba(185,139,39,.10),transparent 34%),var(--bg);
+color:var(--text);line-height:1.7
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,92%);margin:auto}
+.site-header{
+position:sticky;top:0;z-index:20;background:rgba(8,11,17,.91);
+backdrop-filter:blur(14px);border-bottom:1px solid var(--border)
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--gold)}
+.brand-mark{
+width:39px;height:39px;display:grid;place-items:center;border-radius:12px;
+background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111
+}
+.header-actions{display:flex;gap:9px;align-items:center}
+.home-link,.theme-control{
+display:inline-flex;align-items:center;justify-content:center;min-height:41px;
+padding:8px 15px;border:1px solid var(--border);border-radius:999px;
+background:var(--panel);color:var(--text);font:inherit;cursor:pointer
+}
+.home-link:hover,.theme-control:hover{background:var(--gold);color:#111}
+.hero{position:relative;overflow:hidden;padding:68px 0 55px;text-align:center}
+.hero:before{
+content:"";position:absolute;width:480px;height:480px;border-radius:50%;
+background:radial-gradient(circle,rgba(203,157,58,.13),transparent 68%);
+top:-260px;right:-100px;pointer-events:none
+}
+.hero-content{position:relative;max-width:850px;margin:auto}
+.eyebrow{
+display:inline-flex;padding:7px 14px;border:1px solid var(--border);border-radius:999px;
+background:rgba(233,196,106,.07);color:var(--gold);font-size:14px;font-weight:700
+}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.3;margin:18px 0 10px}
+h1 span,.section-head h2 span{color:var(--gold)}
+.hero p{max-width:700px;margin:0 auto;color:var(--muted);font-size:17px}
+.section{padding:22px 0 75px}
+.section-head{text-align:center;margin-bottom:28px}
+.section-head h2{font-size:clamp(25px,4vw,34px);margin:7px 0}
+.section-head p{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{
+display:flex;flex-direction:column;min-height:255px;padding:23px;
+background:linear-gradient(145deg,var(--panel2),var(--panel));
+border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);transition:.23s
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(233,196,106,.58)}
+.card-top{display:flex;align-items:center;gap:13px;margin-bottom:13px}
+.card-icon{
+width:49px;height:49px;display:grid;place-items:center;border:1px solid var(--border);
+border-radius:15px;background:rgba(233,196,106,.09);font-size:25px;flex:none
+}
+.card h3{margin:0;color:var(--gold);font-size:19px;line-height:1.5}
+.card p{color:var(--muted);margin:0 0 20px;flex:1;font-size:15px}
+.card-link{
+display:flex;align-items:center;justify-content:center;min-height:43px;padding:9px 13px;
+border:1px solid var(--gold2);border-radius:11px;color:var(--gold);
+font-weight:800;text-align:center;transition:.2s
+}
+.card-link:hover{background:var(--gold);color:#111}
+.coming-soon{
+display:flex;align-items:center;justify-content:center;min-height:43px;padding:9px 13px;
+border:1px dashed var(--border);border-radius:11px;color:var(--muted);font-weight:700
+}
+.note{
+margin-top:25px;padding:17px 19px;border-right:3px solid var(--gold);
+border-radius:12px;background:rgba(233,196,106,.055);color:var(--muted)
+}
+footer{padding:23px 0;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:14px}
+body.light-mode{
+--bg:#f4f6fa;--panel:#fff;--panel2:#fff;--text:#172033;--muted:#586579;
+--gold:#a77b20;--gold2:#c99b3c;--border:rgba(167,123,32,.22);
+--shadow:0 18px 45px rgba(35,45,65,.09);background:var(--bg);color:var(--text)
+}
+body.light-mode .site-header{background:rgba(244,246,250,.92)}
+body.light-mode .home-link,body.light-mode .theme-control{background:#fff;color:#172033}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+.header-inner{min-height:65px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}
+.home-link,.theme-control{padding:7px 10px;font-size:13px}
+.hero{padding:50px 0 35px}.cards{grid-template-columns:1fr}
+.card{min-height:220px}.section{padding-bottom:50px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="index.html"><span class="brand-mark">🚀</span><span>موقعي</span></a>
+<div class="header-actions"><a class="home-link" href="index.html">⌂ الرئيسية</a></div>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="container hero-content">
+<span class="eyebrow">📖 المواد الشرعية · الصف الثالث الثانوي</span>
+<h1>قسم <span>التفسير</span></h1>
+<p>تيسير تفسير النسفي للمقرر من جزء الذاريات، مقرر لجنة إعداد وتطوير المناهج بالأزهر الشريف ١٤٤٨هـ / ٢٠٢٦-٢٠٢٧م. اختر السورة التي تريد مذاكرتها، وانتقل إلى شرحها وموضوعاتها وتدريباتها.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">محتوى المنهج</span>
+<h2>سور <span>جزء الذاريات</span></h2>
+<p>اختر أي سورة لفتح صفحة الشرح والموضوعات والتدريبات الخاصة بها.</p>
+</div>
+
+<div class="cards">
+<article class="card">
+<div class="card-top"><div class="card-icon">🌬️</div><h3>سورة الذاريات<br>ستون آية</h3></div>
+<p>البعث والجزاء، وعيد المكذبين، جزاء المتقين، الآيات الكونية، قصص إبراهيم ولوط وموسى وعاد وثمود، ومظاهر قدرة الله.</p>
+<a class="card-link" href="tafsir-dhariyat.html">دخول السورة ←</a>
+</article>
+
+<article class="card">
+<div class="card-top"><div class="card-icon">⛰️</div><h3>سورة الطور<br>تسع وأربعون آية</h3></div>
+<p>صور من عذاب الكفار ونعيم المتقين، وإلزام الكافرين بالحجة في صدق النبوة وإثبات الألوهية.</p>
+<a class="card-link" href="tafsir-tur.html">دخول السورة ←</a>
+</article>
+
+<article class="card">
+<div class="card-top"><div class="card-icon">⭐</div><h3>سورة النجم<br>اثنتان وستون آية</h3></div>
+<p>الوحي وصدق الرسول ﷺ، ومشاهد القيامة، وإبطال عقائد المشركين في الملائكة والأصنام.</p>
+<a class="card-link" href="tafsir-najm.html">دخول السورة ←</a>
+</article>
+
+<article class="card">
+<div class="card-top"><div class="card-icon">🌙</div><h3>سورة القمر<br>خمس وخمسون آية</h3></div>
+<p>انشقاق القمر، وقصص الأمم المكذبة: قوم نوح وعاد وثمود ولوط وآل فرعون، والتهديد والوعيد.</p>
+<a class="card-link" href="tafsir-qamar.html">دخول السورة ←</a>
+</article>
+
+<article class="card">
+<div class="card-top"><div class="card-icon">🌊</div><h3>سورة الرحمن<br>ثمان وسبعون آية</h3></div>
+<p>نعم الله على خلقه، ومظاهر القدرة والرحمة، وصفة الجنتين، وقوله تعالى: «فبأي آلاء ربكما تكذبان».</p>
+<a class="card-link" href="tafsir-rahman.html">دخول السورة ←</a>
+</article>
+
+</div>
+
+<div class="note">
+ملاحظة: المقرر خمس سور من جزء الذاريات: الذاريات، والطور، والنجم، والقمر، والرحمن.
+</div>
+</div>
+</section>
+</main>
+
+<footer>جميع الحقوق محفوظة © 2026</footer>
+<script src="theme.js"></script>
+<script src="visitor-tracker.js"></script>
+<script src="site-analytics.js"></script>
+<script src="progress.js"></script>
+</body>
+</html>
