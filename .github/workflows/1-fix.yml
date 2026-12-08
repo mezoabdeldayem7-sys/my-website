@@ -1,0 +1,21 @@
+name: fix-pdf-name
+on: push
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -f 6-mutashabihat-baqarah.pdf ]; then
+            git rm --quiet mutashabihat-baqarah.pdf || true
+            git mv 6-mutashabihat-baqarah.pdf mutashabihat-baqarah.pdf
+            git commit -m "Fix mutashabihat PDF filename"
+            git push
+          else
+            echo "nothing to do"
+          fi
