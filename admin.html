@@ -352,6 +352,40 @@ textarea{min-height:92px;resize:vertical}
           <div class="chart-wrap" id="dvChart"></div>
           <div class="vtable-box"><table class="vtable"><thead><tr><th id="dvColPeriod">اليوم</th><th>الزوار</th><th>المشاهدات</th></tr></thead><tbody id="dvRows"></tbody></table></div>
         </section>
+
+        <section class="card" style="margin-top:18px">
+          <div class="toolbar"><div><h2 style="margin:0">الصفحات الأكثر فتحًا</h2><div class="smallmuted">كل صفحة اتفتحت كام مرة، وكام طالب فتحها (بتوقيت القاهرة).</div></div><button id="refreshPages" class="btn secondary" type="button">تحديث</button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><span>زوار اليوم</span><strong id="pvTodayVisitors">—</strong><small>متصفحات مختلفة فتحت الموقع النهاردة</small></article>
+            <article class="stat-card"><span>مشاهدات اليوم</span><strong id="pvTodayViews">—</strong><small>كل صفحة اتفتحت</small></article>
+            <article class="stat-card"><span>مشاهدات آخر ٧ أيام</span><strong id="pvWeekViews">—</strong><small>مجموع فتح الصفحات</small></article>
+            <article class="stat-card"><span>مشاهدات آخر ٣٠ يوم</span><strong id="pvMonthViews">—</strong><small>مجموع فتح الصفحات</small></article>
+          </div>
+          <div class="sc-tabs" style="margin-top:14px">
+            <button class="tab active" data-pvdays="7" type="button">آخر ٧ أيام</button>
+            <button class="tab" data-pvdays="30" type="button">آخر ٣٠ يوم</button>
+          </div>
+          <div id="pvMessage"></div>
+          <h3 style="font-size:15px;margin:16px 0 0;color:var(--muted)">أكتر الدروس فتحًا</h3>
+          <div class="vtable-box" style="max-height:none"><table class="vtable"><thead><tr><th>الدرس</th><th>مشاهدات</th><th>زوار</th></tr></thead><tbody id="pvTopRows"></tbody></table></div>
+          <h3 style="font-size:15px;margin:16px 0 0;color:var(--muted)">كل الصفحات</h3>
+          <div class="vtable-box"><table class="vtable"><thead><tr><th>الصفحة</th><th>مشاهدات</th><th>زوار</th></tr></thead><tbody id="pvRows"></tbody></table></div>
+        </section>
+
+        <section class="card" style="margin-top:18px">
+          <div class="toolbar"><div><h2 style="margin:0">أداء الإعلانات</h2><div class="smallmuted">الإعلان ظهر كام مرة، وكام واحد ضغط عليه.</div></div><button id="refreshAdPerf" class="btn secondary" type="button">تحديث</button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><span>مرات الظهور</span><strong id="apImpressions">—</strong><small id="apWindow">آخر ٧ أيام</small></article>
+            <article class="stat-card"><span>مرات الضغط</span><strong id="apClicks">—</strong><small>ضغطة = فتح صفحة المعلن</small></article>
+            <article class="stat-card"><span>نسبة الضغط (CTR)</span><strong id="apCtr">—</strong><small>الضغطات ÷ الظهور</small></article>
+          </div>
+          <div class="sc-tabs" style="margin-top:14px">
+            <button class="tab active" data-apdays="7" type="button">آخر ٧ أيام</button>
+            <button class="tab" data-apdays="30" type="button">آخر ٣٠ يوم</button>
+          </div>
+          <div id="apMessage"></div>
+          <div class="vtable-box"><table class="vtable"><thead><tr><th>الإعلان</th><th>ظهور</th><th>ضغط</th><th>CTR</th></tr></thead><tbody id="apRows"></tbody></table></div>
+        </section>
       </section>
 
       <section class="dashboard-section hidden" id="section-settings">
@@ -516,7 +550,11 @@ function openSection(name) {
   $("sidebar").classList.remove("open");
   $("sidebarOverlay").classList.remove("show");
   if (name === "settings") loadVisitorStats();
-  if (name === "reports") loadDailyStats();
+  if (name === "reports") {
+    loadDailyStats();
+    loadPageStats();
+    loadAdPerf();
+  }
 }
 
 document.querySelectorAll("[data-section]").forEach(button =>
@@ -1303,6 +1341,175 @@ $("sidebarOverlay").addEventListener("click", () => {
   $("sidebar").classList.remove("open");
   $("sidebarOverlay").classList.remove("show");
 });
+
+/* ===== تحليلات الصفحات وأداء الإعلانات ===== */
+const PAGE_LABELS = {
+  "index.html":"الرئيسية",
+  "physics.html":"الفيزياء",
+  "lessons.html":"دروس المنهج",
+  "history.html":"التاريخ",
+  "summary.html":"الملخصات",
+  "question-bank.html":"بنك الأسئلة",
+  "quantities.html":"الكميات الفيزيائية",
+  "translator.html":"المترجم",
+  "lab.html":"معمل الأحياء",
+  "lap.html":"المعمل الافتراضي للكهرباء",
+  "biology-lab.html":"معمل الأحياء التفاعلي",
+  "setting.html":"الإعدادات",
+  "electric-current.html":"درس التيار الكهربي وقانون أوم",
+  "lesson1-summary.html":"الدرس الأول — مختصر",
+  "lesson2-explained.html":"الدرس الثاني — شرح",
+  "lesson2-summary.html":"الدرس الثاني — مختصر",
+  "laws.html":"القوانين",
+  "laws1.html":"القوانين (٢)",
+  "history-chapter1.html":"تاريخ — الفصل الأول",
+  "history-chapter2.html":"تاريخ — الفصل الثاني",
+  "history-chapter3.html":"تاريخ — الفصل الثالث",
+  "history-chapter4.html":"تاريخ — الفصل الرابع",
+  "history-chapter5.html":"تاريخ — الفصل الخامس",
+  "history-chapter6.html":"تاريخ — الفصل السادس",
+  "history-chapter7.html":"تاريخ — الفصل السابع",
+  "history-chapter8.html":"تاريخ — الفصل الثامن"
+};
+const LESSON_PAGE = /^(history-chapter|lesson|electric-current|summary|question-bank|quantities|laws)/;
+let pvDays = 7;
+let apDays = 7;
+const pvNum = n => Number(n || 0).toLocaleString("ar-EG");
+const pvLabel = p => PAGE_LABELS[p] || p || "صفحة غير معروفة";
+const ctrOf = (clicks, impressions) => {
+  const imp = Number(impressions || 0);
+  if (!imp) return "—";
+  const value = (Number(clicks || 0) * 100) / imp;
+  return value.toLocaleString("ar-EG", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+};
+
+function statsError(error) {
+  const msg = (error && (error.message || error.details)) || "";
+  if (/could not find the function|schema cache|does not exist|not exist/i.test(msg)) {
+    return "الإحصائيات دي محتاجة تشغيل ملف SQL الجديد مرة واحدة في Supabase (SQL Editor) الأول.";
+  }
+  if (/permission|forbidden|42501/i.test(msg)) {
+    return "الحساب الحالي مش مسموح له يقرا الإحصائيات. سجّل الدخول بحساب الأدمن.";
+  }
+  return friendlyError(error);
+}
+
+function fillStatRows(hostId, rows, mapper, colspan) {
+  const host = $(hostId);
+  if (!host) return;
+  host.innerHTML = rows.length
+    ? rows.map(mapper).join("")
+    : `<tr><td colspan="${colspan || 3}" class="smallmuted">مفيش بيانات في الفترة دي لسه.</td></tr>`;
+}
+
+async function loadPageStats(days = pvDays) {
+  if (!currentUser || currentUser.id !== ADMIN_UID) return;
+  pvDays = Number(days) || 7;
+  document.querySelectorAll("[data-pvdays]").forEach(b => b.classList.toggle("active", Number(b.dataset.pvdays) === pvDays));
+  clearMessage("pvMessage");
+  $("pvRows").innerHTML = '<tr><td colspan="3" class="smallmuted">جارٍ التحميل...</td></tr>';
+  $("pvTopRows").innerHTML = '<tr><td colspan="3" class="smallmuted">جارٍ التحميل...</td></tr>';
+  $("refreshPages").disabled = true;
+
+  try {
+    const [week, month, today] = await Promise.all([
+      supabase.rpc("admin_page_stats", { p_days: 7 }),
+      supabase.rpc("admin_page_stats", { p_days: 30 }),
+      supabase.rpc("admin_today_stats")
+    ]);
+    const firstError = week.error || month.error || today.error;
+    if (firstError) throw firstError;
+
+    const weekRows = week.data || [];
+    const monthRows = month.data || [];
+    const todayRow = (today.data && today.data[0]) || { visitors: 0, views: 0 };
+    const sumViews = rows => rows.reduce((total, row) => total + Number(row.views || 0), 0);
+    const selected = pvDays === 30 ? monthRows : weekRows;
+
+    setText("pvTodayVisitors", pvNum(todayRow.visitors));
+    setText("pvTodayViews", pvNum(todayRow.views));
+    setText("pvWeekViews", pvNum(sumViews(weekRows)));
+    setText("pvMonthViews", pvNum(sumViews(monthRows)));
+
+    const sorted = selected.slice().sort((a, b) => Number(b.views || 0) - Number(a.views || 0));
+    fillStatRows("pvRows", sorted, row =>
+      `<tr><td>${escapeHtml(pvLabel(row.page))}<div class="smallmuted" dir="ltr" style="text-align:right">${escapeHtml(String(row.page || ""))}</div></td><td>${pvNum(row.views)}</td><td>${pvNum(row.visitors)}</td></tr>`);
+
+    const lessons = sorted.filter(row => LESSON_PAGE.test(String(row.page || ""))).slice(0, 5);
+    fillStatRows("pvTopRows", lessons, row =>
+      `<tr><td>${escapeHtml(pvLabel(row.page))}</td><td>${pvNum(row.views)}</td><td>${pvNum(row.visitors)}</td></tr>`);
+
+    if (!sorted.length) {
+      message("pvMessage", "لسه مفيش مشاهدات مسجّلة. الأرقام هتبدأ تظهر أول ما الزوار يفتحوا الصفحات بالملفات الجديدة.", "success");
+    }
+  } catch (error) {
+    $("pvRows").innerHTML = "";
+    $("pvTopRows").innerHTML = "";
+    ["pvTodayVisitors", "pvTodayViews", "pvWeekViews", "pvMonthViews"].forEach(id => setText(id, "—"));
+    message("pvMessage", statsError(error), "error");
+  } finally {
+    $("refreshPages").disabled = false;
+  }
+}
+
+async function loadAdPerf(days = apDays) {
+  if (!currentUser || currentUser.id !== ADMIN_UID) return;
+  apDays = Number(days) || 7;
+  document.querySelectorAll("[data-apdays]").forEach(b => b.classList.toggle("active", Number(b.dataset.apdays) === apDays));
+  setText("apWindow", apDays === 30 ? "آخر ٣٠ يوم" : "آخر ٧ أيام");
+  clearMessage("apMessage");
+  $("apRows").innerHTML = '<tr><td colspan="4" class="smallmuted">جارٍ التحميل...</td></tr>';
+  $("refreshAdPerf").disabled = true;
+
+  try {
+    const { data, error } = await supabase.rpc("admin_ad_stats", { p_days: apDays });
+    if (error) throw error;
+
+    let titles = adsCache;
+    if (!titles || !titles.length) {
+      const { data: adsRows } = await supabase.from("ads").select("id,title,placement");
+      titles = adsRows || [];
+    }
+    const titleById = new Map((titles || []).map(ad => [String(ad.id), ad.title || "إعلان بدون عنوان"]));
+
+    const rows = (data || []).map(row => ({
+      id: String(row.ad_id || ""),
+      title: titleById.get(String(row.ad_id || "")) || ("إعلان " + String(row.ad_id || "—")),
+      impressions: Number(row.impressions || 0),
+      clicks: Number(row.clicks || 0)
+    })).sort((a, b) => b.impressions - a.impressions);
+
+    const totalImpressions = rows.reduce((total, row) => total + row.impressions, 0);
+    const totalClicks = rows.reduce((total, row) => total + row.clicks, 0);
+    setText("apImpressions", pvNum(totalImpressions));
+    setText("apClicks", pvNum(totalClicks));
+    setText("apCtr", ctrOf(totalClicks, totalImpressions));
+
+    fillStatRows("apRows", rows, row =>
+      `<tr><td>${escapeHtml(row.title)}</td><td>${pvNum(row.impressions)}</td><td>${pvNum(row.clicks)}</td><td>${ctrOf(row.clicks, row.impressions)}</td></tr>`, 4);
+
+    if (!rows.length) {
+      message("apMessage", "لسه مفيش ظهور أو ضغط مسجّل. البيانات هتبدأ تظهر بعد ما الإعلانات تشتغل على الصفحات الجديدة.", "success");
+    }
+  } catch (error) {
+    $("apRows").innerHTML = "";
+    setText("apImpressions", "—");
+    setText("apClicks", "—");
+    setText("apCtr", "—");
+    message("apMessage", statsError(error), "error");
+  } finally {
+    $("refreshAdPerf").disabled = false;
+  }
+}
+
+document.querySelectorAll("[data-pvdays]").forEach(button =>
+  button.addEventListener("click", () => loadPageStats(Number(button.dataset.pvdays)))
+);
+document.querySelectorAll("[data-apdays]").forEach(button =>
+  button.addEventListener("click", () => loadAdPerf(Number(button.dataset.apdays)))
+);
+$("refreshPages").addEventListener("click", () => loadPageStats());
+$("refreshAdPerf").addEventListener("click", () => loadAdPerf());
 
 updateLivePreview();
 
