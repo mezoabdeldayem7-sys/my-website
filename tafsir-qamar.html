@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<meta name="description" content="سورة القمر: تيسير تفسير النسفي، بين يدي السورة، ثم موضوعات السورة.">
+<title>سورة القمر | التفسير</title>
+<style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--gold);font-size:18px;text-decoration:none}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
+.top-link:hover{background:var(--gold);color:#111}
+.progress-wrap{height:3px;background:#222b38}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
+.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
+.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"📖";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
+.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:720px;color:var(--muted);margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
+.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+.nav-list{display:grid;gap:5px}
+.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
+.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
+.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px;line-height:1.85}
+.content{min-width:0}
+.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:15px;box-shadow:0 8px 25px #0002}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
+h2.section-title{font-size:22px;margin:0;color:var(--gold2);line-height:1.5}
+.lesson-section p{color:#d5dce7;margin:10px 0}
+.subhead{display:inline-block;margin:16px 0 10px;padding:6px 14px;border-radius:10px;background:#e8bd4c1a;border:1px solid #80682d;color:var(--gold2);font-weight:bold;font-size:15px}
+.points{list-style:none;padding:0;margin:12px 0}
+.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.points li:before{content:"✳";position:absolute;right:13px;color:var(--gold);font-weight:bold}
+.goals{list-style:none;padding:0;margin:12px 0;counter-reset:g}
+.goals li{position:relative;counter-increment:g;margin:9px 0;padding:11px 44px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.goals li:before{content:counter(g, arabic-indic) "-";position:absolute;right:14px;color:var(--gold);font-weight:bold}
+.verse-block{margin:14px 0;padding:20px 18px;border-radius:16px;background:linear-gradient(160deg,#101a26,#0a1017);border:1px solid #80682d;box-shadow:inset 0 0 40px #e8bd4c0a}
+.verse-block .basmala{text-align:center;color:var(--gold2);font-size:clamp(17px,3vw,21px);margin:0 0 14px;font-weight:bold}
+.verse-block p{display:block;margin:8px 0;text-align:center;color:var(--gold2);font-size:clamp(18px,3.2vw,24px);line-height:2.15;font-family:"Traditional Arabic",Tahoma,Arial,sans-serif}
+.verse-block p .vnum{display:inline-grid;place-items:center;min-width:26px;height:26px;margin:0 6px;border:1px solid #80682d;border-radius:50%;font-size:12px;color:var(--gold);vertical-align:middle;font-family:Tahoma,Arial,sans-serif}
+.q{color:var(--gold2);font-weight:bold}
+.fn{list-style:none;padding:0;margin:10px 0 0;border-top:1px dashed #3a4761;padding-top:12px}
+.fn li{margin:8px 0;color:var(--muted);font-size:13.5px;line-height:1.85}
+.fn li b{color:var(--gold)}
+.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
+.callout strong{color:var(--gold2)}
+.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode .goals li{color:#344052}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .callout{color:#574719}
+body.light-mode .verse-block{background:linear-gradient(160deg,#fdf8ea,#fbf4e0);border-color:#c9ab63}
+body.light-mode .verse-block p,body.light-mode .verse-block .basmala{color:#7a5a10}
+body.light-mode .q{color:#7a5a10}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:600px){
+.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link{padding:7px 9px;font-size:11px}
+.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.hero-card:after{font-size:75px}
+.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-title{font-size:19px!important}
+.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}
+.verse-block{padding:15px 10px}.points li,.goals li{padding:10px 34px 10px 11px;font-size:14.5px}
+}
+
+.ayat{margin:0;padding:24px 20px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:23px;line-height:2.45;text-align:justify;text-align-last:center;color:var(--text)}
+.ayat .vend{white-space:nowrap}
+.ayat .vnum{display:inline-grid;place-items:center;min-width:28px;height:28px;margin:0 6px;border:1px solid #80682d;border-radius:50%;font-size:12px;color:var(--gold);vertical-align:middle;font-family:Tahoma,Arial,sans-serif}
+#munaqasha .q{font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.06em;line-height:2.1}
+body.light-mode .ayat{background:#fff;border-color:#d8dee9;color:#1b2431}
+@media(max-width:600px){.ayat{padding:16px 13px;font-size:19px;line-height:2.3}}
+</style>
+<style>
+.vend{white-space:nowrap}
+.vend .vnum{margin-right:6px}
+
+/* ===== كروت الموضوعات ===== */
+.topics-view{margin-bottom:15px}
+.topics-head{margin:0 0 14px;padding:2px 2px 0}
+.topics-head h2{margin:0 0 6px;font-size:24px;color:var(--gold2)}
+.topics-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.topic-card{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 14px;text-decoration:none;color:var(--text);transition:.18s;box-shadow:0 8px 25px #0002}
+.topic-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 12px 30px #0004}
+.topic-num{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:11px;background:#e8bd4c18;color:var(--gold);font-weight:bold;font-size:14px}
+.topic-name{font-size:14.5px;line-height:1.55;font-weight:bold}
+.topic-back{display:none;align-items:center;gap:8px;margin-bottom:14px;padding:10px 18px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--gold);text-decoration:none;font-size:13.5px;font-weight:bold;width:max-content}
+.topic-back:hover{border-color:var(--gold)}
+body.js-cards .lesson-section{display:none}
+body.js-cards .lesson-section.active{display:block}
+body.js-cards.topic-mode .topics-view{display:none}
+body.js-cards.topic-mode .topic-back{display:inline-flex}
+
+body.js-cards .sidebar{display:none}
+body.js-cards .layout{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){.topics-grid{grid-template-columns:1fr}.topics-head h2{font-size:21px}}
+</style><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Scheherazade+New:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+.start-hw{text-align:center;margin:26px 0 8px}
+.hw-btn{display:inline-block;padding:13px 30px;border-radius:14px;background:linear-gradient(135deg,#43c98b,#2ea06c);color:#06251a;font-weight:800;font-size:15px;border:0;cursor:pointer;box-shadow:0 10px 24px #43c98b33}
+.hw-btn:hover{filter:brightness(1.08)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+<div class="topbar-inner">
+<a class="brand" href="index.html">🚀 موقعي</a>
+<div class="top-actions">
+<a class="top-link" href="tafsir.html">← التفسير</a>
+<a class="top-link" href="index.html">⌂ الرئيسية</a>
+</div>
+</div>
+</div>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="hero">
+<div class="hero-card">
+<span class="eyebrow">📖 التفسير · جزء الذاريات</span>
+<h1>سورة <span>القمر</span></h1>
+<p>تيسير تفسير النسفي للمقرر من جزء الذاريات، للصف الثالث الثانوي الأزهري ١٤٤٨هـ / ٢٠٢٦-٢٠٢٧م.</p>
+<div class="hero-meta">
+<span class="meta-chip">خمس وخمسون آية</span>
+<span class="meta-chip">الرابعة والخمسون في ترتيب المصحف</span>
+<span class="meta-chip">نزلت بعد سورة «الطارق»</span>
+</div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+<h2>محتوى السورة</h2>
+<nav class="nav-list" id="navList">
+<a href="#intro">بين يدي السورة الكريمة</a>
+<a href="#ahdaf">أهداف السورة ومقاصدها</a>
+<a href="#m1">الموضوع الأول: قرب وقوع الساعة</a>
+<a href="#m2">الموضوع الثاني: الاتعاظ بهلاك المكذبين من الأمم السابقة</a>
+<a href="#m3">الموضوع الثالث: لوط عليه السلام يحارب اللواط والمثلية الجنسية في قومه</a>
+<a href="#m4">الموضوع الرابع: توبيخ مشركي مكة على عدم الاعتبار بهلاك السابقين</a>
+<a href="#m5">الموضوع الخامس: ترغيب وترهيب</a>
+<a href="#erab">من وجوه الإعراب في السورة الكريمة</a>
+<a href="#balagha">من الأسرار البلاغية في السورة الكريمة</a>
+<a href="#qiraat">من وجوه القراءات في السورة الكريمة</a>
+<a href="#fawaid">بعض ما يستفاد من السورة الكريمة</a>
+<a href="#munaqasha">المناقشة والتدريبات</a>
+</nav>
+</aside>
+
+<main class="content">
+<section class="lesson-section" id="intro">
+<div class="section-heading"><div class="section-number">١</div><h2 class="section-title">بين يدي السورة الكريمة</h2></div>
+
+<ul class="points">
+<li><b>اسم السورة:</b> تسمى هذه السورة بسورة «القمر»، وبسورة «اقتربت الساعة»، وتسمى بسورة «اقتربت»، حكاية لأول كلمة افتتحت بها.</li>
+<li>روى الإمام مسلم وأهل السنن عن أبي واقد الليثي؛ أن رسول الله ﷺ كان يقرأ في العيد بسورتي «ق» و«اقتربت الساعة»<sup>(١)</sup>.</li>
+<li><b>عدد آياتها:</b> خمس وخمسون آية، وهي من السور المكية الخالصة - على الرأي الصحيح -.</li>
+<li><b>زمان نزولها:</b> هي السورة الرابعة والخمسون في ترتيب المصحف، أما ترتيبها في النزول فكان بعد سورة الطارق، وقبل سورة «ص».</li>
+</ul>
+<ul class="fn"><li>صحيح مسلم - باب: ما يقرأ به في صلاة العيدين - الحديث رقم (٨٩١).</li></ul>
+</section>
+<section class="lesson-section" id="ahdaf">
+<div class="section-heading"><div class="section-number">٢</div><h2 class="section-title">أهداف السورة ومقاصدها</h2></div>
+
+<ul class="points">
+<li>السورة الكريمة قد تحدثت في مطلعها عن اقتراب يوم القيامة، وعن جحود المشركين للحق بعد إذ جاءهم، وعما سيكونون عليه يوم القيامة من ندم وحسرة.</li>
+<li>ثم تحدثت السورة الكريمة عن مصارع الغابرين، فذكرت ما حل من هلاك ودمار بقوم نوح، وهود، ولوط - عليهم السلام - وما حل أيضًا بفرعون وملئه من عقاب.</li>
+<li>ثم ختم - سبحانه - السورة الكريمة، ببيان مظاهر قدرته، وبليغ حكمته، ودقة نظامه في كونه، وبشر المتقين بما يشرح صدورهم.</li>
+</ul>
+</section>
+<section class="lesson-section" id="m1">
+<div class="section-heading"><div class="section-number">٣</div><h2 class="section-title">الموضوع الأول: قرب وقوع الساعة</h2></div>
+
+<div class="subhead">النص القرآني</div>
+<p class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+<p class="ayat">ٱقْتَرَبَتِ ٱلسَّاعَةُ وَٱنشَقَّ <span class="vend">ٱلْقَمَرُ <span class="vnum">١</span></span> وَإِن يَرَوْا۟ ءَايَةًۭ يُعْرِضُوا۟ وَيَقُولُوا۟ سِحْرٌۭ <span class="vend">مُّسْتَمِرٌّۭ <span class="vnum">٢</span></span> وَكَذَّبُوا۟ وَٱتَّبَعُوٓا۟ أَهْوَآءَهُمْ ۚ وَكُلُّ أَمْرٍۢ <span class="vend">مُّسْتَقِرٌّۭ <span class="vnum">٣</span></span> وَلَقَدْ جَآءَهُم مِّنَ ٱلْأَنۢبَآءِ مَا فِيهِ <span class="vend">مُزْدَجَرٌ <span class="vnum">٤</span></span> حِكْمَةٌۢ بَٰلِغَةٌۭ ۖ فَمَا تُغْنِ <span class="vend">ٱلنُّذُرُ <span class="vnum">٥</span></span> فَتَوَلَّ عَنْهُمْ ۘ يَوْمَ يَدْعُ ٱلدَّاعِ إِلَىٰ شَىْءٍۢ <span class="vend">نُّكُرٍ <span class="vnum">٦</span></span> خُشَّعًا أَبْصَٰرُهُمْ يَخْرُجُونَ مِنَ ٱلْأَجْدَاثِ كَأَنَّهُمْ جَرَادٌۭ <span class="vend">مُّنتَشِرٌۭ <span class="vnum">٧</span></span> مُّهْطِعِينَ إِلَى ٱلدَّاعِ ۖ يَقُولُ ٱلْكَٰفِرُونَ هَٰذَا يَوْمٌ <span class="vend">عَسِرٌۭ <span class="vnum">٨</span></span></p>
+
+<div class="subhead">التفسير</div>
+
+<p><span class="q">﴿ٱقْتَرَبَتِ ٱلسَّاعَةُ﴾</span> قربت القيامة <span class="q">﴿وَٱنشَقَّ ٱلْقَمَرُ﴾</span> نصفين، أي: اقتربت الساعة وقد حصل من آيات اقترابها أن القمر قد انشق، قال ابن مسعود رضي الله عنه: «رأيت حراء بين فلقتي القمر»<sup>(١)</sup>، وقيل: معناه: ينشق يوم القيامة. والجمهور على الأول: وهو المروي في الصحيحين<sup>(٢)</sup>، ولا يقال: لو انشق لما خفي على أهل الأقطار ولو ظهر عندهم لنقلوه متواترًا، لأن الطباع جبلت على نشر العجائب، لأنه يجوز أن يحجبه الله عنهم بغيم.</p>
+
+<p><span class="q">﴿وَإِن يَرَوْا۟ ءَايَةًۭ﴾</span> يعني: أهل مكة <span class="q">﴿ءَايَةًۭ﴾</span> تدل على صدق محمد ﷺ، <span class="q">﴿يُعْرِضُوا۟﴾</span> عن الإيمان به، <span class="q">﴿وَيَقُولُوا۟ سِحْرٌۭ مُّسْتَمِرٌّۭ﴾</span> محكم قوي، من المرة وهي القوة، أو: دائم مطرد، أو: مار ذاهب يزول ولا يبقى، <span class="q">﴿وَكَذَّبُوا۟﴾</span> النبي ﷺ، <span class="q">﴿وَٱتَّبَعُوٓا۟ أَهْوَآءَهُمْ﴾</span> وما زين لهم الشيطان من دفع الحق بعد ظهوره، <span class="q">﴿وَكُلُّ أَمْرٍۢ مُّسْتَقِرٌّۭ﴾</span> وعدهم الله <span class="q">﴿مُّسْتَقِرٌّۭ﴾</span> كائن في وقته، وقيل: كل ما قدر واقع، وقيل: كل أمر من أمرهم واقع مستقر، أي: سيبت ويستقر عند حدوث العقاب والثواب<sup>(٣)</sup>.</p>
+
+<ul class="fn">
+<li>صحيح مسلم - باب: إنشقاق القمر - الحديث رقم (٢٨٠٠).</li>
+<li>أخرجه البخاري في كتاب التفسير - باب - وانشق القمر - الحديث رقم (٤٨٦٦).</li>
+<li>تسلية وتبشير للنبي ﷺ ولأصحابه بحسن العاقبة، وتيئيس وإقناط لأولئك المشركين من زوال أمر النبي ﷺ كما كانوا يتمنون ويتوهمون.</li>
+</ul>
+
+<p><span class="q">﴿وَلَقَدْ جَآءَهُم﴾</span> يعني: أهل مكة، <span class="q">﴿مِّنَ ٱلْأَنۢبَآءِ﴾</span> من القرآن المودع فيه أنباء القرون الخالية، أو أنباء الآخرة وما وصف من عذاب الكفار، <span class="q">﴿مَا فِيهِ مُزْدَجَرٌ﴾</span> ازدجار عن الكفر: زجرته وازدجرته، أي: منعته، وأصله: مزتجر، ولكن التاء إذا وقعت بعد زاي ساكنة أبدلت دالًا؛ لأن التاء حرف مهموس، والزاي حرف مجهور، فأبدل من التاء حرف مجهور وهو الدال لتناسبها.</p>
+
+<p><span class="q">﴿حِكْمَةٌۢ بَٰلِغَةٌۭ﴾</span> بدل مرفوع من «ما»، أو: على: هو حكمة<sup>(١)</sup>، <span class="q">﴿بَٰلِغَةٌۭ﴾</span> نهاية الصواب، أو: بالغة من الله إليهم. <span class="q">﴿فَمَا تُغْنِ ٱلنُّذُرُ﴾</span> «ما» نافية، والنذر جمع نذير، وهم: الرسل، أو: المنذر به، أو: النذر مصدر بمعنى الإنذار.</p>
+
+<p><span class="q">﴿فَتَوَلَّ عَنْهُمْ﴾</span> لعلمك أن الإنذار لا يغني فيهم، <span class="q">﴿يَوْمَ يَدْعُ ٱلدَّاعِ﴾</span><sup>(٢)</sup> نصب <span class="q">﴿يَوْمَ﴾</span> بـ <span class="q">﴿يَخْرُجُونَ﴾</span>، أو: بإضمار: اذكر، <span class="q">﴿نُّكُرٍ﴾</span> منكر فظيع تنكره النفوس، لأنها لم تعهد مثله، وهو هول يوم القيامة، وقرأ (ابن كثير) نُكْرٍ بالتخفيف بسكون الكاف، وقرأ الباقون بضمها، <span class="q">﴿خُشَّعًا﴾</span> حال من الخارجين، وهو فعل للأبصار، [كما تقول: تخشع أبصارهم] فـ<span class="q">﴿أَبْصَٰرُهُمْ﴾</span> فاعل للصفة المشبهة العاملة عمل الفعل <span class="q">﴿خُشَّعًا﴾</span>، ويجوز أن يكون في <span class="q">﴿خُشَّعًا أَبْصَٰرُهُمْ﴾</span> ضمير (هم) وتقع <span class="q">﴿أَبْصَٰرُهُمْ﴾</span> بدلًا عنه، وخشوع الأبصار: كناية عن الذلة، لأن ذلة الذليل وعزة العزيز تظهران في عيونها.</p>
+
+<ul class="fn">
+<li>أي تعرب كلمة «حكمة» خبر لمبتدأ محذوف تقديره «هو» حكمة.</li>
+<li>أصلها: «يدعو الداعي»، حذفت الواو اجتزاء بالضمة، وحذفت الياء اجتزاء بالكسرة.</li>
+</ul>
+
+<p><span class="q">﴿يَخْرُجُونَ مِنَ ٱلْأَجْدَاثِ﴾</span> من القبور <span class="q">﴿كَأَنَّهُمْ جَرَادٌۭ مُّنتَشِرٌۭ﴾</span> في كثرتهم وتفرقهم في كل جهة، والجراد مثل في الكثرة والتموج، يقال في الجيش الكثير المائج بعضه في بعض: جاءوا كالجراد، <span class="q">﴿مُّهْطِعِينَ إِلَى ٱلدَّاعِ﴾</span> مسرعين مادي أعناقهم إليه <span class="q">﴿يَقُولُ ٱلْكَٰفِرُونَ هَٰذَا يَوْمٌ عَسِرٌۭ﴾</span> أي: صعب شديد.</p>
+</section>
+<section class="lesson-section" id="m2">
+<div class="section-heading"><div class="section-number">٤</div><h2 class="section-title">الموضوع الثاني: الاتعاظ بهلاك المكذبين من الأمم السابقة</h2></div>
+
+<div class="subhead">النص القرآني</div>
+<p class="ayat">۞ كَذَّبَتْ قَبْلَهُمْ قَوْمُ نُوحٍۢ فَكَذَّبُوا۟ عَبْدَنَا وَقَالُوا۟ مَجْنُونٌۭ <span class="vend">وَٱزْدُجِرَ <span class="vnum">٩</span></span> فَدَعَا رَبَّهُۥٓ أَنِّى مَغْلُوبٌۭ <span class="vend">فَٱنتَصِرْ <span class="vnum">١٠</span></span> فَفَتَحْنَآ أَبْوَٰبَ ٱلسَّمَآءِ بِمَآءٍۢ <span class="vend">مُّنْهَمِرٍۢ <span class="vnum">١١</span></span> وَفَجَّرْنَا ٱلْأَرْضَ عُيُونًۭا فَٱلْتَقَى ٱلْمَآءُ عَلَىٰٓ أَمْرٍۢ قَدْ <span class="vend">قُدِرَ <span class="vnum">١٢</span></span> وَحَمَلْنَٰهُ عَلَىٰ ذَاتِ أَلْوَٰحٍۢ <span class="vend">وَدُسُرٍۢ <span class="vnum">١٣</span></span> تَجْرِى بِأَعْيُنِنَا جَزَآءًۭ لِّمَن كَانَ <span class="vend">كُفِرَ <span class="vnum">١٤</span></span> وَلَقَد تَّرَكْنَٰهَآ ءَايَةًۭ فَهَلْ مِن <span class="vend">مُّدَّكِرٍۢ <span class="vnum">١٥</span></span> فَكَيْفَ كَانَ عَذَابِى <span class="vend">وَنُذُرِ <span class="vnum">١٦</span></span> وَلَقَدْ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ فَهَلْ مِن <span class="vend">مُّدَّكِرٍۢ <span class="vnum">١٧</span></span> كَذَّبَتْ عَادٌۭ فَكَيْفَ كَانَ عَذَابِى <span class="vend">وَنُذُرِ <span class="vnum">١٨</span></span> إِنَّآ أَرْسَلْنَا عَلَيْهِمْ رِيحًۭا صَرْصَرًۭا فِى يَوْمِ نَحْسٍۢ <span class="vend">مُّسْتَمِرٍّۢ <span class="vnum">١٩</span></span> تَنزِعُ ٱلنَّاسَ كَأَنَّهُمْ أَعْجَازُ نَخْلٍۢ <span class="vend">مُّنقَعِرٍۢ <span class="vnum">٢٠</span></span> فَكَيْفَ كَانَ عَذَابِى <span class="vend">وَنُذُرِ <span class="vnum">٢١</span></span> وَلَقَدْ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ فَهَلْ مِن <span class="vend">مُّدَّكِرٍۢ <span class="vnum">٢٢</span></span> كَذَّبَتْ ثَمُودُ <span class="vend">بِٱلنُّذُرِ <span class="vnum">٢٣</span></span> فَقَالُوٓا۟ أَبَشَرًۭا مِّنَّا وَٰحِدًۭا نَّتَّبِعُهُۥٓ إِنَّآ إِذًۭا لَّفِى ضَلَٰلٍۢ <span class="vend">وَسُعُرٍ <span class="vnum">٢٤</span></span> أَءُلْقِىَ ٱلذِّكْرُ عَلَيْهِ مِنۢ بَيْنِنَا بَلْ هُوَ كَذَّابٌ <span class="vend">أَشِرٌۭ <span class="vnum">٢٥</span></span> سَيَعْلَمُونَ غَدًۭا مَّنِ ٱلْكَذَّابُ <span class="vend">ٱلْأَشِرُ <span class="vnum">٢٦</span></span> إِنَّا مُرْسِلُوا۟ ٱلنَّاقَةِ فِتْنَةًۭ لَّهُمْ فَٱرْتَقِبْهُمْ <span class="vend">وَٱصْطَبِرْ <span class="vnum">٢٧</span></span> وَنَبِّئْهُمْ أَنَّ ٱلْمَآءَ قِسْمَةٌۢ بَيْنَهُمْ ۖ كُلُّ شِرْبٍۢ <span class="vend">مُّحْتَضَرٌۭ <span class="vnum">٢٨</span></span> فَنَادَوْا۟ صَاحِبَهُمْ فَتَعَاطَىٰ <span class="vend">فَعَقَرَ <span class="vnum">٢٩</span></span> فَكَيْفَ كَانَ عَذَابِى <span class="vend">وَنُذُرِ <span class="vnum">٣٠</span></span> إِنَّآ أَرْسَلْنَا عَلَيْهِمْ صَيْحَةًۭ وَٰحِدَةًۭ فَكَانُوا۟ كَهَشِيمِ <span class="vend">ٱلْمُحْتَظِرِ <span class="vnum">٣١</span></span> وَلَقَدْ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ فَهَلْ مِن <span class="vend">مُّدَّكِرٍۢ <span class="vnum">٣٢</span></span></p>
+
+<div class="subhead">التفسير</div>
+
+<p><span class="q">﴿كَذَّبَتْ قَبْلَهُمْ﴾</span> قبل أهل مكة <span class="q">﴿قَوْمُ نُوحٍۢ فَكَذَّبُوا۟ عَبْدَنَا﴾</span> نوحًا عليه السلام، وتكرار التكذيب: لأنهم كذبوه تكذيبًا على عقب تكذيب؛ كلما مضى منهم قرن مكذب تبعه قرن مكذب، أو: كذبت قوم نوح المرسلين، لأنه من جملة الرسل <span class="q">﴿وَقَالُوا۟ مَجْنُونٌۭ﴾</span> أي: هو مجنون<sup>(١)</sup> <span class="q">﴿وَٱزْدُجِرَ﴾</span> زجر عن أداء الرسالة بالشتم وهدد بالقتل، أو: تخبطته الجن وذهبت ببله [أي عقله].</p>
+
+<p><span class="q">﴿فَدَعَا رَبَّهُۥٓ أَنِّى مَغْلُوبٌۭ﴾</span> أي: بأني <span class="q">﴿مَغْلُوبٌۭ﴾</span> غلبني قومي فلم يسمعوا مني، واستحكم اليأس من إجابتهم لي، <span class="q">﴿فَٱنتَصِرْ﴾</span> فانتقم لي منهم بعذاب تبعثه عليهم <span class="q">﴿فَفَتَحْنَآ أَبْوَٰبَ ٱلسَّمَآءِ بِمَآءٍۢ مُّنْهَمِرٍۢ﴾</span> منصب في كثرة وتتابع لم ينقطع، <span class="q">﴿وَفَجَّرْنَا ٱلْأَرْضَ عُيُونًۭا فَٱلْتَقَى ٱلْمَآءُ﴾</span> أي: مياه السماء والأرض، <span class="q">﴿عَلَىٰٓ أَمْرٍۢ قَدْ قُدِرَ﴾</span> على حال قدرها الله كيف شاء، أو: على أمر قد قدر في اللوح المحفوظ أنه يكون، وهو هلاك قوم نوح بالطوفان. <span class="q">﴿وَحَمَلْنَٰهُ عَلَىٰ ذَاتِ أَلْوَٰحٍۢ وَدُسُرٍۢ﴾</span> أراد السفينة وهي من الصفات التي تقوم مقام الموصوفات فتنوب منابها وتؤدي مؤداها بحيث لا يفصل بينها [أي الصفات] وبينها [أي الموصوفات] وهذا من فصيح الكلام وبديعه<sup>(٢)</sup>، والدسر جمع دسار وهو المسمار، لأنه يدسر به منفذه<sup>(٣)</sup>.</p>
+
+<ul class="fn">
+<li>فكلمة «مجنون» تعرب خبرًا لمبتدأ محذوف تقديره «هو».</li>
+<li>وذلك وفق قولهم: «إذا اشتهرت الصفة بالموصوف حذف الموصوف وحلت الصفة محله» وفي ذلك إيجاز، والبلاغة الإيجاز.</li>
+<li>أصل الدسر: الدفع الشديد بقهر، فسمي به المسمار لأنه يدق فيدفع بشدة، والدسار: حبل من ليف تشد به ألواح السفينة.</li>
+</ul>
+
+<p><span class="q">﴿تَجْرِى بِأَعْيُنِنَا﴾</span> أي: بمرأى منا، أو: بحفظنا، و<span class="q">﴿بِأَعْيُنِنَا﴾</span> حال من الضمير في <span class="q">﴿تَجْرِى﴾</span> أي: محفوظة بنا، <span class="q">﴿جَزَآءًۭ﴾</span> مفعول له، أي: فعلنا ذلك جزاء، <span class="q">﴿لِّمَن كَانَ كُفِرَ﴾</span> هو نوح عليه السلام وجعله كفورًا؛ لأن النبي نعمة من الله ورحمة. قال الله تعالى: «وما أرسلناك إلا رحمة للعالمين»<sup>(١)</sup> فكأن نوحًا عليه السلام نعمة مكفورة، <span class="q">﴿وَلَقَد تَّرَكْنَٰهَآ﴾</span> أي: السفينة أو: الفعلة<sup>(٢)</sup> أي: جعلناها <span class="q">﴿ءَايَةًۭ﴾</span> يعتبر بها، <span class="q">﴿فَهَلْ مِن مُّدَّكِرٍۢ﴾</span> أي: متعظ فيتعظ ويعتبر، وأصله مذتكر بالذال والتاء ولكن التاء أبدلت منها الدال فأدغمت الذال في الدال. <span class="q">﴿فَكَيْفَ كَانَ عَذَابِى وَنُذُرِ﴾</span> جمع نذير، وهو الإنذار.</p>
+
+<p><span class="q">﴿وَلَقَدْ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ﴾</span> سهلناه للادكار والاتعاظ، بأن شحناه بالمواعظ الشافية، وصرفنا فيه من الوعد والوعيد، <span class="q">﴿فَهَلْ مِن مُّدَّكِرٍۢ﴾</span> متذكر ومتعظ، وقيل: ولقد سهلناه للحفظ وأعنا عليه من أراد حفظه، فهل من طالب لحفظه ليعان عليه؟<sup>(٣)</sup> <span class="q">﴿كَذَّبَتْ عَادٌۭ فَكَيْفَ كَانَ عَذَابِى وَنُذُرِ﴾</span> أي: إنذاراتي لهم بالعذاب قبل نزوله <span class="q">﴿إِنَّآ أَرْسَلْنَا عَلَيْهِمْ رِيحًۭا صَرْصَرًۭا﴾</span> باردة، أو: شديدة الصوت، <span class="q">﴿فِى يَوْمِ نَحْسٍۢ مُّسْتَمِرٍّۢ﴾</span> دائم الشر؛ لأنه استمر عليهم حتى أهلكهم، <span class="q">﴿تَنزِعُ ٱلنَّاسَ﴾</span><sup>(٤)</sup> تقلعهم عن أماكنهم، وكانوا يصطفون آخذًا بعضهم بأيدي بعض ويتداخلون في الشعاب، ويحفرون الحفر، فيندسون فيها، فتنزعهم وتكفيهم وتدق رقابهم، <span class="q">﴿كَأَنَّهُمْ أَعْجَازُ نَخْلٍۢ مُّنقَعِرٍۢ﴾</span><sup>(٥)</sup> أصول نخل منقلع عن مغارسه.</p>
+
+<ul class="fn">
+<li>سورة الأنبياء (١٠٧).</li>
+<li>أو القصة، أي أبغينا خبرها وحكايتها في القرآن.</li>
+<li>والمقصود بالآية الكريمة: الحث على حفظ القرآن الكريم، والاعتبار بمواعظه، والعمل بما فيه من تشريعات حكيمة، وآداب قويمة، وهدايات سامية.</li>
+<li>والنزع: الإزالة للشيء بعنف، حتى يزول عن آخره، وينفصل عما كان متصلًا به.</li>
+<li>أي: بلغ قعره بالحفر، يقال: قعر فلان البئر إذا بلغ قعرها في الحفر.</li>
+</ul>
+
+<p><span class="q">﴿كَذَّبَتْ ثَمُودُ بِٱلنُّذُرِ﴾</span> <span class="q">﴿فَكَيْفَ كَانَ عَذَابِى وَنُذُرِ﴾</span> <span class="q">﴿وَلَقَدْ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍۢ﴾</span> <span class="q">﴿أَإِنَّا﴾</span> انتصب بفعل يفسره <span class="q">﴿نَّتَّبِعُهُۥٓ﴾</span> تقديره: أنتبع بشرًا منا واحدًا. <span class="q">﴿إِنَّآ إِذًۭا لَّفِى ضَلَٰلٍۢ وَسُعُرٍ﴾</span> كان صالح عليه السلام يقول: إن لم تتبعوني كنتم في ضلال عن الحق، وسعر جمع سعير، ونيران، فعكسوا عليه فقالوا: إن اتبعناك كنا كما تقول. وقيل: الضلال الخطأ والبعد عن الصواب، والسعر: الجنون. وقولهم: <span class="q">﴿أَشِرًا﴾</span> إنكار لأن يتبعوا مثلهم في الجنسية، وطلبوا أن يكون من الملائكة وقالوا: «منّا» لأنه إذا كان منهم كانت المماثلة أقوى، وقالوا: «واحدًا» إنكارًا؛ لأن لا تتبع الأمة رجلًا واحدًا، أو: أرادوا واحدًا لا يعرف أصله، ليس من أشرافهم وأفضلهم، ويدل عليه قوله: <span class="q">﴿أَءُلْقِىَ ٱلذِّكْرُ عَلَيْهِ مِنۢ بَيْنِنَا﴾</span> أي: أنزل عليه الوحي بيننا، وفينا من هو أحق منه بالاختيار للنبوة، <span class="q">﴿بَلْ هُوَ كَذَّابٌ أَشِرٌۭ﴾</span> بطر متكبر، حمله بطرُه وطلبه التعظم علينا على ادعاء ذلك.</p>
+
+<p><span class="q">﴿سَيَعْلَمُونَ غَدًۭا﴾</span> عند نزول العذاب بهم، أو يوم القيامة<sup>(١)</sup>، <span class="q">﴿مَّنِ ٱلْكَذَّابُ ٱلْأَشِرُ﴾</span> أصالح أم من كذبه؟ <span class="q">﴿إِنَّا مُرْسِلُوا۟ ٱلنَّاقَةِ﴾</span> باعثوها ومخرجوها من الهضبة كما سألوا <span class="q">﴿فِتْنَةًۭ لَّهُمْ﴾</span> امتحانًا لهم وابتلاء هو مفعول له، أو حال <span class="q">﴿فَٱرْتَقِبْهُمْ﴾</span> فانتظرهم وتبصر ما هم صانعون، <span class="q">﴿وَٱصْطَبِرْ﴾</span> على أذاهم، ولا تعجل حتى يأتيك أمري، <span class="q">﴿وَنَبِّئْهُمْ أَنَّ ٱلْمَآءَ قِسْمَةٌۢ بَيْنَهُمْ﴾</span> مقسوم بينهم لها شِرْب يوم، ولهم شِرْب يوم. وقال: <span class="q">﴿بَيْنَهُمْ﴾</span> تغليبًا للعقلاء، <span class="q">﴿كُلُّ شِرْبٍۢ مُّحْتَضَرٌۭ﴾</span> أي: محضور؛ يحضر القوم الشرب يومًا، وتحضر الناقة يومًا.</p>
+
+<ul class="fn">
+<li>والأول أولى وأرجح لمقتضى اللَّحاق، فإن إرادة يوم القيامة من قوله: <span class="q">﴿غَدًۭا﴾</span> لا يتناسب مع قوله: <span class="q">﴿إِنَّا مُرْسِلُوا۟ ٱلنَّاقَةِ﴾</span>.</li>
+</ul>
+
+<p><span class="q">﴿فَنَادَوْا۟ صَاحِبَهُمْ﴾</span> وهو أشقاهم قدار بن سالف أحيمر ثمود<sup>(١)</sup>، <span class="q">﴿فَتَعَاطَىٰ﴾</span><sup>(٢)</sup> فاجترأ على تعاطي الأمر العظيم غير مكترث له، <span class="q">﴿فَعَقَرَ﴾</span> الناقة، أو فتعاطى الناقة فعقرها، أو فتعاطى السيف، وإنما قال: <span class="q">﴿فَعَقَرُوا النَّاقَةَ﴾</span> في آية أخرى<sup>(٣)</sup>؛ لرضاهم به، أو لأنه عقر بمعونتهم. <span class="q">﴿فَكَيْفَ كَانَ عَذَابِى وَنُذُرِ﴾</span> في اليوم الرابع من عقرها، <span class="q">﴿إِنَّآ أَرْسَلْنَا عَلَيْهِمْ﴾</span> صاح بهم جبريل عليه السلام، <span class="q">﴿صَيْحَةًۭ وَٰحِدَةًۭ﴾</span> <span class="q">﴿فَكَانُوا۟ كَهَشِيمِ ٱلْمُحْتَظِرِ﴾</span> والهشيم: الشجر اليابس المنهشم المتكسر، والمحتظر: الذي يعمل الحظيرة وما يُحْتَظَر به، يبس بطول الزمان وتطؤه البهائم، فيتحطم ويتهمش، <span class="q">﴿وَلَقَدْ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍۢ﴾</span>.</p>
+
+<ul class="fn">
+<li>والمقصود بندائهم إياه: إغراؤه بعقر الناقة وقتلها، مخالفين بذلك وصية نبيهم لهم.</li>
+<li>وهذه الصيغة «تعاطى» تشير إلى تعدد الفاعل، فكأن هذا النداء بقتل الناقة، تدافعوه فيما بينهم، وألقاه بعضهم على بعض، فكان كل واحد منهم يدفعه إلى غيره حتى استقر عند ذلك الشقي الذي ارتضى القيام به وتولى كبره، حيث عقر الناقة.</li>
+<li>سورة الأعراف: (٧٧).</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="m3">
+<div class="section-heading"><div class="section-number">٥</div><h2 class="section-title">الموضوع الثالث: لوط عليه السلام يحارب اللواط والمثلية الجنسية في قومه</h2></div>
+
+<div class="subhead">النص القرآني</div>
+<p class="ayat">كَذَّبَتْ قَوْمُ لُوطٍۭ <span class="vend">بِٱلنُّذُرِ <span class="vnum">٣٣</span></span> إِنَّآ أَرْسَلْنَا عَلَيْهِمْ حَاصِبًا إِلَّآ ءَالَ لُوطٍۢ ۖ نَّجَّيْنَٰهُم <span class="vend">بِسَحَرٍۢ <span class="vnum">٣٤</span></span> نِّعْمَةًۭ مِّنْ عِندِنَا ۚ كَذَٰلِكَ نَجْزِى مَن <span class="vend">شَكَرَ <span class="vnum">٣٥</span></span> وَلَقَدْ أَنذَرَهُم بَطْشَتَنَا فَتَمَارَوْا۟ <span class="vend">بِٱلنُّذُرِ <span class="vnum">٣٦</span></span> وَلَقَدْ رَٰوَدُوهُ عَن ضَيْفِهِۦ فَطَمَسْنَآ أَعْيُنَهُمْ فَذُوقُوا۟ عَذَابِى <span class="vend">وَنُذُرِ <span class="vnum">٣٧</span></span> وَلَقَدْ صَبَّحَهُم بُكْرَةً عَذَابٌۭ <span class="vend">مُّسْتَقِرٌّۭ <span class="vnum">٣٨</span></span> فَذُوقُوا۟ عَذَابِى <span class="vend">وَنُذُرِ <span class="vnum">٣٩</span></span> وَلَقَدْ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ فَهَلْ مِن <span class="vend">مُّدَّكِرٍۢ <span class="vnum">٤٠</span></span> وَلَقَدْ جَآءَ ءَالَ فِرْعَوْنَ <span class="vend">ٱلنُّذُرُ <span class="vnum">٤١</span></span> كَذَّبُوا۟ بِـَٔايَٰتِنَا كُلِّهَا فَأَخَذْنَٰهُمْ أَخْذَ عَزِيزٍۢ <span class="vend">مُّقْتَدِرٍ <span class="vnum">٤٢</span></span></p>
+
+<div class="subhead">التفسير</div>
+
+<p><span class="q">﴿كَذَّبَتْ قَوْمُ لُوطٍۭ بِٱلنُّذُرِ﴾</span> يعني: قوم لوط <span class="q">﴿إِنَّآ أَرْسَلْنَا عَلَيْهِمْ حَاصِبًا﴾</span> يعني: على قوم لوط <span class="q">﴿حَاصِبًا﴾</span> رِيحًا تَحْصِبُهُم بالحجارة، أي: ترميهم [بالحصباء وهي صغار الحجارة] <span class="q">﴿إِلَّآ ءَالَ لُوطٍۢ﴾</span> ابتيه ومن آمن معه <span class="q">﴿نَّجَّيْنَٰهُم بِسَحَرٍۢ﴾</span> من الأسحار ولذا صرفه، وقيل: هما سحران، فالأول: قبل انصداع الفجر، والآخر عند انصداعه <span class="q">﴿نِّعْمَةًۭ﴾</span> مفعول له أي إنعامًا <span class="q">﴿مِّنْ عِندِنَا كَذَٰلِكَ نَجْزِى مَن شَكَرَ﴾</span> نعمة الله بإيمانه وطاعته.</p>
+
+<p><span class="q">﴿وَلَقَدْ أَنذَرَهُم﴾</span> لوط عليه السلام <span class="q">﴿بَطْشَتَنَا﴾</span> أخذتنا بالعذاب <span class="q">﴿فَتَمَارَوْا۟ بِٱلنُّذُرِ﴾</span> فكذبوا بالنذر متشاكين <span class="q">﴿وَلَقَدْ رَٰوَدُوهُ عَن ضَيْفِهِۦ﴾</span> طلبوا الفاحشة من أضيافه <span class="q">﴿فَطَمَسْنَآ أَعْيُنَهُمْ﴾</span> أعميناهم، وقيل: مسحناها وجعلناها كسائر الوجه لا يرى له شق<sup>(١)</sup> <span class="q">﴿فَذُوقُوا۟﴾</span> فقلت لهم: ذوقوا. على ألسنة الملائكة <span class="q">﴿عَذَابِى وَنُذُرِ﴾</span> <span class="q">﴿وَلَقَدْ صَبَّحَهُم بُكْرَةً﴾</span> أول النهار <span class="q">﴿عَذَابٌۭ مُّسْتَقِرٌّۭ﴾</span> ثابت قد استقر عليهم إلى أن يفضي بهم إلى عذاب الآخرة، وفائدة تكرار <span class="q">﴿فَذُوقُوا۟ عَذَابِى وَنُذُرِ﴾</span>: أن يجدوا عند استماع كل نبأ من أنباء الأولين ادكارًا واتعاظًا، وأن يستأنفوا تنبهًا واستيقاظًا إذا سمعوا الحث على ذلك <span class="q">﴿وَلَقَدْ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍۢ﴾</span>، <span class="q">﴿وَلَقَدْ جَآءَ ءَالَ فِرْعَوْنَ ٱلنُّذُرُ﴾</span> موسى وهارون وغيرهما من الأنبياء، أو هو جمع نذير: وهو الإنذار <span class="q">﴿كَذَّبُوا۟ بِـَٔايَٰتِنَا كُلِّهَا﴾</span> بالآيات التسع [وهي العصا، واليد، والسنون، والطمسة، والطوفان، والجراد، والقمل، والضفادع، والدم] <span class="q">﴿فَأَخَذْنَٰهُمْ أَخْذَ عَزِيزٍۢ﴾</span> لا يغالب <span class="q">﴿مُّقْتَدِرٍ﴾</span> لا يعجزه شيء.</p>
+
+<ul class="fn">
+<li>قال القرطبي: يروى أن جبريل - عليه السلام - ضربهم بجناحه فعمُوا، وقيل: صارت أعينهم كسائر الوجه لا يرى لها شق. كما تَطْمِس الريح الأعلام بما تسفي عليها من التراب. وقيل: طمس الله على أبصارهم فلم يروا الرسل.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="m4">
+<div class="section-heading"><div class="section-number">٦</div><h2 class="section-title">الموضوع الرابع: توبيخ مشركي مكة على عدم الاعتبار بهلاك السابقين</h2></div>
+
+<div class="subhead">النص القرآني</div>
+<p class="ayat">أَكُفَّارُكُمْ خَيْرٌۭ مِّنْ أُو۟لَٰٓئِكُمْ أَمْ لَكُم بَرَآءَةٌۭ فِى <span class="vend">ٱلزُّبُرِ <span class="vnum">٤٣</span></span> أَمْ يَقُولُونَ نَحْنُ جَمِيعٌۭ <span class="vend">مُّنتَصِرٌۭ <span class="vnum">٤٤</span></span> سَيُهْزَمُ ٱلْجَمْعُ وَيُوَلُّونَ <span class="vend">ٱلدُّبُرَ <span class="vnum">٤٥</span></span> بَلِ ٱلسَّاعَةُ مَوْعِدُهُمْ وَٱلسَّاعَةُ أَدْهَىٰ <span class="vend">وَأَمَرُّ <span class="vnum">٤٦</span></span></p>
+
+<div class="subhead">التفسير</div>
+
+<p><span class="q">﴿أَكُفَّارُكُمْ﴾</span> يا أهل مكة <span class="q">﴿خَيْرٌۭ مِّنْ أُو۟لَٰٓئِكُمْ﴾</span> الكفار المعدودين قوم نوح، وهود، وصالح، ولوط، وآل فرعون، أي: أهم خير قوة وآلة ومكانة في الدنيا، أو: أقل كفرًا وعنادًا؟ يعني أن كفاركم مثل أولئك بل شر منهم <span class="q">﴿أَمْ لَكُم بَرَآءَةٌۭ فِى ٱلزُّبُرِ﴾</span> أم أنزلت عليكم يا أهل مكة براءة في الكتب المتقدمة، أن من كفر منكم وكذب الرسل كان آمنًا من عذاب الله، فأمنتم بتلك البراءة <span class="q">﴿أَمْ يَقُولُونَ نَحْنُ جَمِيعٌۭ مُّنتَصِرٌۭ﴾</span> جماعة أمرنا مجتمع ممتنع لا نرام ولا نضام <span class="q">﴿سَيُهْزَمُ ٱلْجَمْعُ﴾</span> جمع أهل مكة <span class="q">﴿وَيُوَلُّونَ ٱلدُّبُرَ﴾</span><sup>(١)</sup> أي: الأدبار. أي: ينصرفون منهزمين يعني يوم بدر، وهذه من علامات النبوة <span class="q">﴿بَلِ ٱلسَّاعَةُ مَوْعِدُهُمْ﴾</span> موعد عذابهم بعد بدر، <span class="q">﴿وَٱلسَّاعَةُ أَدْهَىٰ﴾</span> أشد من موقف بدر، والداهية هي: الأمر المنكر الذي لا يهتدى لدائه <span class="q">﴿وَأَمَرُّ﴾</span> مذاقًا من عذاب الدنيا وأشد.</p>
+
+<ul class="fn">
+<li>وهو أيضًا: من الإعجاز الغيبي للقرآن حيث وقع ذلك في بدر الكبرى مع أن آية القمر مكية.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="m5">
+<div class="section-heading"><div class="section-number">٧</div><h2 class="section-title">الموضوع الخامس: ترغيب وترهيب</h2></div>
+
+<div class="subhead">النص القرآني</div>
+<p class="ayat">إِنَّ ٱلْمُجْرِمِينَ فِى ضَلَٰلٍۢ <span class="vend">وَسُعُرٍۢ <span class="vnum">٤٧</span></span> يَوْمَ يُسْحَبُونَ فِى ٱلنَّارِ عَلَىٰ وُجُوهِهِمْ ذُوقُوا۟ مَسَّ <span class="vend">سَقَرَ <span class="vnum">٤٨</span></span> إِنَّا كُلَّ شَىْءٍ خَلَقْنَٰهُ <span class="vend">بِقَدَرٍۢ <span class="vnum">٤٩</span></span> وَمَآ أَمْرُنَآ إِلَّا وَٰحِدَةٌۭ كَلَمْحٍۭ <span class="vend">بِٱلْبَصَرِ <span class="vnum">٥٠</span></span> وَلَقَدْ أَهْلَكْنَآ أَشْيَاعَكُمْ فَهَلْ مِن <span class="vend">مُّدَّكِرٍۢ <span class="vnum">٥١</span></span> وَكُلُّ شَىْءٍۢ فَعَلُوهُ فِى <span class="vend">ٱلزُّبُرِ <span class="vnum">٥٢</span></span> وَكُلُّ صَغِيرٍۢ وَكَبِيرٍۢ <span class="vend">مُّسْتَطَرٌ <span class="vnum">٥٣</span></span> إِنَّ ٱلْمُتَّقِينَ فِى جَنَّٰتٍۢ <span class="vend">وَنَهَرٍۢ <span class="vnum">٥٤</span></span> فِى مَقْعَدِ صِدْقٍ عِندَ مَلِيكٍۢ <span class="vend">مُّقْتَدِرٍۭ <span class="vnum">٥٥</span></span></p>
+
+<div class="subhead">التفسير</div>
+
+<p><span class="q">﴿إِنَّ ٱلْمُجْرِمِينَ فِى ضَلَٰلٍۢ وَسُعُرٍۢ﴾</span> عن الحق في الدنيا <span class="q">﴿وَسُعُرٍ﴾</span> ونيران في الآخرة، أو: في هلاك ونيران، <span class="q">﴿يَوْمَ يُسْحَبُونَ فِى ٱلنَّارِ﴾</span> يجروا فيها <span class="q">﴿عَلَىٰ وُجُوهِهِمْ﴾</span> ويقال لهم: <span class="q">﴿ذُوقُوا۟ مَسَّ سَقَرَ﴾</span>؛ لأن النار إذا أصابتهم بحرها فكأنها تمسهم مسًّا بذلك. و«سقر» غير منصرف للتأنيث والتعريف، لأنها علم لجهنم من سقرته النار إذا لوحته.</p>
+
+<p><span class="q">﴿إِنَّا كُلَّ شَىْءٍ خَلَقْنَٰهُ بِقَدَرٍۢ﴾</span><sup>(١)</sup> «كل» منصوب بفعل مضمر يفسره الظاهر، وتقديره: إنا خلقنا كل شيء بقدر، فيكون الخلق عامًّا لكل شيء، وهو المراد بالآية، ولا يجوز أن يكون <span class="q">﴿خَلَقْنَٰهُ﴾</span> صفة لـ <span class="q">﴿شَيْءٍ﴾</span>، لأن الصفة لا تعمل فيما قبل الموصوف، <span class="q">﴿وَمَآ أَمْرُنَآ إِلَّا وَٰحِدَةٌۭ﴾</span> إلا كلمة واحدة؛ أي: وما أمرنا لشيء نريد تكوينه إلا أن نقول له: كن فيكون، <span class="q">﴿كَلَمْحٍۭ بِٱلْبَصَرِ﴾</span> على قدر ما يلمح أحدكم ببصره، وقيل: المراد بـ <span class="q">﴿أَمْرُنَآ﴾</span> القيامة كقوله: <span class="q">﴿وَمَا أَمْرُ السَّاعَةِ إِلَّا كَلَمْحِ الْبَصَرِ﴾</span><sup>(٢)</sup>.</p>
+
+<ul class="fn">
+<li>وقد استدل أئمة السنة بهذه الآية الكريمة على إثبات قدر الله السابق لخلقه، وهو علمه بالأشياء قبل كونها. وردوا بهذه الآية وبما شاكلها، وبما ورد في معناها من أحاديث من فرقة القدرية.</li>
+<li>سورة النحل (٧٧).</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="erab">
+<div class="section-heading"><div class="section-number">٨</div><h2 class="section-title">من وجوه الإعراب في السورة الكريمة</h2></div>
+
+<ul class="points">
+<li>قوله تعالى: <span class="q">﴿حِكْمَةٌۢ﴾</span>: بالرفع؛ بدل من <span class="q">﴿مَا﴾</span>، أو على أنها خبر لمبتدأ محذوف، والتقدير: هو حكمة.</li>
+<li>نوع «ما» في قوله تعالى: <span class="q">﴿فَمَا تُغْنِ ٱلنُّذُرُ﴾</span>: نافية.</li>
+<li><span class="q">﴿خُشَّعًا﴾</span> في قوله تعالى: <span class="q">﴿خُشَّعًا أَبْصَٰرُهُمْ﴾</span> حال من الخارجين، و<span class="q">﴿أَبْصَٰرُهُمْ﴾</span> فاعل للصفة المشبهة العاملة عمل الفعل <span class="q">﴿خُشَّعًا﴾</span>، ويجوز أن يكون في <span class="q">﴿خُشَّعًا أَبْصَٰرُهُمْ﴾</span> ضمير «هم» وتقع <span class="q">﴿أَبْصَٰرُهُمْ﴾</span> بدلًا عنه.</li>
+<li>قوله تعالى: <span class="q">﴿جَزَآءًۭ﴾</span>: مفعول له؛ أي: فعلنا ذلك جزاء.</li>
+<li>في قوله تعالى: <span class="q">﴿فَقَالُوٓا۟ أَبَشَرًۭا مِّنَّا وَٰحِدًۭا نَّتَّبِعُهُۥٓ﴾</span> انتصب <span class="q">﴿أَبَشَرًۭا﴾</span> بفعل يفسره <span class="q">﴿نَّتَّبِعُهُۥٓ﴾</span>؛ تقديره: أنتبع بشرًا منا واحدًا.</li>
+<li>قوله تعالى: <span class="q">﴿نِّعْمَةًۭ﴾</span>: مفعول له، أي: إنعامًا.</li>
+<li>قوله تعالى: <span class="q">﴿سَقَرَ﴾</span>: غير منصرف للتأنيث والتعريف، لأنها علم لجهنم من «سقرته النار»؛ إذا لوحته.</li>
+<li>قوله تعالى: <span class="q">﴿إِنَّا كُلَّ شَىْءٍ خَلَقْنَٰهُ بِقَدَرٍۢ﴾</span> إعراب <span class="q">﴿كُلَّ﴾</span> منصوب بفعل مضمر يفسره الظاهر، وتقديره: إنا خلقنا كل شيء خلقناه بقدر، فيكون الخلق عامًّا لكل شيء.</li>
+<li><span class="q">﴿فَعَلُوهُ﴾</span> في قوله تعالى: <span class="q">﴿وَكُلُّ شَىْءٍۢ فَعَلُوهُ فِى ٱلزُّبُرِ﴾</span>: في موضع جر نعت لـ <span class="q">﴿شَيْءٍ﴾</span>، و<span class="q">﴿فِى ٱلزُّبُرِ﴾</span> خبر «لكل».</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="balagha">
+<div class="section-heading"><div class="section-number">٩</div><h2 class="section-title">من الأسرار البلاغية في السورة الكريمة</h2></div>
+
+<ul class="points">
+<li>في قوله تعالى: <span class="q">﴿خُشَّعًا أَبْصَٰرُهُمْ﴾</span>: كناية<sup>(١)</sup> عن الذلة؛ وذلك لأن ذلة الذليل وعزة العزيز إنما تظهران في عيونهما.</li>
+<li>في قوله تعالى: <span class="q">﴿يَخْرُجُونَ مِنَ ٱلْأَجْدَاثِ كَأَنَّهُمْ جَرَادٌۭ مُّنتَشِرٌۭ﴾</span>: تشبيه مرسل<sup>(٢)</sup>؛ حيث شبهم بالجراد المنتشر في الكثرة والتموج والانتشار في الأقطار.</li>
+<li>في قوله تعالى: <span class="q">﴿فَفَتَحْنَآ أَبْوَٰبَ ٱلسَّمَآءِ بِمَآءٍۢ مُّنْهَمِرٍۢ﴾</span>: استعاره تمثيلية<sup>(٣)</sup>، شبه تدفق المطر من السحاب، بانصباب أنهار انفتحت بها أبواب السماء، وانشق أديم الخضراء.</li>
+<li>في قوله تعالى: <span class="q">﴿وَحَمَلْنَٰهُ عَلَىٰ ذَاتِ أَلْوَٰحٍۢ وَدُسُرٍۢ﴾</span>: كناية عن موصوف، وهو السفينة.</li>
+<li>في قوله تعالى: <span class="q">﴿فَكَيْفَ كَانَ عَذَابِى وَنُذُرِ﴾</span>: استفهام تعظيم وتعجب.</li>
+<li>في قوله تعالى: <span class="q">﴿كَأَنَّهُمْ أَعْجَازُ نَخْلٍۢ مُّنقَعِرٍۢ﴾</span>: تشبيه مرسل؛ حيث شُبَّهوا بأعجاز النخل، وهي أصولها بلا فروع؛ لأن الريح كانت تقلع رؤوسهم فتبقي أجسادًا وجثثًا بلا رؤوس، وزاد التشبيه حسنًا أنهم كانوا ذوي عظام طوال.</li>
+<li>في قوله تعالى: <span class="q">﴿فَكَانُوا۟ كَهَشِيمِ ٱلْمُحْتَظِرِ﴾</span>: تشبيه مرسل؛ حيث شبهم بالشجر اليابس الذي يجمع صاحب الحظيرة لماشيته.</li>
+</ul>
+
+<ul class="fn">
+<li>لفظ أُطلق وأريد به لازم معناه، مع جواز إرادة المعنى الأصلي.</li>
+<li>والتشبيه المرسل هو التشبيه الذي ذكرت فيه أداة التشبيه، كما في قوله تعالى: <span class="q">﴿النُّجُومُ كَأَنَّهَا كَوَاكِبُ دُرِّيٌّ﴾</span>.</li>
+<li>الاستعارة التمثيلية: هي اللفظ المركب المستعمل في غير ما وضع له لعلاقة المشابهة مع قرينة مانعة من إرادة المعنى الأصلي.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="qiraat">
+<div class="section-heading"><div class="section-number">١٠</div><h2 class="section-title">من وجوه القراءات في السورة الكريمة</h2></div>
+
+<ul class="points">
+<li>قرأ: <span class="q">﴿نُّكُرٍ﴾</span> بالتخفيف بسكون الكاف، والباقون بضمها.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="fawaid">
+<div class="section-heading"><div class="section-number">١١</div><h2 class="section-title">بعض ما يستفاد من السورة الكريمة</h2></div>
+
+<ul class="points">
+<li>اليقين في إجابة الله عز وجل للإنسان، وأنه قريب مجيب للداعي؛ فوعده حق، وبذلك تكون منّة الله ونعمته وفضله علينا بتهدئة النفس وسكينتها من خلال الاعتقاد بعدله ورحمته؛ فلا نيأس من روح الله.</li>
+<li>كما كانت السفينة وسيلة النجاة للمؤمنين، فإن القرآن والعمل بأوامر الله واجتناب نواهيه هو النجاة لنا في الدنيا والآخرة.</li>
+<li>التكذيب هو الأسلوب المتبع لدى الكفار؛ لذا ينبغي على المسلم الحق ضرورة التسليم بشرع الله والرضا بحكمه.</li>
+<li>يجب على المسلم الاتعاظ بما في الذكر الحكيم والإسراع بالتوبة والرجوع إلى الله.</li>
+<li>فضل القرآن، وضرورة تعهده وتطبيق أوامره، واجتناب نواهيه.</li>
+<li>ضرورة طاعة الله، وأهمية شكر النعم التي وهبها الله عز وجل لنا، ومنَّ علينا بها بفضله وكرمه.</li>
+<li>التذكر والاتعاظ بمرارة العذاب، وأن متع الدنيا وشهواتها زائلة وفانية، وخطورة اتباع الأهواء المخالفة لشرع الله.</li>
+<li>مشيئته نافذة وفوق كل شيء؛ فأمره سبحانه وتعالى بكن فيكون، فلكل شيء نهاية وعاقبة.</li>
+<li>ضرورة مراقبة الله في كل وقت وحين، وعدم غفلة القلب وانشغاله بمتع الدنيا وشهوات الأنفس، التي قد تضله في الحياة وتهلكه في الآخرة.</li>
+</ul>
+
+
+
+<div class="start-hw" id="hw-bar"><button class="hw-btn" id="start-hw-btn">ابدأ الواجب</button></div>
+</section>
+<section hidden class="lesson-section" id="munaqasha">
+<div class="section-heading"><div class="section-number">١٢</div><h2 class="section-title">المناقشة والتدريبات</h2></div>
+
+<div class="subhead">أولًا: أجب عما يأتي:</div>
+<ul class="points">
+<li>ما المراد بقوله: <span class="q">﴿ٱقْتَرَبَتِ ٱلسَّاعَةُ﴾</span>؟ وما معنى <span class="q">﴿وَٱنشَقَّ ٱلْقَمَرُ﴾</span>؟ وما إعراب: <span class="q">﴿حِكْمَةٌۢ﴾</span>؟ وما معنى <span class="q">﴿بَٰلِغَةٌۭ﴾</span>؟</li>
+<li>وما معنى <span class="q">﴿مُّنْهَمِرٍۢ﴾</span>؟ وما المراد بالماء؟ وما معنى <span class="q">﴿نُّكُرٍ﴾</span>؟ ومن المكفور؟ ولماذا جعل مكفورًا؟</li>
+<li>من المراد بآل لوط؟ وما إعراب <span class="q">﴿نِّعْمَةًۭ﴾</span>؟ وما فائدة تكرار قوله تعالى: <span class="q">﴿فَكَيْفَ كَانَ عَذَابِى وَنُذُرِ﴾</span>؟ ومن المراد بالجمع في قوله تعالى: <span class="q">﴿سَيُهْزَمُ ٱلْجَمْعُ وَيُوَلُّونَ ٱلدُّبُرَ﴾</span>؟</li>
+<li>لم عبر بالمس في قوله: <span class="q">﴿ذُوقُوا۟ مَسَّ سَقَرَ﴾</span>؟ وما موقعها؟ ولماذا؟</li>
+<li>وما الحكمة من ذكر هلاك المشركين السابقين؟</li>
+</ul>
+
+<div class="subhead">ثانيًا: أكمل ما يلي:</div>
+<ul class="points">
+<li>قوله تعالى: <span class="q">﴿فَوَلَّى عَنْهُمْ﴾</span> تعليل ذلك: ................</li>
+<li><span class="q">﴿يَوْمَ يَدْعُ ٱلدَّاعِ﴾</span> إعرابها: نصب بـ ................ أو ................</li>
+<li>قوله تعالى: <span class="q">﴿نُّكُرٍ﴾</span> أي: ................ وسبب ذلك: ................ وهو ................</li>
+</ul>
+<li><span class="q">﴿خُشَّعًا أَبْصَٰرُهُمْ﴾</span> ................ ضمير ................ وتقع «أبصارهم» ................، وخشوع الأبصار: ................ لأن ................</li>
+<li>قوله تعالى: <span class="q">﴿وَحَمَلْنَٰهُ عَلَىٰ ذَاتِ أَلْوَٰحٍۢ وَدُسُرٍۢ﴾</span> المقصود بها: ................ وهي من، ونوع الأسلوب: ................ والدسر جمع ................ وهو ................، أصله: ................ لأنه ................</li>
+<li>قوله تعالى: <span class="q">﴿كَأَنَّهُمْ أَعْجَازُ نَخْلٍۢ مُّنقَعِرٍۢ﴾</span> المقصود بها: ................ وسبب أنهم شبهوا بأعجاز النخل: ................ وذكر صفة نخل ................ ولو حملها على ................ كما قال ................</li>
+<li>قوله تعالى: <span class="q">﴿فَكَانُوا۟ كَهَشِيمِ ٱلْمُحْتَظِرِ﴾</span> والهشيم معناه: ................، والمحتظر معناه: ................</li>
+<li>في قوله تعالى: <span class="q">﴿يَخْرُجُونَ مِنَ ٱلْأَجْدَاثِ كَأَنَّهُمْ جَرَادٌۭ مُّنتَشِرٌۭ﴾</span>: تشبيه ................ ؛ حيث شبهم ................</li>
+</ul>
+
+<div class="subhead">ثالثًا: اختر الإجابة الصحيحة مما بين القوسين:</div>
+<ul class="points">
+<li>عدد آيات سورة القمر: ................ (٥٥-٥٦-٤٥).</li>
+<li>وهي السورة ................ في ترتيب المصحف. (٥٥-٥٤-٣٥).</li>
+<li>أما ترتيبها في النزول فكان بعد ................ (سورة الطارق، وقبل سورة «ص» - سورة «ص» وقبل سورة «الطارق»).</li>
+<li>قوله تعالى: <span class="q">﴿فَنَادَوْا۟ صَاحِبَهُمْ﴾</span> وهو: ................ (قدار بن سالف - قدير أحيمر ثمود - قدور بن سالف).</li>
+<li>قوله تعالى: <span class="q">﴿فَهَلْ مِن مُّدَّكِرٍۢ﴾</span> أصله: ................ (مسذكر بالسين والذال - مذتكر بالذال والتاء - مستكر بالسين والتاء).</li>
+<li>قوله تعالى: <span class="q">﴿فِى ٱلزُّبُرِ﴾</span> إعرابه: في موضع ................ (جر نعت «لشيء» - نصب «لشيء» - رفع خبر لـ «كل»).</li>
+<li>قوله تعالى: <span class="q">﴿وَلَقَدْ جَآءَهُم﴾</span> الضمير لـ: ................ (قوم عاد - قوم نوح - أهل مكة).</li>
+<li>قوله تعالى: <span class="q">﴿فِتْنَةًۭ لَّهُمْ﴾</span> إعرابها: ................ (مفعول له - حال - هما معًا).</li>
+<li>في قوله تعالى: <span class="q">﴿فَفَتَحْنَآ أَبْوَٰبَ ٱلسَّمَآءِ بِمَآءٍۢ مُّنْهَمِرٍۢ﴾</span>: ................ (استعارة تمثيلية - استعارة تصريحية - استعارة مَكْنِيَّة).</li>
+</ul>
+
+<div class="subhead">رابعًا: وضح السر البلاغي فيما يلي:</div>
+<ul class="points">
+<li>في قوله تعالى: <span class="q">﴿خُشَّعًا أَبْصَٰرُهُمْ﴾</span>.</li>
+<li>في قوله تعالى: <span class="q">﴿يَخْرُجُونَ مِنَ ٱلْأَجْدَاثِ كَأَنَّهُمْ جَرَادٌۭ مُّنتَشِرٌۭ﴾</span>.</li>
+<li>في قوله تعالى: <span class="q">﴿وَحَمَلْنَٰهُ عَلَىٰ ذَاتِ أَلْوَٰحٍۢ وَدُسُرٍۢ﴾</span>.</li>
+<li>في قوله تعالى: <span class="q">﴿فَكَيْفَ كَانَ عَذَابِى وَنُذُرِ﴾</span>.</li>
+<li>في قوله تعالى: <span class="q">﴿كَأَنَّهُمْ أَعْجَازُ نَخْلٍ خَاوِيَةٍ﴾</span>.</li>
+<li>في قوله تعالى: <span class="q">﴿فَكَانُوا۟ كَهَشِيمِ ٱلْمُحْتَظِرِ﴾</span>.</li>
+</ul>
+
+<div class="subhead">خامسًا: هات من السورة الكريمة ما يدل على المعاني التالية:</div>
+<ul class="points">
+<li>عدم جدوى النذر لمن اتبع هواه.</li>
+<li>فضل الله على هذه الأمة بتيسير حفظ القرآن.</li>
+<li>كل ما في الوجود بقدرته تعالى وإرادته وفق قضائه وقدره.</li>
+<li>كل أعمال المرء في كتاب قد خطه الكرام الكاتبون.</li>
+<li>الإعجاز الغيبي في القرآن الكريم.</li>
+</ul>
+
+<div class="subhead">سادسًا: اذكر بعض الدروس المستفادة من السورة الكريمة.</div>
+<div class="subhead">نشاط (١)</div>
+<ul class="points">
+<li>سورة القمر من أحد محاورها: تقرير عقيدة البعث والجزاء، بمساعدة معلمك وبالرجوع إلى مصحفك هل يمكنك جمع سور أخرى كان من محاورها ذلك.</li>
+</ul>
+
+<div class="subhead">نشاط (٢)</div>
+<ul class="points">
+<li>بالرجوع إلى مكتبتك اجمع لنا معلومات حول معجزة انشقاق القمر، وما السر وراء انشقاقه.</li>
+</ul>
+<script>
+(function(){
+ var bar=document.getElementById('hw-bar'),btn=document.getElementById('start-hw-btn');
+ var ids=["munaqasha"];var secs=ids.map(function(x){return document.getElementById(x);});
+ function open(){for(var i=0;i<secs.length;i++){if(secs[i])secs[i].hidden=false;}if(bar)bar.hidden=true;}
+ if(btn)btn.addEventListener('click',function(){open();if(secs[0])secs[0].scrollIntoView({behavior:'smooth'});});
+ function fromHash(){for(var i=0;i<ids.length;i++){if(location.hash==='#'+ids[i])open();}}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>
+(function(){
+ var bar=document.getElementById('hw-bar'),btn=document.getElementById('start-hw-btn');
+ var ids=["munaqasha"];var secs=ids.map(function(x){return document.getElementById(x);});
+ function open(){for(var i=0;i<secs.length;i++){if(secs[i])secs[i].hidden=false;}if(bar)bar.hidden=true;}
+ if(btn)btn.addEventListener('click',function(){open();if(secs[0])secs[0].scrollIntoView({behavior:'smooth'});});
+ function fromHash(){for(var i=0;i<ids.length;i++){if(location.hash==='#'+ids[i])open();}}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>
+(function(){
+ var bar=document.getElementById('hw-bar'),btn=document.getElementById('start-hw-btn');
+ var ids=["munaqasha"];var secs=ids.map(function(x){return document.getElementById(x);});
+ function open(){for(var i=0;i<secs.length;i++){if(secs[i])secs[i].hidden=false;}if(bar)bar.hidden=true;}
+ if(btn)btn.addEventListener('click',function(){open();if(secs[0])secs[0].scrollIntoView({behavior:'smooth'});});
+ function fromHash(){for(var i=0;i<ids.length;i++){if(location.hash==='#'+ids[i])open();}}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+</section>
+</main>
+</div>
+
+<div class="footer">الصف الثالث الثانوي · التفسير · جزء الذاريات</div>
+
+<script src="theme.js"></script>
+<script src="visitor-tracker.js"></script>
+<script src="site-analytics.js"></script>
+<script>
+window.addEventListener('scroll',function(){
+var h=document.documentElement;
+var p=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+document.getElementById('progressBar').style.width=p+'%';
+});
+(function(){
+var links=document.querySelectorAll('#navList a');
+var secs=[];
+links.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)secs.push([t,a]);});
+function upd(){
+var y=window.scrollY+120,cur=null;
+secs.forEach(function(s){if(s[0].offsetTop<=y)cur=s;});
+links.forEach(function(a){a.classList.remove('active');});
+if(cur)cur[1].classList.add('active');
+}
+window.addEventListener('scroll',upd);upd();
+})();
+</script>
+
+<script>
+/* كروت الموضوعات: كل موضوع يتفتح لوحده */
+(function(){
+  var content=document.querySelector('.content');
+  var nav=document.getElementById('navList');
+  if(!content||!nav) return;
+  var sections=[].slice.call(document.querySelectorAll('.lesson-section'));
+  if(!sections.length) return;
+
+  document.body.classList.add('js-cards');
+
+  var view=document.createElement('div');
+  view.className='topics-view';
+  view.id='topicsView';
+
+  var head=document.createElement('div');
+  head.className='topics-head';
+  var h2=document.createElement('h2'); h2.textContent='موضوعات السورة';
+  var pp=document.createElement('p'); pp.textContent='دوس على أي موضوع يفتحلك شرحه لوحده.';
+  head.appendChild(h2); head.appendChild(pp);
+  view.appendChild(head);
+
+  var grid=document.createElement('div');
+  grid.className='topics-grid';
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  links.forEach(function(a){
+    var id=(a.getAttribute('href')||'').replace('#','');
+    var sec=document.getElementById(id);
+    if(!sec||!sec.classList.contains('lesson-section')) return;
+    var num=sec.querySelector('.section-number');
+    var title=sec.querySelector('.section-title');
+    var card=document.createElement('a');
+    card.className='topic-card';
+    card.href='#'+id;
+    var n=document.createElement('span'); n.className='topic-num';
+    n.textContent=num?num.textContent.trim():'';
+    var t=document.createElement('span'); t.className='topic-name';
+    t.textContent=title?title.textContent.trim():a.textContent.trim();
+    card.appendChild(n); card.appendChild(t);
+    grid.appendChild(card);
+  });
+  view.appendChild(grid);
+  content.insertBefore(view, content.firstChild);
+
+  var back=document.createElement('a');
+  back.className='topic-back';
+  back.href='#';
+  back.textContent='→ كل الموضوعات';
+  content.insertBefore(back, view.nextSibling);
+
+  function route(){
+    var h=(location.hash||'').replace('#','');
+    var target=h?document.getElementById(h):null;
+    var on=!!(target&&target.classList.contains('lesson-section'));
+    document.body.classList.toggle('topic-mode',on);
+    sections.forEach(function(s){s.classList.toggle('active',on&&s===target);});
+    if(on){window.scrollTo(0,0);}
+  }
+  window.addEventListener('hashchange',route);
+  route();
+})();
+</script>
+</body>
+</html>
