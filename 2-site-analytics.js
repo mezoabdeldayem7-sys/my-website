@@ -1,0 +1,234 @@
+/*!
+ * site-analytics.js — عدّاد مشاهدات الصفحات + قياس ظهور ونقر الإعلانات
+ *
+ * بيشتغل على كل صفحات الموقع:
+ *  - يسجّل مشاهدة صفحة واحدة كل مرة تتفتح فيها الصفحة.
+ *  - يسجّل ظهور الإعلان لما يبان فعلاً في الشاشة، والضغط لما الطالب يدوس عليه.
+ *  - كل الأحداث بتتبعت في طلب واحد مجمّع، فمفيش طلبات كتير على الموبايل.
+ *  - أي خطأ أو تعطيل في الشبكة = مفيش أي أثر على الصفحة (بيتجاهل بهدوء).
+ *  - مفيش أي بيانات شخصية: مجرد معرّف عشوائي محفوظ في المتصفح، واسم الصفحة.
+ *
+ * كمان بيحمّل محرك الإعلانات (ads.js) في الصفحات اللي مفيهاش theme.js.
+ */
+(function () {
+  "use strict";
+
+  // علّم الوسم نفسه عشان ads.js ميحقنش نسخة تانية من الملف على نفس الصفحة
+  try {
+    var self = document.currentScript;
+    if (self && !self.hasAttribute("data-site-analytics")) {
+      self.setAttribute("data-site-analytics", "1");
+    }
+  } catch (e) {}
+
+  /* إعلان شاشة البداية (ملف مستقل): لازم يتحمّل حتى لو نسخة تانية من العدّاد
+   * (المدمجة جوه ads.js) سبقت وعلّمت window.SiteAnalytics. */
+  function loadInterstitial() {
+    if (window.SiteInterstitial) return;
+    if (document.querySelector("script[data-site-interstitial]")) return;
+
+    var tag = document.createElement("script");
+    tag.src = "interstitial.js";
+    tag.async = true;
+    tag.setAttribute("data-site-interstitial", "1");
+    tag.onerror = function () {};
+    (document.head || document.documentElement).appendChild(tag);
+  }
+
+  loadInterstitial();
+
+  if (window.SiteAnalytics) return;
+  window.SiteAnalytics = true;
+
+  var CFG = {
+    rpc: "https://zfxxvxoysxfmpyywtwpv.supabase.co/rest/v1/rpc/track_events",
+    key: "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp",
+    flushDelay: 1200,
+    maxBatch: 25,
+    debug: window.SITE_ANALYTICS_DEBUG === true
+  };
+
+  var VISITOR_KEY = "site_visitor_id";
+  var queue = [];
+  var timer = null;
+  var seenImpressions = {};
+  var sentPageview = false;
+
+  /* ---------------- أدوات صغيرة ---------------- */
+
+  function pageKey() {
+    var parts = (location.pathname || "/").split("/");
+    var file = (parts[parts.length - 1] || "index.html").toLowerCase();
+    return file || "index.html";
+  }
+
+  function isAdminPage() {
+    var file = pageKey();
+    return file === "admin.html" || file === "admin.htm";
+  }
+
+  function makeId() {
+    try {
+      if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
+    } catch (e) {}
+    var out = "";
+    try {
+      var bytes = new Uint8Array(16);
+      (window.crypto || window.msCrypto).getRandomValues(bytes);
+      for (var i = 0; i < bytes.length; i += 1) out += ("0" + bytes[i].toString(16)).slice(-2);
+    } catch (e) {
+      out = "";
+    }
+    if (!out) out = String(Date.now()) + Math.random().toString(16).slice(2, 10);
+    return out;
+  }
+
+  // معرّف الزائر: عشوائي، محفوظ في المتصفح، بيتغيّر لو المستخدم مسح بيانات الموقع.
+  // بيتحسب "زائر واحد في اليوم" في قاعدة البيانات (عدّ المتصفحات المختلفة).
+  function visitorId() {
+    try {
+      var value = localStorage.getItem(VISITOR_KEY);
+      if (value && /^[A-Za-z0-9_-]{8,64}$/.test(value)) return value;
+      value = makeId();
+      localStorage.setItem(VISITOR_KEY, value);
+      return value;
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function warn() {
+    if (!CFG.debug) return;
+    try {
+      console.warn.apply(console, ["[analytics]"].concat([].slice.call(arguments)));
+    } catch (e) {}
+  }
+
+  /* ---------------- الطابور والإرسال ---------------- */
+
+  function push(type, adId) {
+    if (isAdminPage()) return;
+    if (!window.fetch) return;
+
+    queue.push({
+      t: type,
+      p: pageKey(),
+      v: visitorId(),
+      a: adId ? String(adId) : null
+    });
+
+    if (queue.length >= CFG.maxBatch) {
+      flush();
+      return;
+    }
+
+    if (timer) return;
+    timer = setTimeout(function () {
+      timer = null;
+      flush();
+    }, CFG.flushDelay);
+  }
+
+  function send(batch) {
+    try {
+      fetch(CFG.rpc, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": CFG.key,
+          "Authorization": "Bearer " + CFG.key
+        },
+        body: JSON.stringify({ p_events: batch }),
+        credentials: "omit",
+        cache: "no-store",
+        keepalive: true
+      }).then(function (response) {
+        if (!response.ok) warn("HTTP " + response.status);
+      }).catch(function (error) {
+        warn("تعذر إرسال الأحداث:", error && error.message);
+      });
+    } catch (e) {
+      warn("تعذر إرسال الأحداث:", e && e.message);
+    }
+  }
+
+  function flush() {
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    if (!queue.length) return;
+
+    var batch = queue.splice(0, CFG.maxBatch);
+    send(batch);
+
+    if (queue.length) {
+      timer = setTimeout(function () {
+        timer = null;
+        flush();
+      }, 400);
+    }
+  }
+
+  /* ---------------- الواجهة ---------------- */
+
+  function pageview() {
+    if (sentPageview) return;
+    sentPageview = true;
+    push("pageview", null);
+  }
+
+  function impression(adId) {
+    if (!adId) return;
+    var key = String(adId);
+    if (seenImpressions[key]) return;
+    seenImpressions[key] = true;
+    push("ad_impression", key);
+  }
+
+  function adClick(adId) {
+    if (!adId) return;
+    push("ad_click", String(adId));
+  }
+
+  window.SiteAnalytics = {
+    version: "1.0.0",
+    pageKey: pageKey,
+    pageview: pageview,
+    impression: impression,
+    click: adClick,
+    flush: flush
+  };
+
+  /* ---------------- تحميل محرك الإعلانات ---------------- */
+
+  function loadAdsEngine() {
+    if (window.SiteAdsEngine) return;
+    if (document.querySelector("script[data-site-ads]")) return;
+
+    var script = document.createElement("script");
+    script.src = "ads.js";
+    script.async = true;
+    script.setAttribute("data-site-ads", "1");
+    script.onerror = function () {};
+    (document.head || document.documentElement).appendChild(script);
+  }
+
+  /* ---------------- التشغيل ---------------- */
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") flush();
+  });
+  window.addEventListener("pagehide", flush);
+
+  function start() {
+    pageview();
+    loadAdsEngine();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+})();
