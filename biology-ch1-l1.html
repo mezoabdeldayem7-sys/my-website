@@ -81,9 +81,11 @@ body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
 body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
 body.light-mode .chapter-card:hover .chapter-link,
 body.light-mode .lesson-nav a:hover{color:#17130a}
-.fig{margin:26px 0;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2)}
-.fig svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
-.fig figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted);text-align:center}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:700px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
 </style>
 </head>
 <body>
@@ -103,28 +105,65 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
         <h2>الدعامة في النبات</h2>
         <p>يلجأ النبات إلى وسائل كثيرة لدعمه منها أن يرسّب بعض المواد في جدر خلايا، لكي تحافظ خلايا النبات الخارجية على أنسجة النبات الداخلية وتحول دون فقد الماء من خلالها، فإن النبات قد يزيد من سمك جدر خلايا البشرة وخاصة الخارجية منها بأن يرسّب عليها مادة الكيوتين غير المنفذة للماء، أو يحيط النبات نفسه بطبقة من خلايا فلينية غير منفذة للماء مرسب فيها مادة السوبرين. وقد يرسّب النبات في جدر خلاياه أو في أجزاء منها مادة السليولوز أو اللجنين ليكسبها صلابة وقوة مثل الخلايا الكولنشيمية وكذلك الخلايا الإسكلرنشيمية، كما أن موقع هذه الخلايا وأماكن تواجدها وانتشارها يدعم النبات.</p>
         <figure class="fig">
-          <svg viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="قطاع عرضي في ساق نبات">
-            <rect width="520" height="320" fill="none"/>
-            <circle cx="170" cy="160" r="120" fill="#e9d9b8" stroke="#8a6d3b" stroke-width="3"/>
-            <circle cx="170" cy="160" r="112" fill="none" stroke="#b98b2e" stroke-width="8" stroke-dasharray="7 6"/>
-            <circle cx="170" cy="160" r="88" fill="#f0e6cf" stroke="#c9a227" stroke-width="6"/>
-            <circle cx="170" cy="160" r="60" fill="#f7f1e3" stroke="#8a6d3b" stroke-width="4"/>
-            <circle cx="170" cy="160" r="26" fill="#fffdf7" stroke="#8a6d3b" stroke-width="3"/>
-            <text x="170" y="166" font-family="Arial" font-size="13" fill="#6b4f1d" text-anchor="middle">نخاع</text>
-            <line x1="170" y1="52" x2="330" y2="52" stroke="#8a6d3b" stroke-width="2"/>
-            <text x="336" y="48" font-family="Arial" font-size="13" fill="#3f3a2e">بشرة مخلظة بالكيوتين</text>
-            <text x="336" y="66" font-family="Arial" font-size="12" fill="#7a6a4a">(طبقة غير منفذة للماء)</text>
-            <line x1="170" y1="86" x2="330" y2="100" stroke="#8a6d3b" stroke-width="2"/>
-            <text x="336" y="104" font-family="Arial" font-size="13" fill="#3f3a2e">نسيج كولنشيمي</text>
-            <text x="336" y="122" font-family="Arial" font-size="12" fill="#7a6a4a">(سليلوز)</text>
-            <line x1="170" y1="130" x2="330" y2="150" stroke="#8a6d3b" stroke-width="2"/>
-            <text x="336" y="154" font-family="Arial" font-size="13" fill="#3f3a2e">نسيج إسكلرنشيمي</text>
-            <text x="336" y="172" font-family="Arial" font-size="12" fill="#7a6a4a">(لجنين)</text>
-            <line x1="170" y1="196" x2="330" y2="214" stroke="#8a6d3b" stroke-width="2"/>
-            <text x="336" y="218" font-family="Arial" font-size="13" fill="#3f3a2e">نسيج الخشب</text>
-            <text x="336" y="236" font-family="Arial" font-size="12" fill="#7a6a4a">(لجنين)</text>
-          </svg>
-          <figcaption>قطاع عرضي في ساق نبات حديث ذو فلقتين: كل طبقة تستمد دعامتها من المادة المرسبة في جدارها.</figcaption>
+<svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="قطاع عرضي في ساق نبات حديث ذو فلقتين">
+<style>text{font-family:"Segoe UI",Arial,Tahoma,sans-serif;fill:var(--fig-ink)}.lbl{font-size:15px;font-weight:700}.sub{font-size:13px;fill:var(--fig-mut)}.num{font-size:15px;font-weight:700}</style>
+<rect x="0" y="0" width="760" height="470" rx="18" fill="var(--fig-panel)"/>
+<circle cx="250" cy="250" r="150" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-width="2"/>
+<circle cx="250" cy="250" r="126" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-width="2"/>
+<circle cx="250" cy="250" r="100" fill="#8b5cf6" fill-opacity="0.16" stroke="#8b5cf6" stroke-width="2"/>
+<circle cx="250" cy="250" r="68" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="2"/>
+<circle cx="250" cy="250" r="30" fill="#f59e0b" fill-opacity="0.10" stroke="#f59e0b" stroke-width="2"/>
+<line x1="400.0" y1="250.0" x2="388.0" y2="250.0" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="394.9" y1="288.8" x2="383.3" y2="285.7" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="379.9" y1="325.0" x2="369.5" y2="319.0" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="356.1" y1="356.1" x2="347.6" y2="347.6" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="325.0" y1="379.9" x2="319.0" y2="369.5" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="288.8" y1="394.9" x2="285.7" y2="383.3" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="250.0" y1="400.0" x2="250.0" y2="388.0" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="211.2" y1="394.9" x2="214.3" y2="383.3" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="175.0" y1="379.9" x2="181.0" y2="369.5" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="143.9" y1="356.1" x2="152.4" y2="347.6" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="120.1" y1="325.0" x2="130.5" y2="319.0" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="105.1" y1="288.8" x2="116.7" y2="285.7" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="100.0" y1="250.0" x2="112.0" y2="250.0" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="105.1" y1="211.2" x2="116.7" y2="214.3" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="120.1" y1="175.0" x2="130.5" y2="181.0" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="143.9" y1="143.9" x2="152.4" y2="152.4" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="175.0" y1="120.1" x2="181.0" y2="130.5" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="211.2" y1="105.1" x2="214.3" y2="116.7" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="250.0" y1="100.0" x2="250.0" y2="112.0" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="288.8" y1="105.1" x2="285.7" y2="116.7" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="325.0" y1="120.1" x2="319.0" y2="130.5" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="356.1" y1="143.9" x2="347.6" y2="152.4" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="379.9" y1="175.0" x2="369.5" y2="181.0" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<line x1="394.9" y1="211.2" x2="383.3" y2="214.3" stroke="#f59e0b" stroke-width="1.5" stroke-opacity=".55"/>
+<circle cx="355.0" cy="145.0" r="3.5" fill="#f59e0b"/>
+<path d="M355.0 145.0 L500 58.0 L516 58.0" fill="none" stroke="var(--fig-edge)" stroke-width="1.4" stroke-opacity=".6"/>
+<circle cx="528" cy="56" r="6" fill="#f59e0b" fill-opacity=".85"/>
+<text class="lbl" x="542" y="60">بشرة</text>
+<text class="sub" x="542" y="80">كيوتين غير منفذ للماء</text>
+<circle cx="338.2" cy="161.8" r="3.5" fill="#10b981"/>
+<path d="M338.2 161.8 L500 142.0 L516 142.0" fill="none" stroke="var(--fig-edge)" stroke-width="1.4" stroke-opacity=".6"/>
+<circle cx="528" cy="140" r="6" fill="#10b981" fill-opacity=".85"/>
+<text class="lbl" x="542" y="144">نسيج كولنشيمي</text>
+<text class="sub" x="542" y="164">سليلوز في الجدار</text>
+<circle cx="320.0" cy="180.0" r="3.5" fill="#8b5cf6"/>
+<path d="M320.0 180.0 L500 218.0 L516 218.0" fill="none" stroke="var(--fig-edge)" stroke-width="1.4" stroke-opacity=".6"/>
+<circle cx="528" cy="216" r="6" fill="#8b5cf6" fill-opacity=".85"/>
+<text class="lbl" x="542" y="220">نسيج إسكلرنشيمي</text>
+<text class="sub" x="542" y="240">لجنين في الجدار</text>
+<circle cx="297.6" cy="297.6" r="3.5" fill="#3b82f6"/>
+<path d="M297.6 297.6 L500 296.0 L516 296.0" fill="none" stroke="var(--fig-edge)" stroke-width="1.4" stroke-opacity=".6"/>
+<circle cx="528" cy="294" r="6" fill="#3b82f6" fill-opacity=".85"/>
+<text class="lbl" x="542" y="298">نسيج الخشب</text>
+<text class="sub" x="542" y="318">لجنين في الجدار</text>
+<circle cx="271.0" cy="271.0" r="3.5" fill="#f59e0b"/>
+<path d="M271.0 271.0 L500 374.0 L516 374.0" fill="none" stroke="var(--fig-edge)" stroke-width="1.4" stroke-opacity=".6"/>
+<circle cx="528" cy="372" r="6" fill="#f59e0b" fill-opacity=".85"/>
+<text class="lbl" x="542" y="376">نخاع</text>
+<text class="sub" x="542" y="396">أنسجة داخلية لينة</text>
+</svg>
+<figcaption>قطاع عرضي في ساق نبات حديث ذو فلقتين: ترتيب الأنسجة من الخارج إلى الداخل، والمادة الدعامية المرسبة في جدار كل نسيج.</figcaption>
         </figure>
       </section>
     <div class="lesson-nav">
