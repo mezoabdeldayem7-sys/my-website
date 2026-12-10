@@ -4505,6 +4505,27 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
   "○ مفتوح": "○ Open"
 });
 
+/* جزء ٢٦: المصحف */
+window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
+  "🚀 موقعي": "🚀 My Site",
+  "📖 المصحف الشريف": "📖 The Noble Mushaf",
+  "القرآن": "The Holy",
+  "الكريم": "Quran",
+  "فهرس سور القرآن الكريم الـ١١٤ بالرسم العثماني. اختار السورة واقراها متصلة، ولما توصل لآخرها تكمّل للي بعدها زي ما بتقلب ورق المصحف.": "An index of the 114 surahs of the Quran in the Uthmani script. Pick a surah and read it continuously; when you reach its end you carry on to the next one, the way you turn the pages of a printed mushaf.",
+  "١١٤ سورة": "114 surahs",
+  "٦٢٣٦ آية": "6,236 verses",
+  "الرسم العثماني": "Uthmani script",
+  "مفيش سورة بالاسم ده.": "No surah with that name.",
+  "الصف الثالث الثانوي · القرآن الكريم · المصحف الشريف": "Third-year secondary · The Holy Quran · The Noble Mushaf",
+  "استكمال القراءة": "Resume reading",
+  "الفهرس": "Index",
+  "السابقة": "Previous",
+  "التالية": "Next",
+  "السورة السابقة": "Previous surah",
+  "السورة التالية": "Next surah",
+  "دوّر على سورة بالاسم أو بالرقم…": "Search for a surah by name or number…"
+});
+
 // تبديل لغة الموقع: عربي / إنجليزي
 // نفس أسلوب theme.js: اللغة بتتحفظ على جهاز الطالب
 // أي نص مش موجود في القاموس بيفضل عربي، مش بيفضى
