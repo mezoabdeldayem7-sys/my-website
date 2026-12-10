@@ -1,0 +1,70 @@
+/* ============================================================
+   Print-only watermark for every page on the site.
+   It shows when the page is printed or saved as a PDF from the
+   print dialog, and never on screen: everything lives inside
+   @media print.
+
+   How it works: the watermark is a fixed pseudo-element, so Chrome
+   repeats it on every printed page, and z-index:-1 keeps it behind
+   the text. Nothing here changes the layout: it takes no space, so
+   it cannot push content or add a blank page.
+   ============================================================ */
+@media print {
+  html::after {
+    content: "موقعي" "\A" "mezoabdeldayem7-sys.github.io" "\A" "/my-website";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    transform-origin: center center;
+    margin: 0;
+    padding: 0;
+    white-space: pre;
+    direction: rtl;
+    text-align: center;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 15pt;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: .5px;
+    color: #808080;
+    opacity: .17;
+    z-index: -1;
+    pointer-events: none;
+    border: 0;
+    background: none;
+    width: auto;
+    height: auto;
+  }
+
+  /* Let the watermark show through the page instead of being covered
+     by the big white panels. White on white, so nothing changes on
+     paper, but the watermark stays visible. */
+  html body,
+  html body .body-sec,
+  html body .intro,
+  html body .lesson-section,
+  html body .lesson-panel,
+  html body .lesson-hero,
+  html body .credits,
+  html body .fig,
+  html body .book-fig,
+  html body .note,
+  html body .sum-list li,
+  html body .points li,
+  html body .example,
+  html body .solution,
+  html body .callout,
+  html body .formula,
+  html body .table-wrap {
+    background: transparent !important;
+  }
+
+  /* Pictures print behind the watermark so it still reads on a page
+     that is mostly a figure. Every piece of text, captions included,
+     still prints on top of the watermark. */
+  img {
+    position: relative;
+    z-index: -2;
+  }
+}
