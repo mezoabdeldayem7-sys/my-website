@@ -87,6 +87,42 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 .fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
 .fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
 .fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+.book-fig{margin:18px 0 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+.book-table caption{caption-side:top;text-align:start;font-size:13.5px;color:var(--muted);padding:0 0 8px}
+.book-table ul{padding-inline-start:18px;margin:0}
+.book-table li{margin:0 0 4px}
+@media(max-width:560px){
+  /* جدول المقارنة يتحول إلى بلوكات مرصوصة على الموبايل */
+  .book-table.compare{display:block;border:0;margin:12px 0}
+  .book-table.compare caption{display:block;font-size:13px;line-height:1.7;padding:0 2px 10px}
+  .book-table.compare thead{display:none}
+  .book-table.compare tbody{display:block}
+  .book-table.compare tr{display:block;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px 14px;margin-bottom:12px}
+  .book-table.compare td{display:block;border:0;padding:0;font-size:15px;line-height:1.75}
+  .book-table.compare td.row-label{color:var(--gold);font-weight:800;font-size:16px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
+  .book-table.compare td[data-col]:not(.row-label){margin-top:10px}
+  .book-table.compare td[data-col]:not(.row-label)::before{content:attr(data-col);display:block;color:var(--gold);font-weight:700;font-size:12.5px;margin-bottom:4px}
+  .book-table.compare ul{padding-inline-start:18px}
+  /* بقية الجداول تلف لو احتاجت */
+  .book-table:not(.compare){display:block;overflow-x:auto;font-size:13.5px}
+}
+
+.gap{border:1px dashed rgba(231,189,69,.55);background:rgba(231,189,69,.05);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px;color:var(--text)}
+.gap b{color:var(--gold)}
+.sub-h{margin:16px 0 8px;font-size:16.5px;color:var(--gold-2)}
+.qbox{border:1px solid var(--border);border-radius:14px;background:rgba(231,189,69,.06);padding:12px 14px;margin:12px 0}
+.qbox>b{display:block;color:var(--gold);margin-bottom:6px}
+.qbox ul{margin:6px 0 0}
+.book-table th,.book-table td{vertical-align:top}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 </head>
@@ -101,15 +137,93 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
     <span class="eyebrow">الفصل الثالث: التكاثر في الكائنات الحية · الدرس الثالث</span>
     <h1>صور التكاثر الجنسي</h1>
   </section>
-  <section class="section">
-    <section class="body-sec">
-      <h2>صور التكاثر الجنسي</h2>
-      <p class="note">الدرس جاهز، والمحتوى هيتضاف من صور الكتاب.</p>
-    </section>
-    <div class="lesson-nav">
+  <section class="section lesson-ar" id="sharh" data-lesson-lang="ar">
+<section class="body-sec"><h2>أولا: الاقتران <span dir="ltr" style="unicode-bidi:isolate">Conjugation</span></h2><ul><li>تكاثر جنسي بدون أمشاج تكاثر به معظم الكائنات البدائية كالأوليات (البراميسيوم) والطحالب (الإسبيروجيرا) وبعض الفطريات (كفطر عفن الخبز)</li><li>يعرف طحلب الإسبيروجيرا بـ«الريم الأخضر» الذي ينتشر في المياه الراكدة حيث تطفو خيوطه التي يتكون كل منها من صف واحد من الخلايا.</li><li>في الظروف المناسبة يتم التكاثر جنسيا بواسطة الانقسام الميتوزي.</li><li>في الظروف غير المناسبة (تعرضها للجفاف - تغير درجة قلوية المياه - تغير درجة الحرارة) تلجأ إلى التكاثر الجنسي عن طريق الاقتران. وله نوعان: الاقتران السلمي والاقتران الجانبي.</li></ul><h3 class="sub-h">الاقتران في طحلب الإسبيروجيرا</h3><h3 class="sub-h">1 الاقتران الجانبي <span dir="ltr" style="unicode-bidi:isolate">Lateral Conjugation</span></h3><ul><li>الاقتران الأسهل.</li><li>أقل تنوعا للمعلومات الوراثية</li><li>يحدث في حالة وجود خيط طولي واحد</li><li>يحدث بين الخلايا المتجاورة في نفس الخيط الطولي، وتنتقل مكونات أحد الخليتين إلى الخلية المجاورة لها عن طريق فتحة في الجدار الفاصل بينهما.</li></ul><figure class="fig">
+        <svg viewBox="0 0 720 220" role="img" aria-label="مراحل الاقتران الجانبي">
+<defs><marker id="ar1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--fig-edge)"/></marker></defs>
+        <rect x="60" y="40" width="60" height="44" rx="7" style="fill:#7fb7c9;stroke:var(--fig-edge);stroke-width:2.5"/>
+        <rect x="60" y="92" width="60" height="44" rx="7" style="fill:#7fb7c9;stroke:var(--fig-edge);stroke-width:2.5"/>
+        <circle cx="90" cy="62" r="7" style="fill:#2b6f86"/>
+        <circle cx="90" cy="114" r="7" style="fill:#2b6f86"/>
+        <text x="90" y="26" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">خيطان متجاوران (ن)</text>
+        <rect x="260" y="40" width="60" height="44" rx="7" style="fill:#7fb7c9;stroke:var(--fig-edge);stroke-width:2.5"/>
+        <rect x="260" y="92" width="60" height="44" rx="7" style="fill:#7fb7c9;stroke:var(--fig-edge);stroke-width:2.5"/>
+        <circle cx="290" cy="62" r="7" style="fill:#2b6f86"/>
+        <circle cx="290" cy="114" r="6" style="fill:#2b6f86"/>
+        <rect x="318" y="84" width="18" height="12" rx="4" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/>
+        <text x="290" y="26" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">انتقال مكونات خلية إلى المجاورة</text>
+        <rect x="470" y="40" width="60" height="44" rx="7" style="fill:#7fb7c9;stroke:var(--fig-edge);stroke-width:2.5"/>
+        <rect x="470" y="92" width="60" height="44" rx="7" style="fill:#7fb7c9;stroke:var(--fig-edge);stroke-width:2.5"/>
+        <circle cx="500" cy="114" r="9" style="fill:#2b6f86"/>
+        <text x="500" y="26" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">تكوين لاقحة (الزوجة) 2ن</text>
+        <path d="M132,88 L250,88" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar1)"/>
+        <path d="M340,88 L458,88" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar1)"/>
+        <text x="360" y="176" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">الانقسام الميتوزي ثم إنبات خيط جديد (ن) من اللاقحة الجرثومية</text>
+        </svg>
+        <figcaption>شكل توضيحي: مراحل الاقتران الجانبي في طحلب الإسبيروجيرا.</figcaption>
+      </figure><h3 class="sub-h">2 الاقتران السلمي <span dir="ltr" style="unicode-bidi:isolate">Scalariform Conjugation</span></h3><ul><li>خلايا خيط الطحلب «ن» وبعد الاقتران تتكون اللاقحة «2ن» لذا تنقسم اللاقحة ميتوزيا قبل الإنبات ليعود العدد الفردي للصبغيات «ن» (يحدث أقسام ميوزي ثم ميتوزي بعد الإخصاب على عكس العادة).</li><li>الاقتران الأصعب والأفضل والأكثر تنوعا في الصفات الوراثية</li></ul><figure class="fig">
+        <svg viewBox="0 0 720 200" role="img" aria-label="خطوات الاقتران السلمي">
+<defs><marker id="ar2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--fig-edge)"/></marker></defs>
+        <rect x="20" y="34" width="190" height="46" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="115.0" y="61.32" text-anchor="middle" style="fill:var(--fig-ink)" font-size="12">بروزات متقابلة بين خيطين</text>
+        <rect x="20" y="130" width="190" height="46" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="115.0" y="157.32" text-anchor="middle" style="fill:var(--fig-ink)" font-size="12">قناة تزاوجية تنتقل خلالها النواة</text>
+        <rect x="250" y="34" width="190" height="46" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="345.0" y="61.32" text-anchor="middle" style="fill:var(--fig-ink)" font-size="12">نواة زوجية (2ن) داخل اللاقحة</text>
+        <rect x="250" y="130" width="190" height="46" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="345.0" y="157.32" text-anchor="middle" style="fill:var(--fig-ink)" font-size="12">لاقحة بجدار سميك تظل ساكنة</text>
+        <rect x="480" y="34" width="210" height="46" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="585.0" y="61.32" text-anchor="middle" style="fill:var(--fig-ink)" font-size="12">انقسام ميتوزي: أربع نوات، تبقى واحدة</text>
+        <rect x="480" y="130" width="210" height="46" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="585.0" y="157.32" text-anchor="middle" style="fill:var(--fig-ink)" font-size="12">إنبات خيط طولي جديد (ن)</text>
+        <path d="M215,57 L244,57" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar2)"/>
+        <path d="M345,84 L345,124" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar2)"/>
+        <path d="M444,57 L474,57" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar2)"/>
+        <path d="M585,84 L585,124" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar2)"/>
+        <path d="M476,153 L246,153" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar2)"/>
+        <path d="M246,153 L216,153" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar2)"/>
+        </svg>
+        <figcaption>شكل توضيحي: خطوات الاقتران السلمي في طحلب الإسبيروجيرا.</figcaption>
+      </figure><h3 class="sub-h">مسائل التكاثر بالاقتران</h3><p>عند جفاف بركة يعيش بها خيطان من طحلب الإسبيروجيرا أحدهما به 30 خلية والآخر به 20 خلية</p><table class="book-table compare"><caption>مسائل التكاثر بالاقتران</caption><thead><tr><th>السؤال</th><th>الحل</th></tr></thead><tbody><tr><th scope="row">ما عدد الزيجوسبورات الناتجة؟</th><td data-col="الحل">عدد الزيجوسبورات الناتجة = مجموع خلايا الخيطين ÷ 2 = 50 ÷ 2 = 25 زيجوسبور.</td></tr><tr><th scope="row">ما عدد الخيوط الطحلبية الناتجة من الإنبات؟</th><td data-col="الحل">عدد الخيوط الطحلبية الناتجة من الإنبات = عدد الزيجوسبورات الناتجة = 25 خيط.</td></tr><tr><th scope="row">ما عدد الخيوط الطحلبية الناتجة من الاقتران السلمي؟</th><td data-col="الحل">عدد الخيوط الطحلبية الناتجة من الاقتران السلمي = عدد خلايا الخيط الأصغر = 20 خيط أو = (20 خلية من الخيط الأول + 20 خلية من الخيط الثاني) ÷ 2 = 20 خيط</td></tr><tr><th scope="row">ما عدد الخيوط الطحلبية الناتجة من الاقتران الجانبي؟</th><td data-col="الحل">عدد الخيوط الطحلبية الناتجة من الاقتران الجانبي = (عدد خلايا الخيط الطويل - عدد خلايا الخيط القصير) ÷ 2 = <span dir="ltr" style="unicode-bidi:isolate">(30 - 20) ÷ 2 = 5</span> خيوط</td></tr><tr><th scope="row">ما نوع الانقسامات التي تحدث بعد تحسن الظروف المحيطة؟</th><td data-col="الحل">انقسام ميوزي لنواة الزيجوسبور يليه انقسام ميتوزي (لا يحدث إلا عند تحسن الظروف المحيطة)</td></tr></tbody></table><h3 class="sub-h">أسئلة</h3><ul><li>الانقسام الميوزي قد يسبق أو يلي التكاثر الجنسي؟</li><li>يختلف توحيد الانقسام الميوزي حسب نوع التكاثر الجنسي.</li><li>ما مدى صحة العبارة التالية: «تتكاثر جميع الفطريات بالتكافؤ اللاجنسي فقط؟»</li></ul></section><section class="body-sec"><h2>ثانيا: التكاثر بالأمشاج الجنسية <span dir="ltr" style="unicode-bidi:isolate">Syngamy</span></h2><ul><li>تتكاثر الأحياء النباتية والحيوانية المتقدمة بالأمشاج الجنسية الذكرية والأنثوية الناتجة عن الانقسام ميوزي يتم في المناسل (الأعضاء الجنسية)</li></ul><h3 class="sub-h">أنواع الأمشاج الجنسية</h3><table class="book-table compare"><caption>أنواع الأمشاج الجنسية</caption><thead><tr><th>البند</th><th>المشيج المذكر</th><th>المشيج المؤنث</th></tr></thead><tbody><tr><th scope="row">عضو الإنتاج</th><td data-col="المشيج المذكر">تتنجه المناسل المذكرة (الخصية - المثانة)</td><td data-col="المشيج المؤنث">تتنجه المناسل المؤنثة (المبيض)</td></tr><tr><th scope="row">العدد</th><td data-col="المشيج المذكر">تنتج بأعداد كبيرة حيث تنتج من كل خلية أولية أربعة أمشاج ذكرية وذلك لاحتمال فقد بعضها خلال رحلتها إلى المشيج الأنثوي</td><td data-col="المشيج المؤنث">تنتج بأعداد قليلة حيث تنتج من كل خلية أولية مشيج مؤنث واحد</td></tr><tr><th scope="row">الوصف</th><td data-col="المشيج المذكر">الجسم مستدق قليل السيتوبلازم حيث يفقد معظم السيتوبلازم أثناء تكوينه</td><td data-col="المشيج المؤنث">الجسم مستدير</td></tr><tr><th scope="row">اختزان الغذاء</th><td data-col="المشيج المذكر">لا يختزن غذاء</td><td data-col="المشيج المؤنث">يختزن غذاء (غنى غالبا بالغذاء)</td></tr><tr><th scope="row">الحجم</th><td data-col="المشيج المذكر">أقل حجما</td><td data-col="المشيج المؤنث">أكبر حجما</td></tr><tr><th scope="row">الحركة</th><td data-col="المشيج المذكر">له القدرة على الحركة حيث يتزود الجسم بسرعة أو ذيل (بالنسبة للحيوان أو الإنسان) حتى يستطيع الوصول للمشيج المؤنث</td><td data-col="المشيج المؤنث">يبقى ساكنا عادة في جسم الأنثى حتى يتم الإخصاب (في حالات التلقيح الداخلي)</td></tr><tr><th scope="row">الوظيفة</th><td data-col="المشيج المذكر">نقل المادة الوراثية إلى المشيج المؤنث في عملية الإخصاب</td><td data-col="المشيج المؤنث">استقبال المادة الوراثية من المشيج المذكر</td></tr></tbody></table><h3 class="sub-h">1 تعريف التلقيح</h3><ul><li>هو انتقال المشيج الذكرى إلى مكان المشيج المؤنث وهو نوعان: داخلي وخارجي.</li><li><strong>التلقيح الخارجي:</strong> يتم في معظم الحيوانات المائية كالأسماك العظمية والضفادع حيث يبقى كل من الذكر والأنثى بأمشاجهما في الماء لكي يتم الإخصاب وتكوين الجنين في الماء.</li><li><strong>التلقيح الداخلي:</strong> يتم في الحيوانات البرية مثل الزواحف والطيور والثدييات يتعين على الذكر إدخال الحيوانات المنوية داخل جسم الأنثى لتصل إلى البويضات لكي يتم الإخصاب.</li></ul><h3 class="sub-h">2 تعريف الإخصاب</h3><ul><li>هو اندماج نواة المشيج المذكر «ن» بنواة المشيج المؤنث «ن» لتكوين اللاقحة «2ن» التي تنقسم ميتوزيا لتكوين الجنين.</li></ul></section><section class="body-sec"><h2>ثالثا: ظاهرة تعاقب الأجيال</h2><ul><li>هناك بعض الأنواع النباتية والحيوانية لها القدرة على التكاثر بالطريقتين اللاجنسية والجنسية حيث يتعاقب في دورة حياتها جيل يتكاثر جنسيا مع جيل أو أكثر يتكاثر لا جنسيا فيعطي ميزاتهما معا.</li><li><strong>التكاثر اللاجنسي:</strong> يحقق سرعة التكاثر ووفرة النسل.</li><li><strong>التكاثر الجنسي:</strong> يحقق التنوع الوراثي بما يمكنه من الانتشار ومقاومة تقلبات البيئة.</li><li><strong>ظاهرة تعاقب الأجيال:</strong> ظاهرة تعاقب جيلين أو أكثر في دورة حياة الكائن الحي جيل يتكاثر جنسيا أو جيل أو أكثر يتكاثر لا جنسيا.</li></ul><h3 class="sub-h">1 دورة حياة بلازموديوم الملاريا</h3><ul><li>البلازموديوم من الأوليات الجرثومية (ينتمي إلى طائفة الجرثوميات) ليس له أي وسيلة للحركة ويتحرك بصورة انزلاقية مع سوائل جسم الكائن الحي) التي تتطفل على الإنسان (عائل وسيط يتم فيه التكاثر اللاجنسي) وبعوضة الأنوفيلين (عائل أساسي يتم فيه التكاثر الجنسي).</li></ul><h3 class="sub-h">أ. دورة التكاثر الجنسي في الإنسان (الطور اللاجنسي)</h3><ul><li>عندما تلذغ أنثى بعوضة الأنوفيلين المصابة بطفيل البلازموديوم شخصا سليما لتتغذى على دمه فإنها تلقب مع لعابها في دمه كميات كبيرة من أطوار مفردة الشكل دقيقة الحجم تعرف بـ«السبوروزويتات» (ن) <span dir="ltr" style="unicode-bidi:isolate">Sporozoites</span>.</li><li>بعد أن تدخل الأسبروزويتات «ن» إلى جسم الإنسان فإنها تدور ما يقرب من ساعة في الدم ثم تتجه إلى الكبد حيث تدخل الخلايا الكبدية وتبقى داخلها فترة حضانة تقوم خلالها بدورتين من التكاثر اللاجنسي، فتتمو في الحجم وتنقسم نواتها بواسطة ما يعرف بالتكاثر اللاجنسي بالانقطاع، فتحتول الأسبروزويتات إلى أعداد كبيرة من أطوار دقيقة الحجم تسمى الميروزويتات.</li><li>بعد أن تنطلق الميروزويتات «ن» إلى مجرى الدم فإنها تخترق جدران كريات الدم الحمراء للمريض وتدخلها لتنقسم وتتحول فيها متحولة إلى أطوار كروية الشكل تعرف بالبلازموديوم.</li><li>ثم لا تلبث أن تنفجر كريات الدم الحمراء مطلقة أعدادا هائلة من هذه الأطوار التي لا تلبث أن تعيد مهاجمة كريات الدم الحمراء لتقضى فيها عدة دورات لا جنسية بالانقطاع لإنتاج أعداد هائلة من الميروزويتات التي تتحرر كل يومين نتيجة تحطم كريات الدم الحمراء المصابة، ويصاحب ذلك ظهور أعراض حمى الملاريا مثل الرعشة وارتفاع درجة الحرارة والعرق والغثيان وغيرها.</li><li>تتحول بعض الميروزويتات «ن» إلى أطوار مشيجية مذكرة ومؤنثة «ن» داخل كريات الدم الحمراء وتنتقل مع دم المصاب إلى البعوضة عند لدغها للإنسان المصاب.</li></ul><h3 class="sub-h">ب. دورة التكاثر الجنسي في البعوضة</h3><ul><li>بعد أن تلذغ أنثى بعوضة الأنوفيلين إنسانا سليما وتمتص دمه تصل أطوار البلازموديوم المختلفة إلى القناة الهضمية للبعوضة فتهضم جميعها عدا الخلايا المشيجية «ن».</li><li>وفي معدة البعوضة تنقسم نواة الخلية المشيجية المذكرة لتنتج مئات متتالية مكونة أمشاجا ذكرية، أما الخلية المشيجية المؤنثة فتتحول إلى مشيج مؤنث واحد.</li><li>تتم الدورة التزاوجية بالاندماج مشيج ذكرى (ن) مع مشيج أنثوي (ن) لينتج الزيجوت (2ن) <span dir="ltr" style="unicode-bidi:isolate">Zygote</span> الذي يتحول إلى طور حركي أو ريجوت متحرك (2ن) <span dir="ltr" style="unicode-bidi:isolate">Ookinate</span>.</li><li>يخترق الطور الحركي جدار معدة البعوضة وينقسم ميتوزيا وينمو مكونا كيس البيض (ن) <span dir="ltr" style="unicode-bidi:isolate">oocyst</span> وينقسم نواة كيس البيض ميتوزيا بصورة متكررة فيما يعرف التكاثر اللاجنسي بالانقطاع وينتج عن ذلك تكوين السبوروزويتات (ن)، ثم ينفجر كيس البيض لتتحرر السبوروزويتات التي تتجه إلى الغدد اللعابية للبعوضة استعدادا لإصابة إنسان سليم.</li></ul><figure class="fig">
+        <svg viewBox="0 0 720 330" role="img" aria-label="دورة حياة بلازموديوم الملاريا">
+<defs><marker id="ar3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--fig-edge)"/></marker></defs>
+        <rect x="14" y="24" width="336" height="290" rx="14" style="fill:none;stroke:var(--fig-edge);stroke-width:2;stroke-dasharray:8 6"/>
+        <rect x="370" y="24" width="336" height="290" rx="14" style="fill:none;stroke:var(--fig-edge);stroke-width:2;stroke-dasharray:8 6"/>
+        <text x="182" y="18" text-anchor="middle" style="fill:var(--fig-ink)" font-size="14">١ في الإنسان (عائل)</text>
+        <text x="538" y="18" text-anchor="middle" style="fill:var(--fig-ink)" font-size="14">٢ أنثى الأنوفيلين (وسيط)</text>
+        <rect x="40" y="44" width="284" height="40" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="182.0" y="68.68" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">سبوروزويتات (ن) تدخل الدم مع اللعاب</text>
+        <rect x="40" y="104" width="284" height="40" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="182.0" y="128.68" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">داخل خلايا الكبد: تكاثر لاجنسي بالانقطاع</text>
+        <rect x="40" y="164" width="284" height="40" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="182.0" y="188.68" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">ميروزويتات (ن) تهاجم كريات الدم الحمراء</text>
+        <rect x="40" y="224" width="284" height="40" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="182.0" y="248.68" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">أطوار مشيجية مذكرة ومؤنثة (ن)</text>
+        <path d="M182,86 L182,100" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar3)"/>
+        <path d="M182,146 L182,160" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar3)"/>
+        <path d="M182,206 L182,220" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar3)"/>
+        <rect x="396" y="44" width="284" height="40" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="538.0" y="68.68" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">امتصاص الدم: هضم كل الأطوار عدا المشيجية</text>
+        <rect x="396" y="104" width="284" height="40" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="538.0" y="128.68" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">إخصاب: زيجوت (2ن) ← طور حركي (2ن)</text>
+        <rect x="396" y="164" width="284" height="40" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="538.0" y="188.68" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">كيس البيض: تكاثر لاجنسي بالانقطاع</text>
+        <rect x="396" y="224" width="284" height="40" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="538.0" y="248.68" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">سبوروزويتات (ن) إلى الغدد اللعابية</text>
+        <path d="M538,86 L538,100" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar3)"/>
+        <path d="M538,146 L538,160" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar3)"/>
+        <path d="M538,206 L538,220" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar3)"/>
+        <text x="360" y="288" text-anchor="middle" style="fill:var(--fig-ink)" font-size="12">وتنتقل العدوى من البعوضة إلى الإنسان بلدغة واحدة</text>
+        </svg>
+        <figcaption>شكل توضيحي: دورة حياة بلازموديوم الملاريا في الإنسان وفي أنثى بعوضة الأنوفيلين.</figcaption>
+      </figure><h3 class="sub-h">زوّد فهمك (بنك المعرفة)</h3><ul><li>نلاحظ في دورة حياة طفيل بلازموديوم الملاريا أن طوري الزيجوت والطور الحركي ثنائيا المجموعة الكروموسومية (2ن) وما عداها من أطوار فهي أحادية المجموعة الكروموسومية (ن).</li><li>ذكر الأنوفيلين لا يصيب الإنسان بطفيل الملاريا لأنه لا يتغذى على الدم، حيث يمتلك أجزاء فم لا تصلح لثقب الجلد بينما تمتلك الأنثى أجزاء فم ثاقبة ماصة تمتص بها دم الإنسان.</li><li>الأطوار المشيجية في دم الإنسان المصاب تعتبر أمشاجا لم تصل بعد لمرحلة النضوج ويحدث لها النضج داخل معدة أنثى بعوضة الأنوفيلين.</li><li>الطور المعدي للإنسان هو الأسبروزويتات، أما الطور المعدي لأنثى بعوضة الأنوفيلين هو الأطوار المشيجية.</li><li>يتشابه الطور المعدي لكل من الإنسان وأنثى البعوضة في العدد الصبغي، وليس طريقة التكوين أو مكان التواجد.</li><li>الهدف الرئيسي وراء تكوين الأسبروزويتات في البعوضة هو تحمل الظروف القاسية.</li><li>يحدث التكاثر اللاجنسي بالانقطاع لكل من الأسبروزويتات والميروزويتات.</li><li>ينتقل مرض الملاريا إلى الشخص السليم عن طريق لعاب أنثى بعوضة الأنوفيلين المصابة.</li><li>ينتقل مرض الملاريا إلى أنثى بعوضة الأنوفيلين السليمة عن طريق دم الإنسان المصاب.</li><li>يهدف التكاثر اللاجنسي في البعوضة إلى تكوين الأسبروزويتات.</li><li>يهدف التكاثر اللاجنسي في الإنسان إلى تكوين الميروزويتات والأطوار المشيجية.</li><li>يحدث التكاثر بإنتاج الجراثيم في كل من عيش الغراب وعفن الخبز والبنسليوم والفوجر والبلازموديوم.</li></ul><h3 class="sub-h">2 دورة حياة نبات من السراخس (الفوجير)</h3><ul><li>تعد دورة حياة نبات الفوجير مثالا نموذجيا لظاهرة تعاقب الأجيال حيث يتبادل أو يتعاقب خلال دورة حياة النباتات جيل ثنائي المجموعات الكروموسومية طور جرثومي يتكاثر لا جنسيا بالجراثيم مع جيل احادي المجموعة الكروموسومية طور مشيجي يتكاثر جنسيا بالأمشاج</li><li>من أشهر الأمثلة على السراخس:</li><li><ul><li>نبات الفوجير المعروف كنبات زينة في المشاتل.</li><li>نبات كزبرة البئر الذي ينمو على حواف الأنهار والقنوات الطحلبية.</li></ul></li></ul><figure class="fig">
+        <svg viewBox="0 0 720 210" role="img" aria-label="دورة حياة نبات الفوجير">
+<defs><marker id="ar4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--fig-edge)"/></marker></defs>
+        <rect x="24" y="30" width="200" height="44" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="124.0" y="56.68" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">نبات الفوجير الجرثومي (2ن)</text>
+        <rect x="24" y="118" width="200" height="44" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="124.0" y="144.68" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">بثرات وجراثيم (ن) بالانقسام الميوزي</text>
+        <rect x="260" y="30" width="200" height="44" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="360.0" y="56.68" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">الطور المشيجي المفلطح (ن)</text>
+        <rect x="260" y="118" width="200" height="44" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="360.0" y="144.68" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">أنثريديا وأرشيجونيا</text>
+        <rect x="496" y="30" width="200" height="44" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="596.0" y="56.68" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">إخصاب: لاقحة (2ن)</text>
+        <rect x="496" y="118" width="200" height="44" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="596.0" y="144.68" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">نبات جرثومي جديد (2ن)</text>
+        <path d="M224,52 L254,52" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar4)"/>
+        <path d="M360,78 L360,114" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar4)"/>
+        <path d="M464,52 L490,52" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar4)"/>
+        <path d="M596,78 L596,114" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar4)"/>
+        <path d="M492,140 L230,140" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar4)"/>
+        <path d="M230,140 L130,140" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar4)"/>
+        <text x="360" y="186" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">جيل جرثومي لا جنسي يتعاقب مع جيل مشيجي جنسي</text>
+        </svg>
+        <figcaption>شكل توضيحي: دورة حياة نبات الفوجير وتعاقب الجيل الجرثومي مع الجيل المشيجي.</figcaption>
+      </figure></section>    <div class="lesson-nav">
       <a href="biology-v2-ch3.html">→ كل دروس الفصل</a>
       <a href="biology-v2-ch3-l2.html">→ الدرس السابق</a>
-      <a href="biology-v2-ch3-l4.html">الدرس التالي ←</a>
+      <a href="#sharh">الشرح</a>
     </div>
   </section>
 </main>
