@@ -175,7 +175,8 @@
         var z = "calc(var(--site-zoom) * ";
         var rules = [
             ":root{--site-zoom:1}",
-            "main.wrap{font-family:inherit}"
+            "main.wrap{font-family:inherit}",
+            "main:not(.wrap){zoom:var(--site-zoom)}"
         ];
 
         // حجم الخط بيتحسب على حجم النص الأصلي في كل عنصر، فالكلام بيلف تاني بدل ما يطلع بره الشاشة

@@ -10,7 +10,27 @@
 header{text-align:center;padding:38px 18px;background:linear-gradient(130deg,#12243a,#07111f);border-bottom:1px solid var(--line)}header .kicker{color:var(--gold);font-weight:bold}h1{font-size:clamp(24px,4vw,38px);color:#f6e4ad;margin:8px 0}header p{color:var(--muted);margin:0}
 .layout{max-width:1260px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}aside,.card{background:#101e30;border:1px solid var(--line);border-radius:18px}aside{padding:17px;height:max-content;position:sticky;top:12px}aside h3{color:var(--gold);margin:0 0 10px}aside a{display:block;text-decoration:none;color:var(--text);padding:7px 9px;border-radius:9px}aside a:hover{background:var(--panel2);color:var(--gold)}main{min-width:0}.card{padding:23px;margin-bottom:18px;box-shadow:0 12px 28px #0002}.card h2{font-size:22px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 14px}.card h3{font-size:18px;color:#ecd99e;margin:20px 0 7px}p{margin:8px 0}ul,ol{padding-right:24px}li{margin:5px 0}.note{background:#192e45;border-right:4px solid var(--gold);padding:12px 15px;border-radius:10px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:12px}.mini strong{color:var(--gold)}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{padding:9px;border:1px solid var(--line);text-align:right;vertical-align:top}th{background:#203650;color:#f3dda0}td{background:#0d1b2c}.timeline{border-right:2px solid var(--gold);padding-right:18px;margin:12px 10px}.event{position:relative;margin:13px 0}.event:before{content:"";position:absolute;right:-25px;top:12px;width:10px;height:10px;background:var(--gold);border-radius:50%}.date{color:var(--gold);font-weight:bold}.question{background:#0d1b2c;border:1px solid var(--line);border-radius:13px;padding:15px;margin:13px 0}.question h3{color:var(--text);margin:0 0 9px}.option{display:block;border:1px solid #29415d;padding:8px 10px;border-radius:9px;margin:6px 0;cursor:pointer}.option:hover{background:#172b42}.option input{accent-color:var(--gold);margin-left:8px}.feedback{margin-top:8px}.correct{color:#70d6a6}.incorrect{color:#ff9999}.explain{font-size:14px;color:var(--muted)}button{border:0;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:bold;cursor:pointer}.primary{background:var(--gold);color:#18202a}.secondary{background:#29415d;color:white}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.result{display:none;background:#172d43;border:1px solid var(--line);border-radius:12px;padding:17px;margin-top:18px}.small{color:var(--muted);font-size:14px}footer{text-align:center;color:var(--muted);padding:24px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static}.grid{grid-template-columns:1fr}.card{padding:17px}}
-</style></head>
+</style><style id="site-light-mode">
+/* الوضع الفاتح لصفحات التاريخ */
+body.light-mode{--bg:#f4f5f7;--panel:#ffffff;--panel2:#eceef3;--text:#17191e;--muted:#5c6470;--line:#d5dce6;--gold:#a67c0d;--gold2:#8a6807;
+  background:radial-gradient(circle at top,#eef2f8 0,#f4f5f7 48%);color:var(--text)}
+body.light-mode header{background:#ffffff;border-bottom-color:#d5dce6}
+body.light-mode aside{background:#ffffff;border-color:#d5dce6}
+body.light-mode .card{background:linear-gradient(145deg,#ffffff,#f6f8fb);border-color:#d5dce6;box-shadow:0 12px 30px rgba(20,30,50,.06)}
+body.light-mode .note{background:#f2f5fa;border-right-color:var(--gold)}
+body.light-mode .mini{background:#eceef3;border-color:#d5dce6}
+body.light-mode th{background:#eef1f6;color:var(--gold2)}
+body.light-mode td{background:#ffffff}
+body.light-mode .question{background:#ffffff;border-color:#d5dce6}
+body.light-mode .option:hover{background:#e6ebf4}
+body.light-mode #result{background:#f2f5fa;border-color:#d5dce6}
+body.light-mode .feedback{background:#f2f5fa}
+body.light-mode button{color:#ffffff}
+body.light-mode h1{color:#8a6807}
+body.light-mode .card h3{color:#8f6a10}
+body.light-mode header h1{color:#8a6807}
+</style>
+</head>
 <body>
 <header><div class="kicker">تاريخ مصر والعرب الحديث</div><h1>الفصل السابع: مصر وقضايا العالم العربي المعاصر</h1><p>الصف الثالث الثانوي | شرح ومراجعة واختبار تفاعلي</p></header>
 <div class="layout">
@@ -259,5 +279,6 @@ const root=document.getElementById("questions");
 function render(){root.innerHTML=quiz.map((q,i)=>`<div class="question" id="q${i}"><h3>${i+1}. ${q.q}</h3>${q.o.map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}">${o}</label>`).join("")}<div id="f${i}"></div></div>`).join("");document.getElementById("result").style.display="none";}
 function grade(){let missing=[];quiz.forEach((q,i)=>{if(!document.querySelector(`input[name="q${i}"]:checked`))missing.push(i+1)});if(missing.length){document.getElementById("q"+(missing[0]-1)).scrollIntoView({behavior:"smooth",block:"center"});alert("لا يمكن تصحيح الاختبار قبل حل جميع الأسئلة. الأسئلة غير المجابة: "+missing.join("، "));return;}let score=0;quiz.forEach((q,i)=>{let v=Number(document.querySelector(`input[name="q${i}"]:checked`).value),f=document.getElementById("f"+i);if(v===q.a){score++;f.innerHTML='<p class="correct"><b>إجابة صحيحة</b></p>';}else{f.innerHTML=`<p class="incorrect"><b>إجابة غير صحيحة. الإجابة الصحيحة: ${q.o[q.a]}</b></p>`;}f.innerHTML+=`<p class="explain">${q.e}</p>`;});let r=document.getElementById("result");r.style.display="block";r.innerHTML=`<h3>درجتك: ${score} من ${quiz.length}</h3><p>${score===quiz.length?"ممتاز! كل إجاباتك صحيحة.":score>=14?"مستوى ممتاز، راجع الأخطاء البسيطة.":score>=10?"أداء جيد، راجع النقاط التي أخطأت فيها.":"راجع الشرح والجدول ثم أعد المحاولة."}</p>`;r.scrollIntoView({behavior:"smooth",block:"center"});}
 document.getElementById("gradeBtn").addEventListener("click",grade);document.getElementById("resetBtn").addEventListener("click",()=>{render();document.getElementById("quiz").scrollIntoView({behavior:"smooth"});});render();
-</script><script src="site-analytics.js" defer></script>
+</script><script src="theme.js"></script>
+<script src="site-analytics.js" defer></script>
 </body></html>
