@@ -87,6 +87,42 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 .fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
 .fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
 .fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+.book-fig{margin:18px 0 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:10px}
+.fig-pair .pair{display:flex;gap:10px;align-items:flex-start}.fig-pair .pair-item{flex:1;min-width:0;display:flex;flex-direction:column}.fig-pair .pair-item img{width:100%;max-width:none;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0}.fig-pair .pair-item .fig-credit{font-size:10px;line-height:1.5;margin-top:5px;text-align:center}.fig-stack .st-item{display:flex;flex-direction:column;margin:0 0 12px}.fig-stack .st-item:last-of-type{margin-bottom:0}.fig-stack .st-item img{width:100%;max-width:none;height:auto;margin:0}.fig-stack .st-label{font-size:12.5px;margin-top:6px;text-align:center;color:var(--text)}.fig-stack .st-item .fig-credit{font-size:10px;line-height:1.5;margin-top:2px;text-align:center}.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+.book-table caption{caption-side:top;text-align:start;font-size:13.5px;color:var(--muted);padding:0 0 8px}
+.book-table ul{padding-inline-start:18px;margin:0}
+.book-table li{margin:0 0 4px}
+@media(max-width:560px){
+  /* جدول المقارنة يتحول إلى بلوكات مرصوصة على الموبايل */
+  .book-table.compare{display:block;border:0;margin:12px 0}
+  .book-table.compare caption{display:block;font-size:13px;line-height:1.7;padding:0 2px 10px}
+  .book-table.compare thead{display:none}
+  .book-table.compare tbody{display:block}
+  .book-table.compare tr{display:block;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px 14px;margin-bottom:12px}
+  .book-table.compare td{display:block;border:0;padding:0;font-size:15px;line-height:1.75}
+  .book-table.compare td.row-label{color:var(--gold);font-weight:800;font-size:16px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
+  .book-table.compare td[data-col]:not(.row-label){margin-top:10px}
+  .book-table.compare td[data-col]:not(.row-label)::before{content:attr(data-col);display:block;color:var(--gold);font-weight:700;font-size:12.5px;margin-bottom:4px}
+  .book-table.compare ul{padding-inline-start:18px}
+  /* بقية الجداول تلف لو احتاجت */
+  .book-table:not(.compare){display:block;overflow-x:auto;font-size:13.5px}
+}
+
+.gap{border:1px dashed rgba(231,189,69,.55);background:rgba(231,189,69,.05);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px;color:var(--text)}
+.gap b{color:var(--gold)}
+.sub-h{margin:16px 0 8px;font-size:16.5px;color:var(--gold-2)}
+.qbox{border:1px solid var(--border);border-radius:14px;background:rgba(231,189,69,.06);padding:12px 14px;margin:12px 0}
+.qbox>b{display:block;color:var(--gold);margin-bottom:6px}
+.qbox ul{margin:6px 0 0}
+.book-table th,.book-table td{vertical-align:top}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 </head>
@@ -101,15 +137,464 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
     <span class="eyebrow">الفصل الثالث: التكاثر في الكائنات الحية · الدرس الرابع</span>
     <h1>التكاثر في النباتات الزهرية</h1>
   </section>
-  <section class="section">
+  <section class="section lesson-ar" id="sharh" data-lesson-lang="ar">
     <section class="body-sec">
       <h2>التكاثر في النباتات الزهرية</h2>
-      <p class="note">الدرس جاهز، والمحتوى هيتضاف من صور الكتاب.</p>
+      <ul>
+        <li>النباتات الزهرية هي مجموعة كبيرة من النباتات البذرية التي تنشأ بدورها داخل غلاف ثمرى لذا فهي تعرف باسم «مغطاة البذور» أو «كاسيات البذور». وهي تشكل حوالي 90% من الحياة النباتية على الأرض.</li>
+        <li>تمتلك هذه المجموعة عضو تكاثر جنسي أنثوي هو الزهرة. وتوجد البذور داخل مبايض الزهرة المؤنثة. لذا فإن الهدف الأساسي وراء تكاثر النباتات الزهرية هو إنتاج البذور التي لها القدرة على إنتاج أفراد جديدة.</li>
+        <li>أما النباتات العراة البذور تعرف بـ«المخروطيات» مثل: الصنوبر.</li>
+        <li>تنتشر النباتات الزهرية في بيئات مختلفة وتتفاوت في الحجم من أعشاب صغيرة إلى أشجار ضخمة.</li>
+      </ul>
+      <h3 class="sub-h">الزهرة</h3>
+      <ul>
+        <li>هي العضو المختص بالتكاثر في النباتات الزهرية وهي في الأصل ساق قصيرة تحورت أوراقها لتكوين الأجزاء الزهرية المختلفة.</li>
+        <li>قد تكون الزهرة: ذات غنابة أو بدون غنابة · معنقة أو جالسة.</li>
+      </ul>
+      <h3 class="sub-h">الغنابة</h3>
+      <ul>
+        <li>هي ورقة تخرج من إبطها الزهرة وهي تختلف في الشكل واللون من نبات لآخر (خضراء – حرشفية – ... الخ).</li>
+      </ul>
+      <h3 class="sub-h">مشتق الأزهار</h3>
+      <p>الأزهار الوحيدة قد تنشأ:</p>
+      <ul>
+        <li><strong>طرفية:</strong> تحد من نمو الساق (لأنها تنشأ من القمة النامية) مثل: زهرة التوليب.</li>
+        <li><strong>إبطية:</strong> لا تحد من نمو الساق (لأنها تتطلع من جانب الساق) مثل زهرة البتونيا.</li>
+      </ul>
+      <p>الأزهار المتجمعة (النورات): تجمع الأزهار على المحور الزهري في تنظيمات متنوعة مثل الفول والمنثور وقد تكون:</p>
+      <ul>
+        <li><strong>محدودة:</strong> تتجمع الأزهار على المحور الزهري واحد الأزهار تخرج من القمة النامية فتحد من النمو.</li>
+        <li>غير محدودة.</li>
+      </ul>
+      <figure class="book-fig fig-stack">
+        <div class="st-item"><img src="ch3l4-tulip.jpg?v=1" alt="زهور التوليب" loading="lazy" decoding="async"><span class="st-label">التوليب</span><span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Tulipa_gesneriana,_2026,_Poland_(6).jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Igor123121 &middot; CC BY 4.0</span></div>
+        <div class="st-item"><img src="ch3l4-petunia.jpg?v=1" alt="زهور البتونيا" loading="lazy" decoding="async"><span class="st-label">البتونيا</span><span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Petunia_x_hybrida.JPG" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; kallerna &middot; CC BY-SA 3.0</span></div>
+        <div class="st-item"><img src="ch3l4-matthiola.jpg?v=1" alt="زهور المنثور" loading="lazy" decoding="async"><span class="st-label">المنثور</span><span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Matthiola_incana_RF.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Robert Flogaus-Faust &middot; CC BY 4.0</span></div>
+        <figcaption>شكل توضيحي: ثلاث صور لنباتات زهرية مختلفة.</figcaption>
+      </figure>
     </section>
+
+    <section class="body-sec">
+      <h2>تركيب الزهرة</h2>
+      <ul>
+        <li>تتركب الزهرة النموذجية أو الكاملة (الخنثى) مثل: الفول والتفاح والبصل والبيتونيا من أربع محيطات زهرية تتبادل أوراق كل منها مع أوراق المحيط الذي يليه.</li>
+      </ul>
+      <figure class="fig">
+<svg viewBox="0 0 390 330" role="img" aria-label="تركيب الزهرة">
+          <rect x="188" y="248" width="14" height="62" rx="6" style="fill:#4f7d4a"/>
+          <ellipse cx="195" cy="250" rx="44" ry="13" style="fill:#6f9d63;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <ellipse cx="150" cy="226" rx="32" ry="12" transform="rotate(-25 150 226)" style="fill:#5c8a53;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <ellipse cx="240" cy="226" rx="32" ry="12" transform="rotate(25 240 226)" style="fill:#5c8a53;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <ellipse cx="141" cy="176" rx="40" ry="23" transform="rotate(-22 141 176)" style="fill:#b4576a;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <ellipse cx="249" cy="176" rx="40" ry="23" transform="rotate(22 249 176)" style="fill:#b4576a;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <ellipse cx="168" cy="132" rx="34" ry="21" transform="rotate(-55 168 132)" style="fill:#c66a7c;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <ellipse cx="222" cy="132" rx="34" ry="21" transform="rotate(55 222 132)" style="fill:#c66a7c;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <path d="M172,240 L152,140" style="stroke:#6f9d63;stroke-width:4;fill:none"/>
+          <path d="M218,240 L238,140" style="stroke:#6f9d63;stroke-width:4;fill:none"/>
+          <ellipse cx="150" cy="136" rx="12" ry="8" transform="rotate(-15 150 136)" style="fill:#e0b34a;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <ellipse cx="240" cy="136" rx="12" ry="8" transform="rotate(15 240 136)" style="fill:#e0b34a;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <ellipse cx="195" cy="204" rx="30" ry="34" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.6"/>
+          <circle cx="186" cy="194" r="5" style="fill:#8fae6a"/><circle cx="204" cy="200" r="5" style="fill:#8fae6a"/><circle cx="193" cy="214" r="5" style="fill:#8fae6a"/>
+          <path d="M195,170 L195,116" style="stroke:#cfe0b8;stroke-width:6;fill:none"/>
+          <ellipse cx="195" cy="110" rx="14" ry="8" style="fill:#9dbb77;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <path d="M100,145 L138,136" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M100,182 L163,198" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M100,116 L130,168" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M100,224 L124,228" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M288,92 L211,108" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M288,122 L202,140" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M288,182 L226,196" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M288,212 L212,208" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M288,247 L241,250" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M288,282 L203,290" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <text x="95" y="145" text-anchor="end" style="fill:var(--fig-ink)" font-size="11">المتك</text>
+          <text x="95" y="186" text-anchor="end" style="fill:var(--fig-ink)" font-size="11">الخيط</text>
+          <text x="95" y="112" text-anchor="end" style="fill:var(--fig-ink)" font-size="11">البتلة</text>
+          <text x="95" y="228" text-anchor="end" style="fill:var(--fig-ink)" font-size="11">السبلة</text>
+          <text x="293" y="92" style="fill:var(--fig-ink)" font-size="11">الميسم</text>
+          <text x="293" y="122" style="fill:var(--fig-ink)" font-size="11">القلم</text>
+          <text x="293" y="182" style="fill:var(--fig-ink)" font-size="11">المبيض</text>
+          <text x="293" y="212" style="fill:var(--fig-ink)" font-size="11">البويضة</text>
+          <text x="293" y="247" style="fill:var(--fig-ink)" font-size="11">التخت</text>
+          <text x="293" y="282" style="fill:var(--fig-ink)" font-size="11">حامل الزهرة</text>
+        </svg>
+        <figcaption>شكل توضيحي: قطاع طولي في زهرة يوضح المحيطات الزهرية والأسدية والمتاع.</figcaption>
+      </figure>
+      <figure class="book-fig"><img src="ch3l4-beanflowers.jpg?v=1" alt="أزهار نبات الفول" loading="lazy" decoding="async"><figcaption>شكل توضيحي: أزهار نبات الفول، وهي من الأزهار الكاملة (الخنثى).<span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Vicia_faba_sl28.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Stefan.lefnaer &middot; CC BY-SA 4.0</span></figcaption></figure>
+      <h3 class="sub-h">المتاع (عضو التأنيث في الزهرة)</h3>
+      <ul>
+        <li>يقع في مركز الزهرة ويتكون من كربلة واحدة أو أكثر قد تلتحم أو لا تلتحم لتكوين غرفة واحدة أو أكثر.</li>
+        <li>ووظيفته: إنتاج البويضات (المشيج المؤنث في خلية البيضة).</li>
+        <li><strong>الميسم:</strong> قرص لزج (أو ريش لزج) يلتقط حبوب اللقاح عليه.</li>
+        <li><strong>القلم:</strong> عنق رفيع يعلو المبيض وينتهي بالميسم.</li>
+        <li><strong>المبيض (المناسل المؤنثة):</strong> قاعدة منتفخة تحتوي على البويضات.</li>
+      </ul>
+      <h3 class="sub-h">الطلع (عضو التذكير في الزهرة)</h3>
+      <ul>
+        <li>يتكون من أوراق متعددة تسمى الأسدية، كل منها مكون من الخيط الذي يحمل على قمته المتك الذي يحتوي على أربعة أكياس من حبوب اللقاح.</li>
+        <li>ووظيفته: إنتاج حبوب اللقاح (الأمشاج المذكرة).</li>
+        <li><strong>المتك:</strong> المناسل المذكرة.</li>
+        <li><strong>الخيط:</strong> حامل المتك.</li>
+      </ul>
+      <h3 class="sub-h">المحيطات الزهرية</h3>
+      <ul>
+        <li><strong>الكأس (المحيط الخارجي للزهرة):</strong> يتكون من أوراق خضراء تسمى السبلات، ووظيفته: حماية أجزاء الزهرة الداخلية من عوامل الجفاف أو الأمطار أو الرياح.</li>
+        <li><strong>التويج:</strong> يتألف الكأس للداخل ويتكون من صف واحد أو أكثر من أوراق ملونة تسمى البتلات، ووظيفته: يساعد في حماية الأجزاء الجنسية للزهرة وجذب الحشرات لإتمام عملية التلقيح.</li>
+        <li><strong>السيلة:</strong> جزء ورقي الشكل، لونه أخضر عادة، يحمي برعم الزهرة.</li>
+        <li><strong>البتلة:</strong> جزء ملون من الزهرة يعمل على جذب الحشرات والطيور لمساعدة الأزهار على التلقيح.</li>
+        <li>المحيطات الزهرية موجودة في وضع تبادلي لتعطي المزيد من الحماية.</li>
+      </ul>
+      <div class="note">يصعب تميز أوراق الكأس عن التويج في معظم أزهار نباتات الفلقة الواحدة مثل: التوليب والبصل، فيعرف حينئذ المحيطان الخارجيان باسم: «الغلاف الزهري».</div>
+    </section>
+
+    <section class="body-sec">
+      <h2>آلية التكاثر في الزهرة</h2>
+      <ul>
+        <li>لكي تقوم الزهرة بوظائفها في التكاثر لاستمرار هذا النوع فهذا يتطلب الآتي:</li>
+        <li>تقوم الأسدية بإعداد حبوب اللقاح.</li>
+        <li>يقوم الميسم بإعداد البويضات.</li>
+        <li>التلقيح والإخصاب.</li>
+        <li>تكوين الثمرة والبذور.</li>
+      </ul>
+      <h3 class="sub-h">1 تكوين حبوب اللقاح</h3>
+      <ol>
+        <li>عند فحص قطاع عرضي في متك ناضج لأحد الأسدية كبيرة الحجم كما في (زهرة الزئبق) نلاحظ أن المتك يحتوي على أربعة أكياس حبوب اللقاح يتم فيها تكوين حبوب اللقاح كالتالي:</li>
+        <li>أثناء نمو الزهرة تكون هذه الأكياس (قبل أن تتكون حبوب اللقاح) مبطنة بخلايا كبيرة الأنوية تحتوي على العدد الزوجي للصبغيات «2ن» تسمى «الخلايا الجرثومية الأمية».</li>
+        <li>تنقسم كل خلية جرثومية أمية «2ن» انقساما ميوزيا لتكون أربع خلايا تحتوي كل منها نصف عدد الصبغيات «ن» وتسمى «الجراثيم الصغيرة».</li>
+        <li>تنقسم نواة الجرثومة الصغيرة انقساما ميتوزيا إلى نواتين تعرف إحداهما بـ«النواة المولدة» والأخرى بـ«النواة الأنبوبية» ثم يتغلظ غلافها مكونا جدارا سميكا لحمايتها.</li>
+        <li>في هذه الحالة يصبح المتك ناضجا ويتحلل الجدار الفاصل بين كل كيسين متجاورين وتنفتح الأكياس وتصبح حبوب اللقاح جاهزة للانتشار.</li>
+      </ol>
+      <figure class="book-fig fig-stack">
+        <div class="st-item"><img src="ch3l4-anther.jpg?v=1" alt="قطاع عرضي في متك زهرة الليليوم" loading="lazy" decoding="async"><span class="st-label">قطاع عرضي في متك ناضج: أربعة أكياس حبوب اللقاح</span><span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Lilium_mature_anther_XS.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Curtis Clark &middot; CC BY-SA 3.0</span></div>
+        <div class="st-item"><img src="ch3l4-pollen.jpg?v=1" alt="حبوب لقاح تحت الميكروسكوب الإلكتروني" loading="lazy" decoding="async"><span class="st-label">حبوب اللقاح تحت الميكروسكوب الإلكتروني</span><span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Misc_pollen_colorized.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Dartmouth Electron Microscope Facility &middot; ملكية عامة</span></div>
+        <figcaption>شكل توضيحي: أكياس حبوب اللقاح داخل المتك (أعلى)، وحبوب اللقاح بعد خروجها (أسفل).</figcaption>
+      </figure>
+      <h3 class="sub-h">2 تكوين البويضات</h3>
+      <ul>
+        <li>أثناء تكوين حبوب اللقاح في المتك تحدث تغيرات مماثلة في المبايض كما يلي:</li>
+        <li>تظهر البويضة كاتفاخ بسيط على الجدار الداخلي للمبيض وهي تحتوي على خلية جرثومية أمية كبيرة «2ن».</li>
+        <li>مع نمو البويضة يتكون لها عنق، وحبل سري يصلها بجدار المبيض وتصلها من خلاله المواد الغذائية.</li>
+        <li>يتكون حولها غلافان يحططان بها تماما فيما عدا فتحة صغيرة يسمى فتحة النقير يتم من خلالها دخول حبة اللقاح.</li>
+        <li>تنقسم الخلية الجرثومية الأمية «2ن» انقساما ميوزيا لتكوين أربع خلايا صغيرة «ن» تتحلل ثلاث من هذه الخلايا وتبقى واحدة لتعطي ما يسمى كيسا جنينيا محاطا بنسيج غدائي يسمى النيوسيلة.</li>
+      </ul>
+      <p>داخل الكيس الجنيني تتم المراحل التالية:</p>
+      <ul>
+        <li>تنقسم النواة ميتوزيا ثلاث مرات متتالية لتنتج 8 أنوية تهاجر كل منها إلى أحد طرفي الكيس الجنيني.</li>
+        <li>تنتقل واحدة من كل 4 أنوية إلى وسط الكيس الجنيني لتعرف بالنواتين القطبيتين «نواتا الكيس الجنيني».</li>
+        <li>تحاط كل نواة من الثلاث الباقية في كل من طرفي الكيس الجنيني بكمية من السيتوبلازم وغشاء رقيق لتكون خلايا.</li>
+        <li>تنمو الخلية الوسطية من الثلاث خلايا القريبة من النقير لتصبح خلية البيضة وتعرف الخليتان الموجودتان على جانبيها بالخليتين المساعدتين أما الخلايا الثلاث البعيدة عن النقير فتسمى بالخلايا السمتية.</li>
+        <li>تصبح خلية البيضة حينئذ جاهزة للإخصاب.</li>
+      </ul>
+      <figure class="fig">
+<svg viewBox="0 0 390 400" role="img" aria-label="مراحل تكوين البويضة والكيس الجنيني">
+          <rect x="205" y="8" width="175" height="126" rx="10" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:1.2"/>
+          <rect x="10" y="8" width="175" height="126" rx="10" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:1.2"/>
+          <rect x="205" y="206" width="175" height="126" rx="10" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:1.2"/>
+          <rect x="10" y="206" width="175" height="126" rx="10" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:1.2"/>
+          <circle cx="292" cy="66" r="26" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.6"/>
+          <circle cx="292" cy="66" r="9" style="fill:#7f9a5e"/>
+          <circle cx="97" cy="66" r="15" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.6"/>
+          <circle cx="97" cy="100" r="14" style="fill:none;stroke:var(--fig-edge);stroke-width:1.2;stroke-dasharray:4 3"/>
+          <circle cx="63" cy="83" r="14" style="fill:none;stroke:var(--fig-edge);stroke-width:1.2;stroke-dasharray:4 3"/>
+          <circle cx="131" cy="83" r="14" style="fill:none;stroke:var(--fig-edge);stroke-width:1.2;stroke-dasharray:4 3"/>
+          <path d="M59,69 L73,97 M73,69 L59,97" style="stroke:var(--fig-mut);stroke-width:1.2;fill:none"/>
+          <path d="M125,69 L139,97 M139,69 L125,97" style="stroke:var(--fig-mut);stroke-width:1.2;fill:none"/>
+          <circle cx="292" cy="264" r="34" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.6"/>
+          <circle cx="292" cy="240" r="5" style="fill:#7f9a5e"/><circle cx="304" cy="246" r="5" style="fill:#7f9a5e"/><circle cx="310" cy="259" r="5" style="fill:#7f9a5e"/>
+          <circle cx="304" cy="277" r="5" style="fill:#7f9a5e"/><circle cx="292" cy="287" r="5" style="fill:#7f9a5e"/><circle cx="279" cy="279" r="5" style="fill:#7f9a5e"/>
+          <circle cx="268" cy="262" r="5" style="fill:#7f9a5e"/><circle cx="277" cy="246" r="5" style="fill:#7f9a5e"/>
+          <circle cx="97" cy="264" r="34" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.6"/>
+          <circle cx="84" cy="256" r="7" style="fill:#4f7d4a"/>
+          <circle cx="72" cy="266" r="6" style="fill:#7f9a5e"/><circle cx="84" cy="278" r="6" style="fill:#7f9a5e"/>
+          <circle cx="108" cy="252" r="5" style="fill:#b4576a"/><circle cx="115" cy="264" r="5" style="fill:#b4576a"/>
+          <circle cx="104" cy="280" r="5" style="fill:#e0b34a"/><circle cx="115" cy="278" r="5" style="fill:#e0b34a"/><circle cx="110" cy="290" r="5" style="fill:#e0b34a"/>
+          <text x="292" y="150" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11">خلية جرثومية أمية (2ن)</text>
+          <text x="292" y="165" text-anchor="middle" style="fill:var(--fig-mut)" font-size="10.5">داخل المبيض</text>
+          <text x="97" y="140" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11">بعد الانقسام الميوزي:</text>
+          <text x="97" y="155" text-anchor="middle" style="fill:var(--fig-mut)" font-size="10.5">4 خلايا (ن) تتحلل ثلاث منها</text>
+          <text x="292" y="348" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11">الكيس الجنيني:</text>
+          <text x="292" y="363" text-anchor="middle" style="fill:var(--fig-mut)" font-size="10.5">8 أنوية بعد 3 انقسامات ميتوزية</text>
+          <text x="97" y="340" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11">البويضة الناضجة:</text>
+          <text x="97" y="355" text-anchor="middle" style="fill:var(--fig-mut)" font-size="10.5">خلية البيضة والخلايا المساعدة</text>
+          <text x="97" y="370" text-anchor="middle" style="fill:var(--fig-mut)" font-size="10.5">والخلايا السمتية والنواتان القطبيتان</text>
+          <text x="195" y="196" text-anchor="middle" style="fill:var(--fig-mut)" font-size="11">← مراحل تكوين البويضة</text>
+        </svg>
+        <figcaption>شكل توضيحي: مراحل تكوين البويضة من الخلية الجرثومية الأمية حتى البويضة الناضجة.</figcaption>
+      </figure>
+    </section>
+
+    <section class="body-sec">
+      <h2>3 التلقيح والإخصاب</h2>
+      <h3 class="sub-h">1 التلقيح</h3>
+      <ul>
+        <li>التلقيح هو عملية انتقال حبوب اللقاح من المتك إلى ميسم الزهرة.</li>
+      </ul>
+      <h3 class="sub-h">أنواع التلقيح</h3>
+      <p>ينقسم التلقيح إلى نوعين: تلقيح ذاتي وتلقيح خلطي.</p>
+      <table class="book-table compare">
+        <caption>أوجه المقارنة بين التلقيح الذاتي والتلقيح الخلطي</caption>
+        <thead><tr><th>البند</th><th>التلقيح الذاتي</th><th>التلقيح الخلطي</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">التعريف</th><td data-col="التلقيح الذاتي">انتقال حبوب اللقاح من متك زهرة إلى ميسم نفس الزهرة أو إلى ميسم زهرة أخرى على نفس النبات.</td><td data-col="التلقيح الخلطي">انتقال حبوب اللقاح من متك زهرة إلى ميسم زهرة أخرى على نبات آخر من نفس النوع.</td></tr>
+          <tr><th scope="row">شروطه وعوامله</th><td data-col="التلقيح الذاتي"><strong>ظروفه:</strong> تكون الأزهار خنثى بشرط: نضج كل من الأجزاء الجنسية في نفس الوقت. أن يكون مستوى المتك مرتفعا عن مستوى الميسم.</td><td data-col="التلقيح الخلطي"><strong>العوامل اللازمة لإتمامه:</strong> يشيع التلقيح الخلطي بين النباتات تبعا لتوافر عوامل عديدة مثل: أن تكون الأزهار وحيدة الجنس. أن نضج أحد شقي الأعضاء الجنسية قبل الآخر. أن يكون مستوى المتك منخفض عن مستوى الميسم.</td></tr>
+        </tbody>
+      </table>
+      <figure class="book-fig"><img src="ch3l4-bee.jpg?v=1" alt="نحلة تحمل حبوب اللقاح على زهرة" loading="lazy" decoding="async"><figcaption>شكل توضيحي: حشرة تحمل حبوب اللقاح على جسمها، وهي إحدى وسائل نقل حبوب اللقاح في التلقيح الخلطي.<span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Pollinating_bee_covered_with_pollen.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Leonardo Ré-Jorge &middot; CC BY-SA 4.0</span></figcaption></figure>
+      <h3 class="sub-h">أهمية عملية التلقيح</h3>
+      <ul>
+        <li>يوفر للزهرة الخلايا الذكرية اللازمة لعملية الإخصاب في البويضة التي تكون البذرة.</li>
+        <li>يحفز نشاط الأوكسينات اللازمة لنمو المبيض إلى ثمرة ناضجة حتى لو لم يتم الإخصاب.</li>
+      </ul>
+      <h3 class="sub-h">وسائل نقل حبوب اللقاح في التلقيح الخلطي</h3>
+      <ul>
+        <li>الحشرات · الماء · الهواء · الطيور · الإنسان.</li>
+      </ul>
+      <h3 class="sub-h">الإخصاب: مراحل إنبات حبة اللقاح</h3>
+      <ul>
+        <li>عندما تسقط حبة اللقاح على الميسم تبدأ في الإنبات حيث:</li>
+        <li>تقوم النواة الأنبوبية «ن» بتكوين أنبوبة اللقاح التي تخترق الميسم والقلم حتى تصل إلى موضع النقير في المبيض.</li>
+        <li>تتلاشى النواة الأنبوبية «ن» بينما تنقسم النواة المولدة «ن» انقساما ميتوزيا مكونة نواتين ذكريتين «ن».</li>
+      </ul>
+      <figure class="fig">
+<svg viewBox="0 0 390 330" role="img" aria-label="إنبات حبة اللقاح ودخول أنبوبة اللقاح إلى البويضة">
+          <ellipse cx="195" cy="46" rx="42" ry="14" style="fill:#b4576a;stroke:var(--fig-edge);stroke-width:1.6"/>
+          <path d="M172,56 L160,196 M218,56 L230,196" style="stroke:#c66a7c;stroke-width:3;fill:none"/>
+          <ellipse cx="195" cy="234" rx="56" ry="48" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.6"/>
+          <ellipse cx="195" cy="244" rx="24" ry="28" style="fill:#e8f0d8;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <circle cx="188" cy="236" r="6" style="fill:#4f7d4a"/>
+          <circle cx="202" cy="252" r="4.5" style="fill:#b4576a"/><circle cx="202" cy="243" r="4.5" style="fill:#b4576a"/>
+          <circle cx="195" cy="40" r="10" style="fill:#e0b34a;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <path d="M195,52 C195,100 191,160 189,220" style="stroke:#e0b34a;stroke-width:3.5;fill:none"/>
+          <circle cx="199" cy="140" r="4.5" style="fill:#b4576a"/><circle cx="196" cy="154" r="4.5" style="fill:#b4576a"/>
+          <path d="M100,40 L150,44" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M100,120 L186,132" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M100,180 L160,200" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M290,150 L200,152" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M290,236 L253,238" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <text x="95" y="40" text-anchor="end" style="fill:var(--fig-ink)" font-size="11">حبة اللقاح على الميسم</text>
+          <text x="95" y="122" text-anchor="end" style="fill:var(--fig-ink)" font-size="11">أنبوبة اللقاح داخل القلم</text>
+          <text x="95" y="186" text-anchor="end" style="fill:var(--fig-ink)" font-size="11">النواة الأنبوبية تتلاشى</text>
+          <text x="295" y="148" style="fill:var(--fig-ink)" font-size="11">النواتان الذكريتان (ن)</text>
+          <text x="295" y="236" style="fill:var(--fig-ink)" font-size="11">المبيض والبويضة</text>
+          <text x="295" y="252" style="fill:var(--fig-mut)" font-size="10.5">عند فتحة النقير</text>
+        </svg>
+        <figcaption>شكل توضيحي: إنبات حبة اللقاح على الميسم ونمو أنبوبة اللقاح حتى تصل إلى البويضة.</figcaption>
+      </figure>
+      <h3 class="sub-h">الإخصاب المزدوج</h3>
+      <h3 class="sub-h">إندماج نواة البيضة</h3>
+      <ul>
+        <li>تنتقل النواة الذكرية الأولى «ن» من حبة اللقاح إلى البيضة عن طريق أنبوبة اللقاح.</li>
+        <li>تندمج نواة البيضة «ن» مع نواة خلية البيضة «ن» لتكوين النواة الزيجوتية «2ن».</li>
+        <li>ينقسم الزيجوت ميتوزيا مكونا جنينا «2ن».</li>
+      </ul>
+      <h3 class="sub-h">الاندماج الثلاثي</h3>
+      <ul>
+        <li>تنتقل النواة الذكرية الثانية «ن» من حبة اللقاح إلى البيضة.</li>
+        <li>تندمج النواة الذكرية الثانية «ن» مع النواة الناتجة من اندماج نواتي الكيس الجنيني القطبيتين «2ن» لتكوين نواة الإندوسبيرم «3ن».</li>
+        <li>تنقسم نواة الإندوسبيرم لتنتج الإندوسبيرم المتخزن للغذاء الذي يعمل على نمو البذور ويبقى هذا النسيج خارج الجنين ليصبح غذاء جزء من البذرة.</li>
+      </ul>
+      <figure class="fig">
+<svg viewBox="0 0 390 320" role="img" aria-label="الإخصاب المزدوج في النباتات الزهرية">
+          <rect x="10" y="8" width="370" height="146" rx="12" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:1.2"/>
+          <rect x="10" y="166" width="370" height="146" rx="12" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:1.2"/>
+          <text x="195" y="28" text-anchor="middle" style="fill:var(--fig-ink)" font-size="12">1 اندماج نواة البيضة</text>
+          <text x="195" y="186" text-anchor="middle" style="fill:var(--fig-ink)" font-size="12">2 الاندماج الثلاثي</text>
+          <circle cx="150" cy="80" r="20" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.6"/>
+          <text x="150" y="85" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11">(ن)</text>
+          <circle cx="215" cy="80" r="20" style="fill:#f0dca8;stroke:var(--fig-edge);stroke-width:1.6"/>
+          <text x="215" y="85" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11">(ن)</text>
+          <path d="M172,80 L192,80" style="stroke:var(--fig-edge);stroke-width:2;fill:none"/>
+          <circle cx="182" cy="130" r="20" style="fill:#9dbb77;stroke:var(--fig-edge);stroke-width:1.6"/>
+          <text x="182" y="135" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11">(2ن)</text>
+          <text x="150" y="55" text-anchor="middle" style="fill:var(--fig-mut)" font-size="10.5">خلية البيضة</text>
+          <text x="222" y="55" text-anchor="middle" style="fill:var(--fig-mut)" font-size="10.5">نواة ذكرية</text>
+          <text x="300" y="132" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11">اللاقحة ← الجنين</text>
+          <circle cx="150" cy="238" r="20" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.6"/>
+          <text x="150" y="243" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11">(2ن)</text>
+          <circle cx="215" cy="238" r="20" style="fill:#f0dca8;stroke:var(--fig-edge);stroke-width:1.6"/>
+          <text x="215" y="243" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11">(ن)</text>
+          <path d="M172,238 L192,238" style="stroke:var(--fig-edge);stroke-width:2;fill:none"/>
+          <circle cx="182" cy="288" r="20" style="fill:#b9d0a0;stroke:var(--fig-edge);stroke-width:1.6"/>
+          <text x="182" y="293" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11">(3ن)</text>
+          <text x="146" y="213" text-anchor="middle" style="fill:var(--fig-mut)" font-size="10.5">النواتان القطبيتان</text>
+          <text x="222" y="213" text-anchor="middle" style="fill:var(--fig-mut)" font-size="10.5">نواة ذكرية</text>
+          <text x="300" y="290" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11">نواة الإندوسبيرم</text>
+        </svg>
+        <figcaption>شكل توضيحي: الإخصاب المزدوج؛ اندماج نواة ذكرية مع خلية البيضة، واندماج النواة الذكرية الثانية مع النواتين القطبيتين.</figcaption>
+      </figure>
+    </section>
+
+    <section class="body-sec">
+      <h2>4 تكوين الثمرة والبذرة</h2>
+      <ul>
+        <li>بعد حدوث الإخصاب يذبل الكأس والتويج والطلع والقلم والميسم ولا يبقى من الزهرة إلا مبايضها:</li>
+        <li>تتحلل الخليتان المساعدتان والخلايا السمتية ويبقى ثقب النقير ليدخل منه الماء إلى البذرة عند الإنبات.</li>
+        <li><strong>تكوين البذرة:</strong> يتحول الجدار البييضة غلافا للبذرة · تتكون نتيجة الإخصاب المزدوج ولن تكون نتيجة التلقيح فقط · عدد الأنوية التي تشارك في تكوين البذرة 5 أنوية.</li>
+        <li><strong>تكوين الثمرة:</strong> يختزن المبيض الغذاء فيكبر في الحجم وينتج إلى ثمرة بفعل الهرمونات «الأوكسينات» التي يفرزها المبيض · يصبح جدار المبيض غلافا للثمرة · قد تتكون نتيجة التلقيح فقط أو التلقيح والإخصاب.</li>
+      </ul>
+      <h3 class="sub-h">الثمرة الحقيقية</h3>
+      <ul>
+        <li>هي الثمرة التي يتشحم فيها المبيض بالغذاء مثل: الباذنجان والرمان والقرع والبلح.</li>
+      </ul>
+      <h3 class="sub-h">الثمرة الكاذبة</h3>
+      <ul>
+        <li>هي الثمرة التي يتشحم فيها أي جزء غير مبيضها بالغذاء مثل: ثمرة التفاح حيث يتشحم فيها التخت وهو ما يؤكل.</li>
+      </ul>
+      <figure class="book-fig"><img src="ch3l4-apple.jpg?v=1" alt="ثمرة تفاح مقطوعة" loading="lazy" decoding="async"><figcaption>شكل توضيحي: ثمرة تفاح مقطوعة، ويظهر فيها التخت الذي يتشحم بالغذاء.<span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Cross_section_of_Glass_Apple,_National_Fruit_Collection_(acc._1954-027).jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; National Fruit Collection, Brogdale &middot; OGL 2</span></figcaption></figure>
+      <h3 class="sub-h">أنواع البذور</h3>
+      <p>يمكن التمييز بين البذور من حيث احتفاظها بالإندوسبيرم إلى:</p>
+      <h3 class="sub-h">1 البذور الإندوسبيرمية</h3>
+      <ul>
+        <li>لا يتغذى الجنين على جميع الإندوسبيرم أثناء تكوينه.</li>
+        <li>هذه البذور قد تكون بذور نباتات ذات غلاف واحدة أو نباتات ذات غلافين.</li>
+        <li>لا تخزن البذور الإندوسبيرمية غذاء آخر في الفلقة أو الفلقتين، حيث المتبقي من الإندوسبيرم يكفي الجنين أثناء إنبات هذه البذور.</li>
+      </ul>
+      <div class="note">
+        <strong>(أ) بذور النباتات ذات الفلقة الواحدة: حبة / بذرة</strong>
+        <ul>
+          <li><strong>حبة:</strong> تلتحم فيها أغلفة المبيض مع أغلفة البويضة لتكون بذرة وحيدة الفلقة (مغطاة بقصرة). مثال: حبة القمح والشعير.</li>
+          <li><strong>بذرة:</strong> لا تلتحم فيها أغلفة المبيض مع أغلفة البويضة لتكون بذرة وحيدة الفلقة. مثال: بذرة البلح.</li>
+        </ul>
+        <strong>(ب) بذور النباتات ذات الفلقتين:</strong> تندمج وتتلاصق أغلفة البويضة لتكوين ما يعرف بالقصرة أو غلاف البذرة. مثال: بذرة الخروع.
+      </div>
+      <h3 class="sub-h">2 البذور اللاإندوسبيرمية</h3>
+      <ul>
+        <li>يتغذى الجنين على جميع الإندوسبيرم أثناء تكوينه الجنيني، فيضطر النبات إلى تخزين غذاء آخر للجنين (في الفلقتين).</li>
+        <li>كما في بذور النباتات ذات الفلقتين (حيث تندمج وتتلاصق أغلفة البويضة لتكوين القصرة أو غلاف البذرة). مثال: بذور الفول والبسلة.</li>
+      </ul>
+      <div class="note"><strong>لاحظ أن:</strong> في كلا النوعين من البذور تندمج وتتلاصق أغلفة البويضة لتكوين القصرة أو غلاف البذرة.</div>
+      <figure class="book-fig fig-stack">
+        <div class="st-item"><img src="ch3l4-wheat.jpg?v=1" alt="حبوب القمح" loading="lazy" decoding="async"><span class="st-label">حبة القمح: بذرة إندوسبيرمية وحيدة الفلقة</span><span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Triticum_aestivum_naked_wheat_kernels.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Peer Schilperoord &middot; CC BY-SA 4.0</span></div>
+        <div class="st-item"><img src="ch3l4-castor.jpg?v=1" alt="بذور الخروع" loading="lazy" decoding="async"><span class="st-label">بذور الخروع: إندوسبيرمية ذات فلقتين</span><span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Castor_beans.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; ملكية عامة</span></div>
+        <div class="st-item"><img src="ch3l4-beans.jpg?v=1" alt="بذور الفول" loading="lazy" decoding="async"><span class="st-label">بذور الفاصوليا: لاإندوسبيرمية ذات فلقتين</span><span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Phaseolus_vulgaris_seeds.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Wilfredo Rodríguez &middot; CC0</span></div>
+        <figcaption>شكل توضيحي: أنواع مختلفة من البذور.</figcaption>
+      </figure>
+    </section>
+
+    <section class="body-sec">
+      <h2>نضج الثمار والإثمار العذري</h2>
+      <ul>
+        <li>يؤدي نضج الثمار والبذور إلى تعطيل النمو الخضري، وأحيانا إلى موته خاصة في النباتات الحولية (النباتات الحولية هي نباتات تعيش لموسم زراعي واحد فقط ثم تتلاشى بعد ترك بذورها بالتربة مثل الذرة والشعير) بسبب استهلاك المواد الغذائية المخزنة وتباطؤ الهرمونات.</li>
+        <li>إذا لم يتم التلقيح والإخصاب تذبل الزهرة وتموت وتسقط دون تكوين ثمرة.</li>
+        <li>هناك بعض الثمار التي تحتفظ بأجزاء من الزهرة مثل:</li>
+        <li>ثمرة الرمان: تبقى بها أوراق الكأس والأسدية.</li>
+        <li>ثمرة الباذنجان والبلح: تبقى بها أوراق الكأس.</li>
+        <li>ثمرة القرع: تبقى بها أوراق التويج.</li>
+      </ul>
+      <h3 class="sub-h">الإثمار العذري</h3>
+      <ul>
+        <li>الإثمار العذري هو تكوين ثمار بدون بذور لأنها تتكون بدون عملية الإخصاب (وهو لا يعتبر تكاثرا).</li>
+      </ul>
+      <p>أنواع الإثمار العذري:</p>
+      <ul>
+        <li>طبيعي: كما في الموز والأناناس.</li>
+        <li>صناعي: يتم بإحدى الطريقتين:</li>
+        <li>رش المياسم بخلاصة حبوب اللقاح (حبوب لقاح مطحونة بالكثير الكحولي).</li>
+        <li>استخدام أندول أو نفتول حمض الخليك لتنبيه المبيض لتكوين ثمرة.</li>
+      </ul>
+      <figure class="book-fig fig-pair">
+        <div class="pair">
+          <div class="pair-item"><img src="ch3l4-banana.jpg?v=1" alt="عنقود موز على النبات" loading="lazy" decoding="async"><span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Jalgaon_Banana_Bunch_closeup.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Amol Pandharkar &middot; CC0</span></div>
+          <div class="pair-item"><img src="ch3l4-pineapple.jpg?v=1" alt="ثمرة أناناس على النبات" loading="lazy" decoding="async"><span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Ananas_comosus_fruit.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Craig Franklin &middot; CC BY-SA 3.0 au</span></div>
+        </div>
+        <figcaption>شكل توضيحي: الموز والأناناس، ومنهما ثمار عذرية طبيعية بدون بذور.</figcaption>
+      </figure>
+      <div class="qbox"><b>سؤال</b>قارن بين الإثمار العذري في النباتات والتوالد البكري في الإنسان.</div>
+    </section>
+
+    <section class="body-sec">
+      <h2>زوّد فهمك (الدليل الإضافي)</h2>
+      <ul>
+        <li>إذا حدث التلقيح فقط يتم إنتاج ثمرة عن طريق تنشيط الأوكسينات التي تنشط الميسم لتكوين ثمرة.</li>
+        <li>إذا حدث تلقيح وإخصاب، يتم تكوين البذرة والثمرة.</li>
+        <li>في حالة عدم حدوث تلقيح وإخصاب تذبل الزهرة وتسقط بعد الإخصاب.</li>
+        <li>يتحول الميسم إلى ثمرة ويصبح غلاف المبيض غلافا للثمرة.</li>
+        <li>تتحول البويضة إلى بذرة ويصبح جدار البويضة غلافا للبذرة.</li>
+        <li>تتحول خلية البيضة إلى جنين.</li>
+        <li>تتحول نواة الكيس الجنيني إلى نسيج الإندوسبيرم (يبقى أو يتحلل).</li>
+        <li>تتحلل كل من الخلايا السمتية والخليتان المساعدتان.</li>
+        <li>يبقى النقير ليدخل منه الماء عند الإنبات.</li>
+        <li><strong>ثقب النقير:</strong> قبل الإخصاب: يعمل على تسهيل دخول الأنوية الذكرية إلى الكيس الجنيني في البويضة لإتمام الإخصاب. بعد الإخصاب: يعمل على دخول الماء إلى البذرة.</li>
+        <li>إذا تلاصت الأغلفة البيضية تتكون قصرة البذرة ذات الفلقتين.</li>
+        <li>إذا التحمت أغلفة المبيض مع أغلفة البويضة: تنتج حبة ذات قلفة واحدة.</li>
+        <li>تتكون الأمشاج (الذكرية والمؤنثة) في النباتات الزهرية بالانقسام الميوزي ليليه انقسام ميتوزي.</li>
+        <li>المشيج المؤنث في النباتات الزهرية: خلية البيضة وليس البويضة.</li>
+        <li>تحتوي حبة اللقاح دائما على نواتين: قبل الإنبات (مولدة - أنبوبية) بعد الإنبات (نواتان ذكريتان).</li>
+        <li>تتكون البذرة من كلا عمليتي التلقيح والإخصاب، لأن عملية التلقيح توفر الخلايا الذكرية اللازمة لإخصاب البويضة لتكوين البذرة.</li>
+        <li>الهدف الرئيسي لعملية التكاثر: هو تكوين البذور وليس الثمار، البذور هي التي تعيد الحياة من جديد للنوع.</li>
+        <li>تختلف وظيفة النقير في كل من البويضة والبذرة.</li>
+        <li>إذا لم يحتوي النبات على تويج (بتلات) سيكون التلقيح ذاتيا أو خلطيا، ونقل حبوب اللقاح في الخلطي ليس عن طريق الحشرات.</li>
+        <li>عدد الثمار = عدد المبايض.</li>
+        <li>عدد البذور = عدد البويضات المخصبة = عدد حبوب اللقاح اللازمة للإخصاب.</li>
+        <li>عدد حبوب اللقاح اللازمة لتكوين قرن ببسلة به 10 بذور = 10 حبوب لقاح.</li>
+        <li>عدد الأنوية التي تشارك في تكوين البذرة أو الحبة = 5 أنوية (2 قطبيتان - نواة الكيس الجنيني - 2 ذكريتان - 1 نواة البيضة).</li>
+        <li>عدد الأنوية التي تشارك في تكوين بذرة الفول - حبة القمح = 5 أنوية.</li>
+        <li>عدد البويضات المخصبة في زهرة النبات التي تحتوي على بذرة واحدة مشمش - مانجو = 1 بويضة واحدة.</li>
+        <li>عدد المجموعات الصبغية داخل البيضة الناضجة قبل الإخصاب = 8 مجموعات.</li>
+        <li>في مبيض الزهرة الناضج يحوي الكيس الجنيني أثناء عملية التلقيح على 6 خلايا حيث: عدد الخلايا التي تتحلل في الكيس الجنيني عقب إخصاب البويضة في النبات = 5 خلايا.</li>
+        <li>التلقيح الخلطي ينتج بذورا تعطي أفرادا أكثر تفوقا عن التغيرات البيئية الناتجة من التلقيح الذاتي.</li>
+        <li>لا يمكننا فصل الثمار عن البذور في النباتات ذات الفلقة الواحدة (النخيل - الذرة).</li>
+        <li>تحقق عملية التكاثر أهدافها عند حدوث الإخصاب المزدوج.</li>
+        <li>أفضل صور التكاثر هو تعاقب الأجيال لأنه يجمع بين ميزات كلا نوعي التكاثر.</li>
+        <li>أي زهرة لا يمكن التمييز فيها بين الكأس والتويج يبقى أكيد زهرة نبات ذات فلقة واحدة: تيوليب - بصل - قمح - ذرة - شعير - الدوم - الموز - الزنبق - الجلاديولس - السوسن - النخيل.</li>
+        <li>والذي يظهر فيه التويج أكيد من ذوات الفلقتين: فول - بسلة - تفاح - بيتونيا - الطماطم - القرع - القطن - الكتان - البرتقال.</li>
+      </ul>
+      <h3 class="sub-h">أفكار التكاثر في النباتات الزهرية</h3>
+      <p><strong>بالنسبة لحبوب اللقاح:</strong></p>
+      <div class="note">خلايا جرثومية أمية في كيس واحد (2ن) ← انقسام ميوزي ← 4 خلايا جرثومية أمية في متك (ن) ← انقسام ميتوزي ← حبوب اللقاح (ن) [النواة الأنبوبية · النواة المولدة · الجراثيم الصغيرة] ← نواتان ذكريتان.</div>
+      <ul>
+        <li>عدد حبوب اللقاح في زهرة كاملة = عدد حبوب اللقاح في سداة واحدة × عدد الأسدية.</li>
+      </ul>
+      <p><strong>بالنسبة للبويضات:</strong></p>
+      <div class="note">خلية جرثومية أمية (2ن) ← انقسام ميوزي ← 4 خلايا (ن) [خلية كيس جنيني واحدة + 3 خلايا تتحلل] ← انقسام ميتوزي 3 مرات ← 8 أنوية.</div>
+      <ul>
+        <li>عدد الخلايا الجرثومية الأمية = عدد البويضات = عدد البيضات.</li>
+      </ul>
+    </section>
+
+    <section class="body-sec">
+      <h2>مسائل التكاثر في النباتات الزهرية</h2>
+      <table class="book-table compare">
+        <caption>1) يحتوي كل كيس في متك إحدى الأزهار على 10 خلايا جرثومية أمية، احسب:</caption>
+        <thead><tr><th>المطلوب</th><th>الحل</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">عدد حبوب اللقاح المتكونة في كل كيس</th><td data-col="الحل">40</td></tr>
+          <tr><th scope="row">عدد حبوب اللقاح المتكونة في المتك</th><td data-col="الحل">160</td></tr>
+          <tr><th scope="row">عدد الأنوية الذكرية في حبوب اللقاح عند الإنبات في المتك</th><td data-col="الحل">320</td></tr>
+          <tr><th scope="row">عدد الأنوية الأنبوبية في حبوب اللقاح في المتك</th><td data-col="الحل">160</td></tr>
+          <tr><th scope="row">عدد الجراثيم الصغيرة التي تتكون داخل المتك</th><td data-col="الحل">160</td></tr>
+        </tbody>
+      </table>
+      <table class="book-table compare">
+        <caption>2) إذا علمت أن إحدى أزهار البطيخ تحتوي على خمس مبايض وكل مبيض يحتوي على 50 بويضة احسب:</caption>
+        <thead><tr><th>المطلوب</th><th>الحل</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">عدد ثمار البطيخ الناتجة بعد الإخصاب</th><td data-col="الحل">5</td></tr>
+          <tr><th scope="row">عدد البذور الناتجة بعد الإخصاب داخل كل ثمرة</th><td data-col="الحل">50</td></tr>
+          <tr><th scope="row">عدد الأنوية التي تشارك في تكوين كل بذرة</th><td data-col="الحل">5</td></tr>
+          <tr><th scope="row">عدد الأنوية التي تشارك في تكوين الثمرة الواحدة</th><td data-col="الحل">250</td></tr>
+        </tbody>
+      </table>
+      <table class="book-table compare">
+        <caption>3) بويضة تحتوي على 10 خلايا جرثومية أمية احسب:</caption>
+        <thead><tr><th>المطلوب</th><th>الحل</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">عدد الخلايا الجرثومية المتحللة قبل تكوين الكيس الجنيني</th><td data-col="الحل">30</td></tr>
+          <tr><th scope="row">عدد الأكياس الجنينية المتكونة</th><td data-col="الحل">10</td></tr>
+          <tr><th scope="row">عدد الخلايا البيضية المتكونة</th><td data-col="الحل">10</td></tr>
+          <tr><th scope="row">عدد الخلايا السمتية الناتجة قبل الإخصاب</th><td data-col="الحل">30</td></tr>
+          <tr><th scope="row">عدد الخلايا المساعدة المتكونة قبل الإخصاب</th><td data-col="الحل">20</td></tr>
+          <tr><th scope="row">عدد الأنوية القطبية قبل الإخصاب</th><td data-col="الحل">20</td></tr>
+          <tr><th scope="row">عدد الخلايا المساعدة والسمتية بعد الإخصاب</th><td data-col="الحل">0</td></tr>
+        </tbody>
+      </table>
+    </section>
+
     <div class="lesson-nav">
       <a href="biology-v2-ch3.html">→ كل دروس الفصل</a>
       <a href="biology-v2-ch3-l3.html">→ الدرس السابق</a>
       <a href="biology-v2-ch3-l5.html">الدرس التالي ←</a>
+      <a href="#sharh">الشرح</a>
     </div>
   </section>
 </main>
