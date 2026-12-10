@@ -1,0 +1,1205 @@
+/* جزء ١: الواجهة المشتركة والصفحة الرئيسية */
+window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
+  /* القائمة والتذييل */
+  "موقعي": "My Site",
+  "⌂ الرئيسية": "⌂ Home",
+  "الرئيسية": "Home",
+  "الأقسام التعليمية": "Subjects",
+  "عن الموقع": "About",
+  "مميزات الموقع": "Features",
+  "🌐 المترجم": "🌐 Translator",
+  "⚙️ الإعدادات": "⚙️ Settings",
+  "جميع الحقوق محفوظة © 2026": "All rights reserved © 2026",
+  "جميع الحقوق محفوظة © 2026 | منصة مذاكرة": "All rights reserved © 2026 | Study platform",
+  "صُنع للتعلّم والتطوير": "Made for learning and growth",
+  "قريباً": "Coming soon",
+  "قريبًا": "Coming soon",
+
+  /* الصفحة الرئيسية */
+  "✨ منصة تعليمية في تطور مستمر": "✨ A learning platform that keeps growing",
+  "ابدأ رحلتك في": "Start your journey in",
+  "التعلّم والتفوّق": "learning and excellence",
+  "ابدأ المذاكرة": "Start studying",
+  "اكتشف الموقع": "Explore the site",
+  "كمّل من حيث وقفت": "Pick up where you left off",
+  "📘 شرح مبسّط": "📘 Clear explanations",
+  "🧪 تجارب تفاعلية": "🧪 Interactive experiments",
+  "⚡ تعلّم بالفهم": "⚡ Learn by understanding",
+  "اختار طريقك": "Choose your path",
+  "المواد": "Subjects",
+  "الدراسية": "school",
+  "الكل": "All",
+  "علمي": "Science",
+  "أدبي": "Arts",
+  "الفيزياء": "Physics",
+  "شرح الدروس والقوانين والمسائل والتجارب التفاعلية.": "Lessons, laws, problems and interactive experiments.",
+  "دخول قسم الفيزياء ←": "Enter Physics →",
+  "الكيمياء": "Chemistry",
+  "شرح المفاهيم والمعادلات والتفاعلات والتدريبات.": "Concepts, equations, reactions and practice.",
+  "الأحياء": "Biology",
+  "منهج الأحياء 2027 مقسم فصول ودروس، مع الشرح والمختصرات.": "The 2027 biology curriculum, split into chapters and lessons, with explanations and summaries.",
+  "دخول قسم الأحياء ←": "Enter Biology →",
+  "الرياضيات": "Mathematics",
+  "شرح القواعد والأفكار الرياضية مع أمثلة ومسائل متنوعة.": "Rules and ideas, with worked examples and varied problems.",
+  "التاريخ": "History",
+  "شرح منهج تاريخ مصر والعرب الحديث والمعاصر، مع الفصول والدروس والتدريبات.": "Modern and contemporary history of Egypt and the Arab world, with chapters, lessons and exercises.",
+  "دخول قسم التاريخ ←": "Enter History →",
+  "الجغرافيا": "Geography",
+  "فهم الظواهر الجغرافية والسكانية والاقتصادية والخرائط.": "Physical, human and economic geography, and maps.",
+  "الفلسفة والمنطق": "Philosophy and Logic",
+  "التعرّف على الأفكار الفلسفية ومهارات التفكير والاستدلال المنطقي.": "Philosophical ideas, thinking skills and logical reasoning.",
+  "علم النفس والاجتماع": "Psychology and Sociology",
+  "فهم السلوك الإنساني والعلاقات والظواهر الاجتماعية.": "Human behaviour, relationships and social phenomena.",
+  "الإحصاء": "Statistics",
+  "تنظيم البيانات وقراءتها وتحليلها وحل المسائل الإحصائية.": "Organising, reading and analysing data, and solving statistics problems.",
+  "اللغة العربية": "Arabic Language",
+  "النحو والبلاغة والأدب والنصوص والقراءة.": "Grammar, rhetoric, literature, texts and reading.",
+  "اللغة الإنجليزية": "English Language",
+  "القواعد والكلمات والقراءة والترجمة والتدريبات.": "Grammar, vocabulary, reading, translation and practice.",
+  "القرآن الكريم": "The Holy Quran",
+  "دخول المصحف ←": "Open the Quran →",
+  "التفسير": "Tafsir",
+  "دخول قسم التفسير ←": "Enter Tafsir →",
+  "الحديث": "Hadith",
+  "دراسة الأحاديث ومعانيها وما يستفاد منها.": "Hadith texts, their meanings and the lessons drawn from them.",
+  "التوحيد": "Tawhid",
+  "شرح موضوعات التوحيد والمفاهيم الأساسية.": "Topics of Tawhid and its core concepts.",
+  "الفقه": "Fiqh",
+  "دراسة المسائل الفقهية وأحكامها.": "Fiqh questions and their rulings.",
+  "النحو والصرف": "Grammar and Morphology",
+  "القواعد والتطبيقات اللغوية والتدريبات.": "Rules, language practice and exercises.",
+  "البلاغة": "Rhetoric",
+  "فهم الأساليب البلاغية والتطبيق عليها.": "Understanding rhetorical styles and applying them.",
+  "الأدب والنصوص": "Literature and Texts",
+  "دراسة النصوص والأدب وتحليل الأفكار.": "Texts, literature and analysing ideas.",
+  "أدوات تعليمية": "Learning tools",
+  "تعلّم بطريقة": "Learn in an",
+  "تفاعلية": "interactive way",
+  "المعمل الافتراضي": "Virtual lab",
+  "استكشف التجارب والمحاكاة، وغيّر القيم وشاهد كيف تتغير النتائج.": "Explore experiments and simulations: change the values and watch the results change.",
+  "دخول المعمل ←": "Enter the lab →",
+  "معمل الأحياء": "Biology lab",
+  "دخول معمل الأحياء ←": "Enter the biology lab →",
+  "المترجم": "Translator",
+  "ترجم النصوص بين العربية والإنجليزية والفرنسية والألمانية والإسبانية بسهولة.": "Translate text between Arabic, English, French, German and Spanish.",
+  "افتح المترجم ←": "Open the translator →",
+  "حكاية": "The story of",
+  "الموقع": "the site",
+  "ماذا ستجد هنا؟": "What will you find here?",
+  "أدوات تساعدك": "Tools that help you",
+  "تفهم وتطبّق": "understand and apply",
+  "شرح الدروس": "Lesson explanations",
+  "تدرّج في شرح الأفكار الأساسية وربطها ببعضها، مع أمثلة توضيحية.": "A step-by-step walk through the core ideas, linked together, with worked examples.",
+  "القوانين": "Laws",
+  "مراجعة القوانين والعلاقات الرياضية واستخدامها في حل المسائل.": "Reviewing the laws and mathematical relations, and using them to solve problems.",
+  "التطبيق العملي": "Hands-on practice",
+  "محاكاة وتجارب تفاعلية تساعدك تربط القوانين بالظواهر الفيزيائية.": "Simulations and interactive experiments that connect the laws to physical phenomena.",
+  "جاهز تبدأ؟": "Ready to start?",
+  "استعرض المواد الدراسية ←": "Browse the subjects →"
+});
+/* جزء ٢: صفحات المواد (أحياء، فيزياء، قرآن، تفسير، تاريخ) */
+window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
+  /* قسم الأحياء */
+  "🧬 منهج الأحياء · فهرس كتابك": "🧬 Biology curriculum · your book's contents",
+  "قسم": "Section",
+  "الأحياء للصف الثالث الثانوي، مقسم على فهرس كتابك: ٦ فصول و١٨ درسًا.": "Third-year secondary biology, laid out as your book's contents: 6 chapters and 18 lessons.",
+  "الفصول": "Chapters",
+  "الدروس": "Lessons",
+  "فصول": "chapters",
+  "المنهج": "Curriculum",
+  "الفصل الأول: الدعامة والحركة في الكائنات الحية": "Chapter 1: Support and Movement in Living Organisms",
+  "2 دروس": "2 lessons",
+  "افتح الفصل ←": "Open the chapter →",
+  "الفصل الثاني: التنسيق الهرموني في الكائنات الحية": "Chapter 2: Hormonal Coordination in Living Organisms",
+  "الفصل الثالث: التكاثر في الكائنات الحية": "Chapter 3: Reproduction in Living Organisms",
+  "6 دروس": "6 lessons",
+  "الفصل الرابع: المناعة في الكائنات الحية": "Chapter 4: Immunity in Living Organisms",
+  "3 دروس": "3 lessons",
+  "الفصل الخامس: الحمض النووي DNA والمعلومات الوراثية": "Chapter 5: DNA and Genetic Information",
+  "الفصل السادس: الحمض النووي DNA وتخليق البروتين": "Chapter 6: DNA and Protein Synthesis",
+  "أدوات": "Tools",
+  "شرح كل درس مع صور الكتاب.": "A full explanation of every lesson with the book's figures.",
+  "مختصرات الدروس": "Lesson summaries",
+  "مختصر لكل درس للمراجعة السريعة.": "A short summary of each lesson for quick revision.",
+  "بنك أسئلة": "Question bank",
+  "أسئلة الفصول مع الإجابات.": "Chapter questions with answers.",
+  "تجارب وتشريح تفاعلي لمادة الأحياء.": "Interactive experiments and dissection for biology.",
+  "الكميات والمصطلحات": "Quantities and terms",
+  "مصطلحات المادة مرتبة للبحث السريع.": "The subject's terms, arranged for quick lookup.",
+  "الاختبارات": "Quizzes",
+  "اختبارات قصيرة على كل فصل.": "Short quizzes on each chapter.",
+  "منهج الأحياء للصف الثالث الثانوي": "Biology curriculum, third-year secondary",
+
+  /* قسم الفيزياء */
+  "عالم الفيزياء": "The world of physics",
+  "⚡ بوابتك إلى فهم الفيزياء": "⚡ Your gateway to understanding physics",
+  "اكتشف أسرار": "Discover the secrets of",
+  "ابدأ رحلتك التعليمية": "Start your learning journey",
+  "اكتشف المعمل الافتراضي": "Explore the virtual lab",
+  "أبواب": "Units",
+  "الأبواب المتاحة": "Available units",
+  "الباب الأول: التيار الكهربي وقانون أوم": "Unit 1: Electric current and Ohm's law",
+  "التيار الكهربي وقانون أوم، وتوصيل المقاومات. مع كل درس الشرح والمختصر.": "Electric current, Ohm's law and resistor combinations, with an explanation and a summary for every lesson.",
+  "● درسان متاحان": "● Two lessons available",
+  "افتح الباب ←": "Open the unit →",
+  "اختر طريقك": "Choose your path",
+  "ماذا تريد أن": "What do you want",
+  "تتعلم اليوم؟": "to learn today?",
+  "شرح منظم للدروس، يبدأ من الفكرة الأساسية ويتدرج إلى التطبيقات والأمثلة.": "Structured lesson explanations that start from the core idea and build up to applications and examples.",
+  "دخول الدروس ←": "Open the lessons →",
+  "راجع قوانين الفيزياء ومعاني الرموز والعلاقات المهمة بطريقة مرتبة.": "Review physics laws, what the symbols mean and the key relations, in an organised way.",
+  "استعراض القوانين ←": "Browse the laws →",
+  "الكميات الفيزيائية": "Physical quantities",
+  "استعراض الكميات ←": "Browse the quantities →",
+  "أسئلة اختيار من متعدد وأسئلة مقالية، مع تصحيح إجاباتك وحلول نموذجية.": "Multiple-choice and essay questions, with your answers marked and model solutions.",
+  "دخول بنك الأسئلة ←": "Open the question bank →",
+  "اختبر فهمك وتابع تقدمك من خلال تدريبات واختبارات على أجزاء المنهج.": "Test your understanding and track your progress with practice and quizzes on each part of the curriculum.",
+  "⚡ المعمل الافتراضي": "⚡ Virtual lab",
+  "⚡ المعمل الافتراضي للفيزياء": "⚡ Virtual physics lab",
+
+  /* القرآن والتفسير */
+  "📖 المواد الشرعية · الصف الثالث الثانوي": "📖 Religious subjects · Third-year secondary",
+  "محتوى المنهج": "Curriculum content",
+  "محتوى القسم": "Section content",
+  "سور": "Surahs",
+  "جزء الذاريات": "Juz' al-Dhariyat",
+  "سورة الذاريات": "Surah al-Dhariyat",
+  "ستون آية": "60 verses",
+  "دخول السورة ←": "Open the surah →",
+  "سورة الطور": "Surah at-Tur",
+  "تسع وأربعون آية": "49 verses",
+  "سورة النجم": "Surah an-Najm",
+  "اثنتان وستون آية": "62 verses",
+  "الوحي وصدق الرسول ﷺ، ومشاهد القيامة، وإبطال عقائد المشركين في الملائكة والأصنام.": "Revelation and the truthfulness of the Messenger ﷺ, scenes of the Day of Judgement, and the refutation of the polytheists' beliefs about angels and idols.",
+  "سورة القمر": "Surah al-Qamar",
+  "خمس وخمسون آية": "55 verses",
+  "سورة الرحمن": "Surah ar-Rahman",
+  "ثمان وسبعون آية": "78 verses",
+  "المصحف و": "The mushaf and",
+  "المتشابهات": "similar verses",
+  "المصحف": "The mushaf",
+  "متشابهات سورة البقرة": "Similar verses in Surah al-Baqarah",
+  "تأملات في المتشابهات وانفرادات سورة البقرة.": "Reflections on the similar and unique verses of Surah al-Baqarah.",
+  "فتح الملف ←": "Open the file →",
+  "تفسير سورة الذاريات": "Tafsir of Surah al-Dhariyat",
+  "تفسير سورة النجم": "Tafsir of Surah an-Najm",
+  "تفسير سورة القمر": "Tafsir of Surah al-Qamar",
+  "تفسير سورة الرحمن": "Tafsir of Surah ar-Rahman",
+  "تفسير سورة الطور": "Tafsir of Surah at-Tur",
+  "سورة الذاريات | التفسير": "Surah al-Dhariyat | Tafsir",
+
+  /* التاريخ */
+  "🏛️ المواد الأدبية · الصف الثالث الثانوي": "🏛️ Literary subjects · Third-year secondary",
+  "الكتاب": "Book",
+  "الفصل الأول": "Chapter 1",
+  "الحملة الفرنسية على مصر والشام": "The French campaign in Egypt and the Levant",
+  "أسباب الحملة، أحوال المجتمع المصري، المقاومة، جلاء الحملة وآثار الوجود الفرنسي.": "Causes of the campaign, conditions in Egyptian society, the resistance, the withdrawal and the legacy of the French presence.",
+  "دخول الفصل الأول ←": "Open Chapter 1 →",
+  "الفصل الثاني": "Chapter 2",
+  "بناء الدولة الحديثة في مصر": "Building the modern state in Egypt",
+  "بناء الدولة الحديثة في مصر خلال القرن التاسع عشر وحتى الثورة العرابية.": "Building the modern Egyptian state through the nineteenth century up to the Urabi Revolt.",
+  "دخول الفصل الثاني ←": "Open Chapter 2 →",
+  "الفصل الثالث": "Chapter 3",
+  "مصر منذ الثورة العرابية حتى الحرب العالمية الأولى": "Egypt from the Urabi Revolt to the First World War",
+  "التطورات السياسية في مصر حتى الحرب العالمية الأولى.": "Political developments in Egypt up to the First World War.",
+  "دخول الفصل الثالث ←": "Open Chapter 3 →",
+  "الفصل الرابع": "Chapter 4",
+  "مصر بعد الحرب العالمية الأولى": "Egypt after the First World War",
+  "ثورة 1919، تصريح 28 فبراير، دستور 1923، ومعاهدة 1936.": "The 1919 revolution, the 28 February declaration, the 1923 constitution and the 1936 treaty.",
+  "دخول الفصل الرابع ←": "Open Chapter 4 →",
+  "الفصل الخامس": "Chapter 5",
+  "التوسع الاستعماري في البلاد العربية قبل الحرب العالمية الأولى": "Colonial expansion in the Arab world before the First World War",
+  "التوسع الاستعماري في البلاد العربية قبل الحرب العالمية الأولى وحتى الاستقلال.": "Colonial expansion in the Arab world before the First World War, up to independence.",
+  "دخول الفصل الخامس ←": "Open Chapter 5 →",
+  "الفصل السادس": "Chapter 6",
+  "التوسع الاستعماري في البلاد العربية بعد الحرب العالمية الأولى": "Colonial expansion in the Arab world after the First World War",
+  "التوسع الاستعماري في البلاد العربية بعد الحرب العالمية الأولى وحتى الاستقلال.": "Colonial expansion in the Arab world after the First World War, up to independence.",
+  "دخول الفصل السادس ←": "Open Chapter 6 →",
+  "الفصل السابع": "Chapter 7",
+  "مصر وقضايا العالم العربي المعاصر": "Egypt and contemporary Arab world issues",
+  "دور مصر في قضايا العالم العربي المعاصر.": "Egypt's role in contemporary Arab world issues.",
+  "دخول الفصل السابع ←": "Open Chapter 7 →",
+  "الفصل الثامن": "Chapter 8",
+  "ثورتا 25 يناير 2011 و30 يونيو 2013": "The 25 January 2011 and 30 June 2013 revolutions",
+  "الأحداث والتطورات المرتبطة بالثورتين.": "The events and developments around the two revolutions.",
+  "دخول الفصل الثامن ←": "Open Chapter 8 →"
+});
+/* جزء ٣: المعمل والمترجم والإعدادات وأدوات الدرس */
+window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
+  /* المعمل */
+  "☀️ الوضع الفاتح": "☀️ Light mode",
+  "اكتشف فروع الفيزياء داخل معمل واحد": "Explore the branches of physics in one lab",
+  "الكهرباء": "Electricity",
+  "افتح معمل الكهرباء الحالي بأجهزته وتوصيلاته وأدوات التحليل.": "Open the electricity lab with its devices, wiring and analysis tools.",
+  "الميكانيكا": "Mechanics",
+  "الحركة والقوى والاحتكاك والتصادم والبكرات.": "Motion, forces, friction, collisions and pulleys.",
+  "المغناطيسية": "Magnetism",
+  "المغناطيس والمجالات والملفات الكهرومغناطيسية.": "Magnets, fields and electromagnetic coils.",
+  "البصريات": "Optics",
+  "المرايا والعدسات والمنشور ومسارات الضوء.": "Mirrors, lenses, the prism and light paths.",
+  "الموجات والصوت": "Waves and sound",
+  "الاهتزازات والتداخل والحيود والرنين.": "Oscillations, interference, diffraction and resonance.",
+  "الحرارة": "Heat",
+  "انتقال الحرارة والتمدد والتحولات الحرارية.": "Heat transfer, expansion and thermal changes.",
+  "الموائع": "Fluids",
+  "الضغط والكثافة والطفو ومبدأ برنولي.": "Pressure, density, buoyancy and Bernoulli's principle.",
+  "الفيزياء الحديثة": "Modern physics",
+  "الذرة والفوتونات والتأثير الكهروضوئي.": "The atom, photons and the photoelectric effect.",
+  "الفيزياء النووية": "Nuclear physics",
+  "النواة والنشاط الإشعاعي والتحولات النووية.": "The nucleus, radioactivity and nuclear changes.",
+  "الفلك": "Astronomy",
+  "الجاذبية والمدارات وحركة الكواكب.": "Gravity, orbits and planetary motion.",
+  "⚡ معمل الكهرباء": "⚡ Electricity lab",
+  "↩ العودة إلى فروع المعمل": "↩ Back to the lab branches",
+  "⚡ المعمل الافتراضي للكهرباء": "⚡ Virtual electricity lab",
+  "كوّن دائرتك الكهربائية، وصّل الأجهزة، وشغّل المحاكاة": "Build your circuit, connect the devices and run the simulation",
+  "🧰 أدوات المعمل": "🧰 Lab tools",
+  "▶️ تشغيل التحليل": "▶️ Start analysis",
+  "■ إيقاف": "■ Stop",
+  "↻ إعادة ضبط": "↻ Reset",
+  "حذف الجهاز المحدد": "Delete the selected device",
+  "حذف السلك المحدد": "Delete the selected wire",
+  "طاولة التجارب الكهربائية": "Electricity workbench",
+  "🧵 التحكم في الأسلاك": "🧵 Wire controls",
+  "شكل السلك:": "Wire shape:",
+  "تلقائي ذكي": "Smart auto",
+  "مستقيم": "Straight",
+  "زوايا 90°": "90° angles",
+  "منحني": "Curved",
+  "مسار يدوي": "Manual path",
+  "اللون:": "Colour:",
+  "السمك:": "Thickness:",
+  "تطبيق على السلك المحدد": "Apply to the selected wire",
+  "✏️ إضافة نقاط للمسار": "✏️ Add path points",
+  "✔ إنهاء الرسم اليدوي": "✔ Finish manual drawing",
+  "مسح نقاط المسار": "Clear the path points",
+  "إعدادات الجهاز": "Device settings",
+  "أضف الأجهزة، ثم وصّل أطرافها لتكوين دائرة كهربائية.": "Add devices, then connect their terminals to build a circuit.",
+  "⚙️ معمل الميكانيكا": "⚙️ Mechanics lab",
+  "معمل الميكانيكا التفاعلي": "Interactive mechanics lab",
+  "التجارب": "Experiments",
+  "الحركة المنتظمة": "Uniform motion",
+  "سرعة ثابتة وإزاحة": "Constant speed and displacement",
+  "الحركة بعجلة منتظمة": "Motion with uniform acceleration",
+  "سرعة ابتدائية وقوة واحتكاك": "Initial speed, force and friction",
+  "السقوط الحر والقذف الرأسي": "Free fall and vertical projection",
+  "ارتفاع وسرعة وزمن": "Height, speed and time",
+  "المستوى المائل": "The inclined plane",
+  "المركبات والاحتكاك": "Components and friction",
+  "البكرات وأتود": "Pulleys and loads",
+  "الشد والعجلة": "Tension and acceleration",
+  "المقذوفات": "Projectiles",
+  "المدى والارتفاع": "Range and height",
+  "التصادم والزخم": "Collisions and momentum",
+  "مرن وغير مرن": "Elastic and inelastic",
+  "الحركة الدائرية": "Circular motion",
+  "سرعة مركزية وقوة": "Centripetal speed and force",
+  "الشغل والطاقة": "Work and energy",
+  "طاقة وحفظ الطاقة": "Energy and its conservation",
+  "قوانين نيوتن": "Newton's laws",
+  "قوى ورد فعل واتزان": "Forces, reaction and equilibrium",
+  "الحركة الدورانية": "Rotational motion",
+  "عزم وقصور ذاتي": "Torque and moment of inertia",
+  "الحركة الاهتزازية": "Oscillatory motion",
+  "نابض وحركة توافقية": "Spring and simple harmonic motion",
+  "قوة الجذب والسرعة المدارية": "Gravitational force and orbital speed",
+  "الحركة الخطية": "Linear motion",
+  "جاهز للتجربة": "Ready to run",
+  "منحنى الإزاحة – الزمن": "Displacement–time graph",
+  "منحنى السرعة المتجهة – الزمن": "Velocity–time graph",
+  "منحنى مقدار السرعة – الزمن": "Speed–time graph",
+  "منحنى العجلة – الزمن": "Acceleration–time graph",
+  "شاهد الجسم يتحرك على مسار أفقي تحت تأثير القوة والاحتكاك.": "Watch the body move along a horizontal track under force and friction.",
+  "إعدادات التجربة": "Experiment settings",
+  "▶ تشغيل": "▶ Start",
+  "Ⅱ إيقاف مؤقت": "Ⅱ Pause",
+  "بيانات الحركة اللحظية": "Live motion data",
+  "الفكرة الفيزيائية": "The physics idea",
+  "اختر القيم ثم اضغط تشغيل لبدء المحاكاة.": "Choose the values, then press Start to begin the simulation.",
+  "🧲 معمل المغناطيسية": "🧲 Magnetism lab",
+  "معمل المغناطيسية التفاعلي": "Interactive magnetism lab",
+  "● محاكاة تفاعلية": "● Interactive simulation",
+  "ابدأ استكشاف المغناطيسية": "Start exploring magnetism",
+  "مناسب للتعلم والمراجعة": "Good for learning and revision",
+  "التجارب التعليمية الموجهة": "Guided learning experiments",
+  "اختر تجربة، تعرّف على هدفها وأدواتها، ثم اتبع تعليمات واضحة حتى تصل إلى النتيجة.": "Pick an experiment, learn its aim and tools, then follow clear steps until you reach the result.",
+  "اختيار تجربة": "Choose an experiment",
+  "حرية التجربة والاستكشاف": "Free experimentation and exploration",
+  "المعمل المفتوح": "The open lab",
+  "ابدأ بمنضدة فارغة، أضف الأجهزة ورتّبها وغيّر قيمها بحرية، ثم استكشف ما يحدث.": "Start from an empty bench, add devices, arrange them and change their values freely, then explore what happens.",
+  "دخول المعمل": "Enter the lab",
+  "← تغيير طريقة العمل": "← Change how you work",
+  "وضع التجارب الموجهة": "Guided experiments mode",
+  "كيف أستخدم المعمل؟": "How do I use the lab?",
+  "أول مرة تستخدم المعمل؟ اتبع الخطوات دي": "First time in the lab? Follow these steps",
+  "إخفاء": "Hide",
+  "دليل التجربة": "Experiment guide",
+  "السابق": "Previous",
+  "الخطوة التالية": "Next step",
+  "إنهاء الإرشاد": "End the guide",
+  "⭕ ملف دائري": "⭕ Circular coil",
+  "〰️ سلك مستقيم طويل": "〰️ Long straight wire",
+  "🧭 كثافة الفيض المغناطيسي": "🧭 Magnetic flux density",
+  "🌀 ملف لولبي": "🌀 Solenoid",
+  "المجال المغناطيسي لمغناطيس قضيب": "The magnetic field of a bar magnet",
+  "جاهز": "Ready",
+  "القطب الشمالي N": "North pole N",
+  "القطب الجنوبي S": "South pole S",
+  "خطوط المجال": "Field lines",
+  "منضدة التجارب": "Workbench",
+  "منظور 3D": "3D view",
+  "منظور 2D": "2D view",
+  "خزانة الأجهزة": "Device cabinet",
+  "مصدر تيار": "Power supply",
+  "تغذية الدائرة": "Supplies the circuit",
+  "ملف دائري": "Circular coil",
+  "مجال عند المركز": "Field at the centre",
+  "ملف لولبي": "Solenoid",
+  "مجال داخل الملف": "Field inside the coil",
+  "سلك مستقيم": "Straight wire",
+  "مجال حول السلك": "Field around the wire",
+  "مغناطيس قضيب": "Bar magnet",
+  "قطبان شمالي وجنوبي": "North and south poles",
+  "بوصلة": "Compass",
+  "تحديد الاتجاه": "Shows direction",
+  "أميتر": "Ammeter",
+  "قياس التيار": "Measures current",
+  "مقياس تسلا": "Teslameter",
+  "قياس المجال": "Measures the field",
+  "مقاومة متغيرة": "Variable resistor",
+  "ضبط التيار": "Adjusts the current",
+  "مفتاح": "Switch",
+  "فتح وغلق الدائرة": "Opens and closes the circuit",
+  "إزالة كل الأدوات": "Remove all tools",
+  "MAGNETISM LAB · سطح العمل": "MAGNETISM LAB · work surface",
+  "اضغط على أداة من الخزانة أو اسحبها إلى هنا": "Click a tool in the cabinet or drag it here",
+  "سطح العمل جاهز": "The work surface is ready",
+  "اسحب على المساحة الفارغة لتدوير المنظور": "Drag on empty space to rotate the view",
+  "ماذا تلاحظ؟": "What do you notice?",
+  "العودة للموقع ←": "Back to the site →",
+
+  /* المترجم */
+  "العربية": "Arabic",
+  "الإنجليزية": "English",
+  "الفرنسية": "French",
+  "الألمانية": "German",
+  "الإسبانية": "Spanish",
+  "مسح النص": "Clear the text",
+  "لصق": "Paste",
+  "نسخ الترجمة": "Copy the translation",
+  "نسخ": "Copy",
+  "ترجمة النص": "Translate",
+  "مسح الكل": "Clear all",
+  "© المترجم - أداة ترجمة النصوص": "© Translator - a text translation tool",
+
+  /* الإعدادات */
+  "🌗 المظهر": "🌗 Appearance",
+  "تغيير الوضع الليلي أو الفاتح": "Switch between dark and light mode",
+  "✍️ نوع الخط": "✍️ Font type",
+  "اختار الخط اللي تحب تقرا بيه، وهيتمسك على جهازك.": "Choose the font you like reading in. It is saved on your device.",
+  "حجم الخط": "Font size",
+  "كبّر أو صغّر كلام الدروس من 85% لحد 165%.": "Make the lesson text bigger or smaller, from 85% to 165%.",
+  "افتراضي": "Default",
+  "⭐ المفضلة": "⭐ Favourites",
+  "الدروس اللي عملت عليها نجمة، دوس عليها تفتحها تاني.": "The lessons you starred. Tap one to open it again.",
+  "تصغير الخط": "Decrease font size",
+  "تكبير الخط": "Increase font size",
+  "الحركة في الكائنات الحية: قدرة الكائن الحي على تغيير موضعه أو موضع جزء منه.": "Movement in living organisms: the ability of an organism to change its position, or the position of part of it.",
+  "افتراضي ": "Default ",
+  "مختصر": "Summary",
+  "شرح": "Explanation",
+
+  /* أدوات الدرس */
+  "⭐ أضف للمفضلة": "⭐ Add to favourites",
+  "⭐ في المفضلة": "⭐ In favourites",
+  "🖨️ طباعة / حفظ PDF": "🖨️ Print / Save PDF",
+  "مصادر الصور": "Image sources"
+});
+/* جزء ٤: صفحات الفصول والدروس (الواجهة حول الدرس) */
+window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
+  "→ رجوع لقسم الأحياء": "→ Back to Biology",
+  "دروس الفصل مرتبة بالترتيب الرسمي.": "The chapter's lessons, in the official order.",
+  "دروس": "lessons",
+  "الفصل": "Chapter",
+  "جنب كل درس الشرح.": "Each lesson has its explanation next to it.",
+  "الشرح ←": "Explanation →",
+  "→ رجوع لدروس الفصل الأول": "→ Back to Chapter 1 lessons",
+  "→ رجوع لدروس الفصل الثاني": "→ Back to Chapter 2 lessons",
+  "→ رجوع لدروس الفصل الثالث": "→ Back to Chapter 3 lessons",
+  "→ رجوع لدروس الفصل الرابع": "→ Back to Chapter 4 lessons",
+  "→ رجوع لدروس الفصل الخامس": "→ Back to Chapter 5 lessons",
+  "→ رجوع لدروس الفصل السادس": "→ Back to Chapter 6 lessons",
+  "→ كل دروس الفصل": "→ All chapter lessons",
+  "الدرس التالي ←": "Next lesson →",
+  "→ الدرس السابق": "→ Previous lesson",
+
+  /* الفصل الأول */
+  "الفصل الأول: الدعامة والحركة في الكائنات الحية - الأحياء": "Chapter 1: Support and Movement in Living Organisms - Biology",
+  "الدعامة والحركة في الكائنات الحية": "Support and Movement in Living Organisms",
+  "الدعامة في الكائنات الحية - الأحياء": "Support in Living Organisms - Biology",
+  "الدعامة في الكائنات الحية": "Support in Living Organisms",
+  "الحركة في الكائنات الحية - الأحياء": "Movement in Living Organisms - Biology",
+  "الحركة في الكائنات الحية": "Movement in Living Organisms",
+  "الدرس الأول: الدعامة في الكائنات الحية": "Lesson 1: Support in Living Organisms",
+  "الدرس الثاني: الحركة في الكائنات الحية": "Lesson 2: Movement in Living Organisms",
+  "الفصل الأول: الدعامة والحركة في الكائنات الحية · الدرس الأول": "Chapter 1: Support and Movement in Living Organisms · Lesson 1",
+  "الفصل الأول: الدعامة والحركة في الكائنات الحية · الدرس الثاني": "Chapter 1: Support and Movement in Living Organisms · Lesson 2",
+
+  /* الفصل الثاني */
+  "الفصل الثاني: التنسيق الهرموني في الكائنات الحية - الأحياء": "Chapter 2: Hormonal Coordination in Living Organisms - Biology",
+  "التنسيق الهرموني في الكائنات الحية": "Hormonal Coordination in Living Organisms",
+  "الدرس الأول: التنسيق الهرموني في النبات": "Lesson 1: Hormonal Coordination in Plants",
+  "الدرس الثاني: التنسيق الهرموني في الإنسان": "Lesson 2: Hormonal Coordination in Humans",
+  "التنسيق الهرموني في النبات - الأحياء": "Hormonal Coordination in Plants - Biology",
+  "التنسيق الهرموني في الإنسان - الأحياء": "Hormonal Coordination in Humans - Biology",
+  "الفصل الثاني: التنسيق الهرموني في الكائنات الحية · الدرس الأول": "Chapter 2: Hormonal Coordination in Living Organisms · Lesson 1",
+  "الفصل الثاني: التنسيق الهرموني في الكائنات الحية · الدرس الثاني": "Chapter 2: Hormonal Coordination in Living Organisms · Lesson 2",
+
+  /* الفصل الثالث */
+  "الفصل الثالث: التكاثر في الكائنات الحية - الأحياء": "Chapter 3: Reproduction in Living Organisms - Biology",
+  "التكاثر في الكائنات الحية": "Reproduction in Living Organisms",
+  "الدرس الأول: أنواع التكاثر": "Lesson 1: Types of Reproduction",
+  "الدرس الثاني: صور التكاثر اللاجنسي": "Lesson 2: Forms of Asexual Reproduction",
+  "الدرس الثالث: صور التكاثر الجنسي": "Lesson 3: Forms of Sexual Reproduction",
+  "الدرس الرابع: التكاثر في النباتات الزهرية": "Lesson 4: Reproduction in Flowering Plants",
+  "الدرس الخامس: التكاثر في الإنسان (الجزء الأول)": "Lesson 5: Reproduction in Humans (Part 1)",
+  "الدرس السادس: التكاثر في الإنسان (الجزء الثاني)": "Lesson 6: Reproduction in Humans (Part 2)",
+
+  /* الفصل الرابع */
+  "الفصل الرابع: المناعة في الكائنات الحية - الأحياء": "Chapter 4: Immunity in Living Organisms - Biology",
+  "المناعة في الكائنات الحية": "Immunity in Living Organisms",
+  "الدرس الأول: المناعة في النبات": "Lesson 1: Immunity in Plants",
+  "الدرس الثاني: المناعة في الإنسان": "Lesson 2: Immunity in Humans",
+  "الدرس الثالث: آلية عمل الجهاز المناعي في الإنسان": "Lesson 3: How the human immune system works",
+
+  /* الفصل الخامس */
+  "الفصل الخامس: الحمض النووي DNA والمعلومات الوراثية - الأحياء": "Chapter 5: DNA and Genetic Information - Biology",
+  "الحمض النووي DNA والمعلومات الوراثية": "DNA and Genetic Information",
+  "الدرس الأول: جهود العلماء لمعرفة المادة الوراثية": "Lesson 1: The search for the genetic material",
+  "الدرس الثاني: الحمض النووي DNA": "Lesson 2: DNA",
+  "الدرس الثالث: تابع الحمض النووي DNA": "Lesson 3: DNA (continued)",
+
+  /* الفصل السادس */
+  "الفصل السادس: الحمض النووي DNA وتخليق البروتين - الأحياء": "Chapter 6: DNA and Protein Synthesis - Biology",
+  "الحمض النووي DNA وتخليق البروتين": "DNA and Protein Synthesis",
+  "الدرس الأول: RNA وتخليق البروتين": "Lesson 1: RNA and Protein Synthesis",
+  "الدرس الثاني: التكنولوجيا الجزيئية (الهندسة الوراثية)": "Lesson 2: Molecular technology (genetic engineering)"
+});
+/* جزء ٥: لوحة تحكم الأدمن */
+window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
+  "لوحة التحكم الرئيسية | إدارة المنصة": "Admin dashboard | Platform management",
+  "إدارة المنصة": "Platform management",
+  "لوحة التحكم الرئيسية": "Admin dashboard",
+  "لوحة القيادة": "Dashboard",
+  "مباشر": "Live",
+  "المواد والدروس": "Subjects and lessons",
+  "المستخدمون": "Users",
+  "الإعلانات": "Ads",
+  "المدرسون والسناتر": "Teachers and centres",
+  "الاختبارات والأسئلة": "Quizzes and questions",
+  "الإحصائيات والتقارير": "Statistics and reports",
+  "إعدادات الموقع": "Site settings",
+  "الصلاحيات والأمان": "Permissions and security",
+  "اتصال Supabase": "Supabase connection",
+  "بانتظار التحقق من الجلسة": "Checking your session",
+  "↗ عرض الموقع": "↗ View the site",
+  "مساحة إدارة الموقع": "Site management area",
+  "مدير المنصة": "Platform admin",
+  "تسجيل الخروج": "Sign out",
+  "دخول المسؤول": "Admin sign in",
+  "سجّل الدخول بحساب المسؤول الذي أنشأته في Supabase. لا يوجد إنشاء حساب من هذه الصفحة.": "Sign in with the admin account you created in Supabase. Accounts cannot be created from this page.",
+  "البريد الإلكتروني": "Email",
+  "كلمة المرور": "Password",
+  "تسجيل الدخول": "Sign in",
+  "نظرة عامة": "Overview",
+  "أهلاً بك في لوحة إدارة المنصة": "Welcome to the platform dashboard",
+  "من هنا تدير محتوى الموقع وإعلاناته وإعداداته من مكان واحد.": "Manage the site's content, ads and settings from one place.",
+  "إجمالي الإعلانات": "Total ads",
+  "كل الإعلانات في قاعدة البيانات": "Every ad in the database",
+  "ظاهر على الموقع الآن": "Live on the site now",
+  "منشور ومفعّل وفي تاريخ العرض": "Published, active and within its display dates",
+  "مسودات": "Drafts",
+  "لم تُنشر بعد": "Not published yet",
+  "موقوفة": "Paused",
+  "التفعيل مغلق": "Switched off",
+  "مجدولة": "Scheduled",
+  "تاريخ بدايتها لم يبدأ بعد": "Its start date has not arrived",
+  "منتهية": "Ended",
+  "تجاوزت تاريخ النهاية": "Past its end date",
+  "زيارات الموقع": "Site visits",
+  "تُقرأ من عداد الزيارات في Supabase": "Read from the visit counter in Supabase",
+  "تحديث": "Refresh",
+  "الوصول السريع": "Quick access",
+  "إدارة الإعلانات": "Manage ads",
+  "إضافة وتعديل وإيقاف": "Add, edit and pause",
+  "إحصائيات الزوار": "Visitor statistics",
+  "التقارير": "Reports",
+  "قيد التطوير": "In development",
+  "هيكل إدارة المحتوى": "Content management structure",
+  "أرقام الموقع بتتحدث لوحدها كل ٢٠ ثانية من غير ما تعمل تحديث للصفحة.": "The site numbers refresh by themselves every 20 seconds, with no need to reload the page.",
+  "زائر على الموقع دلوقتي": "visitors on the site right now",
+  "لسه بيحمّل…": "Still loading…",
+  "مشاهدات النهاردة": "Views today",
+  "كل صفحة اتفتحت من نص الليل": "Every page opened since midnight",
+  "زوار النهاردة": "Visitors today",
+  "متصفحات مختلفة": "Different browsers",
+  "مشاهدات آخر ساعة": "Views in the last hour",
+  "آخر ٦٠ دقيقة": "The last 60 minutes",
+  "متوسط المشاهدات للزائر": "Views per visitor",
+  "مشاهدات ÷ زوار النهاردة": "Views ÷ today's visitors",
+  "حركة الموقع — آخر ٢٤ ساعة": "Site traffic, last 24 hours",
+  "كل نقطة = عدد مشاهدات الصفحات في الساعة دي (بتوقيت القاهرة).": "Each point is the number of page views in that hour (Cairo time).",
+  "دالة الأرقام المباشرة مش متسطّبة في Supabase بعد، فالأرقام دي من إحصائيات اليوم العادية.": "The live-numbers function is not installed in Supabase yet, so these figures come from the normal daily statistics.",
+  "أكتر ١٠ دروس بتتفتح": "Top 10 lessons opened",
+  "آخر ٧ أيام — عدد المشاهدات وعدد الطلاب.": "Last 7 days: views and students.",
+  "أداء الإعلانات": "Ad performance",
+  "آخر ٧ أيام — ظهور وضغط ونسبة الضغط.": "Last 7 days: impressions, clicks and click rate.",
+  "إضافة إعلان جديد": "Add a new ad",
+  "الحقول المعلّمة بـ * مطلوبة. المعاينة بجانبك تتحدث أثناء الكتابة.": "Fields marked * are required. The preview beside you updates as you type.",
+  "عنوان الإعلان *": "Ad title *",
+  "مكان الظهور": "Placement",
+  "أعلى الصفحة الرئيسية": "Top of the home page",
+  "وسط الصفحة الرئيسية": "Middle of the home page",
+  "أسفل الصفحة الرئيسية": "Bottom of the home page",
+  "كل الصفحات (داخل المحتوى)": "All pages (inside the content)",
+  "إعلان عائم ثابت فوق الصفحات": "Floating ad fixed over the pages",
+  "شاشة البداية (بتظهر أول ما الموقع يفتح وتتقفل بزر ×)": "Splash screen (shows when the site opens, closes with ×)",
+  "وصف الإعلان": "Ad description",
+  "صورة الإعلان": "Ad image",
+  "الرابط عند الضغط على الإعلان": "Link when the ad is clicked",
+  "يجب أن يبدأ بـ https://": "Must start with https://",
+  "تاريخ بداية العرض": "Display start date",
+  "تاريخ نهاية العرض": "Display end date",
+  "حالة النشر": "Publish status",
+  "منشور": "Published",
+  "مسودة": "Draft",
+  "التفعيل": "Active",
+  "مفعّل": "Active",
+  "متوقف": "Off",
+  "حفظ الإعلان": "Save the ad",
+  "إلغاء التعديل": "Cancel editing",
+  "معاينة قبل النشر": "Preview before publishing",
+  "معاينة كاملة كما يراها الزائر": "Full preview, as the visitor sees it",
+  "هذه معاينة فقط، ولا تنشر شيئًا. النشر يتم عند الضغط على «حفظ الإعلان».": "This is only a preview and publishes nothing. It goes live when you press Save the ad.",
+  "الإعلانات الحالية": "Current ads",
+  "ابحث أو فلتر، ثم عدّل أو أوقف أو احذف أو عاين.": "Search or filter, then edit, pause, delete or preview.",
+  "تحديث القائمة": "Refresh the list",
+  "كل أماكن الظهور": "All placements",
+  "أعلى الرئيسية": "Top of the home page",
+  "وسط الرئيسية": "Middle of the home page",
+  "أسفل الرئيسية": "Bottom of the home page",
+  "كل الصفحات": "All pages",
+  "عائم": "Floating",
+  "شاشة البداية": "Splash screen",
+  "كل الحالات": "All statuses",
+  "ظاهر الآن": "Live now",
+  "موقوف": "Paused",
+  "الأحدث أولًا": "Newest first",
+  "الأقدم أولًا": "Oldest first",
+  "أبجديًا بالعنوان": "Alphabetical by title",
+  "مسح الفلاتر": "Clear the filters",
+  "جارٍ التحميل...": "Loading...",
+  "الظاهر الآن = منشور + مفعّل + داخل تاريخ العرض": "Live now = published + active + inside the display dates",
+  "جارٍ تحميل الإعلانات...": "Loading the ads...",
+  "إدارة المواد والدروس": "Manage subjects and lessons",
+  "هيكل القسم جاهز — الوظائف قيد التطوير": "The section is ready; its functions are still in development",
+  "إدارة المستخدمين": "Manage users",
+  "مركز إحصائيات الزوار": "Visitor statistics centre",
+  "الزوار والمشاهدات باليوم والشهر والسنة (بتوقيت القاهرة).": "Visitors and views by day, month and year (Cairo time).",
+  "زوار اليوم": "Visitors today",
+  "زوار هذا الشهر": "Visitors this month",
+  "زوار هذه السنة": "Visitors this year",
+  "يومي (آخر 30 يوم)": "Daily (last 30 days)",
+  "شهري (آخر 12 شهر)": "Monthly (last 12 months)",
+  "سنوي": "Yearly",
+  "الزوار": "Visitors",
+  "المشاهدات": "Views",
+  "الصفحات الأكثر فتحًا": "Most-opened pages",
+  "كل صفحة اتفتحت كام مرة، وكام طالب فتحها (بتوقيت القاهرة).": "How many times each page was opened, and by how many students (Cairo time).",
+  "متصفحات مختلفة فتحت الموقع النهاردة": "Different browsers that opened the site today",
+  "مشاهدات اليوم": "Views today",
+  "كل صفحة اتفتحت": "Every page opened",
+  "مشاهدات آخر ٧ أيام": "Views in the last 7 days",
+  "مجموع فتح الصفحات": "Total page opens",
+  "مشاهدات آخر ٣٠ يوم": "Views in the last 30 days",
+  "آخر ٧ أيام": "Last 7 days",
+  "آخر ٣٠ يوم": "Last 30 days",
+  "أكتر الدروس فتحًا": "Most-opened lessons",
+  "الإعلان ظهر كام مرة، وكام واحد ضغط عليه.": "How often the ad appeared, and how many people clicked it.",
+  "مرات الظهور": "Impressions",
+  "مرات الضغط": "Clicks",
+  "ضغطة = فتح صفحة المعلن": "A click opens the advertiser's page",
+  "نسبة الضغط (CTR)": "Click rate (CTR)",
+  "الضغطات ÷ الظهور": "Clicks ÷ impressions",
+  "إحصائيات زوار الموقع": "Site visitor statistics",
+  "بيانات الزيارات المسجلة في Supabase.": "Visit data recorded in Supabase.",
+  "تحديث الإحصائيات": "Refresh the statistics",
+  "إجمالي الزيارات": "Total visits",
+  "عدد مرات تسجيل الزيارة": "How many visits were recorded",
+  "آخر زيارة مسجلة": "Last recorded visit",
+  "حسب آخر تحديث في قاعدة البيانات": "As of the last database update",
+  "حالة الاتصال": "Connection status",
+  "لم يتم الفحص": "Not checked",
+  "حالة قراءة سجل الزيارات": "Visit log read status",
+  "إعدادات عامة": "General settings",
+  "باقي إعدادات الموقع قيد التطوير": "The rest of the site settings are in development",
+  "معاينة الإعلان كما يراها الزائر": "Ad preview as the visitor sees it",
+  "داخل الصفحة": "Inside the page",
+  "إعلان عائم": "Floating ad",
+  "الرئيسية · الأقسام التعليمية · عن الموقع": "Home · Subjects · About",
+  "القائمة الرئيسية": "Main menu",
+  "فتح القائمة": "Open the menu",
+  "تبديل المظهر": "Switch the theme",
+  "معاينة صورة الإعلان": "Preview the ad image",
+  "ابحث بالعنوان أو الوصف أو الرابط...": "Search by title, description or link...",
+  "معاينة الإعلان": "Ad preview",
+  "إغلاق المعاينة": "Close the preview",
+  "الدرس": "Lesson",
+  "الصفحة": "Page",
+  "مشاهدات": "Views",
+  "زوار": "Visitors"
+});
+/* جزء ٦: الإعدادات واللغة وأدوات الدرس */
+window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
+  "🌐 اللغة": "🌐 Language",
+  "بدّل لغة واجهة الموقع بين العربي والإنجليزي.": "Switch the site interface between Arabic and English.",
+  "لسه مفيش دروس في المفضلة. افتح أي درس ودوس على ⭐ أضف للمفضلة.": "No favourite lessons yet. Open any lesson and tap ⭐ Add to favourites.",
+  "شيل من المفضلة": "Remove from favourites",
+  "نسخ": "Copy",
+  "مختصرات الدروس": "Lesson summaries",
+  "الملخصات": "Summaries"
+});
+/* جزء ٧: النصوص المتبقية بعد أول مراجعة في المتصفح */
+window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
+  /* عام */
+  "تفعيل الوضع الفاتح": "Switch to light mode",
+  "تفعيل الوضع الداكن": "Switch to dark mode",
+  "الوضع الفاتح": "Light mode",
+  "الوضع الداكن": "Dark mode",
+  "علّم كـ تم": "Mark as done",
+  "م": "#",
+  "الإعدادات": "Settings",
+  "الإعدادات ⚙️": "Settings ⚙️",
+  "تصفية المواد": "Filter subjects",
+  "صورة صاحب الموقع": "Photo of the site owner",
+
+  /* الصفحة الرئيسية */
+  "موقعي 🚀 | منصة مذاكرة": "My Site 🚀 | Study platform",
+  "موادك الدراسية في مكان واحد، مع شرح مبسّط وتدريبات وأدوات تساعدك تفهم وتطبّق خطوة بخطوة.": "Your school subjects in one place, with clear explanations, practice and tools that help you understand and apply them step by step.",
+  "اختار المادة اللي عايز تذاكرها، وهتلاقي محتواها متجمع في مكان واحد.": "Pick the subject you want to study and you will find its content gathered in one place.",
+  "تيسير تفسير النسفي — جزء الذاريات: الموضوعات، وأوجه الإعراب، والقراءات، والصور البلاغية، والتدريبات.": "Taysir Tafsir al-Nasafi, Juz' al-Dhariyat: themes, grammar points, recitations, rhetorical features and exercises.",
+  "شرح ومراجعة للمحتوى الدراسي": "Explanation and revision of the curriculum",
+  "قوانين وأمثلة تساعد على التطبيق": "Laws and examples that help you apply them",
+  "تجربة واستكشاف تفاعلي": "Hands-on experiments and exploration",
+  "أدوات تساعدك على التطبيق والاستكشاف بجانب مذاكرتك.": "Tools that help you practise and explore alongside your studying.",
+  "جسم الإنسان بمجسم ثلاثي الأبعاد: دوّر، شيل الطبقات، ودوس على أي عضو تعرف اسمه ووظيفته.": "The human body in 3D: rotate it, strip the layers and tap any organ to learn its name and function.",
+  "أهلاً بيك! ده موقع تعليمي بدأ من فكرة بسيطة واتطور خطوة بخطوة. الهدف إن المحتوى الدراسي يبقى أوضح وأسهل، مع إضافة أدوات تساعد على الفهم والتطبيق. الموقع لسه بيتطور، ورحلتنا فيه مستمرة 🚀": "Welcome! This is a learning site that started from a simple idea and grew step by step. The aim is to make school content clearer and easier, with tools that help you understand and apply it. The site is still growing, and our journey with it continues 🚀",
+  "مش مجرد صفحات؛ بنحاول نخلي رحلة المذاكرة أكثر تنظيمًا وتفاعلية.": "Not just pages: we try to make studying more organised and more interactive.",
+  "اختار المادة اللي محتاجها وابدأ رحلتك في المذاكرة.": "Pick the subject you need and start your study journey.",
+
+  /* الأحياء */
+  "قسم الأحياء 🧬": "Biology section 🧬",
+  "دوس على الفصل تشوف دروسه.": "Tap a chapter to see its lessons.",
+  "هتتفتح واحدة واحدة مع تقدم المحتوى.": "They open one by one as the content is added.",
+  "الفصل الأول:": "Chapter 1:",
+
+  /* الفيزياء */
+  "الفيزياء ⚛️ | منصة مذاكرة": "Physics ⚛️ | Study platform",
+  "من فهم الفكرة والقانون، إلى التدريب وحل المسائل؛ هنمشي معاك خطوة بخطوة عشان تتعلم الفيزياء بفهم وثقة.": "From understanding the idea and the law to practice and problem solving: we go step by step so you learn physics with understanding and confidence.",
+  "دوس على الباب تشوف دروسه، وجنب كل درس الشرح والمختصر.": "Tap a unit to see its lessons, each with an explanation and a summary.",
+  "كل أدواتك التعليمية في مكان واحد، اختار القسم وابدأ.": "All your learning tools in one place. Choose a section and start.",
+  "كل كميات المنهج ورموزها ووحدات قياسها والوحدات المكافئة لها، في جداول مرتبة تقدر تبحث فيها.": "Every quantity in the curriculum, with its symbol, unit and equivalent units, in tidy tables you can search.",
+  "حوّل المفاهيم الفيزيائية إلى تجارب تفاعلية، واستكشف الأدوات والتوصيلات بنفسك.": "Turn physics concepts into interactive experiments and explore the tools and connections yourself.",
+  "دخول المعمل الافتراضي ←": "Open the virtual lab →",
+  "نصيحة للمذاكرة:": "Study tip:",
+  "ابدأ بفهم الدرس، وبعدها راجع القوانين، ثم انتقل لحل المسائل. الفهم والتدريب بيكملوا بعض.": "Start by understanding the lesson, then review the laws, then move on to solving problems. Understanding and practice complete each other.",
+  "صفحة الفيزياء": "Physics page",
+
+  /* القرآن */
+  "القرآن الكريم | الصف الثالث الثانوي": "The Holy Quran | Third-year secondary",
+  "فهرس الـ١١٤ سورة بالرسم العثماني: اختار السورة واقراها متصلة، وتكمّل للي بعدها زي ما بتقلب ورق المصحف.": "All 114 surahs in the Uthmani script: pick a surah and read it continuously, carrying on to the next just as you would turn the pages of the mushaf.",
+  "المصحف الشريف كامل بالرسم العثماني تقرأه سورة بعد سورة، وملف المتشابهات في سورة البقرة. اختر ما تريد فتحه.": "The full mushaf in the Uthmani script, read surah after surah, plus the file on similar verses in Surah al-Baqarah. Choose what you want to open.",
+  "اختار المصحف لقراءة السور، أو افتح ملف المتشابهات في سورة البقرة.": "Choose the mushaf to read the surahs, or open the file on similar verses in Surah al-Baqarah.",
+  "ملاحظة: المصحف يفتح صفحة القراءة، وملف المتشابهات يفتح في تاب جديد.": "Note: the mushaf opens the reading page, and the similar-verses file opens in a new tab.",
+
+  /* التفسير */
+  "التفسير | الصف الثالث الثانوي": "Tafsir | Third-year secondary",
+  "تيسير تفسير النسفي للمقرر من جزء الذاريات، مقرر لجنة إعداد وتطوير المناهج بالأزهر الشريف ١٤٤٨هـ / ٢٠٢٦-٢٠٢٧م. اختر السورة التي تريد مذاكرتها، وانتقل إلى شرحها وموضوعاتها وتدريباتها.": "Taysir Tafsir al-Nasafi for the set portion of Juz' al-Dhariyat, set by the Al-Azhar curriculum committee, 1448 AH / 2026-2027. Choose the surah you want to study, then move on to its explanation, themes and exercises.",
+  "اختر أي سورة لفتح صفحة الشرح والموضوعات والتدريبات الخاصة بها.": "Choose any surah to open its explanation, themes and exercises.",
+  "البعث والجزاء، وعيد المكذبين، جزاء المتقين، الآيات الكونية، قصص إبراهيم ولوط وموسى وعاد وثمود، ومظاهر قدرة الله.": "Resurrection and recompense, the warning to those who deny, the reward of the righteous, the signs in creation, the stories of Ibrahim, Lut, Musa, Ad and Thamud, and the signs of Allah's power.",
+  "صور من عذاب الكفار ونعيم المتقين، وإلزام الكافرين بالحجة في صدق النبوة وإثبات الألوهية.": "Scenes of the punishment of the disbelievers and the bliss of the righteous, and the arguments that oblige them to accept the truth of prophethood and the oneness of Allah.",
+  "انشقاق القمر، وقصص الأمم المكذبة: قوم نوح وعاد وثمود ولوط وآل فرعون، والتهديد والوعيد.": "The splitting of the moon, the stories of the peoples who denied: the people of Nuh, Ad, Thamud, Lut and the house of Pharaoh, and the warnings.",
+  "نعم الله على خلقه، ومظاهر القدرة والرحمة، وصفة الجنتين، وقوله تعالى: «فبأي آلاء ربكما تكذبان».": "Allah's favours to His creation, the signs of His power and mercy, the description of the two gardens, and His words: \"So which of your Lord's favours will you deny?\"",
+  "ملاحظة: المقرر خمس سور من جزء الذاريات: الذاريات، والطور، والنجم، والقمر، والرحمن.": "Note: the set portion is five surahs from Juz' al-Dhariyat: al-Dhariyat, at-Tur, an-Najm, al-Qamar and ar-Rahman.",
+
+  /* التاريخ */
+  "التاريخ | الصف الثالث الثانوي": "History | Third-year secondary",
+  "تاريخ مصر والعرب الحديث والمعاصر. اختر الفصل الذي تريد مذاكرته، وانتقل إلى الشرح والمراجعة والتدريبات.": "Modern and contemporary history of Egypt and the Arab world. Choose the chapter you want to study, then move on to its explanation, revision and exercises.",
+  "اختر أي فصل لفتح صفحة الشرح والمراجعة والتدريبات الخاصة به.": "Choose any chapter to open its explanation, revision and exercises.",
+  "ملاحظة: تم تفعيل روابط الفصول الثمانية. تأكد من رفع ملفات الفصول بجانب ملف history.html داخل GitHub Pages وبنفس أسماء الملفات المكتوبة في الروابط.": "Note: the links for all eight chapters are active. Make sure the chapter files are uploaded next to history.html in GitHub Pages, with the exact file names written in the links.",
+
+  /* المترجم */
+  "المترجم | Translator": "Translator",
+  "ترجم النصوص بين اللغات بسهولة وسرعة": "Translate text between languages quickly and easily",
+  "النص الأصلي": "Source text",
+  "الترجمة": "Translation",
+  "جاهز للترجمة": "Ready to translate",
+  "الترجمة تتم عبر خدمة MyMemory المجانية، وقد تختلف دقة الترجمة حسب النص واللغة. الاستخدام المجاني له حد يومي.": "Translation uses the free MyMemory service, and accuracy varies with the text and the language. Free use has a daily limit.",
+  "لغة النص الأصلي": "Source language",
+  "تبديل اللغتين": "Swap the two languages",
+  "لغة الترجمة": "Target language",
+  "اكتب النص الذي تريد ترجمته هنا...": "Type the text you want to translate here...",
+  "ستظهر الترجمة هنا...": "The translation will appear here...",
+
+  /* المعمل */
+  "المعمل الافتراضي للفيزياء": "Virtual physics lab",
+  "اختر الفرع الذي تريد التجربة فيه. معمل الكهرباء الحالي محفوظ كما هو، وستُضاف بقية الفروع تدريجيًا.": "Choose the branch you want to experiment in. The existing electricity lab stays as it is, and the other branches will be added gradually.",
+  "بطارية": "Battery",
+  "مقاومة": "Resistor",
+  "ريوستات": "Rheostat",
+  "مصباح": "Lamp",
+  "مفتوح": "Open",
+  "فولتميتر": "Voltmeter",
+  "مكثف": "Capacitor",
+  "ملف حث": "Inductor",
+  "مصهر": "Fuse",
+  "جلفانومتر": "Galvanometer",
+  "مضاعف جهد": "Voltage multiplier",
+  "أوميتر": "Ohmmeter",
+  "مقاومة ضوئية": "Light-dependent resistor",
+  "مقاومة حرارية": "Thermistor",
+  "مقاومة ذات أشرطة لونية": "Colour-coded resistor",
+  "اسحب أي أداة من هنا وأفلتها على طاولة المعمل.": "Drag any tool from here and drop it on the lab bench.",
+  "حدد أي سلك من الطاولة لتغيير شكله ولونه وسمكه. اختر «مسار يدوي»، ثم اضغط على أماكن الطاولة لإضافة نقاط يمر بها السلك. يمكنك سحب النقاط البيضاء لتحريكها.": "Select any wire on the bench to change its shape, colour and thickness. Choose \"manual path\", then click points on the bench for the wire to pass through. You can drag the white points to move them.",
+  "شدة التيار الكلي": "Total current",
+  "فرق الجهد": "Potential difference",
+  "المقاومة المكافئة": "Equivalent resistance",
+  "القدرة المستهلكة": "Power consumed",
+  "الأميتر والجلفانومتر لقياس التيار، والفولتميتر لقياس فرق الجهد، والأوميتر لقياس المقاومة. هذه محاكاة تعليمية لدوائر DC وليست تعليمات لتوصيل أجهزة كهربائية حقيقية.": "The ammeter and galvanometer measure current, the voltmeter measures potential difference and the ohmmeter measures resistance. This is a teaching simulation of DC circuits, not instructions for wiring real electrical devices.",
+  "اختر التجربة، غيّر القيم، وشاهد الحركة والنتائج لحظيًا": "Choose an experiment, change the values and watch the motion and results live",
+  "الكتلة": "Mass",
+  "السرعة الابتدائية": "Initial velocity",
+  "القوة المؤثرة (يمين +)": "Applied force (right +)",
+  "قوة الاحتكاك": "Friction force",
+  "القوة المحصلة": "Resultant force",
+  "العجلة": "Acceleration",
+  "السرعة اللحظية": "Instantaneous velocity",
+  "الإزاحة": "Displacement",
+  "الزمن المنقضي": "Elapsed time",
+  "المسافة المقطوعة": "Distance travelled",
+  "السرعة المتجهة": "Velocity",
+  "اتجاه الحركة": "Direction of motion",
+  "سكون": "At rest",
+  "تبدأ الحركة بسرعة ابتدائية تختارها. تُحسب محصلة القوة مع مراعاة اتجاه الاحتكاك، ثم تتغير السرعة والإزاحة مع الزمن. يمكن أن تكون السرعة والإزاحة موجبتين أو سالبتين حسب الاتجاه المختار.": "Motion starts with the initial speed you choose. The resultant force is worked out taking the direction of friction into account, then velocity and displacement change over time. Velocity and displacement can be positive or negative depending on the chosen direction.",
+  "الجسم يبدأ من السكون.": "The body starts from rest.",
+  "اختر تجربة أو استخدم المعمل المفتوح. تحكّم في المتغيرات، راقب المجال، واقرأ النتائج بوحدات النظام الدولي.": "Choose an experiment or use the open lab. Control the variables, watch the field and read the results in SI units.",
+  "اختر طريقة العمل المناسبة لك. يمكنك التعلم بتجربة موجهة خطوة بخطوة، أو دخول معمل مفتوح والتحكم في أدواته بنفسك.": "Choose the way of working that suits you: learn with a step-by-step guided experiment, or go into an open lab and control its tools yourself.",
+  "● محاكاة تعليمية تفاعلية": "● Interactive teaching simulation",
+  "واجهة عربية · متوافقة مع الهاتف والكمبيوتر": "Works on phone and computer",
+  "ابدأ من هنا": "Start here",
+  "مش محتاج تعرف كل الأدوات من البداية. اختار تجربة، غيّر القيم، وشغّل المحاكاة.": "You do not need to know every tool from the start. Pick an experiment, change the values and run the simulation.",
+  "اختار التجربة": "Pick the experiment",
+  "من قائمة التجارب الموجودة على جانب الشاشة.": "From the list of experiments at the side of the screen.",
+  "غيّر القيم": "Change the values",
+  "حرّك المؤشرات في «إعدادات التجربة» أسفل الرسم.": "Move the sliders in \"experiment settings\" below the drawing.",
+  "شغّل المحاكاة": "Run the simulation",
+  "اضغط زر «تشغيل» لمشاهدة المجال والقراءات.": "Press the start button to watch the field and the readings.",
+  "افهم النتيجة": "Understand the result",
+  "اقرأ «ماذا تلاحظ؟» أسفل القراءات.": "Read \"what do you notice?\" below the readings.",
+  "على الموبايل: اضغط على اسم الأداة لإضافتها للمنضدة، أو اسحبها إذا كان السحب متاحًا. المنضدة مساحة استكشاف بصري؛ الحسابات العلمية تظهر في لوحة إعدادات التجربة والرسم.": "On mobile: tap a tool's name to add it to the bench, or drag it if dragging is available. The bench is a visual space for exploring; the scientific calculations appear in the experiment settings panel and the drawing.",
+  "هدف التجربة": "Aim of the experiment",
+  "تعرّف على التجربة": "Meet the experiment",
+  "اقرأ هدف التجربة قبل البدء.": "Read the aim of the experiment before you start.",
+  "طريقة الاستخدام": "How to use it",
+  "اختر تجربة، حرّك المؤشرات، ثم راقب الرسم والقراءات. يمكنك إظهار البوصلة أو إخفاؤها في التجارب المناسبة.": "Choose an experiment, move the sliders, then watch the drawing and the readings. You can show or hide the compass in the experiments where it applies.",
+  "اضغط على الأداة لإضافتها أو اسحبها إلى المنضدة. حرّكها بالماوس أو باللمس واحذفها من علامة ×.": "Tap a tool to add it, or drag it onto the bench. Move it with the mouse or your finger and delete it with the × mark.",
+  "اضغط على أي أداة لإضافتها للمنضدة، أو اسحبها إليها. ظهور الأداة على المنضدة لا يعني توصيلها كهربائيًا؛ التحكم والحساب يتمان من إعدادات التجربة.": "Tap any tool to add it to the bench, or drag it there. A tool appearing on the bench does not mean it is electrically connected; control and calculation happen in the experiment settings.",
+  "لا توجد أدوات مضافة بعد": "No tools added yet",
+  "عدد اللفات N": "Number of turns N",
+  "20 لفة": "20 turns",
+  "شدة التيار I": "Current I",
+  "نصف القطر r": "Radius r",
+  "تخرج خطوط المجال خارج المغناطيس من القطب الشمالي وتتجه إلى القطب الجنوبي، وتكون أكثر تقاربًا قرب القطبين.": "Outside the magnet, field lines leave the north pole and head for the south pole, and they are closer together near the poles.",
+  "اتجاه الأسهم يوضح اتجاه المجال المغناطيسي خارج المغناطيس.": "The arrows show the direction of the magnetic field outside the magnet.",
+  "فروع الفيزياء": "Branches of physics",
+  "منطقة محاكاة الميكانيكا": "Mechanics simulation area",
+  "إخفاء الإرشادات": "Hide the instructions",
+  "محاكاة المجال المغناطيسي": "Magnetic field simulation",
+
+  /* لوحة التحكم */
+  "لوحة التحكم الرئيسية | إدارة المنصة": "Admin dashboard | Platform management",
+  "بانتظار تسجيل الدخول": "Waiting for sign in",
+  "الإعلانات وإحصائيات الزيارات متصلتان بقاعدة البيانات حاليًا. بقية الأقسام هياكل جاهزة للتطوير.": "Ads and visitor statistics are connected to the database. The other sections are ready to be built out.",
+  "الإعلان العائم يظل ثابتًا أثناء التمرير والتنقل بين صفحات الموقع، ويمكن للزائر إغلاقه بزر ×.": "The floating ad stays fixed while scrolling and moving between pages, and the visitor can close it with ×.",
+  "اختر صورة من جهازك (حتى 5 ميجابايت). سيتم رفعها إلى Supabase عند حفظ الإعلان. إذا كنت تعدّل إعلانًا ولم تختر صورة جديدة، ستظل الصورة الحالية كما هي.": "Choose an image from your device (up to 5 MB). It is uploaded to Supabase when you save the ad. If you are editing an ad and do not choose a new image, the current image stays as it is.",
+  "لا توجد صورة": "No image",
+  "عنوان الإعلان": "Ad title",
+  "وصف الإعلان يظهر هنا.": "The ad description appears here.",
+  "سيكون هذا القسم مخصصًا لإضافة المواد الدراسية والفصول والدروس، وتعديل الشروحات والملفات والصور وترتيب المحتوى المنشور على الموقع.": "This section will be for adding subjects, chapters and lessons, editing explanations, files and images, and ordering the content published on the site.",
+  "إدارة حسابات الطلاب، ومراجعة بيانات الحسابات، وحالة الحسابات، والصلاحيات المسموح بها لكل فئة.": "Managing student accounts, reviewing account details and status, and the permissions allowed for each group.",
+  "إضافة ملفات المدرسين والسناتر، وتعديل بيانات التواصل والتخصصات، وإدارة ظهورهم في دليل الموقع.": "Adding teachers and centres, editing contact details and specialisms, and managing how they appear in the site directory.",
+  "إدارة بنوك الأسئلة والاختبارات، وتحديد الدرجات والإجابات الصحيحة والتفسيرات، ومراجعة نتائج الطلاب.": "Managing question banks and quizzes, setting marks, correct answers and explanations, and reviewing student results.",
+  "«زائر» = متصفح واحد مرة في اليوم. «مشاهدة» = كل مرة تتفتح فيها صفحة. الأرقام بتبدأ من يوم تشغيل النظام الجديد.": "\"Visitor\" = one browser, once a day. \"View\" = every time a page is opened. The numbers start from the day the new system went live.",
+  "ملاحظة: العداد يحسب مرات فتح الصفحات التي تحتوي على كود التتبع، وليس عدد الأشخاص المختلفين. يجب تثبيت كود التتبع على كل صفحة تريد احتساب زياراتها.": "Note: the counter counts page opens on pages that carry the tracking code, not the number of different people. The tracking code must be installed on every page you want counted.",
+  "سيتم إضافة التحكم في اسم المنصة ومظهرها والروابط العامة ورسائل التنبيه والخصائص العامة في مرحلة لاحقة.": "Controls for the platform name, its look, public links, alert messages and general settings will come in a later stage.",
+  "تحديد حسابات الإدارة والمشرفين، وتنظيم صلاحيات الوصول، ومراجعة إعدادات الحماية وقواعد قاعدة البيانات.": "Setting up admin and moderator accounts, organising access permissions, and reviewing security settings and database rules."
+});
+/* جزء ٨: فروق صغيرة بعد المراجعة التانية */
+window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
+  "⚛️ المعمل الافتراضي للفيزياء": "⚛️ Virtual physics lab",
+  "الجاذبية والمدارات": "Gravity and orbits",
+  "١": "1",
+  "٢": "2",
+  "٣": "3",
+  "٤": "4",
+  "٥": "5",
+  "علّم كـ تم": "Mark as done"
+});
+// ==========================================
+// تبديل لغة الموقع: عربي / إنجليزي
+// نفس أسلوب theme.js: اللغة بتتحفظ على جهاز الطالب
+// أي نص مش موجود في القاموس بيفضل عربي، مش بيفضى
+// ==========================================
+(function () {
+  "use strict";
+
+  var KEY = "site.lang";
+  var DICT = window.__SITE_DICT || {};
+  var ATTRS = ["placeholder", "title", "aria-label", "alt"];
+  var SKIP = ".body-sec, .book-table, figure, .credits, .lesson-en, .lesson-ar, script, style, code, pre, [data-no-i18n], [data-i18n-html-en]";
+  var PATTERNS = [
+    [/تقدمك هنا:?\s*([0-9٠-٩]+)\s*من\s*([0-9٠-٩]+)/, "Your progress here: $1 of $2"],
+    [/الخطوة\s*([0-9٠-٩]+)\s*من\s*([0-9٠-٩]+)/, "Step $1 of $2"]
+  ];
+
+  var textStore = [];
+  var attrStore = [];
+  var htmlStore = [];
+  var collected = false;
+
+  function readLang() {
+    try {
+      var v = localStorage.getItem(KEY);
+      return v === "en" ? "en" : "ar";
+    } catch (e) {
+      return "ar";
+    }
+  }
+
+  function saveLang(lang) {
+    try {
+      localStorage.setItem(KEY, lang);
+    } catch (e) {}
+  }
+
+  function norm(s) {
+    return String(s == null ? "" : s)
+      .replace(/[\u200e\u200f\u061c\u202a-\u202e]/g, "")
+      .replace(/\u00a0/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function lookup(s) {
+    var key = norm(s);
+    if (Object.prototype.hasOwnProperty.call(DICT, key)) return DICT[key];
+    for (var i = 0; i < PATTERNS.length; i++) {
+      var m = key.match(PATTERNS[i][0]);
+      if (m) return key.replace(PATTERNS[i][0], PATTERNS[i][1]);
+    }
+    return null;
+  }
+
+  function skip(el) {
+    return !el || !el.closest || !!el.closest(SKIP);
+  }
+
+  function collect() {
+    if (collected) return;
+    collected = true;
+    if (!document.body) return;
+
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var value = node.nodeValue;
+        if (!value || !/\S/.test(value)) return NodeFilter.FILTER_REJECT;
+        if (!/[\u0600-\u06FF]/.test(value)) return NodeFilter.FILTER_REJECT;
+        if (skip(node.parentElement)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!lookup(node.nodeValue)) continue;
+      textStore.push({ node: node, ar: node.nodeValue });
+      var parent = node.parentElement;
+      if (parent && !parent.hasAttribute("data-ar")) {
+        parent.setAttribute("data-ar", norm(node.nodeValue));
+      }
+    }
+
+    var els = document.body.querySelectorAll("[placeholder], [title], [aria-label], [alt]");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (skip(el)) continue;
+      for (var a = 0; a < ATTRS.length; a++) {
+        var raw = el.getAttribute(ATTRS[a]);
+        if (raw && /[\u0600-\u06FF]/.test(raw) && lookup(raw)) {
+          attrStore.push({ el: el, name: ATTRS[a], ar: raw });
+        }
+      }
+    }
+
+    var heads = document.querySelectorAll("[data-i18n-html-en]");
+    for (var h = 0; h < heads.length; h++) {
+      htmlStore.push({
+        el: heads[h],
+        ar: heads[h].getAttribute("data-ar-html") || heads[h].innerHTML,
+        en: heads[h].getAttribute("data-i18n-html-en")
+      });
+      if (!heads[h].hasAttribute("data-ar-html")) {
+        heads[h].setAttribute("data-ar-html", heads[h].innerHTML);
+      }
+    }
+  }
+
+  function applyStrings(lang) {
+    var i, item;
+    for (i = 0; i < textStore.length; i++) {
+      item = textStore[i];
+      if (lang === "en") {
+        var en = lookup(item.ar);
+        if (en) {
+          var lead = item.ar.match(/^\s*/)[0];
+          var trail = item.ar.match(/\s*$/)[0];
+          item.node.nodeValue = lead + en + trail;
+        }
+      } else {
+        item.node.nodeValue = item.ar;
+      }
+    }
+    for (i = 0; i < attrStore.length; i++) {
+      item = attrStore[i];
+      var value = lang === "en" ? (lookup(item.ar) || item.ar) : item.ar;
+      item.el.setAttribute(item.name, value);
+    }
+    for (i = 0; i < htmlStore.length; i++) {
+      item = htmlStore[i];
+      item.el.innerHTML = lang === "en" ? item.en : item.ar;
+    }
+    if (lang === "en") {
+      var title = document.title;
+      if (title && /[\u0600-\u06FF]/.test(title) && lookup(title)) {
+        document.title = lookup(title);
+      }
+    }
+  }
+
+  // ==========================================
+  // محتوى الدرس: عربي وإنجليزي جنب بعض
+  // العربي هو الأساس، والإنجليزي بيتحمّل عند الحاجة بس
+  // لو التحميل فشل، العربي بيفضل ظاهر (مش بنسيب الصفحة فاضية)
+  // ==========================================
+  function showBlock(block) {
+    block.removeAttribute("hidden");
+  }
+
+  function hideBlock(block) {
+    block.setAttribute("hidden", "");
+  }
+
+  function applyLessonLang(lang) {
+    var arBlocks = document.querySelectorAll('[data-lesson-lang="ar"]');
+    var enBlock = document.querySelector('[data-lesson-lang="en"]');
+
+    if (lang !== "en" || !enBlock) {
+      for (var i = 0; i < arBlocks.length; i++) showBlock(arBlocks[i]);
+      if (enBlock) hideBlock(enBlock);
+      return;
+    }
+
+    var reveal = function () {
+      showBlock(enBlock);
+      for (var j = 0; j < arBlocks.length; j++) hideBlock(arBlocks[j]);
+      document.documentElement.setAttribute("data-lesson-body", "en");
+    };
+
+    if (enBlock.getAttribute("data-loaded")) {
+      reveal();
+      return;
+    }
+
+    var src = enBlock.getAttribute("data-src");
+    if (!src) return;
+
+    fetch(src, { cache: "force-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("missing");
+        return res.text();
+      })
+      .then(function (html) {
+        if (!html || html.indexOf("data-empty") !== -1) throw new Error("empty");
+        enBlock.innerHTML = html;
+        enBlock.setAttribute("data-loaded", "1");
+        reveal();
+      })
+      .catch(function () {
+        // مفيش نسخة إنجليزية: نسيب العربي زي ما هو
+        for (var k = 0; k < arBlocks.length; k++) showBlock(arBlocks[k]);
+        hideBlock(enBlock);
+        document.documentElement.setAttribute("data-lesson-body", "ar");
+      });
+  }
+
+  function updateLangButtons() {
+    var lang = document.documentElement.getAttribute("data-lang") || "ar";
+    var buttons = document.querySelectorAll("[data-site-lang]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute(
+        "aria-pressed",
+        buttons[i].getAttribute("data-site-lang") === lang ? "true" : "false"
+      );
+    }
+  }
+
+  function addStyle() {
+    if (document.getElementById("site-lang-style")) return;
+    var style = document.createElement("style");
+    style.id = "site-lang-style";
+    style.textContent = [
+      "[data-lesson-lang][hidden]{display:none !important}",
+      "html[dir=ltr] body{text-align:left}",
+      "html[dir=ltr] .theme-button{left:auto !important;right:22px !important}",
+      "html[dir=ltr] table.book-table th,html[dir=ltr] table.book-table td{text-align:left}",
+      "html[dir=ltr] .float-three{top:auto !important;bottom:16px !important;left:auto !important;right:-6px !important}",
+      "html[dir=ltr] .floating{max-width:170px;line-height:1.35}",
+      "html[dir=ltr] .hero-art{margin-inline-start:auto}",
+      "@media print{html[dir=ltr] body{text-align:left}}"
+    ].join("");
+    document.head.appendChild(style);
+  }
+
+  // أي نص جديد بيتضاف بعد تحميل الصفحة (أزرار، قوائم، إعلانات) بيتترجم لو موجود في القاموس
+  function watchNewNodes() {
+    if (!window.MutationObserver || !document.body) return;
+    var pending = null;
+    var queue = [];
+    var observer = new MutationObserver(function (records) {
+      for (var q = 0; q < records.length; q++) queue.push(records[q]);
+      if (pending) return;
+      pending = setTimeout(function () {
+        pending = null;
+        var batch = queue;
+        queue = [];
+        var lang = document.documentElement.getAttribute("data-lang") || "ar";
+        if (lang !== "en") return;
+        for (var r = 0; r < batch.length; r++) {
+          var rec = batch[r];
+          if (rec.type === "characterData" && rec.target && rec.target.nodeType === 3) {
+            var tv = rec.target.nodeValue;
+            if (tv && /[\u0600-\u06FF]/.test(tv)) {
+              var ten = lookup(tv);
+              if (ten) {
+                var tl = tv.match(/^\s*/)[0];
+                var tt = tv.match(/\s*$/)[0];
+                rec.target.nodeValue = tl + ten + tt;
+              }
+            }
+            continue;
+          }
+          var added = rec.addedNodes;
+          for (var n = 0; n < added.length; n++) {
+            var el = added[n];
+            if (!el || el.nodeType !== 1) continue;
+            translateSubtree(el);
+          }
+        }
+      }, 120);
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
+  function translateSubtree(root) {
+    if (!root || root.nodeType !== 1) return;
+    var nodes = root.querySelectorAll ? root.querySelectorAll("*") : [];
+    var targets = [root];
+    for (var i = 0; i < nodes.length; i++) targets.push(nodes[i]);
+    for (var t = 0; t < targets.length; t++) {
+      var el = targets[t];
+      if (skip(el)) continue;
+      for (var c = el.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType !== 3) continue;
+        var value = c.nodeValue;
+        if (!value || !/[\u0600-\u06FF]/.test(value)) continue;
+        var en = lookup(value);
+        if (!en) continue;
+        var lead = value.match(/^\s*/)[0];
+        var trail = value.match(/\s*$/)[0];
+        if (!el.hasAttribute("data-ar")) el.setAttribute("data-ar", norm(value));
+        c.nodeValue = lead + en + trail;
+      }
+    }
+  }
+
+  function setLang(lang) {
+    lang = lang === "en" ? "en" : "ar";
+    saveLang(lang);
+    document.documentElement.setAttribute("data-lang", lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+    collect();
+    applyStrings(lang);
+    applyLessonLang(lang);
+    updateLangButtons();
+    try {
+      window.dispatchEvent(new CustomEvent("site:lang", { detail: { lang: lang } }));
+    } catch (e) {}
+    return lang;
+  }
+
+  // اللغة بتتحدد قبل ما الصفحة ترسم، عشان مفيش وميض عربي في الوضع الإنجليزي
+  var initial = readLang();
+  document.documentElement.setAttribute("data-lang", initial);
+  document.documentElement.lang = initial;
+  document.documentElement.dir = initial === "en" ? "ltr" : "rtl";
+
+  function boot() {
+    addStyle();
+    collect();
+    applyStrings(initial);
+    applyLessonLang(initial);
+    updateLangButtons();
+    watchNewNodes();
+  }
+
+  window.SiteI18n = {
+    t: function (ar) {
+      var lang = document.documentElement.getAttribute("data-lang") || "ar";
+      if (lang !== "en") return ar;
+      return lookup(ar) || ar;
+    },
+    lang: function () {
+      return document.documentElement.getAttribute("data-lang") || "ar";
+    },
+    set: setLang
+  };
+
+  window.setSiteLang = setLang;
+  window.getSiteLang = function () {
+    return document.documentElement.getAttribute("data-lang") || "ar";
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+
+  window.addEventListener("storage", function (e) {
+    if (e.key !== KEY) return;
+    var lang = e.newValue === "en" ? "en" : "ar";
+    if (lang === (document.documentElement.getAttribute("data-lang") || "ar")) return;
+    setLang(lang);
+  });
+})();

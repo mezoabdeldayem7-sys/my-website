@@ -35,14 +35,17 @@
         if (!button) return;
 
         const isLight = document.body.classList.contains("light-mode");
+        const t = function (ar) {
+            return window.SiteI18n ? window.SiteI18n.t(ar) : ar;
+        };
 
         button.textContent = isLight ? "🌙" : "☀️";
         button.setAttribute(
             "aria-label",
-            isLight ? "تفعيل الوضع الداكن" : "تفعيل الوضع الفاتح"
+            t(isLight ? "تفعيل الوضع الداكن" : "تفعيل الوضع الفاتح")
         );
 
-        button.title = isLight ? "الوضع الداكن" : "الوضع الفاتح";
+        button.title = t(isLight ? "الوضع الداكن" : "الوضع الفاتح");
     }
 
     // إنشاء تصميم الزر الموحد
@@ -116,10 +119,10 @@
     // بتتحفظ على جهاز الطالب في نفس المكان اللي المظهر بيتحفظ فيه
     // ==========================================
     var SITE_FONTS = [
-        { id: "default", label: "افتراضي", stack: "Arial, Tahoma, sans-serif", google: "" },
-        { id: "naskh", label: "نسخ", stack: "'Noto Naskh Arabic', Arial, Tahoma, sans-serif", google: "Noto+Naskh+Arabic:wght@400;600;700" },
-        { id: "amiri", label: "أميري", stack: "Amiri, 'Noto Naskh Arabic', Arial, Tahoma, serif", google: "Amiri:wght@400;700" },
-        { id: "cairo", label: "كايرو", stack: "Cairo, Arial, Tahoma, sans-serif", google: "Cairo:wght@400;600;700" }
+        { id: "default", label: "افتراضي", en: "Default", stack: "Arial, Tahoma, sans-serif", google: "" },
+        { id: "naskh", label: "نسخ", en: "Naskh", stack: "'Noto Naskh Arabic', Arial, Tahoma, sans-serif", google: "Noto+Naskh+Arabic:wght@400;600;700" },
+        { id: "amiri", label: "أميري", en: "Amiri", stack: "Amiri, 'Noto Naskh Arabic', Arial, Tahoma, serif", google: "Amiri:wght@400;700" },
+        { id: "cairo", label: "كايرو", en: "Cairo", stack: "Cairo, Arial, Tahoma, sans-serif", google: "Cairo:wght@400;600;700" }
     ];
 
     var SIZE_MIN = 85;
@@ -293,6 +296,9 @@
             if (e.key === "bio.font") applySiteFont(readSetting("bio.font", "default"));
             if (e.key === "bio.size") applySiteSize(readSiteSize());
         });
+
+        // تغيير اللغة بيغير كلام زر المظهر
+        window.addEventListener("site:lang", updateThemeButton);
     }
 
 
