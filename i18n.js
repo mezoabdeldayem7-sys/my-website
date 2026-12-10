@@ -4498,6 +4498,13 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
   "أُجريت الانتخابات الرئاسية في مايو 2014م.": "The presidential election was held in May 2014."
 });
 
+/* جزء ٠هـ: حالة المفتاح */
+window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
+  "مغلق": "Closed",
+  "● مغلق": "● Closed",
+  "○ مفتوح": "○ Open"
+});
+
 // تبديل لغة الموقع: عربي / إنجليزي
 // نفس أسلوب theme.js: اللغة بتتحفظ على جهاز الطالب
 // أي نص مش موجود في القاموس بيفضل عربي، مش بيفضى
@@ -4649,6 +4656,13 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
     for (i = 0; i < htmlStore.length; i++) {
       item = htmlStore[i];
       item.el.innerHTML = lang === "en" ? item.en : item.ar;
+    }
+    // نصوص الرسومات: أي عنصر عليه data-i18n-en بيتبدل في الاتجاهين
+    var svgNodes = document.querySelectorAll("[data-i18n-en]");
+    for (i = 0; i < svgNodes.length; i++) {
+      var svgEl = svgNodes[i];
+      if (svgEl.getAttribute("data-i18n-ar") === null) svgEl.setAttribute("data-i18n-ar", svgEl.textContent);
+      svgEl.textContent = lang === "en" ? svgEl.getAttribute("data-i18n-en") : svgEl.getAttribute("data-i18n-ar");
     }
     if (lang === "en") {
       var title = document.title;
