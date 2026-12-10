@@ -87,6 +87,42 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 .fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
 .fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
 .fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+.book-fig{margin:18px 0 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:10px}
+.fig-pair .pair{display:flex;gap:10px;align-items:flex-start}.fig-pair .pair-item{flex:1;min-width:0;display:flex;flex-direction:column}.fig-pair .pair-item img{width:100%;max-width:none;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0}.fig-pair .pair-item .fig-credit{font-size:10px;line-height:1.5;margin-top:5px;text-align:center}.fig-stack .st-item{display:flex;flex-direction:column;margin:0 0 12px}.fig-stack .st-item:last-of-type{margin-bottom:0}.fig-stack .st-item img{width:100%;max-width:none;height:auto;margin:0}.fig-stack .st-label{font-size:12.5px;margin-top:6px;text-align:center;color:var(--text)}.fig-stack .st-item .fig-credit{font-size:10px;line-height:1.5;margin-top:2px;text-align:center}.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+.book-table caption{caption-side:top;text-align:start;font-size:13.5px;color:var(--muted);padding:0 0 8px}
+.book-table ul{padding-inline-start:18px;margin:0}
+.book-table li{margin:0 0 4px}
+@media(max-width:560px){
+  /* جدول المقارنة يتحول إلى بلوكات مرصوصة على الموبايل */
+  .book-table.compare{display:block;border:0;margin:12px 0}
+  .book-table.compare caption{display:block;font-size:13px;line-height:1.7;padding:0 2px 10px}
+  .book-table.compare thead{display:none}
+  .book-table.compare tbody{display:block}
+  .book-table.compare tr{display:block;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px 14px;margin-bottom:12px}
+  .book-table.compare td{display:block;border:0;padding:0;font-size:15px;line-height:1.75}
+  .book-table.compare td.row-label{color:var(--gold);font-weight:800;font-size:16px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
+  .book-table.compare td[data-col]:not(.row-label){margin-top:10px}
+  .book-table.compare td[data-col]:not(.row-label)::before{content:attr(data-col);display:block;color:var(--gold);font-weight:700;font-size:12.5px;margin-bottom:4px}
+  .book-table.compare ul{padding-inline-start:18px}
+  /* بقية الجداول تلف لو احتاجت */
+  .book-table:not(.compare){display:block;overflow-x:auto;font-size:13.5px}
+}
+
+.gap{border:1px dashed rgba(231,189,69,.55);background:rgba(231,189,69,.05);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px;color:var(--text)}
+.gap b{color:var(--gold)}
+.sub-h{margin:16px 0 8px;font-size:16.5px;color:var(--gold-2)}
+.qbox{border:1px solid var(--border);border-radius:14px;background:rgba(231,189,69,.06);padding:12px 14px;margin:12px 0}
+.qbox>b{display:block;color:var(--gold);margin-bottom:6px}
+.qbox ul{margin:6px 0 0}
+.book-table th,.book-table td{vertical-align:top}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 </head>
@@ -101,15 +137,418 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
     <span class="eyebrow">الفصل الثالث: التكاثر في الكائنات الحية · الدرس الخامس</span>
     <h1>التكاثر في الإنسان (الجزء الأول)</h1>
   </section>
-  <section class="section">
+  <section class="section lesson-ar" id="sharh" data-lesson-lang="ar">
     <section class="body-sec">
-      <h2>التكاثر في الإنسان (الجزء الأول)</h2>
-      <p class="note">الدرس جاهز، والمحتوى هيتضاف من صور الكتاب.</p>
+      <h2>التكاثر في الإنسان</h2>
+      <ul>
+        <li>ينتمي الإنسان إلى طائفة الثدييات وهي تتميز بـ:</li>
+        <li>حمل الجنين حتى الولادة، لذلك فإن بويضاتها تكون صغيرة وشحيحة الماء (غذاء مخزن في البويضات يعتمد عليه الجنين أثناء تكوينه لاعتماد الجنين على الأم في الحصول على الغذاء لتكوينه داخل الرحم).</li>
+        <li>إنتاجها للصغار يكون محدودا نظرا لما تلقاه من رعاية الأبوين، وتصل هذه الرعاية أقصاها في الإنسان إلى سنوات طويلة من التربية نظرا لتقدم عقله وتميز هيئته.</li>
+        <li>رغم أن بويضة الكائنات الثديية تكون صغيرة قليلة الغذاء (الفيل - الكلب - الإنسان - الحوت - الدولفين - الشمبانزي - الفأر - الزرافة).</li>
+        <li>وبويضة الكائنات غير الثديية مثل الطيور والزواحف تكون كبيرة كثيرة الغذاء (العصفور - الدجاجة - النعامة - التمساح - السلاحف).</li>
+      </ul>
     </section>
+
+    <section class="body-sec">
+      <h2>أولا: الجهاز التناسلي الذكري</h2>
+      <h3 class="sub-h">الوظيفة</h3>
+      <ul>
+        <li>إنتاج الحيوانات المنوية.</li>
+        <li>إفراز هرمون التستوستيرون المسئول عن ظهور الصفات الجنسية الثانوية (مثل خشونة الصوت وقوة العضلات ونمو شعر الوجه ... الخ) ونمو البروستاتا والحويصلتين المنويتين.</li>
+      </ul>
+      <h3 class="sub-h">تركيب الجهاز التناسلي الذكري</h3>
+      <p>يتركب الجهاز التناسلي الذكري من: الخصيتان.</p>
+      <figure class="fig">
+        <svg viewBox="0 0 390 350" role="img" aria-label="تركيب الجهاز التناسلي الذكري">
+          <ellipse cx="120" cy="64" rx="28" ry="20" style="fill:#dfe7ee;stroke:var(--fig-edge);stroke-width:1.5"/>
+          <path d="M140,88 C158,124 190,158 232,192" style="stroke:#b4576a;stroke-width:6;fill:none;stroke-linecap:round"/>
+          <path d="M120,86 C120,136 140,176 172,196" style="stroke:#c98b8b;stroke-width:4;fill:none;stroke-linecap:round"/>
+          <ellipse cx="196" cy="120" rx="16" ry="10" transform="rotate(35 196 120)" style="fill:#e8f0d8;stroke:var(--fig-edge);stroke-width:1.4"/>
+          <circle cx="180" cy="208" r="18" style="fill:#b9d0a0;stroke:var(--fig-edge);stroke-width:1.5"/>
+          <circle cx="222" cy="224" r="8" style="fill:#e8f0d8;stroke:var(--fig-edge);stroke-width:1.4"/>
+          <rect x="170" y="224" width="13" height="48" rx="6" style="fill:#e8f0d8;stroke:var(--fig-edge);stroke-width:1.4"/>
+          <rect x="180" y="248" width="88" height="26" rx="13" style="fill:#e0c3c3;stroke:var(--fig-edge);stroke-width:1.4"/>
+          <ellipse cx="236" cy="298" rx="28" ry="19" style="fill:#e3d6c8;stroke:var(--fig-edge);stroke-width:1.4"/>
+          <circle cx="236" cy="298" r="12" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.4"/>
+          <path d="M214,116 L280,110" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M225,190 L280,180" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M198,208 L280,206" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M230,224 L280,234" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M268,260 L274,262" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M224,296 L200,298" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <text x="120" y="32" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11.5">المثانة</text>
+          <text x="284" y="108" text-anchor="end" style="fill:var(--fig-ink)" font-size="11.5">الحويصلة المنوية</text>
+          <text x="284" y="178" text-anchor="end" style="fill:var(--fig-ink)" font-size="11.5">الوعاء الناقل</text>
+          <text x="284" y="204" text-anchor="end" style="fill:var(--fig-ink)" font-size="11.5">البروستاتا</text>
+          <text x="284" y="234" text-anchor="end" style="fill:var(--fig-ink)" font-size="11.5">غدة كوبر</text>
+          <text x="276" y="266" text-anchor="end" style="fill:var(--fig-ink)" font-size="11.5">قناة مجرى البول</text>
+          <text x="236" y="336" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11.5">كيس الصفن والخصية</text>
+          <text x="150" y="302" text-anchor="end" style="fill:var(--fig-ink)" font-size="11.5">البربخ</text>
+        </svg>
+        <figcaption>شكل توضيحي: أعضاء الجهاز التناسلي الذكري.</figcaption>
+      </figure>
+      <ul>
+        <li>تتكون كل خصية من حوالي 200 فص، يحوي كل فص حوالي 400-600 أنبوبة منوية.</li>
+        <li>تحاط الخصيتان بكيس الصفن الذي يتدلى خارج تجويف البطن.</li>
+        <li>للحفاظ على درجة حرارة الخصيتين منخفضة عن درجة حرارة الجسم مما يناسب تكوين الحيوانات المنوية فيها.</li>
+        <li>لذلك يوصى الرجال بعدم ارتداء الملابس الضيقة أو المصنوعة من ألياف بصفة مستمرة لأن هذه الملابس تؤدي إلى ارتفاع درجة حرارة الخصيتين بما لا يناسب نضج وتكوين الحيوانات المنوية.</li>
+        <li>تنتقل الخصيتان من داخل التجويف البطني إلى كيس الصفن أثناء التكوين الجنيني خلال أشهر الحمل الأخيرة.</li>
+        <li>وقد يتأخر خروجهما بعد الولادة للشهر السادس، وفيما بعد ذلك تحتاج التدخل الجراحي لإثرائها في كيس الصفن.</li>
+        <li>فإذا تأخر خروجهما توقف عن إنتاج المني عند البلوغ مما يسبب العقم.</li>
+        <li>لكن يستمر ظهور الصفات الجنسية الثانوية (لأن إفراز الخلايا البينية لهرمون التستوستيرون لا يتأثر بارتفاع درجة حرارة الخصيتين، الذي يتأثر فقط هي الأمشاج المنوية).</li>
+      </ul>
+      <h3 class="sub-h">التركيب المجهري للخصية</h3>
+      <ul>
+        <li>تتكون الخصية من أنبيسات منوية توجد فيما بينها خلايا بينية. تنقضي هذه الأنبيسات فيما بينها لتكون شبكة الخصية لتشكل الأوعية الناقلة (وتعرف بالأقنية الصادرة عن الخصية) ومن ثم البربخ الذي يتألف من أنبوبة عالية ذات التفافات متعددة.</li>
+      </ul>
+      <figure class="book-fig"><img src="ch3l5-testis.jpg?v=1" alt="مقطع في أنبوبة منوية تحت الميكروسكوب" loading="lazy" decoding="async"><figcaption>شكل توضيحي: مقطع في أنبوبة منوية، ويظهر فيها الخلايا الجرثومية الأمية والخلايا المكونة للحيوانات المنوية.<span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Seminiferous_tubule_and_sperm.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Nephron &middot; CC BY-SA 3.0</span></figcaption></figure>
+      <h3 class="sub-h">1 الخلايا البينية</h3>
+      <ul>
+        <li>توجد بين الأنبيسات المنوية.</li>
+        <li>تقوم بإفراز هرمون التستوستيرون.</li>
+      </ul>
+      <h3 class="sub-h">2 الأنبيسات المنوية</h3>
+      <ul>
+        <li>توجد بعدد كبير داخل الخصية.</li>
+        <li>كل أنبوبة منوية يوجد بداخلها نوعان من الخلايا:</li>
+        <li><strong>خلايا جرثومية أمية «2ن»:</strong> تبطن الأنبيسات المنوية من الداخل وهي تنقسم عدة مرات لتكون في النهاية الحيوانات المنوية.</li>
+        <li><strong>خلايا سرتولي «2ن»:</strong> تفرز سائلا يحوي على سكر الفركتوز الذي يعمل على تغذية الحيوانات المنوية داخل الخصية. كما يعتقد أن لها وظيفة مناعية.</li>
+      </ul>
+      <h3 class="sub-h">مراحل تكوين الحيوانات المنوية</h3>
+      <ol>
+        <li><strong>مرحلة التضاعف:</strong> يحدث فيها انقسام ميتوزي عدة مرات للخلايا الجرثومية الأمية «2ن» وينتج عن هذا الانقسام عدد كبير من الخلايا تسمى أمهات المني «2ن».</li>
+        <li><strong>مرحلة النمو:</strong> يختزن أمهات المني «2ن» قدرا من الغذاء فتحول إلى خلايا منوية أولية «2ن» بدون أي انقسام.</li>
+        <li><strong>مرحلة النضج:</strong> يحدث انقسام ميوزي أول للخلايا المنوية الأولية «2ن» لتعطي خلايا منوية ثانوية «ن» · يحدث انقسام ميوزي ثان للخلايا المنوية الثانوية «ن» فتعطي طلائع منوية «ن» · نلاحظ في مرحلة النضج حدوث اختزال في عدد الصبغيات إلى النصف.</li>
+        <li><strong>مرحلة التشكل النهائي:</strong> تتحول الطلائع المنوية «ن» إلى حيوانات منوية «ن» بدون أي انقسام.</li>
+      </ol>
+      <div class="note">مراحل تكوين الحيوان المنوي بالترتيب: الخلية الجرثومية الأمية (2ن) ← أمهات المني (2ن) ← خلية منوية أولية (2ن) ← خلية منوية ثانوية (ن) ← طلائع منوية دائرية (ن) ← حيوان منوي (ن)، وخلالها خلايا سرتولي تقوم بالتغذية.</div>
+      <h3 class="sub-h">تركيب الحيوانات المنوية</h3>
+      <ul>
+        <li><strong>الرأس:</strong> تحتوي على: نواة بها 23 كروموسوم · جسم قمي: يوجد في مقدمة الرأس يقوم بإفراز إنزيم الهيالويورونيز الذي يعمل على إحابة جزء من غلاف البويضة مما يسهل عملية اختراق الحيوان المنوي للبويضة.</li>
+        <li><strong>العنق:</strong> يحتوي على سنتروليان يلعبان دورا في انقسام الخلية.</li>
+        <li><strong>القطعة الوسطى:</strong> تحتوي على ميتوكوندريا تكسب الحيوان المنوي الطاقة اللازمة لحركته.</li>
+        <li><strong>الذيل:</strong> يتكون من محور ينتهي بقطعة ذيلية يساعد على حركة الحيوان المنوي.</li>
+      </ul>
+      <figure class="book-fig"><img src="ch3l5-sperm.jpg?v=1" alt="حيوانات منوية بشرية تحت الميكروسكوب الإلكتروني" loading="lazy" decoding="async"><figcaption>شكل توضيحي: حيوانات منوية بشرية تحت الميكروسكوب الإلكتروني، ويظهر فيها الرأس والقطعة الوسطى والذيل.<span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Spermatozoa-human-1000x.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; ملكية عامة</span></figcaption></figure>
+      <h3 class="sub-h">تشكل الحيوان المنوي</h3>
+      <ul>
+        <li>يتكون الجسم القمي من جهاز جولجي وهو يحتوي على إنزيمات ويغطي النواة.</li>
+        <li>يكون المحور المركزي الذيل.</li>
+        <li>تتجمع الميتوكوندريا بشكل حلزوني حول الذيل مكونة القطعة الوسطى.</li>
+        <li>يجري التخلص من معظم السيتوبلازم المتبقي.</li>
+      </ul>
+      <p>أنواع التشوهات في الحيوانات المنوية: حيوان منوي طبيعي · تشوهات شكل الرأس · لا وجود للجسم القمي · تشوهات العنق والمنطقة الوسطى · تشوهات الذيل.</p>
+      <h3 class="sub-h">بقية أجزاء الجهاز التناسلي الذكري</h3>
+      <ul>
+        <li><strong>1 البربخان:</strong> البربخ عبارة عن قناة تخرج من كل خصية وتلتف حول بعضها، وفيها تخزين واكتمال نضج الحيوانات المنوية، تصب في قناة واحدة تسمى الوعاء الناقل.</li>
+        <li><strong>2 الوعاءان الناقلان:</strong> يقوم كل وعاء بنقل الحيوانات المنوية من البربخ إلى قناة مجرى البول.</li>
+        <li><strong>3 الغدد التناسلية الملحقة:</strong></li>
+        <li>الحويصلتان المنويتان: تقوم بإفراز سائل قلوي يحتوي على سكر الفركتوز لتغذية الحيوانات المنوية خارج الخصية.</li>
+        <li>غدة البروستاتا وغدتا كوبر: تقوم بإفراز سائل قلوي يمر في قناة مجرى البول (قبل خروج الحيوانات المنوية مباشرة) فيعمل على معادلة وسطها الحمضي ليصبح وسطا مناسبا لمرور الحيوانات المنوية.</li>
+        <li><strong>4 القضيب:</strong> عضو يتكون من نسيج إسفنجي تمر فيه قناة مجرى البول (قناة بولية تناسلية تشترك بين التكاثر والجهاز الإخراجي) تنتقل من خلالها البول والحيوانات المنوية كل على حدة.</li>
+      </ul>
+      <h3 class="sub-h">زوّد فهمك</h3>
+      <ul>
+        <li>تتكون الأمشاج في النبات من انقسام ميوزي ثم ميتوزي.</li>
+        <li>بينما تتكون الأمشاج في الإنسان من انقسام ميتوزي ثم ميوزي.</li>
+        <li>خلايا سرتولي تعمل على تغذية الحيوانات المنوية داخل الخصية، بينما الحويصلتان المنويتان تعملان على ذلك خارج الخصية.</li>
+        <li>عدد الميتوكوندريا في الحيوان المنوي أكثر من عددها داخل البويضة.</li>
+        <li>لو تم إفراز سكر الجلوكوز بدل الفركتوز من الحويصلتين فلن يتم تغذية الحيوانات المنوية مما يؤدي إلى موتها مما يسبب العقم. فسر.</li>
+        <li>يعاني مريض تضخم البروستاتا أحيانا من احتباس البول وذلك لأن تضخم البروستاتا يضغط على قناة مجرى البول المجاورة لها والتي يمر منها البول، فتمنع مرور البول.</li>
+      </ul>
+      <h3 class="sub-h">مكونات السائل المنوي</h3>
+      <ul>
+        <li>الحيوانات المنوية · سائل قلوي تفرزه الحويصلتان المنويتان · سائل قلوي تفرزه البروستاتا وغدتا كوبر.</li>
+      </ul>
+    </section>
+
+    <section class="body-sec">
+      <h2>ثانيا: الجهاز التناسلي الأنثوي</h2>
+      <h3 class="sub-h">الموقع</h3>
+      <ul>
+        <li>تتجمع أعضاء الجهاز التناسلي الأنثوي في منطقة الحوض خلف المثانة مثبتة في مكانها بأربطة عدة حتى تسمح لها بالتمدد أثناء حمل الجنين.</li>
+      </ul>
+      <h3 class="sub-h">الوظيفة</h3>
+      <ul>
+        <li>إنتاج البويضات · إنتاج هرمونات الأنوثة · تهيئة مكان آمن لإتمام عملية الإخصاب للبويضة · إيواء الجنين حتى الولادة.</li>
+      </ul>
+      <figure class="fig">
+        <svg viewBox="0 0 390 340" role="img" aria-label="تركيب الجهاز التناسلي الأنثوي">
+          <path d="M195,110 C160,110 152,150 158,178 C162,196 176,204 195,204 C214,204 228,196 232,178 C238,150 230,110 195,110 Z" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.8"/>
+          <path d="M195,118 C168,118 162,152 167,176 C170,190 180,196 195,196 C210,196 220,190 223,176 C228,152 222,118 195,118 Z" style="fill:none;stroke:var(--fig-edge);stroke-width:1.2;stroke-dasharray:4 3"/>
+          <path d="M162,124 C130,110 110,108 92,112" style="stroke:#b4576a;stroke-width:7;fill:none;stroke-linecap:round"/>
+          <path d="M228,124 C260,110 280,108 298,112" style="stroke:#b4576a;stroke-width:7;fill:none;stroke-linecap:round"/>
+          <path d="M92,112 L84,104 M92,112 L84,118 M92,112 L88,96" style="stroke:#b4576a;stroke-width:2.5;fill:none"/>
+          <path d="M298,112 L306,104 M298,112 L306,118 M298,112 L302,96" style="stroke:#b4576a;stroke-width:2.5;fill:none"/>
+          <ellipse cx="74" cy="130" rx="17" ry="12" style="fill:#e8f0d8;stroke:var(--fig-edge);stroke-width:1.6"/>
+          <ellipse cx="316" cy="130" rx="17" ry="12" style="fill:#e8f0d8;stroke:var(--fig-edge);stroke-width:1.6"/>
+          <rect x="183" y="200" width="24" height="22" rx="6" style="fill:#b9d0a0;stroke:var(--fig-edge);stroke-width:1.4"/>
+          <rect x="183" y="222" width="24" height="74" rx="8" style="fill:#e8f0d8;stroke:var(--fig-edge);stroke-width:1.4"/>
+          <ellipse cx="253" cy="238" rx="24" ry="19" style="fill:#dfe7ee;stroke:var(--fig-edge);stroke-width:1.4"/>
+          <rect x="116" y="230" width="26" height="62" rx="9" style="fill:#e3d6c8;stroke:var(--fig-edge);stroke-width:1.4"/>
+          <path d="M74,142 L74,168" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M110,96 L120,86" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M236,150 L300,150" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M209,208 L296,196" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M209,250 L296,254" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M252,222 L296,222" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <path d="M114,246 L60,246" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+          <text x="74" y="182" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11">المبيض</text>
+          <text x="122" y="80" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11">قناة فالوب</text>
+          <text x="195" y="160" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11">الرحم</text>
+          <text x="195" y="176" text-anchor="middle" style="fill:var(--fig-mut)" font-size="10">بطانة الرحم</text>
+          <text x="300" y="196" style="fill:var(--fig-ink)" font-size="11.5">عنق الرحم</text>
+          <text x="300" y="258" style="fill:var(--fig-ink)" font-size="11.5">المهبل</text>
+          <text x="56" y="250" text-anchor="end" style="fill:var(--fig-ink)" font-size="11.5">المستقيم</text>
+          <text x="300" y="226" style="fill:var(--fig-ink)" font-size="11.5">المثانة</text>
+          <text x="195" y="322" text-anchor="middle" style="fill:var(--fig-mut)" font-size="10">منظر أمامي مبسط</text>
+        </svg>
+        <figcaption>شكل توضيحي: أعضاء الجهاز التناسلي الأنثوي في منطقة الحوض.</figcaption>
+      </figure>
+      <h3 class="sub-h">1 المبيضان</h3>
+      <ul>
+        <li>يوجدان على جانبي تجويف الحوض.</li>
+        <li>يأخذ المبيض شكلا بيضاويا في حجم اللوزة المقشورة.</li>
+        <li>أثناء الطفولة يحتوي المبيض على عدة آلاف من البويضات في مراحل نمو مختلفة. تنضج منها حوالي 400 بويضة فقط بعد البلوغ خلال سنوات الخصوبة التي يمكن أن يحدث بها الإنجاب (تستمر حوالي 30 سنة بعد البلوغ) وذلك بمعدل بويضة واحدة من أحد المبيضين بالتناوب من الآخر شهرين.</li>
+        <li>يتحرر من المبيض الواحد بويضة كل 56 يوم (12-13 بويضة/سنة).</li>
+        <li><strong>وظيفة المبيض:</strong> إنتاج البويضات · إفراز هرمونات البلوغ وهرمونات تنظيم دورة الطمث وتكوين الجنين.</li>
+      </ul>
+      <figure class="book-fig fig-stack">
+        <div class="st-item"><img src="ch3l5-follicle.jpg?v=1" alt="حويصلة مبيضية تحت الميكروسكوب" loading="lazy" decoding="async"><span class="st-label">حويصلة مبيضية في المبيض</span><span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Human_ovarian_follicle.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Jpogi &middot; ملكية عامة</span></div>
+        <div class="st-item"><img src="ch3l5-graafian.jpg?v=1" alt="حويصلة جراف في مبيض بشري" loading="lazy" decoding="async"><span class="st-label">حويصلة جراف الناضجة</span><span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Graafian_Follicle,_Human_Ovary_(3595817584).jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Ed Uthman &middot; CC BY 2.0</span></div>
+        <figcaption>شكل توضيحي: حويصلة مبيضية في مرحلة النمو (أعلى)، وحويصلة جراف الناضجة قبل التبويض (أسفل).</figcaption>
+      </figure>
+      <h3 class="sub-h">2 قناة فالوب</h3>
+      <ul>
+        <li>تفتح كل قناة بواسطة خمسة أهداب تعمل على التقاط البويضة.</li>
+        <li>وذلك لضمان سقوط البويضات في قناة فالوب بالإضافة لوجود زوائد أصبعية تعمل على التقاط البويضة.</li>
+        <li>تبطن كل قناة من الداخل بأهداب تعمل على توجيه البويضات نحو الرحم.</li>
+      </ul>
+      <h3 class="sub-h">3 الرحم</h3>
+      <ul>
+        <li>هو عبارة عن كيس عضلي مرن يوجد بين عظام الحوض، مبطن بجدار عضلي سميك وقوي.</li>
+        <li>يبطن بغشاء غدي.</li>
+        <li>ينتهي بعنق يفتح في المهبل.</li>
+        <li>يتم بداخله تكوين الجنين وذلك لمدة تسعة أشهر.</li>
+      </ul>
+      <h3 class="sub-h">4 المهبل</h3>
+      <ul>
+        <li>قناة عضلية يصل طولها حوالي 7سم.</li>
+        <li>تبدأ من عنق الرحم وتنتهي بالفتحة التناسلية.</li>
+        <li>يبطن بغشاء غدي يفرز سائل مخاطي يعمل على ترطيب المهبل.</li>
+        <li>يحوي المهبل ثنيات تسمح بتمديده خاصة أثناء خروج الجنين.</li>
+      </ul>
+      <h3 class="sub-h">التغيرات التي تطرأ على الجهاز التناسلي الأنثوي</h3>
+      <ul>
+        <li>تتغير حالة الجهاز التناسلي بصفة دورية بعد البلوغ عند عمر (12-15) سنة تبعا لنشاط المبيض والرحم وما يرتبط بها من إخصاب وعمل أو عدم حدوث حمل ونزول النزف الدموي (الطمث)، وعندما تبلغ الأنثى عمر (45-50) سنة يتوقف نشاط المبيض فتفقد الهرمونات وتنكمش بطانة الرحم ويتوقف حدوث الطمث.</li>
+      </ul>
+      <h3 class="sub-h">التركيب المجهري للمبيض</h3>
+      <p>من خلال دراسة قطاع عرضي في المبيض يتضح أن:</p>
+      <ul>
+        <li>المبيض يحتوي على مجموعة من الخلايا تكون في مراحل مختلفة.</li>
+        <li>البويضة تكون داخل حويصلة جراف.</li>
+        <li>حويصلة جراف تتحول إلى جسم أصفر بعد تحرر البويضة منها.</li>
+        <li>يحدث الانقسام الميتوزي للخلايا الجرثومية الأمية لدى الأنثى في المبيض أثناء التكوين الجنيني.</li>
+        <li>تختزن أمهات البيض الغذاء وتتحول إلى خلايا بيضية أولية أثناء التكوين الجنيني.</li>
+        <li>يحدث الانقسام الميوزي الأول للخلايا البيضية الأولية لدى الأنثى في مبيض فتاة بالغة.</li>
+        <li>يحدث الانقسام الميوزي الثاني للخلايا البيضية الثانوية لدى الأنثى في قناة فالوب لامرأة متزوجة لحظة الإخصاب.</li>
+      </ul>
+      <h3 class="sub-h">مراحل تكوين البويضات</h3>
+      <ol>
+        <li><strong>مرحلة التضاعف:</strong> يحدث فيها انقسام ميتوزي عدة مرات للخلايا الجرثومية الأمية «2ن» وينتج عن هذا الانقسام عدد كبير من الخلايا تسمى «أمهات البيض» «2ن».</li>
+        <li><strong>مرحلة النمو:</strong> تختزن أمهات البيض «2ن» قدرا من الغذاء فتتحول إلى خلايا بيضية أولية «2ن».</li>
+        <li><strong>مرحلة النضج:</strong> يحدث انقسام ميوزي أول للخلية البيضية الأولية «2ن» لتعطي خلية بيضية ثانوية «ن» (أكبر من الجسم القطبي لاحتوائها على الغذاء المخزن) وجسم قطبي «ن» · يحدث انقسام ميوزي ثان للخلية البيضية الثانوية «ن» فتعطي بويضة «ن» وجسم قطبي «ن» · قد يحدث انقسام ميوزي ثان للجسم القطبي ليعطي جسمين (تكون المحصلة 3 أجسام قطبية) · يحدث الانقسام الميوزي الثاني لحظة دخول الحيوان المنوي قبل إتمام الإخصاب (أي أنه انقسام مؤجل أو مشروط).</li>
+      </ol>
+      <figure class="fig">
+        <svg viewBox="0 0 390 300" role="img" aria-label="مراحل تكوين البويضات">
+          <defs><marker id="aooc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--fig-edge)"/></marker></defs>
+          <rect x="215" y="14" width="160" height="46" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:1.4"/>
+          <text x="295" y="34" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11.5">خلية أم البيض (2ن)</text>
+          <text x="295" y="50" text-anchor="middle" style="fill:var(--fig-mut)" font-size="10.5">مرحلة التضاعف</text>
+          <rect x="215" y="80" width="160" height="46" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:1.4"/>
+          <text x="295" y="100" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11.5">خلية بيضية أولية (2ن)</text>
+          <text x="295" y="116" text-anchor="middle" style="fill:var(--fig-mut)" font-size="10.5">مرحلة النمو</text>
+          <rect x="215" y="146" width="160" height="52" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:1.4"/>
+          <text x="295" y="166" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11.5">خلية بيضية ثانوية (ن)</text>
+          <text x="295" y="184" text-anchor="middle" style="fill:var(--fig-mut)" font-size="10.5">+ جسم قطبي أول (ن)</text>
+          <rect x="215" y="218" width="160" height="52" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:1.4"/>
+          <text x="295" y="238" text-anchor="middle" style="fill:var(--fig-ink)" font-size="11.5">بويضة (ن)</text>
+          <text x="295" y="256" text-anchor="middle" style="fill:var(--fig-mut)" font-size="10.5">+ 3 أجسام قطبية (ن)</text>
+          <path d="M295,62 L295,76" style="stroke:var(--fig-edge);stroke-width:2;fill:none" marker-end="url(#aooc)"/>
+          <path d="M295,128 L295,142" style="stroke:var(--fig-edge);stroke-width:2;fill:none" marker-end="url(#aooc)"/>
+          <path d="M295,200 L295,214" style="stroke:var(--fig-edge);stroke-width:2;fill:none" marker-end="url(#aooc)"/>
+          <text x="200" y="106" text-anchor="end" style="fill:var(--fig-mut)" font-size="10.5">ميتوزي</text>
+          <text x="200" y="172" text-anchor="end" style="fill:var(--fig-mut)" font-size="10.5">ميوزي أول</text>
+          <text x="200" y="244" text-anchor="end" style="fill:var(--fig-mut)" font-size="10.5">ميوزي ثان</text>
+          <circle cx="80" cy="60" r="18" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.4"/>
+          <circle cx="80" cy="120" r="22" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.4"/>
+          <circle cx="80" cy="190" r="26" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.4"/>
+          <circle cx="95" cy="176" r="9" style="fill:#b4576a"/>
+          <circle cx="80" cy="256" r="28" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.4"/>
+          <circle cx="98" cy="238" r="8" style="fill:#b4576a"/><circle cx="104" cy="252" r="7" style="fill:#b4576a"/><circle cx="98" cy="266" r="7" style="fill:#b4576a"/>
+        </svg>
+        <figcaption>شكل توضيحي: مراحل تكوين البويضات من خلية أم البيض حتى البويضة وثلاثة أجسام قطبية.</figcaption>
+      </figure>
+      <h3 class="sub-h">تركيب البويضة</h3>
+      <ul>
+        <li>تحتوي على سيتوبلازم ونواة.</li>
+        <li>غلاف رقيق متماسك بفعل حمض الهيالويورونيك. لذا تحتاج عملية اختراق البويضة للملايين من الحيوانات المنوية حيث تعمل إنزيمات الجسم القمي للحيوان المنوي (إنزيم الهيالويورونيز) على إذابة غلاف البويضة عند موضع الاختراق وذلك في بداية قناة فالوب (الثلث الأول من قناة فالوب).</li>
+      </ul>
+      <div class="note">تركيب البويضة: جسم قطبي · الإكليل الشعاعي · غلاف هلامي · النواة · ميتوكوندريا · سيتوبلازم.</div>
+    </section>
+
+    <section class="body-sec">
+      <h2>دورة النضوج ودورة الطمث</h2>
+      <ul>
+        <li>ظهور علامات البلوغ في حياة الفتيات هي العلامة المميزة التي ينشط فيها المبيض في الأنثى البالغة بحيث تصبح قادرة على الإنجاب.</li>
+        <li>تختلف الدورة في الكائنات التالية: سنوية كما في الأسد والنمر · نصف سنوية كما في الضفدع والكلب · شهرية كما في الأرنب والفأران.</li>
+        <li>تعرف الفترة التي ينشط فيها المبيض في أنثى الإنسان بـ«الدورة الشهرية» (دورة الطمث) ومدتها 28 يوما حيث يبدأ فيها المبيض إنتاج البويضات.</li>
+      </ul>
+      <h3 class="sub-h">1 مرحلة نضج البويضة</h3>
+      <ul>
+        <li>يفرز النصف الأمامي للغدة النخامية FSH وهرمون LH عندما تستجيب الغدة النخامية لانخفاض نسبة هرمون الإستروجين في الدم.</li>
+        <li>ينقل هذان الهرمونان عن طريق الجهاز الدوري إلى المبيضين حيث يحفزان نمو الحويصلة ونضجها.</li>
+        <li>في أغلب الأحيان لا تنمو حويصلة واحدة فحسب في خلال الدورة نفسها إنما تنمو حوالي 10 حويصلات ولكن لا يصلح من حويصلة واحدة منها لتصلح حويصلة جراف وتتحلل الحويصلات الأخرى.</li>
+        <li>تنظم الحويصلات حول البويضة وتنتج الإستروجين بكميات قليلة الذي يعمل على إنماء بطانة الرحم.</li>
+        <li>يستمر نمو البويضة في هذه المرحلة من الدورة نحو 10 أيام.</li>
+        <li>تجدر الإشارة إلى حدوث تغيرات دورية أخرى في المهبل وعنق الرحم وقناتي فالوب من أجل تسهيل مرور الحيوانات المنوية والإخصاب وارتفاع درجة حرارة جسم الأنثى.</li>
+        <li>يفرز النصف الأمامي للغدة النخامية الهرمون المحفز للحويصلة الذي يحفز المبيض على إنتاج حويصلة جراف المحتوية على البويضة.</li>
+        <li>يستغرق نمو حويصلة جراف حوالي عشرة أيام.</li>
+        <li>تفرز حويصلة جراف أثناء نموها هرمون الإستروجين الذي يعمل على إنماء بطانة الرحم.</li>
+      </ul>
+      <h3 class="sub-h">2 مرحلة التبويض (طور الطمث)</h3>
+      <ul>
+        <li>يزداد إنتاج الإستروجين بشكل كبير ما يسبب وصول التغذية الراجعة الإيجابية إلى محور الغدة النخامية، فتبدأ الغدة الأمامية للغدة النخامية بإفراز هرمون LH بشكل مفاجئ ولوقت وجيز فضلا عن إفراز كميات كبيرة من هرمون FSH وأكثر نسبة أقل.</li>
+        <li>إفراز هرمون LH المفاجئ يؤثر في الحويصلة إذ تتمزق وتنفذ البويضة الناضجة إلى إحدى قناتي فالوب (يسبب انفجار حويصلة جراف وخروج البويضة منها).</li>
+        <li>قبل التبويض تنخفض درجة حرارة الجسم إلى حوالي 36.2م، وترتفع بعدها بدرجة ملحوظة لتصل إلى حوالي 37.2م، وتبقى مرتفعة إلى أن تبدأ الدورة الثانية.</li>
+        <li>يتكون الجسم الأصفر من بقايا حويصلة جراف الذي يفرز هرمون البروجستيرون والذي يعمل على زيادة سمك بطانة الرحم وزيادة الإمداد الدموي بها (إعداد الرحم لاستقبال الجنين).</li>
+        <li>يستغرق حوالي 14 يوما.</li>
+        <li>يبدأ عندما يفرز النصف الأمامي للغدة النخامية الهرمون في اليوم الرابع عشر من بدء الطمث ويؤدي LH إلى انفجار حويصلة جراف وتحرر الخلية البيضية الثانوية والجسم القطبي.</li>
+      </ul>
+      <h3 class="sub-h">3 مرحلة الطمث</h3>
+      <ul>
+        <li>بعد يومين أو ثلاثة من طور التبويض، إذا لم يحدث إخصاب للبويضة عبر الرحم من دون أن يتغرس، يبدأ الجسم الأصفر بالتحلل ويخفض تدريجيا إفراز الإستروجين والبروجستيرون (الجسم الأصفر) ونتيجة لذلك ينخفض مستوى هذين الهرمونين في الدم.</li>
+        <li>عندما ينخفض مستوى البروجستيرون عن مستوى معين، تبدأ بطانة الرحم بالانفصال عن جدار الرحم ويطرد معها الدم والبقايا غير المخصبة من خلال المهبل. يسمى هذا الطور من الدورة «الحيض» أو «الطمث». ويستمر ما بين ثلاثة وسبعة أيام.</li>
+        <li>يعتبر أول يوم من الحيض بداية دورة جديدة، ويعود النزيف المرافق للحيض إلى تسلخ الطبقة السطحية من بطانة الرحم مما يعرق الأوعية الدموية تحتها ويسبب النزيف.</li>
+        <li>بعد انتهاء الحيض بأيام قليلة، ينخفض معدل الإستروجين في الدم مرة أخرى، فتبدأ الغدة النخامية بإفراز هرموني FSH و LH (تغذية راجعة سالبة) لإكمال دورة الحيض الجديدة.</li>
+        <li>يبدأ الجسم الأصفر في التضاؤر التدريجي فيقل إفراز هرمون الإستروجين مما يؤدي إلى: تهديم بطانة الرحم وتمزق الشعيرات الدموية بسبب الانقباضات الرحمية · خروج الدم الذي يعرف بالطمث مستغرقا من 3 إلى 5 أيام وتبدأ دورة جديدة للمبيض الآخر.</li>
+      </ul>
+      <table class="book-table compare">
+        <caption>أوجه المقارنة بين تكوين الحيوانات المنوية وتكوين البويضات</caption>
+        <thead><tr><th>البند</th><th>عملية تكوين الحيوانات المنوية</th><th>عملية تكوين البويضات</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">البداية</th><td data-col="تكوين الحيوانات المنوية">سن البلوغ</td><td data-col="تكوين البويضات">فور تكوين الجنين</td></tr>
+          <tr><th scope="row">الإنتاج</th><td data-col="تكوين الحيوانات المنوية">إنتاج متواصل للأمشاج</td><td data-col="تكوين البويضات">إنتاج دوري للأمشاج</td></tr>
+          <tr><th scope="row">الأداء</th><td data-col="تكوين الحيوانات المنوية">تراجع أداء الأعضاء التناسلية تدريجيا مع التقدم في السن</td><td data-col="تكوين البويضات">توقف سريع لأداء الأعضاء التناسلية عند بلوغ مرحلة انقطاع الحيض</td></tr>
+          <tr><th scope="row">العدد</th><td data-col="تكوين الحيوانات المنوية">إنتاج عدد كبير من الحيوانات المنوية</td><td data-col="تكوين البويضات">إنتاج عدد محدد من البويضات</td></tr>
+        </tbody>
+      </table>
+      <figure class="fig">
+        <svg viewBox="0 0 390 400" role="img" aria-label="مخطط الدورة الشهرية">
+          <text x="20" y="18" style="fill:var(--fig-ink)" font-size="11">مخطط الدورة الشهرية (دورة الطمث) - 28 يوما</text>
+          <rect x="30" y="30" width="350" height="22" rx="5" style="fill:rgba(231,189,69,.10);stroke:var(--fig-edge);stroke-width:1"/>
+          <text x="55" y="45" text-anchor="middle" style="fill:var(--fig-ink)" font-size="9">الطمث</text>
+          <text x="158" y="45" text-anchor="middle" style="fill:var(--fig-ink)" font-size="9">نضح البويضة</text>
+          <text x="262" y="45" text-anchor="middle" style="fill:var(--fig-ink)" font-size="9">التبويض</text>
+          <text x="332" y="45" text-anchor="middle" style="fill:var(--fig-ink)" font-size="9">الجسم الأصفر</text>
+          <line x1="30" y1="30" x2="30" y2="380" style="stroke:var(--fig-edge);stroke-width:1"/>
+          <line x1="380" y1="30" x2="380" y2="380" style="stroke:var(--fig-edge);stroke-width:1"/>
+          <line x1="80" y1="30" x2="80" y2="380" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3"/>
+          <line x1="245" y1="30" x2="245" y2="380" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3"/>
+          <line x1="287" y1="30" x2="287" y2="380" style="stroke:var(--fig-edge);stroke-width:1;stroke-dasharray:3 3"/>
+          <text x="195" y="70" text-anchor="middle" style="fill:var(--fig-ink)" font-size="10.5">هرمونات الغدة النخامية وهرمونات المبيض</text>
+          <polyline points="30,150 90,138 150,130 200,126 245,120 262,60 275,120 300,150 350,152 380,150" style="fill:none;stroke:#8fd18f;stroke-width:2"/>
+          <polyline points="30,150 120,150 200,148 240,146 250,80 258,52 270,120 300,152 380,152" style="fill:none;stroke:#c9a0e0;stroke-width:2"/>
+          <polyline points="30,152 90,140 150,126 200,112 245,104 262,118 300,142 350,150 380,152" style="fill:none;stroke:#e0b34a;stroke-width:2"/>
+          <polyline points="30,154 150,154 245,152 270,130 300,106 330,100 350,120 380,150" style="fill:none;stroke:#7fa8d8;stroke-width:2"/>
+          <text x="34" y="140" style="fill:#8fd18f" font-size="9">FSH</text>
+          <text x="34" y="128" style="fill:#c9a0e0" font-size="9">LH</text>
+          <text x="150" y="118" style="fill:#e0b34a" font-size="9">استروجين</text>
+          <text x="320" y="92" style="fill:#7fa8d8" font-size="9">بروجسترون</text>
+          <text x="195" y="182" text-anchor="middle" style="fill:var(--fig-ink)" font-size="10.5">دورة المبيض</text>
+          <circle cx="45" cy="215" r="9" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <circle cx="105" cy="215" r="12" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <circle cx="170" cy="215" r="15" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <circle cx="230" cy="215" r="18" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <circle cx="266" cy="215" r="15" style="fill:#f0dca8;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <circle cx="320" cy="215" r="13" style="fill:#e0b34a;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <circle cx="358" cy="215" r="9" style="fill:#d8c9a0;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <text x="45" y="248" text-anchor="middle" style="fill:var(--fig-mut)" font-size="8.5">حويصلة أولية</text>
+          <text x="170" y="248" text-anchor="middle" style="fill:var(--fig-mut)" font-size="8.5">حويصلة تنمو</text>
+          <text x="230" y="248" text-anchor="middle" style="fill:var(--fig-mut)" font-size="8.5">حويصلة جراف</text>
+          <text x="266" y="248" text-anchor="middle" style="fill:var(--fig-mut)" font-size="8.5">تبويض</text>
+          <text x="330" y="248" text-anchor="middle" style="fill:var(--fig-mut)" font-size="8.5">جسم أصفر</text>
+          <text x="195" y="276" text-anchor="middle" style="fill:var(--fig-ink)" font-size="10.5">دورة الرحم (بطانة الرحم)</text>
+          <path d="M30,360 L30,330 C80,330 120,320 160,312 C200,304 240,300 280,298 C320,296 355,296 380,296 L380,360 Z" style="fill:#c98b8b;stroke:var(--fig-edge);stroke-width:1.2"/>
+          <text x="55" y="352" text-anchor="middle" style="fill:#2b1b1b" font-size="8.5">طمث</text>
+          <text x="330" y="340" text-anchor="middle" style="fill:#2b1b1b" font-size="8.5">سميكة وغنية بالدم</text>
+          <text x="195" y="392" text-anchor="middle" style="fill:var(--fig-mut)" font-size="9.5">الأيام: 1 · 7 · 14 · 21 · 28</text>
+        </svg>
+        <figcaption>شكل توضيحي: مخطط الدورة الشهرية؛ هرمونات الغدة النخامية وهرمونات المبيض، ودورة المبيض، ودورة الرحم على مدى 28 يوما.</figcaption>
+      </figure>
+    </section>
+
+    <section class="body-sec">
+      <h2>مسائل التكاثر في الإنسان</h2>
+      <div class="note">
+        <strong>عدد أمهات المني أو البيض الناتج من الانقسام الميتوزي للخلية الجرثومية الأمية = 2 أس عدد الانقسامات.</strong>
+      </div>
+      <ul>
+        <li><strong>بالنسبة لأمهات المني:</strong> 1 خلية من أمهات المني ← 1 خلية منوية أولية ← 2 خلية منوية ثانوية ← 4 طلائع منوية / 4 حيوانات منوية.</li>
+        <li><strong>بالنسبة لأمهات البيض:</strong> 1 خلية من أمهات البيض ← 1 خلية بيضية أولية ← 1 خلية بيضية ثانوية ← 1 بويضة + جسم قطبي · الجسم القطبي ← 2 جسم قطبي.</li>
+      </ul>
+      <table class="book-table compare">
+        <caption>1) خلية جرثومية أمية في خصية ذكر إنسان بالغ قسمت 3 مرات ميتوزيا احسب:</caption>
+        <thead><tr><th>المطلوب</th><th>الحل</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">عدد أمهات المني الناتجة من الانقسام</th><td data-col="الحل">8</td></tr>
+          <tr><th scope="row">عدد الخلايا المنوية الأولية</th><td data-col="الحل">8</td></tr>
+          <tr><th scope="row">عدد الخلايا المنوية الثانوية</th><td data-col="الحل">16</td></tr>
+          <tr><th scope="row">عدد الطلائع المنوية</th><td data-col="الحل">32</td></tr>
+          <tr><th scope="row">عدد الحيوانات المنوية</th><td data-col="الحل">32</td></tr>
+        </tbody>
+      </table>
+      <table class="book-table compare">
+        <caption>2) خلية جرثومية أمية في مبيض أنثى قسمت 3 مرات ميتوزيا احسب:</caption>
+        <thead><tr><th>المطلوب</th><th>الحل</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">عدد أمهات البيض</th><td data-col="الحل">8</td></tr>
+          <tr><th scope="row">عدد الخلايا البيضية الأولية</th><td data-col="الحل">8</td></tr>
+          <tr><th scope="row">عدد الخلايا البيضية الثانوية</th><td data-col="الحل">8</td></tr>
+          <tr><th scope="row">عدد البويضات في حالة الإخصاب</th><td data-col="الحل">8</td></tr>
+          <tr><th scope="row">عدد البويضات الناتجة في حالة عدم وجود إخصاب</th><td data-col="الحل">0</td></tr>
+          <tr><th scope="row">عدد الأجسام القطبية</th><td data-col="الحل">8 × 3</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="body-sec">
+      <h2>جدول الملاقات البينية</h2>
+      <table class="book-table compare">
+        <caption>التركيب وعدده الصبغي</caption>
+        <thead><tr><th>التركيب</th><th>العدد الصبغي</th><th>التركيب</th><th>العدد الصبغي</th></tr></thead>
+        <tbody>
+          <tr><td data-col="التركيب">خلايا جسمية في ذكور نحل العسل</td><td data-col="العدد الصبغي">ن</td><td data-col="التركيب">خلايا الإسبيروجيرا</td><td data-col="العدد الصبغي">ن</td></tr>
+          <tr><td data-col="التركيب">الأسبروزويتات والميروزويتات</td><td data-col="العدد الصبغي">ن</td><td data-col="التركيب">الجرثومة والجراثيم الصغيرة</td><td data-col="العدد الصبغي">ن</td></tr>
+          <tr><td data-col="التركيب">الأطوار المشيجية لبلازموديوم الملاريا</td><td data-col="العدد الصبغي">ن</td><td data-col="التركيب">كيس البيض لبلازموديوم الملاريا</td><td data-col="العدد الصبغي">ن</td></tr>
+          <tr><td data-col="التركيب">الأمشاج (المذكرة والمؤنثة)</td><td data-col="العدد الصبغي">ن</td><td data-col="التركيب">الطور المشيجي للفوجير والسابحات المهبلية والأرشيجونيا والأنثريديا</td><td data-col="العدد الصبغي">ن</td></tr>
+          <tr><td data-col="التركيب">النواة الأنبوبية والنواة المولدة لحبة اللقاح</td><td data-col="العدد الصبغي">ن</td><td data-col="التركيب">النواة الذكرية لحبة اللقاح</td><td data-col="العدد الصبغي">ن</td></tr>
+          <tr><td data-col="التركيب">نواة كيس جنيني (النواة القطبية)</td><td data-col="العدد الصبغي">ن</td><td data-col="التركيب">النواة البيضة والجسم القطبي</td><td data-col="العدد الصبغي">ن</td></tr>
+          <tr><td data-col="التركيب">الخلايا المنوية الثانوية والطلائع المنوية</td><td data-col="العدد الصبغي">ن</td><td data-col="التركيب">الحيوان المنوي والبويضة</td><td data-col="العدد الصبغي">ن</td></tr>
+          <tr><td data-col="التركيب">الخلايا الجسمية في إناث نحل العسل (الملكة والشغالات)</td><td data-col="العدد الصبغي">2ن</td><td data-col="التركيب">الخلايا الجرثومية الأمية</td><td data-col="العدد الصبغي">2ن</td></tr>
+          <tr><td data-col="التركيب">اللاقحة (الزيجوت)</td><td data-col="العدد الصبغي">2ن</td><td data-col="التركيب">الخلايا المنوية الأولية والخلية البيضية الأولية</td><td data-col="العدد الصبغي">2ن</td></tr>
+          <tr><td data-col="التركيب">الطور الحركي (الأوكينيت) لبلازموديوم الملاريا</td><td data-col="العدد الصبغي">2ن</td><td data-col="التركيب">أمهات المني وأمهات البيض</td><td data-col="العدد الصبغي">2ن</td></tr>
+          <tr><td data-col="التركيب">الخلايا الجرثومية في نبات الفوجير</td><td data-col="العدد الصبغي">2ن</td><td data-col="التركيب">التوتية والمشيمة والحبل السري والرحم</td><td data-col="العدد الصبغي">2ن</td></tr>
+          <tr><td data-col="التركيب">غشاء الرهل وغشاء السلي والجنين</td><td data-col="العدد الصبغي">2ن</td><td data-col="التركيب"> </td><td data-col="العدد الصبغي"> </td></tr>
+        </tbody>
+      </table>
+    </section>
+
     <div class="lesson-nav">
       <a href="biology-v2-ch3.html">→ كل دروس الفصل</a>
       <a href="biology-v2-ch3-l4.html">→ الدرس السابق</a>
       <a href="biology-v2-ch3-l6.html">الدرس التالي ←</a>
+      <a href="#sharh">الشرح</a>
     </div>
   </section>
 </main>
