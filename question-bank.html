@@ -112,6 +112,22 @@ body.light-mode .fig .lamp{fill:#fff}
 body.light-mode .opt{background:rgba(167,123,32,.04)}
 @media(max-width:900px){.qgrid{grid-template-columns:1fr}.opts.opt-figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.header-inner{min-height:65px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}.home-link,.theme-control{padding:7px 10px;font-size:13px}.hero{padding:38px 0 20px}.toolbar{top:65px}.qcard{padding:16px 13px}.qtext{font-size:15.5px}.opts{grid-template-columns:1fr}.opt{font-size:14.5px}.sec-title{font-size:19px}.jump{max-height:66px}}
+.ans{margin-top:14px;padding:12px 13px;border:1px solid var(--border);border-radius:12px;background:rgba(233,196,106,.05)}
+.ans-head{font-weight:800;font-size:14.5px;color:var(--gold);margin-bottom:9px}
+.ans-row{display:flex;align-items:center;gap:9px;margin:7px 0;flex-wrap:wrap}
+.ans-lab{flex:1 1 240px;font-size:14.5px;color:var(--muted)}
+.ans-inp{flex:0 1 130px;padding:7px 10px;border:1px solid var(--border);border-radius:9px;background:var(--card,#111);color:var(--text,#eee);font:inherit;font-size:14.5px;text-align:center;direction:ltr}
+.ans-inp:focus{outline:2px solid var(--gold);outline-offset:1px}
+.ans-mark{min-width:22px;font-weight:800;font-size:15px}
+.ans-ok .ans-mark{color:#4ec97f}
+.ans-no .ans-mark{color:#e2695f}
+.ans-no .ans-inp{border-color:#e2695f}
+.ans-note{flex:1 1 240px;font-size:13px;color:var(--muted);opacity:.85}
+.pickbtn{padding:6px 13px;border:1px solid var(--border);border-radius:9px;background:transparent;color:var(--text,#eee);font:inherit;font-size:14px;cursor:pointer}
+.pickbtn.sel{background:rgba(233,196,106,.18);border-color:var(--gold);color:var(--gold);font-weight:800}
+.ans-foot{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.ans-res{font-size:14px;color:var(--muted)}
+.ans-res b{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -792,6 +808,30 @@ body.light-mode .opt{background:rgba(167,123,32,.04)}
 <script>
 const ANSWERS = {"1": 1, "2": 1, "3": 0, "4": 2, "5": 0, "6": 2, "7": 2, "8": 2, "9": 1, "10": 0, "11": 3, "12": 2, "13": 2, "14": 2, "15": 0, "16": 2, "17": 2, "18": 1, "19": 2, "20": 2, "21": 1, "22": 1, "23": 0, "24": 0, "25": 1, "26": 0, "27": 1, "28": 2, "29": 1, "30": 1, "31": 1, "32": 2, "33": 2, "34": 0, "35": 2, "36": 2, "37": 3, "38": 3};
 const GRADING_ENDPOINT = "";   // اتركه فارغًا حتى يتم تفعيل التصحيح الآلي
+const ESSAY = {
+"39":[{"l":"(أ) الشحنة الكلية","v":12,"u":"C"},{"l":"(ب) شدة التيار","v":2.4,"u":"A"},{"l":"(ج) فرق الجهد عبر المقاومة","v":24,"u":"V"}],
+"40":[{"l":"(أ) فرق الجهد بين النقطتين","v":24,"u":"V"},{"l":"(ب) مقاومة الموصل","v":8,"u":"Ω"},{"l":"(ج) الشغل المبذول","v":120,"u":"J"}],
+"41":[{"l":"(1) الشحنة الكهربية الكلية","v":96,"u":"C"},{"l":"(2) شدة التيار","v":0.4,"u":"A"},{"l":"(3) القدرة الكهربائية","v":8,"u":"W"},{"l":"(4) الطاقة الكهربائية","v":1920,"u":"J"}],
+"42":[{"l":"(1) القدرة الكهربائية","v":24,"u":"W"},{"l":"(2) فرق الجهد","v":12,"u":"V"},{"l":"(3) المقاومة","v":6,"u":"Ω"}],
+"43":[{"l":"(1) القدرة الكهربائية","v":180,"u":"W"},{"l":"(2) فرق الجهد","v":92.95,"u":"V"},{"l":"(3) شدة التيار","v":1.94,"u":"A"}],
+"44":[{"l":"(1) الميل (ΔR / Δℓ)","v":2,"u":"Ω/m"},{"l":"(2) المقاومية النوعية ρe","v":1e-6,"u":"Ω·m"}],
+"45":[{"l":"(1) النسبة RB / RA","v":3,"u":""},{"l":"(2) مقاومة السلك B","v":36,"u":"Ω"}],
+"46":[{"l":"(1) المقاومة المكافئة","v":30,"u":"Ω"},{"l":"(2) التيار الكلي","v":0.4,"u":"A"},{"l":"(3) الجهد عبر 6 Ω","v":2.4,"u":"V"},{"l":"(3) الجهد عبر 9 Ω","v":3.6,"u":"V"},{"l":"(3) الجهد عبر 15 Ω","v":6,"u":"V"}],
+"47":[{"l":"(1) المقاومة المكافئة للدائرة","v":6,"u":"Ω"},{"l":"(2) التيار الكلي","v":2,"u":"A"},{"l":"(3) الجهد عبر 3 Ω","v":4,"u":"V"},{"l":"(4) التيار في 6 Ω","v":0.667,"u":"A"},{"l":"(4) التيار في 3 Ω","v":1.333,"u":"A"}],
+"48":[{"l":"المقاومة المكافئة R′","v":3.333,"u":"Ω"}],
+"49":[{"l":"(1) مقاومة سلك النحاس","v":0.4,"u":"Ω"},{"l":"(2) مقاومة سلك الحديد","v":0.072,"u":"Ω"},{"l":"(3) المقاومة الكلية","v":0.472,"u":"Ω"},{"l":"(4) فرق الجهد VB","v":1.51,"u":"V"}],
+"50":[{"l":"النسبة R1 / R2","v":1,"u":""}],
+"51":[{"l":"(1) الموصل الأكبر استهلاكًا للقدرة","p":["x","y","z"],"a":0},{"l":"(2) النسبة Nx : Ny : Nz","t":["15:20:24"]}],
+"52":[{"l":"(1) النسبة Ry / Rx","v":2,"u":""},{"l":"(2) النسبة ℓy / Ay بالنسبة إلى ℓ / A","v":1.333,"u":""}],
+"53":[{"l":"المقاومة المكافئة R′ab","v":2,"u":"Ω"}],
+"54":[{"l":"المقاومة المكافئة R′xy","v":4.5,"u":"Ω"}],
+"55":[{"l":"النسبة I1 / I2","v":0.667,"u":""}],
+"56":[{"l":"(1) المقاومة المكافئة","v":12,"u":"Ω"},{"l":"(2) التيار الكلي","v":2,"u":"A"},{"l":"(3) فرق الجهد Vab","v":12,"u":"V"}],
+"57":[{"l":"(1) قيمة R","v":6,"u":"Ω"},{"l":"(2) المقاومة المكافئة R′ab","v":4.4,"u":"Ω"}],
+"58":[{"l":"(1) رسم طريقة التوصيل","d":"ارسم الدائرة كما في الحل النموذجي: A و B على التوالي، ثم C و D على التوازي، والمجموعتان على التوالي مع المصدر."},{"l":"(2) شدة تيار المصدر","v":1,"u":"A"}],
+"59":[{"l":"(1) مقاومة سلك مساحة مقطعه 0.0025 cm²","v":12,"u":"Ω"},{"l":"(2) التوصيلية الكهربية σ","v":4e6,"u":"Ω⁻¹·m⁻¹"}],
+"60":[{"l":"(أ) مقاومة جزء طوله 12 m (الميل 2.5 Ω/m)","v":30,"u":"Ω"},{"l":"(ب) المقاومية النوعية ρe","v":2.5e-5,"u":"Ω·m"},{"l":"(ج) التوصيلية الكهربية σ","v":4e4,"u":"Ω⁻¹·m⁻¹"}]
+};
 const LET = ["أ","ب","ج","د"];
 let score = 0, answered = 0;
 
@@ -869,6 +909,154 @@ document.querySelectorAll('.upload').forEach(box => {
     }
   });
 });
+
+
+/* ===== تصحيح الأسئلة المقالية آليًا ===== */
+(function(){
+  const ARD = "٠١٢٣٤٥٦٧٨٩";
+  function norm(s){
+    return String(s)
+      .replace(/[٠-٩]/g, d => ARD.indexOf(d))
+      .replace(/[٫,،]/g, '.')
+      .replace(/×\s*10\s*\^/g, 'e')
+      .replace(/10\s*\^/g, 'e')
+      .replace(/\s+/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+  }
+  function toNum(s){
+    let t = norm(s).replace(/[^0-9.\-e\/]/g, '');
+    if(!t) return null;
+    if(t.indexOf('/') > -1){
+      const p = t.split('/');
+      if(p.length !== 2) return null;
+      const a = parseFloat(p[0]), b = parseFloat(p[1]);
+      if(!isFinite(a) || !isFinite(b) || b === 0) return null;
+      return a / b;
+    }
+    t = t.replace(/^e/, '1e');
+    const v = parseFloat(t);
+    return isFinite(v) ? v : null;
+  }
+  function close(a, b){
+    if(a === null) return false;
+    return Math.abs(a - b) <= Math.max(1e-9, Math.abs(b) * 0.011);
+  }
+  function fmt(v, u){
+    let s;
+    if(Math.abs(v) >= 1e5 || (Math.abs(v) < 1e-3 && v !== 0)){
+      s = v.toExponential(2).replace('e+', '×10^').replace('e-', '×10^-').replace('e', '×10^');
+    } else {
+      s = String(Math.round(v * 1000) / 1000);
+    }
+    return u ? s + ' ' + u : s;
+  }
+
+  document.querySelectorAll('.upload').forEach(box => {
+    const qn = box.dataset.q;
+    const items = ESSAY[qn];
+    if(!items) return;
+    const head = box.querySelector('.up-head');
+    if(head) head.textContent = 'صحّح إجابتك';
+
+    const panel = document.createElement('div');
+    panel.className = 'ans';
+
+    const rows = [];
+    items.forEach((it, i) => {
+      const row = document.createElement('div');
+      row.className = 'ans-row';
+      const lab = document.createElement('span');
+      lab.className = 'ans-lab';
+      lab.textContent = it.l + (it.u ? '  (' + it.u + ')' : '');
+      row.appendChild(lab);
+
+      if(it.d){
+        const note = document.createElement('span');
+        note.className = 'ans-note';
+        note.textContent = it.d + '  (مقارنة يدوية بالحل النموذجي)';
+        row.appendChild(note);
+        row.dataset.kind = 'draw';
+      } else if(it.p){
+        row.dataset.kind = 'pick';
+        let sel = null;
+        it.p.forEach((opt, k) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'pickbtn'; b.textContent = opt;
+          b.addEventListener('click', () => {
+            row.querySelectorAll('.pickbtn').forEach(x => x.classList.remove('sel'));
+            b.classList.add('sel'); sel = k;
+          });
+          row.appendChild(b);
+        });
+        row._get = () => sel;
+        row._ok = () => sel === it.a;
+      } else if(it.t){
+        row.dataset.kind = 'txt';
+        const inp = document.createElement('input');
+        inp.className = 'ans-inp'; inp.dir = 'ltr'; inp.placeholder = 'مثال: 15:20:24';
+        row.appendChild(inp);
+        row._get = () => inp.value;
+        row._ok = () => it.t.some(x => norm(inp.value) === norm(x));
+      } else {
+        row.dataset.kind = 'num';
+        const inp = document.createElement('input');
+        inp.className = 'ans-inp'; inp.dir = 'ltr'; inp.inputMode = 'decimal';
+        inp.placeholder = 'الناتج';
+        row.appendChild(inp);
+        row._get = () => inp.value;
+        row._ok = () => close(toNum(inp.value), it.v);
+      }
+      const mark = document.createElement('span');
+      mark.className = 'ans-mark';
+      row.appendChild(mark);
+      rows.push({row: row, it: it, mark: mark});
+      panel.appendChild(row);
+    });
+
+    const foot = document.createElement('div');
+    foot.className = 'ans-foot';
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'btn ans-check'; btn.textContent = 'صحّح إجاباتي';
+    const res = document.createElement('span');
+    res.className = 'ans-res';
+    foot.appendChild(btn); foot.appendChild(res);
+    panel.appendChild(foot);
+
+    if(head && head.nextSibling) box.insertBefore(panel, head.nextSibling);
+    else box.insertBefore(panel, box.firstChild);
+
+    btn.addEventListener('click', () => {
+      let right = 0, total = 0, blanks = 0;
+      rows.forEach(r => {
+        const it = r.it;
+        r.row.classList.remove('ans-ok', 'ans-no');
+        r.mark.textContent = '';
+        if(it.d) return;
+        total++;
+        const raw = r.row._get();
+        const empty = (raw === null || raw === undefined || String(raw).trim() === '');
+        if(empty){ blanks++; return; }
+        if(r.row._ok()){
+          right++; r.row.classList.add('ans-ok'); r.mark.textContent = '✓';
+        } else {
+          r.row.classList.add('ans-no'); r.mark.textContent = '✗';
+          if(it.v !== undefined) r.mark.title = 'الصحيح: ' + fmt(it.v, it.u);
+        }
+      });
+      if(blanks === total){
+        res.innerHTML = 'اكتب نواتجك في الخانات الأول، وبعدين اضغط صحّح.';
+        return;
+      }
+      const wrongDetail = rows.filter(r => r.row.classList.contains('ans-no') && r.it.v !== undefined)
+        .map(r => r.it.l + ': ' + fmt(r.it.v, r.it.u)).join(' — ');
+      let msg = 'نتيجتك في هذا السؤال: <b>' + right + ' من ' + total + '</b>';
+      if(blanks) msg += ' (فيه ' + blanks + ' بند فاضي)';
+      if(wrongDetail) msg += '<br>الإجابات الصحيحة: ' + wrongDetail;
+      else if(right === total) msg += '<br>كل النواتج صح ✓';
+      res.innerHTML = msg;
+    });
+  });
+})();
 
 document.querySelectorAll('.fbtn').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.fbtn').forEach(x => x.classList.remove('on'));
