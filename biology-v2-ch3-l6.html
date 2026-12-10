@@ -87,6 +87,42 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 .fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
 .fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
 .fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+.book-fig{margin:18px 0 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:10px}
+.fig-pair .pair{display:flex;gap:10px;align-items:flex-start}.fig-pair .pair-item{flex:1;min-width:0;display:flex;flex-direction:column}.fig-pair .pair-item img{width:100%;max-width:none;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0}.fig-pair .pair-item .fig-credit{font-size:10px;line-height:1.5;margin-top:5px;text-align:center}.fig-stack .st-item{display:flex;flex-direction:column;margin:0 0 12px}.fig-stack .st-item:last-of-type{margin-bottom:0}.fig-stack .st-item img{width:100%;max-width:none;height:auto;margin:0}.fig-stack .st-label{font-size:12.5px;margin-top:6px;text-align:center;color:var(--text)}.fig-stack .st-item .fig-credit{font-size:10px;line-height:1.5;margin-top:2px;text-align:center}.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+.book-table caption{caption-side:top;text-align:start;font-size:13.5px;color:var(--muted);padding:0 0 8px}
+.book-table ul{padding-inline-start:18px;margin:0}
+.book-table li{margin:0 0 4px}
+@media(max-width:560px){
+  /* جدول المقارنة يتحول إلى بلوكات مرصوصة على الموبايل */
+  .book-table.compare{display:block;border:0;margin:12px 0}
+  .book-table.compare caption{display:block;font-size:13px;line-height:1.7;padding:0 2px 10px}
+  .book-table.compare thead{display:none}
+  .book-table.compare tbody{display:block}
+  .book-table.compare tr{display:block;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px 14px;margin-bottom:12px}
+  .book-table.compare td{display:block;border:0;padding:0;font-size:15px;line-height:1.75}
+  .book-table.compare td.row-label{color:var(--gold);font-weight:800;font-size:16px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
+  .book-table.compare td[data-col]:not(.row-label){margin-top:10px}
+  .book-table.compare td[data-col]:not(.row-label)::before{content:attr(data-col);display:block;color:var(--gold);font-weight:700;font-size:12.5px;margin-bottom:4px}
+  .book-table.compare ul{padding-inline-start:18px}
+  /* بقية الجداول تلف لو احتاجت */
+  .book-table:not(.compare){display:block;overflow-x:auto;font-size:13.5px}
+}
+
+.gap{border:1px dashed rgba(231,189,69,.55);background:rgba(231,189,69,.05);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px;color:var(--text)}
+.gap b{color:var(--gold)}
+.sub-h{margin:16px 0 8px;font-size:16.5px;color:var(--gold-2)}
+.qbox{border:1px solid var(--border);border-radius:14px;background:rgba(231,189,69,.06);padding:12px 14px;margin:12px 0}
+.qbox>b{display:block;color:var(--gold);margin-bottom:6px}
+.qbox ul{margin:6px 0 0}
+.book-table th,.book-table td{vertical-align:top}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 </head>
@@ -101,14 +137,321 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
     <span class="eyebrow">الفصل الثالث: التكاثر في الكائنات الحية · الدرس السادس</span>
     <h1>التكاثر في الإنسان (الجزء الثاني)</h1>
   </section>
-  <section class="section">
+  <section class="section lesson-ar" id="sharh" data-lesson-lang="ar">
     <section class="body-sec">
-      <h2>التكاثر في الإنسان (الجزء الثاني)</h2>
-      <p class="note">الدرس جاهز، والمحتوى هيتضاف من صور الكتاب.</p>
+      <h2>أولا: الإخصاب</h2>
+      <ul>
+        <li><strong>تعريفه:</strong> هو اندماج نواة الحيوان المنوي مع نواة البويضة لتكوين الزيجوت (اللاقحة) الذي ينقسم مكونا الجنين.</li>
+        <li>تتحرر البويضة في اليوم الرابع عشر من بدء الطمث وتكون جاهزة للإخصاب في خلال يومين.</li>
+        <li>يخرج من الرجل في كل مرة تزاوج 300-500 مليون حيوان منوي يفقد الكثير منها أثناء رحلتها إلى البويضة.</li>
+        <li>تبقى الحيوانات المنوية حية داخل الجهاز التناسلي للأنثى من 2-3 يوم.</li>
+        <li>تشترك الحيوانات المنوية معا في إفراز إنزيم الهيالويورونيز الذي يذيب جزء من غلاف البويضة الذي يتماسك بواسطة حمض الهيالويورونيك.</li>
+        <li>يتم إخصاب البويضة في الثلث الأول من قناة فالوب حيث يدخل البويضة رأس وعنق حيوان منوي واحد تاركا القطعة الوسطى والذيل خارجا.</li>
+        <li>تحيط البويضة نفسها بغلاف يمنع دخول أي حيوان منوي آخر بعد الإخصاب.</li>
+      </ul>
+      <figure class="book-fig"><img src="ch3l6-zygote.jpg?v=1" alt="بويضة مخصبة (زيجوت) تحت الميكروسكوب" loading="lazy" decoding="async"><figcaption>شكل توضيحي: بويضة مخصبة (زيجوت) تحت الميكروسكوب.<span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Zygote1.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Niña Sesina &middot; CC BY-SA 4.0</span></figcaption></figure>
+      <h3 class="sub-h">زوّد فهمك</h3>
+      <ul>
+        <li>يرث الجنين الميتوكوندريا من الأم وليس من الأب، لأنه عند الإخصاب يدخل رأس وعنق الحيوان المنوي فقط ولا تدخل القطعة الوسطى المحتوية على الميتوكوندريا، بينما البويضة هي التي تحتوي على الميتوكوندريا.</li>
+      </ul>
+      <div class="note"><strong>ملاحظة:</strong> قد يعتبر الرجل عقيما إذا كان عدد الحيوانات المنوية أقل من 20 مليون (في كل مرة تزاوج) ذلك لأنه يفقد الكثير منها أثناء رحلتها إلى البويضة، كما أنه يلزم لإذابة غلاف البويضة المتماسك بفعل حمض الهيالويورونيك عدد هائل من الحيوانات المنوية.</div>
+      <div class="qbox"><b>سؤال</b>ماذا يحدث عند وصول الحيوانات المنوية إلى قناة فالوب؟
+        <ul>
+          <li>في اليوم العاشر من بدء الطمث ← لن يحدث إخصاب.</li>
+          <li>في اليوم الثالث عشر من بدء الطمث ← قد يحدث إخصاب.</li>
+          <li>في اليوم التاسع عشر من بدء الطمث ← لن يحدث إخصاب.</li>
+        </ul>
+      </div>
     </section>
+
+    <section class="body-sec">
+      <h2>ثانيا: الحمل ونمو الجنين</h2>
+      <ul>
+        <li>بعد يوم واحد من الإخصاب تنقسم اللاقحة (الزيجوت) في بداية قناة فالوب ميتوزيا إلى خليتين.</li>
+        <li>بعد يومين تتضاعف الخليتان ميتوزيا إلى أربع خلايا.</li>
+        <li>يتكرر الانقسام الميتوزي حتى تتكون كرة مجوفة من الخلايا تعرف باسم «البلاستوسيست» التي تهبط بواسطة دفع أهداب قناة فالوب لها حتى تصل إلى الرحم وتنغمس في ثنايا بطانة الرحم السميكة في نهاية الأسبوع الأول.</li>
+        <li>يتزايد نمو الجنين داخل الرحم ويتدرج بناؤه الأنسجة وتكوين الأعضاء وينشأ حول الجنين أغشية تسمى «الأغشية الجنينية».</li>
+      </ul>
+      <figure class="fig">
+        <svg viewBox="0 0 390 250" role="img" aria-label="تفلج البويضة المخصبة">
+          <defs><marker id="acl" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--fig-edge)"/></marker></defs>
+          <circle cx="355" cy="80" r="20" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.5"/>
+          <text x="355" y="120" text-anchor="middle" style="fill:var(--fig-mut)" font-size="9.5">بويضة مخصبة</text>
+          <text x="355" y="133" text-anchor="middle" style="fill:var(--fig-mut)" font-size="9.5">اليوم الأول</text>
+          <circle cx="278" cy="70" r="13" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.4"/><circle cx="278" cy="96" r="13" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.4"/>
+          <text x="278" y="120" text-anchor="middle" style="fill:var(--fig-mut)" font-size="9.5">اليوم الثاني</text>
+          <text x="278" y="133" text-anchor="middle" style="fill:var(--fig-mut)" font-size="9.5">خليتان</text>
+          <circle cx="210" cy="70" r="10" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.3"/><circle cx="210" cy="94" r="10" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.3"/>
+          <circle cx="188" cy="82" r="10" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.3"/><circle cx="232" cy="82" r="10" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.3"/>
+          <text x="210" y="120" text-anchor="middle" style="fill:var(--fig-mut)" font-size="9.5">اليوم الثالث</text>
+          <text x="210" y="133" text-anchor="middle" style="fill:var(--fig-mut)" font-size="9.5">4 خلايا</text>
+          <circle cx="132" cy="82" r="26" style="fill:none;stroke:var(--fig-edge);stroke-width:1.5"/>
+          <circle cx="124" cy="74" r="6" style="fill:#cfe0b8"/><circle cx="140" cy="76" r="6" style="fill:#cfe0b8"/><circle cx="126" cy="92" r="6" style="fill:#cfe0b8"/><circle cx="141" cy="92" r="6" style="fill:#cfe0b8"/>
+          <circle cx="133" cy="84" r="5" style="fill:#b9d0a0"/>
+          <text x="132" y="120" text-anchor="middle" style="fill:var(--fig-mut)" font-size="9.5">اليوم الرابع</text>
+          <text x="132" y="133" text-anchor="middle" style="fill:var(--fig-mut)" font-size="9.5">8 خلايا</text>
+          <circle cx="56" cy="82" r="27" style="fill:#cfe0b8;stroke:var(--fig-edge);stroke-width:1.5"/>
+          <circle cx="56" cy="82" r="12" style="fill:#9dbb77"/>
+          <text x="56" y="120" text-anchor="middle" style="fill:var(--fig-mut)" font-size="9.5">التوتية</text>
+          <text x="56" y="133" text-anchor="middle" style="fill:var(--fig-mut)" font-size="9.5">ثم البلاستوسيست</text>
+          <path d="M333,80 L295,80" style="stroke:var(--fig-edge);stroke-width:1.8;fill:none" marker-end="url(#acl)"/>
+          <path d="M258,82 L240,82" style="stroke:var(--fig-edge);stroke-width:1.8;fill:none" marker-end="url(#acl)"/>
+          <path d="M180,82 L162,82" style="stroke:var(--fig-edge);stroke-width:1.8;fill:none" marker-end="url(#acl)"/>
+          <path d="M104,82 L86,82" style="stroke:var(--fig-edge);stroke-width:1.8;fill:none" marker-end="url(#acl)"/>
+          <text x="195" y="176" text-anchor="middle" style="fill:var(--fig-ink)" font-size="10.5">انقسامات ميتوزية متتالية داخل قناة فالوب</text>
+          <text x="195" y="196" text-anchor="middle" style="fill:var(--fig-mut)" font-size="10">ثم تهبط البلاستوسيست إلى الرحم وتنغمس في بطانته نهاية الأسبوع الأول</text>
+        </svg>
+        <figcaption>شكل توضيحي: تفلج البويضة المخصبة من اليوم الأول حتى تكوين التوتية والبلاستوسيست.</figcaption>
+      </figure>
+      <div class="note"><strong>ملاحظة:</strong> تتميز بطانة الرحم بالإمداد الدموي اللازم لتكوين الجنين طوال أشهر الحمل التسعة · أعلى فرصة لحدوث إخصاب للبويضة في أنثى الإنسان عند حدوث التزاوج في الفترة من اليوم 12-16 من بداية الطمث.</div>
+    </section>
+
+    <section class="body-sec">
+      <h2>الأغشية الجنينية</h2>
+      <ul>
+        <li>يشمل الأغشية الجنينية غشائين: الداخلي هو «الرهل»، والخارجي هو «السلي».</li>
+        <li><strong>1 غشاء الرهل (الأمنيون):</strong> غشاء يحيط بالجنين ويحتوي على سائل يحيط بالجنين يمنعه من الجفاف ويساعده على تحمل الصدمات.</li>
+        <li><strong>2 غشاء السلي (الكوريون):</strong> غشاء يحيط بغشاء الرهل ويعمل على حماية الجنين.</li>
+      </ul>
+      <table class="book-table compare">
+        <caption>أوجه المقارنة بين غشاء الرهل وغشاء السلي</caption>
+        <thead><tr><th>البند</th><th>غشاء الرهل (الأمنيون)</th><th>غشاء السلي (الكوريون)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">الموضع</th><td data-col="غشاء الرهل">الغشاء الداخلي</td><td data-col="غشاء السلي">الغشاء الخارجي</td></tr>
+          <tr><th scope="row">ما يحيط به</th><td data-col="غشاء الرهل">يحيط بالجنين داخل الرحم</td><td data-col="غشاء السلي">يحيط بغشاء الرهل داخل الرحم</td></tr>
+          <tr><th scope="row">وظيفته</th><td data-col="غشاء الرهل">يحتوي على سائل يحيط بالجنين يمنعه من الجفاف ويساعده على تحمل الصدمات</td><td data-col="غشاء السلي">يعمل على حماية الجنين · تلتحم حوافه لتكوين المشيمة</td></tr>
+        </tbody>
+      </table>
+      <h3 class="sub-h">المشيمة</h3>
+      <ul>
+        <li>يخرج عن غشاء السلي زرعات أو خصلات أصبعية الشكل تنغمس داخل بطانة الرحم وتتلاصق فيما بينها الشعيرات الدموية لكل من الجنين والأم وتسمى «المشيمة».</li>
+        <li>تنقل المواد الغذائية المذابة والأملاح والأكسجين والهرمونات من دم الأم إلى دم الجنين بالانتشار.</li>
+        <li>تخلص الجنين من المواد الإخراجية.</li>
+        <li>تخزن هرمون البروجستيرون بدلا من الشهر الرابع للحمل وذلك بعد موت الجسم الأصفر. وهكذا تصبح المشيمة هي مصدر إفراز البروجستيرون.</li>
+        <li>تقل هرمون الإستروجين الذي يزداد إفرازه عند نهاية فترة الحمل ليعمل على ارتخاء الارتفاق العاني لتسهيل عملية الولادة.</li>
+      </ul>
+      <figure class="book-fig"><img src="ch3l6-placenta.jpg?v=1" alt="مشيمة وحبل سري" loading="lazy" decoding="async"><figcaption>شكل توضيحي: المشيمة والحبل السري.<span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Placenta_human_newborn.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Eolic &middot; CC BY-SA 4.0</span></figcaption></figure>
+      <h3 class="sub-h">ملاحظات</h3>
+      <ul>
+        <li>يحدث تبادل للمواد بين دم الأم ودم الجنين عبر المشيمة دون أن تختلط دماؤهما معا.</li>
+        <li>تقوم المشيمة بنقل الميكروبات وكذلك المواد الضارة مثل الكحول والمخدرات والسجائر والفيروسات من دم الأم إلى الجنين مما يسبب له أضرارا بالغة وتشوهات وأمراض.</li>
+        <li>يتصل الجنين بالمشيمة بواسطة نسيج غني بالشعيرات الدموية يسمى «الحبل السري» الذي يصل طوله حوالي 70 سم ليسمح بحرية حركة الجنين.</li>
+      </ul>
+      <h3 class="sub-h">أهمية الحبل السري</h3>
+      <ul>
+        <li>نقل المواد الغذائية المذابة والماء والأكسجين والفيتامينات من المشيمة إلى الدورة الدموية للجنين.</li>
+        <li>نقل المواد الإخراجية وثاني أكسيد الكربون من الدورة الدموية للجنين إلى المشيمة.</li>
+      </ul>
+      <div class="qbox"><b>سؤال</b>لماذا لا يستعمل الجنين جهازه التنفسي طيلة فترة الحمل؟<p>لأن الجنين يأخذ ما يحتاجه من أكسجين من الأم بواسطة المشيمة عن طريق الحبل السري الذي يقوم بنقل الأكسجين من الأم إلى الجنين ويتخلص من ثاني أكسيد الكربون عن طريق الحبل السري.</p></div>
+      <div class="qbox"><b>سؤال</b>لماذا لا يغرق الجنين على الرغم من سائل الرحم؟<p>لأنه يتنفس من خلال دم الأم، وبعد الولادة يصرخ صرخة مميزة يبدأ معها التنفس من خلال رئتيه.</p></div>
+    </section>
+
+    <section class="body-sec">
+      <h2>مراحل تكوين الجنين</h2>
+      <h3 class="sub-h">المرحلة الأولى (الثلاثة شهور الأولى)</h3>
+      <ul>
+        <li>يبدأ تكوين الجهاز العصبي والقلب (في الشهر الأول).</li>
+        <li>تتميز العينان واليدان.</li>
+        <li>يتميز الذكر عن الأنثى إذ تتكون الخصيتان في الأسبوع السادس ويتكون المبيضان في الأسبوع الثاني عشر.</li>
+        <li>يصبح للجنين القدرة على الاستجابة.</li>
+      </ul>
+      <h3 class="sub-h">المرحلة الثانية (الثلاثة شهور الوسطى)</h3>
+      <ul>
+        <li>يكتمل نمو القلب إذ تسمع دقاته.</li>
+        <li>يتكون الجهاز العظمي.</li>
+        <li>تكتمل أعضاء الحس.</li>
+        <li>يزداد نمو الجنين في الحجم.</li>
+      </ul>
+      <h3 class="sub-h">المرحلة الثالثة (الثلاثة شهور الأخيرة)</h3>
+      <ul>
+        <li>يكتمل نمو المخ.</li>
+        <li>يستكمل نمو باقي الأجزاء الداخلية.</li>
+        <li>يتباطأ نمو الجنين في الحجم.</li>
+        <li>يبدأ تفكك المشيمة ويقل إفراز هرمون البروجسترون ويضعف ارتباط المشيمة بالرحم استعدادا للولادة.</li>
+      </ul>
+      <figure class="book-fig"><img src="ch3l6-fetus.jpg?v=1" alt="جنين في الشهور الأولى من الحمل" loading="lazy" decoding="async"><figcaption>شكل توضيحي: جنين في مرحلة من مراحل نموه داخل الرحم.<span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Fetus_10_-_12_weeks.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; lunar caustic &middot; CC BY 2.0</span></figcaption></figure>
+    </section>
+
+    <section class="body-sec">
+      <h2>ثالثا: الولادة والرضاعة</h2>
+      <h3 class="sub-h">1 الولادة</h3>
+      <p>في الشهر التاسع:</p>
+      <ul>
+        <li>يبدأ تفكك المشيمة ويقل البروجسترون.</li>
+        <li>يقل تماسك الجنين بالرحم (استعدادا للولادة).</li>
+        <li>يبدأ المخاض بانقباض عضلات الرحم بشكل متقطع فيدفع الجنين إلى الخارج على أثر ذلك.</li>
+      </ul>
+      <p>بعد اندفاع الجنين إلى الخارج يحدث الآتي:</p>
+      <ul>
+        <li>يصرخ المولود فيبدأ جهازه التنفسي في العمل على أثر هذه الصرخة.</li>
+        <li>تنفصل المشيمة من جدار الرحم وتطرد للخارج.</li>
+        <li>يتم قطع الحبل السري من جهة المولود ليتحول غذاؤه إلى لبن الأم.</li>
+      </ul>
+      <h3 class="sub-h">2 الرضاعة</h3>
+      <ul>
+        <li>يبدأ بتنبيه هرموني من الغدة النخامية إلى الغدد اللبنية في ثدي الأم لإفراز اللبن (الذي يعتبر أهم غذاء جسمي وعاطفي)، حيث تفرز الغدة النخامية:</li>
+        <li><strong>هرمون الأوكسيتوسين</strong> الذي له أثر مشجع في اندفاع (نزول) الحليب من الغدد اللبنية بعد الولادة استجابة لعملية الرضاعة.</li>
+        <li><strong>هرمون البرولاكتين</strong> الذي يحفز إنتاج اللبن في الغدد اللبنية.</li>
+        <li>يقوم لبن الأم بحماية الطفل من كثير من الاضطرابات العضوية والنفسية، ليس في مرحلة طفولته فقط وإنما في مستقبله أيضا.</li>
+      </ul>
+      <h3 class="sub-h">ملاحظات</h3>
+      <ul>
+        <li>عمر الأنثى المناسب للحمل من 18-35 سنة.</li>
+        <li>إذا قل أو زاد العمر عن ذلك يتعرض كل من الأم والجنين إلى متاعب خطيرة كما تزداد احتمالات التشوه الخلقي بين أبنائها، كما أن الإنجاب من زوج مسن قد يؤدي إلى نفس النتيجة في الأبناء.</li>
+        <li>تختلف مدة الحمل باختلاف نوع الكائن كما يلي: الفأر 21 يوما · الأغنام 150 يوما · الإنسان 270 يوما.</li>
+      </ul>
+      <table class="book-table compare">
+        <caption>ملاحظات مهمة</caption>
+        <thead><tr><th>البيان</th><th>القيمة</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">عدد الحيوانات المنوية التي تخرج في كل مرة تزاوج في ذكر الإنسان</th><td data-col="القيمة">من 300 : 500 مليون حيوان منوي</td></tr>
+          <tr><th scope="row">المدة التي تكون فيها بويضة أنثى الإنسان جاهزة للإخصاب</th><td data-col="القيمة">1 : 2 يوم بعد تحرر البويضة</td></tr>
+          <tr><th scope="row">المدة التي تبقى فيها الحيوانات المنوية حية داخل الجهاز التناسلي الأنثوي للإنسان</th><td data-col="القيمة">من 2 : 3 يوم</td></tr>
+          <tr><th scope="row">الحد الأدنى لعدد الحيوانات المنوية لذكر الإنسان في كل مرة تزاوج حتى لا يكون عقيما</th><td data-col="القيمة">20 مليون حيوان منوي</td></tr>
+          <tr><th scope="row">الوقت الذي ينغمس فيه التركيب الذي يلي التوتية بين ثنايا بطانة الرحم السميكة لأنثى الإنسان</th><td data-col="القيمة">في نهاية الأسبوع الأول من الحمل</td></tr>
+          <tr><th scope="row">الوقت الذي تتكون فيه الخصيتان في جنين الإنسان</th><td data-col="القيمة">في الأسبوع السادس من الحمل</td></tr>
+          <tr><th scope="row">الوقت الذي يتكون فيه المبيضان في جنين الإنسان</th><td data-col="القيمة">في الأسبوع الثاني عشر من الحمل</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="body-sec">
+      <h2>رابعا: تعدد المواليد</h2>
+      <ul>
+        <li>عادة ما يولد جنين واحد في كل مرة ولكن في بعض الأحيان تتعدد المواليد حتى ستة أطفال في المرة الواحدة.</li>
+        <li>تعتبر التوائم الثنائية هي الأكثر شيوعا إذ تصل نسبتها في العالم (1 توائم ثنائية لكل 86 ولادة فردية) بينما ندر التوائم المتعددة.</li>
+        <li>هناك نوعان من التوائم هما: توائم غير متماثلة متخايجة (ثنائية اللاقحة) · توائم متماثلة (أحادية اللاقحة).</li>
+      </ul>
+      <table class="book-table compare">
+        <caption>أوجه المقارنة بين التوائم غير المتماثلة والتوائم المتماثلة</caption>
+        <thead><tr><th>البند</th><th>توائم غير متماثلة متخايجة (ثنائية اللاقحة)</th><th>توائم متماثلة (أحادية اللاقحة)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">كيفية الحدوث</th><td data-col="توائم غير متماثلة">ينتج من تحرر بويضتين من مبيض واحد أو الاثنين وإخصاب كل منهما بحيوان منوي على حدة</td><td data-col="توائم متماثلة">ينتج من تحرر بويضة واحدة وإخصابها بحيوان منوي واحد فتنقسم اللاقحة أثناء تفتحها إلى جزأين ينمو كل جزء مكونا جنينا</td></tr>
+          <tr><th scope="row">التركيب</th><td data-col="توائم غير متماثلة">لكل جنين منها كيس جنيني ومشيمة</td><td data-col="توائم متماثلة">للجنين مشيمة واحدة</td></tr>
+          <tr><th scope="row">الجينات والصفات الوراثية</th><td data-col="توائم غير متماثلة">يحملان جينات مختلفة وبالتالي يختلفان في الصفات الوراثية (شقيقان لهما نفس العمر)</td><td data-col="توائم متماثلة">يحملان نفس الجينات وبالتالي يتطابقان تماما في جميع الصفات الوراثية</td></tr>
+          <tr><th scope="row">الجنس</th><td data-col="توائم غير متماثلة">قد يختلفان في الجنس</td><td data-col="توائم متماثلة">لهما نفس الجنس</td></tr>
+          <tr><th scope="row">كمية البروجسترون</th><td data-col="توائم غير متماثلة">تفرز كمية أكبر من البروجسترون لدى الأم</td><td data-col="توائم متماثلة">تفرز كمية أقل من البروجسترون لدى الأم</td></tr>
+          <tr><th scope="row">عدد المشيمات</th><td data-col="توائم غير متماثلة">يتم فصل مشيمتين من جدار الرحم</td><td data-col="توائم متماثلة">يتم فصل مشيمة واحدة من جدار الرحم</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="body-sec">
+      <h2>المشيمة والحبل السري في التوائم</h2>
+      <table class="book-table compare">
+        <caption>المشيمة والحبل السري في التوائم المتماثلة وغير المتماثلة</caption>
+        <thead><tr><th>البند</th><th>التوأم المتماثل</th><th>التوأم غير المتماثل</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">الجسم الأصفر</th><td data-col="التوأم المتماثل">جسم أصفر واحد في أحد المبيضين</td><td data-col="التوأم غير المتماثل">2 جسم أصفر في نفس المبيض أو جسم أصفر واحد في كل مبيض</td></tr>
+          <tr><th scope="row">البروجسترون</th><td data-col="التوأم المتماثل">يفرز البروجستيرون من جسم أصفر واحد</td><td data-col="التوأم غير المتماثل">تكون كمية البروجستيرون أكبر لأنه يتم إفرازه من 2 جسم أصفر</td></tr>
+        </tbody>
+      </table>
+      <h2>المشاكل المرتبطة بالإنجاب</h2>
+      <ul>
+        <li>هناك مشاكل مرتبطة بالإنجاب في الإنسان هي:</li>
+        <li>مشكلة زيادة النسل: يستخدم في حلها وسائل منع الحمل.</li>
+        <li>مشكلة العقم: يستخدم في حلها وسائل علمية متطورة.</li>
+        <li>فيما يلي سندرس أهم وسائل حلول هذه المشاكل كما يلي:</li>
+      </ul>
+      <h3 class="sub-h">١ وسائل منع الحمل</h3>
+      <ul>
+        <li>يمكن منع الحمل بإحدى الطرق التالية:</li>
+        <li><strong>الأقراص:</strong> يبدأ استخدامها بعد انتهاء الطمث ولمدة ثلاثة أسابيع (21) يوم · تحتوي على هرمونات صناعية تشبه الإستروجين والبروجسترون · تمنع عملية التبويض.</li>
+        <li><strong>اللولب:</strong> يستقر اللولب في الرحم ليمنع استقرار البويضة المخصبة في بطانته.</li>
+        <li><strong>الواقي الذكري:</strong> يستخدم الذكر لمنع دخول الحيوانات المنوية إلى المهبل وبالتالي لا يتم إخصاب البويضة، وهذا لا يؤثر على حدوث التبويض والطمث للزوجة.</li>
+        <li><strong>التعقيم الجراحي الأنثوي:</strong> يتم ربط قناتي فالوب أو قطعهما لمنع وصول الحيوانات المنوية إلى البويضات التي ينتجها المبيض وإخصابها.</li>
+        <li><strong>التعقيم الجراحي الذكري:</strong> يتم ربط الوعائين الناقلين أو قطعهما لمنع خروج الحيوانات المنوية من خلالهما.</li>
+      </ul>
+      <table class="book-table">
+        <caption>وسائل منع الحمل (يفرخ الحالة المثلى للزوج والزوجة)</caption>
+        <thead><tr><th>وسيلة منع الحمل</th><th>الأقراص</th><th>اللولب</th><th>التعقيم الجراحي</th><th>الواقي الذكري</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">التبويض</th><td>×</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">الانقسام الميوزي (1)</th><td>×</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">الانقسام الميوزي (2)</th><td>×</td><td>✓</td><td>×</td><td>×</td></tr>
+          <tr><th scope="row">عدد الأجسام القطبية</th><td>0</td><td>3</td><td>1</td><td>1</td></tr>
+          <tr><th scope="row">خلية بيضية ثانوية</th><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><th scope="row">بويضة ناضجة</th><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><th scope="row">الإخصاب</th><td>×</td><td>✓</td><td>×</td><td>×</td></tr>
+          <tr><th scope="row">الحمل</th><td>×</td><td>×</td><td>×</td><td>×</td></tr>
+          <tr><th scope="row">دورة الطمث</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        </tbody>
+      </table>
+      <h3 class="sub-h">ملاحظة</h3>
+      <p>يمكن تقسيم وسائل منع الحمل كالتالي:</p>
+      <ul>
+        <li>الطرق الميكانيكية: الواقي الذكري واللولب.</li>
+        <li>الطرق الهرمونية: الأقراص.</li>
+        <li>الطرق الجراحية: التعقيم الجراحي.</li>
+        <li>الطرق التي تمنع التقاء الأمشاج: الواقي الذكري، التعقيم الجراحي.</li>
+        <li>الطرق التي تؤثر على الدورة الجنسية: حبوب منع الحمل.</li>
+        <li><strong>فترة الأمان:</strong> هي الفترة التي يستحيل فيها الإخصاب والحمل، وتبدأ من انتهاء الطمث إلى اليوم (10) من بداية الطمث، ومن اليوم (18) إلى الطمث التالي.</li>
+        <li>أكثر وسائل منع الحمل كفاءة هي «التعقيم الجراحي»، بينما أقل وسائل منع الحمل كفاءة هي «استخدام حبوب منع الحمل».</li>
+        <li>في حالة التعقيم الجراحي للذكر ينتج الذكر سائلا منويا لا يحتوي على حيوانات منوية.</li>
+      </ul>
+    </section>
+
+    <section class="body-sec">
+      <h2>٢ وسائل علاج العقم</h2>
+      <ul>
+        <li>يوجد عدة وسائل علمية لعلاج هذه المشكلة منها:</li>
+      </ul>
+      <h3 class="sub-h">١ أطفال الأنابيب</h3>
+      <ul>
+        <li>يتم فصل بويضة من رحم المرأة وإخصابها بحيوان منوي من زوجها داخل أنبوبة اختبار.</li>
+        <li>يتم رعاية البويضة المخصبة في وسط غذائي مناسب، وذلك حتى تصل إلى مرحلة البلاستوسيست.</li>
+        <li>يعاد زراعة البلاستوسيست في رحم الزوجة حتى يتم اكتمال تكوين الجنين.</li>
+      </ul>
+      <div class="note">
+        <strong>مراحل إخصاب البويضة عن طريق الأنابيب في المختبر:</strong>
+        <ul>
+          <li>١ استخراج الحيوانات المنوية من الأب.</li>
+          <li>٢ استخراج البويضات من الأم.</li>
+          <li>٣ تستخدم الهرمونات لتحفيز المبيضين.</li>
+          <li>٤ اتحاد البويضة والحيوان المنوي في عملية الإخصاب خارج الجسم.</li>
+          <li>٥ انقسام البويضة المخصبة لوقت قصير (البلاستوسيست).</li>
+          <li>٦ نقل اللاقحة إلى الرحم.</li>
+        </ul>
+      </div>
+      <h3 class="sub-h">٢ الاستنساخ</h3>
+      <p><strong>الأساس العلمي لزراعة الأنسجة:</strong> إزالة نواة خلية جنينية متقدمة في بويضة غير مخصبة (من نفس نوع الكائن) قد سبق نزع نواتها أو تحطيمها بالإشعاع لتنمو إلى فرد جديد يتمثل في صفات النواة المنزرعة.</p>
+      <p><strong>التجربة:</strong> أجريت تجارب زراعة الأنسجة في الضفادع والطيور، فهي تجربة على الضفدعة:</p>
+      <ol>
+        <li>تم إزالة أنوية من خلايا جنينية للضفدع في مراحل مختلفة من النمو.</li>
+        <li>تم زرع هذه الأنوية في بويضات غير مخصبة للضفادع قد سبق نزع أنويتها أو تحطيمها بالإشعاع.</li>
+        <li>بدأت كل من هذه البويضات في النمو العادي إلى أفراد لها صفات النواة المنزرعة.</li>
+      </ol>
+      <ul>
+        <li>وبذلك أمكن إثبات قدرة النواة المنزرعة (النواة من خلية جنين متقدم) على توجيه نمو الجنين مثل نواة اللاقحة الأصلية.</li>
+      </ul>
+      <h3 class="sub-h">التجارب الحديثة للاستنساخ (عام ٢٠٠٣)</h3>
+      <ul>
+        <li>النعجة دوللي: نواة خلايا لبنية (جسدية) من أنثى بالغة تم زراعتها في بويضات غير مخصبة سبق نزع أنويتها أو تحطيمها بالإشعاع.</li>
+        <li>مراحل التجربة: فصل خلايا لبنية (2ن) ← بويضة غير مخصبة (ن) ← زراعة البلاستوسيست داخل بطانة الرحم ← النعجة دوللي.</li>
+      </ul>
+      <figure class="book-fig"><img src="ch3l6-dolly.jpg?v=1" alt="النعجة دوللي المحنطة في متحف" loading="lazy" decoding="async"><figcaption>شكل توضيحي: النعجة دوللي، أول حيوان ثديي يستنسخ من خلية جسدية بالغة.<span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Dolly_the_Sheep_(32586159335).jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; london road &middot; CC BY 2.0</span></figcaption></figure>
+      <h3 class="sub-h">٣ بنوك الأمشاج</h3>
+      <ul>
+        <li><strong>مكان وجودها:</strong> توجد في بعض دول أوربا وأمريكا خاصة للماشية والخيول.</li>
+        <li><strong>الهدف منها:</strong> الحفاظ على بعض الأنواع من الانقراض وإكثارها وقت الحاجة.</li>
+        <li>تحفظ أمشاج هذه الحيوانات في حالة تهديد شديد (-120) لمدة تصل إلى 20 سنة.</li>
+        <li>تستخدم هذه الأمشاج بعد ذلك في التلقيح الصناعي حتى بعد وفاة أصحابها أو تعرض بعض الأنواع النادرة منها للانقراض.</li>
+      </ul>
+      <h3 class="sub-h">٤ التحكم في جنس المواليد</h3>
+      <ul>
+        <li>تم التوصل حاليا إلى التحكم في جنس المواليد في حيوانات المزرعة من خلال فصل الحيوانات المنوية ذات الصبغي (X) عن الحيوانات المنوية ذات الصبغي (Y) من خلال طريقتين:</li>
+        <li>وسائل معملية كالطرد المركزي.</li>
+        <li>تعريضها لمجال كهربي محدود.</li>
+        <li>يتم تطبيق هذه التقنية على الماشية بهدف إنتاج: ذكور فقط لإنتاج اللحوم · إناث فقط بهدف إنتاج الألبان والكاثر (حسب الحاجة).</li>
+      </ul>
+      <div class="note"><strong>ملاحظة:</strong> يرغب بعض الناس بالاحتفاظ بأمشاجهم في تلك البنوك لضمان استمرار نسلهم حتى بعد وفاتهم بسنوات طويلة.</div>
+      <div class="qbox"><b>والسؤال المطروح الآن</b>هل ستنجح هذه التقنية في حالة الإنسان؟<p><strong>الإجابة:</strong> نعم، يمكن التحكم في جنس المواليد أثناء إجراء تقنية أطفال الأنابيب.</p></div>
+    </section>
+
     <div class="lesson-nav">
       <a href="biology-v2-ch3.html">→ كل دروس الفصل</a>
       <a href="biology-v2-ch3-l5.html">→ الدرس السابق</a>
+      <a href="#sharh">الشرح</a>
     </div>
   </section>
 </main>
