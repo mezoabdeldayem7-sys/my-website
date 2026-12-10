@@ -87,6 +87,42 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 .fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
 .fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
 .fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+.book-fig{margin:18px 0 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+.book-table caption{caption-side:top;text-align:start;font-size:13.5px;color:var(--muted);padding:0 0 8px}
+.book-table ul{padding-inline-start:18px;margin:0}
+.book-table li{margin:0 0 4px}
+@media(max-width:560px){
+  /* جدول المقارنة يتحول إلى بلوكات مرصوصة على الموبايل */
+  .book-table.compare{display:block;border:0;margin:12px 0}
+  .book-table.compare caption{display:block;font-size:13px;line-height:1.7;padding:0 2px 10px}
+  .book-table.compare thead{display:none}
+  .book-table.compare tbody{display:block}
+  .book-table.compare tr{display:block;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px 14px;margin-bottom:12px}
+  .book-table.compare td{display:block;border:0;padding:0;font-size:15px;line-height:1.75}
+  .book-table.compare td.row-label{color:var(--gold);font-weight:800;font-size:16px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
+  .book-table.compare td[data-col]:not(.row-label){margin-top:10px}
+  .book-table.compare td[data-col]:not(.row-label)::before{content:attr(data-col);display:block;color:var(--gold);font-weight:700;font-size:12.5px;margin-bottom:4px}
+  .book-table.compare ul{padding-inline-start:18px}
+  /* بقية الجداول تلف لو احتاجت */
+  .book-table:not(.compare){display:block;overflow-x:auto;font-size:13.5px}
+}
+
+.gap{border:1px dashed rgba(231,189,69,.55);background:rgba(231,189,69,.05);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px;color:var(--text)}
+.gap b{color:var(--gold)}
+.sub-h{margin:16px 0 8px;font-size:16.5px;color:var(--gold-2)}
+.qbox{border:1px solid var(--border);border-radius:14px;background:rgba(231,189,69,.06);padding:12px 14px;margin:12px 0}
+.qbox>b{display:block;color:var(--gold);margin-bottom:6px}
+.qbox ul{margin:6px 0 0}
+.book-table th,.book-table td{vertical-align:top}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 </head>
@@ -101,14 +137,107 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
     <span class="eyebrow">الفصل الثالث: التكاثر في الكائنات الحية · الدرس الأول</span>
     <h1>أنواع التكاثر</h1>
   </section>
-  <section class="section">
+  <section class="section lesson-ar" id="sharh" data-lesson-lang="ar">
+
+    <section class="body-sec">
+      <h2>التكاثر في الكائنات الحية</h2>
+      <ul><li>التكاثر عملية حيوية تقوم بها الكائن الحي بعد أن يصل إلى حد معين من العمر بفرض الحفاظ على نوعه وحمايته من الانقراض وزيادة أعداده.</li><li>تعتمد عملية التكاثر على تأمين جميع الوظائف الحيوية الأخرى وليس العكس.</li><li>وظيفة التكاثر أقل أهمية من الوظائف الحيوية الأخرى لحياة الفرد.</li></ul><table class="book-table">
+        <caption></caption>
+        <thead><tr><th>جميع الوظائف الحيوية عدا التكاثر</th><th>عملية التكاثر</th></tr></thead>
+        <tbody>
+          <tr>
+            <td data-col="جميع الوظائف الحيوية عدا التكاثر">ضرورية لاستمرارية حياة الفرد.</td>
+            <td data-col="عملية التكاثر">تؤمن استمرار الأنواع على الأرض بعد فناء الأفراد ولو تعطلت عملية التكاثر بشكل جماعي تؤدي إلى انقراض النوع من الوجود.</td>
+          </tr>
+          <tr>
+            <td data-col="جميع الوظائف الحيوية عدا التكاثر">تؤمن بقاء الأفراد.</td>
+            <td data-col="عملية التكاثر">لا يهلك الفرد حتى لو أزيلت أعضاء التكاثر ويمكنه الاستمرار في حياته الطبيعية.</td>
+          </tr>
+          <tr>
+            <td data-col="جميع الوظائف الحيوية عدا التكاثر">يهلك الفرد بسرعة.</td>
+            <td data-col="عملية التكاثر">بعد الوصول إلى حد معين من النمو يوجه الفرد لها معظم طاقاته وسلوكه.</td>
+          </tr>
+          <tr>
+            <td data-col="جميع الوظائف الحيوية عدا التكاثر">منذ بدء حياة الفرد وذلك لتوفير الطاقة اللازمة لاستمراره.</td>
+            <td data-col="عملية التكاثر"></td>
+          </tr>
+        </tbody>
+      </table><p><strong>تختلف قدرات التكاثر بين الأحياء باختلاف كل من:</strong></p><ul><li><strong>البيئة المحيطة:</strong> الأحياء المائية تنتج نسلا أكبر من أقرانها على اليابسة.</li><li><strong>طبيعة الكائن الحي:</strong> الأحياء الطفيلية تنتج نسلا أكبر من الكائنات الحرة لتعويض الفقد.</li><li><strong>حجم المخاطر التي يتعرض لها الكائن الحي:</strong> كلما زادت حجم المخاطر كلما زادت قدرة التكاثر لتعويض الفقد (علاقة طردية).</li><li><strong>درجة رقي الكائن الحي:</strong> الأحياء البدائية تنتج نسلا أكثر من الأحياء المتقدمة (علاقة عكسية).</li><li><strong>طول العمر:</strong> الأحياء قصيرة العمر تنتج نسلا أكثر من الأحياء قصيرة العمر (علاقة عكسية).</li><li><strong>حجم الكائن الحي:</strong> كلما زاد حجم الكائن الحي وحجم أجنته كلما قلت القدرة على التكاثر (علاقة عكسية).</li></ul><p>تختلف قدرات التكاثر بين الفار والأسد حيث إن الفار أكثر قدرة على التكاثر من الأسد، وذلك بسبب:</p><ul><li>اختلاف حجم المخاطر (الفار أكثر تعرضا للمخاطر).</li><li>الحجم (الفار أقل حجما).</li><li>العمر (الفار أقل عمرا).</li></ul>
+    </section>
+
     <section class="body-sec">
       <h2>أنواع التكاثر</h2>
-      <p class="note">الدرس جاهز، والمحتوى هيتضاف من صور الكتاب.</p>
+      <ul><li>تتكاثر الكائنات بعدة سبل وأساليب لكي تستمر أنواعها ويمكن تجميع تلك الأساليب في طريقتين أساسيتين هما التكاثر الجنسي والتكاثر اللاجنسي، والجدول التالي يوضح أوجه المقارنة بين أنواع التكاثر:</li></ul><table class="book-table compare">
+        <caption>أوجه المقارنة بين أنواع التكاثر</caption>
+        <thead><tr><th>وجه المقارنة</th><th>التكاثر اللاجنسي (اللاإنجابي)</th><th>التكاثر الجنسي (الإنجابي)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="row-label" data-col="وجه المقارنة">كيفية حدوثه</td>
+            <td data-col="التكاثر اللاجنسي (اللاإنجابي)"><ul><li>يتم بالانفصال جزء من جسم الكائن الأصلي (خلية جرثومية أو مجموعة خلايا أو مجموعة أنسجة) ونموه إلى فرد جديد يشبه الأصل.</li></ul></td>
+            <td data-col="التكاثر الجنسي (الإنجابي)"><ul><li>يتم بالاندماج المشيج المذكر مع المشيج المؤنث المناسب لنوعه لتكوين ليجوت ينقسم ونمو إلى جنين.</li></ul></td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="وجه المقارنة">الأباء المنتجة</td>
+            <td data-col="التكاثر اللاجنسي (اللاإنجابي)"><ul><li>النسل الناتج من فرد واحد فقط</li></ul></td>
+            <td data-col="التكاثر الجنسي (الإنجابي)"><ul><li>النسل الناتج من فردين مختلفين في الجنس (ذكر وأنثى) أو فرد خنثى</li></ul></td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="وجه المقارنة">الأجهزة التناسلية</td>
+            <td data-col="التكاثر اللاجنسي (اللاإنجابي)"><ul><li>لا يتطلب أجهزة أو تراكيب خاصة في الكائن الحي (أجهزة تناسلية).</li></ul></td>
+            <td data-col="التكاثر الجنسي (الإنجابي)"><ul><li>يتطلب أجهزة أو تراكيب خاصة في الكائن الحي (أجهزة تناسلية).</li></ul></td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="وجه المقارنة">الوقت والطاقة اللازمان لحدوثه</td>
+            <td data-col="التكاثر اللاجنسي (اللاإنجابي)"><ul><li>غير مكلف في الوقت والطاقة.</li></ul></td>
+            <td data-col="التكاثر الجنسي (الإنجابي)"><ul><li>مكلف في الوقت والطاقة.</li></ul></td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="وجه المقارنة">الإنجاب</td>
+            <td data-col="التكاثر اللاجنسي (اللاإنجابي)"><ul><li>جميع الأفراد منتجة (غير مكلف بيولوجيا)</li></ul></td>
+            <td data-col="التكاثر الجنسي (الإنجابي)"><ul><li>يقتصر الإنجاب على نصف عدد أفراد النوع فقط وهو الإناث (مكلف بيولوجيا)</li></ul></td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="وجه المقارنة">الانقسام الذي يعتمد عليه</td>
+            <td data-col="التكاثر اللاجنسي (اللاإنجابي)"><ul><li>يعتمد على الانقسام الميتوزي</li></ul></td>
+            <td data-col="التكاثر الجنسي (الإنجابي)"><ul><li>يعتمد على الانقسام الميوزي في تكوين الأمشاج ثم الانقسام الميتوزي في النمو</li></ul></td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="وجه المقارنة">الأمشاج</td>
+            <td data-col="التكاثر اللاجنسي (اللاإنجابي)"><ul><li>يحدث بدون تكوين أمشاج.</li></ul></td>
+            <td data-col="التكاثر الجنسي (الإنجابي)"><ul><li>يحدث بتكوين واندماج الأمشاج</li></ul></td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="وجه المقارنة">الحفاظ على الصفات الوراثية</td>
+            <td data-col="التكاثر اللاجنسي (اللاإنجابي)"><ul><li>يحافظ على ثبات الصفات الوراثية (لا تحدث تغيرات وراثية).</li></ul></td>
+            <td data-col="التكاثر الجنسي (الإنجابي)"><ul><li>يوفر تجديداً مستمراً وتنوعاً وتباينا في البناء الوراثي للأجيال الناتجة (تحدث تغيرات وراثية).</li></ul></td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="وجه المقارنة">صفات الفرد الناتج</td>
+            <td data-col="التكاثر اللاجنسي (اللاإنجابي)"><ul><li>الفرد الناتج يشبه الفرد الأصلي في جميع صفاته.</li></ul></td>
+            <td data-col="التكاثر الجنسي (الإنجابي)"><ul><li>الفرد الناتج يجمع بين صفات الأبوين (خليط من صفاتهما).</li></ul></td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="وجه المقارنة">التكيف مع البيئة</td>
+            <td data-col="التكاثر اللاجنسي (اللاإنجابي)"><ul><li>الأفراد الناتجة أقل تكيفاً مع ظروف البيئة المتغيرة.</li></ul></td>
+            <td data-col="التكاثر الجنسي (الإنجابي)"><ul><li>الأفراد الناتجة أكثر تكيفاً مع ظروف البيئة المتغيرة.</li></ul></td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="وجه المقارنة">صوره وأساليبه</td>
+            <td data-col="التكاثر اللاجنسي (اللاإنجابي)"><ul><li>من صوره: الانشطار الثنائي، التبرعم، التجدد، التكاثر بالجراثيم</li></ul></td>
+            <td data-col="التكاثر الجنسي (الإنجابي)"><ul><li>من صوره: الاقتران، التكاثر بالأمشاج الجنسية.</li></ul></td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="وجه المقارنة">النسل</td>
+            <td data-col="التكاثر اللاجنسي (اللاإنجابي)"><ul><li>النسل الناتج وفير العدد</li></ul></td>
+            <td data-col="التكاثر الجنسي (الإنجابي)"><ul><li>النسل الناتج قليل العدد</li></ul></td>
+          </tr>
+        </tbody>
+      </table>
     </section>
     <div class="lesson-nav">
       <a href="biology-v2-ch3.html">→ كل دروس الفصل</a>
       <a href="biology-v2-ch3-l2.html">الدرس التالي ←</a>
+      <a href="#sharh">الشرح</a>
     </div>
   </section>
 </main>
