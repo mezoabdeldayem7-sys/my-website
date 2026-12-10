@@ -3715,7 +3715,7 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
   "إلغاء الجيش": "the abolishing of the army",
   "20. ارتبطت أزمة فبراير 1942م بتدخل بريطانيا للضغط على الملك من أجل:": "20. The February 1942 crisis was tied to British pressure on the king in order to:",
   "تكليف مصطفى النحاس بتشكيل الوزارة": "ask Mustafa al-Nahhas to form the ministry",
-  "إعادة سعد زغلول من الوفاة": "bring Saad Zaghlul back from the dead",
+  "إعادة سعد زغلول من الوفاة": "bringing Saad Zaghlul back after his death",
   "إلغاء دستور 1923م": "abolish the 1923 constitution",
   "إعلان الجمهورية": "declare the republic",
   "21. أي ترتيب زمني صحيح؟": "21. Which chronological order is correct?",
