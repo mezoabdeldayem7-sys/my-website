@@ -48,6 +48,12 @@
             align-items: center;
         }
 
+        .setting.col {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 14px;
+        }
+
         .setting h3 {
             margin-bottom: 5px;
         }
@@ -65,6 +71,130 @@
             font-size: 16px;
         }
 
+        .font-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .site-font {
+            background: transparent;
+            border: 1px solid #3a3a3a;
+            color: white;
+            border-radius: 12px;
+            padding: 12px 10px;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .site-font:hover {
+            border-color: gold;
+            color: gold;
+        }
+
+        .site-font[aria-pressed="true"] {
+            border-color: gold;
+            background: rgba(231, 189, 69, .14);
+            color: gold;
+            font-weight: 700;
+        }
+
+        .size-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .size-row button {
+            background: transparent;
+            border: 1px solid #3a3a3a;
+            color: white;
+            width: 44px;
+            height: 42px;
+            font-size: 20px;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .size-row button:hover {
+            border-color: gold;
+            color: gold;
+        }
+
+        .size-row .reset {
+            width: auto;
+            height: 34px;
+            font-size: 13px;
+            padding: 0 12px;
+            color: #aaa;
+            margin-inline-start: auto;
+        }
+
+        .site-size-val {
+            min-width: 62px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .size-sample {
+            border: 1px dashed #3a3a3a;
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #ddd;
+            line-height: 1.9;
+        }
+
+        .fav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .fav-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 14.5px;
+        }
+
+        .fav-list a {
+            color: white;
+            text-decoration: none;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .fav-list a:hover {
+            color: gold;
+        }
+
+        .fav-list .remove {
+            background: transparent;
+            border: none;
+            color: #888;
+            font-size: 16px;
+            padding: 0 4px;
+            line-height: 1;
+        }
+
+        .fav-list .remove:hover {
+            color: #e05656;
+        }
+
+        .fav-empty {
+            color: #888;
+            font-size: 13.5px;
+        }
+
         body.light-mode {
             background: #f5f5f5;
             color: #111;
@@ -76,6 +206,26 @@
 
         body.light-mode .setting p {
             color: #555;
+        }
+
+        body.light-mode .site-font,
+        body.light-mode .size-row button,
+        body.light-mode .size-sample,
+        body.light-mode .fav-list li {
+            border-color: #ddd;
+            color: #111;
+        }
+
+        body.light-mode .size-sample {
+            color: #333;
+        }
+
+        body.light-mode .fav-list a {
+            color: #111;
+        }
+
+        body.light-mode .fav-empty {
+            color: #777;
         }
 
     </style>
@@ -90,19 +240,212 @@
     <main class="settings">
 
         <div class="setting">
-    <div>
-        <h3 id="appearance-title">🌗 المظهر</h3>
-        <p id="appearance-description">تغيير الوضع الليلي أو الفاتح</p>
-    </div>
+            <div>
+                <h3 id="appearance-title">🌗 المظهر</h3>
+                <p id="appearance-description">تغيير الوضع الليلي أو الفاتح</p>
+            </div>
 
-    <button class="theme-button" onclick="toggleTheme()">
-        🌙
-    </button>
-</div>
+            <button class="theme-button" onclick="toggleTheme()">
+                🌙
+            </button>
+        </div>
+
+        <div class="setting col">
+            <div>
+                <h3>✍️ نوع الخط</h3>
+                <p>اختار الخط اللي تحب تقرا بيه، وهيتمسك على جهازك.</p>
+            </div>
+            <div class="font-options" id="font-options"></div>
+        </div>
+
+        <div class="setting col">
+            <div>
+                <h3>حجم الخط</h3>
+                <p>كبّر أو صغّر كلام الدروس من 85% لحد 165%.</p>
+            </div>
+            <div class="size-row">
+                <button type="button" id="size-minus" aria-label="تصغير الخط">−</button>
+                <span class="site-size-val" id="size-val">100%</span>
+                <button type="button" id="size-plus" aria-label="تكبير الخط">+</button>
+                <button type="button" class="reset" id="size-reset">افتراضي</button>
+            </div>
+            <div class="size-sample" id="size-sample">الحركة في الكائنات الحية: قدرة الكائن الحي على تغيير موضعه أو موضع جزء منه.</div>
+        </div>
+
+        <div class="setting col">
+            <div>
+                <h3>⭐ المفضلة</h3>
+                <p>الدروس اللي عملت عليها نجمة، دوس عليها تفتحها تاني.</p>
+            </div>
+            <ul class="fav-list" id="fav-list"></ul>
+        </div>
 
     </main>
 
     <script src="theme.js"></script>
+
+    <script>
+        (function () {
+            "use strict";
+
+            var FAV_KEY = "bio.favs";
+
+            function ready(fn) {
+                if (document.readyState === "loading") {
+                    document.addEventListener("DOMContentLoaded", fn);
+                } else {
+                    fn();
+                }
+            }
+
+            function readFavs() {
+                try {
+                    var list = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+                    return Array.isArray(list) ? list : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveFavs(list) {
+                try {
+                    localStorage.setItem(FAV_KEY, JSON.stringify(list));
+                } catch (e) {}
+            }
+
+            function fontById(id) {
+                var fonts = window.SITE_FONTS || [];
+                for (var i = 0; i < fonts.length; i++) {
+                    if (fonts[i].id === id) return fonts[i];
+                }
+                return fonts[0] || { id: "default", stack: "Arial, sans-serif" };
+            }
+
+            function updateSample() {
+                var sample = document.getElementById("size-sample");
+                if (!sample || !window.getSiteSize) return;
+
+                var size = window.getSiteSize();
+                var font = fontById(window.getSiteFont ? window.getSiteFont() : "default");
+
+                sample.style.fontFamily = font.stack;
+                sample.style.fontSize = (size * 0.16) + "px";
+            }
+
+            function showSize() {
+                var label = document.getElementById("size-val");
+                if (label && window.getSiteSize) label.textContent = window.getSiteSize() + "%";
+            }
+
+            function buildFonts() {
+                var grid = document.getElementById("font-options");
+                var fonts = window.SITE_FONTS || [];
+                if (!grid || !fonts.length) return;
+
+                fonts.forEach(function (font) {
+                    var button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "site-font";
+                    button.setAttribute("data-font", font.id);
+                    button.setAttribute("aria-pressed", "false");
+                    button.style.fontFamily = font.stack;
+                    button.textContent = font.label;
+                    button.addEventListener("click", function () {
+                        if (window.setSiteFont) window.setSiteFont(font.id);
+                        updateSample();
+                    });
+                    grid.appendChild(button);
+                });
+            }
+
+            function buildSize() {
+                var minus = document.getElementById("size-minus");
+                var plus = document.getElementById("size-plus");
+                var reset = document.getElementById("size-reset");
+                if (!minus || !plus || !reset || !window.setSiteSize) return;
+
+                minus.addEventListener("click", function () {
+                    window.setSiteSize(window.getSiteSize() - 10);
+                    showSize();
+                    updateSample();
+                });
+
+                plus.addEventListener("click", function () {
+                    window.setSiteSize(window.getSiteSize() + 10);
+                    showSize();
+                    updateSample();
+                });
+
+                reset.addEventListener("click", function () {
+                    window.setSiteSize(100);
+                    showSize();
+                    updateSample();
+                });
+            }
+
+            function renderFavs() {
+                var list = document.getElementById("fav-list");
+                if (!list) return;
+
+                list.innerHTML = "";
+                var favs = readFavs();
+
+                if (!favs.length) {
+                    var empty = document.createElement("li");
+                    empty.className = "fav-empty";
+                    empty.textContent = "لسه مفيش دروس في المفضلة. افتح أي درس ودوس على ⭐ أضف للمفضلة.";
+                    list.appendChild(empty);
+                    return;
+                }
+
+                favs.forEach(function (item) {
+                    var li = document.createElement("li");
+
+                    var link = document.createElement("a");
+                    link.href = item.href;
+                    link.textContent = item.title || item.href;
+                    link.title = item.title || item.href;
+
+                    var remove = document.createElement("button");
+                    remove.type = "button";
+                    remove.className = "remove";
+                    remove.setAttribute("aria-label", "شيل من المفضلة");
+                    remove.textContent = "✕";
+                    remove.addEventListener("click", function () {
+                        var kept = readFavs().filter(function (fav) {
+                            return fav.href !== item.href;
+                        });
+                        saveFavs(kept);
+                        renderFavs();
+                    });
+
+                    li.appendChild(link);
+                    li.appendChild(remove);
+                    list.appendChild(li);
+                });
+            }
+
+            ready(function () {
+                buildFonts();
+                if (window.getSiteFont && window.setSiteFont) {
+                    window.setSiteFont(window.getSiteFont());
+                }
+                buildSize();
+                showSize();
+                updateSample();
+                renderFavs();
+
+                window.addEventListener("storage", function (e) {
+                    if (e.key === FAV_KEY) renderFavs();
+                    if (e.key === "bio.size") {
+                        showSize();
+                        updateSample();
+                    }
+                    if (e.key === "bio.font") updateSample();
+                });
+            });
+        })();
+    </script>
 
 </body>
 </html>
