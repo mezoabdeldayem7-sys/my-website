@@ -860,6 +860,77 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
   "المعمل الافتراضي للكهرباء": "Virtual electricity lab",
   "الأميتر يوصل على التوالي، والفولتميتر على التوازي. هذه محاكاة تعليمية لدوائر DC وليست تعليمات لتوصيل أجهزة كهربائية حقيقية.": "The ammeter is connected in series and the voltmeter in parallel. This is a teaching simulation of DC circuits, not instructions for wiring real electrical devices."
 });
+/* جزء ١٠: صفحات الفيزياء (المكتبة والقوانين) */
+window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
+  "دروس الفيزياء ⚛️": "Physics lessons ⚛️",
+  "⚛️ دروس الفيزياء": "⚛️ Physics lessons",
+  "← العودة للفيزياء": "← Back to Physics",
+  "📚 مكتبة دروس الفيزياء": "📚 Physics lesson library",
+  "تعلم الفيزياء": "Learn physics",
+  "اختر الباب والدرس الذي تريد دراسته، وتقدم خطوة بخطوة من فهم الفكرة إلى تطبيق القوانين وحل المسائل.": "Choose the chapter and the lesson you want to study, and move step by step from understanding the idea to applying the laws and solving problems.",
+  "محتوى منظم يساعدك تتابع دراستك بسهولة 🚀": "Organised content that helps you follow your study easily 🚀",
+  "اختر الدرس، وابدأ بالشرح أو راجع المختصر.": "Choose the lesson, then start with the explanation or review the summary.",
+  "دروس الكهرباء الأساسية": "Basic electricity lessons",
+  "درسان متاحان": "Two lessons available",
+  "الدرس الأول: التيار الكهربي وقانون أوم": "Lesson 1: Electric current and Ohm's law",
+  "مفهوم التيار الكهربي، ووحدات قياسه، وقانون أوم والعلاقات الرياضية المرتبطة به.": "The concept of electric current, its units, Ohm's law and the mathematical relations connected with it.",
+  "● متاح للدراسة": "● Available to study",
+  "المختصر ←": "Summary →",
+  "الدرس الثاني: توصيل المقاومات": "Lesson 2: Connecting resistors",
+  "التوالي والتوازي، توزيع الجهد والتيار، اختزال المقاومات، طريقة النقاط، الاتزان الكهربي وحالات المفتاح.": "Series and parallel, how voltage and current are distributed, reducing resistors, the points method, electrical equilibrium and switch cases.",
+  "💡 نصيحة للمذاكرة:": "💡 Study tip:",
+  "ادرس الدروس بالترتيب، وحاول فهم الفكرة والقانون قبل الانتقال إلى حل المسائل.": "Study the lessons in order, and try to understand the idea and the law before moving on to solving problems.",
+
+  /* صفحة القوانين */
+  "القوانين 📐": "Laws 📐",
+  "→ الفيزياء": "→ Physics",
+  "📐 الفيزياء · الصف الثالث الثانوي": "📐 Physics · Third secondary year",
+  "قوانين": "Laws",
+  "اختر الباب الذي تريد مذاكرة قوانينه.": "Choose the chapter whose laws you want to study.",
+  "قوانين الباب الأول": "Chapter 1 laws",
+  "جميع قوانين الباب الأول في الكهربية بطريقة منظمة وسهلة للمذاكرة.": "All the laws of chapter 1 in electricity, organised and easy to study.",
+  "دخول القوانين ←": "Open the laws →",
+
+  /* قوانين الباب الأول */
+  "قوانين الباب الأول ⚡": "Chapter 1 laws ⚡",
+  "→ رجوع": "→ Back",
+  "⚡ الباب الأول · الكهربية": "⚡ Chapter 1 · Electricity",
+  "الباب الأول": "Chapter 1",
+  "قوانين التيار الكهربي وقانون أوم وقوانين كيرشوف": "The laws of electric current, Ohm's law and Kirchhoff's laws",
+  "شدة التيار الكهربي": "Electric current intensity",
+  "I = شدة التيار": "I = current intensity",
+  "Q = كمية الكهربية": "Q = quantity of charge",
+  "t = الزمن": "t = time",
+  "كمية الكهربية": "Quantity of charge",
+  "فرق الجهد الكهربي": "Potential difference",
+  "V = فرق الجهد": "V = potential difference",
+  "W = الشغل": "W = work",
+  "قانون أوم": "Ohm's law",
+  "R = المقاومة": "R = resistance",
+  "المقاومة": "Resistance",
+  "المقاومة النوعية": "Resistivity",
+  "ρ = المقاومة النوعية": "ρ = resistivity",
+  "L = طول الموصل": "L = length of the conductor",
+  "A = مساحة المقطع": "A = cross-sectional area",
+  "مساحة مقطع السلك عند معرفة القطر": "Cross-sectional area of a wire from its diameter",
+  "المقاومة المكافئة على التوالي": "Equivalent resistance in series",
+  "المقاومة المكافئة لمقاومتين على التوازي": "Equivalent resistance of two resistors in parallel",
+  "المقاومة المكافئة على التوازي": "Equivalent resistance in parallel",
+  "القوة الدافعة الكهربية": "Electromotive force",
+  "تيار الدائرة مع المقاومة الداخلية": "Circuit current with internal resistance",
+  "ε = القوة الدافعة الكهربية": "ε = electromotive force",
+  "R = المقاومة الخارجية": "R = external resistance",
+  "r = المقاومة الداخلية": "r = internal resistance",
+  "فرق الجهد الطرفي للبطارية": "Terminal potential difference of a battery",
+  "البطاريات المتماثلة على التوالي": "Identical batteries in series",
+  "البطاريات المتماثلة على التوازي": "Identical batteries in parallel",
+  "قانون كيرشوف الأول": "Kirchhoff's first law",
+  "ΣI الداخل = ΣI الخارج": "ΣI in = ΣI out",
+  "قانون كيرشوف الثاني": "Kirchhoff's second law",
+  "القدرة الكهربية": "Electric power",
+  "الطاقة الكهربية": "Electric energy",
+  "تحويل الطاقة الكهربائية": "Conversion of electric energy"
+});
 // ==========================================
 // تبديل لغة الموقع: عربي / إنجليزي
 // نفس أسلوب theme.js: اللغة بتتحفظ على جهاز الطالب
@@ -871,7 +942,7 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
   var KEY = "site.lang";
   var DICT = window.__SITE_DICT || {};
   var ATTRS = ["placeholder", "title", "aria-label", "alt"];
-  var SKIP = ".body-sec, .book-table, figure, .credits, .lesson-en, .lesson-ar, script, style, code, pre, [data-no-i18n], [data-i18n-html-en]";
+  var SKIP = ".body-sec, .book-table, figure, .credits, .lesson-en, .lesson-ar, script, style, code, pre, [data-no-i18n], [data-i18n-html-en], [data-lesson-lang]";
   var PATTERNS = [
     [/تقدمك هنا:?\s*([0-9٠-٩]+)\s*من\s*([0-9٠-٩]+)/, "Your progress here: $1 of $2"],
     [/الخطوة\s*([0-9٠-٩]+)\s*من\s*([0-9٠-٩]+)/, "Step $1 of $2"]
