@@ -107,6 +107,28 @@ button.active{background:#176b50;border-color:#55dba6}
  .wire-controls label{font-size:12px}
 }
 </style>
+<style id="site-light-mode">
+/* الوضع الفاتح لمعمل الكهرباء */
+body.light-mode{background:#f4f5f7;color:#17191e}
+body.light-mode header{background:#ffffff;border-bottom-color:#d5dce6}
+body.light-mode .sidebar{background:#ffffff;border-left-color:#d5dce6}
+body.light-mode .tool{background:#f0f3f8;border-color:#d5dce6}
+body.light-mode .tool span{color:#33415c}
+body.light-mode .lab{background-color:#f7f9fc;border-color:#d5dce6;background-image:linear-gradient(rgba(20,40,70,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(20,40,70,.08) 1px,transparent 1px)}
+body.light-mode .lab-title{color:#5c6470}
+body.light-mode .device-name{color:#17191e}
+body.light-mode button{background:#e9edf4;color:#17191e;border-color:#c9d2de}
+body.light-mode button.primary{background:#d8b45b;border-color:#a67c0d;color:#17130a}
+body.light-mode button.danger{background:#e7b4b4;color:#4a1a1a}
+body.light-mode button.active{background:#a9dcc6;border-color:#2f8f6c;color:#0f2f24}
+body.light-mode .drag-ghost{background:#f0f3f8}
+body.light-mode .wire-panel,body.light-mode .settings{background:#ffffff;border-color:#d5dce6}
+body.light-mode .wire-controls select,body.light-mode .wire-controls input[type=number],body.light-mode .setting-row input[type=number]{background:#f2f5fa;color:#17191e;border-color:#c9d2de}
+body.light-mode .wire-controls input[type=color]{background:#f2f5fa;border-color:#c9d2de}
+body.light-mode .meter-info,body.light-mode .status,body.light-mode .reading{background:#f7f9fc;border-color:#d5dce6;color:#33415c}
+body.light-mode .meter-screen{background:#eafaf2;color:#176b50;border-color:#2f8f6c}
+body.light-mode .terminal{border-color:#ffffff;box-shadow:0 0 7px rgba(20,30,50,.25)}
+</style>
 </head>
 
 <body>
@@ -948,6 +970,7 @@ window.addEventListener("resize",()=>{
  drawWires();
 });
 </script>
+<script src="theme.js"></script>
 <script src="site-analytics.js" defer></script>
 </body>
 </html>

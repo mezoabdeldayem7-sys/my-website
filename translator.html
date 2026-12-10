@@ -224,6 +224,27 @@ footer{
   .clear-btn{width:100%}
 }
 </style>
+<style id="site-light-mode">
+/* الوضع الفاتح لصفحة المترجم */
+body.light-mode{--bg:#f4f5f7;--panel:#ffffff;--panel2:#eceef3;--border:#d5dce6;--text:#17191e;--muted:#5c6470;background:#f4f5f7;color:var(--text)}
+body.light-mode header{background:rgba(255,255,255,.92);border-bottom-color:rgba(20,30,50,.10)}
+body.light-mode .logo{color:#17191e}
+body.light-mode .logo span{color:#2468d8}
+body.light-mode .back{color:#33415c}
+body.light-mode .heading h1 span{color:#2468d8}
+body.light-mode .translator{background:linear-gradient(145deg,#ffffff,#f2f5fa);box-shadow:0 25px 70px rgba(20,30,50,.10)}
+body.light-mode .text-panel{background:#ffffff}
+body.light-mode .panel-head{color:#5c6470;border-bottom-color:#e2e7ef}
+body.light-mode .panel-foot{border-top-color:#e2e7ef}
+body.light-mode select,body.light-mode textarea{color:#17191e}
+body.light-mode .swap{background:#eceef3;color:#17191e}
+body.light-mode textarea::placeholder{color:#8a94a3}
+body.light-mode .small-btn{color:#2468d8}
+body.light-mode .small-btn:hover{color:#17191e}
+body.light-mode .clear-btn{color:#33415c}
+body.light-mode .note{color:#5c6470}
+body.light-mode footer{color:#5c6470}
+</style>
 </head>
 <body>
 
@@ -507,6 +528,7 @@ document.getElementById("pasteBtn").addEventListener("click", async () => {
 });
 </script>
 
+<script src="theme.js"></script>
 <script src="site-analytics.js" defer></script>
 </body>
 </html>

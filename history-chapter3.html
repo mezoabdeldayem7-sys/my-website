@@ -35,6 +35,23 @@ button:hover{background:var(--gold2)}#result{display:none;margin-top:18px;paddin
 .small{font-size:13px;color:var(--muted)}footer{text-align:center;color:var(--muted);padding:22px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static}.grid{grid-template-columns:1fr}.card{padding:17px}table{font-size:13px;display:block;overflow-x:auto}}
 </style>
+<style id="site-light-mode">
+/* الوضع الفاتح لصفحات التاريخ */
+body.light-mode{--bg:#f4f5f7;--panel:#ffffff;--panel2:#eceef3;--text:#17191e;--muted:#5c6470;--line:#d5dce6;--gold:#a67c0d;--gold2:#8a6807;
+  background:radial-gradient(circle at top,#eef2f8 0,#f4f5f7 48%);color:var(--text)}
+body.light-mode header{background:#ffffff;border-bottom-color:#d5dce6}
+body.light-mode aside{background:#ffffff;border-color:#d5dce6}
+body.light-mode .card{background:linear-gradient(145deg,#ffffff,#f6f8fb);border-color:#d5dce6;box-shadow:0 12px 30px rgba(20,30,50,.06)}
+body.light-mode .note{background:#f2f5fa;border-right-color:var(--gold)}
+body.light-mode .mini{background:#eceef3;border-color:#d5dce6}
+body.light-mode th{background:#eef1f6;color:var(--gold2)}
+body.light-mode td{background:#ffffff}
+body.light-mode .question{background:#ffffff;border-color:#d5dce6}
+body.light-mode .option:hover{background:#e6ebf4}
+body.light-mode #result{background:#f2f5fa;border-color:#d5dce6}
+body.light-mode .feedback{background:#f2f5fa}
+body.light-mode button{color:#ffffff}
+</style>
 </head>
 <body>
 <header>
@@ -304,6 +321,7 @@ document.getElementById("gradeBtn").addEventListener("click",gradeQuiz);
 document.getElementById("resetBtn").addEventListener("click",()=>{renderQuiz();document.getElementById("quiz").scrollIntoView({behavior:"smooth"});});
 renderQuiz();
 </script>
+<script src="theme.js"></script>
 <script src="site-analytics.js" defer></script>
 </body>
 </html>

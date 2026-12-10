@@ -21,6 +21,26 @@ table{width:100%;border-collapse:collapse;margin:14px 0;overflow:hidden;border-r
 .question{background:#0d1b2c;border:1px solid var(--line);padding:16px;border-radius:13px;margin:14px 0}.question h3{margin:0 0 10px;color:var(--text)}.option{display:block;padding:8px 10px;margin:6px 0;border:1px solid #29415d;border-radius:9px;cursor:pointer}.option:hover{background:#172b42}.option input{margin-left:8px;accent-color:var(--gold)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:0;border-radius:10px;padding:12px 20px;font-weight:bold;cursor:pointer;font-size:15px}.primary{background:var(--gold);color:#17202a}.secondary{background:#243b55;color:white}.result{display:none;padding:18px;border-radius:12px;margin-top:18px;background:#132b3e;border:1px solid var(--line)}.correct{color:#70d6a6}.incorrect{color:#ff9999}.explain{color:var(--muted);font-size:14px;margin:5px 0 12px}.small{color:var(--muted);font-size:14px}footer{text-align:center;color:var(--muted);padding:24px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static}.grid{grid-template-columns:1fr} .card{padding:18px}}
 </style>
+<style id="site-light-mode">
+/* الوضع الفاتح لصفحات التاريخ */
+body.light-mode{--bg:#f4f5f7;--panel:#ffffff;--panel2:#eceef3;--text:#17191e;--muted:#5c6470;--line:#d5dce6;--gold:#a67c0d;--gold2:#8a6807;
+  background:radial-gradient(circle at top,#eef2f8 0,#f4f5f7 48%);color:var(--text)}
+body.light-mode header{background:#ffffff;border-bottom-color:#d5dce6}
+body.light-mode aside{background:#ffffff;border-color:#d5dce6}
+body.light-mode .card{background:linear-gradient(145deg,#ffffff,#f6f8fb);border-color:#d5dce6;box-shadow:0 12px 30px rgba(20,30,50,.06)}
+body.light-mode .note{background:#f2f5fa;border-right-color:var(--gold)}
+body.light-mode .mini{background:#eceef3;border-color:#d5dce6}
+body.light-mode th{background:#eef1f6;color:var(--gold2)}
+body.light-mode td{background:#ffffff}
+body.light-mode .question{background:#ffffff;border-color:#d5dce6}
+body.light-mode .option:hover{background:#e6ebf4}
+body.light-mode #result{background:#f2f5fa;border-color:#d5dce6}
+body.light-mode .feedback{background:#f2f5fa}
+body.light-mode button{color:#ffffff}
+body.light-mode h1{color:#8a6807}
+body.light-mode .card h3{color:#8f6a10}
+body.light-mode header h1{color:#8a6807}
+</style>
 </head>
 <body>
 <header>
@@ -208,6 +228,7 @@ document.getElementById("gradeBtn").addEventListener("click",grade);
 document.getElementById("resetBtn").addEventListener("click",()=>{render();window.scrollTo({top:document.getElementById("quiz").offsetTop-15,behavior:"smooth"});});
 render();
 </script>
+<script src="theme.js"></script>
 <script src="site-analytics.js" defer></script>
 </body>
 </html>
