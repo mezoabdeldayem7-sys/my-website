@@ -1446,7 +1446,7 @@ $("sidebarOverlay").addEventListener("click", () => {
 
 /* ===== تحليلات الصفحات وأداء الإعلانات ===== */
 const PAGE_LABELS = {
-  "quran.html":"القرآن الكريم",
+  "quran.html":"القرآن",
   "mushaf.html":"المصحف",
   "tafsir.html":"التفسير",
   "tafsir-dhariyat.html":"تفسير سورة الذاريات",
@@ -1456,15 +1456,18 @@ const PAGE_LABELS = {
   "tafsir-tur.html":"تفسير سورة الطور",
   "index.html":"الرئيسية",
   "physics.html":"الفيزياء",
-  "lessons.html":"دروس المنهج",
+  "lessons.html":"دروس الفيزياء",
   "history.html":"التاريخ",
   "summary.html":"الملخصات",
   "question-bank.html":"بنك الأسئلة",
   "quantities.html":"الكميات الفيزيائية",
   "translator.html":"المترجم",
-  "lab.html":"معمل الأحياء",
+  "lab.html":"المعمل الافتراضي للفيزياء",
   "lap.html":"المعمل الافتراضي للكهرباء",
-  "biology-lab.html":"معمل الأحياء التفاعلي",
+  "biology-lab.html":"المعمل الافتراضي للأحياء",
+  "biology.html":"الأحياء",
+  "biology-v2.html":"الأحياء — رابط قديم (تحويل)",
+  "admin.html":"لوحة التحكم",
   "setting.html":"الإعدادات",
   "electric-current.html":"درس التيار الكهربي وقانون أوم",
   "lesson1-summary.html":"الدرس الأول — مختصر",
@@ -1481,12 +1484,50 @@ const PAGE_LABELS = {
   "history-chapter7.html":"تاريخ — الفصل السابع",
   "history-chapter8.html":"تاريخ — الفصل الثامن"
 };
+
+/* فصول الأحياء: الصفحات المرقّمة بتتسمى من رقمها واسم الفصل، مش من اسم الملف */
+const BIO_V2_CHAPTERS = {
+  1: "الدعامة والحركة في الكائنات الحية",
+  2: "التنسيق الهرموني في الكائنات الحية",
+  3: "التكاثر في الكائنات الحية",
+  4: "المناعة في الكائنات الحية",
+  5: "الحمض النووي DNA والمعلومات الوراثية",
+  6: "الحمض النووي DNA وتخليق البروتين"
+};
+const BIO_V1_CHAPTERS = {
+  1: "الدعامة والحركة",
+  2: "التنسيق الهرموني",
+  3: "التكاثر",
+  4: "المناعة",
+  5: "الحمض النووي DNA",
+  6: "الأحماض النووية وتخليق البروتين",
+  7: "الأحياء وعلوم الأرض"
+};
+const AR_ORDINAL = { 1: "الأول", 2: "الثاني", 3: "الثالث", 4: "الرابع", 5: "الخامس", 6: "السادس", 7: "السابع" };
+
+function pageLabel(page) {
+  const p = String(page || "").trim();
+  if (PAGE_LABELS[p]) return PAGE_LABELS[p];
+  const m = /^biology-(v2-)?ch([0-9]+)(?:-l([0-9]+))?(-summary)?\.html$/.exec(p);
+  if (m) {
+    const isV2 = !!m[1];
+    const chapters = isV2 ? BIO_V2_CHAPTERS : BIO_V1_CHAPTERS;
+    const chapterNo = Number(m[2]);
+    const lessonNo = m[3] ? Number(m[3]) : 0;
+    let out = (isV2 ? "الأحياء" : "الأحياء (نسخة قديمة)") + " — الفصل " + (AR_ORDINAL[chapterNo] || chapterNo);
+    if (chapters[chapterNo]) out += ": " + chapters[chapterNo];
+    if (lessonNo) out += "، الدرس " + lessonNo.toLocaleString("ar-EG") + (m[4] ? " — مختصر" : "");
+    return out;
+  }
+  return p || "صفحة غير معروفة";
+}
 window.__pageLabels = PAGE_LABELS;
+window.__pageLabel = pageLabel;
 const LESSON_PAGE = /^(history-chapter|lesson|electric-current|summary|question-bank|quantities|laws)/;
 let pvDays = 7;
 let apDays = 7;
 const pvNum = n => Number(n || 0).toLocaleString("ar-EG");
-const pvLabel = p => PAGE_LABELS[p] || p || "صفحة غير معروفة";
+const pvLabel = p => pageLabel(p);
 const ctrOf = (clicks, impressions) => {
   const imp = Number(impressions || 0);
   if (!imp) return "—";
@@ -1640,6 +1681,7 @@ updateLivePreview();
     try { return Number(n || 0).toLocaleString("ar-EG"); } catch (e) { return String(Number(n || 0)); }
   }
   function label(page) {
+    if (window.__pageLabel) return window.__pageLabel(page);
     var map = window.__pageLabels || (typeof PAGE_LABELS !== "undefined" && PAGE_LABELS) || {};
     return map[page] || page || "صفحة غير معروفة";
   }
