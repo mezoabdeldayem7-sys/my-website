@@ -855,6 +855,11 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
   "٥": "5",
   "علّم كـ تم": "Mark as done"
 });
+/* جزء ٩: معمل الكهرباء */
+window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
+  "المعمل الافتراضي للكهرباء": "Virtual electricity lab",
+  "الأميتر يوصل على التوالي، والفولتميتر على التوازي. هذه محاكاة تعليمية لدوائر DC وليست تعليمات لتوصيل أجهزة كهربائية حقيقية.": "The ammeter is connected in series and the voltmeter in parallel. This is a teaching simulation of DC circuits, not instructions for wiring real electrical devices."
+});
 // ==========================================
 // تبديل لغة الموقع: عربي / إنجليزي
 // نفس أسلوب theme.js: اللغة بتتحفظ على جهاز الطالب
