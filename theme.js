@@ -110,6 +110,158 @@
         document.head.appendChild(style);
     }
 
+
+    // ==========================================
+    // إعدادات القراءة: الخط وحجم الخط
+    // بتتحفظ على جهاز الطالب في نفس المكان اللي المظهر بيتحفظ فيه
+    // ==========================================
+    var SITE_FONTS = [
+        { id: "default", label: "افتراضي", stack: "Arial, Tahoma, sans-serif", google: "" },
+        { id: "naskh", label: "نسخ", stack: "'Noto Naskh Arabic', Arial, Tahoma, sans-serif", google: "Noto+Naskh+Arabic:wght@400;600;700" },
+        { id: "amiri", label: "أميري", stack: "Amiri, 'Noto Naskh Arabic', Arial, Tahoma, serif", google: "Amiri:wght@400;700" },
+        { id: "cairo", label: "كايرو", stack: "Cairo, Arial, Tahoma, sans-serif", google: "Cairo:wght@400;600;700" }
+    ];
+
+    var SIZE_MIN = 85;
+    var SIZE_MAX = 165;
+
+    function readSetting(key, fallback) {
+        try {
+            var value = localStorage.getItem(key);
+            return value === null ? fallback : value;
+        } catch (e) {
+            return fallback;
+        }
+    }
+
+    function saveSetting(key, value) {
+        try {
+            localStorage.setItem(key, value);
+        } catch (e) {}
+    }
+
+    function siteFontById(id) {
+        for (var i = 0; i < SITE_FONTS.length; i++) {
+            if (SITE_FONTS[i].id === id) return SITE_FONTS[i];
+        }
+        return SITE_FONTS[0];
+    }
+
+    function readSiteSize() {
+        var n = parseInt(readSetting("bio.size", "100"), 10);
+        if (isNaN(n) || n < SIZE_MIN || n > SIZE_MAX) n = 100;
+        return n;
+    }
+
+    function loadSiteFontFace(font) {
+        if (!font || !font.google) return;
+        if (document.querySelector('link[data-site-font="' + font.google + '"]')) return;
+
+        var link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "https://fonts.googleapis.com/css2?family=" + font.google + "&display=swap";
+        link.setAttribute("data-site-font", font.google);
+        document.head.appendChild(link);
+    }
+
+    function addReadingStyle() {
+        if (document.getElementById("site-reading-style")) return;
+
+        var style = document.createElement("style");
+        style.id = "site-reading-style";
+        var z = "calc(var(--site-zoom) * ";
+        var rules = [
+            ":root{--site-zoom:1}",
+            "main.wrap{font-family:inherit}"
+        ];
+
+        // حجم الخط بيتحسب على حجم النص الأصلي في كل عنصر، فالكلام بيلف تاني بدل ما يطلع بره الشاشة
+        var scaled = [
+            ["main.wrap p", "15.5px"],
+            ["main.wrap li", "15.5px"],
+            ["main.wrap .note", "15px"],
+            ["main.wrap .body-sec h2", "19px"],
+            ["main.wrap h3.sub-h", "15.5px"],
+            ["main.wrap .book-table th", "14.5px"],
+            ["main.wrap .book-table td", "14.5px"],
+            ["main.wrap figcaption", "13.5px"],
+            ["main.wrap .fig-credit", "11px"],
+            ["main.wrap .credits p", "12.5px"],
+            ["main.wrap .credits li", "12.5px"],
+            ["main.wrap .intro", "15.5px"],
+            ["main.wrap .meta-line", "14px"],
+            ["main.wrap .sum-list li", "15.5px"]
+        ];
+
+        for (var r = 0; r < scaled.length; r++) {
+            rules.push(scaled[r][0] + "{font-size:" + z + scaled[r][1] + ")}");
+        }
+
+        style.textContent = rules.join("");
+        document.head.appendChild(style);
+    }
+
+    function applySiteFont(id) {
+        var font = siteFontById(id);
+        loadSiteFontFace(font);
+
+        var main = document.querySelector("main");
+        if (main) main.style.fontFamily = font.stack;
+
+        var chips = document.querySelectorAll(".site-font");
+        for (var i = 0; i < chips.length; i++) {
+            chips[i].setAttribute(
+                "aria-pressed",
+                chips[i].getAttribute("data-font") === font.id ? "true" : "false"
+            );
+        }
+
+        return font.id;
+    }
+
+    function applySiteSize(percent) {
+        document.documentElement.style.setProperty("--site-zoom", String(percent / 100));
+
+        var labels = document.querySelectorAll(".site-size-val");
+        for (var i = 0; i < labels.length; i++) labels[i].textContent = percent + "%";
+
+        return percent;
+    }
+
+    window.SITE_FONTS = SITE_FONTS;
+    window.SITE_SIZE_MIN = SIZE_MIN;
+    window.SITE_SIZE_MAX = SIZE_MAX;
+
+    window.getSiteFont = function () {
+        return siteFontById(readSetting("bio.font", "default")).id;
+    };
+
+    window.getSiteSize = function () {
+        return readSiteSize();
+    };
+
+    window.setSiteFont = function (id) {
+        var applied = applySiteFont(id);
+        saveSetting("bio.font", applied);
+        return applied;
+    };
+
+    window.setSiteSize = function (percent) {
+        var n = parseInt(percent, 10);
+        if (isNaN(n)) n = 100;
+        if (n < SIZE_MIN) n = SIZE_MIN;
+        if (n > SIZE_MAX) n = SIZE_MAX;
+        applySiteSize(n);
+        saveSetting("bio.size", String(n));
+        return n;
+    };
+
+    function initReadingSettings() {
+        addReadingStyle();
+        applySiteFont(readSetting("bio.font", "default"));
+        applySiteSize(readSiteSize());
+    }
+
     // تجهيز الزر
     function setupThemeButton() {
         addThemeButtonStyle();
@@ -134,6 +286,13 @@
     function initializeTheme() {
         applyTheme(savedTheme);
         setupThemeButton();
+        initReadingSettings();
+
+        // أي تغيير في الإعدادات من تاب تاني يتطبق هنا
+        window.addEventListener("storage", function (e) {
+            if (e.key === "bio.font") applySiteFont(readSetting("bio.font", "default"));
+            if (e.key === "bio.size") applySiteSize(readSiteSize());
+        });
     }
 
 
