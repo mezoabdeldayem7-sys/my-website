@@ -5662,7 +5662,6 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
   "النص القرآني": "The Quranic text",
   "الرياح؛ لأنها تذرو التراب وغيره [والواو للقسم، والذاريات مقسم به]، مصدر منصوب، والعامل فيه اسم الفاعل [الذاريات]": "The winds; because they scatter the dust and other things [the waw is the waw of oath, and adh-dhariyat is that by which the oath is sworn], an accusative verbal noun, and the agent governing it is the active participle [adh-dhariyat]",
   "(١)": "(1)",
-  ", السحاب؛ لأنها تحمل المطر، أي: ثقلًا من الماء، وهو مفعول الحاملات، Astronomy": ", the clouds; because they carry the rain, that is: a burden of water, and it is the object of al-hamilat,",
   "(٢)": "(2)",
   ", جريًا ذا يسر؛ أي: ذا سهولة، الملائكة؛ لأنها:": ", running easily; that is: with ease; the angels; because they:",
   "تقسم الأمور من الأمطار والأرزاق وغيرهما.": "divide the affairs, of rains, provisions and other things.",
