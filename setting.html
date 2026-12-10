@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 
 <head>
+    <script src="i18n.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -228,6 +229,37 @@
             color: #777;
         }
 
+        .lang-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .lang-options .site-lang {
+            background: transparent;
+            border: 1px solid #444;
+            color: #ddd;
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 16px;
+        }
+
+        .lang-options .site-lang[aria-pressed="true"] {
+            background: gold;
+            border-color: gold;
+            color: #111;
+            font-weight: 700;
+        }
+
+        body.light-mode .lang-options .site-lang {
+            border-color: #ddd;
+            color: #111;
+        }
+
+        body.light-mode .lang-options .site-lang[aria-pressed="true"] {
+            border-color: gold;
+        }
+
     </style>
 </head>
 
@@ -248,6 +280,17 @@
             <button class="theme-button" onclick="toggleTheme()">
                 🌙
             </button>
+        </div>
+
+        <div class="setting">
+            <div>
+                <h3>🌐 اللغة</h3>
+                <p>بدّل لغة واجهة الموقع بين العربي والإنجليزي.</p>
+            </div>
+            <div class="lang-options">
+                <button type="button" class="site-lang" data-site-lang="ar" onclick="setSiteLang('ar')">عربي</button>
+                <button type="button" class="site-lang" data-site-lang="en" onclick="setSiteLang('en')">English</button>
+            </div>
         </div>
 
         <div class="setting col">
@@ -349,7 +392,9 @@
                     button.setAttribute("data-font", font.id);
                     button.setAttribute("aria-pressed", "false");
                     button.style.fontFamily = font.stack;
-                    button.textContent = font.label;
+                    button.textContent = window.SiteI18n && window.SiteI18n.lang() === "en" && font.en
+                        ? font.en
+                        : font.label;
                     button.addEventListener("click", function () {
                         if (window.setSiteFont) window.setSiteFont(font.id);
                         updateSample();
@@ -393,7 +438,9 @@
                 if (!favs.length) {
                     var empty = document.createElement("li");
                     empty.className = "fav-empty";
-                    empty.textContent = "لسه مفيش دروس في المفضلة. افتح أي درس ودوس على ⭐ أضف للمفضلة.";
+                    empty.textContent = window.SiteI18n
+                        ? window.SiteI18n.t("لسه مفيش دروس في المفضلة. افتح أي درس ودوس على ⭐ أضف للمفضلة.")
+                        : "لسه مفيش دروس في المفضلة. افتح أي درس ودوس على ⭐ أضف للمفضلة.";
                     list.appendChild(empty);
                     return;
                 }
@@ -409,7 +456,7 @@
                     var remove = document.createElement("button");
                     remove.type = "button";
                     remove.className = "remove";
-                    remove.setAttribute("aria-label", "شيل من المفضلة");
+                    remove.setAttribute("aria-label", window.SiteI18n ? window.SiteI18n.t("شيل من المفضلة") : "شيل من المفضلة");
                     remove.textContent = "✕";
                     remove.addEventListener("click", function () {
                         var kept = readFavs().filter(function (fav) {
@@ -442,6 +489,21 @@
                         updateSample();
                     }
                     if (e.key === "bio.font") updateSample();
+                });
+
+                // تغيير اللغة بيعيد بناء أسماء الخطوط والمفضلة بالإنجليزي
+                window.addEventListener("site:lang", function () {
+                    var grid = document.getElementById("font-options");
+                    if (grid) {
+                        grid.innerHTML = "";
+                        buildFonts();
+                        if (window.getSiteFont && window.setSiteFont) {
+                            window.setSiteFont(window.getSiteFont());
+                        }
+                    }
+                    showSize();
+                    updateSample();
+                    renderFavs();
                 });
             });
         })();

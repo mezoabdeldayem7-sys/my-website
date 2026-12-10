@@ -8,6 +8,10 @@
 
   var FAV_KEY = "bio.favs";
 
+  function t(ar) {
+    return window.SiteI18n ? window.SiteI18n.t(ar) : ar;
+  }
+
   function get(key, fallback) {
     try {
       var v = localStorage.getItem(key);
@@ -40,7 +44,9 @@
     var h1 = document.querySelector(".lesson-hero h1");
     if (!h1) return null;
     var href = (location.pathname.split("/").pop() || "index.html");
-    return { href: href, title: h1.textContent.replace(/\s+/g, " ").trim() };
+    // بنحفظ اسم الدرس بالعربي دايمًا، حتى لو الطالب قاعد بالإنجليزي
+    var title = (h1.getAttribute("data-ar") || h1.textContent).replace(/\s+/g, " ").trim();
+    return { href: href, title: title };
   }
 
   function isFav(href) {
@@ -100,7 +106,7 @@
     }
     var on = isFav(lesson.href);
     star.setAttribute("aria-pressed", on ? "true" : "false");
-    star.textContent = on ? "⭐ في المفضلة" : "⭐ أضف للمفضلة";
+    star.textContent = t(on ? "⭐ في المفضلة" : "⭐ أضف للمفضلة");
   }
 
   function buildActions() {
@@ -116,7 +122,7 @@
       star.type = "button";
       star.className = "lt-star";
       star.setAttribute("aria-pressed", "false");
-      star.textContent = "⭐ أضف للمفضلة";
+      star.textContent = t("⭐ أضف للمفضلة");
       star.addEventListener("click", function () {
         var now = currentLesson();
         if (now) toggleFav(now);
@@ -127,7 +133,7 @@
     var print = document.createElement("button");
     print.type = "button";
     print.className = "lt-print";
-    print.textContent = "🖨️ طباعة / حفظ PDF";
+    print.textContent = t("🖨️ طباعة / حفظ PDF");
     print.addEventListener("click", function () {
       window.print();
     });
@@ -143,6 +149,12 @@
 
     window.addEventListener("storage", function (e) {
       if (e.key === FAV_KEY) renderStar();
+    });
+
+    window.addEventListener("site:lang", function () {
+      renderStar();
+      var print = document.querySelector(".lt-print");
+      if (print) print.textContent = t("🖨️ طباعة / حفظ PDF");
     });
   }
 
