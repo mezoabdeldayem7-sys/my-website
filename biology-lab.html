@@ -1422,7 +1422,7 @@ $$(".quiz").forEach(function(quiz){
     });
     var total=qs.length;
     var pct=Math.round(score/total*100);
-    result.innerHTML="<strong>نتيجتك: "+score+" من "+total+" ("+pct+"%)</strong>"+
+    result.innerHTML=siteT("<strong>نتيجتك: ")+score+siteT(" من ")+total+" ("+pct+"%)</strong>"+
       "<div class='line'>"+(answered<total?"فيه أسئلة لسه مش متجابة. ":"")+
       (score===total?"ممتاز، الفصل ده متثبت عندك 👏":"راجع الجزء اللي غلطت فيه فوق، وبعدين اضغط «إعادة الاختبار».")+"</div>";
     result.classList.add("on");
@@ -1478,7 +1478,7 @@ window.addEventListener("resize",function(){
     /* شريط A */
     c.fillStyle=isLight()?"#e3e9f2":"#16233a";
     c.fillRect(ax1,cy-h*0.22,aBand,h*0.44);
-    txt(c,"شريط A",(ax1+ax2)/2,cy-h*0.22-14,11,dimInk(),"center","bold");
+    txt(c,siteT("شريط A"),(ax1+ax2)/2,cy-h*0.22-14,11,dimInk(),"center","bold");
 
     /* منطقة H */
     var hGap=Math.max(0,L-1.8);
@@ -1486,7 +1486,7 @@ window.addEventListener("resize",function(){
     if(hPx>4){
       c.fillStyle="rgba(120,170,255,.13)";
       c.fillRect((w-hPx)/2,cy-h*0.20,hPx,h*0.40);
-      txt(c,"منطقة H",w/2,cy+h*0.24,11,"#7fa8e8","center");
+      txt(c,siteT("منطقة H"),w/2,cy+h*0.24,11,"#7fa8e8","center");
     }
 
     /* خطوط Z */
@@ -1494,8 +1494,8 @@ window.addEventListener("resize",function(){
     c.lineWidth=5;
     c.beginPath(); c.moveTo(x1,cy-h*0.24); c.lineTo(x1,cy+h*0.24); c.stroke();
     c.beginPath(); c.moveTo(x2,cy-h*0.24); c.lineTo(x2,cy+h*0.24); c.stroke();
-    txt(c,"خط Z",x1,cy-h*0.24-12,11,ink(),"center","bold");
-    txt(c,"خط Z",x2,cy-h*0.24-12,11,ink(),"center","bold");
+    txt(c,siteT("خط Z"),x1,cy-h*0.24-12,11,ink(),"center","bold");
+    txt(c,siteT("خط Z"),x2,cy-h*0.24-12,11,ink(),"center","bold");
 
     /* شريط I (المناطق الفاتحة على الجانبين) */
     var iWidth=x1<ax1?ax1-x1:0;
@@ -1503,8 +1503,8 @@ window.addEventListener("resize",function(){
       c.fillStyle="rgba(127,216,200,.10)";
       c.fillRect(x1,cy-h*0.18,iWidth,h*0.36);
       c.fillRect(ax2,cy-h*0.18,x2-ax2,h*0.36);
-      txt(c,"شريط I",(x1+ax1)/2,cy+h*0.24,11,"#6fd3c0","center");
-      txt(c,"شريط I",(ax2+x2)/2,cy+h*0.24,11,"#6fd3c0","center");
+      txt(c,siteT("شريط I"),(x1+ax1)/2,cy+h*0.24,11,"#6fd3c0","center");
+      txt(c,siteT("شريط I"),(ax2+x2)/2,cy+h*0.24,11,"#6fd3c0","center");
     }
 
     /* خيوط الميوسين: حُزم سميكة برؤوس */
@@ -1553,7 +1553,7 @@ window.addEventListener("resize",function(){
       arrowHead(c,x1+16+34,ay,0,7,"#8fd9c8");
       line(c,x2-16,ay,x2-16-34,ay,"#8fd9c8",2,[6,4]);
       arrowHead(c,x2-16-34,ay,Math.PI,7,"#8fd9c8");
-      txt(c,"اتجاه زحف الأكتين",w/2,ay-14,11,"#8fd9c8","center");
+      txt(c,siteT("اتجاه زحف الأكتين"),w/2,ay-14,11,"#8fd9c8","center");
     }
 
     /* المسطرة */
@@ -1561,7 +1561,7 @@ window.addEventListener("resize",function(){
     line(c,w/2-W0/2,rulerY,w/2+W0/2,rulerY,gridInk(),1.5);
     line(c,w/2-W0/2,rulerY-5,w/2-W0/2,rulerY+5,gridInk(),1.5);
     line(c,w/2+W0/2,rulerY-5,w/2+W0/2,rulerY+5,gridInk(),1.5);
-    txt(c,"طول الساركومير = "+L.toFixed(2)+" µm",w/2,rulerY+16,12,ink(),"center","bold");
+    txt(c,siteT("طول الساركومير = ")+L.toFixed(2)+" µm",w/2,rulerY+16,12,ink(),"center","bold");
 
     /* القراءات */
     var iPx=Math.max(0,L-1.6);
@@ -1682,7 +1682,7 @@ window.addEventListener("resize",function(){
     c.fillStyle=isLight()?"rgba(255,255,255,.92)":"rgba(11,18,29,.88)";
     roundRect(c,bx-8,hy-13,tw+16,26,7); c.fill();
     c.strokeStyle="#c49b5366"; c.lineWidth=1; c.stroke();
-    txt(c,label,lx,hy,13,"#eac46e",align,"bold");
+    txt(c,siteT(label),lx,hy,13,"#eac46e",align,"bold");
     line(c,hx,hy,lx,hy,"#c49b53",1,[3,3]);
   }
   function showBone(k){
@@ -1752,13 +1752,13 @@ window.addEventListener("resize",function(){
     c.fillStyle=isLight()?"rgba(90,150,210,.35)":"rgba(90,160,230,.30)";
     roundRect(c,cxx-vw/2,cyy-vh/2+4,vw,vh,10); c.fill();
     c.strokeStyle=isLight()?"#3f6f9c":"#5f9fd8"; c.lineWidth=1.6; c.stroke();
-    txt(c,"الفجوة العصارية",cxx,cyy+4,11,isLight()?"#2f5f8a":"#9fd0f5","center","bold");
+    txt(c,siteT("الفجوة العصارية"),cxx,cyy+4,11,isLight()?"#2f5f8a":"#9fd0f5","center","bold");
 
     /* النواة */
     c.beginPath(); c.arc(x0+cw*0.24,y0+ch*0.72,Math.min(mw,mh)*0.10,0,Math.PI*2);
     c.fillStyle=isLight()?"#c9b6e6":"#6b4f9c"; c.fill();
     c.strokeStyle=isLight()?"#8a76b8":"#a48fd6"; c.lineWidth=1.6; c.stroke();
-    txt(c,"النواة",x0+cw*0.24,y0+ch*0.72,9,"#fff","center","bold");
+    txt(c,siteT("النواة"),x0+cw*0.24,y0+ch*0.72,9,"#fff","center","bold");
 
     /* البلاستيدات */
     for(var i=0;i<4;i++){
@@ -1794,7 +1794,7 @@ window.addEventListener("resize",function(){
           c.beginPath(); c.arc(cx2,cy2,10,0,Math.PI*2);
           c.fillStyle=isLight()?"#c9b6e6":"#6b4f9c"; c.fill();
         }
-        txt(c,label,cx2,cy2+s/2+14,10.5,dimInk(),"center","bold");
+        txt(c,siteT(label),cx2,cy2+s/2+14,10.5,dimInk(),"center","bold");
       }
       smallCell(sx,sy1,"كولنشيما (حية ومرنة)",true,false);
       smallCell(sx,sy2,"سكلرنشيما (ميتة وصلبة)",false,true);
@@ -2010,11 +2010,11 @@ function gridInk(){return isLight()?"#d3dce8":"#26354a";}
         c.fillStyle=isLight()?"rgba(255,255,255,.94)":"rgba(11,18,29,.9)";
         roundRect(c,bx,gy-14,tw+16,28,7); c.fill();
         c.strokeStyle="#c49b53"; c.lineWidth=1; c.stroke();
-        txt(c,g.name,lx,gy,13,"#eac46e",align,"bold");
+        txt(c,siteT(g.name),lx,gy,13,"#eac46e",align,"bold");
         line(c,gx,gy,lx,gy,"#c49b53",1,[3,3]);
       }
     });
-    txt(c,"اضغط على الغدة أو اختارها من القائمة",w/2,h-16,11.5,dimInk(),"center");
+    txt(c,siteT("اضغط على الغدة أو اختارها من القائمة"),w/2,h-16,11.5,dimInk(),"center");
   }
   var GLARDS=GLANDS;
 
@@ -2046,9 +2046,9 @@ function gridInk(){return isLight()?"#d3dce8":"#26354a";}
     if(secRange) set("secretionOut",state);
     var note=document.getElementById("secretionNote");
     if(note){
-      if(v<35) note.innerHTML="<b>حالة نقص:</b> "+(g.rows[0][3]||"—")+". لو النقص في هرمون منشط من النخامية، الغدة اللي تحتها هي اللي بتتأثر.";
-      else if(v>65) note.innerHTML="<b>حالة زيادة:</b> "+(g.rows[0][4]||"—")+". الزيادة بتقلل إفراز الهرمون المنشط من النخامية بالتغذية الراجعة السالبة.";
-      else note.innerHTML="<b>إفراز طبيعي:</b> "+g.note;
+      if(v<35) note.innerHTML=siteT("<b>حالة نقص:</b> ")+siteT(g.rows[0][3]||"—")+siteT(". لو النقص في هرمون منشط من النخامية، الغدة اللي تحتها هي اللي بتتأثر.");
+      else if(v>65) note.innerHTML=siteT("<b>حالة زيادة:</b> ")+siteT(g.rows[0][4]||"—")+siteT(". الزيادة بتقلل إفراز الهرمون المنشط من النخامية بالتغذية الراجعة السالبة.");
+      else note.innerHTML=siteT("<b>إفراز طبيعي:</b> ")+g.note;
     }
   }
   if(secRange) secRange.addEventListener("input",updateSecretion);
@@ -2149,8 +2149,8 @@ function gridInk(){return isLight()?"#d3dce8":"#26354a";}
     c.fillRect(X(1),m.t,X(5)-X(1),ph);
     c.fillStyle=isLight()?"rgba(127,216,200,.08)":"rgba(127,216,200,.05)";
     c.fillRect(X(15),m.t,X(28)-X(15),ph);
-    txt(c,"حيض",X(3),m.t+12,10.5,"#e88aa8","center","bold");
-    txt(c,"مرحلة الجسم الأصفر",X(21.5),m.t+12,10.5,"#7fd8c8","center","bold");
+    txt(c,siteT("حيض"),X(3),m.t+12,10.5,"#e88aa8","center","bold");
+    txt(c,siteT("مرحلة الجسم الأصفر"),X(21.5),m.t+12,10.5,"#7fd8c8","center","bold");
 
     /* المحاور */
     line(c,m.l,m.t,m.l,m.t+ph,gridInk(),1.4);
@@ -2162,11 +2162,11 @@ function gridInk(){return isLight()?"#d3dce8":"#26354a";}
     for(var d=1;d<=28;d+=3){
       txt(c,String(d),X(d),m.t+ph+14,10,dimInk(),"center");
     }
-    txt(c,"اليوم",m.l+pw/2,m.t+ph+28,10.5,dimInk(),"center");
+    txt(c,siteT("اليوم"),m.l+pw/2,m.t+ph+28,10.5,dimInk(),"center");
 
     /* خط الإباضة */
     line(c,X(14),m.t,X(14),m.t+ph,"#eac46e",1.6,[5,4]);
-    txt(c,"الإباضة (14)",X(14),m.t-12,11,"#eac46e","center","bold");
+    txt(c,siteT("الإباضة (14)"),X(14),m.t-12,11,"#eac46e","center","bold");
 
     /* المنحنيات */
     Object.keys(S).forEach(function(k){
@@ -2194,17 +2194,17 @@ function gridInk(){return isLight()?"#d3dce8":"#26354a";}
     Object.keys(S).forEach(function(k){
       c.beginPath(); c.arc(lx,ly,4,0,Math.PI*2); c.fillStyle=COLORS[k]; c.fill();
       c.font="11px "+FONT; c.fillStyle=dimInk(); c.textAlign="left"; c.textBaseline="middle";
-      c.fillText(NAMES[k],lx+8,ly);
-      lx+=c.measureText(NAMES[k]).width+28;
+      c.fillText(siteT(NAMES[k]),lx+8,ly);
+      lx+=c.measureText(siteT(NAMES[k])).width+28;
     });
   }
 
   function updateCycle(){
     var set=function(id,v){var el=document.getElementById(id); if(el) el.textContent=v;};
-    set("cFsh",Math.round(S.fsh[day-1])+" وحدة نسبية");
-    set("cLh",Math.round(S.lh[day-1])+" وحدة نسبية");
-    set("cEst",Math.round(S.est[day-1])+" وحدة نسبية");
-    set("cProg",Math.round(S.prog[day-1])+" وحدة نسبية");
+    set("cFsh",Math.round(S.fsh[day-1])+siteT(" وحدة نسبية"));
+    set("cLh",Math.round(S.lh[day-1])+siteT(" وحدة نسبية"));
+    set("cEst",Math.round(S.est[day-1])+siteT(" وحدة نسبية"));
+    set("cProg",Math.round(S.prog[day-1])+siteT(" وحدة نسبية"));
     var e=events(day);
     set("ovaryEvent",e.ov); set("uterusEvent",e.ut);
     var out=document.getElementById("cycleDayOut");
@@ -2284,7 +2284,7 @@ function gridInk(){return isLight()?"#d3dce8":"#26354a";}
     /* بطانة الرحم */
     c.fillStyle=isLight()?"rgba(232,138,168,.28)":"rgba(232,138,168,.20)";
     roundRect(c,ux-uw/2+7,uy-uh/2+7,uw-14,uh-14,20); c.fill();
-    txt(c,"الرحم",ux,uy+uh/2-16,11,dimInk(),"center","bold");
+    txt(c,siteT("الرحم"),ux,uy+uh/2-16,11,dimInk(),"center","bold");
 
     var eggX, eggY, cells=1;
     if(ei===0){ eggX=w*0.30; eggY=h*0.30; }
@@ -2297,14 +2297,14 @@ function gridInk(){return isLight()?"#d3dce8":"#26354a";}
       c.beginPath(); c.arc(eggX,eggY,22,0,Math.PI*2);
       c.fillStyle=isLight()?"#f6e2c9":"#3a2f22"; c.fill();
       c.strokeStyle="#eac46e"; c.lineWidth=2.5; c.stroke();
-      txt(c,"البويضة",eggX,eggY+36,10.5,dimInk(),"center","bold");
+      txt(c,siteT("البويضة"),eggX,eggY+36,10.5,dimInk(),"center","bold");
       for(var s=0;s<5;s++){
         var ang=Math.PI*(0.15+s*0.18);
         var sx=eggX+Math.cos(ang)*52, sy=eggY+Math.sin(ang)*40;
         line(c,sx,sy,eggX+Math.cos(ang)*24,eggY+Math.sin(ang)*20,"#7fb2ff",2);
         c.beginPath(); c.arc(sx,sy,4,0,Math.PI*2); c.fillStyle="#7fb2ff"; c.fill();
       }
-      txt(c,"حيوانات منوية",eggX+50,eggY-52,10.5,"#7fb2ff","center","bold");
+      txt(c,siteT("حيوانات منوية"),eggX+50,eggY-52,10.5,"#7fb2ff","center","bold");
       line(c,eggX-30,eggY,eggX+30,eggY,"#eac46e",1.4,[4,3]);
     } else if(ei<=2){
       var n=ei===1?8:20, R=ei===1?20:30;
@@ -2326,20 +2326,20 @@ function gridInk(){return isLight()?"#d3dce8":"#26354a";}
       }
       c.beginPath(); c.arc(eggX+7,eggY-6,10,0,Math.PI*2);
       c.fillStyle=isLight()?"#e8b45c":"#eac46e"; c.fill();
-      txt(c,"الكتلة الداخلية",eggX+7,eggY+22,9.5,"#eac46e","center","bold");
-      txt(c,"الكيس الأريمة",eggX,eggY-50,10.5,dimInk(),"center","bold");
+      txt(c,siteT("الكتلة الداخلية"),eggX+7,eggY+22,9.5,"#eac46e","center","bold");
+      txt(c,siteT("الكيس الأريمة"),eggX,eggY-50,10.5,dimInk(),"center","bold");
     } else {
       c.beginPath(); c.arc(eggX,eggY,26,0,Math.PI*2);
       c.fillStyle=isLight()?"rgba(127,216,200,.35)":"rgba(127,216,200,.22)"; c.fill();
       c.strokeStyle="#7fd8c8"; c.lineWidth=2.6; c.stroke();
-      txt(c,"منغمس في البطانة",eggX,eggY+42,10.5,"#7fd8c8","center","bold");
+      txt(c,siteT("منغمس في البطانة"),eggX,eggY+42,10.5,"#7fd8c8","center","bold");
       line(c,eggX,eggY+26,eggX,eggY+34,"#7fd8c8",2);
     }
 
     var set=function(id,v){var el=document.getElementById(id); if(el) el.textContent=v;};
     set("embryoName",st.name); set("embryoText",st.text); set("embryoNote",st.note);
     set("embryoCells",st.cells); set("embryoPlace",st.place); set("embryoTime",st.time);
-    set("embryoTag","المرحلة "+(ei+1)+" من "+EMB.length);
+    set("embryoTag",siteT("المرحلة ")+(ei+1)+siteT(" من ")+EMB.length);
   }
   var ePrev=document.getElementById("embryoPrev"), eNext=document.getElementById("embryoNext");
   if(ePrev) ePrev.addEventListener("click",function(){ ei=(ei+EMB.length-1)%EMB.length; drawEmbryo(); });
@@ -2388,7 +2388,7 @@ function gridInk(){return isLight()?"#d3dce8":"#26354a";}
     c.beginPath(); c.arc(x+r*0.16,y+r*0.1,r*0.34,0,Math.PI*2);
     c.fillStyle=isLight()?"rgba(90,120,160,.20)":"rgba(120,170,220,.22)"; c.fill();
     c.strokeStyle=stroke; c.globalAlpha=.5; c.lineWidth=1; c.stroke(); c.globalAlpha=1;
-    if(label) txt(c,label,x,y+r+13,fs||10,dimInk(),"center","bold");
+    if(label) txt(c,siteT(label),x,y+r+13,fs||10,dimInk(),"center","bold");
   }
   function microbe(c,x,y,r){
     var g=c.createRadialGradient(x-r*0.35,y-r*0.45,r*0.15,x,y,r*1.15);
@@ -2454,9 +2454,9 @@ function gridInk(){return isLight()?"#d3dce8":"#26354a";}
     if(si===0){
       c.fillStyle=isLight()?"#e3ebf3":"#16233a";
       c.fillRect(10,10,w-20,26);
-      txt(c,"الحواجز: الجلد والأغشية المخاطية",cx,23,10.5,dimInk(),"center","bold");
+      txt(c,siteT("الحواجز: الجلد والأغشية المخاطية"),cx,23,10.5,dimInk(),"center","bold");
       microbe(c,cx,cy,18);
-      txt(c,"ميكروب",cx,cy+40,11,"#ff7373","center","bold");
+      txt(c,siteT("ميكروب"),cx,cy+40,11,"#ff7373","center","bold");
       line(c,cx,10+30,cx,cy-22,"#ff7373",2,[5,4]);
       arrowHead(c,cx,cy-22,Math.PI/2,7,"#ff7373");
     }
@@ -2467,7 +2467,7 @@ function gridInk(){return isLight()?"#d3dce8":"#26354a";}
       c.fillStyle=isLight()?"#dfe9f5":"#1c3049"; c.fill();
       c.strokeStyle="#7fb2ff"; c.lineWidth=2.4; c.stroke();
       microbe(c,cx-40,cy,13);
-      txt(c,"الخلية البلعمية",cx-40,cy+62,11,"#7fb2ff","center","bold");
+      txt(c,siteT("الخلية البلعمية"),cx-40,cy+62,11,"#7fb2ff","center","bold");
       /* عرض الأنتيجين */
       for(var i=0;i<4;i++){
         var a=-0.9+i*0.45;
@@ -2475,7 +2475,7 @@ function gridInk(){return isLight()?"#d3dce8":"#26354a";}
         c.beginPath(); c.arc(px,py,5,0,Math.PI*2);
         c.fillStyle="#eac46e"; c.fill();
       }
-      txt(c,"أنتيجين معروض على السطح",cx+90,cy-20,10.5,"#eac46e","center","bold");
+      txt(c,siteT("أنتيجين معروض على السطح"),cx+90,cy-20,10.5,"#eac46e","center","bold");
       line(c,cx+30,cy-14,cx+40,cy-18,"#eac46e",1.4,[3,3]);
     }
     if(si===2){
@@ -2485,7 +2485,7 @@ function gridInk(){return isLight()?"#d3dce8":"#26354a";}
         c.beginPath(); c.arc(cx-30+j*10,cy-14+j*12,5,0,Math.PI*2);
         c.fillStyle="#eac46e"; c.fill();
       }
-      txt(c,"تعرف وتنشيط",cx-20,cy-58,11,"#eac46e","center","bold");
+      txt(c,siteT("تعرف وتنشيط"),cx-20,cy-58,11,"#eac46e","center","bold");
       line(c,cx-56,cy,cx+2,cy,"#7fd8c8",2,[5,4]);
       arrowHead(c,cx+2,cy,0,7,"#7fd8c8");
     }
@@ -2498,7 +2498,7 @@ function gridInk(){return isLight()?"#d3dce8":"#26354a";}
       line(c,cx+8,cy+22,cx+70,cy-4,"#eac46e",2,[5,4]);
       arrowHead(c,cx+70,cy-4,-0.4,7,"#eac46e");
       for(var k=0;k<5;k++){ antibody(c,cx+95+(k%2)*16-8,cy+50+Math.floor(k/2)*18,14,"#eac46e"); }
-      txt(c,"إفراز الأجسام المضادة",cx+95,cy+96,10.5,"#eac46e","center","bold");
+      txt(c,siteT("إفراز الأجسام المضادة"),cx+95,cy+96,10.5,"#eac46e","center","bold");
     }
     if(si===4){
       for(var m=0;m<3;m++){ microbe(c,cx-100+m*90,cy-10,16); }
@@ -2507,13 +2507,13 @@ function gridInk(){return isLight()?"#d3dce8":"#26354a";}
         antibody(c,ax,ay,20,"#eac46e");
         line(c,ax,ay-20,cx-100+(n%3)*90,cy+4,"#eac46e",1.4,[3,3]);
       }
-      txt(c,"الأجسام المضادة بترتبط بالأنتيجين وتعادله",cx,cy+112,11,"#eac46e","center","bold");
+      txt(c,siteT("الأجسام المضادة بترتبط بالأنتيجين وتعادله"),cx,cy+112,11,"#eac46e","center","bold");
     }
     if(si===5){
       cell(c,cx-80,cy,34,isLight()?"#e6f4ec":"#12302a","#7fd8c8","ذاكرة T");
       cell(c,cx+30,cy,34,isLight()?"#f4ecd8":"#2a2312","#eac46e","ذاكرة B");
-      txt(c,"استجابة ثانوية أسرع وأقوى",cx,cy+70,11.5,isLight()?"#176b50":"#54f0ae","center","bold");
-      txt(c,"لو نفس الميكروب دخل تاني، الخلايا دي بتشتغل في ساعات مش أيام",cx,cy+92,10.5,dimInk(),"center");
+      txt(c,siteT("استجابة ثانوية أسرع وأقوى"),cx,cy+70,11.5,isLight()?"#176b50":"#54f0ae","center","bold");
+      txt(c,siteT("لو نفس الميكروب دخل تاني، الخلايا دي بتشتغل في ساعات مش أيام"),cx,cy+92,10.5,dimInk(),"center");
     }
 
     c.restore();
@@ -2522,7 +2522,7 @@ function gridInk(){return isLight()?"#d3dce8":"#26354a";}
     set("immuneName",st.name); set("immuneText",st.text); set("immuneKind",st.kind);
     set("immuneCells",st.cells); set("immuneAgent",st.agent); set("immuneMemory",st.memory);
     set("immuneStepNum",(si+1)+" / "+STEPS.length);
-    set("immuneTag","الخطوة "+(si+1)+" من "+STEPS.length);
+    set("immuneTag",siteT("الخطوة ")+(si+1)+siteT(" من ")+STEPS.length);
   }
   var ip=document.getElementById("immunePrev"), inx=document.getElementById("immuneNext"), ir=document.getElementById("immuneReset");
   if(ip) ip.addEventListener("click",function(){si=(si+STEPS.length-1)%STEPS.length; drawImmune();});
@@ -2676,8 +2676,8 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
       c.beginPath(); c.moveTo(xB,y); c.lineTo(xB+dirB*len,y); c.stroke();
       /* الحروف */
       c.globalAlpha=alpha;
-      txt(c,b1,xA+dirA*(len*0.55),y+0.5,10,"#08111c","center","bold");
-      txt(c,b2,xB+dirB*(len*0.55),y+0.5,10,"#08111c","center","bold");
+      txt(c,siteT(b1),xA+dirA*(len*0.55),y+0.5,10,"#08111c","center","bold");
+      txt(c,siteT(b2),xB+dirB*(len*0.55),y+0.5,10,"#08111c","center","bold");
       /* الروابط الهيدروجينية */
       if(showBonds){
         var x1=xA+dirA*len, x2=xB+dirB*len;
@@ -2697,14 +2697,14 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
      [(light?"#c49b43":"#eac46e"),"شريط السكر والفوسفات 2"]].forEach(function(it){
       c.beginPath(); c.roundRect? c.roundRect(lx,ly-4,16,8,4) : c.rect(lx,ly-4,16,8);
       c.fillStyle=it[0]; c.fill();
-      txt(c,it[1],lx+24,ly,11,dimInk(),"left");
+      txt(c,siteT(it[1]),lx+24,ly,11,dimInk(),"left");
       ly+=19;
     });
     c.beginPath(); c.arc(lx+8,ly,5,0,Math.PI*2); c.fillStyle=BASE_COLOR.A; c.fill();
-    txt(c,"A–T رابطتان هيدروجينيتان",lx+24,ly,11,dimInk(),"left");
+    txt(c,siteT("A–T رابطتان هيدروجينيتان"),lx+24,ly,11,dimInk(),"left");
     ly+=19;
     c.beginPath(); c.arc(lx+8,ly,5,0,Math.PI*2); c.fillStyle=BASE_COLOR.G; c.fill();
-    txt(c,"G–C ثلاث روابط هيدروجينية",lx+24,ly,11,dimInk(),"left");
+    txt(c,siteT("G–C ثلاث روابط هيدروجينية"),lx+24,ly,11,dimInk(),"left");
   }
   function loop(){
     if(!spin) return;
@@ -2757,8 +2757,8 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
       c.beginPath();
       c.moveTo(cx-30,top-16); c.lineTo(cx+30,top-16); c.lineTo(cx+18,top+18); c.lineTo(cx-18,top+18);
       c.closePath(); c.fillStyle=isLight()?"#c9a45c":"#b58a43"; c.fill();
-      txt(c,"الهيليكيز",cx,top+1,11,"#120d05","center","bold");
-      txt(c,"اللولب مغلق والروابط سليمة",cx,bot+22,11.5,dimInk(),"center");
+      txt(c,siteT("الهيليكيز"),cx,top+1,11,"#120d05","center","bold");
+      txt(c,siteT("اللولب مغلق والروابط سليمة"),cx,bot+22,11.5,dimInk(),"center");
     } else if(ri===1){
       /* شوكة التضاعف */
       var forkY=top+70, fg=Math.min(w*0.12,95);
@@ -2766,8 +2766,8 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
       c.beginPath(); c.moveTo(cx-fg,top); c.lineTo(cx-fg,forkY); c.lineTo(cx-14,bot); c.stroke();
       c.beginPath(); c.moveTo(cx+fg,top); c.lineTo(cx+fg,forkY); c.lineTo(cx+14,bot); c.stroke();
       for(var y2=top+10;y2<forkY;y2+=14){ line(c,cx-fg,y2,cx+fg,y2,isLight()?"#b9c7d8":"#5b6b80",1.6); }
-      txt(c,"شوكة التضاعف",cx,forkY-16,11.5,"#eac46e","center","bold");
-      txt(c,"كل شريط بقى قالب مستقل",cx,bot+22,11.5,dimInk(),"center");
+      txt(c,siteT("شوكة التضاعف"),cx,forkY-16,11.5,"#eac46e","center","bold");
+      txt(c,siteT("كل شريط بقى قالب مستقل"),cx,bot+22,11.5,dimInk(),"center");
     } else if(ri===2){
       var forkY2=top+40;
       drawStrand(c,cx-46,top,bot,oldC);
@@ -2785,7 +2785,7 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
         c.strokeStyle="#7fb2ff"; c.lineWidth=2; c.stroke();
         txt(c,"Pol",px,forkY2+80,9,"#fff","center","bold");
       });
-      txt(c,"الأصفر قديم · الأخضر جديد",cx,bot+22,11.5,dimInk(),"center");
+      txt(c,siteT("الأصفر قديم · الأخضر جديد"),cx,bot+22,11.5,dimInk(),"center");
     } else {
       var mid=w/2, gap=Math.min(w*0.17,130);
       [mid-gap,mid+gap].forEach(function(gx){
@@ -2796,9 +2796,9 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
         }
         c.beginPath(); c.arc(gx,bot+4,6,0,Math.PI*2); c.fillStyle=oldC; c.fill();
       });
-      txt(c,"جزيء 1",mid-gap,bot+22,11,oldC,"center","bold");
-      txt(c,"جزيء 2",mid+gap,bot+22,11,oldC,"center","bold");
-      txt(c,"كل جزيء: شريط قديم + شريط جديد",mid,bot+42,11.5,isLight()?"#176b50":"#54f0ae","center","bold");
+      txt(c,siteT("جزيء 1"),mid-gap,bot+22,11,oldC,"center","bold");
+      txt(c,siteT("جزيء 2"),mid+gap,bot+22,11,oldC,"center","bold");
+      txt(c,siteT("كل جزيء: شريط قديم + شريط جديد"),mid,bot+42,11.5,isLight()?"#176b50":"#54f0ae","center","bold");
     }
 
     var st=REPL[ri];
@@ -2850,7 +2850,7 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
       roundRect(c,x+1,yDNA-bw*0.62,bw-2,bw*1.24,4); c.fill();
       c.strokeStyle=changed?"#ff7373":(isLight()?"#cbd5e2":"#2c3d52");
       c.lineWidth=changed?1.8:1; c.stroke();
-      txt(c,curSeq[i],x+bw/2,yDNA,Math.min(13,bw*0.62),BASE_COLOR[curSeq[i]]||ink(),"center","bold");
+      txt(c,siteT(curSeq[i]),x+bw/2,yDNA,Math.min(13,bw*0.62),BASE_COLOR[curSeq[i]]||ink(),"center","bold");
     }
     /* mRNA */
     var rna=dnaToRna(curSeq);
@@ -2861,7 +2861,7 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
       c.fillStyle=ch2?(isLight()?"#e6f4ec":"#12302a"):(isLight()?"#f2f7fb":"#101a29");
       roundRect(c,xr+1,yRNA-bw*0.55,bw-2,bw*1.1,4); c.fill();
       c.strokeStyle=ch2?"#54f0ae":(isLight()?"#cbd5e2":"#2c3d52"); c.lineWidth=ch2?1.8:1; c.stroke();
-      txt(c,rna[j],xr+bw/2,yRNA,Math.min(12,bw*0.58),BASE_COLOR[rna[j]]||ink(),"center","bold");
+      txt(c,siteT(rna[j]),xr+bw/2,yRNA,Math.min(12,bw*0.58),BASE_COLOR[rna[j]]||ink(),"center","bold");
     }
     /* الكودونات */
     var tr=translate(curSeq);
@@ -2874,20 +2874,20 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
       roundRect(c,xc+1,yCod-bw*0.55,3*bw-2,bw*1.1,5); c.stroke();
       var cd=tr[k];
       if(cd){
-        txt(c,cd.codon,xc+1.5*bw,yCod,Math.min(11,bw*0.55),sel?"#eac46e":dimInk(),"center","bold");
+        txt(c,siteT(cd.codon),xc+1.5*bw,yCod,Math.min(11,bw*0.55),sel?"#eac46e":dimInk(),"center","bold");
         txt(c,cd.aa==="*"?"توقف":cd.aa,xc+1.5*bw,yAA,Math.min(11,bw*0.55),cd.stop?"#ff7373":ink(),"center","bold");
       }
     }
-    txt(c,"الكودونات",x0-10,yCod,11.5,dimInk(),"right","bold");
-    txt(c,"الحمض",x0-10,yAA,11.5,dimInk(),"right","bold");
+    txt(c,siteT("الكودونات"),x0-10,yCod,11.5,dimInk(),"right","bold");
+    txt(c,siteT("الحمض"),x0-10,yAA,11.5,dimInk(),"right","bold");
 
     var res=classify(ORIG,curSeq);
     var origAA=translate(ORIG)[grp]||{name:"—"};
     var newAA=tr[grp]||{name:"—"};
     setText("mutKind",mutType==="sub"?"استبدال":(mutType==="del"?"حذف":"إضافة"));
-    setText("mutCodon",(tr[grp]?tr[grp].codon:"—")+"  (كان "+(translate(ORIG)[grp]?translate(ORIG)[grp].codon:"—")+")");
-    setText("mutAA",(newAA.name||"—")+"  ←  "+(origAA.name||"—"));
-    setText("mutEffect",res.kind+" · "+res.effect);
+    setText("mutCodon",(tr[grp]?tr[grp].codon:"—")+siteT("  (كان ")+(translate(ORIG)[grp]?translate(ORIG)[grp].codon:"—")+")");
+    setText("mutAA",siteT(newAA.name||"—")+"  ←  "+siteT(origAA.name||"—"));
+    setText("mutEffect",siteT(res.kind)+" · "+siteT(res.effect));
   }
   var mp=document.getElementById("mutPos"), mt=document.getElementById("mutType"), mb=document.getElementById("mutBase");
   function refreshMut(){
@@ -2954,13 +2954,13 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
       c.fillStyle=light?"#ffffff":"#101c2e";
       roundRect(c,x+3,yDNA-8,bw-6,16,5); c.fill();
       c.strokeStyle=light?"#cfd9e6":"#2c3d52"; c.lineWidth=1; c.stroke();
-      txt(c,s[i],x+bw/2,yDNA+0.5,Math.min(12,bw*0.6),BASE_COLOR[s[i]]||ink(),"center","bold");
+      txt(c,siteT(s[i]),x+bw/2,yDNA+0.5,Math.min(12,bw*0.6),BASE_COLOR[s[i]]||ink(),"center","bold");
     }
     /* سهم النسخ */
     var ax=w/2, ay1=dBot+8, ay2=yRNA-bw*0.9;
     line(c,ax,ay1,ax,ay2,"#7fd8c8",2,[5,4]);
     arrowHead(c,ay2>ay1?ax:ax,ay2,Math.PI/2,8,"#7fd8c8");
-    txt(c,"نسخ",ax+30,(ay1+ay2)/2,11,"#7fd8c8","center","bold");
+    txt(c,siteT("نسخ"),ax+30,(ay1+ay2)/2,11,"#7fd8c8","center","bold");
 
     /* ---- mRNA كشريط واحد ---- */
     c.save();
@@ -2973,7 +2973,7 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
       c.fillStyle=light?"#ffffff":"#0e1a28";
       roundRect(c,xr+3,yRNA-8,bw-6,16,5); c.fill();
       c.strokeStyle=light?"#cfd9e6":"#2c3d52"; c.lineWidth=1; c.stroke();
-      txt(c,rna[j],xr+bw/2,yRNA+0.5,Math.min(12,bw*0.58),BASE_COLOR[rna[j]]||ink(),"center","bold");
+      txt(c,siteT(rna[j]),xr+bw/2,yRNA+0.5,Math.min(12,bw*0.58),BASE_COLOR[rna[j]]||ink(),"center","bold");
     }
     /* الريبوسوم فوق الـ mRNA */
     var rcx=x0+bw*Math.min(rna.length,7)*0.55+bw, rcy=yRNA+bw*1.85;
@@ -2988,16 +2988,16 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
     c.beginPath(); c.ellipse(rcx,rcy+7,Math.min(bw*2.0,34),Math.min(bw*0.7,12),0,0,Math.PI*2);
     c.fillStyle=rg; c.fill(); c.stroke();
     c.restore();
-    txt(c,"ريبوسوم",rcx-Math.min(bw*2.4,42)-9,rcy+1,10.5,ink(),"right","bold");
+    txt(c,siteT("ريبوسوم"),rcx-Math.min(bw*2.4,42)-9,rcy+1,10.5,ink(),"right","bold");
 
     /* سهم الترجمة */
     var by1=rcy+18, by2=yCod-bw*0.6;
     line(c,ax,by1,ax,by2,"#eac46e",2,[5,4]);
     arrowHead(c,ax,by2,Math.PI/2,8,"#eac46e");
-    txt(c,"ترجمة",ax+34,(by1+by2)/2,11,"#eac46e","center","bold");
+    txt(c,siteT("ترجمة"),ax+34,(by1+by2)/2,11,"#eac46e","center","bold");
 
     /* الكودونات والأحماض */
-    txt(c,"كودون",x0-16,yCod,12,dimInk(),"right","bold");
+    txt(c,siteT("كودون"),x0-16,yCod,12,dimInk(),"right","bold");
     for(var k=0;k<Math.ceil(n/3);k++){
       var xc=x0+k*3*bw;
       var cd=tr[k];
@@ -3005,13 +3005,13 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
       c.lineWidth=cd&&cd.stop?2:1.2;
       roundRect(c,xc+2,yCod-bw*0.55,3*bw-4,bw*1.1,6); c.stroke();
       if(cd){
-        txt(c,cd.codon,xc+1.5*bw,yCod,Math.min(11,bw*0.5),dimInk(),"center","bold");
+        txt(c,siteT(cd.codon),xc+1.5*bw,yCod,Math.min(11,bw*0.5),dimInk(),"center","bold");
         txt(c,cd.aa==="*"?"توقف":cd.aa,xc+1.5*bw,yCod+bw*1.15,Math.min(11,bw*0.55),cd.stop?"#ff7373":ink(),"center","bold");
       }
     }
 
     /* سلسلة البوليببتيد */
-    txt(c,"البوليببتيد",x0-16,yChain,12,dimInk(),"right","bold");
+    txt(c,siteT("البوليببتيد"),x0-16,yChain,12,dimInk(),"right","bold");
     var cy=yChain, cx2=x0+22;
     tr.forEach(function(item,idx){
       if(item.stop) return;
@@ -3021,14 +3021,14 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
       c.beginPath(); c.arc(cx2,cy,15,0,Math.PI*2);
       c.fillStyle=gr; c.fill();
       c.strokeStyle="#eac46e"; c.lineWidth=1.8; c.stroke();
-      txt(c,item.aa,cx2,cy,10,"#eac46e","center","bold");
+      txt(c,siteT(item.aa),cx2,cy,10,"#eac46e","center","bold");
       if(idx<tr.length-1 && !(tr[idx+1]&&tr[idx+1].stop)){
         line(c,cx2+15,cy,cx2+34,cy,"#c49b53",2);
         cx2+=49;
       }
     });
     if(tr.some(function(t){return t.stop;})){
-      txt(c,"توقف",cx2+34,cy,10,"#ff7373","center","bold");
+      txt(c,siteT("توقف"),cx2+34,cy,10,"#ff7373","center","bold");
     }
 
     /* القراءات */
@@ -3038,9 +3038,9 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
     setText("pAmino",String(aaCount));
     setText("pStart",tr[0]?tr[0].codon:"—");
     if(chainBox){
-      var names=tr.filter(function(t){return !t.stop;}).map(function(t){return t.name;});
-      chainBox.innerHTML="<b>السلسلة:</b> "+(names.length?names.join(" ← "):"—")+
-        (tr.some(function(t){return t.stop;})?" ← توقف":"");
+      var names=tr.filter(function(t){return !t.stop;}).map(function(t){return siteT(t.name);});
+      chainBox.innerHTML=siteT("<b>السلسلة:</b> ")+(names.length?names.join(" ← "):"—")+
+        (tr.some(function(t){return t.stop;})?siteT(" ← توقف"):"");
     }
   }
   function runTranslate(){
@@ -3050,7 +3050,7 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
     if(input && input.value!==raw) input.value=raw;
     seq=raw;
     if(errBox) errBox.textContent = raw.length%3!==0
-      ? "التسلسل طوله مش من مضاعفات 3، فآخر "+(raw.length%3)+" قاعدة مش هتترجم لكودون كامل."
+      ? siteT("التسلسل طوله مش من مضاعفات 3، فآخر ")+(raw.length%3)+siteT(" قاعدة مش هتترجم لكودون كامل.")
       : "";
     drawProtein();
   }
@@ -3130,7 +3130,7 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
       var ex=B.x-ux*46, ey=B.y-uy*46;
       line(c,sx,sy,ex,ey,"#8b9ab0",2,[7,5]);
       arrowHead(c,ex,ey,Math.atan2(dy,dx),9,"#8b9ab0");
-      txt(c,labels[a+">"+b],mx+uy*16,my-ux*16,11,dimInk(),"center","bold");
+      txt(c,siteT(labels[a+">"+b]),mx+uy*16,my-ux*16,11,dimInk(),"center","bold");
     }
 
     Object.keys(pos).forEach(function(k){
@@ -3140,7 +3140,7 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
       c.fill();
       c.strokeStyle=on?"#eac46e":(isLight()?"#cbd5e2":"#34445a");
       c.lineWidth=on?3:1.6; c.stroke();
-      txt(c,ROCKS[k].name,p.x,p.y+1,11.5,on?"#eac46e":ink(),"center","bold");
+      txt(c,siteT(ROCKS[k].name),p.x,p.y+1,11.5,on?"#eac46e":ink(),"center","bold");
     });
 
     var d=ROCKS[rockKey];
@@ -3209,7 +3209,7 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
       var px=cx+Math.cos(ang)*rr, py=cy+Math.sin(ang)*rr;
       line(c,px,py,lx-8,yy,"#8b9ab0",1.2,[3,3]);
       c.beginPath(); c.arc(lx-4,yy,4,0,Math.PI*2); c.fillStyle=L.color; c.fill();
-      txt(c,it[1],lx+4,yy,12,(it[0]===layerKey)?"#eac46e":ink(),"left","bold");
+      txt(c,siteT(it[1]),lx+4,yy,12,(it[0]===layerKey)?"#eac46e":ink(),"left","bold");
     });
     var d=LAYERS[layerKey];
     setText("layerName",d.name); setText("layerText",d.text); setText("layerComp",d.comp);
@@ -3275,7 +3275,7 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
       }
       eraSegs.push({id:e.id,x1:x1,x2:x2});
       if(x2-x1>62){
-        txt(c,e.name,(x1+x2)/2,barY+barH/2,11,isLight()?"#1b2735":"#0b121d","center","bold");
+        txt(c,siteT(e.name),(x1+x2)/2,barY+barH/2,11,isLight()?"#1b2735":"#0b121d","center","bold");
       }
     });
     /* محور الزمن */
@@ -3285,7 +3285,7 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
       line(c,x,barY+barH+6,x,barY+barH+14,"#8b9ab0",1.4);
       txt(c,ma===0?"الآن":String(ma),x,barY+barH+26,9.5,dimInk(),"center");
     });
-    txt(c,"مليون سنة مضت",m.l+pw/2,barY+barH+40,10,dimInk(),"center");
+    txt(c,siteT("مليون سنة مضت"),m.l+pw/2,barY+barH+40,10,dimInk(),"center");
 
     /* مؤشر الحقبة المختارة */
     var e=null;
@@ -3294,14 +3294,14 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
       var cx=X(4600-(e.from+e.to)/2);
       var tx=Math.min(Math.max(cx,m.l+40),m.l+pw-40);
       line(c,tx,barY-8,tx,barY+barH+4,"#eac46e",1.6,[4,3]);
-      txt(c,e.name,tx,barY-20,12,"#eac46e","center","bold");
+      txt(c,siteT(e.name),tx,barY-20,12,"#eac46e","center","bold");
     }
 
     var d=e||ERAS[0];
     setText("eraName",d.name); setText("eraText",d.text); setText("eraLife",d.life);
-    setText("eraSpan",(d.from-d.to)+" مليون سنة");
-    setText("eraFrom",d.from+" مليون سنة");
-    setText("eraTo",d.to===0?"الآن":d.to+" مليون سنة");
+    setText("eraSpan",(d.from-d.to)+siteT(" مليون سنة"));
+    setText("eraFrom",d.from+siteT(" مليون سنة"));
+    setText("eraTo",d.to===0?"الآن":d.to+siteT(" مليون سنة"));
     setText("eraDom",d.dom);
   }
   $$("#eraPills .pill").forEach(function(p){
@@ -3492,15 +3492,15 @@ function drawBody(){
       c.arcTo(bx+bw,py+bh/2,bx,py+bh/2,br); c.arcTo(bx,py+bh/2,bx,py-bh/2,br);
       c.arcTo(bx,py-bh/2,bx+bw,py-bh/2,br); c.closePath(); c.fill();
       c.strokeStyle="#c49b53"; c.lineWidth=1; c.stroke();
-      txt(c,p.n,lx,py,13,"#eac46e",align,"bold");
+      txt(c,siteT(p.n),lx,py,13,"#eac46e",align,"bold");
       c.save(); c.strokeStyle="#c49b53"; c.setLineDash([3,3]);
       c.beginPath(); c.moveTo(px,py); c.lineTo(lx,py); c.stroke(); c.restore();
     }
   }
-  txt(c,"منظر أمامي · يمين الجسم على شمال الرسم",w-14,h-14,10.5,dimInk(),"right");
+  txt(c,siteT("منظر أمامي · يمين الجسم على شمال الرسم"),w-14,h-14,10.5,dimInk(),"right");
   var vis=0; ["skin","muscle","skeleton","organ"].forEach(function(k){ if(A[k].on&&A[k].op>0.02) vis++; });
   var el=document.getElementById("bodyVisible"); if(el) el.textContent=String(vis);
-  var tag=document.getElementById("bodyTag"); if(tag && !(document.getElementById("bodyStage")||{classList:{contains:function(){return false;}}}).classList.contains("b3d")) tag.textContent=vis+" طبقات ظاهرة";
+  var tag=document.getElementById("bodyTag"); if(tag && !(document.getElementById("bodyStage")||{classList:{contains:function(){return false;}}}).classList.contains("b3d")) tag.textContent=vis+siteT(" طبقات ظاهرة");
 }
 
 /* ===== إطار الجسم المشترك (نسب تشريحية) ===== */
@@ -9592,7 +9592,7 @@ function startLoad(){
     function(ev){
       if(!pctEl||!ev) return;
       if(ev.total) pctEl.textContent=Math.round(ev.loaded/ev.total*100)+"%";
-      else if(ev.loaded) pctEl.textContent=(Math.round(ev.loaded/104857.6)/10).toFixed(1)+" م.ب";
+      else if(ev.loaded) pctEl.textContent=(Math.round(ev.loaded/104857.6)/10).toFixed(1)+siteT(" م.ب");
     },
     function(err){ if(loadEl) loadEl.style.display="none"; fail(err); });
 }
@@ -9646,7 +9646,7 @@ function init(){
   renderer.domElement.addEventListener("pointerdown",onDown);
   renderer.domElement.addEventListener("pointerup",onUp);
   if(resetBtn) resetBtn.addEventListener("click",resetView);
-  if(labBtn) labBtn.addEventListener("click",function(){ labelsOn=!labelsOn; labBtn.textContent="الملصقات: "+(labelsOn?"تشغيل":"إيقاف"); if(!labelsOn) hideAllLabels(); });
+  if(labBtn) labBtn.addEventListener("click",function(){ labelsOn=!labelsOn; labBtn.textContent=siteT("الملصقات: ")+(labelsOn?siteT("تشغيل"):siteT("إيقاف")); if(!labelsOn) hideAllLabels(); });
   LAYERS.forEach(function(k){
     var e=document.getElementById("ly-"+k); if(e) e.addEventListener("change",applyLayers);
     var r=document.getElementById("op-"+k); if(r) r.addEventListener("input",applyLayers);
@@ -9723,7 +9723,7 @@ function onLoad(gltf){
 
 function setTag(){
   var n=0; LAYERS.forEach(function(k){ if(layerOn(k)) n++; });
-  if(tagEl) tagEl.textContent=(selected&&AR[selected]?AR[selected][0]:"مجسم ثلاثي الأبعاد")+" · "+n+" طبقات ظاهرة";
+  if(tagEl) tagEl.textContent=siteT(selected&&AR[selected]?AR[selected][0]:"مجسم ثلاثي الأبعاد")+" · "+n+siteT(" طبقات ظاهرة");
   var el=document.getElementById("bodyVisible"); if(el) el.textContent=String(n);
 }
 
@@ -9813,7 +9813,7 @@ function selectKey(k,fromPill){
   });
   var sys=CAT[k]?CAT[k].system:"muscles";
   var name=(AR[k]&&AR[k][0])||(CAT[k]?CAT[k].label:k);
-  var fn=(AR[k]&&AR[k][1])||("جزء من "+SYS_AR[sys]+" في جسم الإنسان، اضغط على الأجزاء المجاورة تكمل الصورة.");
+  var fn=(AR[k]&&AR[k][1])||(siteT("جزء من ")+siteT(SYS_AR[sys])+siteT(" في جسم الإنسان، اضغط على الأجزاء المجاورة تكمل الصورة."));
   var n=document.getElementById("partName"), f=document.getElementById("partFn"),
       l=document.getElementById("partLayer"), s=document.getElementById("partShort");
   if(n) n.textContent=name;
