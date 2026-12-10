@@ -88,7 +88,23 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 .fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
 .fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
 .book-table caption{caption-side:top;text-align:start;font-size:13.5px;color:var(--muted);padding:0 0 8px}
-@media(max-width:520px){.book-table{font-size:13px}.book-table th,.book-table td{padding:7px 8px}.book-table ul{padding-inline-start:16px;margin:0}}
+.book-table ul{padding-inline-start:18px;margin:0}
+.book-table li{margin:0 0 4px}
+@media(max-width:560px){
+  /* جدول المقارنة يتحول إلى بلوكات مرصوصة على الموبايل */
+  .book-table.compare{display:block;border:0;margin:12px 0}
+  .book-table.compare caption{display:block;font-size:13px;line-height:1.7;padding:0 2px 10px}
+  .book-table.compare thead{display:none}
+  .book-table.compare tbody{display:block}
+  .book-table.compare tr{display:block;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px 14px;margin-bottom:12px}
+  .book-table.compare td{display:block;border:0;padding:0;font-size:15px;line-height:1.75}
+  .book-table.compare td.row-label{color:var(--gold);font-weight:800;font-size:16px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
+  .book-table.compare td[data-col]:not(.row-label){margin-top:10px}
+  .book-table.compare td[data-col]:not(.row-label)::before{content:attr(data-col);display:block;color:var(--gold);font-weight:700;font-size:12.5px;margin-bottom:4px}
+  .book-table.compare ul{padding-inline-start:18px}
+  /* بقية الجداول تلف لو احتاجت */
+  .book-table:not(.compare){display:block;overflow-x:auto;font-size:13.5px}
+}
 </style>
 </head>
 <body>
@@ -121,14 +137,30 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 
     <section class="body-sec">
       <h2>أنواع الهرمونات</h2>
-      <table class="book-table">
+      <table class="book-table compare">
         <caption>أنواع الهرمونات: الهرمونات النباتية (الأوكسينات) والهرمونات الحيوانية</caption>
         <thead><tr><th>البند</th><th>الهرمونات النباتية (الأوكسينات)</th><th>الهرمونات الحيوانية</th></tr></thead>
         <tbody>
-          <tr><td><b>مكان الإفراز</b></td><td><ul><li>الخلايا الحية في القمم النامية والبراعم النباتية (منطقة الاستقبال).</li><li>النبات ليس له غدد خاصة.</li></ul></td><td><ul><li>الغدد الصماء والمختلطة.</li></ul></td></tr>
-          <tr><td><b>مكان الاستجابة</b></td><td><ul><li>منطقة الانحناء مثل الساق (منطقة الاستجابة).</li></ul></td><td><ul><li>أعضاء الجسم المختلفة أو غدد أخرى.</li></ul></td></tr>
-          <tr><td><b>الأهمية</b></td><td><ul><li>تنظم تتابع نمو الأنسجة وتنوعها.</li><li>تؤثر على النمو بالتنشيط أو التثبيط.</li><li>تؤثر على العمليات الوظيفية في جميع الخلايا والأنسجة النباتية.</li></ul></td><td><ul><li>نمو الجسم.</li><li>النضج الجنسي.</li><li>التمثيل الغذائي (الأيض) ويشمل عمليتي الهدم والبناء.</li><li>سلوك الإنسان ونموه العاطفي والعقلي.</li><li>اتزان الوضع الداخلي للجسم وتنظيمه (الاتزان الداخلي).</li></ul></td></tr>
-          <tr><td><b>مثال</b></td><td><ul><li>أتول حمض الخليك.</li></ul></td><td><ul><li>الإنسولين والجلوكاجون.</li></ul></td></tr>
+          <tr>
+            <td class="row-label" data-col="البند">مكان الإفراز</td>
+            <td data-col="الهرمونات النباتية (الأوكسينات)"><ul><li>الخلايا الحية في القمم النامية والبراعم النباتية (منطقة الاستقبال).</li><li>النبات ليس له غدد خاصة.</li></ul></td>
+            <td data-col="الهرمونات الحيوانية"><ul><li>الغدد الصماء والمختلطة.</li></ul></td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="البند">مكان الاستجابة</td>
+            <td data-col="الهرمونات النباتية (الأوكسينات)"><ul><li>منطقة الانحناء مثل الساق (منطقة الاستجابة).</li></ul></td>
+            <td data-col="الهرمونات الحيوانية"><ul><li>أعضاء الجسم المختلفة أو غدد أخرى.</li></ul></td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="البند">الأهمية</td>
+            <td data-col="الهرمونات النباتية (الأوكسينات)"><ul><li>تنظم تتابع نمو الأنسجة وتنوعها.</li><li>تؤثر على النمو بالتنشيط أو التثبيط.</li><li>تؤثر على العمليات الوظيفية في جميع الخلايا والأنسجة النباتية.</li></ul></td>
+            <td data-col="الهرمونات الحيوانية"><ul><li>نمو الجسم.</li><li>النضج الجنسي.</li><li>التمثيل الغذائي (الأيض) ويشمل عمليتي الهدم والبناء.</li><li>سلوك الإنسان ونموه العاطفي والعقلي.</li><li>اتزان الوضع الداخلي للجسم وتنظيمه (الاتزان الداخلي).</li></ul></td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="البند">مثال</td>
+            <td data-col="الهرمونات النباتية (الأوكسينات)"><ul><li>أتول حمض الخليك.</li></ul></td>
+            <td data-col="الهرمونات الحيوانية"><ul><li>الإنسولين والجلوكاجون.</li></ul></td>
+          </tr>
         </tbody>
       </table>
     </section>
@@ -184,13 +216,20 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 
     <section class="body-sec">
       <h2>علاقات بيانية هامة</h2>
-      <table class="book-table">
-        <thead><tr><th>الشكل</th><th>المحور الأفقي</th><th>المحور الرأسي</th><th>ما هو مكتوب على المنحنى</th></tr></thead>
-        <tbody>
-          <tr><td>العلاقة البيانية (أ)</td><td>تركيز الأوكسين</td><td>معدل النمو والانقسام</td><td>النمو، الانقسام</td></tr>
-          <tr><td>العلاقة البيانية (ب)</td><td>تركيز حمض السيتوكينين</td><td>معدل النمو</td><td>نمو</td></tr>
-        </tbody>
-      </table>
+      <div class="body-sec" style="border:0;background:transparent;padding:0;margin:0">
+        <h3 class="sub-h">العلاقة البيانية (أ)</h3>
+        <ul>
+          <li><b>المحور الأفقي:</b> تركيز الأوكسين.</li>
+          <li><b>المحور الرأسي:</b> معدل النمو والانقسام.</li>
+          <li><b>المكتوب على المنحنى:</b> النمو، الانقسام.</li>
+        </ul>
+        <h3 class="sub-h">العلاقة البيانية (ب)</h3>
+        <ul>
+          <li><b>المحور الأفقي:</b> تركيز حمض السيتوكينين.</li>
+          <li><b>المحور الرأسي:</b> معدل النمو.</li>
+          <li><b>المكتوب على المنحنى:</b> نمو.</li>
+        </ul>
+      </div>
       <p class="note">الشكلان في الكتاب مرسومان كمنحنيات، والصور لم تكن واضحة بما يكفي لقراءة قيم المحاور أو اتجاه كل منحنى بدقة، فالمثبت هنا هو اسم كل محور والمسميات المكتوبة على المنحنيات فقط.</p>
     </section>
 
