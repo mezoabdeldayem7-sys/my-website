@@ -1405,6 +1405,20 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
   "، ومع ثبوت I يكون": ", and at constant I,",
   "المقاومة النوعية تقاس بـ Ω·m والتوصيلية بـ Ω⁻¹·m⁻¹؛ لا تخلط بينهما.": "Resistivity is measured in Ω·m and conductivity in Ω⁻¹·m⁻¹; do not mix them up."
 });
+/* جزء ١٤: صفحة المختصرات */
+window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
+  "مختصر الدرس الأول: التيار الكهربي وقانون أوم — أكاديمية الفيزياء": "Lesson 1 summary: electric current and Ohm's law — Physics Academy",
+  "مراجعة سريعة · صفحة واحدة لكل درس": "Quick revision · one page per lesson",
+  "مختصرات": "Summaries",
+  "اختار الدرس اللي عايز تراجعه، هيظهر لك مختصره كامل: القوانين والجداول وأهم النقاط ومصائد الامتحان، وتقدر تطبعه أو تصدّره PDF.": "Choose the lesson you want to revise and its full summary appears: the laws, the tables, the key points and the exam traps, and you can print it or export it as a PDF.",
+  "الدرس الأول": "Lesson 1",
+  "الدرس الثاني": "Lesson 2",
+  "التيار الكهربي وقانون أوم": "Electric current and Ohm's law",
+  "💡 للمراجعة السريعة: ابدأ بـ«أهم النقاط»، ثم «صندوق القوانين»، وبعدها «مصائد الامتحان».": "💡 For quick revision: start with \"Key points\", then the \"laws box\", then the \"exam traps\".",
+  "🖨️ طباعة": "🖨️ Print",
+  "⬇️ تصدير PDF": "⬇️ Export PDF",
+  "تصدير PDF بيفتح نافذة الطباعة: اختار «حفظ كـ PDF / Save as PDF» من قائمة الطابعة.": "Exporting a PDF opens the print window: choose \"Save as PDF\" from the printer list."
+});
 // ==========================================
 // تبديل لغة الموقع: عربي / إنجليزي
 // نفس أسلوب theme.js: اللغة بتتحفظ على جهاز الطالب
