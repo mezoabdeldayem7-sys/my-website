@@ -87,6 +87,42 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 .fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
 .fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
 .fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+.book-fig{margin:18px 0 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+.book-table caption{caption-side:top;text-align:start;font-size:13.5px;color:var(--muted);padding:0 0 8px}
+.book-table ul{padding-inline-start:18px;margin:0}
+.book-table li{margin:0 0 4px}
+@media(max-width:560px){
+  /* جدول المقارنة يتحول إلى بلوكات مرصوصة على الموبايل */
+  .book-table.compare{display:block;border:0;margin:12px 0}
+  .book-table.compare caption{display:block;font-size:13px;line-height:1.7;padding:0 2px 10px}
+  .book-table.compare thead{display:none}
+  .book-table.compare tbody{display:block}
+  .book-table.compare tr{display:block;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px 14px;margin-bottom:12px}
+  .book-table.compare td{display:block;border:0;padding:0;font-size:15px;line-height:1.75}
+  .book-table.compare td.row-label{color:var(--gold);font-weight:800;font-size:16px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
+  .book-table.compare td[data-col]:not(.row-label){margin-top:10px}
+  .book-table.compare td[data-col]:not(.row-label)::before{content:attr(data-col);display:block;color:var(--gold);font-weight:700;font-size:12.5px;margin-bottom:4px}
+  .book-table.compare ul{padding-inline-start:18px}
+  /* بقية الجداول تلف لو احتاجت */
+  .book-table:not(.compare){display:block;overflow-x:auto;font-size:13.5px}
+}
+
+.gap{border:1px dashed rgba(231,189,69,.55);background:rgba(231,189,69,.05);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px;color:var(--text)}
+.gap b{color:var(--gold)}
+.sub-h{margin:16px 0 8px;font-size:16.5px;color:var(--gold-2)}
+.qbox{border:1px solid var(--border);border-radius:14px;background:rgba(231,189,69,.06);padding:12px 14px;margin:12px 0}
+.qbox>b{display:block;color:var(--gold);margin-bottom:6px}
+.qbox ul{margin:6px 0 0}
+.book-table th,.book-table td{vertical-align:top}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 </head>
@@ -101,15 +137,399 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
     <span class="eyebrow">الفصل الثالث: التكاثر في الكائنات الحية · الدرس الثاني</span>
     <h1>صور التكاثر اللاجنسي</h1>
   </section>
-  <section class="section">
+  <section class="section lesson-ar" id="sharh" data-lesson-lang="ar">
+
     <section class="body-sec">
-      <h2>صور التكاثر اللاجنسي</h2>
-      <p class="note">الدرس جاهز، والمحتوى هيتضاف من صور الكتاب.</p>
+      <h2>أولا: الانشطار الثنائي <span dir="ltr" style="unicode-bidi:isolate">Binary Fission</span></h2>
+      <ul><li>يتكاثر بهذه الصورة كثير من الكائنات الأولية:</li><li><ul><li>الأوليات مثل البكتيريا.</li><li>كثير من الأوليات الحيوانية مثل الأميبا والبراميسيوم والبوجليا والتريتوسوما</li><li>الطحالب البسيطة الذهبية واللارية.</li></ul></li></ul><h3 class="sub-h">1 كيفية حدوثه</h3><p>يتم الانشطار الثنائي من خلال انقسام نواة خلية ميتوزيا ثم ينشطر السيتوبلازم ثم تنشطر الخلية إلى خليتين وتصبح كل خلية فردا جديدا مماثلا تماما للفرد الأبوي.</p><h3 class="sub-h">2 الانشطار الثنائي في الأميبا</h3><p>يحدث الانشطار في الأميبا كما يلي:</p><figure class="fig">
+        <svg viewBox="0 0 720 220" role="img" aria-label="مراحل الانشطار الثنائي في الأميبا">
+<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--fig-edge)"/></marker></defs><path d="M100,54 C119,50 134,136 136,90 C134,130 119,126 100,126 C81,126 66,130 64,90 C66,136 81,50 100,54 Z" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="100" cy="90" r="10" style="fill:#2b6f86"/>
+        <path d="M280,54 C299,50 314,316 316,90 C314,130 299,126 280,126 C261,126 246,130 244,90 C246,316 261,50 280,54 Z" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="280" cy="90" r="10" style="fill:#2b6f86"/>
+        <path d="M460,54 C479,50 494,496 496,90 C494,130 479,126 460,126 C441,126 426,130 424,90 C426,496 441,50 460,54 Z" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="460" cy="90" r="10" style="fill:#2b6f86"/>
+        <path d="M640,54 C659,50 674,676 676,90 C674,130 659,126 640,126 C621,126 606,130 604,90 C606,676 621,50 640,54 Z" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="640" cy="90" r="10" style="fill:#2b6f86"/>
+        <circle cx="276" cy="80" r="8" style="fill:#2b6f86"/><circle cx="290" cy="100" r="8" style="fill:#2b6f86"/>
+        <circle cx="456" cy="84" r="8" style="fill:#2b6f86"/><circle cx="470" cy="98" r="8" style="fill:#2b6f86"/>
+        <circle cx="630" cy="90" r="8" style="fill:#2b6f86"/><circle cx="652" cy="90" r="8" style="fill:#2b6f86"/>
+        <line x1="196" y1="90" x2="230" y2="90" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar)"/>
+        <line x1="376" y1="90" x2="410" y2="90" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar)"/>
+        <line x1="556" y1="90" x2="590" y2="90" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar)"/>
+        <text x="100" y="172" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">خلية أميبية</text>
+        <text x="280" y="172" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">انقسام النواة</text>
+        <text x="460" y="172" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">انشطار السيتوبلازم</text>
+        <text x="640" y="172" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">انقسام الخلية</text>
+        </svg>
+        <figcaption>شكل توضيحي: مراحل الانشطار الثنائي في الأميبا.</figcaption>
+      </figure><h3 class="sub-h">في الظروف البيئية المناسبة</h3><ul><li>عندما تصل الأميبا لحجم مناسب في ظروف مناسبة تنقسم النواة ميتوزيا ثم ينشطر السيتوبلازم ثم تنشطر الخلية لإنتاج فردين صغيرين يبدآن في التغذية والنمو.</li><li>يتكرر ذلك خلال 2 - 3 أيام</li></ul><h3 class="sub-h">في الظروف البيئية غير المناسبة</h3><ul><li>كالجفاف وارتفاع درجة الحرارة وتغير <span dir="ltr" style="unicode-bidi:isolate">PH</span>.</li><li>تفرز الأميبا حول نفسها غلافا كيتينيا يتكون من ثلاث طبقات أو حوصلة حولها لحمايتها من الظروف غير المناسبة.</li><li>وتنقسم الأميبا داخل هذا الغلاف عدة مرات لتنتج عددا من الأميبا الصغيرة التي تتحرر من هذا الغلاف عند تحسن الظروف المحيطة.</li></ul><figure class="fig">
+        <svg viewBox="0 0 720 220" role="img" aria-label="الانقسام المتعدد في الأميبا">
+<defs><marker id="ar5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--fig-edge)"/></marker></defs>
+        <circle cx="110" cy="88" r="32" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="110" cy="88" r="9" style="fill:#2b6f86"/>
+        <circle cx="121" cy="98" r="4.5" style="fill:#c98b4b;stroke:var(--fig-edge)"/>
+        <circle cx="110" cy="88" r="40" style="fill:none;stroke:var(--fig-edge);stroke-width:5"/>
+        <text x="110" y="34" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">غلاف كيتيني</text>
+        <text x="110" y="156" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">خلية أميبا في ظروف غير مناسبة</text>
+        <circle cx="360" cy="88" r="40" style="fill:none;stroke:var(--fig-edge);stroke-width:5"/>
+        <circle cx="382" cy="88" r="6" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="379" cy="99" r="6" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="371" cy="107" r="6" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="360" cy="110" r="6" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="349" cy="107" r="6" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="340" cy="99" r="6" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="338" cy="88" r="6" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="340" cy="77" r="6" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="349" cy="68" r="6" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="360" cy="66" r="6" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="371" cy="68" r="6" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="379" cy="76" r="6" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <text x="360" y="156" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">أميبات ناتجة عن الانقسام المتعدد</text>
+        <circle cx="610" cy="88" r="40" style="fill:none;stroke:var(--fig-edge);stroke-width:5;stroke-dasharray:12 10"/>
+        <circle cx="552" cy="62" r="7" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="668" cy="64" r="7" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="548" cy="108" r="7" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="672" cy="110" r="7" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="610" cy="36" r="7" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="606" cy="140" r="7" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <text x="600" y="156" text-anchor="middle" style="fill:var(--fig-ink)" font-size="12">انفجار الغلاف وخلايا نوية محررة</text>
+        <line x1="162" y1="88" x2="296" y2="88" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar5)"/>
+        <line x1="412" y1="88" x2="546" y2="88" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar5)"/>
+        </svg>
+        <figcaption>شكل توضيحي: الانقسام المتعدد داخل الغلاف الكيتيني في الأميبا.</figcaption>
+      </figure><figure class="fig">
+        <svg viewBox="0 0 720 250" role="img" aria-label="رسمان بيانيان لعدد الأفراد الناتجة">
+<line x1="70" y1="40" x2="70" y2="190" style="stroke:var(--fig-edge);stroke-width:2.5"/>
+        <line x1="70" y1="190" x2="330" y2="190" style="stroke:var(--fig-edge);stroke-width:2.5"/>
+        <rect x="104" y="82" width="44" height="108" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <rect x="196" y="136" width="38" height="54" style="fill:#5f9e58;stroke:var(--fig-edge)"/>
+        <rect x="246" y="136" width="38" height="54" style="fill:#5f9e58;stroke:var(--fig-edge)"/>
+        <text x="60" y="32" text-anchor="middle" style="fill:var(--fig-ink)" font-size="14">العدد النسبي</text>
+        <text x="196" y="226" text-anchor="middle" style="fill:var(--fig-ink)" font-size="14">الانشطار الثنائي في ظروف طبيعية</text>
+        <line x1="400" y1="40" x2="400" y2="190" style="stroke:var(--fig-edge);stroke-width:2.5"/>
+        <line x1="400" y1="190" x2="690" y2="190" style="stroke:var(--fig-edge);stroke-width:2.5"/>
+        <rect x="428" y="82" width="44" height="108" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <rect x="496" y="166" width="20" height="24" style="fill:#5f9e58;stroke:var(--fig-edge)"/>
+        <rect x="517" y="166" width="20" height="24" style="fill:#5f9e58;stroke:var(--fig-edge)"/>
+        <rect x="538" y="166" width="20" height="24" style="fill:#5f9e58;stroke:var(--fig-edge)"/>
+        <rect x="559" y="166" width="20" height="24" style="fill:#5f9e58;stroke:var(--fig-edge)"/>
+        <rect x="580" y="166" width="20" height="24" style="fill:#5f9e58;stroke:var(--fig-edge)"/>
+        <rect x="601" y="166" width="20" height="24" style="fill:#5f9e58;stroke:var(--fig-edge)"/>
+        <rect x="622" y="166" width="20" height="24" style="fill:#5f9e58;stroke:var(--fig-edge)"/>
+        <rect x="643" y="166" width="20" height="24" style="fill:#5f9e58;stroke:var(--fig-edge)"/>
+        <rect x="664" y="166" width="20" height="24" style="fill:#5f9e58;stroke:var(--fig-edge)"/>
+        <text x="390" y="32" text-anchor="middle" style="fill:var(--fig-ink)" font-size="14">العدد النسبي</text>
+        <text x="528" y="226" text-anchor="middle" style="fill:var(--fig-ink)" font-size="14">الانشطار الثنائي في ظروف غير طبيعية</text>
+        </svg>
+        <figcaption>شكل توضيحي: العدد النسبي للأفراد الناتجة في الظروف الطبيعية وغير الطبيعية.</figcaption>
+      </figure><h3 class="sub-h">الدليل الإضافي (همم)</h3><ul><li>يعتبر الانشطار الثنائي أبسط صور التكاثر اللاجنسي.</li><li>ينحصر فيه الفرد الأبوي.</li><li>الأميبا لا تفنى ولا تصل للشيخوخة.</li><li>الأميبا والبراميسيوم يكون انشطارهما عرضيا بينما اليوجلينا والتريتوسوما يكون طوليا.</li><li>لحساب عدد الأميبات الناتجة من الانشطار الثنائي المتتالي: عدد الأميبات الناتجة = 2<sup>عدد الانقسامات</sup></li><li>لحساب الزمن الكلي للانشطار الثنائي المتتالي: الزمن الكلي = زمن الانشطار الواحد × عدد الانقسامات</li></ul><figure class="fig">
+        <svg viewBox="0 0 720 272" role="img" aria-label="أمثلة أخرى للانشطار الثنائي">
+<defs><marker id="ar6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--fig-edge)"/></marker></defs>
+        <ellipse cx="120" cy="58" rx="34" ry="15" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="112" cy="58" r="4.5" style="fill:#2b6f86"/>
+        <circle cx="128" cy="58" r="4.5" style="fill:#2b6f86"/>
+        <ellipse cx="120" cy="112" rx="34" ry="15" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="112" cy="112" r="4.5" style="fill:#2b6f86"/>
+        <circle cx="128" cy="112" r="4.5" style="fill:#2b6f86"/>
+        <ellipse cx="120" cy="166" rx="34" ry="15" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="112" cy="166" r="4.5" style="fill:#2b6f86"/>
+        <circle cx="128" cy="166" r="4.5" style="fill:#2b6f86"/>
+        <ellipse cx="120" cy="218" rx="34" ry="15" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="112" cy="218" r="4.5" style="fill:#2b6f86"/>
+        <circle cx="128" cy="218" r="4.5" style="fill:#2b6f86"/>
+        <text x="126" y="252" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">الانشطار الثنائي عرضيا في البراميسيوم</text>
+        <rect x="300" y="44" width="62" height="26" rx="13" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <rect x="272" y="108" width="62" height="26" rx="13" style="fill:#7fb7c9;stroke:var(--fig-edge)"/><rect x="344" y="108" width="62" height="26" rx="13" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <rect x="248" y="172" width="46" height="22" rx="11" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <rect x="302" y="172" width="46" height="22" rx="11" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <rect x="356" y="172" width="46" height="22" rx="11" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <rect x="410" y="172" width="46" height="22" rx="11" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <text x="331" y="252" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">الانشطار الثنائي في البكتيريا</text>
+        <ellipse cx="560" cy="112" rx="17" ry="46" style="fill:#5f9e58;stroke:var(--fig-edge)"/>
+        <circle cx="560" cy="96" r="6" style="fill:#2b6f86"/>
+        <line x1="560" y1="58" x2="560" y2="34" style="stroke:var(--fig-edge);stroke-width:3"/>
+        <ellipse cx="640" cy="112" rx="17" ry="46" style="fill:#5f9e58;stroke:var(--fig-edge)"/>
+        <circle cx="640" cy="96" r="6" style="fill:#2b6f86"/>
+        <line x1="640" y1="58" x2="640" y2="34" style="stroke:var(--fig-edge);stroke-width:3"/>
+        <text x="590" y="252" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">الانشطار الثنائي طوليا في اليوجلينا</text>
+        <line x1="120" y1="80" x2="120" y2="100" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar6)"/>
+        </svg>
+        <figcaption>شكل توضيحي: الانشطار الثنائي عرضيا في البراميسيوم، وطوليا في اليوجلينا، وفي البكتيريا.</figcaption>
+      </figure><h3 class="sub-h">مسائل تطبيقية</h3><table class="book-table compare">
+        <caption>مسائل تطبيقية</caption>
+        <thead><tr><th>الفكرة</th><th>المسألة</th><th>الإجابة</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="row-label" data-col="الفكرة">الفكرة الأولى</td>
+            <td data-col="المسألة">احسب عدد الأفراد الناتجة عن انقسام الأميبا 3 مرات متتالية.</td>
+            <td data-col="الإجابة">8</td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="الفكرة">الفكرة الثانية</td>
+            <td data-col="المسألة">إذا علمت أن زمن الانشطار الواحد للأميبا هو 30 دقيقة احسب عدد الأميبات الناتجة خلال ساعة ونصف؟</td>
+            <td data-col="الإجابة">8</td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="الفكرة">الفكرة الثالثة</td>
+            <td data-col="المسألة">أميبا قامت بالانشطار الثنائي المتكرر عدة مرات فأنتجت 128 فردا في 140 دقيقة فكم يستغرق زمن الانشطار الواحد</td>
+            <td data-col="الإجابة">20 دقيقة</td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="الفكرة">الفكرة الرابعة</td>
+            <td data-col="المسألة">اعتمادا على المخططات السابقة: إذا علمت أن الزمن اللازم لإنتاج الأفراد البنوية في الحالة «ب» هو 30 دقيقة احسب الزمن اللازم لإنتاج الأفراد البنوية في الحالة «أ».</td>
+            <td data-col="الإجابة">90 دقيقة</td>
+          </tr>
+          <tr>
+            <td class="row-label" data-col="الفكرة"></td>
+            <td data-col="المسألة">السبب وراء اختلاف عدد الأفراد الناتجة في الحالة «أ» عن الحالة «ب» هو: زيادة القدرة على النسل. اختلاف نوع الانقسام. اختلاف الظروف.</td>
+            <td data-col="الإجابة">اختلاف الظروف</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="body-sec">
+      <h2>ثانيا: التبرعم <span dir="ltr" style="unicode-bidi:isolate">Budding</span></h2>
+      <ul><li>ينتشر هذا التكاثر في كثير من الكائنات وحيدة الخلية مثل فطر الخميرة وعديدة الخلايا مثل الهيدرا والإسفنج.</li></ul><h3 class="sub-h">1 التبرعم في فطر الخميرة <span dir="ltr" style="unicode-bidi:isolate">Budding in Yeast</span></h3><ul><li>ينشأ البرعم في فطر الخميرة كـ«بروز جانبي» على الخلية الأم الأولية.</li><li>تنقسم نواة الخلية الأم الأولية «الأصلية» ميتوزيا إلى نواتين، تبقى نواة منهما في الخلية الأم الأولية وتنتقل النواة الأخرى نحو البرعم.</li><li>ينمو البرعم تدريجيا ثم قد:</li><li><ul><li>يبقى متصلا بالخلية الأصلية حتى يكتمل نموه ثم ينفصل عنها.</li><li>يستمر في اتصاله بالخلية الأم مكونا مع غيره من البراعم النامية مستعمرات خلوية.</li></ul></li></ul><figure class="fig">
+        <svg viewBox="0 0 720 220" role="img" aria-label="التبرعم في فطر الخميرة">
+<defs><marker id="ar2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--fig-edge)"/></marker></defs><ellipse cx="110" cy="100" rx="42" ry="48" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="110" cy="100" r="12" style="fill:#2b6f86"/>
+        <circle cx="158" cy="92" r="12" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="158" cy="92" r="4" style="fill:#2b6f86"/>
+        <ellipse cx="290" cy="100" rx="42" ry="48" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="290" cy="100" r="12" style="fill:#2b6f86"/>
+        <circle cx="345" cy="84" r="24" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="345" cy="84" r="8" style="fill:#2b6f86"/>
+        <ellipse cx="470" cy="100" rx="42" ry="48" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="470" cy="100" r="12" style="fill:#2b6f86"/>
+        <circle cx="534" cy="72" r="40" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="534" cy="72" r="13" style="fill:#2b6f86"/>
+        <ellipse cx="620" cy="80" rx="30" ry="34" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="620" cy="80" r="9" style="fill:#2b6f86"/>
+        <ellipse cx="660" cy="126" rx="26" ry="30" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="660" cy="126" r="8" style="fill:#2b6f86"/>
+        <ellipse cx="668" cy="58" rx="22" ry="26" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="668" cy="58" r="7" style="fill:#2b6f86"/>
+        <line x1="196" y1="100" x2="232" y2="100" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar2)"/>
+        <line x1="376" y1="100" x2="412" y2="100" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar2)"/>
+        <line x1="548" y1="100" x2="580" y2="100" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar2)"/>
+        <text x="110" y="186" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">خلية أم ونواة</text>
+        <text x="290" y="186" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">برعم صغير</text>
+        <text x="470" y="186" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">برعم ينمو</text>
+        <text x="634" y="186" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">مستعمرة خلوية</text>
+        </svg>
+        <figcaption>شكل توضيحي: التبرعم في فطر الخميرة وتكوين مستعمرة خلوية.</figcaption>
+      </figure><h3 class="sub-h">2 التبرعم في الهيدرا والإسفنج <span dir="ltr" style="unicode-bidi:isolate">Budding in Hydra and Sponge</span></h3><ul><li>ينمو البرعم كبروز صغير من أحد جوانب الجسم عن طريق انقسام الخلايا البينية ميتوزيا وتماثلها إلى برعم.</li><li>ينمو هذا البرعم تدريجيا حتى يصبح شبيها بالفرد الأبوي تماما ثم ينفصل عن الفرد الأبوي ليبدأ حياته مستقلا</li><li>الهيدرا والإسفنج يتكاثران جنسيا إلى جانب قدرتهما على التكاثر اللاجنسي بالتبرعم والتجدد</li><li>في التبرعم ينفرد الفرد الأبوي ويكون حجم الخلايا الناتجة غير متساو.</li><li>لا يعتبر التبرعم في الكائنات وحيدة الخلية انشطارا ثنائيا لأن حجم الخلية الناتجة غير متساو</li><li>الشكل المقابل يوضح التبرعم لأن حجم الأفراد الناتجة غير متساو.</li></ul>
+    </section>
+
+    <section class="body-sec">
+      <h2>ثالثا: التجدد <span dir="ltr" style="unicode-bidi:isolate">Regeneration</span></h2>
+      <ul><li>بطريقة من طرق التكاثر اللاجنسي فعندما يقطع الجسم إلى عدة أجزاء ينمو كل جزء منها إلى فرد جديد يحمل نفس صفات الفرد الأبوي تماما وكلما ارتفع الحيوان قلت القدرة على التجدد (علاقة عكسية).</li><li>ينتشر هذا النوع من التكاثر في:</li><li><ul><li>العديد من النباتات.</li><li>بعض الحيوانات البدائية: مثل الإسفنج والهيدرا ونجم البحر.</li><li>بعض الديدان: مثل دودة البلاناريا (من الديدان المفلطحة التي تعيش في المياه العذبة).</li></ul></li><li>لا يعتبر التجدد تكاثرا في بعض الكائنات لأنه يقتصر على استعاضة الأجزاء المفقودة أو المقطوعة عند التعرض لحادث أو حدوث تمزق في الأنسجة حيث أنه في:</li><li><ul><li>بعض القشريات (الاستاكوزا - الجربي - سرطان البحر) والبرمائيات (الضفدع والسلمندر) يقتصر التجدد فيها على استعاضة الأجزاء المبتورة فقط.</li><li>الفقريات العليا: يقتصر التجدد فيها على التئام الجروح وخاصة إذا كانت محدودة في الجلد والأوعية الدموية والعضلات.</li><li>الكبد وعمليات زراعة الكبد.</li></ul></li><li>يعتبر التجدد تكاثرا في بعض الحيوانات عندما يقطع الجسم إلى عدة أجزاء فينمو كل جزء منها إلى فرد جديد.</li></ul><figure class="fig">
+        <svg viewBox="0 0 720 220" role="img" aria-label="التبرعم والتجدد في الهيدرا">
+<defs><marker id="ar3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--fig-edge)"/></marker></defs><path d="M90,70 q 0,0 0,0" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <rect x="81" y="80" width="18" height="70" rx="9" style="fill:#c98b4b;stroke:var(--fig-edge)"/>
+        <path d="M90,80 q -27,-22 -48,-30" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M90,80 q -18,-22 -32,-30" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M90,80 q -9,-22 -16,-30" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M90,80 q 0,-22 0,-30" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M90,80 q 9,-22 16,-30" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M90,80 q 18,-22 32,-30" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M90,80 q 27,-22 48,-30" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <circle cx="112" cy="120" r="13" style="fill:#c98b4b;stroke:var(--fig-edge)"/>
+        <path d="M112,107 q 4,-14 8,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M260,70 q 0,0 0,0" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <rect x="251" y="80" width="18" height="70" rx="9" style="fill:#c98b4b;stroke:var(--fig-edge)"/>
+        <path d="M260,80 q -27,-22 -48,-30" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M260,80 q -18,-22 -32,-30" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M260,80 q -9,-22 -16,-30" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M260,80 q 0,-22 0,-30" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M260,80 q 9,-22 16,-30" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M260,80 q 18,-22 32,-30" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M260,80 q 27,-22 48,-30" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <line x1="244" y1="110" x2="276" y2="110" style="stroke:#d05a4a;stroke-width:2;stroke-dasharray:6 5"/>
+        <line x1="244" y1="136" x2="276" y2="136" style="stroke:#d05a4a;stroke-width:2;stroke-dasharray:6 5"/>
+        <line x1="150" y1="110" x2="200" y2="110" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar3)"/>
+        <line x1="316" y1="110" x2="380" y2="110" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar3)"/>
+        <path d="M430,65 q 0,0 0,0" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <rect x="424" y="71" width="11" height="43" rx="5" style="fill:#c98b4b;stroke:var(--fig-edge)"/>
+        <path d="M430,71 q -16,-13 -29,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,71 q -11,-13 -19,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,71 q -5,-13 -9,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,71 q 0,-13 0,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,71 q 5,-13 9,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,71 q 11,-13 19,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,71 q 16,-13 29,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,115 q 0,0 0,0" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <rect x="424" y="121" width="11" height="43" rx="5" style="fill:#c98b4b;stroke:var(--fig-edge)"/>
+        <path d="M430,121 q -16,-13 -29,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,121 q -11,-13 -19,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,121 q -5,-13 -9,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,121 q 0,-13 0,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,121 q 5,-13 9,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,121 q 11,-13 19,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,121 q 16,-13 29,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,168 q 0,0 0,0" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <rect x="425" y="173" width="9" height="38" rx="4" style="fill:#c98b4b;stroke:var(--fig-edge)"/>
+        <path d="M430,173 q -14,-12 -26,-16" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,173 q -9,-12 -17,-16" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,173 q -4,-12 -8,-16" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,173 q 0,-12 0,-16" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,173 q 4,-12 8,-16" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,173 q 9,-12 17,-16" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M430,173 q 14,-12 26,-16" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,65 q 0,0 0,0" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <rect x="554" y="71" width="11" height="43" rx="5" style="fill:#c98b4b;stroke:var(--fig-edge)"/>
+        <path d="M560,71 q -16,-13 -29,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,71 q -11,-13 -19,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,71 q -5,-13 -9,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,71 q 0,-13 0,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,71 q 5,-13 9,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,71 q 11,-13 19,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,71 q 16,-13 29,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,115 q 0,0 0,0" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <rect x="554" y="121" width="11" height="43" rx="5" style="fill:#c98b4b;stroke:var(--fig-edge)"/>
+        <path d="M560,121 q -16,-13 -29,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,121 q -11,-13 -19,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,121 q -5,-13 -9,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,121 q 0,-13 0,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,121 q 5,-13 9,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,121 q 11,-13 19,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,121 q 16,-13 29,-18" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,168 q 0,0 0,0" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <rect x="555" y="173" width="9" height="38" rx="4" style="fill:#c98b4b;stroke:var(--fig-edge)"/>
+        <path d="M560,173 q -14,-12 -26,-16" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,173 q -9,-12 -17,-16" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,173 q -4,-12 -8,-16" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,173 q 0,-12 0,-16" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,173 q 4,-12 8,-16" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,173 q 9,-12 17,-16" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <path d="M560,173 q 14,-12 26,-16" style="stroke:var(--fig-mut);stroke-width:2;fill:none"/>
+        <line x1="470" y1="110" x2="512" y2="110" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar3)"/>
+        <text x="90" y="210" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">فرد أبوي وبرعم</text>
+        <text x="260" y="210" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">قطع عرضي</text>
+        <text x="510" y="210" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">كل جزء ينمو فردا جديدا</text>
+        </svg>
+        <figcaption>شكل توضيحي: التبرعم والتجدد في الهيدرا.</figcaption>
+      </figure><figure class="fig">
+        <svg viewBox="0 0 720 220" role="img" aria-label="التجدد في الهيدرا والبلاناريا ونجم البحر">
+<defs><marker id="ar8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--fig-edge)"/></marker></defs>
+        <ellipse cx="90" cy="100" rx="13" ry="20" style="fill:#7fb7c9;stroke:var(--fig-edge)"/><line x1="90" y1="82" x2="76" y2="64" style="stroke:var(--fig-edge);stroke-width:2.5"/><line x1="90" y1="82" x2="85" y2="64" style="stroke:var(--fig-edge);stroke-width:2.5"/><line x1="90" y1="82" x2="95" y2="64" style="stroke:var(--fig-edge);stroke-width:2.5"/><line x1="90" y1="82" x2="104" y2="64" style="stroke:var(--fig-edge);stroke-width:2.5"/>
+        <line x1="60" y1="100" x2="120" y2="100" style="stroke:var(--fig-edge);stroke-width:2;stroke-dasharray:7 6"/>
+        <line x1="140" y1="100" x2="178" y2="100" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar8)"/>
+        <ellipse cx="215" cy="78" rx="8" ry="12" style="fill:#7fb7c9;stroke:var(--fig-edge)"/><line x1="215" y1="66" x2="206" y2="55" style="stroke:var(--fig-edge);stroke-width:2.5"/><line x1="215" y1="66" x2="211" y2="55" style="stroke:var(--fig-edge);stroke-width:2.5"/><line x1="215" y1="66" x2="218" y2="55" style="stroke:var(--fig-edge);stroke-width:2.5"/><line x1="215" y1="66" x2="223" y2="55" style="stroke:var(--fig-edge);stroke-width:2.5"/>
+        <ellipse cx="215" cy="128" rx="8" ry="12" style="fill:#7fb7c9;stroke:var(--fig-edge)"/><line x1="215" y1="116" x2="206" y2="105" style="stroke:var(--fig-edge);stroke-width:2.5"/><line x1="215" y1="116" x2="211" y2="105" style="stroke:var(--fig-edge);stroke-width:2.5"/><line x1="215" y1="116" x2="218" y2="105" style="stroke:var(--fig-edge);stroke-width:2.5"/><line x1="215" y1="116" x2="223" y2="105" style="stroke:var(--fig-edge);stroke-width:2.5"/>
+        <text x="150" y="172" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">الهيدرا</text>
+        <path d="M346,100 q18,-12 34,0 q18,12 34,0 q18,12 34,0" style="fill:none;stroke:#c98b4b;stroke-width:9;stroke-linecap:round"/>
+        <line x1="380" y1="72" x2="380" y2="128" style="stroke:var(--fig-edge);stroke-width:2;stroke-dasharray:7 6"/>
+        <line x1="430" y1="100" x2="468" y2="100" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar8)"/>
+        <path d="M499,80 q10,-7 20,0 q10,7 20,0 q10,7 20,0" style="fill:none;stroke:#c98b4b;stroke-width:5;stroke-linecap:round"/>
+        <path d="M499,126 q10,-7 20,0 q10,7 20,0 q10,7 20,0" style="fill:none;stroke:#c98b4b;stroke-width:5;stroke-linecap:round"/>
+        <text x="440" y="172" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">البلاناريا</text>
+        <polygon points="620,70 627,89 648,90 632,104 637,124 620,113 602,124 607,104 591,90 612,89" style="fill:#c98b4b;stroke:var(--fig-edge);stroke-width:2"/>
+        <line x1="620" y1="66" x2="620" y2="134" style="stroke:var(--fig-edge);stroke-width:2;stroke-dasharray:7 6"/>
+        <text x="620" y="172" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">نجم البحر</text>
+        </svg>
+        <figcaption>شكل توضيحي: قطع الجسم في الهيدرا والبلاناريا ونجم البحر ثم نمو كل جزء إلى فرد جديد.</figcaption>
+      </figure><h3 class="sub-h">1 التجدد في الهيدرا <span dir="ltr" style="unicode-bidi:isolate">Regeneration in Hydra</span></h3><p>إذا قطعت الهيدرا إلى عدة أجزاء في مستوى عرضي أو طولي ينمو كل جزء مكونا فردا جديدا.</p><h3 class="sub-h">2 التجدد في دودة البلاناريا <span dir="ltr" style="unicode-bidi:isolate">Regeneration in Planarians</span></h3><p>إذا قطعت ديدان البلاناريا عرضيا أو لجزئين طوليين فإن كل جزء منها ينمو إلى فرد جديد.</p><h3 class="sub-h">3 التجدد في نجم البحر <span dir="ltr" style="unicode-bidi:isolate">Regeneration in Starfish</span></h3><p>يمكن أن تتجدد أحد أذرع نجم البحر إذا قطع مع قطعة من قرصه الوسطي إلى فرد كامل مستقل خلال مدة قد تصل إلى عام.</p>
+    </section>
+
+    <section class="body-sec">
+      <h2>رابعا: التكاثر بالجراثيم <span dir="ltr" style="unicode-bidi:isolate">Sporogony</span></h2>
+      <ul><li>يعتبر هذا النوع من التكاثر من أشهر وأكثر طرق التكاثر شيوعا لدى النباتات لتميز بما يلي:</li><li><ul><li>سرعة الإنتاج ووفرة النسل</li><li>الانتشار لمسافات بعيدة (الهواء)</li><li>تحمل الظروف القاسية</li><li>تتكاثر بهذه الصورة.</li></ul></li><li>كثير من الفطريات: كفطر عيش الغراب</li><li>وطحلب عيش الغراب وفطر البنسليوم</li><li>بعض الطحالب والسراخس</li><li>يتم ذلك بواسطة خلايا وحيدة تعرف بالجراثيم متحورة للنمو مباشرة إلى أفراد كاملة عندما تتواجد في وسط ملائم للنمو</li></ul><figure class="fig">
+        <svg viewBox="0 0 720 220" role="img" aria-label="التكاثر بالجراثيم في الفطر">
+<defs><marker id="ar4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--fig-edge)"/></marker></defs><path d="M60,120 q0,-52 60,-52 q60,0 60,52 z" style="fill:#c98b4b;stroke:var(--fig-edge)"/>
+        <rect x="112" y="120" width="16" height="52" rx="6" style="fill:#c98b4b;stroke:var(--fig-edge)"/>
+        <text x="120" y="200" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">فطر ناضج</text>
+        <circle cx="250" cy="60" r="7" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="270" cy="84" r="7" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="238" cy="96" r="7" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="276" cy="116" r="7" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="250" cy="130" r="7" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="292" cy="66" r="7" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <text x="262" y="200" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">جراثيم تتحرر وتنتشر</text>
+        <line x1="330" y1="96" x2="392" y2="96" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar4)"/>
+        <circle cx="470" cy="120" r="16" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="470" cy="120" r="5" style="fill:#2b6f86"/>
+        <text x="470" y="200" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">جرثومة في وسط ملائم</text>
+        <line x1="516" y1="112" x2="576" y2="112" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar4)"/>
+        <path d="M600,140 q0,-40 46,-40 q46,0 46,40 z" style="fill:#c98b4b;stroke:var(--fig-edge)"/>
+        <rect x="638" y="140" width="14" height="40" rx="6" style="fill:#c98b4b;stroke:var(--fig-edge)"/>
+        <text x="646" y="200" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">فرد جديد</text>
+        </svg>
+        <figcaption>شكل توضيحي: التكاثر بالجراثيم في الفطر.</figcaption>
+      </figure><h3 class="sub-h">تركيب الجرثومة</h3><ul><li>تتكون من سيتوبلازم به كمية قليلة من الماء ونواة وتحاط بجدار سميك.</li></ul><h3 class="sub-h">مراحل التكاثر بالجراثيم</h3><ul><li>بعد نضج الجرثومة تتحرر من النبات الأم لتنتشر في الهواء</li><li>عند وصولها إلى وسط ملائم للنمو تمتص الماء وينشق جدارها</li><li>تنقسم عدة مرات ميتوزيا حتى تنمو لفرد جديد</li></ul>
+    </section>
+
+    <section class="body-sec">
+      <h2>خامسا: التوالد البكري <span dir="ltr" style="unicode-bidi:isolate">Parthenogenesis</span></h2>
+      <ul><li>يعتبر هذا النوع من التكاثر اللاجنسي نوعا خاصا حيث يتم إنتاج فرد جديد من فرد أنثى واحد ويحدث ذلك لعدم قدرة البويضة على النمو لتكوين فرد جديد دون الحاجة للإخصاب من مشيج ذكري.</li><li>يتم التوالد البكري في عدد من الديدان والقشريات والحشرات.</li><li>يمكن أن يحدث طبيعيا أو صناعيا.</li></ul><h3 class="sub-h">1 التوالد البكري الطبيعي</h3><h3 class="sub-h">التوالد البكري الطبيعي في نحل العسل</h3><p>يتحدد الجنس في نحل العسل على أساس عدد الصبغيات.</p><figure class="fig">
+        <svg viewBox="0 0 720 272" role="img" aria-label="دورة حياة نحل العسل">
+<defs><marker id="ar10" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--fig-edge)"/></marker></defs>
+        <rect x="30" y="104" width="150" height="48" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="105.0" y="133.4" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">ملكة (2ن)</text>
+        <line x1="190" y1="128" x2="226" y2="128" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar10)"/>
+        <rect x="236" y="104" width="96" height="48" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="284.0" y="133.4" text-anchor="middle" style="fill:var(--fig-ink)" font-size="15">بيض</text>
+        <line x1="300" y1="116" x2="356" y2="66" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar10)"/>
+        <line x1="300" y1="140" x2="356" y2="196" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar10)"/>
+        <rect x="366" y="44" width="150" height="44" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="441.0" y="71.04" text-anchor="middle" style="fill:var(--fig-ink)" font-size="14">بيض غير مخصب</text>
+        <rect x="366" y="178" width="150" height="44" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="441.0" y="205.04" text-anchor="middle" style="fill:var(--fig-ink)" font-size="14">بيض مخصب</text>
+        <line x1="526" y1="66" x2="566" y2="66" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar10)"/>
+        <line x1="526" y1="200" x2="566" y2="190" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar10)"/>
+        <rect x="576" y="44" width="118" height="44" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="635.0" y="71.04" text-anchor="middle" style="fill:var(--fig-ink)" font-size="14">ذكور (ن)</text>
+        <rect x="576" y="166" width="118" height="40" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="635.0" y="190.68" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">شغالات (2ن)</text>
+        <rect x="576" y="210" width="118" height="40" rx="9" style="fill:var(--fig-panel);stroke:var(--fig-edge);stroke-width:2"/><text x="635.0" y="234.68" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">ملكات (2ن)</text>
+        <line x1="526" y1="196" x2="566" y2="224" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar10)"/>
+        </svg>
+        <figcaption>شكل توضيحي: تحديد الجنس في نحل العسل على أساس عدد الصبغيات.</figcaption>
+      </figure><h3 class="sub-h">التوالد البكري الطبيعي في حشرة المن</h3><p>يبدأ التكاثر في حشرة المن من الأفراد الناتجة من حشرة المن «ثنائية المجموعة الصبغية».</p><h3 class="sub-h">الدليل الإضافي (بنك المعرفة)</h3><p>يمكن تقسيم التوالد البكري حسب استمرارية حدوثه إلى:</p><ul><li><strong>توالد بكري دائم:</strong> كما في نحل العسل، فعندما تضع الملكة بيضا غير مخصب ينتج ذكورا، أما البيض المخصب فتنتج شغالات أو ملكات حسب نوع الغذاء بعد ذلك (تنتج ذكورا أو إناثا حسب الحاجة).</li><li><strong>توالد بكري مؤقت:</strong> يحدث من وقت لآخر بدون نظام بالرغم من وجود الذكر، كما في فراش الحديد.</li><li><strong>توالد بكري دوري:</strong> كما في حشرة المن حيث تتكاثر جنسيا (ظروف غير مناسبة) شتاء وخريفا، بالتناوب مع التوالد البكري (ظروف مناسبة) ربيعا وصيفا لتنتج إناثا تتكاثر جنسيا مع الذكور التي تنتج جنسيا شتاء وخريفا.</li></ul><h3 class="sub-h">2 التوالد البكري الصناعي</h3><ul><li><strong>يحدث في نجم البحر والضفدعة:</strong> يتم تنشيط البويضات بواسطة تعريضها لصدمة حرارية أو كهربائية أو للإشعاع أو لبعض الأملاح أو للرج أو للوخر بالليزر فتتضاعف الصبغيات بدون إخصاب مكونة أفرادا تشبه الأم تماما.</li><li><strong>يحدث في الأرانب:</strong> حيث يتم استخدام منشطات مماثلة لتكوين أجنة مبكرة من بويضاتها.</li></ul>
+    </section>
+
+    <section class="body-sec">
+      <h2>سادسا: زراعة الأنسجة <span dir="ltr" style="unicode-bidi:isolate">Tissue Culture</span></h2>
+      <ul><li>يقصد بزراعة الأنسجة إنماء نسيج حي تحتوي خلاياه على المعلومات الوراثية الكاملة في وسط غذائي شبه طبيعي (يحتوي على الهرمونات النباتية بنسب معينة) ثم متابعة تميز أنسجتها وتغذيتها نحو إنتاج أفراد جديدة يمكن الحصول على أفراد تشبه النبات الأبوي في تركيبها الوراثي بكميات كبيرة وفي أوقات قصيرة.</li></ul><h3 class="sub-h">تجارب زراعة أنسجة</h3><ul><li>تم فصل أجزاء صغيرة من نبات الجزر ووضعها في أنابيب زجاجية تحتوي على بيئة غذائية تحتوي على جميع الهرمونات النباتية والعناصر الغذائية الضرورية فنمت هذه الأجزاء وتغيرت إلى نبات جزر كامل، ثم تم فصل خلايا منفردة من نسيج نبات الجزر الناتج وزرعها بنفس الطريقة فنمت أيضا إلى نبات جزر كامل.</li><li>تم فصل خلايا من أوراق نبات الطباق وزراعتها كما حدث سابقا فأمكن الحصول على نبات طباق كامل.</li></ul><figure class="fig">
+        <svg viewBox="0 0 720 220" role="img" aria-label="زراعة الأنسجة في نبات الجزر">
+<defs><marker id="ar9" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--fig-edge)"/></marker></defs>
+        <path d="M60,130 L74,72 L86,130 Z" style="fill:#c98b4b;stroke:var(--fig-edge);stroke-width:2"/>
+        <line x1="74" y1="72" x2="62" y2="48" style="stroke:#5f9e58;stroke-width:3"/>
+        <line x1="74" y1="72" x2="86" y2="48" style="stroke:#5f9e58;stroke-width:3"/>
+        <text x="74" y="168" text-anchor="middle" style="fill:var(--fig-ink)" font-size="14">جذر الجزر</text>
+        <circle cx="160" cy="88" r="11" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="160" cy="88" r="3.5" style="fill:#2b6f86"/>
+        <circle cx="186" cy="108" r="11" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="186" cy="108" r="3.5" style="fill:#2b6f86"/>
+        <circle cx="160" cy="122" r="11" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="160" cy="122" r="3.5" style="fill:#2b6f86"/>
+        <circle cx="188" cy="84" r="11" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <circle cx="188" cy="84" r="3.5" style="fill:#2b6f86"/>
+        <text x="174" y="168" text-anchor="middle" style="fill:var(--fig-ink)" font-size="14">عدة خلايا</text>
+        <line x1="118" y1="100" x2="138" y2="100" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar9)"/>
+        <path d="M280,54 L280,120 a26,26 0 0,0 52,0 L332,54 Z" style="fill:#eaf2f5;stroke:var(--fig-edge);stroke-width:2.5"/>
+        <path d="M282,96 L330,96 a26,26 0 0,1 -48,0 Z" style="fill:#9ec9b6;stroke:none"/>
+        <circle cx="306" cy="106" r="9" style="fill:#7fb7c9;stroke:var(--fig-edge)"/>
+        <text x="306" y="168" text-anchor="middle" style="fill:var(--fig-ink)" font-size="14">وسط غذائي</text>
+        <line x1="350" y1="100" x2="372" y2="100" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar9)"/>
+        <path d="M404,132 L404,96 a18,18 0 0,1 36,0 L440,132 Z" style="fill:#eaf2f5;stroke:var(--fig-edge);stroke-width:2"/>
+        <circle cx="422" cy="106" r="10" style="fill:#5f9e58;stroke:var(--fig-edge)"/>
+        <text x="422" y="168" text-anchor="middle" style="fill:var(--fig-ink)" font-size="14">جنين</text>
+        <line x1="460" y1="100" x2="482" y2="100" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar9)"/>
+        <line x1="512" y1="132" x2="512" y2="96" style="stroke:#5f9e58;stroke-width:4"/>
+        <line x1="512" y1="112" x2="494" y2="92" style="stroke:#5f9e58;stroke-width:3"/>
+        <line x1="512" y1="104" x2="530" y2="84" style="stroke:#5f9e58;stroke-width:3"/>
+        <text x="512" y="168" text-anchor="middle" style="fill:var(--fig-ink)" font-size="14">بادرة</text>
+        <line x1="546" y1="100" x2="568" y2="100" style="stroke:var(--fig-edge);stroke-width:2.5;fill:none" marker-end="url(#ar9)"/>
+        <path d="M624,132 L638,78 L652,132 Z" style="fill:#c98b4b;stroke:var(--fig-edge);stroke-width:2"/>
+        <line x1="638" y1="78" x2="620" y2="52" style="stroke:#5f9e58;stroke-width:3"/>
+        <line x1="638" y1="78" x2="656" y2="52" style="stroke:#5f9e58;stroke-width:3"/>
+        <text x="638" y="168" text-anchor="middle" style="fill:var(--fig-ink)" font-size="14">نبات كامل</text>
+        </svg>
+        <figcaption>شكل توضيحي: زراعة الأنسجة في نبات الجزر من جذر إلى نبات كامل.</figcaption>
+      </figure><h3 class="sub-h">أهمية زراعة الأنسجة</h3><ul><li>إكثار نباتات نادرة أو ذات سلالات ممتازة خالية من الأمراض أو أكثر مقاومة للأمراض.</li><li>إنتاج النباتات الغذائية بأعداد هائلة وفي فترات زمنية قصيرة لحل مشكلة نقص الغذاء.</li><li>إكثار النباتات والحصول على أجزاء خضرية وشتلات في وقت أسرع من الزراعة بالبذرة خاصة في أشجار الفاكهة.</li><li>إمكانية الحصول على نباتات جديدة من نباتات أبوية ذات صفات وراثية واقتصادية عالية.</li><li>التحكم في موعد زراعة الأنسجة: حيث أمكن حفظ الأنسجة المختبرة للزراعة في النيتروجين المسال لتبريدها لمدة طويلة للإبقاء على حيويتها لحين زراعتها.</li></ul>
     </section>
     <div class="lesson-nav">
       <a href="biology-v2-ch3.html">→ كل دروس الفصل</a>
       <a href="biology-v2-ch3-l1.html">→ الدرس السابق</a>
       <a href="biology-v2-ch3-l3.html">الدرس التالي ←</a>
+      <a href="#sharh">الشرح</a>
     </div>
   </section>
 </main>
