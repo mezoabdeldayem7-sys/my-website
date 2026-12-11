@@ -244,6 +244,11 @@ body.light-mode .b3d-label{background:rgba(255,255,255,.94);color:#8a6a1f;border
 body.light-mode .b3d-load{background:rgba(247,249,252,.7);color:#8a6a1f}
 .b3d-fallback{display:none;position:absolute;left:10px;right:10px;bottom:34px;z-index:4;text-align:center;font-size:12px;line-height:1.6;color:#e0b96a;background:rgba(9,15,24,.92);border:1px solid rgba(196,155,83,.45);border-radius:9px;padding:7px 10px}
 body.light-mode .b3d-fallback{background:rgba(255,255,255,.95);color:#8a6a1f;border-color:#d9c79a}
+.bone-bar{margin-top:10px;padding:9px 12px;border-radius:10px;background:#141b25;border:1px solid #2a3644;color:#8fa2b8;font-size:13px;text-align:center;min-height:38px;display:flex;align-items:center;justify-content:center;line-height:1.5}
+.bone-bar.on{background:#1d2733;border-color:#c49b53;color:#f0d9a8;font-weight:bold;font-size:15px}
+.bone-bar[dir],.bone-bar{overflow-wrap:anywhere}
+.btn:disabled{opacity:.42;cursor:default}
+.btn.on{background:#3a2f18;border-color:#c49b53;color:#f0d9a8}
 .b3d-attrib{font-size:10.5px;color:#6f8098;line-height:1.6;margin-top:8px}
 .b3d-attrib a{color:#c49b53}
 @media(max-width:640px){.stage-tall{height:520px}.b3d-hint{display:none}}
@@ -358,11 +363,7 @@ body.light-mode .bone-bar button{background:#fff;border-color:#cbd5e2;color:#334
       <span class="branch-icon">💪</span><strong>الدعامة والحركة</strong>
       <small>نظرية الخيوط المنزلقة بالساركومير، ومستكشف الهيكل والمفاصل، والدعامة في النبات.</small>
     </button>
-    <button class="branch-card" type="button" data-open="bones">
-      <span class="chap">الفصل الأول · الدعامة والحركة</span>
-      <span class="branch-icon">🦴</span><strong>الهيكل العظمي</strong>
-      <small>الهيكل كامل بكل عظمة على حدة، والعمود الفقري بفقراته الأربعة وعشرين مرقّمة. اضغط على أي جزء يطلعلك اسمه بالعربي.</small>
-    </button>
+    
     <button class="branch-card" type="button" data-open="hormones">
       <span class="chap">الفصل الثاني</span>
       <span class="branch-icon">🧪</span><strong>التنسيق الهرموني</strong>
@@ -534,89 +535,6 @@ body.light-mode .bone-bar button{background:#fff;border-color:#cbd5e2;color:#334
 </section>
 
 <!-- ===================== معمل الهيكل العظمي (تابع للفصل الأول) ===================== -->
-<section class="bio-workspace" id="ws-bones" data-branch="bones">
-  <div class="workspace-nav">
-    <strong>🦴 معمل الهيكل العظمي</strong>
-    <button type="button" class="back-btn">↩ العودة إلى فصول المعمل</button>
-  </div>
-  <div class="bio-wrap">
-    <header class="bio-head">
-      <div>
-        <span class="kicker">الفصل الأول · الدعامة والحركة</span>
-        <h2>الهيكل العظمي</h2>
-        <p>الهيكل العظمي هو الدعامة الداخلية اللي بيحافظ بيها الإنسان على شكله ويقاوم الجاذبية، وبيحمي الأعضاء الداخلية، وبيشتغل كرافعة للعضلات عشان الحركة. اضغط على أي عظمة في الرسم يطلعلك اسمها، ولو عايز تركز على عظمة واحدة اعرضها لوحدها. وفي الجزء التاني هتشوف العمود الفقري من الجانب، فقرة فقرة.</p>
-      </div>
-      <span class="live">● محاكاة تفاعلية</span>
-    </header>
-
-    <div class="bio-layout">
-      <aside class="bio-side">
-        <h3>أجزاء المعمل</h3>
-        <button class="bio-tab active" type="button" data-tab="full"><span>🦴</span> الهيكل الكامل</button>
-        <button class="bio-tab" type="button" data-tab="spine"><span>🧍</span> العمود الفقري</button>
-        <div class="side-tip"><strong>طريقة الاستخدام</strong> اضغط على أي عظمة في الرسم، واسمها هيظهر في الشريط اللي تحت الرسم. ولو عايز تشوفها لوحدها من غير باقي الهيكل اضغط «اعرض العظمة لوحدها».</div>
-      </aside>
-
-      <main class="bio-main">
-
-        <!-- الهيكل الكامل -->
-        <div class="sub active" data-panel="full">
-          <section class="card bone-card">
-            <h3>الهيكل العظمي كامل <small>اضغط على أي عظمة</small></h3>
-            <div class="bone-stage" id="boneStage"></div>
-            <p class="bone-status" id="boneStatus">جارٍ تحميل الرسم…</p>
-            <div class="bone-bar" id="boneBar">
-              <span data-nm>اضغط على أي عظمة في الرسم</span>
-              <button type="button" id="boneSolo" disabled>اعرض العظمة لوحدها</button>
-            </div>
-            <p class="hint" style="margin-top:10px">الرسم التشريحي من مكتبة ويكيميديا (ملكية عامة)، وكل عظمة فيه على حدة.</p>
-          </section>
-
-          <section class="card">
-            <h3>بيانات العظمة المختارة</h3>
-            <div class="grid2">
-              <div class="info-box"><h4>العظمة المختارة</h4><p id="bonePick">مفيش عظمة مختارة</p></div>
-              <div class="info-box"><h4>نوع الهيكل</h4><p>هيكل داخلي عظمي</p></div>
-            </div>
-            <div class="metrics" style="margin-top:12px">
-              <div class="reading"><small>عدد عظام الهيكل</small><strong class="ltr">206</strong></div>
-              <div class="reading"><small>عدد الفقرات</small><strong class="ltr">24</strong></div>
-              <div class="reading"><small>أزواج الضلوع</small><strong class="ltr">12</strong></div>
-              <div class="reading ok"><small>وظيفة الهيكل</small><strong>دعامة وحماية</strong></div>
-            </div>
-            <p class="hint" style="margin-top:10px">الهيكل العظمي بيقوم بتلات وظايف: الدعامة، والحماية، والحركة. العظام بترتبط ببعضها عند المفاصل، والعضلات بتشد عليها عشان تتحرك.</p>
-          </section>
-        </div>
-
-        <!-- العمود الفقري -->
-        <div class="sub" data-panel="spine">
-          <section class="card bone-card">
-            <h3>العمود الفقري من الجانب <small>اضغط على أي فقرة</small></h3>
-            <div class="bone-stage" id="spineStage"></div>
-            <p class="bone-status" id="spineStatus">جارٍ تحميل الرسم…</p>
-            <div class="bone-bar" id="spineBar">
-              <span data-nm>اضغط على أي فقرة في الرسم</span>
-              <button type="button" id="spineSolo" disabled>اعرض الفقرة لوحدها</button>
-            </div>
-            <p class="hint" style="margin-top:10px">الفقرات مرقّمة بالترتيب من فوق لتحت في كل منطقة، والأرقام في الرسم عربية.</p>
-          </section>
-
-          <section class="card">
-            <h3>تقسيم العمود الفقري</h3>
-            <div class="metrics">
-              <div class="reading"><small>الفقرات العنقية</small><strong class="ltr">7</strong></div>
-              <div class="reading"><small>الفقرات الصدرية</small><strong class="ltr">12</strong></div>
-              <div class="reading"><small>الفقرات القطنية</small><strong class="ltr">5</strong></div>
-              <div class="reading ok"><small>إجمالي الفقرات</small><strong class="ltr">24</strong></div>
-            </div>
-            <p class="hint" style="margin-top:10px">العمود الفقري بيمتد من الجمجمة لحد الحوض، وبينتهي بالعجز والعصعص. الفقرات العنقية بتحمل الرأس، والصدرية بتتصل بيها الضلوع، والقطنية هي الأكبر وأقوى جزء في العمود.</p>
-          </section>
-        </div>
-
-      </main>
-    </div>
-  </div>
-</section>
 
 <!-- ===================== الفصل الثاني: التنسيق الهرموني ===================== -->
 <section class="bio-workspace" id="ws-hormones" data-branch="hormones">
@@ -1220,11 +1138,17 @@ body.light-mode .bone-bar button{background:#fff;border-color:#cbd5e2;color:#334
             <span class="stage-tag" id="bodyTag">أربع طبقات ظاهرة</span>
             <span class="b3d-hint">اسحب للدوران · عجلة الماوس للتقريب · اضغط على أي جزء</span>
           </div>
+          <div class="bone-bar" id="boneBar">اضغط على عظمة في المجسم</div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn" type="button" id="boneIsolate" disabled>اعرض العظمة لوحدها</button>
+            <button class="btn" type="button" id="boneHide" disabled>اخفي العظمة دي</button>
+            <button class="btn" type="button" id="boneRestore" disabled>رجّع كل العظام</button>
+          </div>
           <div class="btn-row" style="margin-top:10px">
             <button class="btn" type="button" id="b3dReset">↻ إعادة ضبط الزاوية</button>
             <button class="btn" type="button" id="b3dLabelsBtn">الملصقات: تشغيل</button>
           </div>
-          <p class="b3d-attrib">المجسم: Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0)؛ تعديل وإعادة بناء بواسطة open-anatomy-3d (https://github.com/MervinR07/open-anatomy-3d) برخصة CC BY 4.0، وتم في هذه الصفحة تغيير الألوان وترتيب الطبقات وشد الطبقات الداخلية تحت الجلد وإضافة سروال تغطية. النموذج ثلاثي الأبعاد لجسم ذكر بالغ في وضع تشريحي أمامي.</p>
+          <p class="b3d-attrib">المجسم: BodyParts3D، أرشيف قاعدة بيانات BodyParts3D (Database Center for Life Science، اليابان) برخصة <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">CC BY 4.0</a>؛ الهيكل العظمي في هذه الصفحة متعاد بناؤه من الأرشيف: كل عظمة مجسم منفصل، وتم تحويل الإحداثيات وتبسيط الشبكات (decimation) وتقليل حجم الملف. الطبقات الأخرى من نموذج open-anatomy-3d برخصة CC BY 4.0، وتم تغيير الألوان وترتيب الطبقات. النموذج لجسم ذكر بالغ في وضع تشريحي أمامي.</p>
         </section>
 
         <section class="card">
@@ -3446,248 +3370,6 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
 
 <script>
 /* ===================== معمل الهيكل العظمي (الفصل الأول) ===================== */
-(function(){
-  "use strict";
-  var MODS=window.MODS||(window.MODS={});
-
-  var SKELETON=[
-    {k:"skull",   n:"عظم الجمجمة",       ids:["Skull"]},
-    {k:"mandible",n:"عظم الفك السفلي",   ids:["Mandible"]},
-    {k:"cervical",n:"الفقرات العنقية",   ids:["CervicalVertebrae"]},
-    {k:"thoracic",n:"الفقرات الصدرية",   ids:["ThoracicVertebrae"]},
-    {k:"lumbar",  n:"الفقرات القطنية",   ids:["LumbarVertebrae"]},
-    {k:"sacrum",  n:"العجز",             ids:["Sacrum"]},
-    {k:"coccyx",  n:"العصعص",            ids:["Coccyx"]},
-    {k:"clavR",   n:"الترقوة اليمنى",    ids:["ClavicleRight"]},
-    {k:"clavL",   n:"الترقوة اليسرى",    ids:["ClavicleLeft"]},
-    {k:"scapula", n:"لوح الكتف",         ids:["Scapula"]},
-    {k:"sternum", n:"عظم القص",          ids:["Manubrium","Sternum"]},
-    {k:"ribs",    n:"الضلوع",            ids:["g845"]},
-    {k:"humR",    n:"عظم العضد الأيمن",  ids:["HumerusRight"]},
-    {k:"humL",    n:"عظم العضد الأيسر",  ids:["HumerusLeft"]},
-    {k:"radR",    n:"الكعبرة اليمنى",    ids:["RadiusRight"]},
-    {k:"radL",    n:"الكعبرة اليسرى",    ids:["RadiusLeft"]},
-    {k:"ulnR",    n:"الزند الأيمن",      ids:["UlnaRight"]},
-    {k:"ulnL",    n:"الزند الأيسر",      ids:["UlnaLeft"]},
-    {k:"handR",   n:"عظام اليد اليمنى",  ids:["HandRight"]},
-    {k:"handL",   n:"عظام اليد اليسرى",  ids:["HandLeft"]},
-    {k:"pelvis",  n:"عظم الحوض",         ids:["PelvicGirdle"]},
-    {k:"femR",    n:"عظم الفخذ الأيمن",  ids:["g3760"]},
-    {k:"femL",    n:"عظم الفخذ الأيسر",  ids:["FemurLeft"]},
-    {k:"patR",    n:"الرضفة اليمنى",     ids:["PatellaRight"]},
-    {k:"patL",    n:"الرضفة اليسرى",     ids:["PatellaLeft"]},
-    {k:"tibR",    n:"عظم القصبة الأيمن", ids:["TibiaRight"]},
-    {k:"tibL",    n:"عظم القصبة الأيسر", ids:["TibiaLeft"]},
-    {k:"fibR",    n:"عظم الشظية الأيمن", ids:["FibulaRight"]},
-    {k:"fibL",    n:"عظم الشظية الأيسر", ids:["FibulaLeft"]},
-    {k:"footR",   n:"عظام القدم اليمنى", ids:["FootRight"]},
-    {k:"footL",   n:"عظام القدم اليسرى", ids:["FootLeft"]}
-  ];
-
-  function build(cfg){
-    var stage=document.getElementById(cfg.stage), bar=document.getElementById(cfg.bar),
-        soloBtn=document.getElementById(cfg.solo), status=document.getElementById(cfg.status);
-    if(!stage||!bar) return null;
-    var svg=null, bones=[], byKey={}, dimTargets=[], selKey=null, solo=false;
-
-    function setBar(text, hasBone){
-      var nm=bar.querySelector("[data-nm]")||bar;
-      nm.textContent=text;
-      bar.classList.toggle("on", !!hasBone);
-      if(soloBtn) soloBtn.disabled=!hasBone;
-    }
-    function clearDim(){
-      for(var i=0;i<dimTargets.length;i++) dimTargets[i].classList.remove("dimmed");
-    }
-    function applyDim(){
-      clearDim();
-      if(!solo||!selKey) return;
-      var keep=new Set();
-      var b=byKey[selKey];
-      if(!b) return;
-      b.els.forEach(function(el){
-        keep.add(el);
-        var n=el.parentNode;
-        while(n && n!==svg){ keep.add(n); n=n.parentNode; }
-        var ds=el.querySelectorAll("*");
-        for(var i=0;i<ds.length;i++) keep.add(ds[i]);
-      });
-      for(var i=0;i<dimTargets.length;i++){
-        var el=dimTargets[i];
-        if(!keep.has(el)) el.classList.add("dimmed");
-      }
-    }
-    function select(key){
-      var b=byKey[key];
-      if(!b) return;
-      selKey=key;
-      for(var i=0;i<bones.length;i++){
-        var x=bones[i];
-        for(var j=0;j<x.els.length;j++) x.els[j].classList.toggle("sel", x.k===key);
-      }
-      setBar(b.n,true);
-      applyDim();
-      if(cfg.onSelect) cfg.onSelect(b.n,key);
-    }
-    function nearest(x,y){
-      var best=null,bd=1e9,lim=cfg.tol||16;
-      for(var i=0;i<bones.length;i++){
-        var b=bones[i], x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
-        for(var j=0;j<b.els.length;j++){
-          var r=b.els[j].getBBox();
-          if(r.width===0&&r.height===0) continue;
-          x0=Math.min(x0,r.x); y0=Math.min(y0,r.y);
-          x1=Math.max(x1,r.x+r.width); y1=Math.max(y1,r.y+r.height);
-        }
-        if(x1<0) continue;
-        var dx=Math.max(x0-x,0,x-x1), dy=Math.max(y0-y,0,y-y1);
-        var d=Math.sqrt(dx*dx+dy*dy);
-        if(d<bd){ bd=d; best=b.k; }
-      }
-      return bd<=lim?best:null;
-    }
-    function ready(text){
-      if(!status) return;
-      status.textContent=text;
-      status.hidden=false;
-    }
-    function register(){
-      bones=[]; byKey={};
-      (cfg.map||[]).forEach(function(b){
-        var els=[];
-        (b.ids||[]).forEach(function(id){
-          var el=svg.querySelector('[id="'+id+'"]');
-          if(el) els.push(el);
-        });
-        if(!els.length) return;
-        els.forEach(function(el){ el.setAttribute("data-bone",b.k); });
-        var item={k:b.k,n:b.n,els:els};
-        bones.push(item); byKey[b.k]=item;
-      });
-      if(cfg.autoIds){
-        var groups=[].slice.call(svg.querySelectorAll("[data-id]"));
-        groups.forEach(function(g){
-          var k=g.getAttribute("data-id");
-          if(!k||byKey[k]) return;
-          g.setAttribute("data-bone",k);
-          var item={k:k,n:g.getAttribute("data-name")||"",els:[g]};
-          bones.push(item); byKey[k]=item;
-        });
-      }
-      var root=svg.querySelector("#layer3")||svg;
-      dimTargets=[].slice.call(root.querySelectorAll("*"));
-      dimTargets.push(root);
-    }
-    function load(){
-      if(stage.getAttribute("data-state")) return;
-      stage.setAttribute("data-state","loading");
-      fetch(cfg.src,{credentials:"same-origin"})
-        .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.text(); })
-        .then(function(text){
-          stage.innerHTML=text;
-          svg=stage.querySelector("svg");
-          if(!svg) throw new Error("no svg");
-          svg.setAttribute("viewBox",cfg.viewBox);
-          svg.removeAttribute("width"); svg.removeAttribute("height");
-          svg.setAttribute("role","img");
-          svg.setAttribute("aria-label",cfg.aria);
-          register();
-          stage.setAttribute("data-state","ready");
-          if(status) status.hidden=true;
-          svg.addEventListener("pointerdown",function(ev){
-            if(ev.button && ev.button!==0) return;
-            var key=null;
-            var el=document.elementFromPoint(ev.clientX,ev.clientY);
-            if(el && svg.contains(el) && el.closest){
-              var g=el.closest("[data-bone]");
-              if(g && svg.contains(g)) key=g.getAttribute("data-bone");
-            }
-            if(!key){
-              var pt=svg.createSVGPoint(); pt.x=ev.clientX; pt.y=ev.clientY;
-              var m=svg.getScreenCTM();
-              if(m){ var p=pt.matrixTransform(m.inverse()); key=nearest(p.x,p.y); }
-            }
-            if(key){ select(key); ev.preventDefault(); }
-          });
-          if(cfg.after) cfg.after(svg,bones);
-        })
-        .catch(function(){
-          stage.setAttribute("data-state","failed");
-          ready("الرسم مش محمّل. افتح الصفحة من الموقع مباشرة وأعد المحاولة.");
-        });
-    }
-    if(soloBtn){
-      soloBtn.addEventListener("click",function(){
-        if(!selKey) return;
-        solo=!solo;
-        stage.classList.toggle("solo",solo);
-        soloBtn.classList.toggle("on",solo);
-        soloBtn.textContent=solo?cfg.allLabel:cfg.soloLabel;
-        applyDim();
-      });
-    }
-    setBar(cfg.emptyLabel,false);
-    if(window.IntersectionObserver){
-      var io=new IntersectionObserver(function(entries){
-        entries.forEach(function(e){ bar.classList.toggle("pin", e.isIntersecting); });
-      },{threshold:0});
-      io.observe(stage);
-    }
-    return {load:load};
-  }
-
-  var full=build({
-    src:"skeleton-front.svg",
-    viewBox:"52 12 360 818",
-    stage:"boneStage", bar:"boneBar", solo:"boneSolo", status:"boneStatus",
-    map:SKELETON, tol:16,
-    emptyLabel:"اضغط على أي عظمة في الرسم",
-    soloLabel:"اعرض العظمة لوحدها",
-    allLabel:"رجّع كل الهيكل",
-    aria:"هيكل عظمي بشري كامل، كل عظمة على حدة",
-    onSelect:function(name){
-      var out=document.getElementById("bonePick");
-      if(out) out.textContent=name;
-    }
-  });
-
-  var spine=build({
-    src:"spine.svg",
-    viewBox:"0 0 330 960",
-    stage:"spineStage", bar:"spineBar", solo:"spineSolo", status:"spineStatus",
-    autoIds:true, tol:10,
-    emptyLabel:"اضغط على أي فقرة في الرسم",
-    soloLabel:"اعرض الفقرة لوحدها",
-    allLabel:"رجّع العمود كله",
-    aria:"عمود فقري بشري من الجانب، أربع وعشرون فقرة مرقّمة"
-  });
-
-  MODS.bones={
-    show:function(){
-      var ws=document.getElementById("ws-bones");
-      var panel=ws&&ws.querySelector(".sub.active");
-      var key=panel?panel.getAttribute("data-panel"):"full";
-      if(key==="spine"){ if(spine) spine.load(); }
-      else { if(full) full.load(); }
-    },
-    resize:function(){}
-  };
-
-  var ws=document.getElementById("ws-bones");
-  if(ws){
-    ws.querySelectorAll("[data-tab]").forEach(function(tab){
-      tab.addEventListener("click",function(){
-        var key=tab.getAttribute("data-tab");
-        if(key==="spine"){ if(spine) spine.load(); } else { if(full) full.load(); }
-      });
-    });
-    if(ws.classList.contains("on")){
-      var panel=ws.querySelector(".sub.active");
-      var key=panel?panel.getAttribute("data-panel"):"full";
-      if(key==="spine"){ if(spine) spine.load(); } else { if(full) full.load(); }
-    }
-  }
-})();
 
 </script>
 </body>
@@ -9918,7 +9600,7 @@ ankle_l:["مفصل الكاحل","مفصل بين القصبة وعظام الق
 ankle_r:["مفصل الكاحل","مفصل بين القصبة وعظام القدم، بيدي القدم المرونة."]
 };
 /* ربط أزرار الأجزاء القديمة بمفاتيح المجسم */
-var PILL2KEY={skull:"skull",spine:"spine_thoracic",sternum:"sternum",ribs:"ribs_l",clavicle:"clavicle_l",scapula:"scapula_l",humerus:"humerus_l",forearm:"forearm_l",pelvis:"pelvis",femur:"femur_l",patella:"patella_l",tibia:"lower_leg_l",deltoid:"deltoid_l",pectoral:"chest_muscles_l",biceps:"upper_arm_muscles_l",rectus:"abdominal_muscles",oblique:"abdominal_muscles",lat:"back_muscles_l",quad:"quadriceps_l",gastro:"calf_l",brain:"brain",heart:"heart",lungs:"lung_l",stomach:"stomach",liver:"liver",kidneys:"kidney_l",intestine:"colon"};
+var PILL2KEY={skull:"skull",spine:"t5",sternum:"sternum",ribs:"rib5_l",clavicle:"clavicle_l",scapula:"scapula_l",humerus:"humerus_l",forearm:"radius_l",pelvis:"hip_l",femur:"femur_l",patella:"patella_l",tibia:"tibia_l",deltoid:"deltoid_l",pectoral:"chest_muscles_l",biceps:"upper_arm_muscles_l",rectus:"abdominal_muscles",oblique:"abdominal_muscles",lat:"back_muscles_l",quad:"quadriceps_l",gastro:"calf_l",brain:"brain",heart:"heart",lungs:"lung_l",stomach:"stomach",liver:"liver",kidneys:"kidney_l",intestine:"colon"};
 
 /* ===== الحالة ===== */
 var renderer, scene, camera, controls, root, model;
@@ -9930,7 +9612,7 @@ function startLoad(){
   loadStarted=true;
   var loadEl=document.getElementById("b3dLoad"), pctEl=document.getElementById("b3dPct");
   if(loadEl) loadEl.style.display="flex";
-  loader.load("anatomy-male.glb",function(g){ if(loadEl) loadEl.style.display="none"; onLoad(g); },
+  loader.load("anatomy-male.glb?v=2",function(g){ if(loadEl) loadEl.style.display="none"; onLoad(g); },
     function(ev){
       if(!pctEl||!ev) return;
       if(ev.total) pctEl.textContent=Math.round(ev.loaded/ev.total*100)+"%";
@@ -9938,7 +9620,117 @@ function startLoad(){
     },
     function(err){ if(loadEl) loadEl.style.display="none"; fail(err); });
 }
-var LABEL_KEYS=["brain","skull","sternum","ribs_l","humerus_l","pelvis","femur_l","patella_l","deltoid_l","chest_muscles_l","abdominal_muscles","quadriceps_l","calf_l","back_muscles_l"];
+/* ===== عظام الهيكل العظمي: كل عظمة مفتاح مستقل ===== */
+var BONE_AR={
+  skull:["عظم الجمجمة","عظام مسطحة متلاحمة بمفاصل ثابتة، بتحمي المخ وأعضاء الحس."],
+  mandible:["عظم الفك السفلي","العظم الوحيد المتحرك في الجمجمة، بيمضغ وبيساعد على الكلام."],
+  hyoid:["العظم اللامي","عظم صغير في الرقبة تحت الفك، بتتعلق بيه عضلات اللسان والبلع."],
+  c1:["فقرة عنقية ١","الفقرة الأولى، بتحمل الجمجمة كلها وبتسمح بإيماءة الموافقة."],
+  c2:["فقرة عنقية ٢","الفقرة الثانية، فيها النتوء اللي بتدور عليه الفقرة الأولى."],
+  c3:["فقرة عنقية ٣","فقرة من الفقرات العنقية السبعة، بتحمل الرأس وبتسمح بحركتها."],
+  c4:["فقرة عنقية ٤","فقرة من الفقرات العنقية السبعة، بتحمل الرأس وبتسمح بحركتها."],
+  c5:["فقرة عنقية ٥","فقرة من الفقرات العنقية السبعة، بتحمل الرأس وبتسمح بحركتها."],
+  c6:["فقرة عنقية ٦","فقرة من الفقرات العنقية السبعة، بتحمل الرأس وبتسمح بحركتها."],
+  c7:["فقرة عنقية ٧","فقرة من الفقرات العنقية السبعة، بتحمل الرأس وبتسمح بحركتها."],
+  t1:["فقرة صدرية ١","فقرة صدرية بيتصل بيها زوج من الضلوع، وهي اللي بتشيل القفص الصدري."],
+  t2:["فقرة صدرية ٢","فقرة صدرية بيتصل بيها زوج من الضلوع، وهي اللي بتشيل القفص الصدري."],
+  t3:["فقرة صدرية ٣","فقرة صدرية بيتصل بيها زوج من الضلوع، وهي اللي بتشيل القفص الصدري."],
+  t4:["فقرة صدرية ٤","فقرة صدرية بيتصل بيها زوج من الضلوع، وهي اللي بتشيل القفص الصدري."],
+  t5:["فقرة صدرية ٥","فقرة صدرية بيتصل بيها زوج من الضلوع، وهي اللي بتشيل القفص الصدري."],
+  t6:["فقرة صدرية ٦","فقرة صدرية بيتصل بيها زوج من الضلوع، وهي اللي بتشيل القفص الصدري."],
+  t7:["فقرة صدرية ٧","فقرة صدرية بيتصل بيها زوج من الضلوع، وهي اللي بتشيل القفص الصدري."],
+  t8:["فقرة صدرية ٨","فقرة صدرية بيتصل بيها زوج من الضلوع، وهي اللي بتشيل القفص الصدري."],
+  t9:["فقرة صدرية ٩","فقرة صدرية بيتصل بيها زوج من الضلوع، وهي اللي بتشيل القفص الصدري."],
+  t10:["فقرة صدرية ١٠","فقرة صدرية بيتصل بيها زوج من الضلوع، وهي اللي بتشيل القفص الصدري."],
+  t11:["فقرة صدرية ١١","فقرة صدرية بيتصل بيها زوج من الضلوع، وهي اللي بتشيل القفص الصدري."],
+  t12:["فقرة صدرية ١٢","فقرة صدرية بيتصل بيها زوج من الضلوع، وهي اللي بتشيل القفص الصدري."],
+  l1:["فقرة قطنية ١","فقرة من الفقرات القطنية الخمسة، بتشيل أكبر جزء من وزن الجسم."],
+  l2:["فقرة قطنية ٢","فقرة من الفقرات القطنية الخمسة، بتشيل أكبر جزء من وزن الجسم."],
+  l3:["فقرة قطنية ٣","فقرة من الفقرات القطنية الخمسة، بتشيل أكبر جزء من وزن الجسم."],
+  l4:["فقرة قطنية ٤","فقرة من الفقرات القطنية الخمسة، بتشيل أكبر جزء من وزن الجسم."],
+  l5:["فقرة قطنية ٥","فقرة من الفقرات القطنية الخمسة، بتشيل أكبر جزء من وزن الجسم."],
+  sacrum:["العجز","خمس فقرات ملتحمة في آخر العمود، بتنقل وزن الجسم للحوض."],
+  sternum:["عظم القص","عظم مسطح في منتصف الصدر بتتصل بيه الضلوع من قدام."],
+  rib1_l:["الضلع ١ الأيسر","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib2_l:["الضلع ٢ الأيسر","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib3_l:["الضلع ٣ الأيسر","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib4_l:["الضلع ٤ الأيسر","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib5_l:["الضلع ٥ الأيسر","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib6_l:["الضلع ٦ الأيسر","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib7_l:["الضلع ٧ الأيسر","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib8_l:["الضلع ٨ الأيسر","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib9_l:["الضلع ٩ الأيسر","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib10_l:["الضلع ١٠ الأيسر","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib11_l:["الضلع ١١ الأيسر","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib12_l:["الضلع ١٢ الأيسر","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib1_r:["الضلع ١ الأيمن","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib2_r:["الضلع ٢ الأيمن","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib3_r:["الضلع ٣ الأيمن","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib4_r:["الضلع ٤ الأيمن","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib5_r:["الضلع ٥ الأيمن","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib6_r:["الضلع ٦ الأيمن","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib7_r:["الضلع ٧ الأيمن","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib8_r:["الضلع ٨ الأيمن","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib9_r:["الضلع ٩ الأيمن","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib10_r:["الضلع ١٠ الأيمن","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib11_r:["الضلع ١١ الأيمن","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  rib12_r:["الضلع ١٢ الأيمن","ضلع من القفص الصدري، بيحمي القلب والرئتين وبيتحرك مع التنفس."],
+  clavicle_l:["الترقوة الأيسر","عظم طويل رفيع بيثبت الكتف وبيسمح للذراع تتحرك."],
+  scapula_l:["لوح الكتف الأيسر","عظم مسطح على الظهر، عضلات الكتف بتتصل بيه وهو اللي بيدي الكتف مداه."],
+  humerus_l:["عظم العضد الأيسر","عظم الذراع العلوي، بيعمل كرافعة في الكتف والمرفق."],
+  radius_l:["الكعبرة الأيسر","عظم الساعد الجانبي، بيدور حوالين الزند عشان الكف يتقلب."],
+  ulna_l:["الزند الأيسر","عظم الساعد الداخلي، بيكوّن مفصل المرفق مع العضد."],
+  hip_l:["عظم الحوض الأيسر","عظم الحوض، بيدعم أعضاء البطن وبيوصل وزن الجسم للساق."],
+  femur_l:["عظم الفخذ الأيسر","أطول وأقوى عظم في الجسم، بيرتكز في تجويف الحوض."],
+  patella_l:["الرضفة الأيسر","عظم صغير قدام الركبة، بيحمي المفصل وبيزوّد كفاءة الرباعية."],
+  tibia_l:["عظم القصبة الأيسر","عظم الساق الكبير، بيحمل وزن الجسم."],
+  fibula_l:["عظم الشظية الأيسر","عظم الساق الرفيع، بيثبت الكاحل وبيشد عليه العضلات."],
+  hand_l:["عظام اليد الأيسر","عظام اليد الصغيرة، بتدي اليد قدرتها على الحركة الدقيقة."],
+  foot_l:["عظام القدم الأيسر","عظام القدم، بتكوّن أقواس القدم اللي بتوزع الوزن."],
+  clavicle_r:["الترقوة الأيمن","عظم طويل رفيع بيثبت الكتف وبيسمح للذراع تتحرك."],
+  scapula_r:["لوح الكتف الأيمن","عظم مسطح على الظهر، عضلات الكتف بتتصل بيه وهو اللي بيدي الكتف مداه."],
+  humerus_r:["عظم العضد الأيمن","عظم الذراع العلوي، بيعمل كرافعة في الكتف والمرفق."],
+  radius_r:["الكعبرة الأيمن","عظم الساعد الجانبي، بيدور حوالين الزند عشان الكف يتقلب."],
+  ulna_r:["الزند الأيمن","عظم الساعد الداخلي، بيكوّن مفصل المرفق مع العضد."],
+  hip_r:["عظم الحوض الأيمن","عظم الحوض، بيدعم أعضاء البطن وبيوصل وزن الجسم للساق."],
+  femur_r:["عظم الفخذ الأيمن","أطول وأقوى عظم في الجسم، بيرتكز في تجويف الحوض."],
+  patella_r:["الرضفة الأيمن","عظم صغير قدام الركبة، بيحمي المفصل وبيزوّد كفاءة الرباعية."],
+  tibia_r:["عظم القصبة الأيمن","عظم الساق الكبير، بيحمل وزن الجسم."],
+  fibula_r:["عظم الشظية الأيمن","عظم الساق الرفيع، بيثبت الكاحل وبيشد عليه العضلات."],
+  hand_r:["عظام اليد الأيمن","عظام اليد الصغيرة، بتدي اليد قدرتها على الحركة الدقيقة."],
+  foot_r:["عظام القدم الأيمن","عظام القدم، بتكوّن أقواس القدم اللي بتوزع الوزن."],
+};
+var BONE_KEYS=["skull","mandible","hyoid","c1","c2","c3","c4","c5","c6","c7","t1","t2","t3","t4","t5","t6","t7","t8","t9","t10","t11","t12","l1","l2","l3","l4","l5","sacrum","sternum","rib1_l","rib2_l","rib3_l","rib4_l","rib5_l","rib6_l","rib7_l","rib8_l","rib9_l","rib10_l","rib11_l","rib12_l","rib1_r","rib2_r","rib3_r","rib4_r","rib5_r","rib6_r","rib7_r","rib8_r","rib9_r","rib10_r","rib11_r","rib12_r","clavicle_l","scapula_l","humerus_l","radius_l","ulna_l","hip_l","femur_l","patella_l","tibia_l","fibula_l","hand_l","foot_l","clavicle_r","scapula_r","humerus_r","radius_r","ulna_r","hip_r","femur_r","patella_r","tibia_r","fibula_r","hand_r","foot_r"];
+BONE_KEYS.forEach(function(k){ if(!CAT[k]) CAT[k]={key:k,label:BONE_AR[k][0],system:"skeleton",color:"#ded2b6"}; if(!AR[k]) AR[k]=BONE_AR[k]; });
+var boneHidden={}, boneIsolateKey=null;
+var boneIsoBtn=document.getElementById("boneIsolate"), boneHideBtn=document.getElementById("boneHide"), boneResBtn=document.getElementById("boneRestore");
+function isBoneKey(k){ return !!(k&&CAT[k]&&CAT[k].system==="skeleton"); }
+function updateBoneUI(k){
+  var isBone=isBoneKey(k);
+  var bar=document.getElementById("boneBar");
+  if(bar){ bar.textContent=isBone?((AR[k]&&AR[k][0])||CAT[k].label):"اضغط على عظمة في المجسم"; bar.classList.toggle("on",!!isBone); }
+  if(boneIsoBtn){ boneIsoBtn.disabled=!isBone; boneIsoBtn.classList.toggle("on",!!(boneIsolateKey&&k===boneIsolateKey)); }
+  if(boneHideBtn){ boneHideBtn.disabled=!isBone; boneHideBtn.textContent=(isBone&&boneHidden[k])?"رجّعها":"اخفي العظمة دي"; }
+  if(boneResBtn){ boneResBtn.disabled=!(Object.keys(boneHidden).length||boneIsolateKey); }
+}
+function wireBoneButtons(){
+  if(boneIsoBtn) boneIsoBtn.addEventListener("click",function(){
+    if(!isBoneKey(selected)) return;
+    boneIsolateKey=(boneIsolateKey===selected)?null:selected;
+    if(boneIsolateKey) delete boneHidden[selected];
+    applyLayers(); updateBoneUI(selected);
+  });
+  if(boneHideBtn) boneHideBtn.addEventListener("click",function(){
+    if(!isBoneKey(selected)) return;
+    if(boneHidden[selected]) delete boneHidden[selected]; else boneHidden[selected]=1;
+    if(boneIsolateKey===selected&&boneHidden[selected]) boneIsolateKey=null;
+    applyLayers(); updateBoneUI(selected);
+  });
+  if(boneResBtn) boneResBtn.addEventListener("click",function(){
+    boneHidden={}; boneIsolateKey=null; applyLayers(); updateBoneUI(selected);
+  });
+}
+var LABEL_KEYS=["brain","skull","sternum","rib5_l","humerus_l","hip_l","femur_l","patella_l","deltoid_l","chest_muscles_l","abdominal_muscles","quadriceps_l","calf_l","back_muscles_l"];
 
 function layerOn(k){ var e=document.getElementById("ly-"+k); return e? !!e.checked : false; }
 function skinOpaque(){ return layerOn("skin") && layerOp("skin")>=0.95; }
@@ -9988,6 +9780,7 @@ function init(){
   renderer.domElement.addEventListener("pointerdown",onDown);
   renderer.domElement.addEventListener("pointerup",onUp);
   if(resetBtn) resetBtn.addEventListener("click",resetView);
+  wireBoneButtons();
   if(labBtn) labBtn.addEventListener("click",function(){ labelsOn=!labelsOn; labBtn.textContent=siteT("الملصقات: ")+(labelsOn?siteT("تشغيل"):siteT("إيقاف")); if(!labelsOn) hideAllLabels(); });
   LAYERS.forEach(function(k){
     var e=document.getElementById("ly-"+k); if(e) e.addEventListener("change",applyLayers);
@@ -10104,6 +9897,7 @@ function applyLayers(){
       var c=CAT[k]; if(!c||c.system!==sys) return;
       meshesByKey[k].forEach(function(m){
         var vis=on&&op>0.02;
+        if(vis&&sys==="skeleton"&&(boneHidden[k]||(boneIsolateKey&&k!==boneIsolateKey))) vis=false;
         m.visible=vis;
         if(!vis) return;
         if(sys==="skin"){
@@ -10171,6 +9965,7 @@ function selectKey(k,fromPill){
     var lk=LAYER_OF_SYS[sys];
     if(lk && !layerOn(lk)){ var chk=document.getElementById("ly-"+lk); if(chk){ chk.checked=true; var row=document.getElementById("row-"+lk); if(row) row.classList.remove("off"); applyLayers(); } }
   }
+  updateBoneUI(k);
   setTag();
 }
 
