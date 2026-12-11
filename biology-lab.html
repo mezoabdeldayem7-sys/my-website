@@ -9713,12 +9713,25 @@ function updateBoneUI(k){
   if(boneHideBtn){ boneHideBtn.disabled=!isBone; boneHideBtn.textContent=(isBone&&boneHidden[k])?"رجّعها":"اخفي العظمة دي"; }
   if(boneResBtn){ boneResBtn.disabled=!(Object.keys(boneHidden).length||boneIsolateKey); }
 }
+function focusBone(k){
+  var list=meshesByKey[k]||[]; if(!list.length||!camera||!controls) return;
+  var b=new THREE.Box3();
+  list.forEach(function(m){ b.expandByObject(m); });
+  var c=b.getCenter(new THREE.Vector3()), sz=b.getSize(new THREE.Vector3());
+  var r=Math.max(sz.x,sz.y,sz.z)*0.5;
+  var fov=camera.fov*Math.PI/180;
+  var d=Math.max(0.14,(r/Math.tan(fov/2))*2.7);
+  controls.target.copy(c);
+  camera.position.set(c.x,c.y,c.z+d);
+  controls.update();
+}
 function wireBoneButtons(){
   if(boneIsoBtn) boneIsoBtn.addEventListener("click",function(){
     if(!isBoneKey(selected)) return;
     boneIsolateKey=(boneIsolateKey===selected)?null:selected;
     if(boneIsolateKey) delete boneHidden[selected];
     applyLayers(); updateBoneUI(selected);
+    if(boneIsolateKey) focusBone(boneIsolateKey); else resetView();
   });
   if(boneHideBtn) boneHideBtn.addEventListener("click",function(){
     if(!isBoneKey(selected)) return;
@@ -9727,7 +9740,9 @@ function wireBoneButtons(){
     applyLayers(); updateBoneUI(selected);
   });
   if(boneResBtn) boneResBtn.addEventListener("click",function(){
+    var wasIso=!!boneIsolateKey;
     boneHidden={}; boneIsolateKey=null; applyLayers(); updateBoneUI(selected);
+    if(wasIso) resetView();
   });
 }
 var LABEL_KEYS=["brain","skull","sternum","rib5_l","humerus_l","hip_l","femur_l","patella_l","deltoid_l","chest_muscles_l","abdominal_muscles","quadriceps_l","calf_l","back_muscles_l"];
