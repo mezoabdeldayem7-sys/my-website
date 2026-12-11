@@ -9925,6 +9925,12 @@ function applyLayers(){
       });
     });
   });
+  if(boneIsolateKey){
+    Object.keys(meshesByKey).forEach(function(k){
+      if(k===boneIsolateKey) return;
+      meshesByKey[k].forEach(function(m){ m.visible=false; });
+    });
+  }
   tuckInner(skinOpaque());
   occlAt=0; occlCache={};
   updateLabelSet();
