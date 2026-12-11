@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var DONE_KEY = "study.done", LAST_KEY = "study.last";
-  var TOTAL = 10; // درسان فيزياء + 8 فصول تاريخ
+  var TOTAL = 28; // درسان فيزياء + 8 فصول تاريخ + 18 درس أحياء
 
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
