@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>مختصر: المناعة في الإنسان - الأحياء</title>
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:56px 0 34px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(26px,4.2vw,42px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:16.5px;max-width:760px;margin:0}
+.section{padding:10px 0 56px}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:16px}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 6px;font-size:19px;color:var(--gold);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec-num{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:10px;background:rgba(231,189,69,.12);border:1px solid var(--border);color:var(--gold);font-size:14.5px;font-weight:800}
+.sec-sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+
+/* صفوف الهرمونات */
+.h-row{display:block;border-bottom:1px dashed rgba(231,189,69,.14);padding:9px 0;font-size:15px;line-height:1.8}
+.h-name{margin-inline-end:5px}
+.h-row:last-child{border-bottom:0}
+.h-name{font-weight:800;color:var(--gold-2);font-size:16px}
+.h-sep{color:var(--muted);opacity:.55;margin:0 7px}
+.h-where{color:var(--muted);font-size:14.5px}
+.h-where b{color:var(--text);font-weight:700}
+
+/* قائمة الفص الأمامي */
+.pl-list{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.pl-list li{display:block;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;font-size:15.5px;line-height:1.8}
+.pl-num{display:inline-block;min-width:26px;margin-inline-end:4px;color:var(--gold);font-weight:800;font-size:14px}
+.pl-code{color:var(--muted);font-size:13.5px}
+
+/* أرقام العظام والعضلات */
+.num-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:9px}
+.num-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 13px}
+.num-label{color:var(--text);font-size:15px;line-height:1.55}
+.num-val{color:var(--gold);font-weight:800;font-size:17px;white-space:nowrap}
+
+/* أهم النقاط */
+.pt-list{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.pt-list li{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:11px 14px;font-size:15.5px;line-height:1.75}
+.pt-star{flex:0 0 auto;color:var(--gold);font-size:15px;line-height:1.75}
+.pt-body{display:block;flex:1;min-width:0}
+.pt-q{display:block}
+.pt-a{display:block;margin-top:3px;color:var(--gold);font-weight:800;font-size:16px}
+.pt-a::before{content:"⇦ ";color:var(--muted);font-weight:400;font-size:14px}
+
+.card-foot{margin:22px 0 0;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.2px;border-top:1px solid var(--border);padding-top:16px}
+.card-foot b{color:var(--gold);font-weight:700}
+.tools-bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.print-btn:hover{background:var(--gold);color:#17130a}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(min-width:900px){.h-sec-cols{column-count:2;column-gap:28px}.h-row{break-inside:avoid}.pl-list{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){
+  .body-sec{padding:18px 16px;border-radius:16px}
+  .h-name{font-size:15.5px}
+  .num-row{padding:9px 12px}
+  .num-label{font-size:14.5px}
+  .pt-list li{font-size:15px}
+}
+@media print{header,.tools-bar,.back-link,footer{display:none}body{background:#fff;color:#111}.body-sec,.num-row,.pt-list li,.pl-list li{background:#fff;border-color:#ccc;break-inside:avoid}.body-sec h2,.h-name,.num-val,.pt-ans{color:#111}.sec-num{background:#eee;border-color:#ccc;color:#111}}
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .sec-num{background:rgba(166,124,13,.12)}
+body.light-mode .print-btn:hover{color:#17130a}
+</style>
+<style>
+.sm-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.sm-table th,.sm-table td{border:1px solid var(--border);padding:9px 11px;text-align:right;vertical-align:top}
+.sm-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:800;font-size:14px}
+.sm-table tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.klist{margin:10px 0 0;padding-inline-start:20px}.klist li{margin-bottom:8px}.klist b{color:var(--gold-2)}
+.tip{border:1px dashed var(--border);border-radius:14px;padding:12px 14px;margin-top:12px;background:rgba(231,189,69,.05);font-size:14.5px}
+.tip b{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">🧬</span> الأحياء</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <a class="back-link" href="biology-v2-ch4.html">→ رجوع للفصل الرابع</a>
+    <span class="eyebrow">🧬 مختصر درس · الفصل الرابع: المناعة</span>
+    <h1>مختصر: <span>المناعة في الإنسان</span></h1>
+    <p>الجهاز المناعي في الإنسان: أعضاؤه، وخلاياه، ومواده الكيميائية، وأجسامه المضادة، وفصائل الدم. أهم النقاط والجداول في صفحة واحدة.</p>
+  </section>
+  <section class="section">
+    <div class="body-sec"><h2><span class="sec-num">1</span> الفكرة في سطر</h2>
+      <p class="sec-sub">الجهاز المناعي في الإنسان شبكة من أعضاء وأوعية وخلايا ومواد كيميائية، كل واحد له دور، وبيتكاملوا مع بعض.</p>
+<p class="sec-sub">الدرس بيرتبهم: أعضاء ← خلايا ← مواد كيميائية (إنترلوكينات) ← أجسام مضادة.</p>
+    </div>
+    <div class="body-sec"><h2><span class="sec-num">2</span> الجهاز الليمفاوي: أعضاء أولية وثانوية</h2>
+      <p class="sec-sub">الأولية فيها تتكون الخلايا وتتمايز، والثانوية فيها بتقابل الأنتيجين وتنشط.</p>
+<table class="sm-table"><tr><th>البند</th><th>أعضاء أولية</th><th>أعضاء ثانوية</th></tr><tr><td>تشمل</td><td>نخاع العظم الأحمر · الغدة التيموسية</td><td>الطحال · العقد الليمفاوية · اللوزتان · بقعة باير · الزائدة الدودية</td></tr><tr><td>الوظيفة</td><td>تكوين وتمايز الخلايا الليمفاوية</td><td>احتضان الخلايا وبدء الاستجابة المناعية</td></tr><tr><td>ملاحظة</td><td>الخلايا البائية تنضج في نخاع العظم، والتائية في التيموس</td><td>الطحال أكبر الأعضاء الليمفاوية، وبه لب أحمر ولب أبيض</td></tr></table>
+    </div>
+    <div class="body-sec"><h2><span class="sec-num">3</span> الليمف</h2>
+      <p class="sec-sub">سائل يشبه البلازما لكن أقل بروتينًا، ينقل الخلايا والدهون والمخلفات.</p>
+<ul class="klist"><li>يتجمع من الأنسجة في أوعية ليمفاوية ← عقد ليمفاوية ← <b>القناة الصدرية</b> ← الجهاز الوريدي.</li><li>مفيش له مضخة: بيتحرك بضغط الأنسجة وحركة العضلات والصمامات.</li></ul>
+    </div>
+    <div class="body-sec"><h2><span class="sec-num">4</span> خلايا الدم البيضاء</h2>
+      <p class="sec-sub">محببة (بحبيبات) وغير محببة (بدون حبيبات) + الليمفاوية.</p>
+<table class="sm-table"><tr><th>النوع</th><th>يشمل</th><th>وظيفته</th></tr><tr><td>محببة</td><td>قاعدية · حامضية · متعادلة</td><td>الحامضية للطفيليات، القاعدية للهيستامين والالتهاب، المتعادلة للبلعمة السريعة</td></tr><tr><td>غير محببة</td><td>وحيدة النواة ← بلعمية كبيرة</td><td>البلعمة وعرض الأنتيجين</td></tr><tr><td>ليمفاوية</td><td>بائية · تائية · قاتلة طبيعية</td><td>البائية تفرز الأجسام المضادة، التائية تنظم وتقتل، القاتلة الطبيعية تقتل بدون تحسس مسبق</td></tr></table>
+    </div>
+    <div class="body-sec"><h2><span class="sec-num">5</span> مقارنة بين الخلايا الليمفاوية</h2>
+      <p class="sec-sub">أكتر جدول بيتسأل في الدرس.</p>
+<table class="sm-table"><tr><th>البند</th><th>البائية B</th><th>التائية T</th><th>القاتلة الطبيعية NK</th></tr><tr><td>مكان النضج</td><td>نخاع العظم</td><td>الغدة التيموسية</td><td>نخاع العظم</td></tr><tr><td>الوظيفة</td><td>تتحول لبلازمية تفرز أجسام مضادة</td><td>مساعدة (CD4) أو قاتلة (CD8)</td><td>تقتل الخلايا المصابة والأورام</td></tr><tr><td>المناعة</td><td>خلطية</td><td>خلوية</td><td>خلوية غير نوعية</td></tr></table>
+    </div>
+    <div class="body-sec"><h2><span class="sec-num">6</span> المواد الكيميائية المساعدة</h2>
+      <p class="sec-sub">الإنترلوكينات تربط الخلايا ببعضها وبالأعضاء وتنشط المناعة.</p>
+<ul class="klist"><li>تنشط الخلايا البائية والتائية والبلاعم.</li><li>تسبب الحمى والالتهاب.</li><li>تساعد على تكوين خلايا الذاكرة.</li></ul>
+    </div>
+    <div class="body-sec"><h2><span class="sec-num">7</span> الأجسام المضادة</h2>
+      <p class="sec-sub">بروتينات على شكل حرف Y تفرزها الخلايا البائية البلازمية.</p>
+<table class="sm-table"><tr><th>الجزء</th><th>الوصف</th></tr><tr><td>سلسلتان ثقيلتان + سلسلتان خفيفتان</td><td>مرتبطتان بروابط ثنائي كبريتيد</td></tr><tr><td>منطقة متغيرة</td><td>عند الطرف، بترتبط بالأنتيجين (نوعية)</td></tr><tr><td>منطقة ثابتة</td><td>في الجزء السفلي، بتحدد نوع الجسم المضاد ووظيفته</td></tr></table>
+    </div>
+    <div class="body-sec"><h2><span class="sec-num">8</span> آلية عمل الأجسام المضادة</h2>
+      <p class="sec-sub">ثلاث آليات أساسية.</p>
+<table class="sm-table"><tr><th>الآلية</th><th>ما يحدث</th></tr><tr><td>التلازن</td><td>الجسم المضاد يرتبط بأكتر من أنتيجين فتتجمّع الميكروبات ويسهل بلعمتها</td></tr><tr><td>التعادل (إبطال مفعول السموم)</td><td>يرتبط بالسموم ويبطل مفعولها وينشط المتممات</td></tr><tr><td>الترسيب</td><td>يرتبط بالأنتيجين الذائب فيترسب ويسهل التخلص منه</td></tr></table>
+    </div>
+    <div class="body-sec"><h2><span class="sec-num">9</span> فصائل الدم ABO</h2>
+      <p class="sec-sub">مولدات الضد على كريات الدم والأجسام المضادة في البلازما.</p>
+<table class="sm-table"><tr><th>الفصيلة</th><th>مولد الضد على الكرية</th><th>الأجسام المضادة في البلازما</th></tr><tr><td>A</td><td>A</td><td>anti-B</td></tr><tr><td>B</td><td>B</td><td>anti-A</td></tr><tr><td>AB</td><td>A و B</td><td>لا يوجد</td></tr><tr><td>O</td><td>لا يوجد</td><td>anti-A و anti-B</td></tr></table>
+    </div>
+    <div class="body-sec"><h2><span class="sec-num">10</span> أهم ٥ نقط بتتسأل</h2>
+<ul class="klist"><li>الفرق بين الأعضاء الأولية والثانوية (تكوين الخلايا ← لقاء الأنتيجين).</li><li>الخلايا البائية تنضج في نخاع العظم والتائية في التيموس.</li><li>القاتلة الطبيعية مش محتاجة تحسس مسبق بالأنتيجين.</li><li>المنطقة المتغيرة هي اللي بترتبط بالأنتيجين، والثابتة بتحدد الوظيفة.</li><li>فصيلة O معطي عام، و AB مستقبل عام.</li></ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>
