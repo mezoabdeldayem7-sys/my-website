@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090c12">
-<title>قانون فعل الكتلة - الكيمياء</title>
+<title>قانون فعل الكتلة وثابت الاتزان Kc و Kp - الكيمياء</title>
 <style>
 :root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -123,62 +123,73 @@ body.light-mode .book-table th{background:rgba(166,124,13,.10)}
 <main class="wrap">
 <section class="lesson-head">
 <span class="eyebrow">الباب الثالث · الدرس الثاني</span>
-<h1>قانون فعل الكتلة و<span>ثابت الاتزان</span></h1>
-<p class="lead">الدرس ده بيحوّل فكرة الاتزان من كلام لمعادلة. هنشوف إزاي نكتب تعبير ثابت الاتزان Kc و Kp، وإيه اللي بيدخل في التعبير وإيه اللي ما بيدخلش، وإزاي نحسبه من تراكيز الاتزان.</p>
+<h1>قانون فعل الكتلة <span>وثابت الاتزان Kc و Kp</span></h1>
+<p class="lead">عرفنا إن النظام المتزن بيثبت تراكيزه، لكن إيه العلاقة الرياضية اللي بتربط التراكيز دي ببعضها؟ هنا بنشتق تعبير ثابت الاتزان، ونتعلم نحسبه من التراكيز أو من الضغوط الجزئية، ونعرف معنى قيمته، ونتدرب على جداول ICE خطوة بخطوة.</p>
 <div class="lesson-actions"><a class="btn" href="chemistry-ch3-l2-summary.html">المختصر 📄</a><a class="btn ghost" href="chemistry-ch3.html">كل دروس الباب</a></div>
 </section>
-<section class="body-sec"><h2>١. نص قانون فعل الكتلة</h2>
-<p class="note"><b>قانون فعل الكتلة:</b> عند ثبوت درجة الحرارة تتناسب سرعة التفاعل الكيميائي تناسبًا طرديًا مع حاصل ضرب التركيزات الجزيئية للمواد المتفاعلة، كل تركيز مرفوع لأس يساوي عدد مولات الجزيئات أو الأيونات في معادلة التفاعل الموزونة.</p>
-<p>وبالتالي سرعة التفاعل الطردي:</p>
-<p class="eq" dir="ltr" style="text-align:center">r₁ ∝ [A]ᵃ[B]ᵇ ⟹ r₁ = k₁[A]ᵃ[B]ᵇ</p>
-<p>وسرعة التفاعل العكسي:</p>
-<p class="eq" dir="ltr" style="text-align:center">r₂ = k₂[C]ᶜ[D]ᵈ</p>
-<p>وعند الاتزان يتساوى المعدلان، ومن هنا بيطلع تعبير ثابت الاتزان:</p>
-<p class="eq" dir="ltr" style="text-align:center">Kc = k₁ ÷ k₂ = ([C]ᶜ[D]ᵈ) ÷ ([A]ᵃ[B]ᵇ)</p>
-<p>حيث k₁ و k₂ ثابتان يدلان على التركيزات بوحدة (مول/لتر)، و Kc مقدار ثابت للتفاعل عند درجة حرارة معينة.</p>
+<section class="body-sec"><h2>١. قانون فعل الكتلة</h2>
+<p>سنة ١٨٦٤ قدّم العالمان <b>جولدبرج وفاج</b> قانون بيوصف الاتزان كميًا، وسمّوه <b>قانون فعل الكتلة</b>، ونصّه:</p>
+<p class="note">عند الوصول إلى حالة الاتزان، تكون نسبة حاصل ضرب تراكيز النواتج (كل تركيز مرفوع لأس يساوي معامله في المعادلة الموزونة) إلى حاصل ضرب تراكيز المواد المتفاعلة (كل تركيز مرفوع لأس يساوي معامله) قيمة ثابتة عند درجة حرارة معينة.</p>
+<p>ولتفاعل عام:</p>
+<p class="eq" dir="ltr" style="text-align:center">aA + bB ⇌ cC + dD</p>
+<p>بنكتب ثابت الاتزان بدلالة التراكيز كده:</p>
+<p class="eq" dir="ltr" style="text-align:center">Kc = [C]ᶜ [D]ᵈ / [A]ᵃ [B]ᵇ</p>
+<p>الأقواس المربعة معناها التركيز المولاري (مول/لتر)، والأسس هي معاملات المعادلة الموزونة، مش تراكيز المواد.</p>
+<h3 class="sub-h">أمثلة على كتابة التعبير</h3>
+<table class="book-table wide"><thead><tr><th>التفاعل</th><th>تعبير ثابت الاتزان</th></tr></thead><tbody><tr><td>H₂(g) + I₂(g) ⇌ 2HI(g)</td><td>Kc = [HI]² / ([H₂][I₂])</td></tr><tr><td>N₂(g) + 3H₂(g) ⇌ 2NH₃(g)</td><td>Kc = [NH₃]² / ([N₂][H₂]³)</td></tr><tr><td>2SO₂(g) + O₂(g) ⇌ 2SO₃(g)</td><td>Kc = [SO₃]² / ([SO₂]²[O₂])</td></tr><tr><td>CaCO₃(s) ⇌ CaO(s) + CO₂(g)</td><td>Kc = [CO₂]</td></tr><tr><td>CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O</td><td>Kc = ([CH₃COOC₂H₅][H₂O]) / ([CH₃COOH][C₂H₅OH])</td></tr></tbody></table>
 </section>
-<section class="body-sec"><h2>٢. تجربة توضيحية: كلوريد الحديد مع ثيوسيانات الأمونيوم</h2>
-<p>عند إضافة محلول كلوريد الحديد (III) اللي لونه أصفر باهت تدريجيًا إلى محلول ثيوسيانات الأمونيوم عديم اللون، بيصير لون الخليط أحمر دموي نتيجة تكوّن ثيوسيانات الحديد (III):</p>
-<p class="eq" dir="ltr" style="text-align:center">FeCl₃(aq) + 3NH₄SCN(aq) ⇌ Fe(SCN)₃(aq) + 3NH₄Cl(aq)</p>
-<p>ولو ضفنا مزيد من كلوريد الحديد (III) هنلاقي اللون بيزداد احمرارًا، وده دليل على تكوين مزيد من ثيوسيانات الحديد. والتفاعل ده مثال واضح على تفاعل انعكاسي وصل لحالة اتزان، والتعبير عن سرعتيه:</p>
-<p class="eq" dir="ltr" style="text-align:center">r₁ = k₁[FeCl₃][NH₄SCN]³</p><p class="eq" dir="ltr" style="text-align:center">r₂ = k₂[Fe(SCN)₃][NH₄Cl]³</p><p class="eq" dir="ltr" style="text-align:center">Kc = k₁ ÷ k₂ = ([Fe(SCN)₃][NH₄Cl]³) ÷ ([FeCl₃][NH₄SCN]³)</p>
-</section>
-<section class="body-sec"><h2>٣. الصيغة العامة</h2><table class="book-table wide"><thead><tr><th>التفاعل</th><th>تعبير ثابت الاتزان</th></tr></thead><tbody><tr><td>aA + bB ⇌ cC + dD</td><td>Kc = ([C]ᶜ × [D]ᵈ) ÷ ([A]ᵃ × [B]ᵇ)</td></tr><tr><td>N₂ + 3H₂ ⇌ 2NH₃</td><td>Kc = [NH₃]² ÷ ([N₂][H₂]³)</td></tr><tr><td>2SO₂ + O₂ ⇌ 2SO₃</td><td>Kc = [SO₃]² ÷ ([SO₂]²[O₂])</td></tr><tr><td>H₂ + I₂ ⇌ 2HI</td><td>Kc = [HI]² ÷ ([H₂][I₂])</td></tr><tr><td>AgCl(s) ⇌ Ag⁺ + Cl⁻</td><td>Kc = [Ag⁺][Cl⁻]</td></tr></tbody></table>
-</section>
-<section class="body-sec"><h2>٤. مثال محلول: حساب Kc من تراكيز الاتزان</h2>
-<p>في التفاعل I₂ + H₂ ⇌ 2HI، علمًا بأن تراكيز المواد عند الاتزان هي: [HI] = 1.563، [I₂] = 0.221، [H₂] = 0.221 مول/لتر. احسب ثابت الاتزان.</p>
-<p><b>الحل:</b></p>
-<p class="eq" dir="ltr" style="text-align:center">Kc = [HI]² ÷ ([H₂][I₂]) = (1.563)² ÷ (0.221 × 0.221) = 2.443 ÷ 0.0488 = 50</p>
-<p>إذن ثابت الاتزان = ٥٠ عند درجة الحرارة دي.</p>
-
-<h3 class="sub-h">مثال ٢: من التراكيز الابتدائية</h3>
-<p>خُلط ٠٫٢ مول من الهيدروجين مع ٠٫٢ مول من اليود في وعاء حجمه لتر، ووُصل التفاعل لحالة الاتزان فكان تركيز HI يساوي ٠٫٣١٢ مول/لتر. احسب Kc.</p>
-<p><b>الحل:</b> من المعادلة، كل مولين من HI بيتكوّنوا من مول واحد من كل متفاعل، فالمتفاعل اللي اتحوّل = ٠٫٣١٢ ÷ ٢ = ٠٫١٥٦ مول/لتر.</p>
-<p class="eq" dir="ltr" style="text-align:center">[H₂] = [I₂] = 0.2 − 0.156 = 0.044 مول/لتر</p><p class="eq" dir="ltr" style="text-align:center">Kc = (0.312)² ÷ (0.044 × 0.044) = 0.0973 ÷ 0.00194 ≈ 50.3</p>
-</section>
-<section class="body-sec"><h2>٥. إزاي نقرأ قيمة Kc؟</h2>
-<p>قيمة Kc بتقول لنا التفاعل بيميل فين عند الاتزان:</p>
-<table class="book-table wide"><thead><tr><th>القيمة</th><th>المعنى</th><th>مثال</th></tr></thead><tbody><tr><td>Kc < 1</td><td>البسط (النواتج) أقل من المقام (المتفاعلات)، فالتفاعل ما بيسيرش بشكل جيد نحو النواتج والتفاعل العكسي له دور فعال</td><td>AgCl ⇌ Ag⁺ + Cl⁻ ، Kc = 1.7 × 10⁻¹⁰ (ذوبانية شحيحة جدًا في الماء)</td></tr><tr><td>Kc > 1</td><td>البسط أكبر، والتفاعل قريب من التام في الاتجاه الطردي</td><td>H₂ + Cl₂ ⇌ 2HCl ، Kc = 4.4 × 10³²</td></tr><tr><td>Kc = 1</td><td>تراكيز النواتج والمتفاعلات في حدود متقاربة عند الاتزان</td><td>تفاعلات متوسطة الميل</td></tr></tbody></table>
-<h3 class="sub-h">قواعد مهمة في كتابة التعبير</h3>
+<section class="body-sec"><h2>٢. ملاحظات مهمة على ثابت الاتزان</h2>
 <ul class="bul">
-<li><b>المواد الصلبة والرواسب لا تُكتب:</b> تركيز المادة الصلبة ثابت مهما تغيّرت كميتها، فقيمته لا تتغير.</li>
-<li><b>الماء في المحاليل المائية لا يُكتب:</b> لأنه المذيب وتركيزه كبير وثابت عمليًا.</li>
-<li><b>Kc قيمة عددية:</b> لا تتغير بتغير تراكيز المواد المتفاعلة أو الناتجة عند نفس درجة الحرارة.</li>
-<li><b>Kc تتغير بتغير درجة الحرارة فقط.</b></li>
+<li><b>المواد الصلبة والسوائل النقية لا تدخل في التعبير:</b> تركيز المادة الصلبة أو السائل النقي ثابت (كثافته ثابتة) ولا يتغير بتغير كميته، فبيتعامل معاه رياضيًا كأنه رقم ثابت وبيتجمع مع Kc. عشان كده في CaCO₃(s) ⇌ CaO(s) + CO₂(g) التعبير بقى Kc = [CO₂] لوحده.</li>
+<li><b>Kc لا يعتمد على التراكيز الابتدائية:</b> لو بدأت بتراكيز مختلفة، النظام بيوصل لنفس قيمة Kc عند نفس درجة الحرارة.</li>
+<li><b>Kc لا يعتمد على وجود حفاز:</b> الحفاز بيقصّر الزمن اللازم للوصول للاتزان، وما بيغيّرش قيمة Kc.</li>
+<li><b>Kc يعتمد على درجة الحرارة فقط:</b> أي تغيير في الحرارة بيغيّر قيمة Kc، لأنها بتغيّر موضع الاتزان.</li>
+<li><b>الاتجاه:</b> لو عكست المعادلة، ثابت الاتزان بيبقى مقلوبه 1/Kc. ولو ضربت المعاملات في رقم n، الثابت بيبقى Kc ⁿ.</li>
 </ul>
 </section>
-<section class="body-sec"><h2>٦. ثابت الاتزان بدلالة الضغوط Kp</h2>
-<p>في التفاعلات الغازية، التركيز بيتعبّر عنه عادة بالمولارية، أو بالضغط الجزئي. وخد مثال تحضير الأمونيا:</p>
-<p class="eq" dir="ltr" style="text-align:center">N₂(g) + 3H₂(g) ⇌ 2NH₃(g)  ،  ΔH = −92 kJ</p>
-<p>نلاحظ إن ٤ مولات من الغازات المتفاعلة بتتفاعل وتدي ٢ مول من غاز النشادر، فعدد المولات بيقل وبالتالي الحجم بيقل.</p>
-<p class="eq" dir="ltr" style="text-align:center">Kp = (P(NH₃))² ÷ ((P(N₂)) × (P(H₂))³)</p>
-<p>وقيمة Kp لا تتغير بتغير الضغوط الجزئية للمواد المتفاعلة والناتجة عند نفس درجة الحرارة، ويكون الضغط الكلي للتفاعل هو مجموع الضغوط الجزئية لغازاته.</p>
-<h3 class="sub-h">مثال محلول على Kp</h3>
-<p>احسب ثابت الاتزان Kp للتفاعل N₂(g) + 2O₂(g) ⇌ 2NO₂(g) إذا كان ضغط غاز NO₂ يساوي ٢ atm، وضغط الأكسجين ١ atm، وضغط النيتروجين ٠٫٢ atm.</p>
-<p class="eq" dir="ltr" style="text-align:center">Kp = (P(NO₂))² ÷ ((P(N₂)) × (P(O₂))²) = (2)² ÷ (0.2 × 1²) = 4 ÷ 0.2 = 20</p>
-<p>إذن ثابت الاتزان Kp = ٢٠.</p>
+<section class="body-sec"><h2>٣. ثابت الاتزان بدلالة الضغوط الجزئية Kp</h2>
+<p>في التفاعلات الغازية بنقدر نعبّر عن الاتزان بالضغوط الجزئية بدل التراكيز، والثابت هنا اسمه Kp:</p>
+<p class="eq" dir="ltr" style="text-align:center">Kp = (P_C)ᶜ (P_D)ᵈ / (P_A)ᵃ (P_B)ᵇ</p>
+<p>والضغط الجزئي لأي غاز في خليط = الكسر المولي × الضغط الكلي. وللتفاعل N₂ + 3H₂ ⇌ 2NH₃:</p>
+<p class="eq" dir="ltr" style="text-align:center">Kp = (P_NH₃)² / (P_N₂ · (P_H₂)³)</p>
+<h3 class="sub-h">العلاقة بين Kp و Kc</h3>
+<p>من قانون الغاز المثالي PV = nRT، الضغط الجزئي = التركيز × RT، ولو عوّضنا في تعبير Kp هنوصل للعلاقة:</p>
+<p class="eq" dir="ltr" style="text-align:center">Kp = Kc (RT)^Δn</p>
+<p>حيث <b>Δn</b> = (مجموع معاملات النواتج الغازية) − (مجموع معاملات المتفاعلات الغازية)، و R = ٠٫٠٨٢١ لتر·ضغط جوي/مول·كلفن، و T درجة الحرارة بالكلفن.</p>
+<table class="book-table wide"><thead><tr><th>التفاعل</th><th>Δn</th><th>العلاقة</th></tr></thead><tbody><tr><td>H₂(g) + I₂(g) ⇌ 2HI(g)</td><td>٢ − ٢ = ٠</td><td>Kp = Kc</td></tr><tr><td>N₂(g) + 3H₂(g) ⇌ 2NH₃(g)</td><td>٢ − ٤ = −٢</td><td>Kp = Kc / (RT)²</td></tr><tr><td>PCl₅(g) ⇌ PCl₃(g) + Cl₂(g)</td><td>٢ − ١ = +١</td><td>Kp = Kc (RT)</td></tr><tr><td>CaCO₃(s) ⇌ CaO(s) + CO₂(g)</td><td>+١ (غاز واحد)</td><td>Kp = Kc (RT) = P_CO₂</td></tr></tbody></table>
 </section>
-<section class="body-sec"><h2>أسئلة مراجعة</h2><h3 class="sub-h">أولًا: أكمل</h3><details class="qa"><summary>١. عند ثبوت درجة الحرارة تتناسب سرعة التفاعل ......... مع حاصل ضرب ......... المواد المتفاعلة.</summary><div class="qa-a"><b>الإجابة:</b> طرديًا · تركيزات.</div></details><details class="qa"><summary>٢. ثابت الاتزان Kc يساوي خارج قسمة ......... على ......... .</summary><div class="qa-a"><b>الإجابة:</b> ثابت سرعة التفاعل الطردي k₁ · ثابت سرعة التفاعل العكسي k₂</div></details><details class="qa"><summary>٣. في التعبير عن ثابت الاتزان لا نكتب تركيز المواد ......... ولا تركيز ......... في المحاليل المائية.</summary><div class="qa-a"><b>الإجابة:</b> الصلبة (والرواسب) · الماء (المذيب)</div></details><details class="qa"><summary>٤. إذا كانت قيمة Kc أصغر من الواحد يكون التفاعل ......... ، وإذا كانت أكبر من الواحد يكون ......... .</summary><div class="qa-a"><b>الإجابة:</b> غير تام (العكسي له دور فعال) · شبه تام في الاتجاه الطردي</div></details><h3 class="sub-h">ثانيًا: علل لما يأتي</h3><details class="qa"><summary>١. لا نكتب تركيز كلوريد الفضة الصلب في تعبير ثابت الاتزان.</summary><div class="qa-a"><b>الإجابة:</b> لأن تركيز المادة الصلبة ثابت مهما تغيّرت كميتها، فقيمته لا تتغير ولا تؤثر على قيمة Kc.</div></details><details class="qa"><summary>٢. قيمة Kc لا تتغير بإضافة مزيد من المتفاعلات عند نفس درجة الحرارة.</summary><div class="qa-a"><b>الإجابة:</b> لأن Kc ثابت يعتمد على درجة الحرارة فقط؛ الإضافة بتغيّر التراكيز لحظيًا فيتحرك النظام لنقطة اتزان جديدة، لكن قيمة Kc نفسها تفضل ثابتة.</div></details><details class="qa"><summary>٣. ذوبانية كلوريد الفضة في الماء شحيحة جدًا اعتمادًا على قيمة Kc = 1.7 × 10⁻¹⁰.</summary><div class="qa-a"><b>الإجابة:</b> لأن قيمة Kc صغيرة جدًا، فحاصل ضرب تركيز الأيونات عند الاتزان صغير، ومعناه إن كمية قليلة جدًا بتذوب.</div></details><details class="qa"><summary>٤. نستخدم Kp بدل Kc في التفاعلات الغازية.</summary><div class="qa-a"><b>الإجابة:</b> لأن قياس الغازات أسهل بالضغوط الجزئية من التركيزات المولارية، خصوصًا في العمليات الصناعية.</div></details><h3 class="sub-h">ثالثًا: مسائل</h3><details class="qa"><summary>١. اكتب تعبير Kc للتفاعل: 4NH₃(g) + 3O₂(g) ⇌ 2N₂(g) + 6H₂O(g).</summary><div class="qa-a"><b>الإجابة:</b> Kc = ([N₂]² × [H₂O]⁶) ÷ ([NH₃]⁴ × [O₂]³).</div></details><details class="qa"><summary>٢. في التفاعل N₂O₄ ⇌ 2NO₂ كانت التراكيز عند الاتزان: [N₂O₄] = 0.766 و [NO₂] = 0.0332 مول/لتر. احسب Kc.</summary><div class="qa-a"><b>الإجابة:</b> Kc = (0.0332)² ÷ 0.766 = 0.0011 ÷ 0.766 ≈ 1.44 × 10⁻³.</div></details><details class="qa"><summary>٣. للتفاعل CO + H₂O ⇌ CO₂ + H₂ اكتب تعبير Kc و Kp.</summary><div class="qa-a"><b>الإجابة:</b> Kc = ([CO₂][H₂]) ÷ ([CO][H₂O])، و Kp = (P(CO₂) × P(H₂)) ÷ (P(CO) × P(H₂O)).</div></details><details class="qa"><summary>٤. اكتب تعبير Kc للتفاعل CaCO₃(s) ⇌ CaO(s) + CO₂(g).</summary><div class="qa-a"><b>الإجابة:</b> Kc = [CO₂]، لأن المواد الصلبة لا تدخل في التعبير.</div></details></section>
+<section class="body-sec"><h2>٤. دلالة قيمة ثابت الاتزان</h2>
+<p>قيمة Kc بتقولك موضع الاتزان، مش سرعة التفاعل:</p>
+<table class="book-table wide"><thead><tr><th>قيمة Kc</th><th>المعنى</th></tr></thead><tbody><tr><td>Kc ≫ 1 (كبيرة جدًا)</td><td>الاتزان في اتجاه النواتج، التفاعل الطردي شبه تام</td></tr><tr><td>Kc ≈ 1</td><td>تراكيز المتفاعلات والنواتج متقاربة عند الاتزان</td></tr><tr><td>Kc ≪ 1 (صغيرة جدًا)</td><td>الاتزان في اتجاه المتفاعلات، جزء صغير فقط اللي بيتفاعل</td></tr></tbody></table>
+<p class="note">انتبه: ثابت الاتزان الكبير لا يعني تفاعلًا سريعًا. السرعة بتتحدد بطاقة التنشيط والحفاز، أما Kc فبتوصف موضع الاتزان النهائي فقط. خليط الهيدروجين والأكسجين له ثابت اتزان ضخم، ومع ذلك بيقعد سنين من غير ما يتفاعل لو مفيش شرارة.</p>
+</section>
+<section class="body-sec"><h2>٥. أمثلة محلولة</h2>
+<h3 class="sub-h">مثال ١: حساب Kc من تراكيز الاتزان</h3>
+<p>حطينا ١ مول من H₂ و١ مول من I₂ في إناء مغلق حجمه ١ لتر عند درجة حرارة معينة. عند الوصول للاتزان كان تركيز HI = ١٫٥٦ مول/لتر. احسب Kc.</p>
+<p><b>الحل:</b> نبدأ بجدول ICE (الابتدائي ← التغيّر ← الاتزان):</p>
+<table class="book-table wide"><thead><tr><th>الصف</th><th>H₂</th><th>I₂</th><th>HI</th></tr></thead><tbody><tr><td>الابتدائي (I)</td><td>1</td><td>1</td><td>0</td></tr><tr><td>التغيّر (C)</td><td>−0.78</td><td>−0.78</td><td>+1.56</td></tr><tr><td>الاتزان (E)</td><td>0.22</td><td>0.22</td><td>1.56</td></tr></tbody></table>
+<p>من المعادلة، كل ١ مول من H₂ بيعطي ٢ مول HI، فالزيادة في HI = 2x:</p>
+<p class="eq" dir="ltr" style="text-align:center">2x = 1.56  →  x = 0.78 mol/L</p><p class="eq" dir="ltr" style="text-align:center">[H₂] = [I₂] = 1 − 0.78 = 0.22 mol/L</p>
+<p>ونعوّض في تعبير ثابت الاتزان:</p>
+<p class="eq" dir="ltr" style="text-align:center">Kc = (1.56)² / (0.22 × 0.22) = 2.4336 / 0.0484 ≈ 50.3</p>
+<p>القيمة كبيرة، يعني الاتزان في اتجاه تكوين HI.</p>
+
+<h3 class="sub-h">مثال ٢: حساب Kp من Kc</h3>
+<p>لتفاعل تصنيع الأمونيا N₂(g) + 3H₂(g) ⇌ 2NH₃(g) كانت Kc = ٠٫٥ عند ٥٠٠ كلفن. احسب Kp.</p>
+<p><b>الحل:</b> عدد مولات الغازات: النواتج ٢ والمتفاعلات ٤، إذن Δn = −٢:</p>
+<p class="eq" dir="ltr" style="text-align:center">Kp = Kc (RT)^Δn = 0.5 / (0.0821 × 500)²</p><p class="eq" dir="ltr" style="text-align:center">0.0821 × 500 = 41.05   →   (41.05)² = 1685.1</p><p class="eq" dir="ltr" style="text-align:center">Kp = 0.5 / 1685.1 ≈ 2.97 × 10⁻⁴</p>
+<h3 class="sub-h">مثال ٣: اتزان غير متجانس</h3>
+<p>عند تسخين كربونات الكالسيوم في إناء مغلق: CaCO₃(s) ⇌ CaO(s) + CO₂(g). عند الاتزان وجدنا تركيز CO₂ = ٠٫٠٢ مول/لتر عند ٨٠٠ كلفن. احسب Kc و Kp.</p>
+<p><b>الحل:</b> المواد الصلبة ما بتدخلش في التعبير، إذن:</p>
+<p class="eq" dir="ltr" style="text-align:center">Kc = [CO₂] = 0.02</p><p class="eq" dir="ltr" style="text-align:center">Kp = Kc (RT)^Δn = 0.02 × 0.0821 × 800 ≈ 1.31 atm</p>
+</section>
+<section class="body-sec"><h2>٦. الاتزان في الصناعة: تصنيع الأمونيا</h2>
+<p>تفاعل هابر لتصنيع الأمونيا من أشهر تطبيقات الاتزان:</p>
+<p class="eq" dir="ltr" style="text-align:center">N₂(g) + 3H₂(g) ⇌ 2NH₃(g)   ΔH = −92 kJ</p>
+<p>التفاعل طارد للحرارة وبيقلل عدد المولات الغازية، وده معناه إن الظروف اللي بتزيد الناتج هي ضغط عالي وحرارة منخفضة، لكن الحرارة المنخفضة بتخلي التفاعل بطيء جدًا. عشان كده الصناعة بتختار ظروف وسط: حرارة حوالي ٤٥٠ °م، ضغط ٢٠٠ ضغط جوي تقريبًا، وحفاز من الحديد المخلوط بأكاسيد فلزات. التوازن بين السرعة والناتج ده هو جوهر الدرس الجاي.</p>
+<figure class="book-fig"><img src="chem-haber-reactor.jpg" alt="مفاعل الأمونيا الأول في مصنع أوباو" loading="lazy" decoding="async" style="max-width:420px"><figcaption>أول مفاعل أمونيا (بطاقة ٩٠٠٠ طن سنويًا) لشركة BASF أثناء تركيبه في مصنع أوباو سنة ١٩١٣، وهو بداية التصنيع الصناعي للأمونيا بطريقة هابر-بوش.<span class="fig-credit"><a href="https://commons.wikimedia.org/wiki/File:Ammoniak-Reaktor_1913_Oppau_(retuschiert).jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · BASF Corporate History · CC BY-SA 3.0</span></figcaption></figure>
+</section>
+<section class="body-sec"><h2>أسئلة مراجعة</h2><h3 class="sub-h">أولًا: أكمل</h3><details class="qa"><summary>١. عند الاتزان تكون نسبة حاصل ضرب تراكيز ......... إلى حاصل ضرب تراكيز ......... قيمة ثابتة عند درجة حرارة معينة.</summary><div class="qa-a"><b>الإجابة:</b> النواتج · المتفاعلات.</div></details><details class="qa"><summary>٢. ثابت الاتزان يعتمد على ......... فقط، ولا يتأثر بوجود ......... .</summary><div class="qa-a"><b>الإجابة:</b> درجة الحرارة · حفاز.</div></details><details class="qa"><summary>٣. في التفاعل CaCO₃(s) ⇌ CaO(s) + CO₂(g) يُكتب ثابت الاتزان Kc = ......... .</summary><div class="qa-a"><b>الإجابة:</b> [CO₂].</div></details><details class="qa"><summary>٤. العلاقة بين Kp و Kc هي ......... ، وفيها Δn = ......... .</summary><div class="qa-a"><b>الإجابة:</b> Kp = Kc (RT)^Δn · (معاملات النواتج الغازية − معاملات المتفاعلات الغازية).</div></details><h3 class="sub-h">ثانيًا: علل لما يأتي</h3><details class="qa"><summary>١. لا تظهر المواد الصلبة في تعبير ثابت الاتزان.</summary><div class="qa-a"><b>الإجابة:</b> لأن تركيز المادة الصلبة ثابت ولا يتغير بتغير كميتها، فيُدمج مع قيمة الثابت ولا يؤثر في موضع الاتزان.</div></details><details class="qa"><summary>٢. قيمة Kp تساوي Kc في التفاعل H₂(g) + I₂(g) ⇌ 2HI(g).</summary><div class="qa-a"><b>الإجابة:</b> لأن Δn = ٢ − ٢ = ٠، فتصبح (RT)^Δn = ١ ومن ثم Kp = Kc.</div></details><details class="qa"><summary>٣. وجود حفاز لا يغيّر قيمة ثابت الاتزان.</summary><div class="qa-a"><b>الإجابة:</b> لأنه يقلل طاقة التنشيط للتفاعلين الطردي والعكسي بالقدر نفسه، فيُسرّع الوصول للاتزان دون تغيير موضعه.</div></details><details class="qa"><summary>٤. ثابت الاتزان لا يدل على سرعة التفاعل.</summary><div class="qa-a"><b>الإجابة:</b> لأنه يصف موضع الاتزان النهائي فقط، أما السرعة فتعتمد على طاقة التنشيط وطبيعة المواد وظروف التفاعل.</div></details><h3 class="sub-h">ثالثًا: اختر الإجابة الصحيحة</h3><details class="qa"><summary>١. التفاعل 2SO₂ + O₂ ⇌ 2SO₃، تعبير Kc هو: (أ) [SO₃]²/([SO₂]²[O₂]) (ب) [SO₂]²[O₂]/[SO₃]² (ج) [SO₃]/[SO₂][O₂] (د) [SO₃]²/([SO₂][O₂])</summary><div class="qa-a"><b>الإجابة:</b> (أ) [SO₃]²/([SO₂]²[O₂]).</div></details><details class="qa"><summary>٢. قيمة Kc لتفاعل صغيرة جدًا، إذن عند الاتزان: (أ) النواتج غالبة (ب) المتفاعلات غالبة (ج) التراكيز متساوية (د) التفاعل تام</summary><div class="qa-a"><b>الإجابة:</b> (ب) المتفاعلات غالبة.</div></details><details class="qa"><summary>٣. زيادة درجة الحرارة في تفاعل N₂ + 3H₂ ⇌ 2NH₃ (طارد): (أ) تزيد Kc (ب) تقلل Kc (ج) لا تؤثر (د) تقلل السرعة</summary><div class="qa-a"><b>الإجابة:</b> (ب) تقلل Kc، لأن الاتزان ينزاح في اتجاه المتفاعلات.</div></details><details class="qa"><summary>٤. في التفاعل PCl₅(g) ⇌ PCl₃(g) + Cl₂(g) تكون قيمة Δn: (أ) −١ (ب) ٠ (ج) +١ (د) +٢</summary><div class="qa-a"><b>الإجابة:</b> (ج) +١.</div></details><h3 class="sub-h">رابعًا: مسائل</h3><details class="qa"><summary>١. في التفاعل H₂ + Cl₂ ⇌ 2HCl، عند الاتزان كانت [H₂] = ٠٫١ و [Cl₂] = ٠٫٢ و [HCl] = ٢ مول/لتر. احسب Kc.</summary><div class="qa-a"><b>الإجابة:</b> Kc = (2)² / (0.1 × 0.2) = 4 / 0.02 = 200.</div></details><details class="qa"><summary>٢. تفاعل Δn له يساوي −١ و Kc = ٤ عند ٣٠٠ كلفن. احسب Kp.</summary><div class="qa-a"><b>الإجابة:</b> Kp = 4 / (0.0821 × 300) = 4 / 24.63 ≈ 0.162.</div></details></section>
 
 <div class="lesson-nav">
 <a href="chemistry-ch3-l1.html">→ الدرس السابق</a>
