@@ -285,6 +285,27 @@ body.light-mode .feature p{color:#596b80}
   .sub{display:flex!important}
   a{color:#111!important;text-decoration:none}
 }
+
+/* ===== معمل الهيكل العظمي ===== */
+.bone-stage{position:relative;display:flex;justify-content:center;align-items:flex-start;background:#faf7f1;border:1px solid #e2d9c8;border-radius:14px;padding:6px;min-height:220px;overflow:hidden}
+.bone-stage svg{display:block;width:100%;height:auto;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.bone-stage [data-bone]{cursor:pointer}
+.bone-stage .sel path,.bone-stage .sel rect,.bone-stage .sel ellipse,.bone-stage .sel polygon,.bone-stage .sel circle,.bone-stage .sel polyline,.bone-stage .sel line,.bone-stage path.sel{fill:#ef9a2e!important;stroke:#8a4b10!important}
+.bone-stage .dimmed{opacity:.10}
+.bone-status{margin:8px 0 0;font-size:12px;color:#8a6a3d;text-align:center}
+.bone-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;min-height:56px;box-shadow:0 6px 18px #0006;padding:9px 12px;border-radius:12px;border:1px dashed #3a4a63;background:#0e1826;color:#b9c6d8;font-size:14px;line-height:1.5}
+.bone-bar.pin{position:sticky;bottom:10px;z-index:6;box-shadow:0 6px 18px #0006}
+.bone-bar.on{border-style:solid;border-color:#c49b53;color:#f0d18e;font-weight:700;background:#141f31}
+.bone-bar button{flex:0 0 auto;border:1px solid #3a4a63;background:#182539;color:#cfe0f2;border-radius:10px;padding:10px 12px;font:inherit;font-size:12px;cursor:pointer}
+.bone-bar button:disabled{opacity:.45;cursor:default}
+.bone-bar button.on{background:linear-gradient(90deg,#d5ad5922,#d5ad5908);border-color:#c49b5366;color:#f0d18e}
+body.light-mode .bone-bar{background:#f2f6fb;border-color:#cbd5e2;color:#4a5b70}
+body.light-mode .bone-bar.on{background:#fff7e8;border-color:#c49b53;color:#8a5a12}
+body.light-mode .bone-bar button{background:#fff;border-color:#cbd5e2;color:#33455c}
+@media(max-width:480px){
+ .bone-bar{flex-direction:column;align-items:stretch;gap:8px;font-size:13px}
+ .bone-bar button{width:100%}
+}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 </head>
@@ -301,7 +322,7 @@ body.light-mode .feature p{color:#596b80}
 <main class="home-screen" id="homeScreen">
   <div class="home-intro">
     <h1>اكتشف فصول الأحياء داخل معمل واحد</h1>
-    <p>سبع تجارب تفاعلية، واحدة لكل فصل من كتاب الأحياء لتالتة ثانوي (شعبة علمي علوم). اختار الفصل، حرّك المتغيرات، وشوف النتيجة بعينك قبل ما تحفظها.</p>
+    <p>ثماني تجارب تفاعلية، واحدة لكل فصل من كتاب الأحياء لتالتة ثانوي (شعبة علمي علوم). اختار الفصل، حرّك المتغيرات، وشوف النتيجة بعينك قبل ما تحفظها.</p>
   </div>
 
   <section class="quickstart" aria-label="طريقة استخدام المعمل">
@@ -333,32 +354,37 @@ body.light-mode .feature p{color:#596b80}
   </button>
   <section class="branch-grid" id="branchGrid" aria-label="فصول معمل الأحياء">
     <button class="branch-card" type="button" data-open="motion">
-      <span class="chap">الباب الأول · الفصل الأول</span>
+      <span class="chap">الفصل الأول</span>
       <span class="branch-icon">💪</span><strong>الدعامة والحركة</strong>
       <small>نظرية الخيوط المنزلقة بالساركومير، ومستكشف الهيكل والمفاصل، والدعامة في النبات.</small>
     </button>
+    <button class="branch-card" type="button" data-open="bones">
+      <span class="chap">الفصل الأول · الدعامة والحركة</span>
+      <span class="branch-icon">🦴</span><strong>الهيكل العظمي</strong>
+      <small>الهيكل كامل بكل عظمة على حدة، والعمود الفقري بفقراته الأربعة وعشرين مرقّمة. اضغط على أي جزء يطلعلك اسمه بالعربي.</small>
+    </button>
     <button class="branch-card" type="button" data-open="hormones">
-      <span class="chap">الباب الأول · الفصل الثاني</span>
+      <span class="chap">الفصل الثاني</span>
       <span class="branch-icon">🧪</span><strong>التنسيق الهرموني</strong>
       <small>مستكشف الغدد وهرموناتها وأهدافها، ومرض الزيادة ومرض النقص، وهرمونات النبات.</small>
     </button>
     <button class="branch-card" type="button" data-open="repro">
-      <span class="chap">الباب الأول · الفصل الثالث</span>
+      <span class="chap">الفصل الثالث</span>
       <span class="branch-icon">🌱</span><strong>التكاثر</strong>
       <small>دورة الطمث على رسم هرموني ليوم بيوم، ومراحل تكوين الجنين، ولاجنسي مقابل جنسي.</small>
     </button>
     <button class="branch-card" type="button" data-open="immune">
-      <span class="chap">الباب الأول · الفصل الرابع</span>
+      <span class="chap">الفصل الرابع</span>
       <span class="branch-icon">🛡️</span><strong>المناعة</strong>
       <small>خطوة بخطوة: من دخول الميكروب لحد خلايا الذاكرة، وطبيعية مقابل مكتسبة.</small>
     </button>
     <button class="branch-card" type="button" data-open="dna">
-      <span class="chap">الباب الثاني · الفصل الخامس</span>
+      <span class="chap">الفصل الخامس</span>
       <span class="branch-icon">🧬</span><strong>الحمض النووي DNA</strong>
       <small>اللولب المزدوج وقواعد الازدواج، ومراحل التضاعف نصف المحافظ، والطفرات.</small>
     </button>
     <button class="branch-card" type="button" data-open="protein">
-      <span class="chap">الباب الثاني · الفصل السادس</span>
+      <span class="chap">الفصل السادس</span>
       <span class="branch-icon">⚙️</span><strong>الأحماض النووية وتخليق البروتين</strong>
       <small>اكتب تسلسل DNA، وشوف الـ mRNA والكودونات والأحماض الأمينية بتتبني قدامك.</small>
     </button>
@@ -379,7 +405,7 @@ body.light-mode .feature p{color:#596b80}
   <div class="bio-wrap">
     <header class="bio-head">
       <div>
-        <span class="kicker">الباب الأول · الفصل الأول</span>
+        <span class="kicker">الفصل الأول</span>
         <h2>الدعامة والحركة</h2>
         <p>الدعامة هي اللي بتخلي الكائن يحافظ على شكله ويقاوم الجاذبية، والحركة محتاجة دعامة تتحرك عليها. هنا هتشوف الساركومير وهو بينقبض بالخيوط المنزلقة، وتستكشف أنواع العظام والمفاصل، وتشوف إزاي الخلية النباتية بتستمد دعامتها من ضغط الامتلاء.</p>
       </div>
@@ -507,6 +533,91 @@ body.light-mode .feature p{color:#596b80}
   </div>
 </section>
 
+<!-- ===================== معمل الهيكل العظمي (تابع للفصل الأول) ===================== -->
+<section class="bio-workspace" id="ws-bones" data-branch="bones">
+  <div class="workspace-nav">
+    <strong>🦴 معمل الهيكل العظمي</strong>
+    <button type="button" class="back-btn">↩ العودة إلى فصول المعمل</button>
+  </div>
+  <div class="bio-wrap">
+    <header class="bio-head">
+      <div>
+        <span class="kicker">الفصل الأول · الدعامة والحركة</span>
+        <h2>الهيكل العظمي</h2>
+        <p>الهيكل العظمي هو الدعامة الداخلية اللي بيحافظ بيها الإنسان على شكله ويقاوم الجاذبية، وبيحمي الأعضاء الداخلية، وبيشتغل كرافعة للعضلات عشان الحركة. اضغط على أي عظمة في الرسم يطلعلك اسمها، ولو عايز تركز على عظمة واحدة اعرضها لوحدها. وفي الجزء التاني هتشوف العمود الفقري من الجانب، فقرة فقرة.</p>
+      </div>
+      <span class="live">● محاكاة تفاعلية</span>
+    </header>
+
+    <div class="bio-layout">
+      <aside class="bio-side">
+        <h3>أجزاء المعمل</h3>
+        <button class="bio-tab active" type="button" data-tab="full"><span>🦴</span> الهيكل الكامل</button>
+        <button class="bio-tab" type="button" data-tab="spine"><span>🧍</span> العمود الفقري</button>
+        <div class="side-tip"><strong>طريقة الاستخدام</strong> اضغط على أي عظمة في الرسم، واسمها هيظهر في الشريط اللي تحت الرسم. ولو عايز تشوفها لوحدها من غير باقي الهيكل اضغط «اعرض العظمة لوحدها».</div>
+      </aside>
+
+      <main class="bio-main">
+
+        <!-- الهيكل الكامل -->
+        <div class="sub active" data-panel="full">
+          <section class="card bone-card">
+            <h3>الهيكل العظمي كامل <small>اضغط على أي عظمة</small></h3>
+            <div class="bone-stage" id="boneStage"></div>
+            <p class="bone-status" id="boneStatus">جارٍ تحميل الرسم…</p>
+            <div class="bone-bar" id="boneBar">
+              <span data-nm>اضغط على أي عظمة في الرسم</span>
+              <button type="button" id="boneSolo" disabled>اعرض العظمة لوحدها</button>
+            </div>
+            <p class="hint" style="margin-top:10px">الرسم التشريحي من مكتبة ويكيميديا (ملكية عامة)، وكل عظمة فيه على حدة.</p>
+          </section>
+
+          <section class="card">
+            <h3>بيانات العظمة المختارة</h3>
+            <div class="grid2">
+              <div class="info-box"><h4>العظمة المختارة</h4><p id="bonePick">مفيش عظمة مختارة</p></div>
+              <div class="info-box"><h4>نوع الهيكل</h4><p>هيكل داخلي عظمي</p></div>
+            </div>
+            <div class="metrics" style="margin-top:12px">
+              <div class="reading"><small>عدد عظام الهيكل</small><strong class="ltr">206</strong></div>
+              <div class="reading"><small>عدد الفقرات</small><strong class="ltr">24</strong></div>
+              <div class="reading"><small>أزواج الضلوع</small><strong class="ltr">12</strong></div>
+              <div class="reading ok"><small>وظيفة الهيكل</small><strong>دعامة وحماية</strong></div>
+            </div>
+            <p class="hint" style="margin-top:10px">الهيكل العظمي بيقوم بتلات وظايف: الدعامة، والحماية، والحركة. العظام بترتبط ببعضها عند المفاصل، والعضلات بتشد عليها عشان تتحرك.</p>
+          </section>
+        </div>
+
+        <!-- العمود الفقري -->
+        <div class="sub" data-panel="spine">
+          <section class="card bone-card">
+            <h3>العمود الفقري من الجانب <small>اضغط على أي فقرة</small></h3>
+            <div class="bone-stage" id="spineStage"></div>
+            <p class="bone-status" id="spineStatus">جارٍ تحميل الرسم…</p>
+            <div class="bone-bar" id="spineBar">
+              <span data-nm>اضغط على أي فقرة في الرسم</span>
+              <button type="button" id="spineSolo" disabled>اعرض الفقرة لوحدها</button>
+            </div>
+            <p class="hint" style="margin-top:10px">الفقرات مرقّمة بالترتيب من فوق لتحت في كل منطقة، والأرقام في الرسم عربية.</p>
+          </section>
+
+          <section class="card">
+            <h3>تقسيم العمود الفقري</h3>
+            <div class="metrics">
+              <div class="reading"><small>الفقرات العنقية</small><strong class="ltr">7</strong></div>
+              <div class="reading"><small>الفقرات الصدرية</small><strong class="ltr">12</strong></div>
+              <div class="reading"><small>الفقرات القطنية</small><strong class="ltr">5</strong></div>
+              <div class="reading ok"><small>إجمالي الفقرات</small><strong class="ltr">24</strong></div>
+            </div>
+            <p class="hint" style="margin-top:10px">العمود الفقري بيمتد من الجمجمة لحد الحوض، وبينتهي بالعجز والعصعص. الفقرات العنقية بتحمل الرأس، والصدرية بتتصل بيها الضلوع، والقطنية هي الأكبر وأقوى جزء في العمود.</p>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== الفصل الثاني: التنسيق الهرموني ===================== -->
 <section class="bio-workspace" id="ws-hormones" data-branch="hormones">
   <div class="workspace-nav">
@@ -516,7 +627,7 @@ body.light-mode .feature p{color:#596b80}
   <div class="bio-wrap">
     <header class="bio-head">
       <div>
-        <span class="kicker">الباب الأول · الفصل الثاني</span>
+        <span class="kicker">الفصل الثاني</span>
         <h2>التنسيق الهرموني</h2>
         <p>الهرمون مادة كيميائية بتفرزها غدة، وبتنتقل بالدم لتأثر على عضو مستهدف. هنا تختار الغدة، تشوف هرموناتها وأهدافها، وتحرّك مستوى الإفراز من النقص للزيادة وتشوف المرض اللي بينتج عن كل حالة.</p>
       </div>
@@ -613,7 +724,7 @@ body.light-mode .feature p{color:#596b80}
   <div class="bio-wrap">
     <header class="bio-head">
       <div>
-        <span class="kicker">الباب الأول · الفصل الثالث</span>
+        <span class="kicker">الفصل الثالث</span>
         <h2>التكاثر</h2>
         <p>التكاثر هو إنتاج أفراد جديدة تضمن استمرار النوع. هنا تتابع دورة الطمث يوم بيوم على منحنى الهرمونات الأربعة، وتشوف مراحل تكوين الجنين من الإخصاب للانغماس، وتقارن بين التكاثر اللاجنسي والجنسي.</p>
       </div>
@@ -736,7 +847,7 @@ body.light-mode .feature p{color:#596b80}
   <div class="bio-wrap">
     <header class="bio-head">
       <div>
-        <span class="kicker">الباب الأول · الفصل الرابع</span>
+        <span class="kicker">الفصل الرابع</span>
         <h2>المناعة</h2>
         <p>المناعة هي قدرة الجسم على مقاومة المسببات المرضية. هنا تتابع الاستجابة المناعية خطوة بخطوة: من دخول الميكروب، لعرض الأنتيجين، لتنشيط الخلايا التائية والبائية، لحد الأجسام المضادة وخلايا الذاكرة.</p>
       </div>
@@ -817,7 +928,7 @@ body.light-mode .feature p{color:#596b80}
   <div class="bio-wrap">
     <header class="bio-head">
       <div>
-        <span class="kicker">الباب الثاني · الفصل الخامس</span>
+        <span class="kicker">الفصل الخامس</span>
         <h2>الحمض النووي DNA</h2>
         <p>الـ DNA هو المادة الوراثية اللي بتحمل المعلومات في تسلسل قواعده. هنا تشوف اللولب المزدوج وقواعد الازدواج، وتتابع التضاعف خطوة بخطوة لحد النتيجة نصف المحافظة، وتجرّب طفرة على تسلسل حقيقي وتشوف أثرها.</p>
       </div>
@@ -955,7 +1066,7 @@ body.light-mode .feature p{color:#596b80}
   <div class="bio-wrap">
     <header class="bio-head">
       <div>
-        <span class="kicker">الباب الثاني · الفصل السادس</span>
+        <span class="kicker">الفصل السادس</span>
         <h2>الأحماض النووية وتخليق البروتين</h2>
         <p>اكتب تسلسل DNA بنفسك، وشوف الـ mRNA بيتنسخ منه، والكودونات بتتقسم، والريبوسوم بيجمع الأحماض الأمينية في سلسلة بوليببتيد. كل ده بالشفرة الوراثية الحقيقية.</p>
       </div>
@@ -1058,7 +1169,7 @@ body.light-mode .feature p{color:#596b80}
   <div class="bio-wrap">
     <header class="bio-head">
       <div>
-        <span class="kicker">مستكشف تشريحي · الباب الأول</span>
+        <span class="kicker">مستكشف تشريحي</span>
         <h2>جسم الإنسان بطبقاته</h2>
         <p>مجسم ثلاثي الأبعاد حقيقي لجسم الإنسان، مش رسم. دوّره بإصبعك أو بالماوس، قرّب عليه بعجلة الماوس، واضغط على أي عظم أو عضلة أو عضو يطلعلك اسمه ووظيفته. شيل أي طبقة تشوف اللي تحتها، وخفّف شفافية الجلد عشان تشوف العضلات والأعضاء جوّه.</p>
       </div>
@@ -1084,14 +1195,6 @@ body.light-mode .feature p{color:#596b80}
           <div class="lr-top"><label for="ly-organ"><input type="checkbox" id="ly-organ" checked> الأعضاء الداخلية</label></div>
           <input type="range" id="op-organ" min="0" max="100" value="100" aria-label="شفافية الأعضاء">
         </div>
-        <div class="layer-row off" id="row-vessels">
-          <div class="lr-top"><label for="ly-vessels"><input type="checkbox" id="ly-vessels"> الأوعية الدموية <small style="color:#8293aa">(إضافي)</small></label></div>
-          <input type="range" id="op-vessels" min="0" max="100" value="100" aria-label="شفافية الأوعية">
-        </div>
-        <div class="layer-row off" id="row-nerves">
-          <div class="lr-top"><label for="ly-nerves"><input type="checkbox" id="ly-nerves"> الأعصاب <small style="color:#8293aa">(إضافي)</small></label></div>
-          <input type="range" id="op-nerves" min="0" max="100" value="100" aria-label="شفافية الأعصاب">
-        </div>
         <div class="btn-row" style="margin-top:10px">
           <button class="btn primary" type="button" id="bodyReset">↻ إظهار كل الطبقات</button>
         </div>
@@ -1100,8 +1203,6 @@ body.light-mode .feature p{color:#596b80}
           <button class="btn" type="button" data-preset="muscle">العضلات</button>
           <button class="btn" type="button" data-preset="skeleton">الهيكل</button>
           <button class="btn" type="button" data-preset="organs">الأعضاء</button>
-          <button class="btn" type="button" data-preset="vessels">الأوعية</button>
-          <button class="btn" type="button" data-preset="nerves">الأعصاب</button>
         </div>
         <div class="side-tip"><strong>طريقة الاستخدام</strong> اسحب المجسم للدوران، وعجلة الماوس للتقريب. اضغط على أي جزء يظهر اسمه ووظيفته. ولو عايز تشوف العضلات بوضوح، نزّل شفافية الجلد.</div>
       </aside>
@@ -3343,6 +3444,252 @@ var BASE_COLOR={A:"#7fb2ff",T:"#eac46e",U:"#eac46e",G:"#7fd8c8",C:"#e88aa8"};
 })();
 </script>
 
+<script>
+/* ===================== معمل الهيكل العظمي (الفصل الأول) ===================== */
+(function(){
+  "use strict";
+  var MODS=window.MODS||(window.MODS={});
+
+  var SKELETON=[
+    {k:"skull",   n:"عظم الجمجمة",       ids:["Skull"]},
+    {k:"mandible",n:"عظم الفك السفلي",   ids:["Mandible"]},
+    {k:"cervical",n:"الفقرات العنقية",   ids:["CervicalVertebrae"]},
+    {k:"thoracic",n:"الفقرات الصدرية",   ids:["ThoracicVertebrae"]},
+    {k:"lumbar",  n:"الفقرات القطنية",   ids:["LumbarVertebrae"]},
+    {k:"sacrum",  n:"العجز",             ids:["Sacrum"]},
+    {k:"coccyx",  n:"العصعص",            ids:["Coccyx"]},
+    {k:"clavR",   n:"الترقوة اليمنى",    ids:["ClavicleRight"]},
+    {k:"clavL",   n:"الترقوة اليسرى",    ids:["ClavicleLeft"]},
+    {k:"scapula", n:"لوح الكتف",         ids:["Scapula"]},
+    {k:"sternum", n:"عظم القص",          ids:["Manubrium","Sternum"]},
+    {k:"ribs",    n:"الضلوع",            ids:["g845"]},
+    {k:"humR",    n:"عظم العضد الأيمن",  ids:["HumerusRight"]},
+    {k:"humL",    n:"عظم العضد الأيسر",  ids:["HumerusLeft"]},
+    {k:"radR",    n:"الكعبرة اليمنى",    ids:["RadiusRight"]},
+    {k:"radL",    n:"الكعبرة اليسرى",    ids:["RadiusLeft"]},
+    {k:"ulnR",    n:"الزند الأيمن",      ids:["UlnaRight"]},
+    {k:"ulnL",    n:"الزند الأيسر",      ids:["UlnaLeft"]},
+    {k:"handR",   n:"عظام اليد اليمنى",  ids:["HandRight"]},
+    {k:"handL",   n:"عظام اليد اليسرى",  ids:["HandLeft"]},
+    {k:"pelvis",  n:"عظم الحوض",         ids:["PelvicGirdle"]},
+    {k:"femR",    n:"عظم الفخذ الأيمن",  ids:["g3760"]},
+    {k:"femL",    n:"عظم الفخذ الأيسر",  ids:["FemurLeft"]},
+    {k:"patR",    n:"الرضفة اليمنى",     ids:["PatellaRight"]},
+    {k:"patL",    n:"الرضفة اليسرى",     ids:["PatellaLeft"]},
+    {k:"tibR",    n:"عظم القصبة الأيمن", ids:["TibiaRight"]},
+    {k:"tibL",    n:"عظم القصبة الأيسر", ids:["TibiaLeft"]},
+    {k:"fibR",    n:"عظم الشظية الأيمن", ids:["FibulaRight"]},
+    {k:"fibL",    n:"عظم الشظية الأيسر", ids:["FibulaLeft"]},
+    {k:"footR",   n:"عظام القدم اليمنى", ids:["FootRight"]},
+    {k:"footL",   n:"عظام القدم اليسرى", ids:["FootLeft"]}
+  ];
+
+  function build(cfg){
+    var stage=document.getElementById(cfg.stage), bar=document.getElementById(cfg.bar),
+        soloBtn=document.getElementById(cfg.solo), status=document.getElementById(cfg.status);
+    if(!stage||!bar) return null;
+    var svg=null, bones=[], byKey={}, dimTargets=[], selKey=null, solo=false;
+
+    function setBar(text, hasBone){
+      var nm=bar.querySelector("[data-nm]")||bar;
+      nm.textContent=text;
+      bar.classList.toggle("on", !!hasBone);
+      if(soloBtn) soloBtn.disabled=!hasBone;
+    }
+    function clearDim(){
+      for(var i=0;i<dimTargets.length;i++) dimTargets[i].classList.remove("dimmed");
+    }
+    function applyDim(){
+      clearDim();
+      if(!solo||!selKey) return;
+      var keep=new Set();
+      var b=byKey[selKey];
+      if(!b) return;
+      b.els.forEach(function(el){
+        keep.add(el);
+        var n=el.parentNode;
+        while(n && n!==svg){ keep.add(n); n=n.parentNode; }
+        var ds=el.querySelectorAll("*");
+        for(var i=0;i<ds.length;i++) keep.add(ds[i]);
+      });
+      for(var i=0;i<dimTargets.length;i++){
+        var el=dimTargets[i];
+        if(!keep.has(el)) el.classList.add("dimmed");
+      }
+    }
+    function select(key){
+      var b=byKey[key];
+      if(!b) return;
+      selKey=key;
+      for(var i=0;i<bones.length;i++){
+        var x=bones[i];
+        for(var j=0;j<x.els.length;j++) x.els[j].classList.toggle("sel", x.k===key);
+      }
+      setBar(b.n,true);
+      applyDim();
+      if(cfg.onSelect) cfg.onSelect(b.n,key);
+    }
+    function nearest(x,y){
+      var best=null,bd=1e9,lim=cfg.tol||16;
+      for(var i=0;i<bones.length;i++){
+        var b=bones[i], x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+        for(var j=0;j<b.els.length;j++){
+          var r=b.els[j].getBBox();
+          if(r.width===0&&r.height===0) continue;
+          x0=Math.min(x0,r.x); y0=Math.min(y0,r.y);
+          x1=Math.max(x1,r.x+r.width); y1=Math.max(y1,r.y+r.height);
+        }
+        if(x1<0) continue;
+        var dx=Math.max(x0-x,0,x-x1), dy=Math.max(y0-y,0,y-y1);
+        var d=Math.sqrt(dx*dx+dy*dy);
+        if(d<bd){ bd=d; best=b.k; }
+      }
+      return bd<=lim?best:null;
+    }
+    function ready(text){
+      if(!status) return;
+      status.textContent=text;
+      status.hidden=false;
+    }
+    function register(){
+      bones=[]; byKey={};
+      (cfg.map||[]).forEach(function(b){
+        var els=[];
+        (b.ids||[]).forEach(function(id){
+          var el=svg.querySelector('[id="'+id+'"]');
+          if(el) els.push(el);
+        });
+        if(!els.length) return;
+        els.forEach(function(el){ el.setAttribute("data-bone",b.k); });
+        var item={k:b.k,n:b.n,els:els};
+        bones.push(item); byKey[b.k]=item;
+      });
+      if(cfg.autoIds){
+        var groups=[].slice.call(svg.querySelectorAll("[data-id]"));
+        groups.forEach(function(g){
+          var k=g.getAttribute("data-id");
+          if(!k||byKey[k]) return;
+          g.setAttribute("data-bone",k);
+          var item={k:k,n:g.getAttribute("data-name")||"",els:[g]};
+          bones.push(item); byKey[k]=item;
+        });
+      }
+      var root=svg.querySelector("#layer3")||svg;
+      dimTargets=[].slice.call(root.querySelectorAll("*"));
+      dimTargets.push(root);
+    }
+    function load(){
+      if(stage.getAttribute("data-state")) return;
+      stage.setAttribute("data-state","loading");
+      fetch(cfg.src,{credentials:"same-origin"})
+        .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.text(); })
+        .then(function(text){
+          stage.innerHTML=text;
+          svg=stage.querySelector("svg");
+          if(!svg) throw new Error("no svg");
+          svg.setAttribute("viewBox",cfg.viewBox);
+          svg.removeAttribute("width"); svg.removeAttribute("height");
+          svg.setAttribute("role","img");
+          svg.setAttribute("aria-label",cfg.aria);
+          register();
+          stage.setAttribute("data-state","ready");
+          if(status) status.hidden=true;
+          svg.addEventListener("pointerdown",function(ev){
+            if(ev.button && ev.button!==0) return;
+            var key=null;
+            var el=document.elementFromPoint(ev.clientX,ev.clientY);
+            if(el && svg.contains(el) && el.closest){
+              var g=el.closest("[data-bone]");
+              if(g && svg.contains(g)) key=g.getAttribute("data-bone");
+            }
+            if(!key){
+              var pt=svg.createSVGPoint(); pt.x=ev.clientX; pt.y=ev.clientY;
+              var m=svg.getScreenCTM();
+              if(m){ var p=pt.matrixTransform(m.inverse()); key=nearest(p.x,p.y); }
+            }
+            if(key){ select(key); ev.preventDefault(); }
+          });
+          if(cfg.after) cfg.after(svg,bones);
+        })
+        .catch(function(){
+          stage.setAttribute("data-state","failed");
+          ready("الرسم مش محمّل. افتح الصفحة من الموقع مباشرة وأعد المحاولة.");
+        });
+    }
+    if(soloBtn){
+      soloBtn.addEventListener("click",function(){
+        if(!selKey) return;
+        solo=!solo;
+        stage.classList.toggle("solo",solo);
+        soloBtn.classList.toggle("on",solo);
+        soloBtn.textContent=solo?cfg.allLabel:cfg.soloLabel;
+        applyDim();
+      });
+    }
+    setBar(cfg.emptyLabel,false);
+    if(window.IntersectionObserver){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ bar.classList.toggle("pin", e.isIntersecting); });
+      },{threshold:0});
+      io.observe(stage);
+    }
+    return {load:load};
+  }
+
+  var full=build({
+    src:"skeleton-front.svg",
+    viewBox:"52 12 360 818",
+    stage:"boneStage", bar:"boneBar", solo:"boneSolo", status:"boneStatus",
+    map:SKELETON, tol:16,
+    emptyLabel:"اضغط على أي عظمة في الرسم",
+    soloLabel:"اعرض العظمة لوحدها",
+    allLabel:"رجّع كل الهيكل",
+    aria:"هيكل عظمي بشري كامل، كل عظمة على حدة",
+    onSelect:function(name){
+      var out=document.getElementById("bonePick");
+      if(out) out.textContent=name;
+    }
+  });
+
+  var spine=build({
+    src:"spine.svg",
+    viewBox:"0 0 330 960",
+    stage:"spineStage", bar:"spineBar", solo:"spineSolo", status:"spineStatus",
+    autoIds:true, tol:10,
+    emptyLabel:"اضغط على أي فقرة في الرسم",
+    soloLabel:"اعرض الفقرة لوحدها",
+    allLabel:"رجّع العمود كله",
+    aria:"عمود فقري بشري من الجانب، أربع وعشرون فقرة مرقّمة"
+  });
+
+  MODS.bones={
+    show:function(){
+      var ws=document.getElementById("ws-bones");
+      var panel=ws&&ws.querySelector(".sub.active");
+      var key=panel?panel.getAttribute("data-panel"):"full";
+      if(key==="spine"){ if(spine) spine.load(); }
+      else { if(full) full.load(); }
+    },
+    resize:function(){}
+  };
+
+  var ws=document.getElementById("ws-bones");
+  if(ws){
+    ws.querySelectorAll("[data-tab]").forEach(function(tab){
+      tab.addEventListener("click",function(){
+        var key=tab.getAttribute("data-tab");
+        if(key==="spine"){ if(spine) spine.load(); } else { if(full) full.load(); }
+      });
+    });
+    if(ws.classList.contains("on")){
+      var panel=ws.querySelector(".sub.active");
+      var key=panel?panel.getAttribute("data-panel"):"full";
+      if(key==="spine"){ if(spine) spine.load(); } else { if(full) full.load(); }
+    }
+  }
+})();
+
+</script>
 </body>
 </html>
 
@@ -3389,13 +3736,7 @@ var PARTS=[
  {id:"lat",n:"الظهرية العريضة",layer:"muscle",x:0.08,y:-0.15,r:0.035,f:"عضلة عريضة على الجانب الخلفي من الجسم، بتسحب الذراع للأسفل وللخلف."},
  {id:"quad",n:"الرباعية الفخذية",layer:"muscle",x:0.05,y:0.2,r:0.045,f:"أكبر عضلة في الفخذ، في مقدمة الفخذ، بتمد الركبة وبتثبت المفصل."},
  {id:"gastro",n:"التوأمية",layer:"muscle",x:0.036,y:0.40,r:0.035,f:"عضلة السمانة، بتدفع القدم للأسفل في المشي والجري والقفز."},
- {id:"brain",n:"المخ",layer:"organ",x:0,y:-0.402,r:0.04,f:"مركز التحكم في الجسم: التفكير والذاكرة والحركة والحواس وتنظيم التنفس وضربات القلب."},
- {id:"heart",n:"القلب",layer:"organ",x:0.016,y:-0.196,r:0.032,f:"مضخة عضلية بتدفع الدم للرئتين وللجسم، وبتبدأ ضرباتها من العقدة الجيبية."},
- {id:"lungs",n:"الرئتان",layer:"organ",x:0.045,y:-0.215,r:0.04,f:"بيحصل فيهم تبادل الغازات: الأكسجين يدخل الدم وثاني أكسيد الكربون يطلع مع الزفير."},
- {id:"stomach",n:"المعدة",layer:"organ",x:0.038,y:-0.13,r:0.03,f:"كيس عضلي بيخزن الطعام ويهضمه بالحمض والإنزيمات قبل ما يمر للأمعاء."},
- {id:"liver",n:"الكبد",layer:"organ",x:-0.045,y:-0.14,r:0.04,f:"أكبر غدة في الجسم: بيصنع العصارة الصفراوية وبيخلص الجسم من السموم وبيخزن الجليكوجين."},
- {id:"kidneys",n:"الكليتان",layer:"organ",x:0.055,y:-0.108,r:0.028,f:"بينقوا الدم من الفضلات وبيعملوا البول وبيظبطوا توازن الماء والأملاح."},
- {id:"intestine",n:"الأمعاء",layer:"organ",x:0.002,y:-0.04,r:0.045,f:"الأمعاء الدقيقة بتمتص الغذاء المهضوم، والغليظة بتمتص الماء وتكوّن الفضلات."}
+ {id:"brain",n:"المخ",layer:"organ",x:0,y:-0.402,r:0.04,f:"مركز التحكم في الجسم، وفيه الوطاء اللي بيوجه الغدة النخامية على إفراز هرموناتها."},
 ];
 var LAYER_AR={skin:"الجلد",muscle:"العضلات",skeleton:"الهيكل العظمي",organ:"الأعضاء الداخلية"};
 var state={skin:{on:true,op:.18},muscle:{on:true,op:1},skeleton:{on:true,op:1},organ:{on:true,op:1},vessels:{on:false,op:1},nerves:{on:false,op:1}};
@@ -9402,7 +9743,7 @@ else
 </script>
 <script>
 /* anatomy-catalog: structures, systems, colours */
-var CATALOG=[{"key":"ankle_l","label":"Ankle Joint (L)","system":"joints","color":"#ff9a3c","anchor":[0.0877,0.0658,-0.0368]},{"key":"ankle_r","label":"Ankle Joint (R)","system":"joints","color":"#ff9a3c","anchor":[-0.0867,0.0658,-0.0374]},{"key":"elbow_l","label":"Elbow Joint (L)","system":"joints","color":"#ff9a3c","anchor":[0.2106,1.1238,-0.0315]},{"key":"elbow_r","label":"Elbow Joint (R)","system":"joints","color":"#ff9a3c","anchor":[-0.2098,1.1239,-0.0319]},{"key":"hip_l","label":"Hip Joint (L)","system":"joints","color":"#ff9a3c","anchor":[0.0966,0.8944,-0.024]},{"key":"hip_r","label":"Hip Joint (R)","system":"joints","color":"#ff9a3c","anchor":[-0.0948,0.8943,-0.0244]},{"key":"knee_l","label":"Knee Joint (L)","system":"joints","color":"#ff9a3c","anchor":[0.0765,0.4495,-0.025]},{"key":"knee_r","label":"Knee Joint (R)","system":"joints","color":"#ff9a3c","anchor":[-0.074,0.4496,-0.025]},{"key":"shoulder_l","label":"Shoulder Joint (L)","system":"joints","color":"#ff9a3c","anchor":[0.1669,1.3958,-0.0212]},{"key":"shoulder_r","label":"Shoulder Joint (R)","system":"joints","color":"#ff9a3c","anchor":[-0.1648,1.394,-0.0181]},{"key":"wrist_l","label":"Wrist Joint (L)","system":"joints","color":"#ff9a3c","anchor":[0.2519,0.8912,0.0137]},{"key":"wrist_r","label":"Wrist Joint (R)","system":"joints","color":"#ff9a3c","anchor":[-0.2533,0.8911,0.014]},{"key":"abdominal_muscles","label":"Abdominal Wall Muscles","system":"muscles","color":"#b5463d","anchor":null},{"key":"back_muscles_l","label":"Back Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"back_muscles_r","label":"Back Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"calf_l","label":"Calf Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"calf_r","label":"Calf Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"chest_muscles_l","label":"Chest (Pectoral) Muscle (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"chest_muscles_r","label":"Chest (Pectoral) Muscle (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"deltoid_l","label":"Deltoid (Shoulder) (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"deltoid_r","label":"Deltoid (Shoulder) (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"diaphragm","label":"Diaphragm","system":"muscles","color":"#b85a4a","anchor":null},{"key":"foot_muscles_l","label":"Foot Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"foot_muscles_r","label":"Foot Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"forearm_muscles_l","label":"Forearm Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"forearm_muscles_r","label":"Forearm Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"gluteal_l","label":"Gluteal Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"gluteal_r","label":"Gluteal Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"hamstrings_l","label":"Hamstrings (Back Thigh) (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"hamstrings_r","label":"Hamstrings (Back Thigh) (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"hand_muscles_l","label":"Hand Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"hand_muscles_r","label":"Hand Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"iliopsoas_l","label":"Hip Flexor (Iliopsoas) (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"iliopsoas_r","label":"Hip Flexor (Iliopsoas) (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"adductors_l","label":"Inner Thigh (Adductors) (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"adductors_r","label":"Inner Thigh (Adductors) (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"intercostals_l","label":"Intercostal Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"intercostals_r","label":"Intercostal Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"neck_muscles_l","label":"Neck Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"neck_muscles_r","label":"Neck Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"pelvic_floor","label":"Pelvic Floor","system":"muscles","color":"#b5463d","anchor":null},{"key":"quadriceps_l","label":"Quadriceps (Front Thigh) (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"quadriceps_r","label":"Quadriceps (Front Thigh) (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"rotator_cuff_l","label":"Rotator Cuff (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"rotator_cuff_r","label":"Rotator Cuff (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"shin_muscles_l","label":"Shin Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"shin_muscles_r","label":"Shin Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"shoulder_muscles_l","label":"Shoulder Girdle Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"shoulder_muscles_r","label":"Shoulder Girdle Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"trapezius_l","label":"Trapezius (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"trapezius_r","label":"Trapezius (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"upper_arm_muscles_l","label":"Upper Arm Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"upper_arm_muscles_r","label":"Upper Arm Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"cranial_nerves","label":"Cranial & Eye Nerves","system":"nerves","color":"#f2c14e","anchor":null},{"key":"spinal_cord","label":"Spinal Cord","system":"nerves","color":"#f2d27a","anchor":null},{"key":"adrenal_l","label":"Adrenal Gland (L)","system":"organs","color":"#e0c068","anchor":null},{"key":"adrenal_r","label":"Adrenal Gland (R)","system":"organs","color":"#e0c068","anchor":null},{"key":"appendix","label":"Appendix","system":"organs","color":"#c9847a","anchor":null},{"key":"brain","label":"Brain","system":"organs","color":"#e4aaa6","anchor":null},{"key":"brainstem","label":"Brainstem","system":"organs","color":"#cf8f8f","anchor":null},{"key":"breast_l","label":"Breast (L)","system":"organs","color":"#f0a8a0","anchor":null},{"key":"breast_r","label":"Breast (R)","system":"organs","color":"#f0a8a0","anchor":null},{"key":"bronchi","label":"Bronchi","system":"organs","color":"#e3b7ad","anchor":null},{"key":"cerebellum","label":"Cerebellum","system":"organs","color":"#d99a9a","anchor":null},{"key":"esophagus","label":"Esophagus","system":"organs","color":"#c98a7a","anchor":null},{"key":"eye_l","label":"Eye (L)","system":"organs","color":"#f4f1ea","anchor":null},{"key":"eye_r","label":"Eye (R)","system":"organs","color":"#f4f1ea","anchor":null},{"key":"fallopian_tubes","label":"Fallopian Tubes","system":"organs","color":"#d98a8f","anchor":null},{"key":"gallbladder","label":"Gallbladder & Bile Ducts","system":"organs","color":"#6b8e5a","anchor":null},{"key":"heart","label":"Heart","system":"organs","color":"#b8352c","anchor":null},{"key":"kidney_l","label":"Kidney (L)","system":"organs","color":"#8a3f35","anchor":null},{"key":"kidney_r","label":"Kidney (R)","system":"organs","color":"#8a3f35","anchor":null},{"key":"colon","label":"Large Intestine (Colon)","system":"organs","color":"#c07a64","anchor":null},{"key":"larynx","label":"Larynx (Voice Box)","system":"organs","color":"#d8b8a6","anchor":null},{"key":"liver","label":"Liver","system":"organs","color":"#8a4a2e","anchor":null},{"key":"lung_l","label":"Lung (L)","system":"organs","color":"#e8a5a0","anchor":null},{"key":"lung_r","label":"Lung (R)","system":"organs","color":"#e8a5a0","anchor":null},{"key":"reproductive","label":"Male Reproductive Organs","system":"organs","color":"#d6a08c","anchor":null},{"key":"ovary_l","label":"Ovary (L)","system":"organs","color":"#e8b36a","anchor":null},{"key":"ovary_r","label":"Ovary (R)","system":"organs","color":"#e8b36a","anchor":null},{"key":"pancreas","label":"Pancreas","system":"organs","color":"#e2c08d","anchor":null},{"key":"pharynx","label":"Pharynx (Throat)","system":"organs","color":"#c98a7a","anchor":null},{"key":"pituitary","label":"Pituitary Gland","system":"organs","color":"#e0a050","anchor":null},{"key":"prostate","label":"Prostate","system":"organs","color":"#c98f86","anchor":null},{"key":"salivary_glands","label":"Salivary Glands","system":"organs","color":"#e3c7a0","anchor":null},{"key":"small_intestine","label":"Small Intestine","system":"organs","color":"#d99a88","anchor":null},{"key":"spleen","label":"Spleen","system":"organs","color":"#7a3f4a","anchor":null},{"key":"stomach","label":"Stomach","system":"organs","color":"#d49383","anchor":null},{"key":"thymus","label":"Thymus","system":"organs","color":"#e8c3b5","anchor":null},{"key":"tongue","label":"Tongue","system":"organs","color":"#cf7d7d","anchor":null},{"key":"trachea","label":"Trachea","system":"organs","color":"#d7a9a0","anchor":null},{"key":"ureter_l","label":"Ureter (L)","system":"organs","color":"#b07a70","anchor":null},{"key":"ureter_r","label":"Ureter (R)","system":"organs","color":"#b07a70","anchor":null},{"key":"bladder","label":"Urinary Bladder","system":"organs","color":"#d9a36a","anchor":null},{"key":"uterus","label":"Uterus","system":"organs","color":"#d9737a","anchor":null},{"key":"vagina","label":"Vagina","system":"organs","color":"#cf8a86","anchor":null},{"key":"spine_cervical","label":"Cervical Spine (Neck)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"clavicle_l","label":"Collarbone (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"clavicle_r","label":"Collarbone (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"foot_l","label":"Foot (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"foot_r","label":"Foot (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"forearm_l","label":"Forearm Bones (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"forearm_r","label":"Forearm Bones (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"hand_l","label":"Hand (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"hand_r","label":"Hand (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"mandible","label":"Jaw (Mandible)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"patella_l","label":"Kneecap (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"patella_r","label":"Kneecap (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"spine_lumbar","label":"Lumbar Spine (Lower Back)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"pelvis","label":"Pelvis & Sacrum","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"ribs_l","label":"Ribs (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"ribs_r","label":"Ribs (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"lower_leg_l","label":"Shin Bones (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"lower_leg_r","label":"Shin Bones (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"scapula_l","label":"Shoulder Blade (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"scapula_r","label":"Shoulder Blade (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"skull","label":"Skull","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"sternum","label":"Sternum","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"teeth","label":"Teeth & Gums","system":"skeleton","color":"#fbf8ef","anchor":null},{"key":"femur_l","label":"Thigh Bone (Femur) (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"femur_r","label":"Thigh Bone (Femur) (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"spine_thoracic","label":"Thoracic Spine","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"humerus_l","label":"Upper Arm Bone (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"humerus_r","label":"Upper Arm Bone (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"skin","label":"Skin","system":"skin","color":"#e9b596","anchor":null},{"key":"aorta","label":"Aorta","system":"vessels","color":"#c0392b","anchor":null},{"key":"arteries_abdomen","label":"Arteries — Abdomen","system":"vessels","color":"#c0392b","anchor":null},{"key":"arteries_thorax","label":"Arteries — Chest","system":"vessels","color":"#c0392b","anchor":null},{"key":"arteries_head","label":"Arteries — Head & Neck","system":"vessels","color":"#c0392b","anchor":null},{"key":"arteries_arm_l","label":"Arteries — Left Arm","system":"vessels","color":"#c0392b","anchor":null},{"key":"arteries_leg_l","label":"Arteries — Left Leg","system":"vessels","color":"#c0392b","anchor":null},{"key":"arteries_pelvis","label":"Arteries — Pelvis","system":"vessels","color":"#c0392b","anchor":null},{"key":"arteries_arm_r","label":"Arteries — Right Arm","system":"vessels","color":"#c0392b","anchor":null},{"key":"arteries_leg_r","label":"Arteries — Right Leg","system":"vessels","color":"#c0392b","anchor":null},{"key":"carotid_l","label":"Carotid Artery (L)","system":"vessels","color":"#c0392b","anchor":null},{"key":"carotid_r","label":"Carotid Artery (R)","system":"vessels","color":"#c0392b","anchor":null},{"key":"coronary_arteries","label":"Coronary Arteries","system":"vessels","color":"#d6452f","anchor":null},{"key":"vena_cava_inferior","label":"Inferior Vena Cava","system":"vessels","color":"#2e6db4","anchor":null},{"key":"pulmonary_vessels","label":"Pulmonary Vessels","system":"vessels","color":"#8e4bb0","anchor":null},{"key":"vena_cava_superior","label":"Superior Vena Cava","system":"vessels","color":"#2e6db4","anchor":null},{"key":"veins_abdomen","label":"Veins — Abdomen","system":"vessels","color":"#2e6db4","anchor":null},{"key":"veins_thorax","label":"Veins — Chest","system":"vessels","color":"#2e6db4","anchor":null},{"key":"veins_arm_l","label":"Veins — Left Arm","system":"vessels","color":"#2e6db4","anchor":null},{"key":"veins_leg_l","label":"Veins — Left Leg","system":"vessels","color":"#2e6db4","anchor":null},{"key":"veins_pelvis","label":"Veins — Pelvis","system":"vessels","color":"#2e6db4","anchor":null},{"key":"veins_arm_r","label":"Veins — Right Arm","system":"vessels","color":"#2e6db4","anchor":null},{"key":"veins_leg_r","label":"Veins — Right Leg","system":"vessels","color":"#2e6db4","anchor":null}];
+var CATALOG=[{"key":"ankle_l","label":"Ankle Joint (L)","system":"joints","color":"#ff9a3c","anchor":[0.0877,0.0658,-0.0368]},{"key":"ankle_r","label":"Ankle Joint (R)","system":"joints","color":"#ff9a3c","anchor":[-0.0867,0.0658,-0.0374]},{"key":"elbow_l","label":"Elbow Joint (L)","system":"joints","color":"#ff9a3c","anchor":[0.2106,1.1238,-0.0315]},{"key":"elbow_r","label":"Elbow Joint (R)","system":"joints","color":"#ff9a3c","anchor":[-0.2098,1.1239,-0.0319]},{"key":"hip_l","label":"Hip Joint (L)","system":"joints","color":"#ff9a3c","anchor":[0.0966,0.8944,-0.024]},{"key":"hip_r","label":"Hip Joint (R)","system":"joints","color":"#ff9a3c","anchor":[-0.0948,0.8943,-0.0244]},{"key":"knee_l","label":"Knee Joint (L)","system":"joints","color":"#ff9a3c","anchor":[0.0765,0.4495,-0.025]},{"key":"knee_r","label":"Knee Joint (R)","system":"joints","color":"#ff9a3c","anchor":[-0.074,0.4496,-0.025]},{"key":"shoulder_l","label":"Shoulder Joint (L)","system":"joints","color":"#ff9a3c","anchor":[0.1669,1.3958,-0.0212]},{"key":"shoulder_r","label":"Shoulder Joint (R)","system":"joints","color":"#ff9a3c","anchor":[-0.1648,1.394,-0.0181]},{"key":"wrist_l","label":"Wrist Joint (L)","system":"joints","color":"#ff9a3c","anchor":[0.2519,0.8912,0.0137]},{"key":"wrist_r","label":"Wrist Joint (R)","system":"joints","color":"#ff9a3c","anchor":[-0.2533,0.8911,0.014]},{"key":"abdominal_muscles","label":"Abdominal Wall Muscles","system":"muscles","color":"#b5463d","anchor":null},{"key":"back_muscles_l","label":"Back Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"back_muscles_r","label":"Back Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"calf_l","label":"Calf Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"calf_r","label":"Calf Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"chest_muscles_l","label":"Chest (Pectoral) Muscle (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"chest_muscles_r","label":"Chest (Pectoral) Muscle (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"deltoid_l","label":"Deltoid (Shoulder) (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"deltoid_r","label":"Deltoid (Shoulder) (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"diaphragm","label":"Diaphragm","system":"muscles","color":"#b85a4a","anchor":null},{"key":"foot_muscles_l","label":"Foot Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"foot_muscles_r","label":"Foot Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"forearm_muscles_l","label":"Forearm Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"forearm_muscles_r","label":"Forearm Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"gluteal_l","label":"Gluteal Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"gluteal_r","label":"Gluteal Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"hamstrings_l","label":"Hamstrings (Back Thigh) (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"hamstrings_r","label":"Hamstrings (Back Thigh) (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"hand_muscles_l","label":"Hand Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"hand_muscles_r","label":"Hand Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"iliopsoas_l","label":"Hip Flexor (Iliopsoas) (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"iliopsoas_r","label":"Hip Flexor (Iliopsoas) (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"adductors_l","label":"Inner Thigh (Adductors) (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"adductors_r","label":"Inner Thigh (Adductors) (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"intercostals_l","label":"Intercostal Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"intercostals_r","label":"Intercostal Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"neck_muscles_l","label":"Neck Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"neck_muscles_r","label":"Neck Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"pelvic_floor","label":"Pelvic Floor","system":"muscles","color":"#b5463d","anchor":null},{"key":"quadriceps_l","label":"Quadriceps (Front Thigh) (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"quadriceps_r","label":"Quadriceps (Front Thigh) (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"rotator_cuff_l","label":"Rotator Cuff (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"rotator_cuff_r","label":"Rotator Cuff (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"shin_muscles_l","label":"Shin Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"shin_muscles_r","label":"Shin Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"shoulder_muscles_l","label":"Shoulder Girdle Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"shoulder_muscles_r","label":"Shoulder Girdle Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"trapezius_l","label":"Trapezius (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"trapezius_r","label":"Trapezius (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"upper_arm_muscles_l","label":"Upper Arm Muscles (L)","system":"muscles","color":"#b5463d","anchor":null},{"key":"upper_arm_muscles_r","label":"Upper Arm Muscles (R)","system":"muscles","color":"#b5463d","anchor":null},{"key":"brain","label":"Brain","system":"organs","color":"#e4aaa6","anchor":null},{"key":"brainstem","label":"Brainstem","system":"organs","color":"#cf8f8f","anchor":null},{"key":"cerebellum","label":"Cerebellum","system":"organs","color":"#d99a9a","anchor":null},{"key":"pituitary","label":"Pituitary Gland","system":"organs","color":"#e0a050","anchor":null},{"key":"spine_cervical","label":"Cervical Spine (Neck)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"clavicle_l","label":"Collarbone (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"clavicle_r","label":"Collarbone (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"foot_l","label":"Foot (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"foot_r","label":"Foot (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"forearm_l","label":"Forearm Bones (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"forearm_r","label":"Forearm Bones (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"hand_l","label":"Hand (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"hand_r","label":"Hand (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"mandible","label":"Jaw (Mandible)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"patella_l","label":"Kneecap (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"patella_r","label":"Kneecap (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"spine_lumbar","label":"Lumbar Spine (Lower Back)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"pelvis","label":"Pelvis & Sacrum","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"ribs_l","label":"Ribs (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"ribs_r","label":"Ribs (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"lower_leg_l","label":"Shin Bones (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"lower_leg_r","label":"Shin Bones (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"scapula_l","label":"Shoulder Blade (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"scapula_r","label":"Shoulder Blade (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"skull","label":"Skull","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"sternum","label":"Sternum","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"teeth","label":"Teeth & Gums","system":"skeleton","color":"#fbf8ef","anchor":null},{"key":"femur_l","label":"Thigh Bone (Femur) (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"femur_r","label":"Thigh Bone (Femur) (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"spine_thoracic","label":"Thoracic Spine","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"humerus_l","label":"Upper Arm Bone (L)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"humerus_r","label":"Upper Arm Bone (R)","system":"skeleton","color":"#efe6d2","anchor":null},{"key":"skin","label":"Skin","system":"skin","color":"#e9b596","anchor":null}];
 </script>
 <script>
 (function(){
@@ -9597,7 +9938,7 @@ function startLoad(){
     },
     function(err){ if(loadEl) loadEl.style.display="none"; fail(err); });
 }
-var LABEL_KEYS=["brain","heart","lung_l","liver","stomach","kidney_l","colon","skull","sternum","ribs_l","humerus_l","pelvis","femur_l","patella_l","deltoid_l","chest_muscles_l","abdominal_muscles","quadriceps_l","calf_l","back_muscles_l","aorta","spinal_cord","uterus","ovary_l"];
+var LABEL_KEYS=["brain","skull","sternum","ribs_l","humerus_l","pelvis","femur_l","patella_l","deltoid_l","chest_muscles_l","abdominal_muscles","quadriceps_l","calf_l","back_muscles_l"];
 
 function layerOn(k){ var e=document.getElementById("ly-"+k); return e? !!e.checked : false; }
 function skinOpaque(){ return layerOn("skin") && layerOp("skin")>=0.95; }
