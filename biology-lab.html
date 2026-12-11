@@ -10000,7 +10000,9 @@ function buildLabels(){
 function updateLabelSet(){
   labels=LABEL_KEYS.filter(function(k){
     var c=CAT[k]; if(!c||!centers[k]||!AR[k]) return false;
-    return layerOn(LAYER_OF_SYS[c.system]);
+    if(!layerOn(LAYER_OF_SYS[c.system])) return false;
+    var vis=false; (meshesByKey[k]||[]).forEach(function(m){ if(m.visible) vis=true; });
+    return vis;
   });
   Object.keys(labelEls).forEach(function(k){ if(labels.indexOf(k)<0) labelEls[k].style.display="none"; });
 }
