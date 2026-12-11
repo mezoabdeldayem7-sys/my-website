@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090c12">
-<title>الاتزان الأيوني و pH - الكيمياء</title>
+<title>الاتزان الأيوني - الكيمياء</title>
 <style>
 :root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -123,88 +123,95 @@ body.light-mode .book-table th{background:rgba(166,124,13,.10)}
 <main class="wrap">
 <section class="lesson-head">
 <span class="eyebrow">الباب الثالث · الدرس الرابع</span>
-<h1>الاتزان الأيوني: <span>تأين الماء والرقم الهيدروجيني</span></h1>
-<p class="lead">هنا الاتزان بيحصل بين الجزيئات والأيونات في المحلول. هنشوف ليه حمض الهيدروكلوريك بيوصّل الكهرباء أقوى من حمض الخليك بنفس التركيز، وإزاي نحسب pH و pOH من ثوابت التأين.</p>
+<h1>الاتزان الأيوني: <span>نظريات الأحماض والقواعد و Ka و Kb و Kw و pH</span></h1>
+<p class="lead">المحاليل المائية فيها اتزان تاني غير الاتزان الغازي: تأين الماء والأحماض والقواعد. الدرس ده بيبدأ من تعريف الحمض والقاعدة في ثلاث نظريات، وبعدها يبني على أساسهم حساب الأس الهيدروجيني pH وثوابت التأين Ka و Kb خطوة بخطوة.</p>
 <div class="lesson-actions"><a class="btn" href="chemistry-ch3-l4-summary.html">المختصر 📄</a><a class="btn ghost" href="chemistry-ch3.html">كل دروس الباب</a></div>
 </section>
-<section class="body-sec"><h2>١. المحاليل الإلكتروليتية</h2>
-<p>فيه مواد صلبة متأينة تمامًا زي كلوريد الصوديوم: عند ذوبانها في الماء بتتفكك لأيوناتها الموجبة والسالبة، ومحاليلها موصّلة جيدة للتيار الكهربي. والمواد دي اسمها <b>مركبات أيونية</b> لأن أيوناتها الموجبة والسالبة مرتبطة بقوى الجذب الإلكتروستاتيكية.</p>
-<p>أما المركبات التساهمية فبين ذراتها روابط تساهمية، زي غاز كلوريد الهيدروجين الجاف وحمض الخليك النقي. في وجود الماء بيتأين جزء منها بس:</p>
-<ul class="bul">
-<li>غاز كلوريد الهيدروجين: تأينه ١٠٠٪ تقريبًا.</li>
-<li>حمض الخليك: تأينه محدود جدًا.</li>
-</ul>
-<h3 class="sub-h">تجربة التوصيل الكهربي</h3>
-<p>عند استخدام الجهاز الموضّح، نلاحظ إن المصباح لا يضيء في الحالتين: غاز كلوريد الهيدروجين الجاف وحمض الخليك النقي (الثلجي) في البنزين، وده ما يدلش على إن المحلولين ما فيهمش أيونات، لكن على إن مافيش أيونات حرة في الحالتين.</p>
-<p>ولكن عند إذابة ٠٫١ مول من غاز كلوريد الهيدروجين في لتر ماء، وإذابة ٠٫١ مول من حمض الخليك النقي في لتر ماء، بيبقى عندك محلولان متساويان في التركيز. لو اختبرنا التوصيل الكهربي:</p>
-<ul class="bul">
-<li>المصباح بيضيء بشدة مع حمض الهيدروكلوريك، وبإضاءة خافتة مع حمض الخليك.</li>
-<li>مع التخفيف (إلى ٠٫٠١ ثم ٠٫٠٠١ مول/لتر): إضاءة مصباح حمض الهيدروكلوريك ما بتتأثرش، بينما إضاءة مصباح حمض الخليك بتزيد.</li>
-</ul>
-<p><b>الاستنتاج:</b> المركبات التساهمية زي كلوريد الهيدروجين وحمض الخليك بتتأين في وجود الماء، وتأين كلوريد الهيدروجين تام تقريبًا، أما حمض الخليك فتأينه محدود جدًا. والتخفيف بيزيد تأين الحمض الضعيف، وده اللي بيرفع توصيله.</p>
+<section class="body-sec"><h2>١. يعني إيه اتزان أيوني</h2>
+<p>لما بنحل حمض أو قاعدة في الماء، جزيئاتهم بتتفكك لأيونات، والتفكك ده تفاعل انعكاسي بيوصل لحالة اتزان:</p>
+<p class="eq" dir="ltr" style="text-align:center">CH₃COOH(aq) ⇌ CH₃COO⁻(aq) + H⁺(aq)</p>
+<p>الماء نفسه بيتأين كمان (بدرجة صغيرة جدًا)، وفيه أيونات هيدروجين وأيونات هيدروكسيد في اتزان معاه. كل الحسابات في الدرس ده مبنية على الفكرة دي: تركيز أيونات H⁺ و OH⁻ هو اللي بيحدد إن كان المحلول حمضي ولا قاعدي ولا متعادل.</p>
 </section>
-<section class="body-sec"><h2>٢. التأين التام والتأين الضعيف</h2>
-<table class="book-table wide"><thead><tr><th>المفهوم</th><th>التعريف</th><th>المثال</th></tr></thead><tbody><tr><td>التأين</td><td>عملية تحوّل جزيئات غير متأينة إلى أيونات</td><td>CH₃COOH ⇌ CH₃COO⁻ + H⁺</td></tr><tr><td>التأين التام</td><td>تحوّل كل الجزيئات غير المتأينة إلى أيونات، ويحدث في الإلكتروليتات القوية</td><td>HCl → H⁺ + Cl⁻</td></tr><tr><td>التأين الضعيف</td><td>تحوّل جزء ضئيل من الجزيئات إلى أيونات، ويحدث في الإلكتروليتات الضعيفة</td><td>CH₃COOH ⇌ CH₃COO⁻ + H⁺</td></tr></tbody></table>
-<p class="note"><b>الاتزان الأيوني:</b> هو النوع من الاتزان اللي بينشأ في محاليل الإلكتروليتات الضعيفة بين جزيئاتها والأيونات الناتجة عنها.</p>
-<h3 class="sub-h">أيون الهيدروجين (البروتون)</h3>
-<p>أيون الهيدروجين الناتج من تأين الأحماض في محاليلها المائية ما بيوجدش منفردًا، لكنه بينجذب لزوج الإلكترونات الحرة الموجودة على ذرة الأكسجين في جزيء الماء، وبيرتبط معاه برابطة تناسقية. والبروتون المرتبط ده اسمه <b>أيون الهيدرونيوم</b> ورمزه H₃O⁺:</p>
-<p class="eq" dir="ltr" style="text-align:center">HCl + H₂O → H₃O⁺ + Cl⁻</p>
-<h3 class="sub-h">ثوابت تأين بعض الأحماض الضعيفة</h3>
-<table class="book-table wide"><thead><tr><th>اسم الحمض</th><th>الصيغة الجزيئية</th><th>ثابت التأين Ka</th></tr></thead><tbody><tr><td>حمض الكبريتوز</td><td>H₂SO₃</td><td>1.7 × 10⁻²</td></tr><tr><td>حمض الهيدروفلوريك</td><td>HF</td><td>6.7 × 10⁻⁴</td></tr><tr><td>حمض النيتروز</td><td>HNO₂</td><td>5.1 × 10⁻⁴</td></tr><tr><td>حمض الخليك (الأسيتيك)</td><td>CH₃COOH</td><td>1.8 × 10⁻⁵</td></tr><tr><td>حمض الكربونيك</td><td>H₂CO₃</td><td>4.4 × 10⁻⁷</td></tr><tr><td>حمض البوريك</td><td>H₃BO₃</td><td>5.8 × 10⁻¹⁰</td></tr></tbody></table>
-<p>وترتيب الأحماض الضعيفة تنازليًا حسب قوتها بيدل على إن قيمة Ka بتقل كل ما الحمض يبقى أضعف.</p>
+<section class="body-sec"><h2>٢. نظرية أرهينيوس</h2>
+<p class="note"><b>حمض أرهينيوس:</b> مادة بتتأين في الماء وتُعطي أيونات هيدروجين H⁺ (أو أيون هيدرونيوم H₃O⁺). <b>قاعدة أرهينيوس:</b> مادة بتتأين في الماء وتُعطي أيونات هيدروكسيد OH⁻.</p>
+<p class="eq" dir="ltr" style="text-align:center">HCl(aq) → H⁺(aq) + Cl⁻(aq)</p><p class="eq" dir="ltr" style="text-align:center">NaOH(aq) → Na⁺(aq) + OH⁻(aq)</p>
+<p><b>قصور النظرية:</b> مش كل القواعد فيها OH⁻ أصلًا؛ الأمونيا NH₃ قاعدة ومفيهاش هيدروكسيد، لكنها بتعمل OH⁻ لما تتفاعل مع الماء. والنظرية كمان بتتكلم عن المحاليل المائية بس، وما بتفسرش التفاعلات اللي بتحصل في وسط غازي أو في مذيبات تانية.</p>
 </section>
-<section class="body-sec"><h2>٣. قانون استفالد للتخفيف</h2>
-<p>افترض إن عندنا مول واحد من حمض ضعيف أحادي البروتون صيغته HA، وذوّبناه في الماء فتفكك جزء منه. لو درجة التفكك α، يبقى:</p>
-<p class="eq" dir="ltr" style="text-align:center">HA ⇌ H⁺ + A⁻</p><p class="eq" dir="ltr" style="text-align:center">Ka = [H⁺][A⁻] ÷ [HA]</p>
-<p>وتركيزات المواد عند الاتزان: الحمض غير المتأين = (1 − α) ÷ V، والأيونات = α ÷ V لكل منهما. وبالتعويض:</p>
-<p class="eq" dir="ltr" style="text-align:center">Ka = α² ÷ (V(1 − α))</p>
-<p>وعند ثبوت درجة الحرارة فإن درجة التأين α بتزيد بزيادة التخفيف (التحلل)، وفي حالة الإلكتروليتات الضعيفة تكون α صغيرة بحيث يمكن إهمالها، فتصبح (1 − α) ≈ ١:</p>
-<p class="eq" dir="ltr" style="text-align:center">Ka = α² ÷ V = α² × C</p><p class="eq" dir="ltr" style="text-align:center">α = √(Ka ÷ C)</p>
-<p>يعني كل ما زاد التخفيف (قل التركيز) زادت درجة التفكك، والعكس صحيح. وده بيفسّر ليه تخفيف حمض الخليك بيرفع توصيله الكهربي.</p>
-<h3 class="sub-h">مثال محلول</h3>
-<p>احسب درجة التفكك في محلول ٠٫١ مولار من حمض الهيدروسيانيك HCN عند ٢٥ °م، علمًا بأن ثابت تأين الحمض Ka = 7.2 × 10⁻¹⁰.</p>
-<p class="eq" dir="ltr" style="text-align:center">α = √(Ka ÷ C) = √(7.2 × 10⁻¹⁰ ÷ 0.1) = √(7.2 × 10⁻⁹) = 8.5 × 10⁻⁵</p>
+<section class="body-sec"><h2>٣. نظرية برونستد-لوري</h2>
+<p class="note"><b>حمض برونستد-لوري:</b> أي مادة (جزيء أو أيون) بتقدر تمنح بروتون H⁺. <b>قاعدة برونستد-لوري:</b> أي مادة بتقدر تستقبل بروتون H⁺.</p>
+<p>في النظرية دي التفاعل بين حمض وقاعدة هو انتقال بروتون من الحمض للقاعدة، وبينتج عن الانتقال <b>زوج مترافق</b>: الحمض بعد ما يفقد البروتون بيبقى قاعدته المترافقة، والقاعدة بعد ما تكسب البروتون بتبقى حمضها المترافق.</p>
+<p class="eq" dir="ltr" style="text-align:center">HCl + H₂O ⇌ H₃O⁺ + Cl⁻</p>
+<p>هنا HCl حمض، و Cl⁻ هي قاعدته المترافقة. والماء عمل كقاعدة، و H₃O⁺ هو حمضه المترافق.</p>
+<table class="book-table wide"><thead><tr><th>الحمض</th><th>قاعدته المترافقة</th><th>ملاحظة</th></tr></thead><tbody><tr><td>HCl</td><td>Cl⁻</td><td>حمض قوي ← قاعدته ضعيفة جدًا</td></tr><tr><td>CH₃COOH</td><td>CH₃COO⁻</td><td>حمض ضعيف ← قاعدته أقوى نسبيًا</td></tr><tr><td>NH₄⁺</td><td>NH₃</td><td>أيون الأمونيوم حمض، والأمونيا قاعدته</td></tr><tr><td>H₂O</td><td>OH⁻</td><td>الماء حمض في وجود قاعدة أقوى منه</td></tr><tr><td>HCO₃⁻</td><td>CO₃²⁻</td><td>أيون البيكربونات</td></tr></tbody></table>
+<h3 class="sub-h">المواد الأمفوتيرية</h3>
+<p>فيه مواد بتعمل كحمض وكقاعدة على حسب اللي بتتفاعل معاه، زي الماء وأيون البيكربونات:</p>
+<p class="eq" dir="ltr" style="text-align:center">HCO₃⁻ + H⁺ ⇌ H₂CO₃</p><p class="eq" dir="ltr" style="text-align:center">HCO₃⁻ + OH⁻ ⇌ CO₃²⁻ + H₂O</p>
+<p>في المعادلة الأولى البيكربونات استقبلت بروتون (قاعدة)، وفي التانية منحت بروتون (حمض).</p>
 </section>
-<section class="body-sec"><h2>٤. حساب تركيز أيون الهيدرونيوم والهيدروكسيل</h2>
-<p>في محلول حمض ضعيف تركيزه Cₐ، وبما إن كل جزيء بيتفكك بيدي أيون هيدرونيوم وأيون سالب بنفس المقدار:</p>
-<p class="eq" dir="ltr" style="text-align:center">[H₃O⁺] = [A⁻]  ⟹  Ka = [H₃O⁺]² ÷ Cₐ</p><p class="eq" dir="ltr" style="text-align:center">[H₃O⁺] = √(Cₐ × Ka)</p>
-<p>وبالمثل للقواعد الضعيفة زي الأمونيوم هيدروكسيد، اللي بيتأين في الماء تأينًا ضعيفًا:</p>
-<p class="eq" dir="ltr" style="text-align:center">NH₃ + H₂O ⇌ NH₄⁺ + OH⁻</p><p class="eq" dir="ltr" style="text-align:center">Kb = [NH₄⁺][OH⁻] ÷ [NH₃] = [OH⁻]² ÷ Cb</p><p class="eq" dir="ltr" style="text-align:center">[OH⁻] = √(Cb × Kb)</p>
-<h3 class="sub-h">مثال محلول</h3>
-<p>احسب تركيز أيون الهيدرونيوم في محلول ٠٫١ مولار حمض خليك عند ٢٥ °م، علمًا بأن ثابت تأين الحمض 1.8 × 10⁻⁵.</p>
-<p class="eq" dir="ltr" style="text-align:center">[H₃O⁺] = √(0.1 × 1.8 × 10⁻⁵) = √(1.8 × 10⁻⁶) = 1.342 × 10⁻³ مول/لتر</p>
+<section class="body-sec"><h2>٤. نظرية لويس</h2>
+<p class="note"><b>حمض لويس:</b> مادة بتستقبل زوجًا من الإلكترونات. <b>قاعدة لويس:</b> مادة بتمنح زوجًا من الإلكترونات لتكوين رابطة تناسقية.</p>
+<p>النظرية دي أوسع من اللي قبلها لأنها ما بتشترطش وجود بروتون أصلًا. أشهر مثال: فلوريد البورون BF₃ (حمض لويس) بيتحد مع الأمونيا NH₃ (قاعدة لويس) لأن النيتروجين عنده زوج إلكترونات حر يمنحه للبورون:</p>
+<p class="eq" dir="ltr" style="text-align:center">BF₃ + NH₃ → F₃B←NH₃</p>
+<table class="book-table wide"><thead><tr><th>وجه المقارنة</th><th>أرهينيوس</th><th>برونستد-لوري</th><th>لويس</th></tr></thead><tbody><tr><td>تعريف الحمض</td><td>يعطي H⁺ في الماء</td><td>يمنح بروتون H⁺</td><td>يستقبل زوج إلكترونات</td></tr><tr><td>تعريف القاعدة</td><td>يعطي OH⁻ في الماء</td><td>يستقبل بروتون H⁺</td><td>يمنح زوج إلكترونات</td></tr><tr><td>الوسط</td><td>محاليل مائية فقط</td><td>أي وسط فيه بروتون</td><td>أي وسط كيميائي</td></tr><tr><td>مثال حمض</td><td>HCl</td><td>HCl ، CH₃COOH</td><td>BF₃ ، AlCl₃</td></tr><tr><td>مثال قاعدة</td><td>NaOH</td><td>NH₃ ، OH⁻</td><td>NH₃ ، H₂O</td></tr></tbody></table>
 </section>
-<section class="body-sec"><h2>٥. تأين الماء والحاصل الأيوني Kw</h2>
-<p>الماء النقي إلكتروليت ضعيف التوصيل، وده بيعني إنه بيتأين تأينًا ضعيفًا:</p>
-<p class="eq" dir="ltr" style="text-align:center">2H₂O ⇌ H₃O⁺ + OH⁻  ⟹  H₂O ⇌ H⁺ + OH⁻</p>
-<p>ولأن مقدار ما بيتأين من الماء لا يُذكر، فتركيز الماء غير المتأين يعتبر مقدارًا ثابتًا، والتعبير بيؤول إلى:</p>
-<p class="eq" dir="ltr" style="text-align:center">Kw = [H⁺][OH⁻] = 10⁻¹⁴  (عند ٢٥ °م)</p>
-<p class="note"><b>الحاصل الأيوني للماء (Kw):</b> هو حاصل ضرب تركيز أيون الهيدروجين وأيون الهيدروكسيل الناتجين من تأين الماء، ويساوي 10⁻¹⁴ عند ٢٥ °م، وهو مقدار ثابت.</p>
-<p>وبما إن الماء النقي متعادل، فتركيز أيون الهيدروجين المسؤول عن الحموضة بيساوي تركيز أيون الهيدروكسيل المسؤول عن القلوية:</p>
-<p class="eq" dir="ltr" style="text-align:center">[H⁺] = [OH⁻] = 10⁻⁷ مول/لتر</p>
+<section class="body-sec"><h2>٥. قوة الحمض والقاعدة</h2>
+<p>الحمض القوي بيتأين تقريبًا بالكامل في الماء، والضعيف بيتأين جزئيًا ويفضل في اتزان مع أيوناته. ونفس الكلام في القواعد.</p>
+<table class="book-table wide"><thead><tr><th>النوع</th><th>أمثلة</th><th>درجة التأين</th></tr></thead><tbody><tr><td>أحماض قوية</td><td>HCl ، HNO₃ ، H₂SO₄ ، HBr ، HI ، HClO₄</td><td>شبه تامة</td></tr><tr><td>أحماض ضعيفة</td><td>CH₃COOH ، H₂CO₃ ، H₂S ، HCN ، HF</td><td>صغيرة (١–٥٪)</td></tr><tr><td>قواعد قوية</td><td>NaOH ، KOH ، Ba(OH)₂</td><td>شبه تامة</td></tr><tr><td>قواعد ضعيفة</td><td>NH₃ ، الأمينات ، CO₃²⁻</td><td>صغيرة</td></tr></tbody></table>
+<p class="note">درجة التأين = (عدد مولات المادة المتأينة ÷ عدد مولات المادة الابتدائية) × ١٠٠٪، وبتزيد كل ما المحلول يخفف (لأن التخفيف بيزح اتزان التأين ناحية الأيونات).</p>
 </section>
-<section class="body-sec"><h2>٦. الرقم الهيدروجيني pH</h2>
-<p class="note"><b>الأس (الرقم الهيدروجيني) pH:</b> هو اللوغاريتم السالب (للأساس ١٠) لتركيز أيون الهيدروجين، أي:</p>
-<p class="eq" dir="ltr" style="text-align:center">pH = −log[H⁺] = −log[H₃O⁺]  ،  pOH = −log[OH⁻]</p>
-<p>وبأخذ اللوغاريتم السالب للحاصل الأيوني للماء:</p>
-<p class="eq" dir="ltr" style="text-align:center">−log Kw = (−log[H⁺]) + (−log[OH⁻]) = −log 10⁻¹⁴  ⟹  pKw = pH + pOH = 14</p>
-<table class="book-table wide"><thead><tr><th>نوع المحلول</th><th>قيمة pH</th><th>قيمة pOH</th><th>العلاقة</th></tr></thead><tbody><tr><td>متعادل</td><td>pH = 7</td><td>pOH = 7</td><td>[H⁺] = [OH⁻]</td></tr><tr><td>حامضي</td><td>pH < 7</td><td>pOH > 7</td><td>[H⁺] > [OH⁻]</td></tr><tr><td>قاعدي</td><td>pH > 7</td><td>pOH < 7</td><td>[OH⁻] > [H⁺]</td></tr></tbody></table>
-<h3 class="sub-h">أمثلة سريعة</h3>
-<ul class="bul">
-<li>محلول فيه [H⁺] = 10⁻³ مول/لتر: pH = 3، إذن pOH = 11، والمحلول حامضي.</li>
-<li>محلول فيه pOH = 5: يبقى pH = 9، والمحلول قاعدي.</li>
-<li>محلول فيه pH = 4: [H⁺] = 10⁻⁴ مول/لتر، و [OH⁻] = 10⁻¹⁰ مول/لتر.</li>
-<li>محلول فيه [OH⁻] = 10⁻² مول/لتر: pOH = 2، pH = 12، والمحلول قاعدي.</li>
-</ul>
+<section class="body-sec"><h2>٦. تأين الماء و Kw</h2>
+<p>الماء النقي بيوصّل الكهرباء ضعيف جدًا، وده دليل على إنه بيتأين:</p>
+<p class="eq" dir="ltr" style="text-align:center">H₂O(l) ⇌ H⁺(aq) + OH⁻(aq)</p>
+<p>وبتطبيق قانون فعل الكتلة (وتركيز الماء ثابت فبيتعامل معاه كرقم مدمج في الثابت):</p>
+<p class="eq" dir="ltr" style="text-align:center">Kw = [H⁺][OH⁻]</p>
+<p>عند ٢٥ °م، Kw = ١ × ١٠⁻¹⁴، والماء النقي متعادل يعني [H⁺] = [OH⁻]:</p>
+<p class="eq" dir="ltr" style="text-align:center">[H⁺] = [OH⁻] = 1 × 10⁻⁷ mol/L</p>
+<p>وأي تغيير في الحرارة بيغيّر Kw: عند الحرارة الأعلى بيتأين ماء أكتر فتزيد Kw، وده معناه إن التعادل مش شرطه pH = ٧ إلا عند ٢٥ °م.</p>
 </section>
-<section class="body-sec"><h2>٧. جدول تدريب على الحسابات</h2><table class="book-table wide"><thead><tr><th>[H⁺]</th><th>pH</th><th>[OH⁻]</th><th>pOH</th></tr></thead><tbody><tr><td>10⁻¹¹</td><td>11</td><td>10⁻³</td><td>3</td></tr><tr><td>10⁻⁹</td><td>9</td><td>10⁻⁵</td><td>5</td></tr><tr><td>10⁻⁶</td><td>6</td><td>10⁻⁸</td><td>8</td></tr><tr><td>10⁻²</td><td>2</td><td>10⁻¹²</td><td>12</td></tr></tbody></table>
-<p class="note">في أي محلول مائي عند ٢٥ °م، حاصل ضرب [H⁺] × [OH⁻] دايمًا 10⁻¹⁴، ومجموع pH + pOH دايمًا ١٤. الاتنين بيشتغلوا كشبكة أمان في الحسابات.</p>
+<section class="body-sec"><h2>٧. الأس الهيدروجيني pH و pOH</h2>
+<p class="note"><b>pH:</b> لوغاريتم سالب لتركيز أيون الهيدروجين. <b>pOH:</b> لوغاريتم سالب لتركيز أيون الهيدروكسيد.</p>
+<p class="eq" dir="ltr" style="text-align:center">pH = −log[H⁺]        pOH = −log[OH⁻]</p><p class="eq" dir="ltr" style="text-align:center">pH + pOH = 14   (عند ٢٥ °م)</p>
+<p>وبناءً عليه: محلول حمضي pH أقل من ٧، متعادل pH = ٧، قاعدي pH أكبر من ٧. وكل وحدة في pH معناها فرق ١٠ أضعاف في تركيز H⁺.</p>
+<figure class="fig"><svg viewBox="0 0 660 190" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Tahoma,sans-serif"><rect x="30.0" y="60" width="40.0" height="52" fill="#c0392b"/><text x="50.0" y="132" text-anchor="middle" font-size="12" fill="var(--fig-ink)">0</text><rect x="70.0" y="60" width="40.0" height="52" fill="#cb4335"/><text x="90.0" y="132" text-anchor="middle" font-size="12" fill="var(--fig-ink)">1</text><rect x="110.0" y="60" width="40.0" height="52" fill="#d35400"/><text x="130.0" y="132" text-anchor="middle" font-size="12" fill="var(--fig-ink)">2</text><rect x="150.0" y="60" width="40.0" height="52" fill="#e67e22"/><text x="170.0" y="132" text-anchor="middle" font-size="12" fill="var(--fig-ink)">3</text><rect x="190.0" y="60" width="40.0" height="52" fill="#f1c40f"/><text x="210.0" y="132" text-anchor="middle" font-size="12" fill="var(--fig-ink)">4</text><rect x="230.0" y="60" width="40.0" height="52" fill="#b8cc3a"/><text x="250.0" y="132" text-anchor="middle" font-size="12" fill="var(--fig-ink)">5</text><rect x="270.0" y="60" width="40.0" height="52" fill="#7cb342"/><text x="290.0" y="132" text-anchor="middle" font-size="12" fill="var(--fig-ink)">6</text><rect x="310.0" y="60" width="40.0" height="52" fill="#4caf50"/><text x="330.0" y="132" text-anchor="middle" font-size="12" fill="var(--fig-ink)">7</text><rect x="350.0" y="60" width="40.0" height="52" fill="#26a69a"/><text x="370.0" y="132" text-anchor="middle" font-size="12" fill="var(--fig-ink)">8</text><rect x="390.0" y="60" width="40.0" height="52" fill="#29b6f6"/><text x="410.0" y="132" text-anchor="middle" font-size="12" fill="var(--fig-ink)">9</text><rect x="430.0" y="60" width="40.0" height="52" fill="#2f8fbf"/><text x="450.0" y="132" text-anchor="middle" font-size="12" fill="var(--fig-ink)">10</text><rect x="470.0" y="60" width="40.0" height="52" fill="#3f6fb5"/><text x="490.0" y="132" text-anchor="middle" font-size="12" fill="var(--fig-ink)">11</text><rect x="510.0" y="60" width="40.0" height="52" fill="#5b4a9e"/><text x="530.0" y="132" text-anchor="middle" font-size="12" fill="var(--fig-ink)">12</text><rect x="550.0" y="60" width="40.0" height="52" fill="#8e44ad"/><text x="570.0" y="132" text-anchor="middle" font-size="12" fill="var(--fig-ink)">13</text><rect x="590.0" y="60" width="40.0" height="52" fill="#6c3483"/><text x="610.0" y="132" text-anchor="middle" font-size="12" fill="var(--fig-ink)">14</text><text x="330" y="34" text-anchor="middle" direction="rtl" font-size="13" font-weight="700" fill="var(--fig-ink)">سلم pH (٢٥ °م)</text><text x="120" y="166" text-anchor="middle" direction="rtl" font-size="12" fill="#d97a6c">حمضي ← [H⁺] عالية</text><text x="330" y="166" text-anchor="middle" direction="rtl" font-size="12" fill="var(--fig-mut)">متعادل ٧</text><text x="545" y="166" text-anchor="middle" direction="rtl" font-size="12" fill="#5b8fc9">قاعدي ← [OH⁻] عالية</text></svg><figcaption>سلم pH من ٠ إلى ١٤: كل ما الرقم يقل، تركيز H⁺ يزيد ويزيد الحمضية.</figcaption></figure>
+<figure class="book-fig"><img src="chem-ph-indicator.png" alt="محاليل بمستويات pH مختلفة مع دليل عام" loading="lazy" decoding="async" style="max-width:480px"><figcaption>محاليل بدرجات pH مختلفة بعد إضافة دليل عام: الأحمر للحمضي القوي، والأخضر للمتعادل تقريبًا، والأزرق والبنفسجي للقاعدي. لون الدليل نفسه بيتغير مع pH.<span class="fig-credit"><a href="https://commons.wikimedia.org/wiki/File:Colored_pH_indicator_(circle).png" target="_blank" rel="noopener">Wikimedia Commons</a> · TheChimist · CC BY-SA 4.0</span></figcaption></figure>
 </section>
-<section class="body-sec"><h2>أسئلة مراجعة</h2><h3 class="sub-h">أولًا: أكمل</h3><details class="qa"><summary>١. الحاصل الأيوني للماء Kw يساوي ......... عند ٢٥ °م، ودرجة حرارة ثابتة.</summary><div class="qa-a"><b>الإجابة:</b> 10⁻¹⁴</div></details><details class="qa"><summary>٢. pH = ......... لتركيز أيون الهيدروجين، ومجموع pH + pOH = ......... .</summary><div class="qa-a"><b>الإجابة:</b> اللوغاريتم السالب · ١٤</div></details><details class="qa"><summary>٣. المحلول الذي فيه pH = 3 يكون ......... ، والذي فيه pH = 10 يكون ......... .</summary><div class="qa-a"><b>الإجابة:</b> حامضي · قاعدي</div></details><details class="qa"><summary>٤. كلما زاد التخفيف زادت درجة التفكك، وده بيفسّر زيادة ......... محاليل الأحماض الضعيفة.</summary><div class="qa-a"><b>الإجابة:</b> التوصيل الكهربي</div></details><h3 class="sub-h">ثانيًا: علل لما يأتي</h3><details class="qa"><summary>١. غاز كلوريد الهيدروجين الجاف لا يوصل التيار الكهربي بينما محلوله المائي يوصله جيدًا.</summary><div class="qa-a"><b>الإجابة:</b> لأن الغاز الجاف مافيهوش أيونات حرة، وعند إذابته في الماء بيتأين تأينًا تامًا فتتحرر أيونات H₃O⁺ و Cl⁻ اللي بتحمل التيار.</div></details><details class="qa"><summary>٢. إضاءة المصباح تزيد عند تخفيف محلول حمض الخليك، ولا تتأثر عند تخفيف حمض الهيدروكلوريك.</summary><div class="qa-a"><b>الإجابة:</b> لأن حمض الخليك ضعيف وتخفيفه بيزيد درجة تفككه فيزداد عدد الأيونات، أما حمض الهيدروكلوريك متأين تمامًا فالتخفيف بيقلل التركيز دون زيادة نسبة التأين.</div></details><details class="qa"><summary>٣. أيون الهيدروجين لا يوجد منفردًا في المحاليل المائية.</summary><div class="qa-a"><b>الإجابة:</b> لأنه بيرتبط بجزيء الماء برابطة تناسقية مكوّنًا أيون الهيدرونيوم H₃O⁺.</div></details><details class="qa"><summary>٤. قيمة Kw ثابتة عند درجة حرارة ثابتة.</summary><div class="qa-a"><b>الإجابة:</b> لأنها حاصل ضرب تركيزي أيوني الماء الناتجين من تأينه، وتركيز الماء غير المتأين ثابت، والقيمة بتعتمد على درجة الحرارة فقط.</div></details><h3 class="sub-h">ثالثًا: مسائل</h3><details class="qa"><summary>١. احسب pH لمحلول تركيز أيون الهيدروجين فيه 10⁻⁵ مول/لتر، وحدد نوعه.</summary><div class="qa-a"><b>الإجابة:</b> pH = 5، والمحلول حامضي (pOH = 9).</div></details><details class="qa"><summary>٢. محلول pOH = 3.5. احسب pH وحدد نوعه.</summary><div class="qa-a"><b>الإجابة:</b> pH = 14 − 3.5 = 10.5، والمحلول قاعدي.</div></details><details class="qa"><summary>٣. احسب تركيز أيون الهيدروكسيل في محلول pH = 2.</summary><div class="qa-a"><b>الإجابة:</b> [H⁺] = 10⁻²، و [OH⁻] = 10⁻¹⁴ ÷ 10⁻² = 10⁻¹² مول/لتر.</div></details><details class="qa"><summary>٤. محلول حمض ضعيف تركيزه ٠٫٠١ مولار ودرجة تفككه ١٠٪. احسب [H₃O⁺] و pH.</summary><div class="qa-a"><b>الإجابة:</b> [H₃O⁺] = C × α = 0.01 × 0.1 = 10⁻³ مول/لتر، إذن pH = 3.</div></details></section>
+<section class="body-sec"><h2>٨. ثابتا التأين Ka و Kb</h2>
+<p>لحمض ضعيف HA بيتأين جزئيًا، بنكتب ثابت تأينه:</p>
+<p class="eq" dir="ltr" style="text-align:center">HA ⇌ H⁺ + A⁻        Ka = [H⁺][A⁻] / [HA]</p>
+<p>ولقاعدة ضعيفة B:</p>
+<p class="eq" dir="ltr" style="text-align:center">B + H₂O ⇌ BH⁺ + OH⁻        Kb = [BH⁺][OH⁻] / [B]</p>
+<p>وكل ما Ka تكبر، الحمض يبقى أقوى. والزوج المترافق (حمض/قاعدة) بتربطهم علاقة مهمة:</p>
+<p class="eq" dir="ltr" style="text-align:center">Ka × Kb = Kw = 1 × 10⁻¹⁴   (عند ٢٥ °م)</p>
+<p>يعني الحمض القوي تكون قاعدته المترافقة ضعيفة جدًا، والعكس. عشان كده أيون Cl⁻ قاعدته لا تُذكر، بينما أيون CH₃COO⁻ قاعدة ملحوظة.</p>
+</section>
+<section class="body-sec"><h2>٩. أمثلة محلولة</h2>
+<h3 class="sub-h">مثال ١: حمض قوي</h3>
+<p>احسب pH محلول HCl تركيزه ٠٫٠١ مول/لتر.</p>
+<p><b>الحل:</b> الحمض قوي فيتأين بالكامل، يعني [H⁺] = ٠٫٠١ = ١ × ١٠⁻²:</p>
+<p class="eq" dir="ltr" style="text-align:center">pH = −log(10⁻²) = 2</p>
+<h3 class="sub-h">مثال ٢: قاعدة قوية</h3>
+<p>احسب pH محلول NaOH تركيزه ٠٫٠٠١ مول/لتر.</p>
+<p><b>الحل:</b> [OH⁻] = ١ × ١٠⁻³، إذن:</p>
+<p class="eq" dir="ltr" style="text-align:center">pOH = −log(10⁻³) = 3   →   pH = 14 − 3 = 11</p>
+<h3 class="sub-h">مثال ٣: حمض ضعيف</h3>
+<p>احسب pH محلول حمض الإيثانويك CH₃COOH تركيزه ٠٫١ مول/لتر، وعلمًا بأن Ka = ١٫٨ × ١٠⁻⁵.</p>
+<p><b>الحل:</b> الحمض ضعيف، فبنفرض إن تركيز الحمض عند الاتزان ≈ تركيزه الابتدائي:</p>
+<p class="eq" dir="ltr" style="text-align:center">Ka = [H⁺]² / [HA]   →   [H⁺] = √(Ka × [HA])</p><p class="eq" dir="ltr" style="text-align:center">[H⁺] = √(1.8×10⁻⁵ × 0.1) = √(1.8×10⁻⁶) = 1.34 × 10⁻³ mol/L</p><p class="eq" dir="ltr" style="text-align:center">pH = −log(1.34×10⁻³) ≈ 2.87</p>
+<h3 class="sub-h">مثال ٤: من Ka إلى Kb</h3>
+<p>احسب Kb لأيون الإيثانوات CH₃COO⁻ علمًا بأن Ka لحمض الإيثانويك = ١٫٨ × ١٠⁻⁵.</p>
+<p><b>الحل:</b> الزوج مترافق، إذن:</p>
+<p class="eq" dir="ltr" style="text-align:center">Kb = Kw / Ka = 1×10⁻¹⁴ / 1.8×10⁻⁵ ≈ 5.6 × 10⁻¹⁰</p>
+<p>القيمة صغيرة، وده معناه إن الإيثانوات قاعدة ضعيفة، لكنها أقوى بكتير من Cl⁻.</p>
+</section>
+<section class="body-sec"><h2>١٠. قياس pH عمليًا</h2>
+<p>في المعمل بنقيس pH بطريقتين: ورق مؤشر بيتلون بلون بنقارنه بمقياس ألوان معروف، أو جهاز pH meter بإلكترود زجاجي بيدي قراءة أدق. ورق المؤشر كويس للتقدير السريع، لكن الجهاز أدق بكتير خصوصًا في المحاليل الملونة أو العكرة.</p>
+<figure class="book-fig"><img src="chem-ph-paper.jpg" alt="ورق مؤشر pH مع مقياس ألوان من ٠ إلى ١٤" loading="lazy" decoding="async" style="max-width:420px"><figcaption>شرائح ورق مؤشر pH ومقياس الألوان المرفق بها من ٠ إلى ١٤: اللون اللي بتوصله الشريحة بيتقارن بالمقياس فنعرف pH المحلول تقريبًا.<span class="fig-credit"><a href="https://commons.wikimedia.org/wiki/File:PH_indicator_paper.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · Michael Krahe · CC BY-SA 3.0</span></figcaption></figure>
+</section>
+<section class="body-sec"><h2>أسئلة مراجعة</h2><h3 class="sub-h">أولًا: أكمل</h3><details class="qa"><summary>١. حمض برونستد-لوري هو المادة التي ......... بروتون، وقاعدة برونستد-لوري هي المادة التي ......... بروتون.</summary><div class="qa-a"><b>الإجابة:</b> تمنح · تستقبل.</div></details><details class="qa"><summary>٢. المادة التي تعمل كحمض وكقاعدة حسب الوسط تسمى مادة ......... ، ومن أمثلتها ......... .</summary><div class="qa-a"><b>الإجابة:</b> أمفوتيرية · الماء (أو أيون البيكربونات).</div></details><details class="qa"><summary>٣. حاصل إيوناء الماء Kw يساوي ......... عند ٢٥ °م.</summary><div class="qa-a"><b>الإجابة:</b> ١ × ١٠⁻¹⁴.</div></details><details class="qa"><summary>٤. مجموع pH + pOH عند ٢٥ °م يساوي ......... .</summary><div class="qa-a"><b>الإجابة:</b> ١٤.</div></details><details class="qa"><summary>٥. حمض لويس مادة ......... زوجًا من الإلكترونات، وقاعدة لويس مادة ......... زوجًا من الإلكترونات.</summary><div class="qa-a"><b>الإجابة:</b> تستقبل · تمنح.</div></details><h3 class="sub-h">ثانيًا: علل لما يأتي</h3><details class="qa"><summary>١. الأمونيا قاعدة حسب نظرية برونستد-لوري رغم أنها لا تحتوي على OH⁻.</summary><div class="qa-a"><b>الإجابة:</b> لأنها تستقبل بروتونًا من الماء: NH₃ + H₂O ⇌ NH₄⁺ + OH⁻، فتزيد تركيز OH⁻ في المحلول.</div></details><details class="qa"><summary>٢. محلول كلوريد الصوديوم متعادل تقريبًا.</summary><div class="qa-a"><b>الإجابة:</b> لأن أيون Na⁺ من قاعدة قوية وأيون Cl⁻ من حمض قوي، فلا يتفاعل أي منهما مع الماء بدرجة ملحوظة.</div></details><details class="qa"><summary>٣. القاعدة المترافقة للحمض القوي ضعيفة جدًا.</summary><div class="qa-a"><b>الإجابة:</b> لأن الحمض القوي يتأين بالكامل، فقاعدته المترافقة لا تميل لاستعادة البروتون، و Ka × Kb = Kw.</div></details><details class="qa"><summary>٤. تخفيف محلول حمض ضعيف يزيد درجة تأينه.</summary><div class="qa-a"><b>الإجابة:</b> لأن التخفيف يقلل التراكيز فيزح اتزان التأين في الاتجاه الطردي نحو الأيونات.</div></details><h3 class="sub-h">ثالثًا: اختر الإجابة الصحيحة</h3><details class="qa"><summary>١. أي مما يأتي حمض لويس؟ (أ) NH₃ (ب) BF₃ (ج) NaOH (د) H₂O</summary><div class="qa-a"><b>الإجابة:</b> (ب) BF₃ لأنه يستقبل زوج إلكترونات.</div></details><details class="qa"><summary>٢. محلول [H⁺] فيه = ١ × ١٠⁻⁵ مول/لتر، فإن pH يساوي: (أ) ٥ (ب) ٩ (ج) ٤ (د) ١٤</summary><div class="qa-a"><b>الإجابة:</b> (أ) ٥.</div></details><details class="qa"><summary>٣. الزوج المترافق الصحيح هو: (أ) HCl / H₂O (ب) CH₃COOH / CH₃COO⁻ (ج) NaOH / Na⁺ (د) NH₃ / NH₄⁺</summary><div class="qa-a"><b>الإجابة:</b> (ب) CH₃COOH / CH₃COO⁻ (فرق بروتون واحد).</div></details><details class="qa"><summary>٤. في محلول قاعدي عند ٢٥ °م: (أ) [H⁺] أكبر من [OH⁻] (ب) [H⁺] = [OH⁻] (ج) [H⁺] أصغر من [OH⁻] (د) pH = ٧</summary><div class="qa-a"><b>الإجابة:</b> (ج) [H⁺] أصغر من [OH⁻]، أي المحلول قاعدي.</div></details><h3 class="sub-h">رابعًا: مسائل</h3><details class="qa"><summary>١. احسب pH محلول HCl تركيزه ١ × ١٠⁻³ مول/لتر.</summary><div class="qa-a"><b>الإجابة:</b> [H⁺] = ١ × ١٠⁻³ إذن pH = ٣.</div></details><details class="qa"><summary>٢. احسب pH محلول KOH تركيزه ٠٫٠١ مول/لتر.</summary><div class="qa-a"><b>الإجابة:</b> pOH = ٢، إذن pH = ١٤ − ٢ = ١٢.</div></details><details class="qa"><summary>٣. احسب [H⁺] في محلول pH له = ٤٫٣ (اعتبر log 2 ≈ 0.3).</summary><div class="qa-a"><b>الإجابة:</b> [H⁺] = ١٠⁻⁴·³ = ١٠⁻⁵ × ١٠⁰·⁷ ≈ ٥ × ١٠⁻⁵ مول/لتر.</div></details></section>
 
 <div class="lesson-nav">
 <a href="chemistry-ch3-l3.html">→ الدرس السابق</a>
-<a href="chemistry-ch3-l5.html">الدرس التالي ←</a>
+<a href="chemistry-ch3-l4b.html">الدرس التالي ←</a>
 </div>
 </section>
 
