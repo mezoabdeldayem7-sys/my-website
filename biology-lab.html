@@ -9897,7 +9897,8 @@ function applyLayers(){
       var c=CAT[k]; if(!c||c.system!==sys) return;
       meshesByKey[k].forEach(function(m){
         var vis=on&&op>0.02;
-        if(vis&&sys==="skeleton"&&(boneHidden[k]||(boneIsolateKey&&k!==boneIsolateKey))) vis=false;
+        if(vis&&boneIsolateKey&&k!==boneIsolateKey) vis=false;
+        if(vis&&!boneIsolateKey&&sys==="skeleton"&&boneHidden[k]) vis=false;
         m.visible=vis;
         if(!vis) return;
         if(sys==="skin"){
