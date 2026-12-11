@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مكتب النور للمحاماة والاستشارات القانونية — صفحة تجريبية</title>
-<meta name="description" content="صفحة تجريبية (ديمو) لموقع مكتب محاماة عربي. الاسم والمحتوى والأرقام وهمية لأغراض العرض فقط.">
+<title>المحامي أحمد نور — محامي ومستشار قانوني (صفحة تجريبية)</title>
+<meta name="description" content="صفحة تجريبية (ديمو) لموقع محامي — الاسم والصورة والمحتوى والأرقام وبيانات التواصل كلها وهمية.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#16222e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,7 +71,7 @@
   .brand-mark svg{width:26px;height:26px}
   .brand-name{font-family:"Amiri",serif;font-size:1.32rem;font-weight:700;display:block;line-height:1.2}
   .brand-sub{display:block;font-size:.74rem;color:var(--muted);letter-spacing:.4px}
-  .nav{display:flex;gap:1.6rem;font-size:.95rem;color:var(--ink-2)}
+  .nav{display:flex;gap:1.5rem;font-size:.95rem;color:var(--ink-2)}
   .nav a{position:relative;padding:.25rem 0}
   .nav a::after{
     content:"";position:absolute;inset-inline:0;bottom:-2px;height:1px;
@@ -105,29 +105,36 @@
       radial-gradient(900px 420px at 88% -10%,rgba(180,136,74,.16),transparent 60%),
       radial-gradient(700px 380px at 6% 110%,rgba(22,34,46,.08),transparent 65%),
       var(--sand);
-    padding:clamp(3rem,6vw,5.5rem) 0 clamp(3rem,6vw,5rem);
+    padding:clamp(2.6rem,5vw,4.5rem) 0 clamp(2.8rem,5vw,4rem);
   }
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
   .eyebrow{
     display:inline-flex;align-items:center;gap:.5rem;
     font-size:.8rem;letter-spacing:2px;color:var(--gold);
     margin-bottom:1rem;
   }
   .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
-  .hero h1{font-size:clamp(2rem,4.6vw,3.3rem);margin-bottom:1rem}
-  .hero .lead{font-size:clamp(1.05rem,2vw,1.28rem);color:var(--ink-2);max-width:34ch;font-weight:400}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.9rem}
+  .hero h1{font-size:clamp(1.9rem,4.2vw,3rem);margin-bottom:.4rem}
+  .hero .role{
+    font-size:clamp(.95rem,1.8vw,1.1rem);color:var(--gold);
+    letter-spacing:.4px;margin-bottom:1rem;
+  }
+  .hero .lead{font-size:clamp(1.02rem,1.9vw,1.2rem);color:var(--ink-2);max-width:34ch;font-weight:400}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
   .hero-points{
     list-style:none;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;
-    margin:2rem 0 0;padding:0;font-size:.9rem;color:var(--muted);
+    margin:1.9rem 0 0;padding:0;font-size:.9rem;color:var(--muted);
   }
   .hero-points li{display:flex;align-items:center;gap:.45rem}
   .hero-points li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
-  .hero-art{
-    justify-self:center;width:min(360px,100%);
-    color:var(--gold);
+
+  /* البورتريه */
+  .portrait{justify-self:center;width:min(330px,100%)}
+  .portrait svg{display:block;width:100%;height:auto;color:var(--gold)}
+  .portrait .cap{
+    display:block;text-align:center;margin-top:.7rem;
+    font-size:.7rem;letter-spacing:.5px;color:var(--muted);
   }
-  .hero-art svg{width:100%;height:auto;display:block}
 
   /* أقسام عامة */
   section{padding:clamp(2.8rem,5vw,4.5rem) 0}
@@ -137,7 +144,7 @@
   .sec-head p{color:var(--muted);font-size:1rem}
   .rule{width:54px;height:2px;background:var(--gold);margin-bottom:1rem}
 
-  /* عن المكتب */
+  /* نبذة */
   .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(1.5rem,4vw,3rem);align-items:start}
   .about-text p{color:var(--ink-2);font-size:1.03rem;margin-bottom:1rem}
   .about-cards{display:grid;gap:.85rem}
@@ -150,7 +157,7 @@
   .mini strong{display:block;font-size:.98rem;font-weight:500}
   .mini span{font-size:.88rem;color:var(--muted)}
 
-  /* مجالات العمل */
+  /* مجالات الخبرة */
   .work{background:var(--paper);border-block:1px solid var(--line)}
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
   .card{
@@ -166,22 +173,30 @@
   .card h3{font-size:1.18rem;margin-bottom:.4rem}
   .card p{font-size:.92rem;color:var(--muted);line-height:1.7}
 
-  /* الأرقام */
+  /* الخبرة والمحاكم */
   .stats{background:var(--ink);color:#f4efe6;position:relative;overflow:hidden}
   .stats::after{
     content:"";position:absolute;inset:0;pointer-events:none;
     background:radial-gradient(600px 240px at 85% 0%,rgba(180,136,74,.22),transparent 70%);
   }
-  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;position:relative;z-index:1}
-  .stat{text-align:center;padding:1rem .5rem}
+  .stats .wrap{position:relative;z-index:1}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+  .stat{text-align:center;padding:.6rem .5rem}
   .stat b{
     display:block;font-family:"Amiri",serif;font-size:clamp(1.9rem,4vw,2.6rem);
     color:var(--gold-soft);line-height:1.2;
   }
   .stat span{font-size:.9rem;color:rgba(244,239,230,.78)}
+  .courts{
+    margin-top:2.2rem;padding-top:1.8rem;border-top:1px solid rgba(244,239,230,.16);
+    display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem;
+  }
+  .courts h3{font-size:1.1rem;color:var(--gold-soft);margin-bottom:.2rem;grid-column:1/-1}
+  .court{display:flex;gap:.6rem;align-items:flex-start;font-size:.93rem;color:rgba(244,239,230,.86)}
+  .court svg{width:18px;height:18px;flex:none;color:var(--gold-soft);margin-top:.35rem}
   .stats-note{
     text-align:center;margin-top:1.6rem;font-size:.78rem;
-    color:rgba(244,239,230,.55);position:relative;z-index:1;
+    color:rgba(244,239,230,.55);
   }
 
   /* الآراء */
@@ -262,10 +277,11 @@
     .eyebrow{justify-content:center}
     .eyebrow::after{content:"";width:26px;height:1px;background:var(--gold)}
     .hero-actions,.hero-points{justify-content:center}
-    .hero-art{order:-1;width:min(230px,60%)}
+    .portrait{order:-1;width:min(250px,64%)}
     .about-grid,.contact-grid{grid-template-columns:1fr}
     .cards,.quotes{grid-template-columns:repeat(2,1fr)}
     .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .courts{grid-template-columns:1fr}
   }
   @media (max-width:720px){
     .nav{
@@ -284,17 +300,17 @@
   @media (max-width:560px){
     .cards,.quotes{grid-template-columns:1fr}
     .field-row{grid-template-columns:1fr}
-    .hero{padding-top:2.2rem}
+    .hero{padding-top:2rem}
   }
 </style>
 </head>
 <body>
 
-<div class="demo-bar">صفحة تجريبية للعرض فقط — <strong>الاسم والمحتوى والأرقام وبيانات التواصل كلها وهمية</strong></div>
+<div class="demo-bar">صفحة تجريبية للعرض فقط — <strong>الاسم والصورة والمحتوى والأرقام وبيانات التواصل كلها وهمية</strong></div>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="مكتب النور — الصفحة الرئيسية">
+    <a class="brand" href="#top" aria-label="أحمد نور — الصفحة الرئيسية">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3v18"/><path d="M5 7h14"/><path d="M8.5 21h7"/>
@@ -302,17 +318,17 @@
         </svg>
       </span>
       <span>
-        <span class="brand-name">مكتب النور</span>
-        <span class="brand-sub">للمحاماة والاستشارات القانونية</span>
+        <span class="brand-name">أحمد نور</span>
+        <span class="brand-sub">محامي ومستشار قانوني</span>
       </span>
     </a>
 
     <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
-      <a href="#about">عن المكتب</a>
-      <a href="#work">مجالات العمل</a>
-      <a href="#numbers">أرقامنا</a>
-      <a href="#voices">آراء الموكلين</a>
-      <a href="#contact">تواصل معنا</a>
+      <a href="#about">نبذة عني</a>
+      <a href="#work">مجالات الخبرة</a>
+      <a href="#numbers">الخبرة والمحاكم</a>
+      <a href="#voices">آراء موكلين</a>
+      <a href="#contact">تواصل معي</a>
     </nav>
 
     <a class="btn btn-gold header-cta" href="#contact">احجز استشارة</a>
@@ -329,55 +345,59 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">محاماة • استشارات • تحكيم</p>
-        <h1>مكتب النور للمحاماة والاستشارات القانونية</h1>
-        <p class="lead">حقوقك في أيدٍ أمينة، من أول استشارة لآخر جلسة.</p>
+        <h1>المحامي أحمد نور</h1>
+        <p class="role">محامي ومستشار قانوني</p>
+        <p class="lead">أترافع عن حقك بوضوح، من أول استشارة لآخر جلسة.</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#contact">احجز استشارة</a>
-          <a class="btn btn-ghost" href="#about">تعرّف على المكتب</a>
+          <a class="btn btn-ghost" href="#about">تعرّف عليّ</a>
         </div>
         <ul class="hero-points">
           <li>سرية تامة في كل ملف</li>
-          <li>متابعة حتى نهاية النزاع</li>
+          <li>متابعة شخصية للقضية</li>
           <li>أتعاب واضحة من البداية</li>
         </ul>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 240 260" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M120 20v182" stroke-opacity=".9"/>
-          <circle cx="120" cy="20" r="6" stroke-opacity=".9"/>
-          <path d="M46 52h148" stroke-opacity=".9"/>
-          <path d="M46 52v14M194 52v14" stroke-opacity=".55"/>
-          <path d="M22 66h48a24 24 0 0 1-48 0z" stroke-opacity=".85"/>
-          <path d="M170 66h48a24 24 0 0 1-48 0z" stroke-opacity=".85"/>
-          <path d="M94 202h52" stroke-width="3"/>
-          <path d="M104 202l-6 22h44l-6-22" stroke-opacity=".85"/>
-          <path d="M120 66v136" stroke-opacity=".35" stroke-dasharray="3 7"/>
-          <circle cx="120" cy="130" r="86" stroke-opacity=".18"/>
-          <circle cx="120" cy="130" r="104" stroke-opacity=".1"/>
+      <div class="portrait">
+        <svg viewBox="0 0 320 400" aria-hidden="true">
+          <defs>
+            <clipPath id="medallion"><circle cx="160" cy="196" r="142"/></clipPath>
+          </defs>
+          <circle cx="160" cy="196" r="142" fill="rgba(180,136,74,.07)" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>
+          <circle cx="160" cy="196" r="156" fill="none" stroke="currentColor" stroke-opacity=".13" stroke-width="2"/>
+          <g clip-path="url(#medallion)" stroke-linejoin="round">
+            <path d="M160 202c-50 0-88 40-88 94v70h176v-70c0-54-38-94-88-94z" fill="rgba(180,136,74,.15)" stroke="currentColor" stroke-opacity=".85" stroke-width="2.2"/>
+            <rect x="143" y="182" width="34" height="34" fill="rgba(180,136,74,.15)"/>
+            <circle cx="160" cy="146" r="48" fill="rgba(180,136,74,.15)" stroke="currentColor" stroke-opacity=".85" stroke-width="2.2"/>
+            <path d="M160 322l-28-84h56z" fill="#fffdf9" stroke="currentColor" stroke-opacity=".7" stroke-width="2"/>
+            <path d="M160 248l-9 16 9 44 9-44z" fill="rgba(180,136,74,.55)" stroke="currentColor" stroke-opacity=".85" stroke-width="1.6"/>
+            <path d="M160 322l-42-78M160 322l42-78" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
         </svg>
+        <span class="cap">رسم توضيحي — مفيش صورة حقيقية</span>
       </div>
     </div>
   </section>
 
-  <!-- عن المكتب -->
+  <!-- نبذة -->
   <section id="about">
     <div class="wrap">
       <div class="about-grid">
         <div class="about-text">
           <div class="rule"></div>
-          <h2>عن المكتب</h2>
-          <p>مكتب النور مكتب محاماة يعمل على قضايا الأفراد والشركات، ويقدّم استشارات قانونية مكتوبة وتمثيلًا أمام المحاكم في مختلف درجات التقاضي.</p>
-          <p>نعمل بمنهج واضح: نستمع إليك، نراجع المستندات، ثم نوضّح موقفك القانوني بصراحة قبل أي خطوة. كل ما يُقال في المكتب يبقى في سرية تامة، ويتابع ملفك محامٍ مسؤول من أول يوم حتى آخر جلسة.</p>
+          <h2>نبذة عني</h2>
+          <p>أنا محامٍ أعمل على قضايا الأفراد والشركات، وأقدّم استشارات قانونية مكتوبة ومرافعة أمام المحاكم في مختلف درجات التقاضي.</p>
+          <p>أشتغل بمنهج واضح: أسمع منك، أراجع المستندات، وأقولك موقفك القانوني بصراحة قبل أي خطوة — بلا وعود مبالغ فيها. كل ما يُقال بينّا يبقى في سرية تامة، وأنا شخصيًا اللي بيتابع ملفك من أول يوم لآخر جلسة.</p>
         </div>
         <div class="about-cards">
           <div class="mini">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-            <div><strong>سرية تامة</strong><span>لا يخرج أي تفصيل عن ملفك من المكتب.</span></div>
+            <div><strong>سرية تامة</strong><span>لا يخرج أي تفصيل عن ملفك مني.</span></div>
           </div>
           <div class="mini">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-            <div><strong>متابعة مستمرة</strong><span>تعرف موقف قضيتك أولًا بأول، بلا مفاجآت.</span></div>
+            <div><strong>متابعة شخصية</strong><span>تعرف موقف قضيتك أولًا بأول، بلا مفاجآت.</span></div>
           </div>
           <div class="mini">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
@@ -388,13 +408,13 @@
     </div>
   </section>
 
-  <!-- مجالات العمل -->
+  <!-- مجالات الخبرة -->
   <section id="work" class="work">
     <div class="wrap">
       <div class="sec-head">
         <div class="rule"></div>
-        <h2>مجالات العمل</h2>
-        <p>ستة مجالات نتخصص فيها، وكل مجال يتولاه محامٍ له خبرة فيه.</p>
+        <h2>مجالات الخبرة</h2>
+        <p>ستة مجالات أعمل فيها بشكل أساسي، وكل مجال أعرف تفاصيله من أول ورقة لآخر جلسة.</p>
       </div>
 
       <div class="cards">
@@ -437,7 +457,7 @@
     </div>
   </section>
 
-  <!-- الأرقام -->
+  <!-- الخبرة والمحاكم -->
   <section id="numbers" class="stats">
     <div class="wrap">
       <div class="stats-grid">
@@ -446,6 +466,16 @@
         <div class="stat"><b>٦</b><span>مجالات تخصص</span></div>
         <div class="stat"><b>٩٨٪</b><span>التزام بمواعيد الجلسات</span></div>
       </div>
+
+      <div class="courts">
+        <h3>المحاكم والجهات اللي بترافع أمامها</h3>
+        <div class="court"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>محكمة النقض ومحاكم الاستئناف</span></div>
+        <div class="court"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>المحاكم الابتدائية والجزئية</span></div>
+        <div class="court"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>المحكمة الاقتصادية</span></div>
+        <div class="court"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>محاكم الأسرة</span></div>
+        <div class="court"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>لجان التحكيم والجهات الإدارية</span></div>
+      </div>
+
       <p class="stats-note">أرقام توضيحية للعرض فقط.</p>
     </div>
   </section>
@@ -462,7 +492,7 @@
       <div class="quotes">
         <article class="quote">
           <span class="mark" aria-hidden="true">”</span>
-          <p>شرحوا لي موقفي القانوني من أول لقاء بصراحة، وكل خطوة كانت واضحة قبل ما تتنفذ.</p>
+          <p>شرح لي موقفي القانوني من أول لقاء بصراحة، وكل خطوة كانت واضحة قبل ما تتنفذ.</p>
           <footer><span class="who"><b>اسم تجريبي</b>قضية مدنية</span><span class="chip">رأي ديمو</span></footer>
         </article>
 
@@ -474,7 +504,7 @@
 
         <article class="quote">
           <span class="mark" aria-hidden="true">”</span>
-          <p>راجعوا عقود الشركة كلها قبل التوقيع، وقدّروا الأتعاب كتابةً من غير أي مفاجآت.</p>
+          <p>راجع عقود الشركة كلها قبل التوقيع، وقدّر الأتعاب كتابةً من غير أي مفاجآت.</p>
           <footer><span class="who"><b>اسم تجريبي</b>قضايا شركات</span><span class="chip">رأي ديمو</span></footer>
         </article>
       </div>
@@ -486,8 +516,8 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="rule"></div>
-        <h2>تواصل معنا</h2>
-        <p>احكِ لنا باختصار عن الموضوع، ونحدّد معك موعد استشارة.</p>
+        <h2>تواصل معي</h2>
+        <p>احكِ لي باختصار عن الموضوع، وأحدّد معاك موعد استشارة.</p>
       </div>
 
       <div class="contact-grid">
@@ -528,7 +558,7 @@
         </div>
 
         <div class="panel">
-          <h3>بيانات المكتب</h3>
+          <h3>بيانات التواصل</h3>
           <ul class="info-list">
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
@@ -536,16 +566,16 @@
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-              <div><b>مواعيد العمل</b><span>السبت – الخميس: ٩ صباحًا – ٦ مساءً<br>الجمعة: مغلق</span></div>
+              <div><b>مواعيد الاستقبال</b><span>السبت – الخميس: ٩ صباحًا – ٦ مساءً<br>الجمعة: مغلق</span></div>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-              <div><b>البريد</b><span>info@example.com <span style="font-size:.8rem">(تجريبي)</span></span></div>
+              <div><b>البريد</b><span>lawyer@example.com <span style="font-size:.8rem">(تجريبي)</span></span></div>
             </li>
           </ul>
 
           <div class="wa-box">
-            <p>لو مستعجل، كلّمنا على واتساب على <span style="white-space:nowrap">‎+20 100 000 0000</span> (رقم تجريبي).</p>
+            <p>لو مستعجل، كلّمني على واتساب على <span style="white-space:nowrap">‎+20 100 000 0000</span> (رقم تجريبي).</p>
             <button class="btn btn-wa" id="waBtn" type="button">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7.9-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.1-.3 0-.4l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.4a.9.9 0 0 0-.6.3 2.6 2.6 0 0 0-.8 1.9 4.6 4.6 0 0 0 1 2.4 10 10 0 0 0 3.9 3.4c1.4.6 2 .7 2.6.6a2.3 2.3 0 0 0 1.5-1.1 1.9 1.9 0 0 0 .1-1.1c0-.1-.2-.2-.4-.3z"/></svg>
               تواصل واتساب
@@ -559,8 +589,8 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <span class="name">مكتب النور للمحاماة والاستشارات القانونية</span>
-    <span>صفحة تجريبية (ديمو) — الاسم والمحتوى والأرقام وهمية.</span>
+    <span class="name">المحامي أحمد نور — محامي ومستشار قانوني</span>
+    <span>صفحة تجريبية (ديمو) — الاسم والصورة والمحتوى والأرقام وهمية.</span>
     <span>© ٢٠٢٦</span>
   </div>
 </footer>
