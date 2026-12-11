@@ -112,6 +112,8 @@ body.light-mode .book-table th{background:rgba(166,124,13,.10)}
 .qa[open] summary::before{content:"▾ "}
 .qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
 .qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 </head>
@@ -173,7 +175,7 @@ body.light-mode .book-table th{background:rgba(166,124,13,.10)}
 </section>
 <section class="body-sec"><h2>٥. حالات المادة والضغط</h2>
 <p>المادة بتوجد في ثلاث حالات: الصلبة ولها شكل ثابت وحجم ثابت وغير قابلة للانضغاط، والسائلة ولها حجم ثابت وتأخذ شكل الإناء وغير قابلة للانضغاط، والغازية وليس لها شكل ولا حجم ثابت وتأخذ شكل الإناء وقابلة للانضغاط.</p>
-<p>تركيز المحاليل المائية بنعبّر عنه بالمولارية داخل قوسين مربعين [ ]، أما لو كانت المواد غازات فيُفضل التعبير عن تركيزها بدلالة <b>الضغط الجزئي</b>، ويُرمز له (P)<sup>x</sup> حيث x عدد مولات المادة في المعادلة الموزونة.</p>
+<p>تركيز المحاليل المائية بنعبّر عنه بالمولارية داخل قوسين مربعين [ ]، أما لو كانت المواد غازات فيُفضل التعبير عن تركيزها بدلالة <b>الضغط الجزئي</b>، ويُرمز له (<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">P)<sup>x</sup></span> حيث x عدد مولات المادة في المعادلة الموزونة.</p>
 <p class="note">الضغط الكلي: هو مجموع الضغوط الجزئية للغازات المتفاعلة والناتجة عند نفس درجة الحرارة، وهو يتوقف على عدد مولات الغاز الموجودة في الإناء عند ثبوت درجة الحرارة والحجم.</p>
 <p><b>مثال:</b> يُحضَّر النشادر صناعيًا من عنصريه:</p>
 <p class="eq" dir="ltr" style="text-align:center">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) ⇌ 2NH<sub>3</sub>(g)   ,   ΔH = −92 kJ</p>
@@ -222,10 +224,10 @@ body.light-mode .book-table th{background:rgba(166,124,13,.10)}
 <p class="eq" dir="ltr" style="text-align:center">K<sub>p</sub> = (2)<sup>2</sup> / (0.2 × 1<sup>2</sup>) = 4 / 0.2 = 20</p>
 <p><b>٢.</b> احسب K<sub>p</sub> للتفاعل 2SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2SO<sub>3</sub>(g) إذا كانت P<sub>SO<sub>2</sub></sub> = P<sub>O<sub>2</sub></sub> = 0.2 atm، P<sub>SO<sub>3</sub></sub> = 0.1 atm.</p>
 <p class="eq" dir="ltr" style="text-align:center">K<sub>p</sub> = (0.1)<sup>2</sup> / ((0.2)<sup>2</sup> × 0.2) = 0.01 / 0.008 = 1.25</p>
-<p><b>٣.</b> للتفاعل 2HCl(g) ⇌ H<sub>2</sub>(g) + Cl<sub>2</sub>(g) كانت K<sub>p</sub> = 2.45 × 10<sup>−7</sup> عند 727°م، والضغط الجزئي لـ HCl عند الاتزان 7 atm. احسب الضغط الجزئي لكل من H<sub>2</sub> وCl<sub>2</sub>.</p>
-<p class="eq" dir="ltr" style="text-align:center">P<sub>H<sub>2</sub></sub> × P<sub>Cl<sub>2</sub></sub> = K<sub>p</sub> × (P<sub>HCl</sub>)<sup>2</sup> = 2.45×10<sup>−7</sup> × 49 = 1.2 × 10<sup>−5</sup></p>
+<p><b>٣.</b> للتفاعل 2HCl(g) ⇌ H<sub>2</sub>(g) + Cl<sub>2</sub>(g) كانت K<sub>p</sub> = <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">2.45 × <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">10<sup>−7</sup></span></span> عند 727°م، والضغط الجزئي لـ HCl عند الاتزان 7 atm. احسب الضغط الجزئي لكل من H<sub>2</sub> وCl<sub>2</sub>.</p>
+<p class="eq" dir="ltr" style="text-align:center">P<sub>H<sub>2</sub></sub> × P<sub>Cl<sub>2</sub></sub> = K<sub>p</sub> × (P<sub>HCl</sub>)<sup>2</sup> = <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">2.45×<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">10<sup>−7</sup></span></span> × 49 = 1.2 × <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">10<sup>−5</sup></span></p>
 <p>وبما أن عدد مولات H<sub>2</sub> يساوي عدد مولات Cl<sub>2</sub>، يتساوى ضغطاهما الجزئيان:</p>
-<p class="eq" dir="ltr" style="text-align:center">P<sub>H<sub>2</sub></sub> = P<sub>Cl<sub>2</sub></sub> = √(1.2×10<sup>−5</sup>) = 3.46 × 10<sup>−3</sup> atm</p>
+<p class="eq" dir="ltr" style="text-align:center">P<sub>H<sub>2</sub></sub> = P<sub>Cl<sub>2</sub></sub> = √(1.2×10<sup>−5</sup>) = <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">3.46 × <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">10<sup>−3</sup></span></span> atm</p>
 <p><b>٤.</b> للتفاعل 2X(g) + 2Y(g) ⇌ 2Z(g) + M(g) كانت K<sub>p</sub> = 0.6، والضغط الجزئي لـ X عند الاتزان 0.1 atm، فإن الضغط الجزئي لـ Z قد يكون: (أ) 0.006 (ب) 0.077 (ج) 0.09 (د) 0.06.</p>
 <p class="eq" dir="ltr" style="text-align:center">0.6 = (P<sub>Z</sub>)<sup>2</sup> / (0.1)<sup>2</sup>   →   P<sub>Z</sub> = √(0.6 × 0.01) = 0.077 atm</p>
 <p>إذن الإجابة <b>(ب)</b>.</p>
@@ -276,7 +278,7 @@ body.light-mode .book-table th{background:rgba(166,124,13,.10)}
 <p>الضوء عامل أساسي في كثير من التفاعلات، ومن أمثلتها:</p>
 <p><b>١. عملية البناء الضوئي:</b> النبات بيمتص الضوء بواسطة <b>الكلوروفيل</b> في وجود الماء وثاني أكسيد الكربون لصنع غذائه في صورة كربوهيدرات:</p>
 <p class="eq" dir="ltr" style="text-align:center">6CO<sub>2</sub> + 6H<sub>2</sub>O  —ضوء→  C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub></p>
-<p><b>٢. عملية التصوير الضوئي:</b> أفلام التصوير تحتوي على مادة <b>بروميد الفضة</b> AgBr في طبقة جيلاتينية. وعند سقوط الضوء عليها بيتم إعادة الإلكترون المفقود إلى أيون الفضة Ag<sup>+</sup> فيتحول إلى فضة، ويتأكسد البروميد إلى بروم:</p>
+<p><b>٢. عملية التصوير الضوئي:</b> أفلام التصوير تحتوي على مادة <b>بروميد الفضة</b> AgBr في طبقة جيلاتينية. وعند سقوط الضوء عليها بيتم إعادة الإلكترون المفقود إلى أيون الفضة <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ag<sup>+</sup></span> فيتحول إلى فضة، ويتأكسد البروميد إلى بروم:</p>
 <p class="eq" dir="ltr" style="text-align:center">2Br<sup>−</sup> → Br<sub>2</sub> + 2e<sup>−</sup>        2Ag<sup>+</sup> + 2e<sup>−</sup> → 2Ag</p>
 <p class="note">كلما زادت شدة الضوء الساقط تزداد كمية الفضة المترسبة، مما يساعد على رسم ملامح الصورة على الفيلم.</p>
 <p><b>مثال:</b> ماذا يحدث عند سقوط الضوء على فيلم التصوير؟ (أ) تتحلل أيونات البروميد إلى جزيئات البروم (ب) تنتقل إلكترونات من أيونات البروميد إلى أيونات الفضة (ج) تتأكسد أيونات الفضة إلى ذرات الفضة (د) تنتقل الإلكترونات من أيونات الفضة إلى أيونات البروميد.</p>
