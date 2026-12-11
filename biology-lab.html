@@ -9702,7 +9702,13 @@ var BONE_AR={
   foot_r:["عظام القدم الأيمن","عظام القدم، بتكوّن أقواس القدم اللي بتوزع الوزن."],
 };
 var BONE_KEYS=["skull","mandible","hyoid","c1","c2","c3","c4","c5","c6","c7","t1","t2","t3","t4","t5","t6","t7","t8","t9","t10","t11","t12","l1","l2","l3","l4","l5","sacrum","sternum","rib1_l","rib2_l","rib3_l","rib4_l","rib5_l","rib6_l","rib7_l","rib8_l","rib9_l","rib10_l","rib11_l","rib12_l","rib1_r","rib2_r","rib3_r","rib4_r","rib5_r","rib6_r","rib7_r","rib8_r","rib9_r","rib10_r","rib11_r","rib12_r","clavicle_l","scapula_l","humerus_l","radius_l","ulna_l","hip_l","femur_l","patella_l","tibia_l","fibula_l","hand_l","foot_l","clavicle_r","scapula_r","humerus_r","radius_r","ulna_r","hip_r","femur_r","patella_r","tibia_r","fibula_r","hand_r","foot_r"];
-BONE_KEYS.forEach(function(k){ if(!CAT[k]) CAT[k]={key:k,label:BONE_AR[k][0],system:"skeleton",color:"#ded2b6"}; if(!AR[k]) AR[k]=BONE_AR[k]; });
+/* كل مفتاح عظمة بياخد مدخل هيكل إجباريًا: hip_l/hip_r كانوا متسجلين قبل كده
+   كـ«مفصل الحوض» في الكتالوج، فكانت عظمة الحوض بتطلع برتقالي باسم المفصل */
+BONE_KEYS.forEach(function(k){
+  var prev=CAT[k];
+  CAT[k]={key:k,label:BONE_AR[k][0],system:"skeleton",color:"#ded2b6"};
+  if(!AR[k]||(prev&&prev.system!=="skeleton")) AR[k]=BONE_AR[k];
+});
 var boneHidden={}, boneIsolateKey=null;
 var boneIsoBtn=document.getElementById("boneIsolate"), boneHideBtn=document.getElementById("boneHide"), boneResBtn=document.getElementById("boneRestore"), boneModeBtn=document.getElementById("boneMode");
 var boneModeSaved=null;
