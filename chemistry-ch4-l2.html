@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>البطاريات والخلايا - الكيمياء</title>
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+</style>
+<link rel="stylesheet" href="print-watermark.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">🧪</span> الكيمياء</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-head">
+<span class="eyebrow">الباب الرابع · الدرس الثاني</span>
+<h1>البطاريات و<span>الخلايا الجلفانية التجارية</span></h1>
+<p class="lead">الخلايا اللي بنستخدمها كل يوم (ساعة، ريموت، موبايل، بطارية عربية) كلها تطبيقات على نفس الفكرة. الدرس ده بيفرّق بين الخلايا الأولية والثانوية، ويشرح أربع خلايا بالتفاعلات وأرقامها: خلية الزئبق، وخلية الوقود، ومركم الرصاص، وبطارية أيون الليثيوم.</p>
+<div class="lesson-actions"><a class="btn" href="chemistry-ch4-l2-summary.html">المختصر 📄</a><a class="btn ghost" href="chemistry-ch4.html">كل دروس الباب</a></div>
+</section><section class="body-sec"><h2>١. تقسيم الخلايا الجلفانية</h2>
+<p>الخلايا الجلفانية بتتقسم حسب طبيعة عملها لإنتاج الطاقة الكهربية إلى نوعين:</p>
+<table class="book-table wide"><thead><tr><th>النوع</th><th>الفكرة</th><th>إعادة الشحن</th><th>أمثلة</th></tr></thead><tbody><tr><td>خلايا أولية (Primary cells)</td><td>أنظمة بتخزّن الطاقة في صورة كيميائية وتحوّلها لطاقة كهربية خلال تفاعل أكسدة واختزال <b>غير انعكاسي</b></td><td>لا يمكن إعادة شحنها (التفاعل غير انعكاسي، أو غير اقتصادي)</td><td>خلية الزئبق، الخلية الجافة، خلية الوقود</td></tr><tr><td>خلايا ثانوية (Secondary cells)</td><td>خلايا جلفانية تفاعلاتها الكيميائية <b>انعكاسية</b>، فبتخزّن الطاقة على هيئة طاقة كيميائية وتحوّلها لكهربية عند اللزوم</td><td>يمكن إعادة شحنها بتمرير تيار كهربي خارجي في الاتجاه العكسي</td><td>مركم الرصاص، بطارية أيون الليثيوم</td></tr></tbody></table>
+<p>والخلايا الأولية نوعان من حيث الشكل: بطاريات جافة تُستخدم في الأجهزة المتنقلة (لأنها تُصنع في أحجام صغيرة)، وخلايا وقود.</p>
+</section><section class="body-sec"><h2>٢. الخلايا الأولية: خلية الزئبق</h2>
+<p>خلية الزئبق (Mercury cell) بتُصنع في شكل أسطواني أو على هيئة قرص، وده اللي بيصغّر حجمها فبتنتشر في ساعات الأذن والساعات والأجهزة الخاصة بالتصوير.</p>
+<ul class="bul">
+<li><b>الأنود (القطب السالب):</b> الخارصين.</li>
+<li><b>الكاثود (القطب الموجب):</b> أكسيد الزئبق.</li>
+<li><b>الإلكتروليت:</b> هيدروكسيد البوتاسيوم.</li>
+<li>الخلية مغلقة بإحكام، وبتدي قوة دافعة كهربية ثابتة طول فترة تشغيلها.</li>
+</ul>
+<p class="eq" dir="ltr" style="text-align:center">Zn(s) + HgO(s) → ZnO(s) + Hg(l)   ،   E°cell = 1.35 V</p>
+<p class="note">خلية الزئبق لازم نتخلص منها بطريقة آمنة، لأنها تحتوي على الزئبق وهو مادة سامة.</p>
+</section><section class="body-sec"><h2>٣. الخلايا الأولية: خلية الوقود</h2>
+<p>خلية الوقود (Fuel cell) من المعروف أن الهيدروجين بيحترق في الهواء وينتج عن عملية الاحتراق ضوء وحرارة:</p>
+<p class="eq" dir="ltr" style="text-align:center">2H₂(g) + O₂(g) → 2H₂O(l) + Energy</p>
+<p>وقد تمكن العلماء من إجراء هذا التفاعل تحت ظروف يتم التحكم فيها داخل ما يعرف بـ<b>خلية الوقود</b>، بدل ما الطاقة تطلع كضوء وحرارة، بتطلع كتيار كهربائي.</p>
+<h3 class="sub-h">تركيب الخلية</h3>
+<ul class="bul">
+<li>وعاء مجوّف مبطن بطبقة من الكربون المسامي.</li>
+<li>قطبان، كل منهما على هيئة أنبوبة أو صفيحة، تسمح بالاتصال بين الأقطاب والمحلول.</li>
+<li>الإلكتروليت الموجود بها غالبًا محلول هيدروكسيد البوتاسيوم.</li>
+<li>الهيدروجين يغذي القطب الأول والأكسجين يغذي القطب الثاني.</li>
+</ul>
+<h3 class="sub-h">التفاعلات داخل الخلية</h3>
+<table class="book-table wide"><thead><tr><th>نصف التفاعل</th><th>المعادلة</th><th>الجهد</th></tr></thead><tbody><tr><td>تفاعل الأكسدة (الأنود)</td><td>2H₂ + 4OH⁻ → 4H₂O + 4e⁻</td><td>E° = 0.83 V</td></tr><tr><td>تفاعل الاختزال (الكاثود)</td><td>O₂ + 2H₂O + 4e⁻ → 4OH⁻</td><td>E° = 0.40 V</td></tr><tr><td>التفاعل الكلي</td><td>2H₂ + O₂ → 2H₂O</td><td>E°cell = 1.23 V</td></tr></tbody></table>
+<h3 class="sub-h">مميزاتها واستخداماتها</h3>
+<ul class="bul">
+<li>بتعطي قوة دافعة كهربية 1.23 فولت، وكثافتها عالية بالنسبة لوزنها.</li>
+<li>بتشتغل عند درجة حرارة عالية، والناتج النهائي هو <b>ماء</b> نقي، فالخلية صديقة للبيئة.</li>
+<li>الماء الناتج في رحلات الفضاء كان بيُستخدم كمياه شرب لرواد الفضاء بعد تكثيفه.</li>
+<li>على عكس البطاريات الأخرى، خلايا الوقود <b>لا تخزّن الطاقة</b>، لأن عملها بيتطلب إمدادًا مستمرًا بالوقود وإزالة مستمرة للنواتج.</li>
+</ul>
+</section><section class="body-sec"><h2>٤. الخلايا الثانوية: مركم الرصاص الحمضي</h2>
+<p>هذا النوع من البطاريات أصبح أنسب أنواع البطاريات المستخدمة في السيارات (تُعرف ببطارية السيارة)، وبتتكون عادة من <b>ستة خلايا</b> متصلة على التوالي، كل خلية بتدي E°cell = 2.05 فولت، فتكون القوة الدافعة الكلية للبطارية حوالي 12 فولت.</p>
+<h3 class="sub-h">التركيب</h3>
+<ul class="bul">
+<li><b>الأنود (المصعد):</b> شبكة من الرصاص مملوءة برصاص إسفنجي Pb.</li>
+<li><b>الكاثود (المهبط):</b> شبكة من الرصاص مملوءة بثاني أكسيد الرصاص PbO₂.</li>
+<li><b>الإلكتروليت:</b> محلول حمض الكبريتيك المخفف، وبتُفصل الألواح عن بعضها بصفائح عازلة، وكلها موضوعة في وعاء من البلاستيك (بولي ستيرين) لا يتأثر بالأحماض.</li>
+</ul>
+<h3 class="sub-h">(أ) تفاعل التفريغ (Discharge)</h3>
+<table class="book-table wide"><thead><tr><th>القطب</th><th>المعادلة</th><th>الجهد</th></tr></thead><tbody><tr><td>الأنود (المصعد)</td><td>Pb(s) + SO₄²⁻(aq) → PbSO₄(s) + 2e⁻</td><td>E° = 0.36 V</td></tr><tr><td>الكاثود (المهبط)</td><td>PbO₂(s) + 4H⁺(aq) + SO₄²⁻(aq) + 2e⁻ → PbSO₄(s) + 2H₂O(l)</td><td>E° = 1.69 V</td></tr></tbody></table>
+<p class="eq" dir="ltr" style="text-align:center">Pb(s) + PbO₂(s) + 4H⁺(aq) + 2SO₄²⁻(aq) → 2PbSO₄(s) + 2H₂O(l)   ،   E°cell = 2.05 V</p>
+<p>التفاعل الكلي بيستهلك أيونات الهيدروجين وكبريتات، فالتركيز بيقل، والماء الناتج بيخفف الحمض.</p>
+<h3 class="sub-h">متى نعرف إن البطارية محتاجة شحن؟</h3>
+<p>بنعرف حالة البطارية بقياس كثافة محلول الحمض بواسطة الهيدروميتر:</p>
+<table class="book-table wide"><thead><tr><th>كثافة الحمض</th><th>معنى القراءة</th></tr></thead><tbody><tr><td>1.28 g/cm³</td><td>البطارية كاملة الشحن (الحالة الطبيعية)</td></tr><tr><td>أقل من 1.2 g/cm³</td><td>البطارية محتاجة إعادة شحن، لأن الحمض استُهلك وتكوّن ماء</td></tr><tr><td>تزيد عن 1.28</td><td>زيادة تركيز الحمض، وده مؤشر على نقص الماء في الخلية</td></tr></tbody></table>
+<h3 class="sub-h">(ب) تفاعل الشحن (Charging)</h3>
+<p>طول مدة استعمال البطارية بيخفف تركيز الحمض، وبالتالي بتتكوّن كمية كبيرة من كبريتات الرصاص PbSO₄ على الألواح، وده بيقلل كمية التيار الكهربي المار في الدائرة، فتحتاج البطارية لإعادة الشحن.</p>
+<p>وبتوصيل قطبي البطارية بمصدر تيار كهربي مستمر بجهد أكبر قليلًا من جهد البطارية، بيحدث تفاعل عكسي: كبريتات الرصاص بتتحول لرصاص إسفنجي عند الأنود ولثاني أكسيد الرصاص عند الكاثود، ويرجع تركيز الحمض كما كان.</p>
+<p class="eq" dir="ltr" style="text-align:center">2PbSO₄(s) + 2H₂O(l) → Pb(s) + PbO₂(s) + 2SO₄²⁻(aq) + 4H⁺(aq)</p>
+<p class="note">أثناء الشحن البطارية بتعمل كخلية إلكتروليتية، يعني فيه تفاعل كيميائي غير تلقائي بيتم بمساعدة تيار كهربي خارجي. وده اللي بيخلي الخلايا الثانوية تُعتبر «مراكم» لتخزين الطاقة.</p>
+</section><section class="body-sec"><h2>٥. الخلايا الثانوية: بطارية أيون الليثيوم</h2>
+<p>بطارية أيون الليثيوم من البطاريات الجافة القابلة لإعادة الشحن، وبتُستخدم في أجهزة التليفون المحمول والكمبيوتر المحمول، وفي بعض السيارات الحديثة كبديل لبطارية الرصاص المركم.</p>
+<h3 class="sub-h">ليه الليثيوم؟</h3>
+<ul class="bul">
+<li>الليثيوم <b>أخف فلز معروف</b>، فوزنه خفيف جدًا بالنسبة لسعته.</li>
+<li>جهده الاختزالي القياسي هو الأصغر بالنسبة لباقي الفلزات (−3.04 فولت)، فبيخلي جهد الخلية كبيرًا.</li>
+</ul>
+<h3 class="sub-h">التركيب</h3>
+<ul class="bul">
+<li><b>الإلكترود الموجب (الكاثود):</b> بيتكون من أكسيد الليثيوم كوبالت LiCoO₂.</li>
+<li><b>الإلكترود السالب (الأنود):</b> بيتكون من جرافيت الليثيوم LiC₆.</li>
+<li><b>العازل:</b> شريحة رقيقة جدًا من البلاستيك تعمل على عزل الإلكترود الموجب عن السالب، مع السماح للأيونات بالمرور من خلاله.</li>
+<li><b>الإلكتروليت:</b> مذيب عضوي مذاب فيه سداس فلوروفوسفيد الليثيوم LiPF₆.</li>
+</ul>
+<h3 class="sub-h">التفاعلات</h3>
+<table class="book-table wide"><thead><tr><th>نصف التفاعل</th><th>المعادلة</th></tr></thead><tbody><tr><td>تفاعل الأنود</td><td>LiC₆(s) → C₆(s) + Li⁺(aq) + e⁻</td></tr><tr><td>تفاعل الكاثود</td><td>CoO₂(s) + Li⁺(aq) + e⁻ → LiCoO₂(s)</td></tr></tbody></table>
+<p class="eq" dir="ltr" style="text-align:center">LiC₆(s) + CoO₂(s) ⇌ C₆(s) + LiCoO₂(s)   ،   E°cell = 3 V</p>
+<p>أثناء التفريغ بتنتقل أيونات الليثيوم من الأنود للكاثود خلال الإلكتروليت، وأثناء الشحن بترجع في الاتجاه العكسي، ولهذا السبب بتسمى بطارية «أيون الليثيوم».</p>
+</section><section class="body-sec"><h2>٦. مقارنة سريعة بين الخلايا</h2>
+<table class="book-table wide"><thead><tr><th>الخلية</th><th>النوع</th><th>الأنود</th><th>الكاثود</th><th>الإلكتروليت</th><th>الجهد</th></tr></thead><tbody><tr><td>دانيال</td><td>جلفانية بسيطة</td><td>Zn</td><td>Cu</td><td>ZnSO₄ / CuSO₄</td><td>1.10 V</td></tr><tr><td>الزئبق</td><td>أولية</td><td>Zn</td><td>HgO</td><td>KOH</td><td>1.35 V</td></tr><tr><td>خلية الوقود</td><td>أولية (وقود مستمر)</td><td>H₂ عند القطب الأول</td><td>O₂ عند القطب الثاني</td><td>KOH</td><td>1.23 V</td></tr><tr><td>مركم الرصاص</td><td>ثانوية</td><td>Pb إسفنجي</td><td>PbO₂</td><td>H₂SO₄ مخفف</td><td>2.05 V للخلية / 12 V للبطارية</td></tr><tr><td>أيون الليثيوم</td><td>ثانوية</td><td>LiC₆</td><td>LiCoO₂</td><td>LiPF₆ في مذيب عضوي</td><td>3 V</td></tr></tbody></table>
+</section><section class="body-sec"><h2>٧. مسائل محلولة</h2>
+<h3 class="sub-h">مثال ١: عدد خلايا بطارية السيارة</h3>
+<p>بطارية سيارة مكوّنة من خلايا مركم رصاص موصلة على التوالي، وجهد الخلية الواحدة 2.05 فولت. كم خلية نحتاج للحصول على 12 فولت تقريبًا؟</p>
+<p><b>الحل:</b> عدد الخلايا = 12 ÷ 2.05 ≈ 5.85، يعني <b>6 خلايا</b>، والجهد الكلي = 6 × 2.05 = 12.3 فولت (تُقرأ عمليًا 12 فولت).</p>
+<h3 class="sub-h">مثال ٢: جهد خلية الوقود من جهود الأقطاب</h3>
+<p>احسب جهد خلية الوقود إذا كان جهد اختزال الأكسجين في الوسط القلوي 0.40 فولت وجهد أكسدة الهيدروجين 0.83 فولت.</p>
+<p class="eq" dir="ltr" style="text-align:center">E°cell = E°(اختزال الكاثود) + E°(أكسدة الأنود) = 0.40 + 0.83 = 1.23 V</p>
+<h3 class="sub-h">مثال ٣: كتلة PbSO₄ المتكوّنة</h3>
+<p>خلية مركم رصاص تفاعل فيها 0.5 مول من الرصاص. احسب كتلة كبريتات الرصاص المتكوّنة (Pb = 207، S = 32، O = 16).</p>
+<p><b>الحل:</b> من المعادلة الكلية، كل 1 مول Pb بيدي 2 مول PbSO₄، إذن عدد مولات PbSO₄ = 1 مول. والكتلة المولية = 207 + 32 + 64 = 303 جم/مول، إذن الكتلة = <b>303 جم</b>.</p>
+</section><section class="body-sec"><h2>أسئلة مراجعة</h2>
+<h3 class="sub-h">أكمل</h3>
+<details class="qa"><summary>١. البطارية الأولية هي التي ......، أما البطارية الثانوية فهي التي ......</summary><div class="qa-a"><b>الإجابة:</b> لا يمكن إعادة شحنها لأن تفاعلها غير انعكاسي / يمكن إعادة شحنها لأن تفاعلها انعكاسي</div></details>
+<details class="qa"><summary>٢. في بطارية السيارة، الأنود عبارة عن ...... والكاثود عبارة عن ...... والإلكتروليت ......</summary><div class="qa-a"><b>الإجابة:</b> شبكة رصاص مملوءة برصاص إسفنجي / شبكة رصاص مملوءة بثاني أكسيد الرصاص / محلول حمض كبريتيك مخفف</div></details>
+<details class="qa"><summary>٣. القوة الدافعة الكهربية لخلية الوقود تساوي ...... فولت، والناتج النهائي لتفاعلها هو ......</summary><div class="qa-a"><b>الإجابة:</b> 1.23 / الماء</div></details>
+<details class="qa"><summary>٤. عند شحن مركم الرصاص يتحول PbSO₄ إلى ...... عند الأنود وإلى ...... عند الكاثود</summary><div class="qa-a"><b>الإجابة:</b> رصاص إسفنجي Pb / ثاني أكسيد الرصاص PbO₂</div></details>
+<h3 class="sub-h">علل لما يأتي</h3>
+<details class="qa"><summary>١. أهمية خلايا الوقود بالنسبة لمركبات الفضاء.</summary><div class="qa-a"><b>الإجابة:</b> لأنها تعطي طاقة كهربية عالية بالنسبة لوزنها، وماءها الناتج نقي ويمكن استخدامه كمياه شرب لرواد الفضاء، فبتوفر الطاقة والماء في نفس الوقت.</div></details>
+<details class="qa"><summary>٢. تفضل بطارية أيون الليثيوم عن بطارية الرصاص المركم في بعض السيارات الحديثة.</summary><div class="qa-a"><b>الإجابة:</b> لأن الليثيوم أخف فلز معروف، فتعطي كمية كبيرة من الطاقة بالنسبة لوزنها وحجمها، وجهده الاختزالي الأصغر (−3.04 فولت) يجعل جهد الخلية 3 فولت.</div></details>
+<details class="qa"><summary>٣. يُقاس تركيز حمض البطارية لمعرفة حالة شحنها.</summary><div class="qa-a"><b>الإجابة:</b> لأن تفاعل التفريغ يستهلك أيونات الهيدروجين والكبريتات وينتج ماءً، فتقل كثافة الحمض؛ فكثافة 1.28 g/cm³ تعني بطارية مشحونة تمامًا، وأقل من 1.2 تعني حاجة لإعادة الشحن.</div></details>
+<h3 class="sub-h">اختر الإجابة الصحيحة</h3>
+<details class="qa"><summary>١. أي مما يلي خلية أولية؟ (مركم الرصاص / خلية الزئبق / بطارية أيون الليثيوم)</summary><div class="qa-a"><b>الإجابة:</b> خلية الزئبق</div></details>
+<details class="qa"><summary>٢. في خلية الزئبق، القطب الموجب هو: (الخارصين / أكسيد الزئبق / البلاتين)</summary><div class="qa-a"><b>الإجابة:</b> أكسيد الزئبق HgO</div></details>
+<h3 class="sub-h">مسائل</h3>
+<details class="qa"><summary>١. بطارية مكوّنة من 6 خلايا مركم رصاص موصلة على التوالي، جهد الخلية 2.05 فولت. احسب الجهد الكلي.</summary><div class="qa-a"><b>الإجابة:</b> 6 × 2.05 = 12.3 فولت</div></details>
+<details class="qa"><summary>٢. بطارية مركم رصاص كثافة حمضها 1.15 g/cm³. ما حالتها؟ وما الإجراء اللازم؟</summary><div class="qa-a"><b>الإجابة:</b> الكثافة أقل من 1.2 g/cm³، إذن البطارية فقدت شحنتها وتحتاج إعادة شحن بمصدر تيار مستمر بجهد أكبر قليلًا من جهدها.</div></details>
+</section>
+</main>
+<footer>منهج الكيمياء للصف الثالث الثانوي</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+</body>
+</html>
