@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتب النور للمحاماة والاستشارات القانونية — صفحة تجريبية</title>
+<meta name="description" content="صفحة تجريبية (ديمو) لموقع مكتب محاماة عربي. الاسم والمحتوى والأرقام وهمية لأغراض العرض فقط.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16222e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16222e;
+    --ink-2:#22374a;
+    --muted:#5f6d79;
+    --gold:#b4884a;
+    --gold-soft:#d9bd8f;
+    --sand:#f7f3ec;
+    --paper:#fffdf9;
+    --line:rgba(22,34,46,.12);
+    --shadow:0 18px 40px -24px rgba(22,34,46,.45);
+    --radius:18px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--sand);
+    color:var(--ink);
+    font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;
+    font-size:17px;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:"Amiri","Times New Roman",serif;font-weight:700;line-height:1.35;margin:0;text-wrap:balance}
+  p{margin:0}
+  .wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+
+  /* شريط التنبيه */
+  .demo-bar{
+    background:var(--ink);
+    color:#f2e7d4;
+    font-size:.82rem;
+    letter-spacing:.2px;
+    text-align:center;
+    padding:.5rem 1rem;
+  }
+  .demo-bar strong{color:var(--gold-soft);font-weight:500}
+
+  /* الهيدر */
+  .site-header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(247,243,236,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{display:flex;align-items:center;gap:1.25rem;min-height:78px}
+  .brand{display:flex;align-items:center;gap:.7rem;margin-inline-end:auto}
+  .brand-mark{
+    width:44px;height:44px;flex:none;
+    display:grid;place-items:center;
+    border-radius:50%;
+    border:1px solid rgba(180,136,74,.55);
+    color:var(--gold);
+    background:rgba(180,136,74,.08);
+  }
+  .brand-mark svg{width:26px;height:26px}
+  .brand-name{font-family:"Amiri",serif;font-size:1.32rem;font-weight:700;display:block;line-height:1.2}
+  .brand-sub{display:block;font-size:.74rem;color:var(--muted);letter-spacing:.4px}
+  .nav{display:flex;gap:1.6rem;font-size:.95rem;color:var(--ink-2)}
+  .nav a{position:relative;padding:.25rem 0}
+  .nav a::after{
+    content:"";position:absolute;inset-inline:0;bottom:-2px;height:1px;
+    background:var(--gold);transform:scaleX(0);transform-origin:right;
+    transition:transform .25s ease;
+  }
+  .nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;white-space:nowrap;
+    padding:.7rem 1.5rem;border-radius:999px;border:1px solid transparent;
+    font-family:"Tajawal",sans-serif;font-size:.95rem;font-weight:500;
+    cursor:pointer;transition:transform .18s ease,background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-gold{background:var(--gold);color:#fff;box-shadow:0 12px 24px -16px rgba(180,136,74,.9)}
+  .btn-gold:hover{background:#a37a3f}
+  .btn-ghost{border-color:rgba(22,34,46,.22);color:var(--ink)}
+  .btn-ghost:hover{background:rgba(22,34,46,.05)}
+  .btn-wa{background:#1f7a4d;color:#fff}
+  .btn-wa:hover{background:#1a6a42}
+  .nav-toggle{
+    display:none;background:none;border:1px solid var(--line);border-radius:12px;
+    width:42px;height:42px;color:var(--ink);cursor:pointer;
+  }
+  .nav-toggle svg{width:20px;height:20px}
+
+  /* الغلاف */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 420px at 88% -10%,rgba(180,136,74,.16),transparent 60%),
+      radial-gradient(700px 380px at 6% 110%,rgba(22,34,46,.08),transparent 65%),
+      var(--sand);
+    padding:clamp(3rem,6vw,5.5rem) 0 clamp(3rem,6vw,5rem);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-size:.8rem;letter-spacing:2px;color:var(--gold);
+    margin-bottom:1rem;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+  .hero h1{font-size:clamp(2rem,4.6vw,3.3rem);margin-bottom:1rem}
+  .hero .lead{font-size:clamp(1.05rem,2vw,1.28rem);color:var(--ink-2);max-width:34ch;font-weight:400}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.9rem}
+  .hero-points{
+    list-style:none;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;
+    margin:2rem 0 0;padding:0;font-size:.9rem;color:var(--muted);
+  }
+  .hero-points li{display:flex;align-items:center;gap:.45rem}
+  .hero-points li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .hero-art{
+    justify-self:center;width:min(360px,100%);
+    color:var(--gold);
+  }
+  .hero-art svg{width:100%;height:auto;display:block}
+
+  /* أقسام عامة */
+  section{padding:clamp(2.8rem,5vw,4.5rem) 0}
+  section[id]{scroll-margin-top:96px}
+  .sec-head{max-width:56ch;margin-bottom:2.2rem}
+  .sec-head h2{font-size:clamp(1.6rem,3.2vw,2.2rem);margin-bottom:.6rem}
+  .sec-head p{color:var(--muted);font-size:1rem}
+  .rule{width:54px;height:2px;background:var(--gold);margin-bottom:1rem}
+
+  /* عن المكتب */
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(1.5rem,4vw,3rem);align-items:start}
+  .about-text p{color:var(--ink-2);font-size:1.03rem;margin-bottom:1rem}
+  .about-cards{display:grid;gap:.85rem}
+  .mini{
+    display:flex;gap:.85rem;align-items:flex-start;
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:1rem 1.1rem;box-shadow:var(--shadow);
+  }
+  .mini svg{width:24px;height:24px;flex:none;color:var(--gold);margin-top:.25rem}
+  .mini strong{display:block;font-size:.98rem;font-weight:500}
+  .mini span{font-size:.88rem;color:var(--muted)}
+
+  /* مجالات العمل */
+  .work{background:var(--paper);border-block:1px solid var(--line)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem 1.35rem;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(180,136,74,.45)}
+  .card .ico{
+    width:50px;height:50px;border-radius:14px;display:grid;place-items:center;
+    background:rgba(180,136,74,.12);color:var(--gold);margin-bottom:1rem;
+  }
+  .card .ico svg{width:26px;height:26px}
+  .card h3{font-size:1.18rem;margin-bottom:.4rem}
+  .card p{font-size:.92rem;color:var(--muted);line-height:1.7}
+
+  /* الأرقام */
+  .stats{background:var(--ink);color:#f4efe6;position:relative;overflow:hidden}
+  .stats::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(600px 240px at 85% 0%,rgba(180,136,74,.22),transparent 70%);
+  }
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;position:relative;z-index:1}
+  .stat{text-align:center;padding:1rem .5rem}
+  .stat b{
+    display:block;font-family:"Amiri",serif;font-size:clamp(1.9rem,4vw,2.6rem);
+    color:var(--gold-soft);line-height:1.2;
+  }
+  .stat span{font-size:.9rem;color:rgba(244,239,230,.78)}
+  .stats-note{
+    text-align:center;margin-top:1.6rem;font-size:.78rem;
+    color:rgba(244,239,230,.55);position:relative;z-index:1;
+  }
+
+  /* الآراء */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .quote{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:2.4rem 1.35rem 1.5rem;position:relative;box-shadow:var(--shadow);
+  }
+  .quote .mark{
+    position:absolute;top:.55rem;inset-inline-end:1.35rem;
+    font-family:"Amiri",serif;font-size:3.4rem;color:rgba(180,136,74,.3);line-height:1;
+  }
+  .quote p{font-size:.95rem;color:var(--ink-2);margin:0 0 1rem}
+  .quote footer{display:flex;align-items:center;justify-content:space-between;gap:.6rem;border-top:1px solid var(--line);padding-top:.85rem}
+  .who{font-size:.86rem;color:var(--muted)}
+  .who b{display:block;color:var(--ink);font-weight:500;font-size:.95rem}
+  .chip{
+    font-size:.7rem;letter-spacing:.3px;color:var(--gold);
+    border:1px solid rgba(180,136,74,.45);border-radius:999px;padding:.15rem .6rem;white-space:nowrap;
+  }
+
+  /* التواصل */
+  .contact{background:var(--paper);border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,2.6rem);align-items:start}
+  .panel{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(1.4rem,3vw,2rem);box-shadow:var(--shadow);
+  }
+  .panel h3{font-size:1.25rem;margin-bottom:1rem}
+  .field{margin-bottom:.9rem}
+  .field label{display:block;font-size:.86rem;color:var(--muted);margin-bottom:.35rem}
+  .field input,.field select,.field textarea{
+    width:100%;font-family:"Tajawal",sans-serif;font-size:.95rem;color:var(--ink);
+    background:var(--sand);border:1px solid var(--line);border-radius:12px;
+    padding:.7rem .9rem;transition:border-color .18s ease,box-shadow .18s ease;
+  }
+  .field textarea{min-height:110px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:rgba(180,136,74,.7);box-shadow:0 0 0 3px rgba(180,136,74,.15);
+  }
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+  .form-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.4rem}
+  .form-note{font-size:.82rem;color:var(--muted)}
+  .form-msg{
+    display:none;margin-top:.9rem;font-size:.9rem;color:#1f7a4d;
+    background:rgba(31,122,77,.08);border:1px solid rgba(31,122,77,.25);
+    border-radius:12px;padding:.7rem .9rem;
+  }
+  .form-msg.show{display:block}
+  .info-list{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem}
+  .info-list li{display:flex;gap:.9rem;align-items:flex-start}
+  .info-list svg{width:22px;height:22px;flex:none;color:var(--gold);margin-top:.3rem}
+  .info-list b{display:block;font-size:.92rem;font-weight:500;margin-bottom:.1rem}
+  .info-list span{font-size:.9rem;color:var(--muted);line-height:1.7}
+  .wa-box{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+  .wa-box p{font-size:.86rem;color:var(--muted);margin-bottom:.8rem}
+
+  /* الفوتر */
+  footer.site-footer{background:var(--ink);color:rgba(244,239,230,.72);padding:2rem 0;font-size:.85rem}
+  .footer-inner{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;align-items:center;justify-content:space-between}
+  .footer-inner .name{font-family:"Amiri",serif;font-size:1.05rem;color:#f4efe6}
+
+  /* توست */
+  .toast{
+    position:fixed;inset-inline:1rem;bottom:1.2rem;margin-inline:auto;max-width:420px;
+    background:var(--ink);color:#f4efe6;border:1px solid rgba(180,136,74,.5);
+    border-radius:14px;padding:.85rem 1.1rem;font-size:.88rem;text-align:center;
+    box-shadow:0 20px 40px -20px rgba(0,0,0,.6);
+    opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:60;
+  }
+  .toast.show{opacity:1;transform:translateY(0)}
+
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;text-align:center}
+    .hero .lead{margin-inline:auto}
+    .eyebrow{justify-content:center}
+    .eyebrow::after{content:"";width:26px;height:1px;background:var(--gold)}
+    .hero-actions,.hero-points{justify-content:center}
+    .hero-art{order:-1;width:min(230px,60%)}
+    .about-grid,.contact-grid{grid-template-columns:1fr}
+    .cards,.quotes{grid-template-columns:repeat(2,1fr)}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:720px){
+    .nav{
+      display:none;position:absolute;top:100%;inset-inline:0;
+      background:var(--paper);border-bottom:1px solid var(--line);
+      flex-direction:column;gap:0;padding:.5rem 1.25rem 1rem;
+      box-shadow:0 20px 30px -25px rgba(22,34,46,.6);
+    }
+    .nav.open{display:flex}
+    .nav a{padding:.7rem 0;border-bottom:1px solid var(--line)}
+    .nav a:last-child{border-bottom:0}
+    .nav-toggle{display:grid;place-items:center}
+    .header-cta{padding:.6rem 1rem;font-size:.88rem}
+    .brand-sub{display:none}
+  }
+  @media (max-width:560px){
+    .cards,.quotes{grid-template-columns:1fr}
+    .field-row{grid-template-columns:1fr}
+    .hero{padding-top:2.2rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">صفحة تجريبية للعرض فقط — <strong>الاسم والمحتوى والأرقام وبيانات التواصل كلها وهمية</strong></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="مكتب النور — الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v18"/><path d="M5 7h14"/><path d="M8.5 21h7"/>
+          <path d="M5 7l-2.5 5.5h5z"/><path d="M19 7l-2.5 5.5h5z"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">مكتب النور</span>
+        <span class="brand-sub">للمحاماة والاستشارات القانونية</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a href="#about">عن المكتب</a>
+      <a href="#work">مجالات العمل</a>
+      <a href="#numbers">أرقامنا</a>
+      <a href="#voices">آراء الموكلين</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+
+    <a class="btn btn-gold header-cta" href="#contact">احجز استشارة</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="فتح القائمة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- الغلاف -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">محاماة • استشارات • تحكيم</p>
+        <h1>مكتب النور للمحاماة والاستشارات القانونية</h1>
+        <p class="lead">حقوقك في أيدٍ أمينة، من أول استشارة لآخر جلسة.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#contact">احجز استشارة</a>
+          <a class="btn btn-ghost" href="#about">تعرّف على المكتب</a>
+        </div>
+        <ul class="hero-points">
+          <li>سرية تامة في كل ملف</li>
+          <li>متابعة حتى نهاية النزاع</li>
+          <li>أتعاب واضحة من البداية</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 240 260" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M120 20v182" stroke-opacity=".9"/>
+          <circle cx="120" cy="20" r="6" stroke-opacity=".9"/>
+          <path d="M46 52h148" stroke-opacity=".9"/>
+          <path d="M46 52v14M194 52v14" stroke-opacity=".55"/>
+          <path d="M22 66h48a24 24 0 0 1-48 0z" stroke-opacity=".85"/>
+          <path d="M170 66h48a24 24 0 0 1-48 0z" stroke-opacity=".85"/>
+          <path d="M94 202h52" stroke-width="3"/>
+          <path d="M104 202l-6 22h44l-6-22" stroke-opacity=".85"/>
+          <path d="M120 66v136" stroke-opacity=".35" stroke-dasharray="3 7"/>
+          <circle cx="120" cy="130" r="86" stroke-opacity=".18"/>
+          <circle cx="120" cy="130" r="104" stroke-opacity=".1"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- عن المكتب -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="rule"></div>
+          <h2>عن المكتب</h2>
+          <p>مكتب النور مكتب محاماة يعمل على قضايا الأفراد والشركات، ويقدّم استشارات قانونية مكتوبة وتمثيلًا أمام المحاكم في مختلف درجات التقاضي.</p>
+          <p>نعمل بمنهج واضح: نستمع إليك، نراجع المستندات، ثم نوضّح موقفك القانوني بصراحة قبل أي خطوة. كل ما يُقال في المكتب يبقى في سرية تامة، ويتابع ملفك محامٍ مسؤول من أول يوم حتى آخر جلسة.</p>
+        </div>
+        <div class="about-cards">
+          <div class="mini">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <div><strong>سرية تامة</strong><span>لا يخرج أي تفصيل عن ملفك من المكتب.</span></div>
+          </div>
+          <div class="mini">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            <div><strong>متابعة مستمرة</strong><span>تعرف موقف قضيتك أولًا بأول، بلا مفاجآت.</span></div>
+          </div>
+          <div class="mini">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
+            <div><strong>وضوح في الأتعاب</strong><span>تقدير مكتوب للأتعاب قبل بدء العمل.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- مجالات العمل -->
+  <section id="work" class="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>مجالات العمل</h2>
+        <p>ستة مجالات نتخصص فيها، وكل مجال يتولاه محامٍ له خبرة فيه.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg></div>
+          <h3>قضايا مدنية</h3>
+          <p>دعاوى التعويض والعقود والالتزامات، ومطالبات الحقوق أمام المحاكم المدنية.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M12 9v4M12 16h.01"/></svg></div>
+          <h3>قضايا جنائية</h3>
+          <p>الدفاع في الجنح والجنايات، ومتابعة إجراءات التحقيق والاستئناف والطعن.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
+          <h3>أحوال شخصية</h3>
+          <p>الطلاق والنفقة والحضانة والميراث، بمعالجة هادئة تحفظ حقوق الأسرة.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l6-3v18"/><path d="M10 10h8a2 2 0 0 1 2 2v9"/><path d="M7 8h.01M7 12h.01M7 16h.01M14 14h.01M14 18h.01"/></svg></div>
+          <h3>قضايا الشركات</h3>
+          <p>تأسيس الشركات، وصياغة العقود التجارية، والنزاعات بين الشركاء.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6"/><path d="M6 11v9h12v-9"/><path d="M15 15.5a2 2 0 1 0-3-2.8 2 2 0 1 0-3 2.8l3 2.5z"/></svg></div>
+          <h3>عقارات</h3>
+          <p>مراجعة عقود البيع والإيجار، وقضايا الملكية والإخلاء والقسمة.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M6 7h12"/><path d="M6 7l-2.5 5h5z"/><path d="M18 7l-2.5 5h5z"/><path d="M9 20h6"/></svg></div>
+          <h3>تحكيم</h3>
+          <p>تمثيل الأطراف في التحكيم التجاري، وصياغة شروط التحكيم في العقود.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- الأرقام -->
+  <section id="numbers" class="stats">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat"><b>+١٥</b><span>سنة خبرة</span></div>
+        <div class="stat"><b>+٥٠٠</b><span>قضية ومنازعة</span></div>
+        <div class="stat"><b>٦</b><span>مجالات تخصص</span></div>
+        <div class="stat"><b>٩٨٪</b><span>التزام بمواعيد الجلسات</span></div>
+      </div>
+      <p class="stats-note">أرقام توضيحية للعرض فقط.</p>
+    </div>
+  </section>
+
+  <!-- آراء الموكلين -->
+  <section id="voices">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>آراء موكلين</h2>
+        <p>نماذج نصية للشكل فقط — غير حقيقية.</p>
+      </div>
+
+      <div class="quotes">
+        <article class="quote">
+          <span class="mark" aria-hidden="true">”</span>
+          <p>شرحوا لي موقفي القانوني من أول لقاء بصراحة، وكل خطوة كانت واضحة قبل ما تتنفذ.</p>
+          <footer><span class="who"><b>اسم تجريبي</b>قضية مدنية</span><span class="chip">رأي ديمو</span></footer>
+        </article>
+
+        <article class="quote">
+          <span class="mark" aria-hidden="true">”</span>
+          <p>كنت متوتر جدًا من الموضوع، لكن المتابعة المستمرة خلتني مطمّن على كل تفصيلة.</p>
+          <footer><span class="who"><b>اسم تجريبي</b>أحوال شخصية</span><span class="chip">رأي ديمو</span></footer>
+        </article>
+
+        <article class="quote">
+          <span class="mark" aria-hidden="true">”</span>
+          <p>راجعوا عقود الشركة كلها قبل التوقيع، وقدّروا الأتعاب كتابةً من غير أي مفاجآت.</p>
+          <footer><span class="who"><b>اسم تجريبي</b>قضايا شركات</span><span class="chip">رأي ديمو</span></footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- تواصل -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>تواصل معنا</h2>
+        <p>احكِ لنا باختصار عن الموضوع، ونحدّد معك موعد استشارة.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="panel">
+          <h3>اطلب استشارة</h3>
+          <form id="demoForm" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="name">الاسم بالكامل</label>
+                <input id="name" name="name" type="text" placeholder="اكتب اسمك" required>
+              </div>
+              <div class="field">
+                <label for="phone">رقم الموبايل</label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="type">نوع الاستشارة</label>
+              <select id="type" name="type">
+                <option>قضايا مدنية</option>
+                <option>قضايا جنائية</option>
+                <option>أحوال شخصية</option>
+                <option>قضايا شركات</option>
+                <option>عقارات</option>
+                <option>تحكيم</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="msg">الموضوع باختصار</label>
+              <textarea id="msg" name="msg" placeholder="اكتب سطرين عن الموضوع..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-gold" type="submit">إرسال الطلب</button>
+              <span class="form-note">الرد خلال يوم عمل — في النسخة الحقيقية.</span>
+            </div>
+            <p class="form-msg" id="formMsg" role="status">دي صفحة تجريبية: الفورم مش موصّل بأي جهة، ومفيش أي بيانات اتبعتت.</p>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>بيانات المكتب</h3>
+          <ul class="info-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <div><b>العنوان</b><span>١٢ شارع الجمهورية، وسط البلد، القاهرة<br><span style="font-size:.8rem">(عنوان تجريبي)</span></span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+              <div><b>مواعيد العمل</b><span>السبت – الخميس: ٩ صباحًا – ٦ مساءً<br>الجمعة: مغلق</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              <div><b>البريد</b><span>info@example.com <span style="font-size:.8rem">(تجريبي)</span></span></div>
+            </li>
+          </ul>
+
+          <div class="wa-box">
+            <p>لو مستعجل، كلّمنا على واتساب على <span style="white-space:nowrap">‎+20 100 000 0000</span> (رقم تجريبي).</p>
+            <button class="btn btn-wa" id="waBtn" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7.9-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.1-.3 0-.4l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.4a.9.9 0 0 0-.6.3 2.6 2.6 0 0 0-.8 1.9 4.6 4.6 0 0 0 1 2.4 10 10 0 0 0 3.9 3.4c1.4.6 2 .7 2.6.6a2.3 2.3 0 0 0 1.5-1.1 1.9 1.9 0 0 0 .1-1.1c0-.1-.2-.2-.4-.3z"/></svg>
+              تواصل واتساب
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="name">مكتب النور للمحاماة والاستشارات القانونية</span>
+    <span>صفحة تجريبية (ديمو) — الاسم والمحتوى والأرقام وهمية.</span>
+    <span>© ٢٠٢٦</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  (function () {
+    var nav = document.getElementById('nav');
+    var toggle = document.getElementById('navToggle');
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    var toast = document.getElementById('toast');
+    var timer;
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('show'); }, 3600);
+    }
+
+    document.getElementById('waBtn').addEventListener('click', function () {
+      showToast('زر تجريبي: الرقم وهمي، ومفيش محادثة واتساب هتتفتح.');
+    });
+
+    document.getElementById('demoForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('formMsg').classList.add('show');
+      showToast('دي صفحة تجريبية — مفيش بيانات اتبعتت.');
+    });
+  })();
+</script>
+</body>
+</html>
