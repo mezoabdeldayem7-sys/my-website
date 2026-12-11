@@ -9987,8 +9987,10 @@ function onUp(e){
   mouse.x=((e.clientX-r.left)/r.width)*2-1;
   mouse.y=-((e.clientY-r.top)/r.height)*2+1;
   raycaster.setFromCamera(mouse,camera);
-  /* العظام الأولوية طول ما طبقة الهيكل ظاهرة، حتى لو الجلد والعضلات مغطياها */
-  var bones=layerOn("skeleton")?visibleBoneList():[];
+  /* العظام الأولوية بس وهي مدفونة تحت الجلد أو العضلات؛ لو الطبقات الخارجية اتقفلت
+     بيرجع الاختيار طبيعي فالأعضاء والعضلات تتختار بالضغط */
+  var outerOn=(layerOn("skin")&&layerOp("skin")>0.02)||(layerOn("muscle")&&layerOp("muscle")>0.02);
+  var bones=(layerOn("skeleton")&&outerOn)?visibleBoneList():[];
   var hits=bones.length?raycaster.intersectObjects(bones,false):[];
   if(!hits.length) hits=raycaster.intersectObjects(visibleMeshList(),false);
   if(hits.length){ selectKey(hits[0].object.userData.key,false); }
