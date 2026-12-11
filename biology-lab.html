@@ -1140,6 +1140,7 @@ body.light-mode .bone-bar button{background:#fff;border-color:#cbd5e2;color:#334
           </div>
           <div class="bone-bar" id="boneBar">اضغط على عظمة في المجسم</div>
           <div class="btn-row" style="margin-top:10px">
+            <button class="btn" type="button" id="boneMode">وضع العظام</button>
             <button class="btn" type="button" id="boneIsolate" disabled>اعرض العظمة لوحدها</button>
             <button class="btn" type="button" id="boneHide" disabled>اخفي العظمة دي</button>
             <button class="btn" type="button" id="boneRestore" disabled>رجّع كل العظام</button>
@@ -9703,7 +9704,8 @@ var BONE_AR={
 var BONE_KEYS=["skull","mandible","hyoid","c1","c2","c3","c4","c5","c6","c7","t1","t2","t3","t4","t5","t6","t7","t8","t9","t10","t11","t12","l1","l2","l3","l4","l5","sacrum","sternum","rib1_l","rib2_l","rib3_l","rib4_l","rib5_l","rib6_l","rib7_l","rib8_l","rib9_l","rib10_l","rib11_l","rib12_l","rib1_r","rib2_r","rib3_r","rib4_r","rib5_r","rib6_r","rib7_r","rib8_r","rib9_r","rib10_r","rib11_r","rib12_r","clavicle_l","scapula_l","humerus_l","radius_l","ulna_l","hip_l","femur_l","patella_l","tibia_l","fibula_l","hand_l","foot_l","clavicle_r","scapula_r","humerus_r","radius_r","ulna_r","hip_r","femur_r","patella_r","tibia_r","fibula_r","hand_r","foot_r"];
 BONE_KEYS.forEach(function(k){ if(!CAT[k]) CAT[k]={key:k,label:BONE_AR[k][0],system:"skeleton",color:"#ded2b6"}; if(!AR[k]) AR[k]=BONE_AR[k]; });
 var boneHidden={}, boneIsolateKey=null;
-var boneIsoBtn=document.getElementById("boneIsolate"), boneHideBtn=document.getElementById("boneHide"), boneResBtn=document.getElementById("boneRestore");
+var boneIsoBtn=document.getElementById("boneIsolate"), boneHideBtn=document.getElementById("boneHide"), boneResBtn=document.getElementById("boneRestore"), boneModeBtn=document.getElementById("boneMode");
+var boneModeSaved=null;
 function isBoneKey(k){ return !!(k&&CAT[k]&&CAT[k].system==="skeleton"); }
 function updateBoneUI(k){
   var isBone=isBoneKey(k);
@@ -9725,7 +9727,30 @@ function focusBone(k){
   camera.position.set(c.x,c.y,c.z+d);
   controls.update();
 }
+function setLayerChecked(k,on){
+  var e=document.getElementById("ly-"+k);
+  if(e&&e.checked!==on){ e.checked=on; e.dispatchEvent(new Event("change",{bubbles:true})); }
+}
+function toggleBoneMode(){
+  if(!boneModeSaved){
+    boneModeSaved={};
+    LAYERS.forEach(function(k){ boneModeSaved[k]={on:layerOn(k),op:layerOp(k)}; });
+    ["skin","muscle","organ","vessels","nerves"].forEach(function(k){ setLayerChecked(k,false); });
+    setLayerChecked("skeleton",true);
+    if(boneModeBtn){ boneModeBtn.classList.add("on"); boneModeBtn.textContent="رجّع الطبقات"; }
+  } else {
+    LAYERS.forEach(function(k){
+      setLayerChecked(k,!!boneModeSaved[k].on);
+      var r=document.getElementById("op-"+k);
+      if(r) r.value=Math.round(boneModeSaved[k].op*100);
+    });
+    boneModeSaved=null;
+    if(boneModeBtn){ boneModeBtn.classList.remove("on"); boneModeBtn.textContent="وضع العظام"; }
+  }
+  applyLayers();
+}
 function wireBoneButtons(){
+  if(boneModeBtn) boneModeBtn.addEventListener("click",toggleBoneMode);
   if(boneIsoBtn) boneIsoBtn.addEventListener("click",function(){
     if(!isBoneKey(selected)) return;
     boneIsolateKey=(boneIsolateKey===selected)?null:selected;
@@ -9873,7 +9898,15 @@ function onLoad(gltf){
 
 function setTag(){
   var n=0; LAYERS.forEach(function(k){ if(layerOn(k)) n++; });
-  if(tagEl) tagEl.textContent=siteT(selected&&AR[selected]?AR[selected][0]:"مجسم ثلاثي الأبعاد")+" · "+n+siteT(" طبقات ظاهرة");
+  var nTxt = n===0 ? "مفيش طبقات ظاهرة"
+           : n===1 ? "طبقة واحدة ظاهرة"
+           : n===2 ? "طبقتان ظاهرتان"
+           : n===3 ? "ثلاث طبقات ظاهرة"
+           : n===4 ? "أربع طبقات ظاهرة"
+           : n===5 ? "خمس طبقات ظاهرة"
+           : n===6 ? "ست طبقات ظاهرة"
+           : n+" طبقات ظاهرة";
+  if(tagEl) tagEl.textContent=siteT(selected&&AR[selected]?AR[selected][0]:"مجسم ثلاثي الأبعاد")+" · "+nTxt;
   var el=document.getElementById("bodyVisible"); if(el) el.textContent=String(n);
 }
 
@@ -9940,6 +9973,9 @@ function applyLayers(){
 function visibleMeshList(){
   return pickables.filter(function(m){ return m.visible&&(!m.parent||m.parent.visible); });
 }
+function visibleBoneList(){
+  return visibleMeshList().filter(function(m){ var c=CAT[m.userData.key]; return c&&c.system==="skeleton"; });
+}
 
 var downPos=null;
 function onDown(e){ downPos={x:e.clientX,y:e.clientY}; }
@@ -9951,7 +9987,10 @@ function onUp(e){
   mouse.x=((e.clientX-r.left)/r.width)*2-1;
   mouse.y=-((e.clientY-r.top)/r.height)*2+1;
   raycaster.setFromCamera(mouse,camera);
-  var hits=raycaster.intersectObjects(visibleMeshList(),false);
+  /* العظام الأولوية طول ما طبقة الهيكل ظاهرة، حتى لو الجلد والعضلات مغطياها */
+  var bones=layerOn("skeleton")?visibleBoneList():[];
+  var hits=bones.length?raycaster.intersectObjects(bones,false):[];
+  if(!hits.length) hits=raycaster.intersectObjects(visibleMeshList(),false);
   if(hits.length){ selectKey(hits[0].object.userData.key,false); }
 }
 
