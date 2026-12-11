@@ -87,13 +87,56 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 .fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
 .fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
 .fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
-.fig-slot{border:1px dashed var(--border);border-radius:14px;background:var(--surface);padding:26px 16px;text-align:center;color:var(--muted);font-size:14px;margin:12px 0 0}
-.fig-slot b{display:block;color:var(--gold);font-size:15px;margin-bottom:6px}
-.status-line{display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--border);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13px;margin-top:12px}
-.btn-start{display:inline-block;margin-top:16px;background:var(--gold);color:#17130a;font-weight:800;font-size:15px;padding:12px 22px;border-radius:12px;border:1px solid var(--gold)}
-.btn-start:hover{background:var(--gold-2)}
+.book-fig{margin:18px 0 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:10px}
+.fig-pair .pair{display:flex;gap:10px;align-items:flex-start}.fig-pair .pair-item{flex:1;min-width:0;display:flex;flex-direction:column}.fig-pair .pair-item img{width:100%;max-width:none;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0}.fig-pair .pair-item .fig-credit{font-size:10px;line-height:1.5;margin-top:5px;text-align:center}.fig-stack .st-item{display:flex;flex-direction:column;margin:0 0 12px}.fig-stack .st-item:last-of-type{margin-bottom:0}.fig-stack .st-item img{width:100%;max-width:none;height:auto;margin:0}.fig-stack .st-label{font-size:12.5px;margin-top:6px;text-align:center;color:var(--text)}.fig-stack .st-item .fig-credit{font-size:10px;line-height:1.5;margin-top:2px;text-align:center}.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+.book-table caption{caption-side:top;text-align:start;font-size:13.5px;color:var(--muted);padding:0 0 8px}
+.book-table ul{padding-inline-start:18px;margin:0}
+.book-table li{margin:0 0 4px}
+@media(max-width:560px){
+  /* جدول المقارنة يتحول إلى بلوكات مرصوصة على الموبايل */
+  .book-table.compare{display:block;border:0;margin:12px 0}
+  .book-table.compare caption{display:block;font-size:13px;line-height:1.7;padding:0 2px 10px}
+  .book-table.compare thead{display:none}
+  .book-table.compare tbody{display:block}
+  .book-table.compare tr{display:block;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px 14px;margin-bottom:12px}
+  .book-table.compare td{display:block;border:0;padding:0;font-size:15px;line-height:1.75}
+  .book-table.compare td.row-label{color:var(--gold);font-weight:800;font-size:16px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
+  .book-table.compare td[data-col]:not(.row-label){margin-top:10px}
+  .book-table.compare td[data-col]:not(.row-label)::before{content:attr(data-col);display:block;color:var(--gold);font-weight:700;font-size:12.5px;margin-bottom:4px}
+  .book-table.compare ul{padding-inline-start:18px}
+  /* بقية الجداول تلف لو احتاجت */
+  .book-table:not(.compare){display:block;overflow-x:auto;font-size:13.5px}
+}
+
+.gap{border:1px dashed rgba(231,189,69,.55);background:rgba(231,189,69,.05);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px;color:var(--text)}
+.gap b{color:var(--gold)}
+.sub-h{margin:16px 0 8px;font-size:16.5px;color:var(--gold-2)}
+.qbox{border:1px solid var(--border);border-radius:14px;background:rgba(231,189,69,.06);padding:12px 14px;margin:12px 0}
+.qbox>b{display:block;color:var(--gold);margin-bottom:6px}
+.qbox ul{margin:6px 0 0}
+.book-table th,.book-table td{vertical-align:top}
+.graph-fig{max-width:420px;margin:18px auto}
+.graph-fig svg{max-width:420px}
+.graph-legend{list-style:none;padding:0;margin:10px 0 0;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center}
+.graph-legend li{display:flex;align-items:center;gap:6px}
+.graph-legend .lg{width:12px;height:12px;border-radius:3px;display:inline-block}
 </style>
-<link rel="stylesheet" href="print-watermark.css">
+<style>
+.sm-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.sm-table th,.sm-table td{border:1px solid var(--border);padding:9px 11px;text-align:right;vertical-align:top}
+.sm-table thead th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:800;font-size:14px}
+.sm-table tbody th{background:rgba(255,255,255,.03);color:var(--gold-2);font-weight:700;white-space:nowrap}
+.sm-table tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.sm-cap{display:block;font-size:13px;color:var(--muted);margin:14px 0 -6px}
+</style>
 </head>
 <body>
 <header>
@@ -104,32 +147,61 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
   <section class="lesson-hero">
     <a class="back-link" href="biology-v2-ch5.html">→ رجوع لدروس الفصل الخامس</a>
     <span class="eyebrow">الفصل الخامس: الحمض النووي DNA والمعلومات الوراثية · الدرس الأول</span>
-    <h1>جهود العلماء لمعرفة المادة الوراثية</h1>
-    <p class="meta-line">الفصل الخامس · الدرس الأول من 3</p>
-    <span class="status-line">قيد الإعداد · المحتوى والأشكال هيتضافوا من صور الكتاب</span>
+    <h1>جهود العلماء لمعرفة <span>المادة الوراثية</span></h1>
+    <p class="meta-line">من تجربة جريفيث إلى هيرشي وتشيس</p>
+    <p class="intro">كيف عرف العلماء أن المادة الوراثية هي DNA وليست بروتينًا؟ ثلاث تجارب كلاسيكية، ثم تركيب وحدة بناء DNA.</p>
   </section>
-  <section class="section">
+
+  <section class="section lesson-ar" id="sharh" data-lesson-lang="ar">
     <section class="body-sec">
-      <h2>الشرح</h2>
-      <p class="note">الشرح هيتضاف من صور الكتاب زي باقي الدروس.</p>
-    </section>
-    <section class="body-sec">
-      <h2>الأشكال</h2>
-      <div class="fig-slot"><b>مكان الشكل الأول</b>الشكل هيتضاف من صور الكتاب</div>
-      <div class="fig-slot"><b>مكان الشكل الثاني</b>الشكل هيتضاف من صور الكتاب</div>
+      <h2>أولا: أين توجد المادة الوراثية؟</h2>
+<ul class=""><li><strong>المادة الوراثية:</strong> المادة التي تحمل المعلومات التي تحدد صفات الكائن الحي وتنتقل من الآباء إلى الأبناء.</li><li>توجد أساسًا في <strong>النواة</strong> على هيئة شبكة من الخيوط الدقيقة تسمى <strong>الكروماتين</strong>، ويتكثف الكروماتين عند انقسام الخلية في صورة أجسام واضحة تسمى <strong>الكروموسومات</strong>.</li><li>عدد الكروموسومات في الخلية الجسمية للإنسان <strong>٤٦ كروموسومًا</strong> (٢٣ زوجًا)، وفي الخلايا الجنسية <strong>٢٣ كروموسومًا</strong>.</li><li>توجد أيضًا كميات صغيرة من المادة الوراثية خارج النواة في <strong>الميتوكوندريا</strong> وفي <strong>البلاستيدات الخضراء</strong> في النبات.</li></ul>
     </section>
     <section class="body-sec">
-      <h2>جدول العلاقات</h2>
-      <p class="note">لو الدرس فيه جدول علاقات، هيتضاف هنا من صور الكتاب.</p>
+      <h2>ثانيًا: شروط المادة الوراثية</h2>
+<ul class=""><li>أن <strong>تحمل المعلومات الوراثية</strong> الخاصة بصفات الكائن الحي.</li><li>أن <strong>تتضاعف</strong> قبل انقسام الخلية حتى تحصل كل خلية جديدة على نسخة كاملة.</li><li>أن <strong>تنتقل من جيل إلى جيل</strong> من الخلية الأم إلى الخلية الناتجة ومن الآباء إلى الأبناء.</li><li>أن تكون <strong>ثابتة نسبيًا</strong> لتحافظ على النوع، مع إمكانية حدوث تغيّر مفاجئ فيها يسمى الطفرة، وهو مصدر التنوع.</li></ul>
     </section>
-    <section class="body-sec" id="exercises">
-      <h2>المناقشة والتدريبات</h2>
-      <p class="note">المناقشة والتدريبات هتتضاف من صور الكتاب.</p>
-      <a class="btn-start" href="#exercises">ابدأ الواجب ←</a>
+    <section class="body-sec">
+      <h2>ثالثًا: تجربة جريفيث (١٩٢٨) — اكتشاف عامل التحول</h2>
+<p class="note">كان جريفيث يدرس بكتيريا المكورات الرئوية، ولهذه البكتيريا سلالتان:</p><ul class=""><li><strong>سلالة S (ملساء):</strong> لها محفظة خارجية، وهي <strong>ممرضة</strong> تقتل الفأر.</li><li><strong>سلالة R (خشنة):</strong> بدون محفظة، وهي <strong>غير ممرضة</strong>.</li></ul><span class="sm-cap">خطوات التجربة ونتائجها</span><table class="sm-table"><thead><tr><th>الحقن</th><th>النتيجة</th><th>الاستنتاج</th></tr></thead><tbody><tr><th scope="row">١</th><td data-col="النتيجة">مكورات S حية</td><td data-col="الاستنتاج">مات الفأر</td><td data-col="الاستنتاج">السلالة S ممرضة</td></tr><tr><th scope="row">٢</th><td data-col="النتيجة">مكورات R حية</td><td data-col="الاستنتاج">عاش الفأر</td><td data-col="الاستنتاج">السلالة R غير ممرضة</td></tr><tr><th scope="row">٣</th><td data-col="النتيجة">مكورات S مقتولة بالحرارة</td><td data-col="الاستنتاج">عاش الفأر</td><td data-col="الاستنتاج">البكتيريا الميتة لا تقتل</td></tr><tr><th scope="row">٤</th><td data-col="النتيجة">مكورات R حية + مكورات S مقتولة بالحرارة</td><td data-col="الاستنتاج">مات الفأر ووُجدت في دمه مكورات S حية</td><td data-col="الاستنتاج">حدث <strong>تحول</strong>: صفة المرض انتقلت من الميتة إلى الحية</td></tr></tbody></table><figure class="fig"><svg viewBox="0 0 720 320" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#e7bd45"/></marker></defs><text x="560" y="22" font-size="14" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--gold)" font-weight="700">تجربة جريفيث (١٩٢٨)</text><rect x="430" y="50" width="205" height="100" rx="12" fill="rgba(255,255,255,.03)" stroke="var(--fig-edge)" stroke-width="1.2" opacity="1"/><text x="532" y="72" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">١ مكورات ملساء S حية</text><ellipse cx="482" cy="114" rx="22" ry="13" fill="rgba(170,178,192,.45)" stroke="#aab2c0" stroke-width="1.2"/><circle cx="500" cy="102" r="7" fill="rgba(170,178,192,.45)" stroke="#aab2c0" stroke-width="1"/><text x="580" y="108" font-size="18" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#c85a4f" font-weight="700">✝</text><text x="580" y="130" font-size="10.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">مات الفأر</text><rect x="200" y="50" width="205" height="100" rx="12" fill="rgba(255,255,255,.03)" stroke="var(--fig-edge)" stroke-width="1.2" opacity="1"/><text x="302" y="72" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">٢ مكورات خشنة R حية</text><ellipse cx="252" cy="114" rx="22" ry="13" fill="rgba(170,178,192,.45)" stroke="#aab2c0" stroke-width="1.2"/><circle cx="270" cy="102" r="7" fill="rgba(170,178,192,.45)" stroke="#aab2c0" stroke-width="1"/><text x="350" y="108" font-size="18" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#5b8f4e" font-weight="700">✔</text><text x="350" y="130" font-size="10.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">عاش الفأر</text><rect x="430" y="170" width="205" height="100" rx="12" fill="rgba(255,255,255,.03)" stroke="var(--fig-edge)" stroke-width="1.2" opacity="1"/><text x="532" y="192" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">٣ مكورات S مقتولة بالحرارة</text><ellipse cx="482" cy="234" rx="22" ry="13" fill="rgba(170,178,192,.45)" stroke="#aab2c0" stroke-width="1.2"/><circle cx="500" cy="222" r="7" fill="rgba(170,178,192,.45)" stroke="#aab2c0" stroke-width="1"/><text x="580" y="228" font-size="18" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#5b8f4e" font-weight="700">✔</text><text x="580" y="250" font-size="10.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">عاش الفأر</text><rect x="200" y="170" width="205" height="100" rx="12" fill="rgba(255,255,255,.03)" stroke="var(--fig-edge)" stroke-width="1.2" opacity="1"/><text x="302" y="192" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">٤ R حية + S مقتولة</text><ellipse cx="252" cy="234" rx="22" ry="13" fill="rgba(170,178,192,.45)" stroke="#aab2c0" stroke-width="1.2"/><circle cx="270" cy="222" r="7" fill="rgba(170,178,192,.45)" stroke="#aab2c0" stroke-width="1"/><text x="350" y="228" font-size="18" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#c85a4f" font-weight="700">✝</text><text x="350" y="250" font-size="10.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">مات الفأر ووُجدت S حية</text><text x="360" y="300" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">النتيجة: عامل في المكورات الميتة حوّل الخشنة إلى ملساء ممرضة = عامل التحول</text></svg><figcaption>تجربة جريفيث: المكورات الملساء الميتة بالحرارة نقلت صفة المرض إلى المكورات الخشنة الحية فتحولت إلى ملساء ممرضة.</figcaption></figure><h3 class="sub-h">الاستنتاج</h3><ul class=""><li>وجود <strong>عامل التحول</strong> في المكورات الملساء الميتة، انتقل إلى المكورات الخشنة الحية فحوّلها إلى ملساء ممرضة.</li><li>لكن جريفيث لم يعرف <strong>ما هي المادة</strong> التي قامت بدور عامل التحول: بروتين أم DNA.</li></ul>
     </section>
+    <section class="body-sec">
+      <h2>رابعًا: تجربة أفيري وماكليود وماكارتي (١٩٤٤) — تحديد هوية عامل التحول</h2>
+<p class="note">استخلص العلماء عامل التحول من المكورات الملساء، ثم عالجوه بإنزيمات مختلفة، كل إنزيم يكسر نوعًا واحدًا من المواد، وراقبوا هل بقي العامل قادرًا على إحداث التحول:</p><span class="sm-cap">أثر الإنزيمات على عامل التحول</span><table class="sm-table"><thead><tr><th>المعاملة</th><th>ما يحدث</th><th>النتيجة</th></tr></thead><tbody><tr><th scope="row">بلا معاملة</th><td data-col="ما يحدث">عامل التحول سليم</td><td data-col="النتيجة">حدث التحول</td></tr><tr><th scope="row">إنزيم محلل للبروتين (بروتييز)</th><td data-col="ما يحدث">يكسر البروتينات فقط</td><td data-col="النتيجة">حدث التحول ⇒ البروتين ليس هو العامل</td></tr><tr><th scope="row">إنزيم محلل لـ RNA (ريبونيوكلييز)</th><td data-col="ما يحدث">يكسر RNA فقط</td><td data-col="النتيجة">حدث التحول ⇒ RNA ليس هو العامل</td></tr><tr><th scope="row">إنزيم محلل لـ DNA (ديؤوكسي ريبونيوكلييز)</th><td data-col="ما يحدث">يكسر DNA فقط</td><td data-col="النتيجة"><strong>لم يحدث تحول</strong> ⇒ DNA هو عامل التحول</td></tr></tbody></table><h3 class="sub-h">الاستنتاج</h3><ul class=""><li><strong>DNA هو المادة الوراثية</strong>، لأنه المادة الوحيدة التي عندما تكسرت توقف التحول.</li></ul>
+    </section>
+    <section class="body-sec">
+      <h2>خامسًا: تجربة هيرشي وتشيس (١٩٥٢) — الدليل القاطع</h2>
+<p class="note">استخدما <strong>البكتريوفاج T2</strong>، وهو فيروس يصيب البكتيريا ويتكون من <strong>DNA داخل غلاف بروتيني</strong> فقط، فأيهما يدخل البكتيريا ويحمل المعلومة؟</p><ul class=""><li>وُسم DNA الفاج بـ<strong>الفوسفور المشع ³²P</strong>، لأن الفوسفور يدخل في تركيب DNA ولا يدخل في تركيب البروتين.</li><li>وُسم البروتين بـ<strong>الكبريت المشع ³⁵S</strong>، لأن الكبريت يدخل في تركيب البروتين ولا يدخل في تركيب DNA.</li><li>تُركت الفاجات تصيب البكتيريا، ثم فُصلت الأغلفة الفارغة بالطرد المركزي.</li></ul><figure class="fig"><svg viewBox="0 0 720 350" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#e7bd45"/></marker></defs><text x="560" y="22" font-size="14" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--gold)" font-weight="700">تجربة هيرشي وتشيس (١٩٥٢)</text><circle cx="560" cy="90" r="34" fill="rgba(91,143,201,.35)" stroke="#5b8fc9" stroke-width="2"/><path d="M560 56 l-14 -18 M560 56 l0 -22 M560 56 l14 -18" stroke="#5b8fc9" stroke-width="3" fill="none"/><text x="560" y="142" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">بكتريوفاج T2</text><text x="668" y="86" font-size="11" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#5b8fc9" font-weight="400">DNA بـ ³²P</text><text x="668" y="106" font-size="11" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#c1743f" font-weight="400">بروتين بـ ³⁵S</text><circle cx="430" cy="250" r="52" fill="rgba(91,143,78,.25)" stroke="#5b8f4e" stroke-width="2"/><text x="430" y="254" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">بكتيريا</text><path d="M516 150 L472 214" fill="none" stroke="#e7bd45" stroke-width="2" marker-end="url(#arw)" stroke-linecap="round"/><rect x="140" y="58" width="180" height="52" rx="10" fill="rgba(91,143,201,.18)" stroke="#5b8fc9" stroke-width="1.4" opacity="1"/><text x="230" y="80" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">داخل البكتيريا: ³²P</text><text x="230" y="98" font-size="11" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">(DNA)</text><rect x="140" y="150" width="180" height="52" rx="10" fill="rgba(193,116,63,.18)" stroke="#c1743f" stroke-width="1.4" opacity="1"/><text x="230" y="172" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">في السائل: ³⁵S</text><text x="230" y="190" font-size="11" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">(بروتين)</text><path d="M322 84 L376 228" fill="none" stroke="#5b8fc9" stroke-width="1.8" marker-end="url(#arw)" stroke-linecap="round"/><path d="M322 176 L376 240" fill="none" stroke="#c1743f" stroke-width="1.8" marker-end="url(#arw)" stroke-linecap="round"/><text x="430" y="330" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">بعد الطرد المركزي: الفوسفور داخل البكتيريا والكبريت في السائل</text></svg><figcaption>تجربة هيرشي وتشيس: وسم DNA الفاج بالفوسفور المشع والبروتين بالكبريت المشع، فظهر الفوسفور داخل البكتيريا، أي أن DNA هو الذي دخل وحمل المعلومة الوراثية.</figcaption></figure><span class="sm-cap">النتيجة</span><table class="sm-table"><thead><tr><th>العنصر</th><th>موقعه بعد الطرد المركزي</th><th>الدليل</th></tr></thead><tbody><tr><th scope="row">الفوسفور ³²P</th><td data-col="موقعه بعد الطرد المركزي">داخل البكتيريا (الراسب)</td><td data-col="الدليل">DNA هو الذي دخل البكتيريا</td></tr><tr><th scope="row">الكبريت ³⁵S</th><td data-col="موقعه بعد الطرد المركزي">في السائل (الغلاف البروتيني خارجًا)</td><td data-col="الدليل">البروتين لم يدخل ولم يحمل المعلومة</td></tr></tbody></table><div class="note"><strong>الاستنتاج:</strong> DNA هو المادة الوراثية، والغلاف البروتيني وظيفته حماية DNA وتوصيله إلى البكتيريا فقط.</div>
+    </section>
+    <section class="body-sec">
+      <h2>سادسًا: وحدة بناء DNA</h2>
+<ul class=""><li>يتكون DNA من وحدات متكررة تسمى <strong>النيوكليوتيدات</strong>، وكل نيوكليوتيد يتكون من ثلاثة أجزاء:</li><li><strong>١ مجموعة فوسفات</strong> · <strong>٢ سكر خمسي</strong> هو <strong>الديؤوكسي ريبوز</strong> · <strong>٣ قاعدة نيتروجينية</strong>.</li><li>القواعد النيتروجينية نوعان: <strong>بيورينات</strong> (أدينين A وجوانين G) وحلقتها مزدوجة، و<strong>بيريميدينات</strong> (سيتوزين C وثايمين T) وحلقتها مفردة.</li></ul><figure class="fig"><svg viewBox="0 0 720 256" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#e7bd45"/></marker></defs><text x="360" y="24" font-size="14" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--gold)" font-weight="700">وحدة بناء DNA: النيوكليوتيد</text><circle cx="300" cy="150" r="40" fill="rgba(231,189,69,.28)" stroke="#e7bd45" stroke-width="2"/><text x="300" y="155" font-size="12" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">سكر</text><rect x="360" y="120" width="110" height="60" rx="10" fill="rgba(91,143,201,.3)" stroke="#5b8fc9" stroke-width="1.6" opacity="1"/><text x="415" y="155" font-size="12" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">قاعدة</text><rect x="160" y="120" width="110" height="60" rx="10" fill="rgba(91,143,78,.28)" stroke="#5b8f4e" stroke-width="1.6" opacity="1"/><text x="215" y="155" font-size="12" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">فوسفات</text><line x1="340" y1="150" x2="360" y2="150" stroke="#aab2c0" stroke-width="2" stroke-linecap="round"/><line x1="260" y1="150" x2="270" y2="150" stroke="#aab2c0" stroke-width="2" stroke-linecap="round"/><text x="360" y="216" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">A · G · C · T</text><text x="360" y="240" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">بيورينات: أدينين وجوانين · بيريميدينات: سيتوزين وثايمين</text></svg><figcaption>النيوكليوتيد: مجموعة فوسفات وسكر ديؤوكسي ريبوز وقاعدة نيتروجينية، وهو وحدة بناء الحمض النووي DNA.</figcaption></figure>
+    </section>
+    <section class="body-sec">
+      <h2>ملاحظات مهمة على التجارب</h2>
+<ul class=""><li>تجربة جريفيث <strong>لم تحدد</strong> نوع المادة، وأفيري ومساعدوه هم الذين حددوها باستخدام الإنزيمات المتخصصة.</li><li>في تجربة هيرشي وتشيس لا بد أن يكون العنصر المشع <strong>خاصًا</strong> بمادة واحدة: الفوسفور في DNA فقط، والكبريت في البروتين فقط.</li><li>الفاج لا يدخل بكامله إلى البكتيريا: <strong>DNA فقط</strong> هو الذي يدخل، والغلاف البروتيني يبقى خارجًا.</li><li>التجارب الثلاثة معًا هي الدليل الذي جعل العلماء يستبعدون البروتين ويؤكدون أن <strong>DNA هو المادة الوراثية</strong> في كل الكائنات (عدا بعض الفيروسات التي مادتها الوراثية RNA).</li></ul>
+    </section>
+    <section class="body-sec">
+      <h2>أسئلة تعليل</h2>
+<ul class=""><li><strong>علل:</strong> لم يمت الفأر عند حقنه بمكورات S مقتولة بالحرارة. (لأن الحرارة قتلت البكتيريا فلم تعد قادرة على إفراز السموم وإحداث المرض).</li><li><strong>علل:</strong> استخدام الفوسفور المشع لوسم DNA في تجربة هيرشي وتشيس. (لأن الفوسفور عنصر يدخل في تركيب DNA ولا يدخل في تركيب البروتين، فيكون الوسم خاصًا بـ DNA).</li><li><strong>علل:</strong> يعد DNA هو المادة الوراثية رغم أن البروتين أكثر تنوعًا. (لأن التجارب أثبتت أن DNA هو الذي ينتقل ويحمل المعلومات ويقدر على التضاعف بدقة).</li><li><strong>علل:</strong> أهمية النيوكليوتيدات في تحديد صفات الكائن. (لأن ترتيب القواعد النيتروجينية داخل DNA هو الذي يمثل الشفرة الوراثية لهذه الصفات).</li></ul>
+    </section>
+    <section class="body-sec">
+      <h2>سابعًا: خلاصة في جدول</h2>
+<span class="sm-cap">من التحول إلى إثبات أن DNA هو المادة الوراثية</span><table class="sm-table"><thead><tr><th>العالم والسنة</th><th>ما فعله</th><th>الاستنتاج</th></tr></thead><tbody><tr><th scope="row">جريفيث ١٩٢٨</th><td data-col="ما فعله">حقن مكورات ملساء ميتة مع خشنة حية</td><td data-col="الاستنتاج">وجود عامل تحول مجهول</td></tr><tr><th scope="row">أفيري ومساعدوه ١٩٤٤</th><td data-col="ما فعله">عالجوا العامل بإنزيمات متخصصة</td><td data-col="الاستنتاج">العامل هو DNA</td></tr><tr><th scope="row">هيرشي وتشيس ١٩٥٢</th><td data-col="ما فعله">وسم DNA وبروتين الفاج بنظائر مشعة</td><td data-col="الاستنتاج">DNA يدخل البكتيريا ويحمل المعلومة</td></tr><tr><th scope="row">واطسون وكريك ١٩٥٣</th><td data-col="ما فعله">حللا صور الأشعة السينية لبلورات DNA</td><td data-col="الاستنتاج">نموذج الحلزون المزدوج</td></tr></tbody></table><h3 class="sub-h">أسئلة للمراجعة (أكمل)</h3><ul class=""><li>في تجربة جريفيث تحولت المكورات ...... إلى مكورات ...... بعد اختلاطها بالمكورات الملساء المقتولة بالحرارة.</li><li>الإنزيم الذي أبطل مفعول عامل التحول هو ...... .</li><li>في تجربة هيرشي وتشيس وُسم DNA بـ...... ووُسم البروتين بـ...... .</li><li>وحدة بناء DNA تسمى ...... وتتكون من ...... و...... و...... .</li></ul>
+    </section>
+
+    <div class="credits">
+      <h3>المصادر</h3>
+      <ul>
+        <li>شرح الدرس من منهج الأحياء للصف الثالث الثانوي (الفصل الخامس: الحمض النووي DNA والمعلومات الوراثية).</li>
+        <li>كل الأشكال في الدرس مرسومة خصيصًا له (SVG) بتصميم الموقع.</li>
+      </ul>
+    </div>
+
     <div class="lesson-nav">
-      <a href="biology-v2-ch5.html">→ كل دروس الفصل</a>
+      <a href="biology-v2-ch5.html">→ رجوع لدروس الفصل الخامس</a>
       <a href="biology-v2-ch5-l2.html">الدرس التالي ←</a>
+      <a href="#sharh">الشرح</a>
     </div>
   </section>
 </main>
