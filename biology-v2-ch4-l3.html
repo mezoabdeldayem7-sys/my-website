@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090c12">
-<title>آلية عمل الجهاز المناعي في الإنسان - الأحياء</title>
+<title>آلية عمل الجهاز المناعي - الأحياء</title>
 <style>
 :root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -87,14 +87,47 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 .fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
 .fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
 .fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
-.fig-slot{border:1px dashed var(--border);border-radius:14px;background:var(--surface);padding:26px 16px;text-align:center;color:var(--muted);font-size:14px;margin:12px 0 0}
-.fig-slot b{display:block;color:var(--gold);font-size:15px;margin-bottom:6px}
-.status-line{display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--border);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13px;margin-top:12px}
-.btn-start{display:inline-block;margin-top:16px;background:var(--gold);color:#17130a;font-weight:800;font-size:15px;padding:12px 22px;border-radius:12px;border:1px solid var(--gold)}
-.btn-start:hover{background:var(--gold-2)}
+.book-fig{margin:18px 0 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:10px}
+.fig-pair .pair{display:flex;gap:10px;align-items:flex-start}.fig-pair .pair-item{flex:1;min-width:0;display:flex;flex-direction:column}.fig-pair .pair-item img{width:100%;max-width:none;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0}.fig-pair .pair-item .fig-credit{font-size:10px;line-height:1.5;margin-top:5px;text-align:center}.fig-stack .st-item{display:flex;flex-direction:column;margin:0 0 12px}.fig-stack .st-item:last-of-type{margin-bottom:0}.fig-stack .st-item img{width:100%;max-width:none;height:auto;margin:0}.fig-stack .st-label{font-size:12.5px;margin-top:6px;text-align:center;color:var(--text)}.fig-stack .st-item .fig-credit{font-size:10px;line-height:1.5;margin-top:2px;text-align:center}.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+.book-table caption{caption-side:top;text-align:start;font-size:13.5px;color:var(--muted);padding:0 0 8px}
+.book-table ul{padding-inline-start:18px;margin:0}
+.book-table li{margin:0 0 4px}
+@media(max-width:560px){
+  /* جدول المقارنة يتحول إلى بلوكات مرصوصة على الموبايل */
+  .book-table.compare{display:block;border:0;margin:12px 0}
+  .book-table.compare caption{display:block;font-size:13px;line-height:1.7;padding:0 2px 10px}
+  .book-table.compare thead{display:none}
+  .book-table.compare tbody{display:block}
+  .book-table.compare tr{display:block;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px 14px;margin-bottom:12px}
+  .book-table.compare td{display:block;border:0;padding:0;font-size:15px;line-height:1.75}
+  .book-table.compare td.row-label{color:var(--gold);font-weight:800;font-size:16px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
+  .book-table.compare td[data-col]:not(.row-label){margin-top:10px}
+  .book-table.compare td[data-col]:not(.row-label)::before{content:attr(data-col);display:block;color:var(--gold);font-weight:700;font-size:12.5px;margin-bottom:4px}
+  .book-table.compare ul{padding-inline-start:18px}
+  /* بقية الجداول تلف لو احتاجت */
+  .book-table:not(.compare){display:block;overflow-x:auto;font-size:13.5px}
+}
+
+.gap{border:1px dashed rgba(231,189,69,.55);background:rgba(231,189,69,.05);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px;color:var(--text)}
+.gap b{color:var(--gold)}
+.sub-h{margin:16px 0 8px;font-size:16.5px;color:var(--gold-2)}
+.qbox{border:1px solid var(--border);border-radius:14px;background:rgba(231,189,69,.06);padding:12px 14px;margin:12px 0}
+.qbox>b{display:block;color:var(--gold);margin-bottom:6px}
+.qbox ul{margin:6px 0 0}
+.book-table th,.book-table td{vertical-align:top}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
+
 </head>
+
 <body>
 <header>
   <a class="brand" href="index.html"><span class="brand-mark">🧬</span> الأحياء</a>
@@ -104,35 +137,497 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
   <section class="lesson-hero">
     <a class="back-link" href="biology-v2-ch4.html">→ رجوع لدروس الفصل الرابع</a>
     <span class="eyebrow">الفصل الرابع: المناعة في الكائنات الحية · الدرس الثالث</span>
-    <h1>آلية عمل الجهاز المناعي في الإنسان</h1>
-    <p class="meta-line">الفصل الرابع · الدرس الثالث من 3</p>
-    <span class="status-line">قيد الإعداد · المحتوى والأشكال هيتضافوا من صور الكتاب</span>
+    <h1>آلية عمل <span>الجهاز المناعي</span></h1>
+    <p class="meta-line">خطوط الدفاع الثلاثة والمناعة الطبيعية والمكتسبة</p>
+    <p class="intro">الجهاز المناعي بيشتغل على ثلاث مراحل متتالية: خط دفاع أول يمنع الميكروب من الدخول، وخط دفاع ثاني يتعامل مع أي ميكروب قدر يتخطى الأول، وخط دفاع ثالث متخصص بيتعرف على الميكروب بعينه وبيحفظه في ذاكرته. الدرس ده بيمشي على الخطوط الثلاثة بالترتيب.</p>
   </section>
-  <section class="section">
+
+  <section class="section lesson-ar" id="sharh" data-lesson-lang="ar">
+
     <section class="body-sec">
-      <h2>الشرح</h2>
-      <p class="note">الشرح هيتضاف من صور الكتاب زي باقي الدروس.</p>
+      <h2>نظرة عامة: مناعتان وخطوط دفاع ثلاثة</h2>
+      <ul>
+        <li>الجهاز المناعي يعمل على مهاجمة الميكروبات من خلال نظامين أساسيين: <strong>المناعة الطبيعية</strong> و<strong>المناعة المكتسبة</strong>.</li>
+      </ul>
+      <table class="book-table compare">
+        <caption>المناعة الطبيعية والمناعة المكتسبة</caption>
+        <thead><tr><th>وجه المقارنة</th><th>المناعة الطبيعية</th><th>المناعة المكتسبة</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">الاسم الآخر</th><td data-col="طبيعية">موروثة (فطرية)</td><td data-col="مكتسبة">تكيفية (تخصصية)</td></tr>
+          <tr><th scope="row">التخصص</th><td data-col="طبيعية">غير نوعية (غير تخصصية)</td><td data-col="مكتسبة">نوعية (تخصصية)</td></tr>
+          <tr><th scope="row">السرعة والقوة</th><td data-col="طبيعية">ضعيفة - سريعة</td><td data-col="مكتسبة">قوية - بطيئة</td></tr>
+          <tr><th scope="row">خطوط الدفاع</th><td data-col="طبيعية">خط الدفاع الأول وخط الدفاع الثاني</td><td data-col="مكتسبة">خط الدفاع الثالث</td></tr>
+          <tr><th scope="row">أمثلتها</th><td data-col="طبيعية">الجلد، الأغشية المخاطية، الالتهاب بالبلعمة، الإنترفيرون، الخلايا القاتلة الطبيعية N.K</td><td data-col="مكتسبة">المناعة الخلطية (B) والمناعة الخلوية (T)</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>خط الدفاع الأول:</strong> حواجز ميكانيكية وحواجز كيميائية.</li>
+        <li><strong>خط الدفاع الثاني:</strong> يعمل عندما يتمكن الميكروب من تخطي خط الدفاع الأول، ووظيفته منع انتشار الميكروب.</li>
+        <li><strong>خط الدفاع الثالث:</strong> مناعة خلطية (عن طريق الأجسام المضادة) ومناعة خلوية، وهي الأفضل، وتنشط معها المناعة الخلطية.</li>
+      </ul>
+      <figure class="fig"><svg viewBox="0 0 760 366" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--gold)"/></marker><marker id="arwm" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#aab2c0"/></marker></defs><rect x="520" y="16" width="220" height="50" rx="14" fill="rgba(91,143,78,.22)" stroke="#5b8f4e" stroke-width="1.6" opacity="1"/><text x="630.0" y="46.0" font-size="15" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">المناعة الطبيعية</text><text x="630" y="84" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">موروثة · غير نوعية · سريعة · ضعيفة</text><rect x="520" y="96" width="220" height="64" rx="14" fill="rgba(91,143,78,.12)" stroke="#5b8f4e" stroke-width="1.6" opacity="1"/><text x="630.0" y="124.0" font-size="14.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">خط الدفاع الأول</text><text x="630.0" y="143.0" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">الجلد والأغشية المخاطية</text><rect x="520" y="176" width="220" height="86" rx="14" fill="rgba(91,143,78,.12)" stroke="#5b8f4e" stroke-width="1.6" opacity="1"/><text x="630.0" y="215.0" font-size="14.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">خط الدفاع الثاني</text><text x="630.0" y="234.0" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">البلعمة · الالتهاب · الحمى · الإنترلوكينات</text><rect x="20" y="16" width="220" height="50" rx="14" fill="rgba(91,143,201,.22)" stroke="#5b8fc9" stroke-width="1.6" opacity="1"/><text x="130.0" y="46.0" font-size="15" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">المناعة المكتسبة</text><text x="130" y="84" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">مكتسبة · نوعية · قوية · بطيئة</text><rect x="20" y="96" width="220" height="64" rx="14" fill="rgba(91,143,201,.12)" stroke="#5b8fc9" stroke-width="1.6" opacity="1"/><text x="130.0" y="124.0" font-size="14.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">خط الدفاع الثالث</text><text x="130.0" y="143.0" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">خلطي وخلوي</text><rect x="20" y="176" width="220" height="46" rx="14" fill="rgba(91,143,201,.10)" stroke="#5b8fc9" stroke-width="1.6" opacity="1"/><text x="130.0" y="204.0" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">خلطي: أجسام مضادة</text><rect x="20" y="232" width="220" height="46" rx="14" fill="rgba(91,143,201,.10)" stroke="#5b8fc9" stroke-width="1.6" opacity="1"/><text x="130.0" y="260.0" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">خلوي: خلايا تائية قاتلة</text><rect x="300" y="296" width="160" height="50" rx="14" fill="rgba(182,71,63,.20)" stroke="#b6473f" stroke-width="1.6" opacity="1"/><text x="380.0" y="326.0" font-size="14" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">الممرض</text><path d="M392 296 L514 148" fill="none" stroke="#e7bd45" stroke-width="1.8" marker-end="url(#arw)" stroke-linecap="round"/><path d="M368 296 L246 148" fill="none" stroke="#e7bd45" stroke-width="1.8" marker-end="url(#arw)" stroke-linecap="round"/><path d="M516 216 L250 216" fill="none" stroke="#e7bd45" stroke-width="1.8" stroke-dasharray="7 6" marker-end="url(#arw)"/><text x="383" y="206" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#e7bd45" font-weight="400">إن لم تكفِ المناعة الطبيعية</text></svg><figcaption>آلية عمل الجهاز المناعي: على اليمين المناعة الطبيعية الموروثة غير النوعية السريعة الضعيفة، بخطي الدفاع الأول (الجلد والأغشية المخاطية) والثاني (البلعمة والالتهاب والحمى والإنترلوكينات)، وعلى اليسار المناعة المكتسبة النوعية القوية البطيئة بخط الدفاع الثالث الخلطي (الأجسام المضادة) والخلوي (الخلايا التائية القاتلة).</figcaption></figure>
+      <div class="note"><strong>اعرف تنسى:</strong> دور هرموني الجاسترين والثيروكسين في خط الدفاع الأول.</div>
     </section>
+
     <section class="body-sec">
-      <h2>الأشكال</h2>
-      <div class="fig-slot"><b>مكان الشكل الأول</b>الشكل هيتضاف من صور الكتاب</div>
-      <div class="fig-slot"><b>مكان الشكل الثاني</b>الشكل هيتضاف من صور الكتاب</div>
+      <h2>١ خط الدفاع الأول</h2>
+      <ul>
+        <li>مجموعة من الحواجز والتراكيب الطبيعية، ووظيفتها الرئيسية هي منع دخول الميكروب.</li>
+        <li>مكونات خط الدفاع الأول:</li>
+      </ul>
+
+      <h3 class="sub-h">١ الجلد</h3>
+      <ul>
+        <li>يتميز بطبقة قرنية صلبة من الكيراتين على سطحه تمثل حاجزًا مانعًا يصعب اختراقه.</li>
+        <li>يحتوي على مجموعة من الغدد العرقية التي تفرز العرق، وتعتبر سائلًا مميتًا لسبب موطنه، كما يتميز بانخفاض قيمة (PH) أقل من (٥) مما يجعل البيئة غير صالحة لنمو معظم الكائنات الدقيقة.</li>
+      </ul>
+      <figure class="fig"><svg viewBox="0 0 720 316" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--gold)"/></marker><marker id="arwm" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#aab2c0"/></marker></defs><rect x="60" y="70" width="560" height="38" rx="6" fill="rgba(231,189,69,.38)" stroke="#c9a13a" stroke-width="1.4" opacity="1"/><line x1="80" y1="74" x2="80" y2="104" stroke="rgba(255,255,255,.18)" stroke-width="1.6" stroke-linecap="round"/><line x1="140" y1="74" x2="140" y2="104" stroke="rgba(255,255,255,.18)" stroke-width="1.6" stroke-linecap="round"/><line x1="200" y1="74" x2="200" y2="104" stroke="rgba(255,255,255,.18)" stroke-width="1.6" stroke-linecap="round"/><line x1="260" y1="74" x2="260" y2="104" stroke="rgba(255,255,255,.18)" stroke-width="1.6" stroke-linecap="round"/><line x1="320" y1="74" x2="320" y2="104" stroke="rgba(255,255,255,.18)" stroke-width="1.6" stroke-linecap="round"/><line x1="380" y1="74" x2="380" y2="104" stroke="rgba(255,255,255,.18)" stroke-width="1.6" stroke-linecap="round"/><line x1="440" y1="74" x2="440" y2="104" stroke="rgba(255,255,255,.18)" stroke-width="1.6" stroke-linecap="round"/><line x1="500" y1="74" x2="500" y2="104" stroke="rgba(255,255,255,.18)" stroke-width="1.6" stroke-linecap="round"/><line x1="560" y1="74" x2="560" y2="104" stroke="rgba(255,255,255,.18)" stroke-width="1.6" stroke-linecap="round"/><rect x="60" y="108" width="560" height="46" rx="4" fill="rgba(193,116,63,.34)" stroke="#c1743f" stroke-width="1.4" opacity="1"/><circle cx="100" cy="131" r="11" fill="rgba(255,255,255,.10)" stroke="#c1743f" stroke-width="0.8"/><circle cx="180" cy="131" r="11" fill="rgba(255,255,255,.10)" stroke="#c1743f" stroke-width="0.8"/><circle cx="260" cy="131" r="11" fill="rgba(255,255,255,.10)" stroke="#c1743f" stroke-width="0.8"/><circle cx="340" cy="131" r="11" fill="rgba(255,255,255,.10)" stroke="#c1743f" stroke-width="0.8"/><circle cx="420" cy="131" r="11" fill="rgba(255,255,255,.10)" stroke="#c1743f" stroke-width="0.8"/><circle cx="500" cy="131" r="11" fill="rgba(255,255,255,.10)" stroke="#c1743f" stroke-width="0.8"/><circle cx="580" cy="131" r="11" fill="rgba(255,255,255,.10)" stroke="#c1743f" stroke-width="0.8"/><rect x="60" y="154" width="560" height="108" rx="4" fill="rgba(91,143,78,.16)" stroke="#5b8f4e" stroke-width="1.4" opacity="1"/><path d="M70 172 Q200 162 340 176 T610 168" fill="none" stroke="rgba(91,143,78,.35)" stroke-width="2"/><path d="M70 192 Q200 182 340 196 T610 188" fill="none" stroke="rgba(91,143,78,.35)" stroke-width="2"/><path d="M70 212 Q200 202 340 216 T610 208" fill="none" stroke="rgba(91,143,78,.35)" stroke-width="2"/><path d="M70 232 Q200 222 340 236 T610 228" fill="none" stroke="rgba(91,143,78,.35)" stroke-width="2"/><path d="M70 252 Q200 242 340 256 T610 248" fill="none" stroke="rgba(91,143,78,.35)" stroke-width="2"/><rect x="60" y="262" width="560" height="44" rx="4" fill="rgba(231,189,69,.12)" stroke="var(--fig-edge)" stroke-width="1.2" opacity="1"/><circle cx="110" cy="284" r="14" fill="rgba(231,189,69,.28)" stroke="#e7bd45" stroke-width="1"/><circle cx="176" cy="284" r="14" fill="rgba(231,189,69,.28)" stroke="#e7bd45" stroke-width="1"/><circle cx="242" cy="284" r="14" fill="rgba(231,189,69,.28)" stroke="#e7bd45" stroke-width="1"/><circle cx="308" cy="284" r="14" fill="rgba(231,189,69,.28)" stroke="#e7bd45" stroke-width="1"/><circle cx="374" cy="284" r="14" fill="rgba(231,189,69,.28)" stroke="#e7bd45" stroke-width="1"/><circle cx="440" cy="284" r="14" fill="rgba(231,189,69,.28)" stroke="#e7bd45" stroke-width="1"/><circle cx="506" cy="284" r="14" fill="rgba(231,189,69,.28)" stroke="#e7bd45" stroke-width="1"/><circle cx="572" cy="284" r="14" fill="rgba(231,189,69,.28)" stroke="#e7bd45" stroke-width="1"/><line x1="500" y1="154" x2="500" y2="74" stroke="#5b8fc9" stroke-width="4" stroke-linecap="round"/><path d="M500 214 q-26 0 -26 22 q0 22 26 22 q26 0 26 -22 q0 -22 -26 -22" fill="none" stroke="#5b8fc9" stroke-width="4"/><path d="M474 236 q26 14 52 0" fill="none" stroke="#5b8fc9" stroke-width="3"/><circle cx="470" cy="60" r="3.4" fill="#7fb3e8" stroke="none" stroke-width="1.2"/><circle cx="488" cy="60" r="3.4" fill="#7fb3e8" stroke="none" stroke-width="1.2"/><circle cx="506" cy="60" r="3.4" fill="#7fb3e8" stroke="none" stroke-width="1.2"/><circle cx="524" cy="60" r="3.4" fill="#7fb3e8" stroke="none" stroke-width="1.2"/><circle cx="250" cy="46" r="9" fill="rgba(182,71,63,.85)" stroke="#b6473f" stroke-width="1.2"/><circle cx="276" cy="54" r="7" fill="rgba(182,71,63,.85)" stroke="#b6473f" stroke-width="1.2"/><path d="M300 30 L286 44" fill="none" stroke="var(--fig-mut)" stroke-width="1.6" marker-end="url(#arw)" stroke-linecap="round"/><text x="330" y="26" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">ميكروب لا يعبر</text><path d="M620 92 L596 88" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="664" y="82" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">طبقة قرنية</text><path d="M620 240 L528 232" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="668" y="250" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">غدة عرقية</text><text x="430" y="52" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#5b8fc9" font-weight="400">إفراز حمضي</text></svg><figcaption>الجلد أول خطوط الدفاع: طبقة قرنية صلبة من الكيراتين تعوق دخول الميكروب، والغدة العرقية تفرز إفرازًا حمضيًا على السطح يقلل فرص نمو الميكروب.</figcaption></figure>
+
+      <h3 class="sub-h">٢ الصملاخ «شمع الأذن»</h3>
+      <ul>
+        <li>مادة تفرزها الأذن تعمل على قتل الميكروبات التي تدخل الأذن.</li>
+      </ul>
+      
+
+      <h3 class="sub-h">٣ الدموع</h3>
+      <ul>
+        <li>سائل يحمي العين من الميكروبات، وذلك لاحتوائه على مواد محللة للميكروبات.</li>
+      </ul>
+      
     </section>
+
     <section class="body-sec">
-      <h2>جدول العلاقات</h2>
-      <p class="note">لو الدرس فيه جدول علاقات، هيتضاف هنا من صور الكتاب.</p>
+      <h3 class="sub-h">٤ الممرات التنفسية</h3>
+      <ul>
+        <li><strong>المخاط:</strong> سائل لزج يبطّن الممرات التنفسية يلتصق به الميكروبات أو الأجسام الغريبة.</li>
+        <li>مبطّن من الداخل بالكثير من الأهداب المتحركة المسؤولة عن طرد المخاط بما يحمله من ميكروبات وأجسام غريبة إلى الخارج.</li>
+        <li>مبطّنة بغشاء يحتوي على أجسام مضادة من النوع IgA والتي تمنع اختراق الميكروبات.</li>
+      </ul>
+      
+
+      <h3 class="sub-h">٥ اللعاب</h3>
+      <ul>
+        <li>سائل يحتوي على بعض المواد القاتلة للميكروبات وبعض المواد المذيبة لها.</li>
+      </ul>
+
+      <h3 class="sub-h">٦ إفرازات المعدة الحامضية</h3>
+      <ul>
+        <li>تقوم خلايا بطانة المعدة بإفراز حمض (HCl) والذي يسبب موت البكتيريا الداخلة مع الطعام.</li>
+        <li>يتم إفرازها بواسطة هرمون الجاسترين.</li>
+      </ul>
+      
+
+      <h3 class="sub-h">٧ الوسط الحامضي للبول</h3>
+      <ul>
+        <li>قاتل بسبب حموضته.</li>
+      </ul>
+
+      <div class="note"><strong>لاحظ:</strong> خط الدفاع الأول يشمل على:
+        <ul>
+          <li><strong>وسائل ميكانيكية:</strong> الجلد - الأغشية المبطنة للقناة الهضمية والأهداب.</li>
+          <li><strong>وسائل كيميائية:</strong> العرق - الدموع - الصملاخ - المخاط - إفرازات المعدة الحامضية.</li>
+        </ul>
+      </div>
     </section>
-    <section class="body-sec" id="exercises">
-      <h2>المناقشة والتدريبات</h2>
-      <p class="note">المناقشة والتدريبات هتتضاف من صور الكتاب.</p>
-      <a class="btn-start" href="#exercises">ابدأ الواجب ←</a>
+
+    <section class="body-sec">
+      <h2>تكملة خط الدفاع الأول</h2>
+      <ul>
+        <li><strong>الغدد الدهنية والغدد الدمعية:</strong> تحد قلويتها ذات إفراز خارجي.</li>
+        <li><strong>هرموني الثيروكسين والجاسترين:</strong> يساعدا في خط الدفاع الأول.</li>
+        <li><strong>متلازمة الأهداب غير المتحركة:</strong> مرض جيني ينتج عن خلل في تركيب البروتينات الحركية المسؤولة عن حركة الأهداب في أجزاء الجسم المختلفة، ويؤدي إلى:
+          <ul>
+            <li>ضعف الإصابة بأمراض الجهاز التنفسي.</li>
+            <li>إصابة بعض السيدات بالعقم وعدم القدرة على الإنجاب.</li>
+          </ul>
+        </li>
+        <li>قد يؤدي تناول بعض المضادات الحيوية لمدة طويلة عن طريق الفم إلى موت بعض البكتيريا النافعة، مما يسبب فرص الإصابة بالأمراض.</li>
+      </ul>
     </section>
+
+    <section class="body-sec">
+      <h2>٢ خط الدفاع الثاني</h2>
+      <ul>
+        <li>نظام دفاعي داخلي يستخدم فيه الجسم طرقًا وعمليات غير متخصصة ومتلاحقة تحيط بالميكروبات وتمنع انتشارها، وتبدأ هذه العملية بحدوث التهاب شديد.</li>
+        <li>يعمل حينما تتمكن الكائنات المرضية من تخطي خط الدفاع الأول.</li>
+      </ul>
+
+      <h3 class="sub-h">الاستجابة بالالتهاب</h3>
+      <ul>
+        <li>نظام دفاعي غير متخصص حول مكان الإصابة نتيجة تلف الأنسجة التي تسببها الإصابة أو العدوى.</li>
+      </ul>
+      <div class="note"><strong>اعرف تنسى:</strong> الإنترفيرونات والخلايا القاتلة الطبيعية من مكونات خط الدفاع الثاني.</div>
+    </section>
+
+    <section class="body-sec">
+      <h2>كيف يحدث الالتهاب؟</h2>
+      <ul>
+        <li>الاستجابة بالالتهاب استجابة غير متخصصة، تحدث عندما يتمكن الميكروب من تخطي خط الدفاع الأول.</li>
+        <li>عند حدوث جرح ودخول الميكروب:</li>
+        <li>تفرز الخلايا الصارية وخلايا الدم البيضاء القاعدية حبيبات <strong>الهيستامين</strong>.</li>
+        <li>حبيبات الهيستامين تعمل على:
+          <ul>
+            <li>تمدد الأوعية الدموية.</li>
+            <li>زيادة نفاذية جدار الأوعية الدموية.</li>
+          </ul>
+        </li>
+        <li>مما يتيح الفرصة لخلايا الدم البيضاء المتعادلة ووحيدة النواة والخلايا البلعمية الكبيرة لمحاربة وقتل الأجسام الغريبة والميكروبات.</li>
+      </ul>
+      <figure class="book-fig"><img src="ch4l3-eos.jpg?v=1" alt="خلية دم بيضاء حمضية (إيوزينوفيل)" loading="lazy" decoding="async"><figcaption>خلية دم بيضاء حمضية (إيوزينوفيل) في مسحة دم: حبيباتها تفرز مواد قاتلة للطفيليات وتشارك في الالتهاب.<span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Eosinophil.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Itayba &middot; CC BY-SA 4.0</span></figcaption></figure>
+      <figure class="book-fig"><img src="ch4l3-macrophage.jpg?v=1" alt="خلية بلعمية كبيرة" loading="lazy" decoding="async"><figcaption>الخلية البلعمية الكبيرة: أرجل كاذبة تحيط بالميكروب وتبتلعه داخل فجوة هضمية، ثم تعرض أنتيجينه على سطحها.<span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Macrophage_(NIH_BioArt_307).png" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Courtesy of NIAID Ryan Kissinger &middot; ملكية عامة</span></figcaption></figure>
+
+      <h3 class="sub-h">أعراض الالتهاب</h3>
+      <ul>
+        <li><strong>تورم (التهاب):</strong> بسبب كمية السوائل المتجمعة في مكان الإصابة.</li>
+        <li><strong>إحمرار:</strong> بسبب زيادة الإمداد الدموي للمنطقة المصابة.</li>
+        <li><strong>ارتفاع درجة الحرارة (سخونة):</strong> بسبب زيادة الإمداد الدموي.</li>
+      </ul>
+      <div class="note"><strong>لاحظ:</strong> الإمداد الدموي يحمل معه المواد المغذية والمواد القاتلة للميكروب، والخلايا البلعمية تخرج من الأوعية الدموية إلى مكان الإصابة، وتتكون جلطة تمنع انتشار الميكروب إلى الأنسجة السليمة، وفي النهاية يلتئم الجرح.</div>
+    </section>
+
+    <section class="body-sec">
+      <h2>٣ خط الدفاع الثالث: آليات المناعة المكتسبة</h2>
+      <ul>
+        <li>تتم المناعة وفق آليتين منفصلتين ولكنهما متداخلتين مع بعضهما البعض، وهما:
+          <ul>
+            <li><strong>١ المناعة الخلطية</strong> أو المناعة بالأجسام المضادة.</li>
+            <li><strong>٢ المناعة الخلوية</strong> أو المناعة بالخلايا الوسيطة.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 class="sub-h">أولا: المناعة الخلطية</h3>
+      <ul>
+        <li>هي الاستجابة المناعية التي تقوم من خلالها الخلايا البائية بالدفاع عن جسم ضد أنتيجينات الكائنات المرضية كالبكتيريا والفيروسات والسموم الموجودة في سوائل الجسم (بلازما الدم والليمف) بواسطة الأجسام المضادة.</li>
+      </ul>
+
+      <h3 class="sub-h">خطوات المناعة الخلطية</h3>
+      <ul>
+        <li>عند دخول كائن ممرض حاملًا على سطحه أنتيجين معين إلى الجسم:</li>
+      </ul>
+      <table class="book-table compare">
+        <caption>خطوات المناعة الخلطية: دور الخلايا البائية ودور الخلايا البلعمية الكبيرة</caption>
+        <thead><tr><th>الخطوة</th><th>دور الخلايا البائية (B)</th><th>دور الخلايا البلعمية الكبيرة</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">١ التعرف</th>
+            <td data-col="B">تتعرف الخلية البائية (B) على الأنتيجين المختصة به ثم تلتصق به بواسطة المستقبلات المناعية الموجودة على سطحها، ثم تقوم بإدخال الكائن الممرض داخلها وتفكيك أنتيجيناته إلى قطع أصغر.</td>
+            <td data-col="بلعمية">تقوم الخلايا البلعمية الكبيرة بابتلاع الأنتيجين وتفكيكه بواسطة إنزيمات الليسوسوم إلى أجزاء صغيرة.</td></tr>
+          <tr><th scope="row">٢ الارتباط بـ MHC</th>
+            <td data-col="B">يرتبط الأنتيجين مع بروتين التوافق النسيجي الموجود في الخلايا البائية ويرمز بـ (MHC).</td>
+            <td data-col="بلعمية">ترتبط هذه الجزيئات الصغيرة داخل الخلايا البلعمية الكبيرة ببروتين التوافق النسيجي (MHC).</td></tr>
+          <tr><th scope="row">٣ العرض على السطح</th>
+            <td data-col="B">ينتقل المركب الناتج من ارتباط الأنتيجين مع بروتين التوافق النسيجي إلى سطح الخلايا الليمفاوية البائية ويعرض على سطحها الخارجي.</td>
+            <td data-col="بلعمية">ينتقل المركب الناتج من ارتباط الأنتيجين مع بروتين التوافق النسيجي (MHC) إلى سطح الغشاء البلازمي للخلايا البلعمية الكبيرة (عرض على سطحها).</td></tr>
+        </tbody>
+      </table>
+      
+    </section>
+
+    <section class="body-sec">
+      <h2>خطوات المناعة الخلطية (تكملة)</h2>
+
+      <h3 class="sub-h">٣ تنشيط الخلايا التائية المساعدة (TH)</h3>
+      <ul>
+        <li>تتعرف الخلايا التائية المساعدة (TH) على الأنتيجين من خلال بروتين التوافق النسيجي (MHC) المرتبط معه على سطح الخلية البالعة الكبيرة.</li>
+        <li>ترتبط الخلية التائية المساعدة (TH) عن طريق مستقبلها CD4 الموجود على سطحها بالمركب الناتج من ارتباط الأنتيجين ببروتين التوافق النسيجي (MHC)، لتتحول إلى خلايا تائية مساعدة منشطة.</li>
+        <li>تطلق الخلايا المساعدة المنشطة موادًا بروتينية تسمى الإنترلوكينات تقوم بتنشيط الخلايا البائية التي تحمل على سطحها الخارجي الأنتيجينات مرتبطة ببروتين التوافق النسيجي (MHC).</li>
+      </ul>
+
+      <h3 class="sub-h">٤ إنتاج الأجسام المضادة المتخصصة</h3>
+      <ul>
+        <li>تبدأ الخلايا البائية المنشطة (B) عملها بالانقسام والتضاعف لتتميز في النهاية إلى نوعين من الخلايا:</li>
+      </ul>
+      <table class="book-table compare">
+        <caption>نوعا الخلايا البائية المنشطة</caption>
+        <thead><tr><th>وجه المقارنة</th><th>الخلايا البائية البلازمية</th><th>الخلايا البائية الذاكرة</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">الاسم</th><td data-col="بلازمية">Plasma B. cell</td><td data-col="ذاكرة">Memory B. cell</td></tr>
+          <tr><th scope="row">الوظيفة</th>
+            <td data-col="بلازمية">تنتج كميات كبيرة من الأجسام المضادة التي تدور عبر الأوعية الليمفاوية ومجرى الدم لمكافحة العدوى.</td>
+            <td data-col="ذاكرة">تبقى في الدم لمدة طويلة من (٢٠ : ٣٠) سنة لتتعرف على نفس الأنتيجين إذا دخل الجسم للمرة الثانية، حيث تتقسم وتتميز إلى خلايا بلازمية تفرز أجسامًا مضادة، وبالتالي تكون الاستجابة سريعة.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-h">٥ تدمير الكائنات المرضية</h3>
+      <ul>
+        <li>تصل الأجسام المضادة التي أنتجتها الخلايا البائية والبلازمية فتغلق الدورة الدموية عن طريق الليمف، لترتبط بالأنتيجينات الموجودة على سطح نفس الكائن الممرض المتخصصة له، مما يشير الخلايا الليمفاوية الكبيرة فتقوم بالتهام هذه الأنتيجينات، وتستمر هذه العملية لعدة أيام أو أسابيع.</li>
+      </ul>
+
+      <h3 class="sub-h">ملاحظات هامة</h3>
+      <ul>
+        <li><strong>١</strong> الخلايا البائية البلازمية عالية التخصص لأن كل منها يستجيب لأنتيجين واحد فقط.</li>
+        <li><strong>٢</strong> تتصف الخلايا البائية (B) بالأنتيجين الخاص بها عن طريق المستقبلات المناعية.</li>
+        <li><strong>٣</strong> لا تستطيع الخلايا التائية المساعدة (TH) التعرف على الأنتيجين إلا بعد معالجته بواسطة الخلايا البلعمية الكبيرة وعرضه على غشائها البلازمي مرتبطًا مع جزيئات بروتين التوافق النسيجي (MHC).</li>
+        <li><strong>٤</strong> الأجسام المضادة التي تكونها الخلايا البائية غير فعالة لتدمير بعض الخلايا الغريبة مثل الخلايا السرطانية؛ لأنها لا تستطيع المرور عبر أغشية الخلية بسبب جزيئاتها الكبيرة، وبالتالي لا تستطيع الوصول للفيروس الذي يتكاثر داخل الخلية، وفي هذه الحالة تتم مقاومة هذه الخلايا الغريبة بواسطة الخلايا الليمفاوية التائية السامة.</li>
+        <li><strong>٥ شروط وخصائص الأنتيجين:</strong>
+          <ul>
+            <li>أن تكون غريبة في التركيب الكيميائي عن أجزاء الجسم.</li>
+            <li>أن يكون وزنها الجزيئي كبيرًا.</li>
+            <li>أن يكون تركيبها الكيميائي معقدًا، لذا لا يكون أغلبها من البروتين المعقد.</li>
+          </ul>
+        </li>
+      </ul>
+      <figure class="fig"><svg viewBox="0 0 760 240" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--gold)"/></marker><marker id="arwm" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#aab2c0"/></marker></defs><path d="M700 150 l16 -12 l-6 16 l14 6 l-16 4 l4 16 l-14 -10 l-12 12 l2 -18 l-16 -4 l16 -6 z" fill="rgba(182,71,63,.9)" stroke="#c85a4f" stroke-width="1"/><text x="700" y="206" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">الممرض</text><path d="M676 150 L606 150" fill="none" stroke="#e7bd45" stroke-width="2" marker-end="url(#arw)" stroke-linecap="round"/><circle cx="548" cy="150" r="58" fill="rgba(193,116,63,.45)" stroke="#c1743f" stroke-width="2"/><rect x="486" y="136" width="14" height="28" rx="4" fill="rgba(231,189,69,.85)" stroke="#e7bd45" stroke-width="1.2" opacity="1"/><path d="M482 140 l-10 6 l10 6 z" fill="#c85a4f"/><text x="548" y="216" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">بلعمية كبيرة</text><path d="M516 96 L500 124" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="486" y="88" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#e7bd45" font-weight="400">MHC</text><path d="M482 150 L392 150" fill="none" stroke="#e7bd45" stroke-width="2" marker-end="url(#arw)" stroke-linecap="round"/><circle cx="340" cy="150" r="50" fill="rgba(91,143,201,.42)" stroke="#5b8fc9" stroke-width="2"/><path d="M392 140 l-16 10 l16 10" fill="none" stroke="#e7bd45" stroke-width="3"/><text x="340" y="216" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">خلية تائية مساعدة</text><path d="M370 108 L382 132" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="392" y="98" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#e7bd45" font-weight="400">مستقبل CD4</text><path d="M288 150 L196 150" fill="none" stroke="#e7bd45" stroke-width="2" marker-end="url(#arw)" stroke-linecap="round"/><circle cx="148" cy="150" r="46" fill="rgba(231,189,69,.4)" stroke="#e7bd45" stroke-width="2"/><circle cx="210.0" cy="150.0" r="5" fill="rgba(231,189,69,.85)" stroke="none" stroke-width="1.2"/><circle cx="179.0" cy="198.49742261192856" r="5" fill="rgba(231,189,69,.85)" stroke="none" stroke-width="1.2"/><circle cx="117.00000000000001" cy="198.49742261192858" r="5" fill="rgba(231,189,69,.85)" stroke="none" stroke-width="1.2"/><circle cx="86.0" cy="150.0" r="5" fill="rgba(231,189,69,.85)" stroke="none" stroke-width="1.2"/><circle cx="116.99999999999997" cy="101.50257738807144" r="5" fill="rgba(231,189,69,.85)" stroke="none" stroke-width="1.2"/><circle cx="179.0" cy="101.50257738807144" r="5" fill="rgba(231,189,69,.85)" stroke="none" stroke-width="1.2"/><text x="148" y="216" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">خلية مساعدة منشطة</text><path d="M112 84 L120 96" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="70" y="74" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#e7bd45" font-weight="400">إنترلوكينات</text></svg><figcaption>من دخول الممرض إلى تنشيط الخلية التائية المساعدة: البلعمية الكبيرة تبتلع الممرض وتعرض أنتيجينه على MHC، فترتبط الخلية التائية المساعدة بمستقبل CD4 وتتحول إلى خلية مساعدة منشطة تفرز الإنترلوكينات والسيتوكينات.</figcaption></figure>
+      
+    </section>
+
+    <section class="body-sec">
+      <h2>ثانيا: المناعة الخلوية أو بالخلايا الوسيطة</h2>
+      <ul>
+        <li>الاستجابة المناعية التي تقوم بها الخلايا التائية (T) بواسطة المستقبلات الموجودة على أغشيتها التي تكسبها الاستجابة النوعية للأنتيجينات.</li>
+      </ul>
+
+      <h3 class="sub-h">الاستجابة النوعية للأنتيجين</h3>
+      <ul>
+        <li>إنتاج كل خلية تائية (T) أثناء عملية النضج نوعًا من المستقبلات الخاصة بغشائها، وبذلك يمكن لكل نوع من المستقبلات الارتباط بنوع واحد من الأنتيجينات.</li>
+      </ul>
+
+      <h3 class="sub-h">الاستجابة المناعية</h3>
+      <ul>
+        <li>سلسلة الوسائل الدفاعية التخصصية النوعية التي تقوم فيها الخلايا الليمفاوية بمقاومة الكائن المسبب للمرض.</li>
+      </ul>
+      <figure class="fig"><svg viewBox="0 0 720 400" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--gold)"/></marker><marker id="arwm" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#aab2c0"/></marker></defs><circle cx="360" cy="200" r="54" fill="rgba(231,189,69,.32)" stroke="#e7bd45" stroke-width="2"/><text x="360" y="198" font-size="12" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">تائية مساعدة</text><text x="360" y="214" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">منشطة</text><circle cx="360" cy="62" r="44" fill="rgba(193,116,63,.45)" stroke="#c1743f" stroke-width="2"/><text x="360" y="62" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">بلعمية كبيرة</text><path d="M354 106 l12 0 l-6 -12 z" fill="#c85a4f"/><path d="M360 110 L360 142" fill="none" stroke="#e7bd45" stroke-width="2" marker-end="url(#arw)" stroke-linecap="round"/><text x="468" y="120" font-size="12" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#e7bd45" font-weight="400">عرض الأنتيجين</text><circle cx="110" cy="330" r="46" fill="rgba(91,143,201,.35)" stroke="#5b8fc9" stroke-width="2"/><text x="110" y="328" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">بائية</text><text x="110" y="344" font-size="11.0" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">بلازمية</text><circle cx="275" cy="346" r="42" fill="rgba(193,116,63,.35)" stroke="#c1743f" stroke-width="2"/><text x="275" y="344" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">بلعمية</text><text x="275" y="360" font-size="11.0" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">كبيرة</text><circle cx="448" cy="346" r="42" fill="rgba(91,143,201,.28)" stroke="#5b8fc9" stroke-width="2"/><text x="448" y="344" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">تائية</text><text x="448" y="360" font-size="11.0" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">قاتلة</text><circle cx="612" cy="330" r="46" fill="rgba(63,157,146,.35)" stroke="#3f9d92" stroke-width="2"/><text x="612" y="328" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">قاتلة</text><text x="612" y="344" font-size="11.0" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">طبيعية</text><path d="M360 200 L110 330" fill="none" stroke="#e7bd45" stroke-width="1.8" marker-end="url(#arw)" stroke-linecap="round"/><path d="M360 200 L275 346" fill="none" stroke="#e7bd45" stroke-width="1.8" marker-end="url(#arw)" stroke-linecap="round"/><path d="M360 200 L448 346" fill="none" stroke="#e7bd45" stroke-width="1.8" marker-end="url(#arw)" stroke-linecap="round"/><path d="M360 200 L612 330" fill="none" stroke="#e7bd45" stroke-width="1.8" marker-end="url(#arw)" stroke-linecap="round"/><text x="360" y="266" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#e7bd45" font-weight="400">سيتوكينات</text></svg><figcaption>المناعة الخلوية: البلعمية الكبيرة تعرض الأنتيجين على MHC للخلية التائية المساعدة، فتنشّطها وتطلق السيتوكينات التي تنشّط الخلايا البائية البلازمية والبلاعم الكبيرة والخلايا التائية القاتلة والقاتلة الطبيعية.</figcaption></figure>
+
+      <h3 class="sub-h">تابع الإنترلوكينات</h3>
+      <ul>
+        <li>تعمل على تكوين: خلايا تائية منشطة، وخلايا تائية ذاكرة تبقى في الدم لمدة طويلة تتعرف على نفس نوع الأنتيجين إذا دخل الجسم مرة ثانية.</li>
+      </ul>
+
+      <h3 class="sub-h">تابع السيتوكينات</h3>
+      <ul>
+        <li>تعمل على:
+          <ul>
+            <li>جذب الخلايا البلعمية الكبيرة إلى مكان الإصابة بأعداد صغيرة وتنشيطها.</li>
+            <li>تنشيط الخلايا (B) ← تنشيط الدفاع الخلطي.</li>
+            <li>تنشيط الخلايا القاتلة الطبيعية (N.K).</li>
+            <li>تنشيط الخلايا التائية السامة (TC).</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 class="sub-h">٣ دور الخلايا التائية السامة (TC)</h3>
+      <ul>
+        <li>تتعرف الخلايا التائية السامة (TC) بواسطة المستقبل الموجود على سطحها على الأجسام الغريبة كالأنسجة المزروعة في الجسم أو أنتيجينات الميكروبات التي تدخل الجسم أو الخلايا السرطانية، وترتبط بها ثم تقضي عليها عن طريق إفراز:
+          <ul>
+            <li><strong>بروتين البيرفورين:</strong> يسمى البروتين صانع الثقوب حيث يعمل على ثقب غشاء الأجسام الغريبة (Perforating proteins).</li>
+            <li><strong>سموم ليمفاوية:</strong> تنشط جينات معينة في نواة الخلية المصابة مما يؤدي إلى تنشيط وتقتيب نواة الخلية وموتها «الموت المبرمج».</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 class="sub-h">بعد القضاء على الأنتيجينات المرضية</h3>
+      <ul>
+        <li>ترتبط الخلايا التائية المنشطة (TC) بواسطة المستقبل الموجود على سطحها مع: الخلايا البائية البلازمية، الخلايا التائية المساعدة، الخلايا التائية السامة.</li>
+        <li>وذلك لتحفيزها على إفراز بروتينات الليمفوكينات والتي تشبط (تكبح) (توقف) الاستجابة المناعية أو تعطيلها، مما يؤدي إلى:
+          <ul>
+            <li>توقف الخلايا البائية البلازمية عن إنتاج الأجسام المضادة.</li>
+            <li>موت الكثير من الخلايا التائية المساعدة والسامة المنشطة.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="note"><strong>ملحوظة:</strong> بعد تنشيط الاستجابة المناعية تحتفظ بعض الخلايا الليمفاوية (TH, TC) والبائية البلازمية لتكون مهيأة لمواجهة أي عدوى أخرى عند الحاجة.</div>
+      
+      
+    </section>
+
+    <section class="body-sec">
+      <h2>دور الإنترلوكينات والسيتوكينات في تنشيط المناعة</h2>
+      <table class="book-table compare">
+        <caption>تأثير الإنترلوكينات والسيتوكينات على خلايا المناعة</caption>
+        <thead><tr><th>التأثير</th><th>الخلية</th><th>ما يحدث</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">تنشيط</th><td data-col="nk">الخلايا القاتلة الطبيعية (N.K)</td>
+            <td data-col="x">تكوين خلايا N.K من نخاع العظم وتدريبها في هذه المنطقة، وتدمير الخلايا المصابة بالفيروسات والمتطفلة والخلايا السرطانية عن طريق إفراز بروتينات البيرفورين والسموم الليمفاوية.</td></tr>
+          <tr><th scope="row">تنشيط</th><td data-col="tc">الخلايا التائية السامة (TC)</td>
+            <td data-col="x">تحمل مستقبلات على سطحها تعمل على التعرف على الأنتيجين الموجود على سطح الخلية المصابة، وتفرز بروتين البيرفورين والسموم الليمفاوية التي تدمر الخلية المصابة عن طريق التحلل المائي.</td></tr>
+          <tr><th scope="row">تنشيط</th><td data-col="b">الخلايا البائية البلازمية</td>
+            <td data-col="x">إنتاج الأجسام المضادة المتممة، ويتم ذلك عن طريق تحفيز الخلايا البائية على الانقسام والتمايز إلى خلايا بلازمية وخلايا ذاكرة.</td></tr>
+          <tr><th scope="row">جذب</th><td data-col="ph">الخلايا البلعمية الكبيرة</td>
+            <td data-col="x">جذبها إلى موقع الإصابة وتنشيطها.</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><strong>اعرف تنسى:</strong> تفعيل الخلايا التائية المساعدة (TH) بواسطة (MHC II).</div>
+      
+    </section>
+
+    <section class="body-sec">
+      <h2>تنشيط الجهاز المناعي بعد القضاء على الأنتيجينات المرضية</h2>
+      <ul>
+        <li>ترتبط الخلايا المنشطة (TH) بواسطة المستقبل CD8 الموجود على سطحها مع: الخلايا البائية البلازمية، الخلايا التائية المساعدة (TH)، الخلايا التائية السامة (TC).</li>
+        <li>تحفز الخلايا التائية الكابحة لإفراز بروتينات الليمفوكينات (Lymphokins) التي تثبط (تكبح) الاستجابة المناعية.</li>
+        <li>وذلك يؤدي إلى:
+          <ul>
+            <li>توقف الخلايا البائية البلازمية عن إنتاج الأجسام المضادة.</li>
+            <li>موت الكثير من الخلايا التائية المساعدة المنشطة والسامة.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 class="sub-h">مراحل المناعة المكتسبة</h3>
+      <ul>
+        <li>تحدث المناعة المكتسبة على مرحلتين، هما:
+          <ul>
+            <li><strong>١ المرحلة الأولية:</strong> الاستجابة المناعية الأولية.</li>
+            <li><strong>٢ المرحلة الثانوية:</strong> الاستجابة المناعية الثانوية.</li>
+          </ul>
+        </li>
+      </ul>
+      
+
+      <h3 class="sub-h">مقارنة بين الاستجابة المناعية الأولية والثانوية</h3>
+      <table class="book-table compare">
+        <caption>الاستجابة المناعية الأولية والاستجابة المناعية الثانوية</caption>
+        <thead><tr><th>وجه المقارنة</th><th>الاستجابة المناعية الأولية</th><th>الاستجابة المناعية الثانوية</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">التعريف</th>
+            <td data-col="أولية">هي استجابة الجهاز المناعي لكائن ممرض جديد.</td>
+            <td data-col="ثانوية">هي استجابة الجهاز المناعي لنفس الكائن الممرض الذي سبق الإصابة به.</td></tr>
+          <tr><th scope="row">الخلايا المسؤولة عنها</th>
+            <td data-col="أولية">الخلايا الليمفاوية البائية والتائية هي المسؤولة عن الاستجابة المناعية الأولية حيث تستجيب لأنتيجينات الكائن الممرض وتهاجمها حتى تقضي عليها.</td>
+            <td data-col="ثانوية">خلايا الذاكرة هي المسؤولة عن الاستجابة المناعية الثانوية... علل؟ لأنها تخزن المعلومات عن الأنتيجينات التي حاربها الجهاز المناعي في الماضي.</td></tr>
+          <tr><th scope="row">ظهور أعراض المرض</th>
+            <td data-col="أولية">يصاحب الاستجابة الأولية ظهور أعراض المرض... علل؟ لأن العدوى تصبح واسعة الانتشار في الجسم.</td>
+            <td data-col="ثانوية">لا يصاحب الاستجابة الثانوية ظهور أعراض المرض... علل؟ لأنه يتم تدمير الكائن الممرض بسرعة.</td></tr>
+          <tr><th scope="row">سرعة الاستجابة</th>
+            <td data-col="أولية">الاستجابة الأولية استجابة بطيئة... علل؟ لأنها تستغرق وقتًا ما بين (٥ : ١٠ أيام) للوصول إلى أقصى إنتاجية من الخلايا البائية والتائية والتي تكون في حاجة للوقت كي تتضاعف.</td>
+            <td data-col="ثانوية">الاستجابة الثانوية استجابة سريعة جدًا... علل؟ لأنه غالبًا ما يتم تدمير الكائن الممرض قبل أن تظهر أعراض المرض.</td></tr>
+          <tr><th scope="row">خلايا الذاكرة</th>
+            <td data-col="أولية">يتكون خلالها خلايا الذاكرة البائية والتائية وتبقى كامنة في الدم.</td>
+            <td data-col="ثانوية">تنشط فيها خلايا الذاكرة التي سبق تكوينها في الاستجابة المناعية الأولية.</td></tr>
+          <tr><th scope="row">تركيز الأجسام المضادة</th>
+            <td data-col="أولية">منخفض نسبيًا.</td>
+            <td data-col="ثانوية">مرتفع نسبيًا.</td></tr>
+          <tr><th scope="row">نوع الجسم المضاد السائد</th>
+            <td data-col="أولية">IgM</td>
+            <td data-col="ثانوية">IgG</td></tr>
+          <tr><th scope="row">الفترة الزمنية</th>
+            <td data-col="أولية">استجابة مناعية قصيرة المدى.</td>
+            <td data-col="ثانوية">استجابة مناعية طويلة المدى.</td></tr>
+        </tbody>
+      </table>
+      
+    </section>
+
+    <section class="body-sec">
+      <h2>خلايا الذاكرة</h2>
+      <ul>
+        <li><strong>المفهوم:</strong> نوع من الخلايا تخزن معلومات عن الأنتيجينات التي حاربها الجهاز المناعي في الماضي.</li>
+        <li><strong>أنواعها:</strong> خلايا بائية ذاكرة - خلايا تائية ذاكرة.</li>
+        <li><strong>وقت تكوينها:</strong> أثناء الاستجابة المناعية الأولية - الأكثر عددًا.</li>
+        <li><strong>العمر:</strong> تعيش عشرات السنين وقد يمتد بها الأجل طول العمر، بينما لا تعيش الخلايا البائية والتائية إلا أيامًا معدودة.</li>
+        <li><strong>أهمية خلايا الذاكرة:</strong> أثناء المجابهة الثانية مع نفس الكائن الممرض، تستجيب خلايا الذاكرة للكائن الممرض فور دخوله إلى الجسم فتبدأ في الانقسام سريعًا وينجم عن نشاطها السريع إنتاج العديد من الأجسام المضادة والعديد من الخلايا التائية النشطة خلال وقت قصير.</li>
+        <li><strong>مثال:</strong> لا يصاب الإنسان بالحصبة إلا مرة واحدة في حياته لأنه اكتسب مناعة ضد الإصابة بهذا المرض.</li>
+      </ul>
+
+      <h3 class="sub-h">فسر؟</h3>
+      <ul>
+        <li>لا يصاب الإنسان بالحصبة إلا مرة واحدة بينما قد يصاب بالأنفلونزا أكثر من مرة في حياته.
+          <ul>
+            <li>وذلك لأن فيروس الحصبة ثابت نسبيًا في تركيبه الوراثي، فعند دخوله الجسم للمرة الثانية تشطّط خلايا الذاكرة التي سبق تكوينها أثناء الإصابة الأولى فتبدأ في الانقسام السريع مما يؤدي إلى تشطيط الخلايا التائية القاتلة ويزداد تركيز الأجسام المضادة خلال وقت قصير فيتم القضاء عليه قبل ظهور أعراض المرض.</li>
+            <li>بينما الفيروس المسبب للأنفلونزا متغير نسبيًا في تركيبه الوراثي نتيجة حدوث طفرات في تركيبه بشكل مستمر ينتج عنها تغير الأنتيجينات التي تحفز الاستجابة المناعية الأولية في كل مرة يدخل فيها إلى الجسم وكأنه فيروس جديد مما يؤدي إلى ظهور الأعراض عقب كل إصابة.</li>
+          </ul>
+        </li>
+        <li>تحتوي اللقاحات على الجراثيم المسببة للمرض في صورة ميتة أو مضعفة.
+          <ul>
+            <li>حتى لا يكون لها القدرة على إحداث المرض في نفس الوقت يكون لها القدرة على تحفيز الجهاز المناعي على تكوين أجسام مضادة وخلايا ذاكرة تبقى كامنة في الدم لحماية الجسم من الإصابة بالمرض الذي تسببه هذه الجراثيم عند دخولها إلى الجسم مرة ثانية.</li>
+          </ul>
+        </li>
+      </ul>
+      
+    </section>
+
+    <section class="body-sec">
+      <h2>الأمراض خاطئة المناعة</h2>
+      <ul>
+        <li><strong>المفهوم:</strong> مجموعة من الأمراض تنتج من خلل في الجهاز المناعي، حيث يفشل في التمييز بين الخلايا الذاتية والخلايا الغير ذاتية، فيتعرف الجهاز المناعي على أجزاء معينة من الجسم على أنها أنتيجينات غريبة، مما يؤدي إلى تحفيز الاستجابة المناعية ضدها من خلال تكوين أجسام مضادة مخصصة أو تنشيط الخلايا الذاتية والبلعمية.</li>
+        <li><strong>مثال: مرض وهن العضلات myasthenia gravis:</strong> يتم فيه تكوين أجسام مضادة ضد مستقبلات الأستيل كولين على أغشية الألياف العضلية، مما يؤدي إلى منع الأستيل كولين من الارتباط فتفقد العضلة قدرتها على الانقباض، مما يؤدي إلى ضعف الحركات الإرادية بالجسم.</li>
+      </ul>
+      
+
+      <h3 class="sub-h">مفاهيم خاطئة في المناعة في الإنسان</h3>
+      <ul>
+        <li><strong>١ سرعة خطوط الدفاع:</strong> الأسرع خط الدفاع ١، ثم خط الدفاع ٢، ثم خط الدفاع ٣ (الأبطأ).</li>
+        <li><strong>٢ كفاءة خطوط الدفاع:</strong> الأقل كفاءة خط الدفاع ١، ثم خط الدفاع ٢، ثم خط الدفاع ٣ (الأكفأ).</li>
+        <li><strong>٣ الجلد:</strong> بشرة ← خارجية (ميتة) (كيراتين) ← قرنية صلبة، وداخلية ← أدمة: أوعية دموية، غدد عرقية.</li>
+        <li><strong>٤</strong> يوجد في مَهبل الأنثى «بكتيريا نافعة» تعمل على تحول الجلوكوز إلى حمض اللاكتيك فتجعل الوسط (حامضي) ← يعمل كخط دفاع أو ضد الميكروبات «غير نوعي» «فطري» «موروث».</li>
+      </ul>
+    </section>
+
+    <section class="body-sec">
+      <h2>أسئلة للمراجعة (أكمل)</h2>
+      <ol class="q-list">
+        <li>إفراز المواد المولدة للالتهاب من الصفارية والقاتلة ← <strong>تحلل الميكروب واتئام النسيج</strong>.</li>
+        <li>نشاط الذاتية ← <strong>الأجسام المضادة + المتممات</strong>.</li>
+        <li>نشاط الليمفاويات ← <strong>نشاط (T/B)</strong>.</li>
+        <li>الهستامين ← <strong>اتساع الوعاء الدموي ← انخفاض ضغط الدم</strong>.</li>
+        <li>إذا علمت أن (-) هو تركيز الأجسام المضادة (IgG) فإن (-) هو <strong>المتممات</strong>، و(-) هو <strong>الليمفوكينات</strong>.</li>
+        <li>تحتوي الخلايا البائية البلازمية على <strong>شبكة إندوبلازمية خشنة وجهاز جولجي</strong>؛ لأنها لازمة لإنتاج البروتين ← <strong>الداخل في تكوين (AB)</strong>.</li>
+        <li>المناعة المكتسبة تعتمد جزئيًا على <strong>المناعة الفطرية</strong>.</li>
+        <li>المناعة النظرية تحتاج في إتمام عملها لخلايا دم بيضاء <strong>(القاعدة - الصادرة - الليمفية)</strong>.</li>
+        <li>سرعة انقسام أي خلية ذاكرة <strong>(عليا)</strong>، وتركيز (AB) <strong>(أعلى)</strong>.</li>
+      </ol>
+      
+
+      <div class="note">
+        <strong>لاحظ:</strong> الاستجابة الأولية (ص) ← ذاكرة بطيئة، والاستجابة الثانوية (م) ← ذاكرة سريعة.
+      </div>
+
+      <h3 class="sub-h">مقارنة بين المصل واللقاح</h3>
+      <table class="book-table compare">
+        <caption>المصل (غير فعال في مقاومة الفيروسات) واللقاح</caption>
+        <thead><tr><th>وجه المقارنة</th><th>المصل</th><th>اللقاح</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">المكوّن</th>
+            <td>أجسام مضادة ضد الميكروب.</td>
+            <td>ميكروب (ميت) أو (في صورة ضعيفة).</td></tr>
+          <tr><th scope="row">مدة المناعة</th>
+            <td>مناعة قصيرة المدى.</td>
+            <td>مناعة طويلة المدى.</td></tr>
+          <tr><th scope="row">خلايا الذاكرة</th>
+            <td>لا تكوّن ذاكرة.</td>
+            <td>تكوّن ذاكرة تبقى لسنوات عديدة.</td></tr>
+          <tr><th scope="row">وقت الاستخدام</th>
+            <td>بعد الإصابة / ممكن قبل الإصابة مباشرة (لما يكون الشخص أكثر عرضة للإصابة) (مستشفى).</td>
+            <td>لازم ناخده قبل دخول الـ (M).</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-h">معلومات إضافية من الكتاب</h3>
+      <ul>
+        <li>تتكون الخلايا الليمفاوية الجزعية في نخاع العظام.</li>
+        <li>تنضج معظم (٨٠٪) الخلايا الليمفاوية الجزعية في الغدة التيموسية.</li>
+        <li>تنضج الخلايا الليمفاوية الجزعية لتصبح خلايا مناعية ذات قدرة مناعية في نخاع العظام (N.K, B) و(٢٠٪) التيموسية (T).</li>
+        <li>أكبر كتلة مفردة في الجهاز المناعي هي الطحال (تنقية الدم).</li>
+        <li>أكثر الأعضاء المناعية تخزينًا للخلايا المناعية هي العقد الليمفاوية.</li>
+        <li>أكثر الأعضاء المناعية انتشارًا هو العقد الليمفاوية (تنقية الليمف).</li>
+        <li>أثناء المراحل الجنينية تنتج خلايا الدم بواسطة الكبد، الطحال، ومع تطور نمو الجنين تنتقل هذه الوظيفة إلى نخاع العظام.</li>
+        <li>يوجد نخاع العظام داخل نسيج نظام (العظام) وهو نسيج ضام هيكلي.</li>
+        <li>يوجد الطحال في الجزء الأيسر الخلفي من المعدة وينتج الجهاز المناعي (وليس الهضمي أي الدوري).</li>
+        <li>متلازمة (Di George) اضطراب وراثي يتسبب في فشل تشكيل الغدة (التيموسية) أثناء النمو... وهذا يؤدي إلى: نقص عدد الخلايا التائية وعدم نضج الخلايا (T).</li>
+        <li>لا تتأثر الخلايا البائية (كعدد في الدم).</li>
+        <li>تؤثر على وظيفة الخلايا البائية.</li>
+        <li>مرض نقص المناعة الشديد (SCID) وهو مرض وراثي نادر يعاني فيه الجسم من غياب الخلايا الليمفاوية (العلاج) زرع نخاع عظام.</li>
+      </ul>
+      
+    </section>
+
+
+    <div class="credits">
+      <h3>المصادر والصور</h3>
+      <ul>
+        <li>شرح الدرس من كتاب الأحياء (الفصل الرابع: المناعة في الكائنات الحية).</li>
+        <li>صور توضيحية من ويكيميديا كومنز: <a href="https://commons.wikimedia.org/wiki/File:Eosinophil.jpg" target="_blank" rel="noopener">خلية حمضية</a> (Itayba &middot; CC BY-SA 4.0) &middot; <a href="https://commons.wikimedia.org/wiki/File:Macrophage_(NIH_BioArt_307).png" target="_blank" rel="noopener">خلية بلعمية كبيرة</a> (Ryan Kissinger / NIAID &middot; ملكية عامة).</li>
+      </ul>
+    </div>
+
     <div class="lesson-nav">
-      <a href="biology-v2-ch4.html">→ كل دروس الفصل</a>
       <a href="biology-v2-ch4-l2.html">→ الدرس السابق</a>
+      <a href="biology-v2-ch4.html">كل دروس الفصل</a>
+      <a href="#sharh">الشرح</a>
     </div>
   </section>
 </main>
+
 <footer>منهج الأحياء للصف الثالث الثانوي</footer>
 <script src="progress.js"></script>
 <script src="site-analytics.js" defer></script>

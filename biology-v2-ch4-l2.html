@@ -87,14 +87,49 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 .fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
 .fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
 .fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
-.fig-slot{border:1px dashed var(--border);border-radius:14px;background:var(--surface);padding:26px 16px;text-align:center;color:var(--muted);font-size:14px;margin:12px 0 0}
-.fig-slot b{display:block;color:var(--gold);font-size:15px;margin-bottom:6px}
-.status-line{display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--border);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13px;margin-top:12px}
-.btn-start{display:inline-block;margin-top:16px;background:var(--gold);color:#17130a;font-weight:800;font-size:15px;padding:12px 22px;border-radius:12px;border:1px solid var(--gold)}
-.btn-start:hover{background:var(--gold-2)}
+.book-fig{margin:18px 0 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:10px}
+.fig-pair .pair{display:flex;gap:10px;align-items:flex-start}.fig-pair .pair-item{flex:1;min-width:0;display:flex;flex-direction:column}.fig-pair .pair-item img{width:100%;max-width:none;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0}.fig-pair .pair-item .fig-credit{font-size:10px;line-height:1.5;margin-top:5px;text-align:center}.fig-stack .st-item{display:flex;flex-direction:column;margin:0 0 12px}.fig-stack .st-item:last-of-type{margin-bottom:0}.fig-stack .st-item img{width:100%;max-width:none;height:auto;margin:0}.fig-stack .st-label{font-size:12.5px;margin-top:6px;text-align:center;color:var(--text)}.fig-stack .st-item .fig-credit{font-size:10px;line-height:1.5;margin-top:2px;text-align:center}.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+.book-table caption{caption-side:top;text-align:start;font-size:13.5px;color:var(--muted);padding:0 0 8px}
+.book-table ul{padding-inline-start:18px;margin:0}
+.book-table li{margin:0 0 4px}
+@media(max-width:560px){
+  /* جدول المقارنة يتحول إلى بلوكات مرصوصة على الموبايل */
+  .book-table.compare{display:block;border:0;margin:12px 0}
+  .book-table.compare caption{display:block;font-size:13px;line-height:1.7;padding:0 2px 10px}
+  .book-table.compare thead{display:none}
+  .book-table.compare tbody{display:block}
+  .book-table.compare tr{display:block;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px 14px;margin-bottom:12px}
+  .book-table.compare td{display:block;border:0;padding:0;font-size:15px;line-height:1.75}
+  .book-table.compare td.row-label{color:var(--gold);font-weight:800;font-size:16px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
+  .book-table.compare td[data-col]:not(.row-label){margin-top:10px}
+  .book-table.compare td[data-col]:not(.row-label)::before{content:attr(data-col);display:block;color:var(--gold);font-weight:700;font-size:12.5px;margin-bottom:4px}
+  .book-table.compare ul{padding-inline-start:18px}
+  /* بقية الجداول تلف لو احتاجت */
+  .book-table:not(.compare){display:block;overflow-x:auto;font-size:13.5px}
+}
+
+.gap{border:1px dashed rgba(231,189,69,.55);background:rgba(231,189,69,.05);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px;color:var(--text)}
+.gap b{color:var(--gold)}
+.sub-h{margin:16px 0 8px;font-size:16.5px;color:var(--gold-2)}
+.qbox{border:1px solid var(--border);border-radius:14px;background:rgba(231,189,69,.06);padding:12px 14px;margin:12px 0}
+.qbox>b{display:block;color:var(--gold);margin-bottom:6px}
+.qbox ul{margin:6px 0 0}
+.book-table th,.book-table td{vertical-align:top}
+.graph-fig{max-width:420px;margin:18px auto}
+.graph-fig svg{max-width:420px}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
+
 </head>
+
 <body>
 <header>
   <a class="brand" href="index.html"><span class="brand-mark">🧬</span> الأحياء</a>
@@ -104,36 +139,762 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
   <section class="lesson-hero">
     <a class="back-link" href="biology-v2-ch4.html">→ رجوع لدروس الفصل الرابع</a>
     <span class="eyebrow">الفصل الرابع: المناعة في الكائنات الحية · الدرس الثاني</span>
-    <h1>المناعة في الإنسان</h1>
-    <p class="meta-line">الفصل الرابع · الدرس الثاني من 3</p>
-    <span class="status-line">قيد الإعداد · المحتوى والأشكال هيتضافوا من صور الكتاب</span>
+    <h1>المناعة في <span>الإنسان</span></h1>
+    <p class="meta-line">الجهاز المناعي: مكوناته، وأعضاؤه الليمفاوية، وخلاياه</p>
+    <p class="intro">الإنسان يولد ومعه جهاز مناعي كامل التكوين، لكنه بلا خبرة. الدرس ده بيتكلم عن أجزاء الجهاز المناعي واحدًا واحدًا: الجهاز الليمفاوي وأوعيته وأعضائه، وخلايا الدم البيضاء بأنواعها، والمواد الكيميائية المساعدة، والأجسام المضادة، وبعدها إزاي كل ده بيشتغل مع بعضه في خطي الدفاع.</p>
   </section>
-  <section class="section">
+
+  <section class="section lesson-ar" id="sharh" data-lesson-lang="ar">
+
     <section class="body-sec">
-      <h2>الشرح</h2>
-      <p class="note">الشرح هيتضاف من صور الكتاب زي باقي الدروس.</p>
+      <h2>تركيب الجهاز المناعي في الإنسان</h2>
+      <p>يتكون الجهاز المناعي في الإنسان من أربعة مكونات تعمل معًا للدفاع عن الجسم ضد مسببات الأمراض:</p>
+      <ul>
+        <li><strong>الخلايا</strong></li>
+        <li><strong>الأنسجة</strong></li>
+        <li><strong>الأعضاء</strong></li>
+        <li><strong>المواد الكيميائية</strong></li>
+      </ul>
+      <p>ويتكون الجهاز المناعي في الإنسان من:</p>
+      <ul>
+        <li><strong>١ الجهاز الليمفاوي (المكون الرئيسي للجهاز المناعي)</strong>، والذي يتكون من:
+          <ul>
+            <li>سائل الليمف.</li>
+            <li>أوعية ليمفاوية.</li>
+            <li>أعضاء ليمفاوية.</li>
+          </ul>
+        </li>
+        <li><strong>٢ باقي المكونات</strong>، وهي:
+          <ul>
+            <li>خلايا الدم البيضاء.</li>
+            <li>مواد كيميائية مساعدة.</li>
+            <li>أجسام مضادة كجزء من خلايا الدم البيضاء.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="note"><strong>ملاحظة:</strong> الجهاز الليمفاوي هو المكون الرئيسي للجهاز المناعي، وباقي المكونات (خلايا الدم البيضاء والمواد الكيميائية المساعدة والأجسام المضادة) تعمل من خلاله أو بمساعدة أعضائه.</div>
+      <figure class="fig"><svg viewBox="0 0 720 360" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--gold)"/></marker><marker id="arwm" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#aab2c0"/></marker></defs><circle cx="360" cy="66" r="30" fill="rgba(255,255,255,.05)" stroke="var(--fig-mut)" stroke-width="1.6"/><rect x="345" y="96" width="30" height="18" rx="6" fill="rgba(255,255,255,.05)" stroke="var(--fig-mut)" stroke-width="1.4" opacity="1"/><path d="M300 118 Q300 100 330 100 L390 100 Q420 100 420 118 L430 300 Q430 330 396 330 L324 330 Q290 330 290 300 Z" fill="rgba(255,255,255,.04)" stroke="var(--fig-mut)" stroke-width="1.6"/><rect x="300" y="240" width="26" height="90" rx="12" fill="rgba(255,255,255,.05)" stroke="var(--fig-mut)" stroke-width="1.2" opacity="1"/><rect x="394" y="240" width="26" height="90" rx="12" fill="rgba(255,255,255,.05)" stroke="var(--fig-mut)" stroke-width="1.2" opacity="1"/><circle cx="348" cy="126" r="7" fill="rgba(193,116,63,.9)" stroke="#c1743f" stroke-width="1"/><circle cx="372" cy="126" r="7" fill="rgba(193,116,63,.9)" stroke="#c1743f" stroke-width="1"/><path d="M348 152 L372 152 L378 186 L342 186 Z" fill="rgba(231,189,69,.7)" stroke="#e7bd45" stroke-width="1.2"/><ellipse cx="408" cy="214" rx="20" ry="30" fill="rgba(140,90,160,.75)" stroke="#a07ab0" stroke-width="1.2"/><circle cx="306" cy="170" r="8" fill="rgba(63,157,146,.8)" stroke="#3f9d92" stroke-width="1.2"/><circle cx="414" cy="270" r="8" fill="rgba(63,157,146,.8)" stroke="#3f9d92" stroke-width="1.2"/><circle cx="300" cy="290" r="8" fill="rgba(63,157,146,.8)" stroke="#3f9d92" stroke-width="1.2"/><ellipse cx="313" cy="290" rx="9" ry="26" fill="rgba(182,71,63,.85)" stroke="#b6473f" stroke-width="1.1"/><ellipse cx="407" cy="290" rx="9" ry="26" fill="rgba(182,71,63,.85)" stroke="#b6473f" stroke-width="1.1"/><path d="M660 110 L382 124" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="670" y="100" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">اللوزتان</text><path d="M660 168 L384 168" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="670" y="158" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">الغدة التيموسية</text><path d="M60 210 L384 212" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="52" y="200" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">الطحال</text><path d="M60 270 L326 268" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="52" y="260" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">العقد الليمفاوية</text><path d="M60 330 L300 300" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="52" y="320" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">نخاع العظم الأحمر</text></svg><figcaption>أعضاء الجهاز المناعي في الإنسان: اللوزتان والغدة التيموسية في أعلى الجسم، والطحال في البطن، والعقد الليمفاوية على مسار الأوعية الليمفاوية، ونخاع العظم الأحمر داخل العظام، ومعهما بقعة باير في الأمعاء والزائدة الدودية.</figcaption></figure>
     </section>
+
     <section class="body-sec">
-      <h2>الأشكال</h2>
-      <div class="fig-slot"><b>مكان الشكل الأول</b>الشكل هيتضاف من صور الكتاب</div>
-      <div class="fig-slot"><b>مكان الشكل الثاني</b>الشكل هيتضاف من صور الكتاب</div>
+      <h2>الليمف (Lymph)</h2>
+      <h3 class="sub-h">المفهوم</h3>
+      <ul>
+        <li>سائل شفاف يميل لونه للأصفر، يتكون من بلازما تشبه بلازما الدم عند الأنسجة، ويسير في الأوعية الليمفاوية حتى يصل للقلب.</li>
+      </ul>
+      <h3 class="sub-h">تركيبه</h3>
+      <ul>
+        <li>يتكون من بلازما، وصفيحات دموية، وخلايا دم بيضاء، وبعض البروتينات والأحماض الدهنية.</li>
+      </ul>
+      <h3 class="sub-h">آلية تكوينه</h3>
+      <ul>
+        <li>يتكون من بقايا النسيج بين الخلوي الناتج من ترشيح البلازما عند الشعيرات الدموية.</li>
+      </ul>
+      <figure class="fig"><svg viewBox="0 0 720 350" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--gold)"/></marker><marker id="arwm" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#aab2c0"/></marker></defs><path d="M300 110 Q300 92 330 92 L390 92 Q420 92 420 110 L432 330 L288 330 Z" fill="rgba(255,255,255,.03)" stroke="var(--fig-mut)" stroke-width="1.4" opacity=".7"/><line x1="250" y1="150" x2="250" y2="330" stroke="#3f9d92" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/><line x1="470" y1="150" x2="470" y2="330" stroke="#3f9d92" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/><line x1="300" y1="150" x2="300" y2="320" stroke="#3f9d92" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/><line x1="420" y1="150" x2="420" y2="320" stroke="#3f9d92" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/><path d="M250 200 Q300 230 330 240 L330 120" fill="none" stroke="#3f9d92" stroke-width="2" stroke-dasharray="5 4"/><path d="M470 200 Q420 230 390 240 L390 120" fill="none" stroke="#3f9d92" stroke-width="2" stroke-dasharray="5 4"/><line x1="360" y1="250" x2="360" y2="96" stroke="#3f9d92" stroke-width="4" stroke-linecap="round"/><path d="M360 96 Q330 70 300 84" fill="none" stroke="#5b8fc9" stroke-width="4"/><path d="M300 84 Q270 96 282 120 Q300 138 320 122" fill="none" stroke="#5b8fc9" stroke-width="4"/><ellipse cx="300" cy="104" rx="20" ry="16" fill="rgba(182,71,63,.35)" stroke="#b6473f" stroke-width="1.4"/><path d="M560 300 L486 262" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="610" y="308" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">أوعية ليمفاوية</text><path d="M560 170 L368 170" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="612" y="160" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">القناة الصدرية</text><path d="M560 60 L330 76" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="612" y="50" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">الجهاز الوريدي</text><text x="300" y="60" font-size="12" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">القلب</text></svg><figcaption>سريان الليمف: الأوعية الليمفاوية تتجمع في القناة الصدرية الصاعدة، ثم تصب في الجهاز الوريدي عند الشعيرات الدموية، فيعود الليمف إلى الدم.</figcaption></figure>
+      <p>ويسير الليمف في اتجاه واحد: من الأوعية الليمفاوية الواردة إلى العقدة الليمفاوية، ثم يخرج منها في الأوعية الليمفاوية الصادرة، حتى يصب في الوريد الأجوف العلوي ويصل إلى القلب.</p>
     </section>
+
     <section class="body-sec">
-      <h2>جدول العلاقات</h2>
-      <p class="note">لو الدرس فيه جدول علاقات، هيتضاف هنا من صور الكتاب.</p>
+      <h2>شجرة مكونات الجهاز المناعي في الإنسان</h2>
+      <p>يوضح المخطط التالي كيف يتفرع الجهاز المناعي إلى أربعة مكونات، ويتفرع كل مكون إلى أنواعه:</p>
+      <ul class="tree-list">
+        <li><strong>١ الجهاز الليمفاوي</strong>
+          <ul>
+            <li>سائل الليمف.</li>
+            <li>أوعية ليمفاوية.</li>
+            <li>أعضاء ليمفاوية، وتنقسم إلى:
+              <ul>
+                <li><strong>أولية:</strong> نخاع العظم · الغدة التيموسية.</li>
+                <li><strong>ثانوية:</strong> اللوزتان · الطحال · بقعة باير والزائدة الدودية · العقد الليمفاوية.</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><strong>٢ خلايا الدم البيضاء</strong>
+          <ul>
+            <li><strong>محببة السيتوبلازم:</strong> القاعدية · الحامضية · المتعادلة.</li>
+            <li><strong>غير محببة السيتوبلازم:</strong> الخلايا وحيدة النواة · الخلايا الليمفاوية (الخلايا البائية B · الخلايا التائية T · الخلايا القاتلة الطبيعية) · الخلايا البلعمية الكبيرة.</li>
+            <li><strong>الخلايا التائية:</strong> الخلايا التائية المساعدة T<sub>H</sub> · الخلايا التائية السامة T<sub>C</sub> · الخلايا التائية المثبطة T<sub>S</sub>.</li>
+            <li><strong>الخلايا البائية:</strong> تتحول إلى الخلايا البلازمية التي تفرز الأجسام المضادة.</li>
+          </ul>
+        </li>
+        <li><strong>٣ المواد الكيميائية المساعدة:</strong> الكيموكينات · الإنترلوكينات · المتعادلة · سلسلة المتممات · الإنترفيرونات.</li>
+        <li><strong>٤ الأجسام المضادة:</strong> IgM · IgA · IgG · IgE · IgD.</li>
+      </ul>
+      <figure class="fig"><svg viewBox="0 0 760 410" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--gold)"/></marker><marker id="arwm" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#aab2c0"/></marker></defs><rect x="590" y="178" width="140" height="54" rx="12" fill="rgba(231,189,69,.18)" stroke="#e7bd45" stroke-width="1.4" opacity="1"/><text x="660.0" y="210.0" font-size="14" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">الجهاز المناعي</text><rect x="420" y="40" width="150" height="52" rx="12" fill="rgba(91,143,78,.14)" stroke="#5b8f4e" stroke-width="1.4" opacity="1"/><text x="495.0" y="71.0" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">الأوعية الليمفاوية</text><path d="M590 205 L570 205 L570 66 L572 66" fill="none" stroke="#e7bd45" stroke-width="1.6"/><path d="M572 66 L570 66" fill="none" stroke="#e7bd45" stroke-width="1.6" marker-end="url(#arw)" stroke-linecap="round"/><rect x="420" y="130" width="150" height="52" rx="12" fill="rgba(91,143,78,.14)" stroke="#5b8f4e" stroke-width="1.4" opacity="1"/><text x="495.0" y="161.0" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">خلايا الدم البيضاء</text><path d="M590 205 L570 205 L570 156 L572 156" fill="none" stroke="#e7bd45" stroke-width="1.6"/><path d="M572 156 L570 156" fill="none" stroke="#e7bd45" stroke-width="1.6" marker-end="url(#arw)" stroke-linecap="round"/><rect x="420" y="240" width="150" height="52" rx="12" fill="rgba(91,143,78,.14)" stroke="#5b8f4e" stroke-width="1.4" opacity="1"/><text x="495.0" y="271.0" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">المواد الكيميائية المساعدة</text><path d="M590 205 L570 205 L570 266 L572 266" fill="none" stroke="#e7bd45" stroke-width="1.6"/><path d="M572 266 L570 266" fill="none" stroke="#e7bd45" stroke-width="1.6" marker-end="url(#arw)" stroke-linecap="round"/><rect x="420" y="330" width="150" height="52" rx="12" fill="rgba(91,143,78,.14)" stroke="#5b8f4e" stroke-width="1.4" opacity="1"/><text x="495.0" y="361.0" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">الأجسام المضادة</text><path d="M590 205 L570 205 L570 356 L572 356" fill="none" stroke="#e7bd45" stroke-width="1.6"/><path d="M572 356 L570 356" fill="none" stroke="#e7bd45" stroke-width="1.6" marker-end="url(#arw)" stroke-linecap="round"/><rect x="250" y="66" width="130" height="46" rx="12" fill="rgba(91,143,78,.10)" stroke="#5b8f4e" stroke-width="1.4" opacity="1"/><text x="315.0" y="94.0" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">وحيدة النواة</text><path d="M420 156 L382 89.0" fill="none" stroke="#e7bd45" stroke-width="1.6" marker-end="url(#arw)" stroke-linecap="round"/><rect x="250" y="140" width="130" height="60" rx="12" fill="rgba(91,143,78,.10)" stroke="#5b8f4e" stroke-width="1.4" opacity="1"/><text x="315.0" y="168.0" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">ليمفاوية</text><text x="315.0" y="186.0" font-size="10.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">بائية · تائية · قاتلة طبيعية</text><path d="M420 156 L382 170.0" fill="none" stroke="#e7bd45" stroke-width="1.6" marker-end="url(#arw)" stroke-linecap="round"/><rect x="250" y="214" width="130" height="46" rx="12" fill="rgba(91,143,78,.10)" stroke="#5b8f4e" stroke-width="1.4" opacity="1"/><text x="315.0" y="242.0" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">بلعمية كبيرة</text><path d="M420 156 L382 237.0" fill="none" stroke="#e7bd45" stroke-width="1.6" marker-end="url(#arw)" stroke-linecap="round"/></svg><figcaption>مكونات الجهاز المناعي وتفرعاتها: الأوعية الليمفاوية التي ينقل فيها الليمف، وخلايا الدم البيضاء (وحيدة النواة، والليمفاوية بائية وتائية وقتالة طبيعية، والبلعمية الكبيرة)، والمواد الكيميائية المساعدة كالإنترلوكينات، والأجسام المضادة التي تفرزها الخلايا البائية البلازمية.</figcaption></figure>
     </section>
-    <section class="body-sec" id="exercises">
-      <h2>المناقشة والتدريبات</h2>
-      <p class="note">المناقشة والتدريبات هتتضاف من صور الكتاب.</p>
-      <a class="btn-start" href="#exercises">ابدأ الواجب ←</a>
+
+    <section class="body-sec">
+      <h2>أولا: الجهاز الليمفاوي (Lymphoid system)</h2>
+      <h3 class="sub-h">١ الأعضاء الليمفاوية (Lymphoid organs)</h3>
+      <ul>
+        <li>تعتبر الأعضاء الليمفاوية المكون الرئيسي للجهاز الليمفاوي، وتقسم إلى نوعين أساسيين هما: <strong>أعضاء ليمفاوية أولية</strong> و<strong>أعضاء ليمفاوية ثانوية</strong>.</li>
+      </ul>
+      <table class="book-table compare">
+        <caption>المقارنة بين الأعضاء الليمفاوية الأولية والثانوية</caption>
+        <thead><tr><th>البند</th><th>أعضاء ليمفاوية أولية</th><th>أعضاء ليمفاوية ثانوية</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">الوظيفة</th>
+            <td data-col="أولية">يتم فيها إنتاج ونضج وتمييز الخلايا الليمفاوية</td>
+            <td data-col="ثانوية">لا يتم فيها إنتاج ونضج الخلايا الليمفاوية، وإنما يتم تخزينها وتنشيطها أثناء الاستجابة المناعية ضد الكائن الممرض</td></tr>
+          <tr><th scope="row">تشمل</th>
+            <td data-col="أولية">نخاع العظام والغدة التيموسية</td>
+            <td data-col="ثانوية">الطحال واللوزتين وبقع باير والزائدة الدودية والعقد الليمفاوية</td></tr>
+          <tr><th scope="row">شكل توضيحي</th>
+            <td data-col="أولية">خلايا ليمفاوية ← مرحلة الإنتاج ← نخاع العظام ← مرحلة النضج والتمييز ← الغدة التيموسية ← خلايا تائية</td>
+            <td data-col="ثانوية">سائل ← وعاء ← عقدة ليمفاوية ← وعاء</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><strong>ملاحظة:</strong> تُخزن العقد الليمفاوية كريات الدم البيضاء، لذلك يزداد عددها في الوعاء (س) أكثر من عددها في (ص).</div>
+      <p>وفيما يلي سنتناول كل نوع من الأعضاء الليمفاوية بشيء من التفصيل:</p>
     </section>
+
+    <section class="body-sec">
+      <h2>١ الأعضاء الليمفاوية الأولية</h2>
+      <h3 class="sub-h">١ نخاع العظام الأحمر (Red bone marrow)</h3>
+      <ul>
+        <li><strong>نوعه:</strong> عضو ليمفاوي أولي.</li>
+        <li><strong>مكان وجوده:</strong> العظام المسطحة، مثل: الترقوة – الكتف – الجمجمة – الضلوع – القص – الحوض، ورؤوس العظام الطويلة، مثل: الفخذ – الساق – العضد.</li>
+        <li><strong>وظيفته:</strong> مسؤول عن إنتاج جميع أنواع خلايا الدم البيضاء وإنضاجها وتمييز الخلايا الليمفاوية الثانوية.</li>
+      </ul>
+      
+      <h3 class="sub-h">زد فكرتك</h3>
+      <p>يؤدي نخاع العظام الأحمر دورًا في ثلاثة أجهزة مختلفة بالجسم على النحو التالي:</p>
+      <ul>
+        <li><strong>١ الجهاز الهيكلي:</strong> وذلك بسبب وجوده داخل العظام المسطحة وفي رؤوس العظام الطويلة المسؤولة عن دعم الجسم.</li>
+        <li><strong>٢ الجهاز الدوري:</strong> وذلك بسبب إنتاجه للعديد من مكونات الدم، مثل:
+          <ul>
+            <li>خلايا الدم الحمراء المسؤولة عن تبادل الغازات بين الرئتين والأنسجة.</li>
+            <li>خلايا الدم البيضاء المسؤولة عن الدفاع عن الجسم ضد الكائنات الممرضة (وظيفة مناعية).</li>
+            <li>الصفائح الدموية المسؤولة عن تجلط الدم لوقف النزيف.</li>
+          </ul>
+        </li>
+        <li><strong>٣ الجهاز المناعي:</strong> وذلك بسبب إنتاجه للخلايا الليمفاوية (البائية والتائية والقاتلة الطبيعية) وخلايا الدم البيضاء الأخرى، بالإضافة لكونه مكانًا لنضج كل من الخلايا الليمفاوية البائية والتائية الطبيعية.</li>
+      </ul>
+      <ul>
+        <li><strong>٢</strong> قد ينتج عن التعرض للإشعاع لفترات طويلة أو تناول بعض المضادات الحيوية تدمير نخاع العظام، وهو ما يصاحبه نقص حاد في جميع خلايا الدم المختلفة، مثل:
+          <ul>
+            <li>خلايا الدم الحمراء: مما يؤدي إلى الإصابة بفقر الدم (الأنيميا).</li>
+            <li>خلايا الدم البيضاء: مما يؤدي إلى زيادة فرص العدوى والإصابة بالكائنات الممرضة.</li>
+            <li>الصفائح الدموية: مما يؤدي إلى سيولة في الدم.</li>
+          </ul>
+        </li>
+        <li><strong>٣</strong> تتكون جميع خلايا الدم البيضاء في نخاع العظام ماعدا خلايا الدم البيضاء التائية، وتنضج جميع خلايا الدم البيضاء في نخاع العظام ماعدا الخلايا التائية.</li>
+      </ul>
+      <div class="note"><strong>إضافة إلى معلوماتك:</strong> يوجد نوعان من نخاع العظام في الجسم:
+        <ul>
+          <li><strong>نخاع العظام الأحمر:</strong> أكثر نشاطًا، حيث تنتج جميع خلايا الدم المختلفة، ويوجد بكثرة في معظم عظام الأطفال، ويستمر وجوده في العظام القصيرة والمسطحة ورؤوس العظام الطويلة لدى البالغين، ويحتوي على كمية قليلة من الدهون.</li>
+          <li><strong>نخاع العظام الأصفر:</strong> أقل نشاطًا ولا ينتج خلايا الدم، ويوجد في جسم العظام الطويلة فقط لدى البالغين (لا يوجد في أطراف العظمة)، ويحتوي على كمية كبيرة من الدهون التي تكسبه لونه الأصفر.</li>
+        </ul>
+      </div>
+      <figure class="book-fig"><img src="ch4l2-bonemarrow.jpg?v=1" alt="مقطع في نخاع العظم الأحمر" loading="lazy" decoding="async"><figcaption>نخاع العظم الأحمر: الخلايا الجذعية التي تتمايز إلى كل خلايا الدم.<span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:2205_Bone_Marrow.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; OpenStax Anatomy and Physiology &middot; CC BY 4.0</span></figcaption></figure>
+    </section>
+
+    <section class="body-sec">
+      <h3 class="sub-h">٢ الغدة التيموسية (Thymus gland)</h3>
+      <ul>
+        <li><strong>نوعها:</strong> عضو ليمفاوي أولي، وغدة صماء.</li>
+        <li><strong>مكان وجودها:</strong> تقع على القصبة الهوائية أعلى القلب وخلف عظمة القص.</li>
+        <li><strong>وظيفتها:</strong> إفراز هرمون التيموسين الذي يحفز نضج الخلايا الليمفاوية الجذعية إلى الخلايا التائية (T)، وتمييزها إلى أنواعها المختلفة (المساعدة – السامة «القاتلة» – المثبطة «الكابحة») داخل الغدة التيموسية.</li>
+      </ul>
+      
+      <h3 class="sub-h">زد فكرتك</h3>
+      <ul>
+        <li><strong>١</strong> تنتمي الغدة التيموسية تركيبيًا إلى جهازين من أجهزة الجسم هما الجهاز المناعي وجهاز الغدد الصماء.</li>
+        <li><strong>٢</strong> يزداد نشاط الغدة التيموسية في الأطفال عقب الإصابة بالسرطان أو الأمراض الفيروسية، وذلك لتزيد من عدد وتنشيط الخلايا الليمفاوية التائية التي تقوم بمهاجمة الخلايا الغريبة عن الجسم.</li>
+        <li><strong>٣</strong> يقل حجم الغدة التيموسية تدريجيًا مع تقدم العمر حتى تضمر عند البالغين.</li>
+      </ul>
+      
+      
+    </section>
+
+    <section class="body-sec">
+      <h2>٢ الأعضاء الليمفاوية الثانوية</h2>
+      <table class="book-table compare">
+        <caption>الأعضاء الليمفاوية الثانوية: الوصف ومكان الوجود والوظيفة</caption>
+        <thead><tr><th>البند</th><th>اللوزتان<br>Palatine tonsils</th><th>بقعة باير<br>Peyer's patches</th><th>الزائدة الدودية<br>Appendix</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">الوصف</th>
+            <td data-col="اللوزتان">عضو ليمفاوي ثانوي يتجمع في شكل غدتين ليمفاويتين</td>
+            <td data-col="بقعة باير">عضو ليمفاوي ثانوي عبارة عن عدد صغير من الخلايا الليمفاوية تتجمع على شكل لطخ أو بقع</td>
+            <td data-col="الزائدة">—</td></tr>
+          <tr><th scope="row">مكان الوجود</th>
+            <td data-col="اللوزتان">تقعان على جانبي الجزء الخلفي من الفم</td>
+            <td data-col="بقعة باير">تنتشر في الغشاء المخاطي المبطن للجزء السفلي من الأمعاء الدقيقة</td>
+            <td data-col="الزائدة">توجد في الجزء السفلي الأيمن من التجويف البطني عند بداية الأمعاء الغليظة</td></tr>
+          <tr><th scope="row">الوظيفة</th>
+            <td data-col="اللوزتان">التقاط أي ميكروب أو جسم غريب يدخل مع الطعام أو الهواء ومنع دخوله للجسم، وذلك بما تحتويه من خلايا الدم البيضاء</td>
+            <td data-col="بقعة باير">تلعب دورًا في الاستجابة المناعية ضد الكائنات الممرضة التي تدخل في الأمعاء</td>
+            <td data-col="الزائدة">تلعب دورًا في الاستجابة المناعية ضد الكائنات الممرضة التي تدخل في الأمعاء</td></tr>
+        </tbody>
+      </table>
+      
+      
+    </section>
+
+    <section class="body-sec">
+      <h3 class="sub-h">٣ الطحال (Spleen)</h3>
+      <ul>
+        <li><strong>الوصف:</strong> عبارة عن عضو ليمفاوي صغير لا يزيد حجمه عن «كف اليد»، ولونه أحمر قاتم.</li>
+        <li><strong>مكان وجوده:</strong> يقع في الجانب العلوي الأيسر من تجويف البطن.</li>
+        <li><strong>وظيفته:</strong> يلعب دورًا مهمًا في مناعة الجسم، حيث يحتوي على:
+          <ul>
+            <li>الكثير من خلايا الدم البيضاء التي تسمى «الخلايا البلعمية الكبيرة»، وتقوم ببلع كل ما هو غريب عن الجسم، سواء كانت ميكروبات أو أجسامًا غريبة أو خلايا جسدية هرمة (مسنة) ككرات الدم الحمراء المسنة، وتهضمها إلى مكوناتها الأولية ليتخلص منها الجسم.</li>
+            <li>خلايا دم بيضاء أخرى تسمى «الخلايا الليمفاوية».</li>
+          </ul>
+        </li>
+      </ul>
+      
+      <figure class="book-fig"><img src="ch4l2-spleen.jpg?v=1" alt="الطحال" loading="lazy" decoding="async"><figcaption>الطحال: أكبر الأعضاء الليمفاوية، يحوي لبًا أحمر ولبًا أبيض.<span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Illu_spleen_ar.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; بدارين &middot; ملكية عامة</span></figcaption></figure>
+      <h3 class="sub-h">زد فكرتك</h3>
+      <ul>
+        <li><strong>١</strong> يعمل الطحال على تفتيت وتحطيم كريات الدم المسنة، وذلك لاحتوائه على الخلايا البلعمية، ولذلك عند استئصاله من الجسم يزداد عدد كريات الدم المسنة في الدم.</li>
+        <li><strong>٢</strong> ينتج عن تكسير كريات الدم الحمراء كمية محدودة من الحديد يتم نقلها من الطحال إلى نخاع العظام الأحمر لتدخل في تصنيع كريات دم حمراء جديدة تحل محل المُفتَّتة.</li>
+      </ul>
+      
+      <ul>
+        <li><strong>٣</strong> قد ينتج عن بعض الأمراض تضخم مزمن في الطحال، وبالتالي يزداد معدل تكسيره لخلايا الدم الحمراء بسبب وجود الخلايا البلعمية الكبيرة، مما يؤدي للإصابة بمرض فقر الدم (الأنيميا) والذي يصاحبه نقص شديد في عدد كريات الدم الحمراء.</li>
+        <li><strong>٤</strong> العقد الليمفاوية مسؤولة عن تنقية الليمف مما يعلق به من ميكروبات وجراثيم، بينما الطحال مسؤول عن تنقية الدم من حطام الخلايا والكائنات المرضية.</li>
+        <li><strong>٥</strong> عدد الأوعية الليمفاوية الواردة للعقدة الليمفاوية أكبر من عدد الأوعية الليمفاوية الصادرة عنها، لضمان جودة التصفية.</li>
+        <li><strong>٦</strong> تورم العقد الليمفاوية وانتفاخها قد يدل على وجود التهابات نتيجة عدوى ميكروبية أو أورام سرطانية في الأنسجة القريبة منها، لذا يمكن الاعتماد عليها في تشخيص بعض الأمراض.</li>
+      </ul>
+    </section>
+
+    <section class="body-sec">
+      <h3 class="sub-h">٤ العقد الليمفاوية (Lymph nodes)</h3>
+      <ul>
+        <li><strong>الوصف:</strong> تجمعات يتراوح حجمها بين رأس الدبوس وبذرة الفول الصغيرة.</li>
+        <li><strong>الموقع:</strong> توجد على طول شبكة الأوعية الليمفاوية الموجودة في جميع أجزاء الجسم، مثل: تحت الإبطين، على جانبي العنق، أعلى الفخذ، بالقرب من أعضاء الجسم الداخلية.</li>
+        <li><strong>التركيب:</strong>
+          <ul>
+            <li><strong>١</strong> تنقسم من الداخل إلى جيوب تمتلئ بـ: الخلايا الليمفاوية البائية (B)، والخلايا الليمفاوية التائية (T)، والخلايا البلعمية الكبيرة، وبعض أنواع خلايا الدم البيضاء التي تخلص الليمف مما به من جراثيم وميكروبات وحطام الخلايا.</li>
+            <li><strong>٢</strong> تتصل بها عدة أوعية ليمفاوية تعمل على نقل الليمف من الخلايا والأنسجة المختلفة إلى العقدة الليمفاوية لترشحه وتخلصه من مسببات الأمراض.</li>
+          </ul>
+        </li>
+        <li><strong>الوظيفة:</strong>
+          <ul>
+            <li><strong>١</strong> تنقي الليمف مما يعلق به من جراثيم وميكروبات وحطام الخلايا.</li>
+            <li><strong>٢</strong> تخزن خلايا الدم البيضاء (الخلايا الليمفاوية) التي تساعد في محاربة مسببات الأمراض.</li>
+          </ul>
+        </li>
+      </ul>
+      
+      
+    </section>
+
+    <section class="body-sec">
+      <h2>ثانيًا: خلايا الدم البيضاء (White Blood Cells)</h2>
+      <ul>
+        <li><strong>الأساس العلمي الذي تُصنف عليه خلايا الدم البيضاء:</strong> وجود نوع خاص من الحبيبات تحتوي على مواد كيميائية تختلف في قابليتها للصبغة الحامضية والقاعدية والمتعادلة.</li>
+        <li>تنقسم خلايا الدم البيضاء إلى نوعين أساسيين هما: <strong>الخلايا المحببة (Granulocytes)</strong> و<strong>الخلايا غير المحببة (Agranulocytes)</strong>.</li>
+      </ul>
+      <table class="book-table compare">
+        <caption>تصنيف خلايا الدم البيضاء</caption>
+        <thead><tr><th>البند</th><th>الخلايا المحببة (Granulocytes)</th><th>الخلايا غير المحببة (Agranulocytes)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">تواجد الحبيبات</th>
+            <td data-col="محببة">تحتوي على حبيبات في السيتوبلازم تلون بأصباغ معينة</td>
+            <td data-col="غير محببة">لا تحتوي على حبيبات في السيتوبلازم</td></tr>
+          <tr><th scope="row">تشمل</th>
+            <td data-col="محببة">الخلايا الحامضية (Eosinophils) · الخلايا القاعدية (Basophils) · الخلايا المتعادلة (Neutrophils) · الخلايا الصارية (Mast cells)</td>
+            <td data-col="غير محببة">الخلايا الليمفاوية (Lymphocytes) · الخلايا وحيدة النواة (Monocytes) · الخلايا البلعمية الكبيرة (Macrophage)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="body-sec">
+      <h2>١ خلايا الدم البيضاء المحببة (Granulocytes)</h2>
+      <table class="book-table compare">
+        <caption>أنواع الخلايا المحببة وشكلها ووظيفتها</caption>
+        <thead><tr><th>البند</th><th>الخلايا القاعدية (Basophils)</th><th>الخلايا الحامضية (Eosinophils)</th><th>الخلايا المتعادلة (Neutrophils)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">الشكل التوضيحي</th>
+            <td data-col="القاعدية">خلية بحبيبات زرقاء داكنة تغطي معظم السيتوبلازم والنواة</td>
+            <td data-col="الحامضية">خلية بحبيبات حمراء برتقالية ونواة مزدوجة الفصوص</td>
+            <td data-col="المتعادلة">خلية بنواة متعددة الفصوص وحبيبات دقيقة متعادلة الصبغة</td></tr>
+          <tr><th scope="row">الوظيفة</th>
+            <td data-col="الوظيفة" colspan="3">مكافحة العدوى خاصة العدوى البكتيرية والالتهابات، وذلك لأنها: (١) تحتوي على حبيبات تقوم بتفتيت خلايا الكائنات المرضية المهاجمة للجسم. (٢) تقوم ببلعمة (ابتلاع وهضم) الكائنات المرضية.</td></tr>
+        </tbody>
+      </table>
+      
+      
+      <div class="note"><strong>Key Points:</strong>
+        <ul>
+          <li><strong>١</strong> يمكن التمييز بين خلايا الدم البيضاء الحامضية والقاعدية والمتعادلة عن طريق: شكل النواة داخل الخلايا · حجم الخلايا · لون الحبيبات الظاهرة بداخلها تحت المجهر.</li>
+          <li><strong>٢</strong> تبقي خلايا الدم البيضاء الحامضية والقاعدية والمتعادلة فترة قصيرة نسبيًا تتراوح بين عدة ساعات إلى عدة أيام في الدورة الدموية.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="body-sec">
+      <h2>٢ خلايا الدم البيضاء غير المحببة (Agranulocytes)</h2>
+      <p>تشمل: (١) الخلايا وحيدة النواة. (٢) الخلايا البلعمية الكبيرة. (٣) الخلايا الليمفاوية.</p>
+      <table class="book-table compare">
+        <caption>الخلايا وحيدة النواة والخلايا البلعمية الكبيرة</caption>
+        <thead><tr><th>البند</th><th>الخلايا وحيدة النواة (Monocytes)</th><th>الخلايا البلعمية الكبيرة (Macrophage)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">مكان التواجد</th>
+            <td data-col="وحيدة">توجد في الدم</td>
+            <td data-col="بلعمية">توجد في الدم والأنسجة</td></tr>
+          <tr><th scope="row">الوظيفة</th>
+            <td data-col="وحيدة">تتحول إلى خلايا بلعمية عند الحاجة، والتي تلتهم الكائنات الغريبة عن الجسم</td>
+            <td data-col="بلعمية">(١) ابتلاع الكائنات المرضية (القيام بعملية البلعمة).<br>(٢) تقوم بتقديم أنتيجينات هذه الكائنات المرضية إلى الخلايا التائية المساعدة لكي تتعرف إحدى أنواع تلك الخلايا المتخصصة على الكائن المرضي والارتباط بأنتيجين ذلك الكائن، مما يؤدي إلى تنشيط ذلك النوع من الخلايا التائية المساعدة فيقوم بتحفيز: الخلايا البائية لإفراز أجسام مضادة · الخلايا التائية السامة (القاتلة) لقتل الخلايا المصابة.</td></tr>
+        </tbody>
+      </table>
+      <figure class="book-fig"><img src="ch4l2-macrophage.jpg?v=1" alt="خلية بلعمية كبيرة" loading="lazy" decoding="async"><figcaption>الخلية البلعمية الكبيرة تحيط بالميكروب وتبتلعه داخل فجوة هضمية.<span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Macrophage_(NIH_BioArt_307).png" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Courtesy of NIAID
+
+Ryan Kissinger &middot; ملكية عامة</span></figcaption></figure>
+      <div class="note"><strong>الأنتيجينات (Antigens):</strong> مركبات (بروتينات أو جليكوبروتينات) موجودة على سطح أو غشاء الكائن الممرض، تميزه عن أي كائن آخر لأنها تختلف من كائن إلى آخر.</div>
+    </section>
+
+    <section class="body-sec">
+      <h2>٣ الخلايا الليمفاوية (Lymphocytes)</h2>
+      <ul>
+        <li><strong>وصفها:</strong> نوع من خلايا الدم البيضاء غير المحببة.</li>
+        <li><strong>مكان التكوين:</strong> تتكون جميع الخلايا الليمفاوية في نخاع العظام الأحمر.</li>
+        <li><strong>القدرة المناعية:</strong>
+          <ul>
+            <li><strong>١</strong> في بداية تكوينها: لا يكون لها أي قدرة مناعية.</li>
+            <li><strong>٢</strong> بعد نضجها وتمييزها: تتحول إلى خلايا ذات قدرة مناعية.</li>
+          </ul>
+        </li>
+      </ul>
+      <figure class="fig"><svg viewBox="0 0 560 260" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+        <line x1="70" y1="210" x2="500" y2="210" stroke="var(--border)" stroke-width="1.6"/>
+        <line x1="70" y1="210" x2="70" y2="40" stroke="var(--border)" stroke-width="1.6"/>
+        <line x1="215" y1="210" x2="215" y2="52" stroke="var(--gold)" stroke-width="1.8" stroke-dasharray="6 5"/>
+        <path d="M70 200 L215 200 L300 72 L500 72" fill="none" stroke="#5b8f4e" stroke-width="3"/>
+        <text x="270" y="30" font-size="15" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--gold)">لحظة النضج والتمييز</text>
+        <text x="140" y="240" font-size="15" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--muted)">مرحلة الإنتاج</text>
+        <text x="400" y="240" font-size="15" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--muted)">مرحلة النضج والتمييز</text>
+        <text x="520" y="215" font-size="15" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--muted)">الزمن</text>
+        <text x="52" y="34" font-size="15" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--muted)">القدرة المناعية</text>
+      </svg><figcaption>العلاقة بين القدرة المناعية للخلايا الليمفاوية والزمن: تظل بلا قدرة مناعية خلال مرحلة الإنتاج، ثم ترتفع قدرتها بعد النضج والتمييز.</figcaption></figure>
+      <h3 class="sub-h">مواقع تكوين ونضج وتخزين الخلايا الليمفاوية</h3>
+      <ul>
+        <li><strong>موضع التكوين والنضج:</strong> نخاع العظام الأحمر (للخلايا البائية) والغدة التيموسية (لنضج الخلايا التائية).</li>
+        <li><strong>موضع التخزين:</strong> العقدة الليمفاوية.</li>
+      </ul>
+      
+      <h3 class="sub-h">أنواع الخلايا الليمفاوية</h3>
+      <p>يوجد ثلاثة أنواع من الخلايا الليمفاوية في الدم كما يلي:</p>
+      <ul>
+        <li><strong>١ الخلايا البائية (B-cells).</strong></li>
+        <li><strong>٢ الخلايا التائية (T-cells)</strong>، تتمايز إلى ثلاثة أنواع، هي:
+          <ul>
+            <li>Helper T-cells (T<sub>H</sub>) الخلايا التائية المساعدة.</li>
+            <li>Cytotoxic T-cells (T<sub>C</sub>) الخلايا التائية السامة «القاتلة».</li>
+            <li>Suppressor T-cells (T<sub>S</sub>) الخلايا التائية المثبطة «الكابحة».</li>
+          </ul>
+        </li>
+        <li><strong>٣ الخلايا القاتلة الطبيعية (Natural killer cells – NK).</strong></li>
+      </ul>
+      
+    </section>
+
+    <section class="body-sec">
+      <h2>مقارنة بين أنواع الخلايا الليمفاوية</h2>
+      <p>ويمكن المقارنة بينهم كالتالي:</p>
+      <table class="book-table compare">
+        <caption>الخلايا البائية والخلايا التائية والخلايا القاتلة الطبيعية</caption>
+        <thead><tr><th>البند</th><th>الخلايا البائية B-cells</th><th>الخلايا التائية T-cells</th><th>الخلايا القاتلة الطبيعية NK</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">نسبتها</th>
+            <td data-col="بائية">حوالي ١٠ : ١٥% من الخلايا الليمفاوية بالدم</td>
+            <td data-col="تائية">حوالي ٨٠% من الخلايا الليمفاوية بالدم</td>
+            <td data-col="NK">حوالي ٥ : ١٠% من الخلايا الليمفاوية بالدم</td></tr>
+          <tr><th scope="row">مكان التكوين</th>
+            <td data-col="الكل" colspan="3">نخاع العظام الأحمر</td></tr>
+          <tr><th scope="row">مكان النضج والتمييز</th>
+            <td data-col="بائية">نخاع العظام الأحمر</td>
+            <td data-col="تائية">الغدة التيموسية</td>
+            <td data-col="NK">نخاع العظام الأحمر</td></tr>
+          <tr><th scope="row">الوظيفة</th>
+            <td data-col="بائية">التعرف على أي ميكروبات أو مواد غريبة عن الجسم (بكتيريا، فيروس)، ثم الارتباط بالكائنات المرضية عن طريق مستقبلاتها وإنتاج أجسام مضادة تقوم بتدميرها.</td>
+            <td data-col="تائية">تتميز إلى ثلاثة أنواع، لكل منها وظيفتها كما يلي:
+              <ul>
+                <li><strong>تائية مساعدة T<sub>H</sub>:</strong> تنشط الأنواع الأخرى من الخلايا التائية وتحفيزها للقيام باستجابتها المناعية · تحفز الخلايا البائية لإنتاج الأجسام المضادة.</li>
+                <li><strong>تائية سامة (قاتلة) T<sub>C</sub>:</strong> مهاجمة الخلايا الغريبة عن الجسم مثل الخلايا السرطانية والأعضاء المزروعة وخلايا الجسم المصابة بالفيروس.</li>
+                <li><strong>تائية مثبطة (كابحة) T<sub>S</sub>:</strong> تنظيم درجة الاستجابة المناعية للحد المطلوب · تثبيط أو كبح عمل الخلايا البائية والخلايا التائية بعد القضاء على الكائن الممرض.</li>
+              </ul>
+            </td>
+            <td data-col="NK">مهاجمة خلايا الجسم المصابة بالفيروس والخلايا السرطانية والأعضاء المزروعة، حيث تفرز هذه الخلايا البروتين المسمى صانع الثقوب أو البيرفورين الذي يصنع ثقوبًا في الخلايا المصابة ويدمرها.</td></tr>
+        </tbody>
+      </table>
+      
+      <h3 class="sub-h">ملاحظات</h3>
+      <ul>
+        <li><strong>١</strong> الخلايا البلعمية حجمها أكبر من خلايا الدم البيضاء، بينما أصغرها حجمًا هي الخلايا الليمفاوية.</li>
+        <li><strong>٢</strong> الخلايا الليمفاوية كبيرة الحجم نسبيًا وتشغل معظم حجم السيتوبلازم، مقارنة بباقي خلايا الدم البيضاء الأخرى.</li>
+      </ul>
+      <h3 class="sub-h">أوجه الشبه والاختلاف بين الخلايا القاتلة الطبيعية (NK) والخلايا التائية السامة (T<sub>C</sub>)</h3>
+      <table class="book-table compare">
+        <caption>مقارنة بين NK و T<sub>C</sub></caption>
+        <thead><tr><th>البند</th><th>الخلايا القاتلة الطبيعية (NK)</th><th>الخلايا التائية السامة (T<sub>C</sub>)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">النوع</th><td data-col="الكل" colspan="2">خلايا دم بيضاء غير محببة السيتوبلازم</td></tr>
+          <tr><th scope="row">مكان التكوين</th><td data-col="الكل" colspan="2">نخاع العظام</td></tr>
+          <tr><th scope="row">مكان النضج والتمييز</th>
+            <td data-col="NK">نخاع العظام</td>
+            <td data-col="TC">الغدة التيموسية</td></tr>
+          <tr><th scope="row">خط الدفاع الذي تنتمي إليه</th>
+            <td data-col="NK">الثاني والثالث</td>
+            <td data-col="TC">الثالث فقط</td></tr>
+          <tr><th scope="row">التخصص</th>
+            <td data-col="NK">غير متخصصة</td>
+            <td data-col="TC">متخصصة</td></tr>
+        </tbody>
+      </table>
+      
+    </section>
+
+    <section class="body-sec">
+      <h2>قوانين ومسائل</h2>
+      <div class="note"><strong>لحساب متوسط عدد الخلايا</strong> = (أقل عدد + أكبر عدد) ÷ ٢</div>
+      <table class="book-table compare">
+        <caption>نسب الخلايا الليمفاوية في الدم ومتوسطاتها</caption>
+        <thead><tr><th>البند</th><th>الخلايا البائية B-cells</th><th>الخلايا التائية T-cells</th><th>الخلايا القاتلة الطبيعية NK</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">نسبتها</th>
+            <td data-col="بائية">١٠ : ١٥% من خلايا الدم الليمفاوية</td>
+            <td data-col="تائية">٨٠% من خلايا الدم الليمفاوية</td>
+            <td data-col="NK">٥ : ١٠% من خلايا الدم الليمفاوية</td></tr>
+          <tr><th scope="row">المتوسط</th>
+            <td data-col="بائية">١٢,٥</td>
+            <td data-col="تائية">—</td>
+            <td data-col="NK">٧,٥</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>عدد الخلايا الليمفاوية التائية = (عدد الخلايا الليمفاوية × ٨٠) ÷ ١٠٠</li>
+        <li>متوسط عدد الخلايا الليمفاوية البائية = (عدد الخلايا الليمفاوية × ١٢,٥) ÷ ١٠٠</li>
+        <li>متوسط عدد الخلايا القاتلة الطبيعية = (عدد الخلايا الليمفاوية × ٧,٥) ÷ ١٠٠</li>
+      </ul>
+      <div class="qbox">
+        <b>مثال (١)</b>
+        <p>إذا كان متوسط عدد الخلايا الليمفاوية في عينة دم يساوي ٢٨٠٠ خلية، احسب: (١) أكبر وأقل عدد من الخلايا البائية في هذه العينة. (٢) متوسط عدد الخلايا البائية في هذه العينة. (٣) أكبر وأقل عدد من الخلايا القاتلة الطبيعية في هذه العينة. (٤) متوسط عدد الخلايا القاتلة الطبيعية في هذه العينة.</p>
+        <b>الإجابة</b>
+        <ul>
+          <li>أكبر عدد من الخلايا البائية = ٢٨٠٠ × (١٥ ÷ ١٠٠) = ٤٢٠ خلية.</li>
+          <li>أقل عدد من الخلايا البائية = ٢٨٠٠ × (١٠ ÷ ١٠٠) = ٢٨٠ خلية.</li>
+          <li>متوسط عدد الخلايا البائية = ٢٨٠٠ × (١٢,٥ ÷ ١٠٠) = ٣٥٠ خلية.</li>
+          <li>أكبر عدد من الخلايا القاتلة الطبيعية = ٢٨٠٠ × (١٠ ÷ ١٠٠) = ٢٨٠ خلية.</li>
+          <li>أقل عدد من الخلايا القاتلة الطبيعية = ٢٨٠٠ × (٥ ÷ ١٠٠) = ١٤٠ خلية.</li>
+          <li>متوسط عدد الخلايا القاتلة الطبيعية = ٢٨٠٠ × (٧,٥ ÷ ١٠٠) = ٢١٠ خلية.</li>
+        </ul>
+      </div>
+      <div class="qbox">
+        <b>مثال (٢)</b>
+        <p>إذا كان متوسط عدد الخلايا البائية في قطرة دم شخص حوالي ٤٠٠ خلية، فاحسب متوسط عدد الخلايا التائية في نفس القطرة.</p>
+        <b>الإجابة</b>
+        <ul>
+          <li>متوسط نسبة عدد الخلايا البائية = (١٠ + ١٥) ÷ ٢ = ١٢,٥% من الخلايا الليمفاوية.</li>
+          <li>متوسط نسبة عدد الخلايا التائية = ٨٠%.</li>
+          <li>باستخدام التناسب: ٤٠٠ خلية ← ١٢,٥% ، س خلية ← ٨٠%.</li>
+          <li>متوسط عدد الخلايا التائية = (٤٠٠ × ٨٠) ÷ ١٢,٥ = ٢٥٦٠ خلية.</li>
+        </ul>
+      </div>
+      
+    </section>
+
+    <section class="body-sec">
+      <h2>ثالثًا: المواد الكيميائية المساعدة</h2>
+      <h3 class="sub-h">١ الإنترلوكينات (Interleukines)</h3>
+      <ul>
+        <li>تعمل كأداة اتصال / ربط بين خلايا الجهاز المناعي.</li>
+        <li>تعمل كأداة اتصال / ربط بين الجهاز المناعي وخلايا الجسم الأخرى.</li>
+        <li>مساعدة الجهاز المناعي في أداء وظيفته المناعية.</li>
+      </ul>
+      <figure class="fig"><svg viewBox="0 0 560 230" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="300" cy="60" r="42" fill="#c1743f"/><text x="300" y="66" font-size="14" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#fff">الخلايا المناعية</text>
+        <circle cx="170" cy="150" r="42" fill="#c1743f"/><text x="170" y="156" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#fff">الأعضاء المناعية</text>
+        <circle cx="430" cy="150" r="42" fill="#c1743f"/><text x="430" y="156" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#fff">الجهاز المناعي</text>
+        <path d="M300 102 L300 118 L200 118 L200 108" fill="none" stroke="var(--gold)" stroke-width="2"/>
+        <path d="M300 102 L300 118 L420 118 L420 108" fill="none" stroke="var(--gold)" stroke-width="2"/>
+        <path d="M250 150 L340 150" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="300" y="216" font-size="14" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--muted)">الإنترلوكينات: ربط وتنشيط متبادل بين الخلايا والأعضاء والجهاز المناعي</text>
+      </svg><figcaption>الإنترلوكينات تربط خلايا الجهاز المناعي ببعضها وبأعضاء الجهاز المناعي وبخلايا الجسم الأخرى، وتساعد الجهاز المناعي على أداء وظيفته.</figcaption></figure>
+      <h3 class="sub-h">مثال</h3>
+      <p>الإنترلوكين-٢ (IL-2): تفرزه الخلايا التائية المساعدة (T<sub>H</sub>) فينشط الخلايا البائية (B) على الانقسام والتمييز إلى خلايا بلازمية تفرز الأجسام المضادة (AB).</p>
+      <h3 class="sub-h">٢ المتممات – المكملات (Complements)</h3>
+      <ul>
+        <li>معظمها غير متخصصة.</li>
+        <li>تتم (تكمل) عمل الأجسام المضادة.</li>
+        <li>تُصنع في الكبد ثم تصب في الدم، ومنها إلى الأنسجة المختلفة.</li>
+        <li>توجد في الدم بصورة غير نشطة.</li>
+        <li>مجموعة متنوعة من البروتينات والإنزيمات.</li>
+        <li>يؤدي ارتباط الجسم المضاد بالأنتيجين إلى تنشيط المتممات التي تقوم بتدمير الكائن الممرض عن طريق:
+          <ul>
+            <li><strong>١</strong> تكسير / تحلل / تفتيت أنتيجينات الميكروب.</li>
+            <li><strong>٢</strong> إذابة محتوياته فتجعل الميكروب أكثر ضعفًا ← أكثر عرضة للالتهام من قبل البلعمة الكبيرة وكرات الدم البيضاء.</li>
+          </ul>
+        </li>
+      </ul>
+      
+      <h3 class="sub-h">الوظيفة</h3>
+      <p>تشمل المتممات الأنواع من (C1 : C9):</p>
+      <ul>
+        <li>تدمير الميكروبات الموجودة بالدم، حيث ترتبط بالأجسام المضادة ثم تقوم بتحليل الأنتيجينات الموجودة على سطح الميكروبات وإذابة محتوياتها، فتجعلها في متناول خلايا الدم البيضاء لكي تلتهمها وتقضي عليها.</li>
+        <li>تتفاعل بعد تنشيطها مع السموم التي تفرزها الكائنات المرضية تفاعلًا متسلسلًا، مما يؤدي إلى إبطال مفعولها والتهامها من قبل البلعمة.</li>
+      </ul>
+      
+      <h3 class="sub-h">٣ الكيموكينات</h3>
+      <ul>
+        <li>تفرز الكيموكينات ← عوامل جذب للـ:
+          <ul>
+            <li><strong>١</strong> الخلايا البلعمية الكبيرة الدوارة في الدم.</li>
+            <li><strong>٢</strong> بعض خلايا الدم البيضاء الأخرى مثل وحيدة النواة ← لموقع الإصابة بأعداد صغيرة.</li>
+          </ul>
+        </li>
+      </ul>
+      
+      <div class="note"><strong>الوظيفة:</strong> تمثل عوامل جذب للخلايا البلعمية المتحركة مع الدم بأعداد كبيرة نحو موقع تواجد الميكروبات، وذلك للحد من تكاثر وانتشار الميكروبات.</div>
+      <h3 class="sub-h">٤ الإنترفيرونات</h3>
+      <ul>
+        <li>مواد (Pr) (عدة أنواع) غير متخصصة لفيروس معين.</li>
+        <li>تنتج من الخلايا المصابة بالفيروس ← ترتبط بالخلايا (السليمة) التي لم تُصب بالفيروس من قبل (المجاورة المصابة).</li>
+        <li>تحفزها على إنتاج نوع من الإنزيمات التي تنشط عمل إنزيمات نسخ الحمض النووي، خاصة الفيروسات التي تحتوي على الحمض النووي (RNA) ← تحد من تكاثر وانتشار الفيروسات.</li>
+      </ul>
+      
+    </section>
+
+    <section class="body-sec">
+      <h2>الأجسام المضادة</h2>
+      <h3 class="sub-h">مقدمة</h3>
+      <ul>
+        <li><strong>ملامح (الأنتيجينات · مستضدات · مولدات الضد):</strong> لكل ميكروب أنتيجين معين خاص به، والأجسام المضادة «متخصصة» ضد ميكروب واحد (A) وتتعرف عليه وترتبط به.</li>
+        <li>تنتج البائية البلازمية (Plasma cells) أجسامًا مضادة متخصصة لنفس نوع الميكروب.</li>
+      </ul>
+      <h3 class="sub-h">التعريف</h3>
+      <ul>
+        <li>عبارة عن مواد بروتينية تسمى بالجلوبيولينات المناعية (Immuno-globulines) وتأخذ شكل الحرف (Y)، وهي عبارة عن مواد متخصصة.</li>
+        <li>أي بروتين عبارة عن مجموعة من الأحماض الأمينية:
+          <ul>
+            <li><strong>١</strong> متماسكة بروابط تسمى بالروابط (الببتيدية).</li>
+            <li><strong>٢</strong> كل الروابط الموجودة داخل الأحماض الأمينية (تساهمية).</li>
+          </ul>
+        </li>
+      </ul>
+      
+      <div class="note"><strong>هام:</strong> هناك نوع من أنواع الروابط التي تدخل في بناء البروتين وهي مسئولة عن الشكل الفراغي للبروتين، وهي <strong>الروابط الهيدروجينية</strong>.</div>
+      <h3 class="sub-h">المنشأ</h3>
+      <ul>
+        <li>توجد على سطح الأجسام الغريبة كالبكتيريا مركبات تسمى بالأنتيجينات أو المستضدات أو مولدات الضد.</li>
+        <li>تقوم الخلايا (B) بالتعرف على هذه الأجسام ثم ترتبط بها عن طريق مستقبلاتها المناعية.</li>
+        <li>تتحول الخلايا (B) إلى خلايا بائية بلازمية متخصصة تنتج الأجسام المضادة.</li>
+      </ul>
+      <h3 class="sub-h">التركيب</h3>
+      <p>يتكون الجسم المضاد من:</p>
+      <ul>
+        <li><strong>١ سلسلتان ثقيلتان</strong> تسمى بالسلاسل الطويلة، وترتبطان معًا عن طريق: رابطة كبريتيدية ثنائية (S — S).</li>
+        <li><strong>٢ سلسلتان خفيفتان</strong> تسمى بالسلاسل القصيرة، وترتبط السلاسل الطويلة مع السلاسل القصيرة بـ: رابطة كبريتيدية ثنائية (S — S).</li>
+      </ul>
+      <figure class="fig"><svg viewBox="0 0 720 320" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--gold)"/></marker><marker id="arwm" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#aab2c0"/></marker></defs><path d="M360 300 L360 196 L268 104" fill="none" stroke="#5b8fc9" stroke-width="14" stroke-linecap="round"/><path d="M360 300 L360 196 L452 104" fill="none" stroke="#5b8fc9" stroke-width="14" stroke-linecap="round"/><line x1="334" y1="168" x2="242" y2="76" stroke="#e7bd45" stroke-width="12" stroke-linecap="round"/><line x1="386" y1="168" x2="478" y2="76" stroke="#e7bd45" stroke-width="12" stroke-linecap="round"/><path d="M224 64 L248 64 L236 46 Z" fill="rgba(182,71,63,.85)" stroke="#c85a4f" stroke-width="1.2"/><path d="M472 64 L496 64 L484 46 Z" fill="rgba(182,71,63,.85)" stroke="#c85a4f" stroke-width="1.2"/><text x="360" y="250" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">منطقة ثابتة</text><text x="212" y="214" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)" font-weight="400">منطقة متغيرة</text><path d="M140 150 L300 120" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="120" y="140" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">سلسلة خفيفة</text><path d="M150 270 L344 270" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="120" y="282" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">سلسلة ثقيلة</text><path d="M600 60 L486 56" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="620" y="50" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">الأنتيجين</text><path d="M600 180 L392 168" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="628" y="190" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">منطقة متغيرة</text></svg><figcaption>تركيب الجسم المضاد: سلسلتان ثقيلتان وسلسلتان خفيفتان، لكل سلسلة منطقة متغيرة عند الطرف ترتبط بالأنتيجين، ومنطقة ثابتة في الجزء السفلي. الشكل العام حرف Y.</figcaption></figure>
+      <div class="note"><strong>هام:</strong> مجموع عدد الروابط الكبريتيدية الثنائية في وحدة الجسم المضاد يساوي <strong>٤ روابط</strong>.</div>
+      <div class="note"><strong>اوعى تنسى:</strong> عدد الروابط الكبريتيدية الثنائية التي تربط السلاسل الثقيلة ببعضها يساوي <strong>صفر رابطة</strong>.</div>
+    </section>
+
+    <section class="body-sec">
+      <h2>ينقسم الجسم المضاد إلى منطقتين</h2>
+      <h3 class="sub-h">١ المنطقة المتغيرة «موقع الارتباط بالأنتيجين»</h3>
+      <ul>
+        <li>موقعان متماثلان (٢ موقع) لكل جسم مضاد.</li>
+        <li>يتغير من جسم مضاد لآخر حسب نوع الميكروب وشكل الأنتيجينات.</li>
+        <li>يختلف شكل هذه المواقع لأسباب أخرى: نظرًا لاختلاف شكل الأحماض الأمينية (العدد – النوع – الترتيب – الشكل الفراغي) المكونة للسلاسل الببتيدية في هذا الجزء التركيبي، والتي تحدد تخصص كل جسم مضاد لنوع واحد من الأنتيجينات.</li>
+        <li>تساعد هذه المواقع على حدوث الارتباط المحدد بين الأنتيجين والجسم المضاد الملام له بطريقة تشبه القفل والمفتاح، وذلك لتطابق الجزء المتغير من الجسم المضاد مع الأنتيجين كصورة مرآة، ويؤدي هذا الارتباط إلى تكوين مركب معقد من الأنتيجين والجسم المضاد.</li>
+      </ul>
+      <h3 class="sub-h">٢ المنطقة الثابتة</h3>
+      <ul>
+        <li>ثابتة في الشكل والتركيب في جميع الأجسام المضادة.</li>
+      </ul>
+      <div class="note"><strong>اوعى تنسى:</strong> يوجد موقعان للارتباط بالمتمم على وحدة الجسم المضاد.</div>
+      <div class="note"><strong>ارجع ولاحظ:</strong> منطقة التمثل على الجسم المضاد (٢ منطقة تمثل).</div>
+      <h3 class="sub-h">الأنواع</h3>
+      <p>يوجد ٥ أنواع من الأجسام المضادة:</p>
+      <ul>
+        <li><strong>IgM:</strong> ٥ وحدات.</li>
+        <li><strong>IgA:</strong> وحدة واحدة (أو وحدتين ← شوفه بعينك).</li>
+        <li><strong>IgG:</strong> وحدة واحدة.</li>
+        <li><strong>IgE:</strong> وحدة واحدة.</li>
+        <li><strong>IgD:</strong> وحدة واحدة.</li>
+      </ul>
+      
+      
+    </section>
+
+    <section class="body-sec">
+      <div class="note"><strong>هام:</strong> الجلوبيولين يختلف عن الجلوبين الذي يدخل في تكوين الهيموجلوبين.</div>
+      <h3 class="sub-h">ماذا يحدث؟</h3>
+      <ul>
+        <li>عندما تصادف الخلايا البائية الأنتيجينات لأول مرة: تقوم بالانقسام المتكرر لتكوين عدة مجموعات تتخصص كل منها لإنتاج نوع واحد من الأجسام المضادة، تتخصص لنضج نوع واحد من الأنتيجينات التي توجد على سطح الكائنات المرضية، بحيث يكون لكل جسم مضاد أنتيجين معين خاص به.</li>
+      </ul>
+      <h3 class="sub-h">علل</h3>
+      <ul>
+        <li>الخلايا البائية على درجة عالية من التخصص: حيث أنه عندما تصادف الخلايا (B) الأنتيجينات لأول مرة تقوم بالانقسام المتكرر لتكوين عدة مجموعات تتخصص كل منها لإنتاج ...... نفس السؤال السابق.</li>
+      </ul>
+    </section>
+
+    <section class="body-sec">
+      <h2>الدليل الإضافي على الأجسام المضادة</h2>
+      <h3 class="sub-h">١ الجسم المضاد IgM</h3>
+      <ul>
+        <li>أكثر الأجسام المضادة.</li>
+        <li>عدد السلاسل الثقيلة: ٥ × ٢ = ١٠ سلاسل.</li>
+        <li>عدد السلاسل الخفيفة: ٥ × ٢ = ١٠ سلاسل.</li>
+        <li>عدد مواقع الارتباط بالأنتيجين = ٥ × ٢ = ١٠ مواقع.</li>
+        <li>عدد مواقع الارتباط بالمتمم = ٥ × ٢ = ١٠ مواقع.</li>
+        <li>أول جسم مضاد ينتج في الاستجابة المناعية الأولية.</li>
+        <li>٥ وحدات.</li>
+      </ul>
+      <h3 class="sub-h">٢ الجسم المضاد IgG</h3>
+      <ul>
+        <li>الأصغر حجمًا.</li>
+        <li>الجسم المضاد الوحيد الذي له القدرة على عبور المشيمة.</li>
+        <li>أكثر أنواع الأجسام المضادة وجودًا في الدم.</li>
+        <li>وحدة واحدة (٢).</li>
+        <li>ينتج في الاستجابة المناعية الثانوية.</li>
+      </ul>
+      <h3 class="sub-h">٣ الجسم المضاد IgA</h3>
+      <ul>
+        <li>الجسم المضاد الموجود في إفرازات الجسم (دموع – لعاب – مخاط).</li>
+        <li>وحدة واحدة (٢) أو ٢ (وحدتين).</li>
+      </ul>
+      <h3 class="sub-h">٤ الجسم المضاد IgD</h3>
+      <ul>
+        <li>يعمل كمستقبل على سطح الخلايا الليمفاوية البائية (B).</li>
+        <li>وحدة واحدة (٢).</li>
+        <li>يرتبط بها عن طريق الجزء الثابت من السلاسل الثقيلة.</li>
+      </ul>
+      <h3 class="sub-h">٥ الجسم المضاد IgE</h3>
+      <ul>
+        <li>يلعب دورًا هامًا في الحساسية.</li>
+        <li>وحدة واحدة (٢).</li>
+      </ul>
+      
+      
+      <h3 class="sub-h">ملاحظات هامة</h3>
+      <ol>
+        <li>عدد الروابط الكبريتيدية الثنائية في IgG (٤ روابط).</li>
+        <li>عدد أنواع الروابط في الجسم المضاد IgG (٤ روابط).</li>
+        <li>عدد الروابط الكبريتيدية الثنائية بين السلاسل الثقيلة في الجسم المضاد IgG (٢ رابطة).</li>
+        <li>عدد الروابط الكبريتيدية الثنائية بين السلاسل الخفيفة في الجسم المضاد IgG (صفر).</li>
+        <li>عدد الروابط الكبريتيدية الثنائية بين السلاسل الثقيلة والخفيفة في الجسم المضاد IgG (٢ رابطة).</li>
+        <li>عدد الروابط الكبريتيدية الثنائية في الجسم المضاد IgM (٢٠ = ٥ × ٤ رابطة).</li>
+        <li>عدد مواقع الارتباط بالأنتيجين في IgG (٢ موقع).</li>
+        <li>عدد مواقع الارتباط بالمتمم في IgM (٢ موقع × ٥ = ١٠ مواقع).</li>
+        <li>عدد مواقع الارتباط بالمتمم في IgG (٢ موقع).</li>
+        <li>عدد مواقع الارتباط بالأنتيجين في IgM (٢ × ٥ = ١٠ مواقع).</li>
+        <li>عدد أنواع السلاسل البروتينية في IgG (٢ نوع).</li>
+        <li>عدد أنواع السلاسل البروتينية في IgM (٢ نوع).</li>
+        <li>عدد السلاسل البروتينية في IgG (٤ سلاسل).</li>
+        <li>عدد السلاسل البروتينية في IgM (٤ × ٥ = ٢٠ سلسلة).</li>
+        <li>إذا قام إنزيم بتكسير الجسم المضاد من ناحية المناطق المفصلية فإنه سينتج ...... (٣) أجزاء.</li>
+        <li>إذا علمت أن الجسم المضاد IgA يتكون من وحدتين: فإن عدد مواقع الارتباط بالأنتيجين (٤ مواقع)، فإن عدد مواقع الارتباط بالمتمم (٤ مواقع).</li>
+        <li>عدد الأجزاء المتغيرة في وحدة الجسم المضاد (٤ أجزاء).</li>
+        <li>لاحظ أن الروابط الكبريتيدية الثنائية بين السلاسل الثقيلة والخفيفة تصل الأجزاء الثابتة من السلاسل الثقيلة والخفيفة.</li>
+        <li>يوجد موقع الارتباط بالمتمم والمناطق المفصلية في الأجزاء الثابتة من السلاسل الثقيلة.</li>
+        <li>يتكون موقع ارتباط مولد الضد على الجسم المضاد من الجزء المتغير في كل من السلسلة الثقيلة والخفيفة.</li>
+        <li>لو الشخص يعاني من غياب في الخلايا البائية يعالج بزرع نخاع عظام.</li>
+        <li>لو الشخص قام بلدغة ثعبان سام سيعالج بحقنة بالأجسام المضادة.</li>
+        <li>يتم تقسيم الأجسام المضادة لـ ٥ أنواع تبعًا لاختلاف المناطق الثابتة.</li>
+      </ol>
+      
+    </section>
+
+    <section class="body-sec">
+      <h2>آلية عمل الأجسام المضادة</h2>
+      <h3 class="sub-h">١ التعادل</h3>
+      <p>شغال على الفيروسات:</p>
+      <ul>
+        <li>يمنع دخول الفيروس للخلية عن طريق إحاطة الأغلفة الخارجية للفيروس ← يمنعه من: الانتشار · النفاذ إلى داخلها · الالتصاق بالخلية.</li>
+        <li>يمنع خروج الفيروس من الخلية، حيث يعمل على إبقاء غلاف الخلية متماسكًا وقويًا فيمنع الحمض النووي للفيروس من الخروج والتكاثر خارج الخلية.</li>
+        <li>لذلك يعتبر التعادل من أهم وظائف الأجسام المضادة في مقاومة الفيروسات، والهدف تحييد الفيروسات وإيقاف نشاطها.</li>
+      </ul>
+      
+    </section>
+
+    <section class="body-sec">
+      <h3 class="sub-h">٢ التلازن «التراكم»</h3>
+      <p>الأفضل IgM:</p>
+      <ul>
+        <li>تحتوي بعض الأجسام المضادة مثل (IgM) على العديد من مواقع الارتباط بالأنتيجين، مما يؤدي إلى ارتباط الجسم المضاد الواحد بأكثر من أنتيجين، وبالتالي تجمع أكثر من ميكروب على نفس الجسم المضاد مما يجعلها أكثر عرضة للالتهام من قبل البلعمة.</li>
+      </ul>
+      <h3 class="sub-h">٣ الترسيب</h3>
+      <p>خاصة بالأنتيجينات الذائبة:</p>
+      <ul>
+        <li>يؤدي ارتباط الجسم المضاد بالأنتيجين الذائب إلى تكوين مركب راسب (معقد) (غير ذائب) من الأنتيجين والجسم المضاد، فيسهل بلعمته من قبل البلعمة.</li>
+      </ul>
+      <h3 class="sub-h">٤ التحلل «المتممات»</h3>
+      <ul>
+        <li>يؤدي ارتباط الأجسام المضادة بالأنتيجينات الميكروب إلى تنشيط مجموعة من البروتينات والإنزيمات تسمى المتممات (المكملات)، نفس وظيفة المتممات:
+          <ul>
+            <li><strong>١</strong> (تفتت = تكسر = تحلل).</li>
+            <li><strong>٢</strong> تذوب محتوياته ← تجعل الميكروب أكثر عرضة للالتهام من قبل البلعمة الكبيرة.</li>
+          </ul>
+        </li>
+      </ul>
+      <h3 class="sub-h">٥ إبطال مفعول السموم «المتممات»</h3>
+      <ul>
+        <li>يؤدي ارتباط الأجسام المضادة بالسموم إلى تنشيط المتممات «المكملات» التي تتفاعل مع السموم تفاعلًا متسلسلًا، مما يؤدي إلى إبطال مفعولها، كما يساعد على التهامها من قبل البلعمة.</li>
+      </ul>
+      <figure class="fig"><svg viewBox="0 0 720 310" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--gold)"/></marker><marker id="arwm" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#aab2c0"/></marker></defs><circle cx="360" cy="40" r="13" fill="rgba(182,71,63,.85)" stroke="#b6473f" stroke-width="1.2"/><circle cx="250" cy="90" r="22" fill="rgba(182,71,63,.35)" stroke="#b6473f" stroke-width="1.6"/><path d="M242 84 L258 84 L250 70 Z" fill="#c85a4f"/><circle cx="470" cy="90" r="22" fill="rgba(182,71,63,.35)" stroke="#b6473f" stroke-width="1.6"/><path d="M462 84 L478 84 L470 70 Z" fill="#c85a4f"/><path d="M360 250 L360 186 L286 118" fill="none" stroke="#5b8fc9" stroke-width="11" stroke-linecap="round"/><path d="M360 250 L360 186 L434 118" fill="none" stroke="#5b8fc9" stroke-width="11" stroke-linecap="round"/><circle cx="250" cy="90" r="32" fill="none" stroke="#e7bd45" stroke-width="1.4"/><circle cx="470" cy="90" r="32" fill="none" stroke="#e7bd45" stroke-width="1.4"/><ellipse cx="360" cy="150" rx="200" ry="120" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-dasharray="7 6" opacity=".55"/><text x="360" y="296" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#e7bd45" font-weight="400">تجمّع يسهّل البلعمة</text><path d="M120 250 L330 240" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="100" y="240" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">جسم مضاد</text><path d="M600 150 L500 100" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="640" y="160" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">ميكروب</text></svg><figcaption>التلازن: الجسم المضاد الواحد يرتبط بأكثر من أنتيجين على ميكروبين مختلفين، فتتجمّع الميكروبات في كتل كبيرة تصبح أسهل في البلعمة.</figcaption></figure><figure class="fig"><svg viewBox="0 0 720 305" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--gold)"/></marker><marker id="arwm" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#aab2c0"/></marker></defs><ellipse cx="520" cy="150" rx="96" ry="74" fill="rgba(182,71,63,.18)" stroke="#b6473f" stroke-width="2"/><ellipse cx="520" cy="150" rx="60" ry="44" fill="rgba(182,71,63,.25)" stroke="none" stroke-width="0"/><circle cx="572.6549537134224" cy="130.82297845583187" r="9" fill="#c85a4f" stroke="none" stroke-width="1.2"/><circle cx="518.5842048825455" cy="189.98886247269576" r="9" fill="#c85a4f" stroke="none" stroke-width="1.2"/><circle cx="468.7608414040322" cy="129.1881590714724" r="9" fill="#c85a4f" stroke="none" stroke-width="1.2"/><circle cx="330" cy="90" r="11" fill="rgba(182,71,63,.75)" stroke="#b6473f" stroke-width="1.2"/><path d="M336 98 L360 116" fill="none" stroke="#5b8fc9" stroke-width="7" stroke-linecap="round"/><path d="M360 116 L374 98" fill="none" stroke="#5b8fc9" stroke-width="6" stroke-linecap="round"/><path d="M360 116 L360 136" fill="none" stroke="#5b8fc9" stroke-width="6" stroke-linecap="round"/><circle cx="330" cy="200" r="11" fill="rgba(182,71,63,.75)" stroke="#b6473f" stroke-width="1.2"/><path d="M336 208 L360 226" fill="none" stroke="#5b8fc9" stroke-width="7" stroke-linecap="round"/><path d="M360 226 L374 208" fill="none" stroke="#5b8fc9" stroke-width="6" stroke-linecap="round"/><path d="M360 226 L360 246" fill="none" stroke="#5b8fc9" stroke-width="6" stroke-linecap="round"/><circle cx="240" cy="150" r="11" fill="rgba(182,71,63,.75)" stroke="#b6473f" stroke-width="1.2"/><path d="M246 158 L270 176" fill="none" stroke="#5b8fc9" stroke-width="7" stroke-linecap="round"/><path d="M270 176 L284 158" fill="none" stroke="#5b8fc9" stroke-width="6" stroke-linecap="round"/><path d="M270 176 L270 196" fill="none" stroke="#5b8fc9" stroke-width="6" stroke-linecap="round"/><path d="M606.0 150.0 L620.0 150.0" stroke="#e7bd45" stroke-width="7" stroke-linecap="round"/><path d="M580.8 195.3 L590.7 203.0" stroke="#e7bd45" stroke-width="7" stroke-linecap="round"/><path d="M520.0 214.0 L520.0 225.0" stroke="#e7bd45" stroke-width="7" stroke-linecap="round"/><path d="M459.2 195.3 L449.3 203.0" stroke="#e7bd45" stroke-width="7" stroke-linecap="round"/><path d="M434.0 150.0 L420.0 150.0" stroke="#e7bd45" stroke-width="7" stroke-linecap="round"/><path d="M459.2 104.7 L449.3 97.0" stroke="#e7bd45" stroke-width="7" stroke-linecap="round"/><path d="M520.0 86.0 L520.0 75.0" stroke="#e7bd45" stroke-width="7" stroke-linecap="round"/><path d="M580.8 104.7 L590.7 97.0" stroke="#e7bd45" stroke-width="7" stroke-linecap="round"/><text x="520" y="268" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="#e7bd45" font-weight="400">متممات</text><text x="300" y="290" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">بطلان مفعول السم</text><path d="M150 90 L214 90" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="120" y="80" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">سم</text><path d="M470 40 L452 60" fill="none" stroke="var(--fig-mut)" stroke-width="1.5" marker-end="url(#arw)" stroke-linecap="round"/><text x="492" y="32" font-size="13.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="400">جسم مضاد</text></svg><figcaption>إبطال مفعول السموم: الأجسام المضادة ترتبط بالسموم فتمنع تأثيرها، وتنشّط في الوقت نفسه المتممات التي تثقب غشاء الميكروب فتبطل محتوياته.</figcaption></figure>
+    </section>
+
+    <section class="body-sec">
+      <h2>فصائل الدم</h2>
+      <ul>
+        <li>يمكن تقسيم فصائل الدم إلى ٤ فصائل أساسية اعتمادًا على وجود الأنتيجينات (مولدات الضد) خاصة بشكل سطحي، بالإضافة إلى وجود أجسام مضادة مخصصة (من النوع IgM) تتفاعل مع هذه الأنتيجينات، كما يظهر في الجدول التالي:</li>
+      </ul>
+      <table class="book-table compare">
+        <caption>فصائل الدم الأربعة: الأنتيجينات والأجسام المضادة ونقل الدم</caption>
+        <thead><tr><th>البند</th><th>الفصيلة A</th><th>الفصيلة B</th><th>الفصيلة AB</th><th>الفصيلة O</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">الأنتيجينات</th>
+            <td data-col="A">أنتيجين A</td>
+            <td data-col="B">أنتيجين B</td>
+            <td data-col="AB">أنتيجين A و B</td>
+            <td data-col="O">لا يوجد</td></tr>
+          <tr><th scope="row">الأجسام المضادة</th>
+            <td data-col="A">anti-b</td>
+            <td data-col="B">anti-a</td>
+            <td data-col="AB">لا تحتوي على أجسام مضادة</td>
+            <td data-col="O">anti-a, anti-b</td></tr>
+          <tr><th scope="row">الفصيلة التي تعطي لها</th>
+            <td data-col="A">A, AB</td>
+            <td data-col="B">B, AB</td>
+            <td data-col="AB">AB</td>
+            <td data-col="O">تعطي جميع الفصائل (معطي عام)</td></tr>
+          <tr><th scope="row">الفصيلة التي تستقبل منها</th>
+            <td data-col="A">A, O</td>
+            <td data-col="B">B, O</td>
+            <td data-col="AB">تستقبل من جميع الفصائل (مستقبل عام)</td>
+            <td data-col="O">O</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>عند نقل كمية كبيرة من الدم بين فصائل الدم المختلفة، ترتبط الأجسام المضادة الموجودة في دم المستقبل بالأنتيجينات المخصصة لها والموجودة على سطح كريات الدم الحمراء في دم المتبرع، مما يحفز عملية البلعمة (طريقة التلازن) وينتج عنها تكسير كريات الدم الحمراء وقد تؤدي للوفاة.</li>
+      </ul>
+      
+      <figure class="book-fig"><img src="ch4l2-abo.jpg?v=1" alt="فصائل الدم الأربع" loading="lazy" decoding="async"><figcaption>فصائل الدم A وB وAB وO: مولدات الضد على سطح كريات الدم الحمراء والأجسام المضادة في البلازما.<span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:ABO_Blood_Group_Phenotypes.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; Maliayee &middot; CC BY-SA 4.0</span></figcaption></figure>
+    </section>
+
+    <div class="credits">
+      <h3>المصادر والصور</h3>
+      <ul>
+        <li>شرح الدرس من كتاب الأحياء (الفصل الرابع: المناعة في الكائنات الحية).</li>
+        <li>صور توضيحية من ويكيميديا كومنز: <a href="https://commons.wikimedia.org/wiki/File:2205_Bone_Marrow.jpg" target="_blank" rel="noopener">نخاع العظم</a> (OpenStax · CC BY 4.0) &middot; <a href="https://commons.wikimedia.org/wiki/File:2206_The_Location_Structure_and_Histology_of_the_Thymus._Cropped.png" target="_blank" rel="noopener">الغدة التيموسية</a> (OpenStax College · CC BY 3.0) &middot; <a href="https://commons.wikimedia.org/wiki/File:2207_Structure_and_Histology_of_a_Lymph_Node.jpg" target="_blank" rel="noopener">العقدة الليمفاوية</a> (OpenStax College · CC BY 3.0) &middot; <a href="https://commons.wikimedia.org/wiki/File:2209_Location_and_Histology_of_Tonsils.jpg" target="_blank" rel="noopener">اللوزتان</a> (OpenStax College · CC BY 3.0) &middot; <a href="https://commons.wikimedia.org/wiki/File:Illu_spleen_ar.jpg" target="_blank" rel="noopener">الطحال</a> (بدارين · ملكية عامة) &middot; <a href="https://commons.wikimedia.org/wiki/File:Macrophage_(NIH_BioArt_307).png" target="_blank" rel="noopener">خلية بلعمية</a> (NIAID · ملكية عامة) &middot; <a href="https://commons.wikimedia.org/wiki/File:Antibody_IgG1_structure.png" target="_blank" rel="noopener">تركيب الجسم المضاد</a> (Tokenzero · CC BY-SA 4.0) &middot; <a href="https://commons.wikimedia.org/wiki/File:ABO_Blood_Group_Phenotypes.jpg" target="_blank" rel="noopener">فصائل الدم</a> (Maliayee · CC BY-SA 4.0) &middot; <a href="https://commons.wikimedia.org/wiki/File:MHC_Class_I_CD8_TCR_Complex_(NIH_BioArt_342).png" target="_blank" rel="noopener">معقد MHC</a> (NIAID · ملكية عامة).</li>
+      </ul>
+    </div>
+
     <div class="lesson-nav">
-      <a href="biology-v2-ch4.html">→ كل دروس الفصل</a>
       <a href="biology-v2-ch4-l1.html">→ الدرس السابق</a>
+      <a href="biology-v2-ch4.html">كل دروس الفصل</a>
       <a href="biology-v2-ch4-l3.html">الدرس التالي ←</a>
+      <a href="#sharh">الشرح</a>
     </div>
   </section>
 </main>
+
 <footer>منهج الأحياء للصف الثالث الثانوي</footer>
 <script src="progress.js"></script>
 <script src="site-analytics.js" defer></script>
