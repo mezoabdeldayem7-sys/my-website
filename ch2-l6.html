@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="شرح كامل لتحويل الجلفانومتر إلى أميتر وفولتميتر: مجزئ التيار ومضاعف الجهد، قانون كل منهما، أمثلة محلولة، والأوميتر وتدريجه، والأجهزة التناظرية والرقمية.">
+<title>الباب الثاني · الدرس السادس | الأميتر والفولتميتر والأوميتر ⚙️</title>
+<style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--gold);font-size:18px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link,.theme-fallback{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
+.progress-wrap{height:3px;background:#222b38}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
+.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
+.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"⚡";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
+.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:720px;color:var(--muted);margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
+.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+.nav-list{display:grid;gap:5px}
+.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
+.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
+.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px}
+.content{min-width:0}
+.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:17px;box-shadow:0 8px 25px #0002}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
+h2.section-title{font-size:22px;margin:0;color:var(--gold2)}
+.lesson-section p{color:#d5dce7;margin:10px 0}
+.points{list-style:none;padding:0;margin:12px 0}
+.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.points li:before{content:"✓";position:absolute;right:13px;color:var(--gold);font-weight:bold}
+.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:#3b3014;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
+.callout strong{color:var(--gold2)}
+.formula{margin:16px 0;padding:19px;text-align:center;border-radius:14px;background:#090e17;border:1px solid #80682d}
+.formula .eq{font-size:clamp(23px,4vw,31px);font-weight:800;color:var(--gold2);direction:ltr;unicode-bidi:isolate}
+.formula small{display:block;color:var(--muted);margin-top:6px}
+.example{margin-top:15px;padding:17px;border-radius:13px;background:var(--panel2);border-right:4px solid var(--gold)}
+.example h3{margin:0 0 8px;color:var(--gold2);font-size:17px}
+.solution{padding:10px 13px;margin-top:10px;background:#ffffff08;border-radius:9px;color:#dce4ef}
+.answer{color:var(--gold2);font-weight:bold}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:450px}
+th,td{padding:12px;border:1px solid var(--line);text-align:center}
+th{background:#e8bd4c18;color:var(--gold2)}
+td{color:#d9e0eb}
+.quiz-intro{color:var(--muted);font-size:14px}
+.question{padding:17px;margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:13px}
+.question h3{font-size:16px;margin:0 0 12px}
+.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;margin:7px 0;border:1px solid #293548;border-radius:9px;cursor:pointer;color:#dbe2ec}
+.option:hover{border-color:#9c7c32;background:#e8bd4c0b}
+.option input{margin-top:7px;accent-color:var(--gold)}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:11px 19px;font-weight:bold;cursor:pointer}
+.primary-btn{background:var(--gold);color:#16120a}
+.secondary-btn{background:#273244;color:#eef2f7}
+#quiz-result{display:none;margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--line);background:#ffffff08}
+#quiz-result strong{color:var(--gold2)}
+.quiz-feedback{font-size:13px;color:var(--muted);margin-top:10px}
+.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode td,body.light-mode .option{color:#344052}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .formula{background:#f8f8f5}
+body.light-mode .example{background:#f7f8fa}
+body.light-mode .callout{color:#574719}
+body.light-mode .option{border-color:#d9dee7}
+body.light-mode .secondary-btn{background:#e2e7ef;color:#17202d}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:600px){.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link,.theme-fallback{padding:7px 9px;font-size:11px}.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-heading{align-items:flex-start}.section-title{font-size:19px!important}.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}.hero-card:after{font-size:75px}.formula{padding:14px}}
+</style>
+<style>
+.m{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.solution p{unicode-bidi:plaintext;text-align:right}
+td{unicode-bidi:plaintext}
+.points li{unicode-bidi:plaintext}
+.formula small{unicode-bidi:plaintext}
+.td{unicode-bidi:normal;direction:rtl}
+.solution p{unicode-bidi:normal;direction:rtl;text-align:right}
+.example p{direction:rtl}
+
+.fig{margin:16px 0;padding:14px;border-radius:14px;background:#090e17;border:1px solid var(--line);text-align:center}
+.fig svg{width:100%;max-width:420px;height:auto}
+.fig img{width:100%;max-width:520px;height:auto;display:block;margin:auto;border-radius:10px;background:#fff}
+.fig figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+body.light-mode .fig{background:#f8f8f5}
+@media(max-width:600px){table{min-width:0}th,td{padding:8px 6px;font-size:13px}.table-wrap{overflow-x:visible}}
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.lesson-tile-wrap{display:flex;flex-direction:column;gap:7px}
+.lesson-tile-wrap a.tile-sum{display:block;padding:9px 12px;border:1px dashed var(--line);border-radius:11px;text-align:center;text-decoration:none;color:var(--muted);font-size:13px;background:var(--panel2)}
+.lesson-tile-wrap a.tile-sum:hover{color:var(--gold2);border-color:#80682d}
+.chapter-grid a.lesson-tile{display:block;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none}
+.chapter-grid a.lesson-tile:hover{border-color:#80682d}
+.lesson-tile b{display:block;color:var(--gold2);font-size:13px;margin-bottom:6px}
+.lesson-tile strong{display:block;font-size:16px;margin-bottom:6px}
+.lesson-tile span{color:var(--muted);font-size:13px}
+.mindmap-wrap{background:#090e17;border:1px solid var(--line);border-radius:16px;padding:14px}
+.mmap-center{margin:0 auto 18px;max-width:520px;text-align:center;padding:20px 16px;border-radius:18px;background:linear-gradient(135deg,#3a2f12,#1a1409);border:1px solid #80682d}
+.mmap-center b{display:block;color:var(--gold2);font-size:19px;margin-bottom:4px}
+.mmap-center span{display:block;color:#e6d9b4;font-size:14px}
+.mmap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mmap-branch{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px}
+.mmap-branch h4{margin:0 0 8px;color:var(--gold2);font-size:15px}
+.mmap-branch ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:13px;line-height:1.85}
+.mmap-branch li{unicode-bidi:plaintext}
+details.sol{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel2)}
+details.sol summary{cursor:pointer;color:var(--gold2);font-weight:700}
+details.sol[open] summary{margin-bottom:8px}
+</style>
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الباب الثاني · الدرس السادس | الأميتر والفولتميتر والأوميتر ⚙️">
+<meta property="og:description" content="شرح كامل لتحويل الجلفانومتر إلى أميتر وفولتميتر: مجزئ التيار ومضاعف الجهد، قانون كل منهما، أمثلة محلولة، والأوميتر وتدريجه، والأجهزة التناظرية والرقمية.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/ch2-l6.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="موقعي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الباب الثاني · الدرس السادس | الأميتر والفولتميتر والأوميتر ⚙️">
+<meta name="twitter:description" content="شرح كامل لتحويل الجلفانومتر إلى أميتر وفولتميتر: مجزئ التيار ومضاعف الجهد، قانون كل منهما، أمثلة محلولة، والأوميتر وتدريجه، والأجهزة التناظرية والرقمية.">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">⚛️ أكاديمية الفيزياء</div>
+    <div class="top-actions">
+      <a class="top-link" href="lessons.html">← قائمة الدروس</a>
+      <a class="top-link" href="physics.html">صفحة الفيزياء</a>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="readingProgress"></div></div>
+</header>
+
+<section class="hero">
+  <div class="hero-card">
+    <span class="eyebrow">الباب الثاني · الدرس السادس · شرح كامل</span>
+    <h1>الأميتر والفولتميتر <span>والأوميتر</span> ⚙️</h1>
+    <p>الجلفانومتر بيقيس ميكروأمبير بس. علشان نقيس تيارات كبيرة أو فروق جهد كبيرة، بنضيف مقاومة. الدرس ده بيشرح كل تحويلة بقانونها ومثالها، وكمان الأوميتر وتدريجه.</p>
+    <div class="hero-meta">
+      <span class="meta-chip">⚙️ مجزئ التيار</span><span class="meta-chip">📏 مضاعف الجهد</span><span class="meta-chip">🔋 الأوميتر</span><span class="meta-chip">🖥️ تناظري ورقمي</span><span class="meta-chip">📝 اختبار تفاعلي</span>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>محتويات الشرح</h2>
+    <nav class="nav-list" id="lessonNav">
+      <a href="#s01">01 · الأميتر</a><a href="#s02">02 · مثال الأميتر</a><a href="#s03">03 · الفولتميتر</a><a href="#s04">04 · مثال الفولتميتر</a><a href="#s05">05 · الأوميتر</a><a href="#s06">06 · تدريج الأوميتر</a><a href="#s07">07 · ملاحظات الأوميتر</a><a href="#s08">08 · تناظري ورقمي</a><a href="#s09">09 · صندوق القوانين</a><a href="#s10">10 · أهم النقاط</a>
+    </nav>
+    <div class="sidebar-note">💡 القاعدة: الأميتر بيتوصل <b>على التوالي</b> ومقاومته صغيرة جدًا، والفولتميتر بيتوصل <b>على التوازي</b> ومقاومته كبيرة جدًا.</div>
+  </aside>
+
+  <main class="content">
+
+    <section class="lesson-section" id="s01">
+      <div class="section-heading"><span class="section-number">01</span><h2 class="section-title">تحويل الجلفانومتر إلى أميتر: مجزئ التيار</h2></div>
+      
+      <p>علشان نقيس تيارًا كبيرًا بجلفانومتر، بنخلي أغلب التيار يمر في مسار جانبي، ونسيب جزء صغير بس يعدي في الملف. المسار الجانبي ده مقاومة صغيرة اسمها <strong>مجزئ التيار</strong> <span class="m">R_s</span>، وبتتوصل <strong>على التوازي</strong> مع الجلفانومتر.</p>
+      <figure class="fig"><img src="assets/physics/ch2/l6-ammeter.png" alt="الأميتر: الجلفانومتر مع مجزئ تيار على التوازي، والجهاز كله على التوالي في الدائرة" loading="lazy"><figcaption>الأميتر: الجلفانومتر مع مجزئ تيار على التوازي، والجهاز كله على التوالي في الدائرة</figcaption></figure>
+      <div class="formula"><div class="eq">I_g R_g = I_s R_s</div><small>لأن الجلفانومتر والمجزئ على التوازي، ففرق الجهد بينهما واحد</small></div>
+      <div class="formula"><div class="eq">R_s = I_g R_g / (I − I_g)</div><small>مقاومة مجزئ التيار اللازمة لقياس تيار كلي I</small></div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>الرمز</th><th>معناه</th></tr>
+          <tr><td><span class="m">R_g</span></td><td>مقاومة الجلفانومتر</td></tr>
+          <tr><td><span class="m">I_g</span></td><td>أقصى تيار يتحمله الجلفانومتر (تيار الانحراف الكامل)</td></tr>
+          <tr><td><span class="m">I</span></td><td>أقصى تيار مطلوب قياسه (مدى الأميتر)</td></tr>
+          <tr><td><span class="m">I_s</span></td><td>التيار المار في المجزئ = <span class="m">I − I_g</span></td></tr>
+        </table>
+      </div>
+      <div class="callout"><strong>ليه مقاومة المجزئ صغيرة؟</strong> علشان الأميتر بيتوصل على التوالي في الدائرة، فمقاومته لازم تكون صغيرة جدًا علشان مايغيّرش التيار اللي بيقيسه.</div>
+
+    </section>
+    <section class="lesson-section" id="s02">
+      <div class="section-heading"><span class="section-number">02</span><h2 class="section-title">مثال المنهج محلول: الأميتر</h2></div>
+      
+      <div class="example">
+        <h3>مثال (من المنهج)</h3>
+        <p>جلفانومتر مقاومته <span class="m">R_g = 2 Ω</span> وأقصى تيار يتحمله <span class="m">I_g = 5 mA</span>. المطلوب تحويله إلى أميتر يقيس تيارًا أقصاه <span class="m">I = 10 A</span>. احسب مقاومة مجزئ التيار اللازمة.</p>
+        <div class="solution">
+          <p>نحوّل التيار للميكرو أو للأمبير بشكل موحد: <span class="m">I_g = 5 mA = 5 × 10⁻³ A</span>.</p>
+          <p>القانون: <span class="m">R_s = I_g R_g / (I − I_g)</span></p>
+          <p><span class="m">R_s = (5 × 10⁻³ × 2) / (10 − 0.005)</span></p>
+          <p><span class="m">R_s = (0.01) / (9.995)</span></p>
+          <p><span class="m">R_s ≈ <span class="answer">0.001 Ω</span></span></p>
+        </div>
+      </div>
+      <div class="callout"><strong>لاحظ:</strong> مقاومة المجزئ صغيرة جدًا (جزء من الألف من الأوم)، وده منطقي لأن أغلب التيار لازم يعدي منها، ومقاومة الأميتر الكلية لازم تبقى صغيرة جدًا.</div>
+
+    </section>
+    <section class="lesson-section" id="s03">
+      <div class="section-heading"><span class="section-number">03</span><h2 class="section-title">تحويل الجلفانومتر إلى فولتميتر: مضاعف الجهد</h2></div>
+      
+      <p>علشان نقيس فرق جهد كبير، بنحط مقاومة كبيرة <strong>على التوالي</strong> مع الجلفانومتر، اسمها <strong>مضاعف الجهد</strong> <span class="m">R_m</span>، فبتاخد النصيب الأكبر من فرق الجهد.</p>
+      <figure class="fig"><img src="assets/physics/ch2/l6-voltmeter.png" alt="الفولتميتر: الجلفانومتر مع مضاعف جهد على التوالي، والجهاز كله على التوازي مع العنصر" loading="lazy"><figcaption>الفولتميتر: الجلفانومتر مع مضاعف جهد على التوالي، والجهاز كله على التوازي مع العنصر</figcaption></figure>
+      <div class="formula"><div class="eq">V_g = I_g R_g</div><small>فرق الجهد بين طرفي الجلفانومتر عند أقصى تيار</small></div>
+      <div class="formula"><div class="eq">R_m = (V − V_g) / I_g</div><small>مقاومة مضاعف الجهد اللازمة لقياس فرق جهد V</small></div>
+      <div class="formula"><div class="eq">R_الكلية = R_g + R_m = V / I_g</div><small>مقاومة الفولتميتر الكلية</small></div>
+      <div class="callout"><strong>ليه مقاومة الفولتميتر كبيرة؟</strong> لأنه بيتوصل على التوازي مع العنصر اللي بنقيس جهده، فلو مقاومته صغيرة هيسحب تيارًا ويغيّر الدائرة. المقاومة الكبيرة بتخليه مايأثرش.</div>
+
+    </section>
+    <section class="lesson-section" id="s04">
+      <div class="section-heading"><span class="section-number">04</span><h2 class="section-title">مثال المنهج محلول: الفولتميتر</h2></div>
+      
+      <div class="example">
+        <h3>مثال (من المنهج)</h3>
+        <p>جلفانومتر مقاومته <span class="m">R_g = 0.1 Ω</span> وأقصى تيار يتحمله <span class="m">I_g = 1 mA</span>. المطلوب تحويله إلى فولتميتر يقيس فرق جهد أقصاه <span class="m">V = 50 V</span>. احسب مقاومة مضاعف الجهد ومقاومة الفولتميتر الكلية.</p>
+        <div class="solution">
+          <p><span class="m">I_g = 1 mA = 1 × 10⁻³ A</span></p>
+          <p>أولًا: فرق الجهد على الجلفانومتر: <span class="m">V_g = I_g R_g = 1 × 10⁻³ × 0.1 = 1 × 10⁻⁴ V</span></p>
+          <p><span class="m">R_m = (V − V_g) / I_g = (50 − 0.0001) / (1 × 10⁻³)</span></p>
+          <p><span class="m">R_m = 49999.9 / 1000 × 1000 = <span class="answer">49999.9 Ω</span></span></p>
+          <p>مقاومة الفولتميتر الكلية: <span class="m">R = R_g + R_m = 0.1 + 49999.9 = <span class="answer">50000 Ω</span></span></p>
+        </div>
+      </div>
+      <div class="callout"><strong>اختصار:</strong> المقاومة الكلية للفولتميتر = <span class="m">V / I_g = 50 / 10⁻³ = 50000 Ω</span>، وده أسرع طريق للتأكد من الناتج.</div>
+
+    </section>
+    <section class="lesson-section" id="s05">
+      <div class="section-heading"><span class="section-number">05</span><h2 class="section-title">الأوميتر: فكرة عمله وتركيبه</h2></div>
+      
+      <p>الأوميتر جهاز بيقيس <strong>المقاومة</strong> مباشرة. فكرته إنه بيمرر تيارًا من بطارية داخلية في المقاومة المجهولة، ويقيس التيار الناتج، وبما إن <span class="m">I = V / R</span>، فالتيار بيدينا المقاومة.</p>
+      <figure class="fig"><img src="assets/physics/ch2/l6-ohmmeter.png" alt="دائرة الأوميتر: بطارية + جلفانومتر + مقاومة متغيرة + المقاومة المجهولة على التوالي" loading="lazy"><figcaption>دائرة الأوميتر: بطارية + جلفانومتر + مقاومة متغيرة + المقاومة المجهولة على التوالي</figcaption></figure>
+      <div class="table-wrap">
+        <table>
+          <tr><th>الجزء</th><th>وظيفته</th></tr>
+          <tr><td>بطارية (خلية جافة)</td><td>مصدر فرق الجهد الثابت اللي بيمرر التيار</td></tr>
+          <tr><td>جلفانومتر</td><td>بيقرأ التيار، والتدريج بتاعه معاير بالأوم</td></tr>
+          <tr><td>مقاومة ثابتة كبيرة</td><td>لتحديد مدى الجهاز وحماية الجلفانومتر</td></tr>
+          <tr><td>مقاومة متغيرة</td><td>لمعايرة الجهاز قبل كل قياس (ضبط الصفر)</td></tr>
+          <tr><td>مقاومة مجهولة <span class="m">R_x</span></td><td>اللي بنقيسها، بتتوصل على التوالي في الدائرة</td></tr>
+        </table>
+      </div>
+      <div class="callout"><strong>المعايرة:</strong> قبل القياس بنلمّس طرفي الجهاز مع بعض (يعني <span class="m">R_x = 0</span>)، ونضبط المقاومة المتغيرة لحد ما المؤشر يوصل لأقصى انحراف (أقصى تيار). عند النقطة دي التدريج بيتقرأ صفر أوم.</div>
+
+    </section>
+    <section class="lesson-section" id="s06">
+      <div class="section-heading"><span class="section-number">06</span><h2 class="section-title">تدريج الأوميتر وجدول المعايرة</h2></div>
+      
+      <p>تدريج الأوميتر <strong>عكسي وغير منتظم</strong>: أقصى تيار بيقابل صفر مقاومة، وصفر تيار بيقابل مقاومة لا نهائية.</p>
+      <div class="example">
+        <h3>مثال المنهج: حساب التدريج</h3>
+        <p>أوميتر بيتكوّن من بطارية <span class="m">1.5 V</span>، وجلفانومتر مقاومته <span class="m">250 Ω</span> يتحمل أقصى تيار <span class="m">400 μA</span>، ومقاومة ثابتة <span class="m">3000 Ω</span>، ومقاومة متغيرة. احسب المقاومة الكلية للدائرة عند أقصى انحراف، وقيمة المقاومة المتغيرة اللازمة.</p>
+        <div class="solution">
+          <p>المقاومة الكلية عند أقصى تيار: <span class="m">R = V / I_g = 1.5 / (400 × 10⁻⁶)</span></p>
+          <p><span class="m">R = <span class="answer">3750 Ω</span></span></p>
+          <p>وبما إن <span class="m">R = R_g + R_ثابتة + R_متغيرة</span>:</p>
+          <p><span class="m">R_متغيرة = 3750 − 250 − 3000 = <span class="answer">500 Ω</span></span></p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>المقاومة المجهولة <span class="m">R_x</span></th><th>المقاومة الكلية</th><th>شدة التيار</th><th>القراءة على التدريج</th></tr>
+          <tr><td><span class="m">0</span></td><td><span class="m">3750 Ω</span></td><td><span class="m">400 μA</span></td><td>أقصى انحراف (صفر أوم)</td></tr>
+          <tr><td><span class="m">3750 Ω</span></td><td><span class="m">7500 Ω</span></td><td><span class="m">200 μA</span></td><td>منتصف التدريج</td></tr>
+          <tr><td><span class="m">11250 Ω</span></td><td><span class="m">15000 Ω</span></td><td><span class="m">100 μA</span></td><td>ربع التدريج تقريبًا</td></tr>
+          <tr><td><span class="m">∞</span></td><td><span class="m">∞</span></td><td><span class="m">0</span></td><td>صفر انحراف (مقاومة لا نهائية)</td></tr>
+        </table>
+      </div>
+      <div class="callout"><strong>ملاحظة مهمة:</strong> المقاومة اللي بتخلي المؤشر في <strong>منتصف التدريج</strong> بتساوي المقاومة الكلية للجهاز (3750 Ω في المثال). وده سؤال متكرر.</div>
+
+    </section>
+    <section class="lesson-section" id="s07">
+      <div class="section-heading"><span class="section-number">07</span><h2 class="section-title">ملاحظات على الأوميتر</h2></div>
+      
+      <ul class="points">
+        <li><strong>التدريج عكسي:</strong> صفر أوم على اليمين (أقصى انحراف) واللا نهاية على الشمال (صفر انحراف).</li>
+        <li><strong>التدريج غير منتظم:</strong> المسافات بتضيق عند المقاومات الصغيرة، وبتتسع عند الكبيرة، فالدقة أعلى في النص الأول من التدريج.</li>
+        <li><strong>البطارية بتضعف مع الوقت:</strong> علشان كده بنعيد ضبط الصفر بالمقاومة المتغيرة قبل كل قياس.</li>
+        <li><strong>القياس على التوالي:</strong> المقاومة المجهولة بتتوصل على التوالي مع الجهاز، وبيكون التيار فيها هو نفسه تيار الجهاز.</li>
+        <li><strong>الأوميتر مش بيقيس وهو في الدائرة:</strong> لازم المقاومة تكون مفصولة أو الدائرة مقطوعة، وإلا القراءة تبقى غلط.</li>
+      </ul>
+
+    </section>
+    <section class="lesson-section" id="s08">
+      <div class="section-heading"><span class="section-number">08</span><h2 class="section-title">أجهزة القياس التناظرية والرقمية</h2></div>
+      
+      <div class="table-wrap">
+        <table>
+          <tr><th>وجه المقارنة</th><th>الجهاز التناظري (القديم)</th><th>الجهاز الرقمي</th></tr>
+          <tr><td>طريقة العرض</td><td>مؤشر متحرك على تدريج</td><td>شاشة بتبيّن الأرقام</td></tr>
+          <tr><td>القراءة</td><td>تقريبية، وبتعتمد على نظر القارئ</td><td>دقيقة ومباشرة</td></tr>
+          <tr><td>الاستخدام في التغيرات السريعة</td><td>المؤشر بيتحرك مع التغير فبتشوف الاتجاه</td><td>الأرقام بتتغير بسرعة وممكن متتابعهاش</td></tr>
+          <tr><td>المقاومة الداخلية</td><td>أقل</td><td>أعلى بكتير</td></tr>
+          <tr><td>الدقة</td><td>أقل</td><td>أعلى</td></tr>
+          <tr><td>التأثر بالمجالات</td><td>بيتأثر أكتر</td><td>أقل تأثرًا</td></tr>
+        </table>
+      </div>
+      <div class="callout"><strong>متى نفضل التناظري؟</strong> لما نكون عايزين نتابع تغيرًا سريعًا في القراءة (زي شحن مكثف)، لأن حركة المؤشر بتوضح اتجاه التغير، لكن الرقمي أدق في القياس الثابت.</div>
+
+    </section>
+    <section class="lesson-section" id="s09">
+      <div class="section-heading"><span class="section-number">09</span><h2 class="section-title">صندوق القوانين</h2></div>
+      
+      <div class="formula"><div class="eq">R_s = I_g R_g / (I − I_g)</div><small>مجزئ التيار (الأميتر) — على التوازي</small></div>
+      <div class="formula"><div class="eq">V_g = I_g R_g</div><small>فرق الجهد على الجلفانومتر</small></div>
+      <div class="formula"><div class="eq">R_m = (V − V_g) / I_g</div><small>مضاعف الجهد (الفولتميتر) — على التوالي</small></div>
+      <div class="formula"><div class="eq">R_فولتميتر = V / I_g</div><small>المقاومة الكلية للفولتميتر</small></div>
+      <div class="formula"><div class="eq">R_أوميتر = V_بطارية / I_g</div><small>المقاومة الكلية للأوميتر عند أقصى انحراف</small></div>
+      <div class="formula"><div class="eq">I = V / (R_أوميتر + R_x)</div><small>التيار في الأوميتر عند قياس مقاومة مجهولة</small></div>
+
+    </section>
+    <section class="lesson-section" id="s10">
+      <div class="section-heading"><span class="section-number">10</span><h2 class="section-title">أهم النقاط والأخطاء الشائعة</h2></div>
+      
+      <ul class="points">
+        <li><strong>الأميتر على التوالي ومقاومته صغيرة،</strong> والفولتميتر على التوازي ومقاومته كبيرة.</li>
+        <li><strong>المجزئ على التوازي</strong> مع الجلفانومتر، و<strong>المضاعف على التوالي</strong> معه.</li>
+        <li><strong>وحدات التيار:</strong> <span class="m">mA = 10⁻³ A</span>، و<span class="m">μA = 10⁻⁶ A</span>.</li>
+        <li><strong>الأميتر المثالي:</strong> مقاومته صفر. <strong>الفولتميتر المثالي:</strong> مقاومته لا نهائية.</li>
+        <li><strong>الأوميتر:</strong> تدريجه عكسي وغير منتظم، ومنتصف التدريج = المقاومة الكلية للجهاز.</li>
+        <li><strong>لو المجزئ صغير جدًا:</strong> أغلب التيار يعدي منه، فالجهاز يقيس تيارًا أكبر.</li>
+      </ul>
+
+    </section>
+    <section class="lesson-section" id="squiz">
+      <div class="section-heading"><span class="section-number">11</span><h2 class="section-title">اختبر نفسك</h2></div>
+      <p class="quiz-intro">اختر إجابة واحدة لكل سؤال، ثم اضغط «تصحيح الإجابات» لمعرفة نتيجتك والتغذية الراجعة.</p>
+      <form id="quizForm">
+<div class="question"><h3>1) مقاومة مجزئ التيار اللازمة لتحويل جلفانومتر إلى أميتر تكون:</h3>
+<label class="option"><input type="radio" name="q1" value="a"> كبيرة جدًا وعلى التوالي</label>
+<label class="option"><input type="radio" name="q1" value="b"> صغيرة جدًا وعلى التوازي</label>
+<label class="option"><input type="radio" name="q1" value="c"> كبيرة جدًا وعلى التوازي</label>
+<label class="option"><input type="radio" name="q1" value="d"> صغيرة جدًا وعلى التوالي</label>
+</div>
+<div class="question"><h3>2) جلفانومتر <span class="m">R_g = 2 Ω</span> و<span class="m">I_g = 5 mA</span>، لتحويله لأميتر يقيس <span class="m">10 A</span> نحتاج مجزئًا مقاومته تقريبًا:</h3>
+<label class="option"><input type="radio" name="q2" value="a"> 0.001 Ω</label>
+<label class="option"><input type="radio" name="q2" value="b"> 0.1 Ω</label>
+<label class="option"><input type="radio" name="q2" value="c"> 1 Ω</label>
+<label class="option"><input type="radio" name="q2" value="d"> 4 Ω</label>
+</div>
+<div class="question"><h3>3) مقاومة الفولتميتر الكلية تساوي:</h3>
+<label class="option"><input type="radio" name="q3" value="a"> R_g − R_m</label>
+<label class="option"><input type="radio" name="q3" value="b"> R_g + R_m</label>
+<label class="option"><input type="radio" name="q3" value="c"> R_g R_m/(R_g + R_m)</label>
+<label class="option"><input type="radio" name="q3" value="d"> R_m فقط</label>
+</div>
+<div class="question"><h3>4) في الأوميتر، عندما تكون المقاومة المجهولة صفرًا فإن:</h3>
+<label class="option"><input type="radio" name="q4" value="a"> التيار صفر والمؤشر عند اللا نهاية</label>
+<label class="option"><input type="radio" name="q4" value="b"> التيار أقصى ما يمكن والمؤشر عند صفر أوم</label>
+<label class="option"><input type="radio" name="q4" value="c"> التيار في المنتصف</label>
+<label class="option"><input type="radio" name="q4" value="d"> الجهاز يتلف</label>
+</div>
+<div class="question"><h3>5) تدريج الأوميتر:</h3>
+<label class="option"><input type="radio" name="q5" value="a"> منتظم وطردي مع المقاومة</label>
+<label class="option"><input type="radio" name="q5" value="b"> منتظم وعكسي مع المقاومة</label>
+<label class="option"><input type="radio" name="q5" value="c"> غير منتظم وعكسي مع المقاومة</label>
+<label class="option"><input type="radio" name="q5" value="d"> غير منتظم وطردي مع المقاومة</label>
+</div>
+<div class="question"><h3>6) الأميتر المثالي والفولتميتر المثالي مقاومتهما على الترتيب:</h3>
+<label class="option"><input type="radio" name="q6" value="a"> صفر، لا نهائية</label>
+<label class="option"><input type="radio" name="q6" value="b"> لا نهائية، صفر</label>
+<label class="option"><input type="radio" name="q6" value="c"> صفر، صفر</label>
+<label class="option"><input type="radio" name="q6" value="d"> لا نهائية، لا نهائية</label>
+</div>
+<div class="quiz-actions"><button class="primary-btn" type="button" id="gradeQuiz">تصحيح الإجابات</button><button class="secondary-btn" type="button" id="resetQuiz">إعادة الاختبار</button></div></form>
+<div id="quiz-result" aria-live="polite"></div>
+    </section>
+
+    <a class="back-button" href="ch2.html">← العودة إلى دروس الباب الثاني</a>
+  </main>
+</div>
+<footer class="footer">جميع الحقوق محفوظة © 2026 · منصة التعلم</footer>
+
+<script src="theme.js"></script>
+<script>
+/* شريط تقدم القراءة */
+const progressBar=document.getElementById('readingProgress');
+function updateReadingProgress(){
+  const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+  const percent=scrollable>0?(window.scrollY/scrollable)*100:0;
+  progressBar.style.width=Math.min(100,Math.max(0,percent))+'%';
+}
+window.addEventListener('scroll',updateReadingProgress,{passive:true});
+window.addEventListener('resize',updateReadingProgress);
+updateReadingProgress();
+
+/* تمييز الجزء الظاهر في الفهرس */
+const navLinks=[...document.querySelectorAll('#lessonNav a')];
+const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+      }
+    });
+  },{rootMargin:'-20% 0px -65% 0px'});
+  sections.forEach(section=>observer.observe(section));
+}
+</script>
+<script>
+const quizForm=document.getElementById('quizForm');
+if(quizForm){
+const resultBox=document.getElementById('quiz-result');
+const gradeButton=document.getElementById('gradeQuiz');
+const resetButton=document.getElementById('resetQuiz');
+const correctAnswers={"q1": {"value": "b", "why": "المجزئ بيتوصل على التوازي علشان ياخد أكبر نصيب من التيار، ولازم يكون صغير جدًا علشان مقاومة الأميتر الكلية تفضل صغيرة."}, "q2": {"value": "a", "why": "R_s = I_g R_g/(I − I_g) = (5×10⁻³ × 2)/9.995 ≈ 0.001 Ω."}, "q3": {"value": "b", "why": "المضاعف متصل على التوالي مع الجلفانومتر، فالمقاومة الكلية = R_g + R_m، وتساوي أيضًا V/I_g."}, "q4": {"value": "b", "why": "لما R_x = 0 تبقى المقاومة الكلية أصغر ما يمكن، فالتيار أقصى ما يمكن، والمؤشر عند أقصى انحراف اللي معاير على صفر أوم."}, "q5": {"value": "c", "why": "العلاقة I = V/(R+R_x) علاقة عكسية غير خطية، فالتدريج عكسي وغير منتظم."}, "q6": {"value": "a", "why": "الأميتر المثالي مقاومته صفر علشان مايأثرش على التيار (بيتوصل على التوالي)، والفولتميتر المثالي مقاومته لا نهائية علشان مايسحبش تيار (بيتوصل على التوازي)."}};
+const TOTAL=Object.keys(correctAnswers).length;
+
+function gradeQuiz(){
+  let score=0,answered=0,details='';
+  Object.keys(correctAnswers).forEach((name,index)=>{
+    const selected=quizForm.querySelector('input[name="'+name+'"]:checked');
+    if(selected) answered++;
+    const isCorrect=Boolean(selected&&selected.value===correctAnswers[name].value);
+    if(isCorrect) score++;
+    const status=isCorrect
+      ? '<span style="color:#43c98b;font-weight:bold">إجابة صحيحة ✓</span>'
+      : '<span style="color:#ff7373;font-weight:bold">'+(selected?'إجابة غير صحيحة ✗':'لم تتم الإجابة')+'</span>';
+    details+='<div style="margin-top:9px;padding-top:9px;border-top:1px solid #ffffff14">'+
+      '<strong>سؤال '+(index+1)+':</strong> '+status+
+      '<div class="quiz-feedback">'+correctAnswers[name].why+'</div></div>';
+  });
+  const percent=Math.round((score/TOTAL)*100);
+  resultBox.style.display='block';
+  resultBox.innerHTML='<strong>نتيجتك: '+score+' من '+TOTAL+' ('+percent+'%)</strong>'+
+    '<div class="quiz-feedback">'+(answered<TOTAL?'فيه أسئلة لم تتم الإجابة عليها. ':'')+
+    (score===TOTAL?'ممتاز، الدرس متثبت عندك 👏':'راجع الأجزاء اللي غلطت فيها من الصفحة فوق ثم أعد الاختبار.')+
+    '</div>'+details;
+  resultBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function resetQuiz(){quizForm.reset();resultBox.style.display='none';resultBox.innerHTML='';}
+gradeButton.addEventListener('click',gradeQuiz);
+resetButton.addEventListener('click',resetQuiz);
+}
+</script>
+<script type="module" src="visitor-tracker.js"></script>
+    <script src="progress.js"></script>
+    <script src="site-analytics.js" defer></script>
+</body>
+</html>
