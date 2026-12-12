@@ -34,6 +34,32 @@ button:hover{background:var(--gold2)}#result{display:none;margin-top:18px;paddin
 .feedback{padding:10px;margin:10px 0;border-radius:9px;background:#1a2b40}.correct{border-right:4px solid var(--good);padding:8px}.incorrect{border-right:4px solid var(--bad);padding:8px}
 .small{font-size:13px;color:var(--muted)}footer{text-align:center;color:var(--muted);padding:22px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static}.grid{grid-template-columns:1fr}.card{padding:17px}table{font-size:13px;display:block;overflow-x:auto}}
+
+/* ===== History: chapter figure + drills ===== */
+.hist-fig{margin:0 0 18px;padding:0;border:1px solid var(--line,var(--border,rgba(255,255,255,.14)));border-radius:16px;overflow:hidden;background:var(--panel,#111824);box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.hist-fig img{display:block;width:100%;height:auto}
+.hist-fig figcaption{padding:12px 16px;font-size:14.5px;line-height:1.85;color:var(--muted,#aeb9c9);border-top:1px solid var(--line,var(--border,rgba(255,255,255,.14)))}
+.hist-fig .cap{display:block;color:var(--text,#f4f6fa)}
+.hist-fig .src{display:block;margin-top:6px;font-size:12.5px}
+.hist-fig .src a{color:var(--gold,#e9c46a);text-decoration:underline}
+#drills .drill{border:1px solid var(--line,var(--border,rgba(255,255,255,.14)));border-radius:13px;padding:14px 16px;margin:12px 0;background:var(--panel2,#151e2b)}
+#drills .drill>p{margin:0 0 6px;font-weight:bold;color:var(--text,#f4f6fa)}
+#drills .opts{list-style:none;padding:0;margin:8px 0 4px}
+#drills .opts li{padding:7px 2px;border-bottom:1px dashed var(--line,var(--border,rgba(255,255,255,.12)));color:var(--text,#f4f6fa)}
+#drills .opts li:last-child{border-bottom:0}
+#drills .opts .ol{color:var(--gold,#e9c46a);font-weight:bold;margin-left:7px}
+#drills details{margin-top:8px}
+#drills summary{cursor:pointer;list-style:none;display:inline-block;min-height:44px;padding:9px 16px;border-radius:10px;background:rgba(233,196,106,.12);border:1px solid var(--line,var(--border,rgba(233,196,106,.32)));color:var(--gold,#e9c46a);font-weight:bold;font-size:14px}
+#drills summary::-webkit-details-marker{display:none}
+#drills summary:hover{background:rgba(233,196,106,.2)}
+#drills .ans{margin-top:10px;padding:11px 14px;border-radius:10px;background:rgba(42,150,94,.10);border:1px solid rgba(42,190,120,.35);color:var(--text,#f4f6fa);font-size:15px;line-height:1.9}
+#drills .ans b{color:var(--gold,#e9c46a)}
+#drills .grp{color:var(--gold,#e9c46a);font-size:18px;margin:18px 0 6px}
+@media(max-width:520px){
+ .hist-fig figcaption{padding:10px 12px;font-size:13.5px}
+ #drills .drill{padding:12px 13px}
+ #drills .opts li{font-size:14.5px}
+}
 </style>
 <style id="site-light-mode">
 /* الوضع الفاتح لصفحات التاريخ */
@@ -83,9 +109,13 @@ body.light-mode button{color:#ffffff}
 <a href="#resistance">مقاومة الاحتلال</a>
 <a href="#ww1">مصر والحرب العالمية الأولى</a>
 <a href="#review">مراجعة مركزة</a>
-<a href="#quiz">اختبر نفسك</a>
+<a href="#quiz">اختبر نفسك</a><a href="#drills">تدريبات</a>
 </aside>
 <main>
+<figure class="hist-fig">
+<img src="assets/history/ch3.jpg" alt="لوحة تاريخية تصور قصف الأسطول البريطاني لمدينة الإسكندرية في يوليو 1882" width="1200" height="765" loading="lazy" decoding="async">
+<figcaption><span class="cap">لوحة «قصف الإسكندرية في 11 يوليو 1882» للمصور أنطونيو دي سيموني؛ قصفت الأساطيل البريطانية المدينة في يوليو 1882م قبل احتلال مصر.</span><span class="src">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Antonio_de_Simone_(1851-c.1907)_-_Bombardment_of_Alexandria,_11_July_1882_-_BHC0642_-_Royal_Museums_Greenwich.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · ملكية عامة (Public domain)</span></figcaption>
+</figure>
 <section class="card" id="intro">
 <h2>أولًا: تمهيد – كيف وصلت مصر إلى الاحتلال البريطاني؟</h2>
 <p>شهدت مصر في النصف الثاني من القرن التاسع عشر تغيرات مالية وسياسية كبيرة. فقد توسعت الدولة في المشروعات والإنفاق، وتزايدت الديون، ثم استغلت الدول الأوروبية الأزمة للتدخل في شؤون البلاد. وأدى التدخل الأجنبي، مع سوء الإدارة والتفاوت داخل المجتمع والجيش، إلى تصاعد الحركة الوطنية واندلاع الثورة العرابية، ثم انتهى الصراع بالاحتلال البريطاني سنة 1882م.</p>
@@ -277,6 +307,38 @@ body.light-mode button{color:#ffffff}
 <button type="button" id="gradeBtn">تصحيح الاختبار</button>
 <button type="button" id="resetBtn">إعادة الاختبار</button>
 <div id="result" aria-live="polite"></div>
+<section class="card" id="drills">
+<h2>تدريبات الفصل</h2>
+<p style="color:var(--muted,#aeb9c9)">ستة أسئلة اختيار من متعدد وأربعة أسئلة مقالية قصيرة من مضمون الفصل. أجب بنفسك أولًا، ثم اضغط «أظهر الإجابة» للتأكد من إجابتك.</p>
+<h3 class="grp">أ) اختيار من متعدد</h3>
+<div class="drill"><p>1. في أي سنة أُنشئ صندوق الدين والمراقبة الثنائية في مصر؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> 1876م</li><li><span class="ol">ب)</span> 1880م</li><li><span class="ol">ج)</span> 1879م</li><li><span class="ol">د)</span> 1882م</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — أُنشئ صندوق الدين والمراقبة الثنائية سنة 1876م؛ تولى مراقبان بريطاني وفرنسي متابعة الإيرادات والمصروفات الحكومية.</div></details></div>
+<div class="drill"><p>2. من الخديو الذي عُزل سنة 1879م وتولى الحكم بعده ابنه توفيق؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> محمد علي</li><li><span class="ol">ب)</span> سعيد</li><li><span class="ol">ج)</span> إسماعيل</li><li><span class="ol">د)</span> عباس حلمي الثاني</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ج</b> — تصاعد الخلاف بين الخديو إسماعيل والدول الأوروبية، فانتهى الأمر بعزله سنة 1879م وتولي ابنه الخديو توفيق الحكم.</div></details></div>
+<div class="drill"><p>3. متى وقعت مظاهرة عابدين الثانية التي قادها أحمد عرابي؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> 9 سبتمبر 1881م</li><li><span class="ol">ب)</span> يونيو 1882م</li><li><span class="ol">ج)</span> يوليو 1882م</li><li><span class="ol">د)</span> 13 سبتمبر 1882م</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — في 9 سبتمبر 1881م قاد أحمد عرابي تحركًا عسكريًا وشعبيًا إلى ميدان عابدين ورفع مطالب عُرفت بمطالب الجيش والأمة.</div></details></div>
+<div class="drill"><p>4. أي معركة انتهت بهزيمة القوات المصرية أمام القوات البريطانية في سبتمبر 1882م؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> معركة شبراخيت</li><li><span class="ol">ب)</span> معركة التل الكبير</li><li><span class="ol">ج)</span> موقعة أبي قير البحرية</li><li><span class="ol">د)</span> معركة دنشواي</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — في 13 سبتمبر 1882م وقعت معركة التل الكبير وانتهت بهزيمة القوات المصرية، ثم دخلت القوات البريطانية القاهرة.</div></details></div>
+<div class="drill"><p>5. من أسس جريدة «اللواء» سنة 1900م لتكون منبرًا للحركة الوطنية؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> مصطفى كامل</li><li><span class="ol">ب)</span> سعد زغلول</li><li><span class="ol">ج)</span> أحمد عرابي</li><li><span class="ol">د)</span> مصطفى النحاس</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — أسس مصطفى كامل جريدة اللواء سنة 1900م، ودافع فيها عن الجلاء والاستقلال والدستور وعن تدويل القضية المصرية.</div></details></div>
+<div class="drill"><p>6. من عُيّن سلطانًا على مصر بعد عزل الخديو عباس حلمي الثاني وإعلان الحماية البريطانية في ديسمبر 1914م؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> حسين كامل</li><li><span class="ol">ب)</span> فؤاد الأول</li><li><span class="ol">ج)</span> توفيق</li><li><span class="ol">د)</span> فاروق</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — أعلنت بريطانيا الحماية على مصر في ديسمبر 1914م، وعزلت الخديو عباس حلمي الثاني، وعيّنت حسين كامل سلطانًا على البلاد.</div></details></div>
+<h3 class="grp">ب) أسئلة مقالية قصيرة</h3>
+<div class="drill"><p>7. اذكر ثلاثة من أسباب الأزمة المالية في عهد الخديو إسماعيل.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> (١) المشروعات العمرانية وتحديث المرافق ووسائل المواصلات. (٢) التوسع في الجيش والحملات العسكرية خاصة في اتجاه الجنوب. (٣) الإنفاق على مظاهر الاحتفال بافتتاح قناة السويس سنة 1869م. (ويُضاف: الاستدانة من الخارج لسداد نفقات سابقة أو تمويل مشروعات جديدة مع ارتفاع أعباء خدمة الديون.)</div></details></div>
+<div class="drill"><p>8. اذكر مظهرين للتدخل الأجنبي في مالية مصر بعد الأزمة المالية.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> أي مظهرين صحيحين: بعثة كيف واستعانة إسماعيل بخبراء أجانب، وإنشاء صندوق الدين سنة 1876م، والمراقبة الثنائية سنة 1876م بمُراقبَين بريطاني وفرنسي، واللجنة الدولية للتحقيق في الأوضاع المالية، وقانون التصفية سنة 1880م الذي خصص جانبًا كبيرًا من الإيرادات لسداد الديون.</div></details></div>
+<div class="drill"><p>9. اذكر ثلاثًا من أسباب فشل الثورة العرابية.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> (١) التفوق العسكري والتنظيمي للقوات البريطانية. (٢) الانقسام داخل القيادات المصرية وضعف التنسيق في بعض مراحل المواجهة. (٣) عدم توافر الدعم الخارجي الكافي. (ويُضاف: استغلال بريطانيا الاضطرابات لتبرير العمل العسكري، وعدم اكتمال الاستعدادات العسكرية.)</div></details></div>
+<div class="drill"><p>10. ما نتائج إعلان الحماية البريطانية على مصر في ديسمبر 1914م؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> انتهاء السيادة العثمانية الاسمية على مصر، وتحول وضعها القانوني إلى محمية بريطانية، وتأكيد السيطرة البريطانية على السياسة الخارجية والدفاع وشؤون الحكم الأساسية، وتزايد الشعور الوطني الرافض للاحتلال والحماية وهو ما مهد لتصاعد الحركة الوطنية بعد الحرب.</div></details></div>
+</section>
 </section>
 </main>
 </div>
