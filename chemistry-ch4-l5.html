@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090c12">
-<title>تطبيقات التحليل الكهربي - الكيمياء</title>
+<title>قوانين فاراداي - الكيمياء</title>
 <style>
 :root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -114,6 +114,10 @@ body.light-mode .book-table th{background:rgba(166,124,13,.10)}
 .qa-a b{color:var(--gold)}
 
 @media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+body.light-mode .fig svg [stroke="#9aa3b2"]{stroke:#8b93a1}
+body.light-mode .fig svg [fill="#9aa3b2"]{fill:#8b93a1}
+body.light-mode .fig svg [fill="#1a2230"]{fill:#ffffff}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 </head>
@@ -123,85 +127,214 @@ body.light-mode .book-table th{background:rgba(166,124,13,.10)}
   <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
 </header>
 <main class="wrap">
-<section class="lesson-head">
-<span class="eyebrow">الباب الرابع · الدرس الخامس</span>
-<h1>تطبيقات <span>التحليل الكهربي</span></h1>
-<p class="lead">التحليل الكهربي هو اللي بيطلّع الألومنيوم من خامه، وبيغطي الملاعق بطبقة فضة، وبيوصل نقاوة النحاس لـ 99.95%. الدرس ده بيشرح التلات تطبيقات دي بالمعادلات والظروف التشغيلية.</p>
-<div class="lesson-actions"><a class="btn" href="chemistry-ch4-l5-summary.html">المختصر 📄</a><a class="btn ghost" href="chemistry-ch4.html">كل دروس الباب</a></div>
-</section><section class="body-sec"><h2>١. الطلاء بالكهرباء (Electroplating)</h2>
-<p>هي عملية تكوين طبقة رقيقة من فلز معين على سطح فلز آخر لإعطائه مظهرًا جميلًا ولامعًا أو لحمايته من التآكل.</p>
-<p>فنجد مثلًا أن بعض أجزاء السيارات المصنوعة من الصلب تُطلى كهربيًا بطبقة من الكروم لتأخذ شكلًا جماليًا وأيضًا لحمايتها من التآكل. وكذلك فإن بعض الأدوات الصحية مثل الصنبور والخلاطات تُطلى كهربيًا بالكروم أو الذهب. كذلك يستفاد من عملية الطلاء الكهربي في رفع قيمة بعض الفلزات والمعادن الرخيصة بعد طلائها بالكروم أو الذهب أو الفضة.</p>
-<h3 class="sub-h">شروط الطلاء الكهربي</h3>
-<table class="book-table wide"><thead><tr><th>العنصر</th><th>ما يكونه</th><th>السبب</th></tr></thead><tbody><tr><td>الشيء المراد طلاؤه (الشغلة)</td><td>الكاثود (القطب السالب)</td><td>لأن أيونات الفلز الطالي بتُختزل وتترسب عليه</td></tr><tr><td>فلز الطلاء</td><td>الأنود (القطب الموجب)</td><td>ليذوب ويعوّض الأيونات التي تُستهلك من المحلول</td></tr><tr><td>الإلكتروليت</td><td>محلول ملح فلز الطلاء</td><td>مصدر أيونات الفلز التي تترسب على الشغلة</td></tr></tbody></table>
-<h3 class="sub-h">مثال: طلاء إبريق بالفضة</h3>
-<p>فإذا أخذنا مثلًا طلاء إبريق بطبقة من الفضة، فإنه يتم أولًا تنظيف سطح الإبريق تمامًا ثم يُغمس في محلول إلكتروليتي يحتوي على أيونات الفضة (نترات الفضة مثلًا)، ويُوضع في المحلول أيضًا عمود من فلز الفضة. ويوصل الإبريق بالقطب السالب للبطارية (كاثود)، ويصبح بذلك مهبطًا، ويوصل عمود الفضة بالقطب الموجب (أنود)، ويصبح بذلك مصعدًا.</p>
-<p class="eq" dir="ltr" style="text-align:center">عند الأنود (عمود الفضة):  Ag(s) → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ag⁺</span>(aq) + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span>   (أكسدة)</p>
-<p class="eq" dir="ltr" style="text-align:center">عند الكاثود (الإبريق):  <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ag⁺</span>(aq) + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Ag(s)   (اختزال)</p>
-<p>فالفضة بتذوب من الأنود وتترسب على الإبريق، وتركيز أيونات الفضة في المحلول يفضل ثابت تقريبًا طول العملية.</p>
-<ul class="bul">
-<li><b>تنظيف السطح</b> شرط أساسي: أي شحم أو أكسيد يمنع التصاق الطبقة ويخليها متقشرة.</li>
-<li><b>سُمك الطبقة</b> بيتحكم فيه بشدة التيار ومدة الطلاء، ومن قانون فاراداي: كتلة الفضة المترسبة = (شدة التيار × الزمن × 108) ÷ 96500.</li>
-<li>معدن الطلاء لازم يكون <b>أنشط من الإناء أو على الأقل قابل للذوبان أنوديًا</b>، ويفضل أن يكون فلز الطلاء هو نفسه مادة الأنود لتظل الأيونات معوّضة.</li>
-</ul>
-</section><section class="body-sec"><h2>٢. استخلاص الألومنيوم</h2>
-<p>يُستخلص الألومنيوم كهربيًا من خام <b>البوكسيت</b> Al₂O₃ المذاب في مصهور <b>الكريوليت</b> Na₃AlF₆ المحتوي على قليل من <b>الفلورسبار</b> CaF₂، حيث يخفض درجة انصهار المخلوط من 2045 °م إلى 950 °م.</p>
-<p>وحديثًا يُستعاض عن الكريوليت باستخدام مخلوط من أملاح فلوريدات كل من الألومنيوم والصوديوم والكالسيوم، حيث يعمل هذا المخلوط مع البوكسيت مصهورًا يتميز بانخفاض درجة انصهاره وكذلك انخفاض كثافته مقارنة بالمصهور مع الكهربيت، وانخفاض كثافة المصهور يسهل فصل الألومنيوم المنصهر والذي يكون راسبًا في قاع خلية التحليل الكهربي.</p>
-<h3 class="sub-h">تركيب الخلية</h3>
-<ul class="bul">
-<li><b>الكاثود (المهبط):</b> هو جسم إناء الخلية المصنوع من الحديد والمبطن بطبقة من الكربون (جرافيت).</li>
-<li><b>الأنود (المصعد):</b> عبارة عن أسطوانات من الكربون (جرافيت) معلقة في المصهور.</li>
-</ul>
-<table class="book-table wide"><thead><tr><th>القطب</th><th>التفاعل</th><th>النوع</th></tr></thead><tbody><tr><td>الكاثود</td><td>2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Al³⁺</span> + 6<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → 2Al(l)</td><td>اختزال</td></tr><tr><td>الأنود</td><td>3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">O²⁻</span> → 3/2 O₂(g) + 6<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span></td><td>أكسدة</td></tr></tbody></table>
-<p class="eq" dir="ltr" style="text-align:center">2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Al³⁺</span>(l) + 3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">O²⁻</span>(l) → 2Al(l) + 3/2 O₂(g)</p>
-<h3 class="sub-h">استهلاك أنود الكربون</h3>
-<p>ويتفاعل الأكسجين المتصاعد مع أقطاب الكربون مكوّنًا غازات أول وثاني أكسيد الكربون، فتُستهلك الأقطاب باستمرار:</p>
-<p class="eq" dir="ltr" style="text-align:center">C(s) + O₂(g) → CO₂(g)   ،   2C(s) + O₂(g) → 2CO(g)</p>
-<p>ويُسحب الألومنيوم من الخلية من خلال فتحة خاصة بذلك، ولهذا السبب فإن مصانع الألومنيوم تُقام بجوار محطات توليد الكهرباء الرخيصة، لأن العملية بتستهلك كمية كهرباء ضخمة.</p>
-<p class="note">ليه منستخدمش AlCl₃ أو نحلّل Al₂O₃ في الماء؟ لأن Al₂O₃ مش بيذوب في الماء، ولأن المصهور لازم يكون موصلًا للكهرباء، والكريوليت بيقلل درجة الانصهار ويحسن التوصيل.</p>
-</section><section class="body-sec"><h2>٣. تنقية المعادن</h2>
-<p>تكون درجة نقاوة المعادن التي يتم تحضيرها في الصناعة أقل من درجة نقاوتها المطلوبة لبعض الاستخدامات المعينة، وبالتالي تقل من كفاءتها. فمثلًا النحاس الذي نقاوته 99% يحتوي على شوائب الحديد والخارصين والذهب والفضة، والتي تقلل من قابلية النحاس للتوصيل الكهربي وأيضًا من جودته. لذلك تُستخدم طريقة التحليل الكهربي لتنقية النحاس الذي يُراد استعماله في صناعة الأسلاك الكهربائية.</p>
-<h3 class="sub-h">خلية تنقية النحاس</h3>
-<ul class="bul">
-<li><b>الأنود (القطب الموجب):</b> النحاس غير النقي (Cu 99%).</li>
-<li><b>الكاثود (القطب السالب):</b> من سلك أو رقائق النحاس النقي.</li>
-<li><b>الإلكتروليت:</b> محلول من كبريتات النحاس CuSO₄ وحمض الكبريتيك.</li>
-</ul>
-<p class="eq" dir="ltr" style="text-align:center">CuSO₄(aq) ⇌ <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>(aq) + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">SO₄²⁻</span>(aq)</p>
-<p class="eq" dir="ltr" style="text-align:center">عند الأنود:  Cu(s) → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>(aq) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span>   (أكسدة وذوبان)</p>
-<p class="eq" dir="ltr" style="text-align:center">عند الكاثود:  <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>(aq) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Cu(s)   (اختزال وترسيب)</p>
-<h3 class="sub-h">مصير الشوائب</h3>
-<table class="book-table wide"><thead><tr><th>نوع الشائبة</th><th>السلوك</th><th>النتيجة</th></tr></thead><tbody><tr><td>شوائب أنشط من النحاس (Zn، Fe)</td><td>بتتأكسد وتذوب في المحلول مع النحاس، لكن جهد اختزالها أقل فما بتترسبش على الكاثود</td><td>تفضل في المحلول</td></tr><tr><td>شوائب أقل نشاطًا (Au، Ag)</td><td>ما بتتأكسدش عند الأنود لأن جهد أكسدتها أعلى من النحاس</td><td>بتسقط في قاع الخلية في صورة <b>طين أنودي</b></td></tr><tr><td>النحاس</td><td>بيذوب من الأنود ويترسب على الكاثود</td><td>نحاس نقي بدرجة 99.95%</td></tr></tbody></table>
-<p>وبالتالي يمكن الحصول على نحاس درجة نقاوته 99.95% بالإضافة إلى إمكانية فصل بعض المعادن النفيسة مثل الذهب والفضة من خامات النحاس.</p>
-</section><section class="body-sec"><h2>٤. جدول ملخص التطبيقات</h2>
-<table class="book-table wide"><thead><tr><th>التطبيق</th><th>الأنود</th><th>الكاثود</th><th>الإلكتروليت</th><th>الناتج</th></tr></thead><tbody><tr><td>الطلاء بالفضة</td><td>فضة نقي</td><td>الشيء المراد طلاؤه</td><td>محلول نترات الفضة</td><td>طبقة فضة على الشغلة</td></tr><tr><td>استخلاص الألومنيوم</td><td>أقطاب كربون (جرافيت)</td><td>بطانة الكربون في قاع الخلية</td><td>Al₂O₃ في مصهور الكريوليت + CaF₂ عند 950 °م</td><td>ألومنيوم منصهر في القاع</td></tr><tr><td>تنقية النحاس</td><td>نحاس غير نقي</td><td>نحاس نقي</td><td>CuSO₄ + H₂SO₄</td><td>نحاس 99.95% + طين أنودي فيه ذهب وفضة</td></tr></tbody></table>
-</section><section class="body-sec"><h2>٥. مسائل محلولة</h2>
-<h3 class="sub-h">مثال ١: كتلة الفضة لطلاء سطح</h3>
-<p>يُراد طلاء سطح شوكة بطبقة من الفضة، فمُرّر تيار شدته 0.5 أمبير لمدة ساعة في محلول نترات الفضة. احسب كتلة الفضة المترسبة (Ag = 108).</p>
-<p><b>الحل:</b> الزمن = 3600 ثانية، وكمية الكهرباء = 0.5 × 3600 = 1800 كولوم.</p>
-<p class="eq" dir="ltr" style="text-align:center">m = (108 × 1800) ÷ 96500 = 2.01 g</p>
-<h3 class="sub-h">مثال ٢: كتلة الألومنيوم من كمية كهرباء</h3>
-<p>خلية لاستخلاص الألومنيوم مرّت فيها كمية كهرباء مقدارها 289500 كولوم. احسب كتلة الألومنيوم الناتجة (Al = 27).</p>
-<p><b>الحل:</b> كمية الكهرباء = 3 فاراداي، وكل 3 فاراداي تختزل 2 مول ألومنيوم = 54 جم، إذن الكتلة = <b>54 جم</b>.</p>
-<h3 class="sub-h">مثال ٣: كتلة النحاس المنقّى</h3>
-<p>احسب كتلة النحاس المترسبة على الكاثود عند مرور 9650 كولوم في خلية تنقية النحاس (Cu = 63.5).</p>
-<p class="eq" dir="ltr" style="text-align:center">m = (31.75 × 9650) ÷ 96500 = 3.175 g</p>
-</section><section class="body-sec"><h2>أسئلة مراجعة</h2>
-<h3 class="sub-h">أكمل</h3>
-<details class="qa"><summary>١. في الطلاء بالكهرباء يكون الشيء المراد طلاؤه ...... وفلز الطلاء ......</summary><div class="qa-a"><b>الإجابة:</b> الكاثود (القطب السالب) / الأنود (القطب الموجب)</div></details>
-<details class="qa"><summary>٢. في استخلاص الألومنيوم يُضاف الكريوليت إلى البوكسيت لكي ......</summary><div class="qa-a"><b>الإجابة:</b> يخفض درجة انصهار المخلوط من 2045 °م إلى 950 °م، فيصبح من الممكن التحليل الكهربي اقتصاديًا</div></details>
-<details class="qa"><summary>٣. عند تنقية النحاس تتراكم الشوائب الأقل نشاطًا مثل الذهب والفضة في ...... وتُسمى ......</summary><div class="qa-a"><b>الإجابة:</b> قاع الخلية / الطين الأنودي</div></details>
-<h3 class="sub-h">علل لما يأتي</h3>
-<details class="qa"><summary>١. لا يمكن استخلاص الألومنيوم بالتحليل الكهربي لمحلول ملحه المائي.</summary><div class="qa-a"><b>الإجابة:</b> لأن الألومنيوم أكثر نشاطًا من الهيدروجين، ففي المحلول المائي يحدث اختزال للماء وتصاعد هيدروجين بدلًا من ترسيب الألومنيوم، ولذلك يُستخلص من مصهور Al₂O₃.</div></details>
-<details class="qa"><summary>٢. يجب تنظيف السطح جيدًا قبل الطلاء بالكهرباء.</summary><div class="qa-a"><b>الإجابة:</b> لأن الشحوم والأكاسيد تمنع التصاق الطبقة الجديدة وتؤدي إلى طبقة متقشرة وغير منتظمة، فالتنظيف يضمن التصاقًا جيدًا.</div></details>
-<details class="qa"><summary>٣. تآكل أقطاب الكربون في خلية استخلاص الألومنيوم.</summary><div class="qa-a"><b>الإجابة:</b> لأن الأكسجين المتصاعد عند الأنود يتفاعل مع الكربون مكوّنًا أول وثاني أكسيد الكربون، فتستهلك الأقطاب وتحتاج استبدالًا دوريًا.</div></details>
-<details class="qa"><summary>٤. تُقام مصانع الألومنيوم بجوار محطات الكهرباء.</summary><div class="qa-a"><b>الإجابة:</b> لأن عملية الاستخلاص تستهلك كميات ضخمة من الطاقة الكهربية، فالقرب يقلل تكلفة نقل الكهرباء.</div></details>
-<h3 class="sub-h">اختر الإجابة الصحيحة</h3>
-<details class="qa"><summary>١. في خلية تنقية النحاس، الأنود مصنوع من: (نحاس نقي / نحاس غير نقي / جرافيت)</summary><div class="qa-a"><b>الإجابة:</b> نحاس غير نقي، وهو الذي يذوب ويعوّض أيونات المحلول</div></details>
-<details class="qa"><summary>٢. الغاز المتصاعد عند أنود خلية استخلاص الألومنيوم هو: (الكلور / الأكسجين / الهيدروجين)</summary><div class="qa-a"><b>الإجابة:</b> الأكسجين، لأن أيونات <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">O²⁻</span> تتأكسد</div></details>
-<h3 class="sub-h">مسائل</h3>
-<details class="qa"><summary>١. احسب كمية الكهرباء اللازمة لترسيب 10 جم من الفضة أثناء الطلاء بالكهرباء (Ag = 108).</summary><div class="qa-a"><b>الإجابة:</b> Q = (10 ÷ 108) × 96500 = 8935 كولوم تقريبًا</div></details>
-<details class="qa"><summary>٢. اذكر الخطوات الواجب اتباعها لطلاء مكعب نحاسي بطبقة من الفضة مع كتابة المعادلات.</summary><div class="qa-a"><b>الإجابة:</b> ١) يُنظّف المكعب جيدًا من الشحوم والأكاسيد. ٢) يُغمس في محلول نترات الفضة كإلكتروليت. ٣) يُوصل المكعب بالقطب السالب (كاثود) ويُوصل عمود من الفضة بالقطب الموجب (أنود). ٤) يُمرَّر تيار مستمر: عند الأنود Ag → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ag⁺</span> + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span>، وعند الكاثود <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ag⁺</span> + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Ag، فيترسب على المكعب طبقة فضة بسمك يتحدد بشدة التيار وزمن الطلاء.</div></details>
+<section class="body-sec"><h2>١. قانونا فاراداي للتحليل الكهربي</h2>
+<p>تمكن فاراداي من خلال مجموعة من التجارب من إيجاد علاقة بين كمية الكهرباء المارة في الإلكتروليت وكمية المادة التي يتم تحريرها عند الأقطاب، فيما يُعرف باسم <b>قانونا فاراداي للتحليل الكهربي</b>. وقد وصَلَ إلى هذين القانونين بقياس كتلة المادة المترسبة أو المتصاعدة عند القطب مع تغيير كمية الكهرباء المارة مرة، وتغيير نوع الإلكتروليت مرة أخرى مع تثبيت كمية الكهرباء.</p>
+<p>وقبل الدخول في نص القانونين لا بد من تحديد معنى «كمية الكهرباء» بدقة، لأن كل حسابات هذا الدرس مبنية عليها، ثم ننتقل إلى القانون الأول الذي يربط كتلة المادة بكمية الكهرباء، فالقانون الثاني الذي يربط كتل المواد المختلفة ببعضها عند مرور نفس كمية الكهرباء.</p>
 </section>
+<section class="body-sec"><h2>٢. القانون الأول لفاراداي</h2>
+<p>ينص القانون الأول لفاراداي على ما يأتي:</p>
+<p class="note">تتناسب كمية المادة المتصاعدة أو المترسبة عند أي قطب، سواء كانت غازية أو صلبة، تناسبًا طرديًا مع كمية الكهرباء المارة في الإلكتروليت.</p>
+<p>ومعنى ذلك أن مضاعفة كمية الكهرباء المارة تُضاعف كتلة المادة المتحررة عند القطب، وأن إمرار نصف الكمية يعطي نصف الكتلة، وهكذا. والعلاقة الطردية تُترجم رياضيًا إلى خط مستقيم يمر بنقطة الأصل إذا رسمنا كتلة المادة المتحررة على المحور الرأسي وكمية الكهرباء على المحور الأفقي.</p>
+<figure class="fig"><svg viewBox="0 0 640 340" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Tahoma,sans-serif"><path d="M95 282 L560 282" stroke="#9aa3b2" stroke-width="1.8"/><polygon points="572,282 552,275 552,289" fill="#9aa3b2"/><path d="M95 282 L95 52" stroke="#9aa3b2" stroke-width="1.8"/><polygon points="95,40 88,60 102,60" fill="#9aa3b2"/><path d="M95 282 L520 82" stroke="#e7bd45" stroke-width="2.6"/><text x="330" y="320" text-anchor="middle" direction="rtl" font-size="12.5" fill="var(--fig-ink)">كمية الكهرباء المارة (كولوم)</text><text x="34" y="170" text-anchor="middle" direction="rtl" font-size="12.5" fill="var(--fig-ink)" transform="rotate(-90 34 170)">كتلة المادة المتحررة أو المستهلكة (جرام)</text><text x="300" y="112" text-anchor="middle" direction="rtl" font-size="11.5" fill="var(--fig-mut)">خط مستقيم يمر بنقطة الأصل: علاقة طردية</text><circle cx="95" cy="282" r="3.4" fill="#9aa3b2"/></svg><figcaption>العلاقة بين كتلة المادة المتحررة عند القطب وكمية الكهرباء المارة في الإلكتروليت<span class="fig-credit">رسم توضيحي بقلم الموقع</span></figcaption></figure>
+<p>ويلاحظ أن القانون لا يفرق بين مادة مترسبة صلبة كالفضة والنحاس، ومادة متصاعدة غازية كالكلور والأكسجين، فالتناسب الطردي يتحقق في الحالتين. كما أن القانون ينطبق على المادة المستهلكة عند الأنود أيضًا، كما في ذوبان قطب نحاسي في محلول كبريتات النحاس.</p>
+<p class="note">لاحظ أن: كلما زادت كمية الكهرباء المارة في الإلكتروليت زادت كمية المواد المتكونة أو المستهلكة عند الأقطاب.</p>
+</section>
+<section class="body-sec"><h2>٣. كمية الكهرباء والكولوم</h2>
+<p><b>كمية الكهرباء:</b> هي شدة التيار المار في موصل في الثانية الواحدة.</p>
+<p class="eq" dir="ltr" style="text-align:center">كمية الكهرباء = شدة التيار × الزمن</p>
+<p class="eq" dir="ltr" style="text-align:center">1 Coulomb = 1 Ampere × 1 Second</p>
+<p><b>الكولوم:</b> هو كمية الكهرباء التي تنتج عن إمرار تيار شدته واحد أمبير لمدة ثانية واحدة خلال أي موصل.</p>
+<p>ومن العلاقة السابقة نحصل على شدة التيار مقدرة بالأمبير:</p>
+<p class="eq" dir="ltr" style="text-align:center">I (Ampere) = Q (Coulomb) / t (Second)</p>
+<p>فإذا مر تيار شدته ٢ أمبير لمدة ٥ دقائق، فإن الزمن بالثواني يساوي ٥ × ٦٠ = ٣٠٠ ثانية، وكمية الكهرباء تساوي ٢ × ٣٠٠ = ٦٠٠ كولوم. لاحظ أن الزمن يجب أن يُحول إلى ثوانٍ دائمًا قبل الضرب، لأن الكولوم معرَّف على الثانية لا على الدقيقة.</p>
+<table class="book-table"><thead><tr><th>المقدار</th><th>الرمز</th><th>الوحدة</th><th>العلاقة</th></tr></thead><tbody><tr><td>كمية الكهرباء</td><td>Q</td><td>كولوم</td><td>Q = I × t</td></tr><tr><td>شدة التيار</td><td>I</td><td>أمبير</td><td>I = Q ÷ t</td></tr><tr><td>الزمن</td><td>t</td><td>ثانية</td><td>t = Q ÷ I</td></tr><tr><td>كمية الكهرباء لفاراداي واحد</td><td>F</td><td>كولوم</td><td>1 F = 96500 C</td></tr></tbody></table>
+</section>
+<section class="body-sec"><h2>٤. تحقيق القانون الأول عمليًا</h2>
+<p><b>تحقيق القانون الأول لفاراداي عمليًا:</b> نمرر كميات مختلفة من التيار في نفس المحلول، وفي كل مرة نعين وزن المادة المتكونة عند الكاثود أو الذائبة عند الأنود.</p>
+<p>وخطوات التجربة كالآتي:</p>
+<ol class="steps">
+<li>نضع في خلية التحليل محلولًا إلكتروليتيًا لملح أحد الفلزات، ونغمس فيه قطبين خاملين أو قطبين من نفس الفلز.</li>
+<li>نوصل الخلية على التوالي مع أميتر ومفتاح ومصدر للتيار المستمر، ونضبط شدة التيار بقيمة معلومة.</li>
+<li>نشغّل التيار لزمن معلوم، ثم نحسب كمية الكهرباء من العلاقة: كمية الكهرباء = شدة التيار × الزمن.</li>
+<li>نجفف القطب ونجده قبل وبعد التحليل، والفرق بين الوزنين هو كتلة المادة المترسبة.</li>
+<li>نعيد التجربة بكميات كهرباء مختلفة، ونسجل في كل مرة كتلة المادة المترسبة مقابل كمية الكهرباء.</li>
+</ol>
+<p>ونتيجة التجربة أن النقاط المسجلة تقع على خط مستقيم يمر بنقطة الأصل، وهذا هو التحقق العملي من القانون الأول: كتلة المادة المتحررة تتناسب طرديًا مع كمية الكهرباء المارة، وثابت التناسب في هذه الحالة هو الكتلة المكافئة مقسومة على ٩٦٥٠٠، كما سيتضح في القانون العام للتحليل الكهربي.</p>
+</section>
+<section class="body-sec"><h2>٥. القانون الثاني لفاراداي</h2>
+<p>ينص القانون الثاني لفاراداي على ما يأتي:</p>
+<p class="note">كتل المواد المختلفة المترسبة أو المستهلكة عند الأقطاب بمرور نفس كمية الكهرباء في خلايا متصلة على التوالي تكون متناسبة بين كتلتها المكافئة.</p>
+<p>ولتحقيق هذا القانون عمليًا نوصل ثلاث خلايا تحليل على التوالي، بحيث تمر في كل منها نفس كمية الكهرباء، ونضع في كل خلية إلكتروليتًا مختلفًا: حمض الكبريتيك المخفف في الأولى، ومحلول كبريتات النحاس II في الثانية، ومحلول نترات الفضة في الثالثة، ونصل الدائرة بمفتاح ومقاومة متغيرة وأميتر ومصدر للتيار المستمر.</p>
+<figure class="fig"><svg viewBox="0 0 720 330" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Tahoma,sans-serif"><path d="M60 60 L660 60" stroke="#9aa3b2" stroke-width="2" fill="none"/><path d="M60 60 L60 96" stroke="#9aa3b2" stroke-width="2"/><path d="M46 96 L74 96" stroke="#9aa3b2" stroke-width="2.6"/><path d="M52 106 L68 106" stroke="#9aa3b2" stroke-width="2.6"/><text x="60" y="132" text-anchor="middle" direction="rtl" font-size="11.5" fill="var(--fig-ink)">بطارية</text><rect x="150" y="48" width="80" height="24" rx="3" fill="#1a2230" stroke="#9aa3b2" stroke-width="1.6"/><path d="M170 48 L210 72" stroke="#c1553f" stroke-width="2"/><polygon points="212,74 202,68 208,60" fill="#c1553f"/><text x="190" y="38" text-anchor="middle" font-size="11" fill="var(--fig-mut)">Rh</text><text x="190" y="96" text-anchor="middle" direction="rtl" font-size="11" fill="var(--fig-ink)">مقاومة متغيرة</text><path d="M320 60 L352 44" stroke="#9aa3b2" stroke-width="2.2"/><circle cx="320" cy="60" r="3" fill="#9aa3b2"/><circle cx="356" cy="60" r="3" fill="#9aa3b2"/><text x="338" y="34" text-anchor="middle" direction="rtl" font-size="11" fill="var(--fig-ink)">مفتاح</text><circle cx="500" cy="60" r="20" fill="#1a2230" stroke="#9aa3b2" stroke-width="1.8"/><text x="500" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="var(--fig-ink)">A</text><text x="500" y="24" text-anchor="middle" direction="rtl" font-size="11" fill="var(--fig-ink)">أميتر</text><rect x="80" y="170" width="120" height="110" rx="6" fill="rgba(90,140,200,.16)" stroke="#9aa3b2" stroke-width="1.6"/><rect x="98" y="140" width="16" height="90" rx="3" fill="rgba(141,153,174,.85)" stroke="#9aa3b2" stroke-width="1.2"/><rect x="166" y="140" width="16" height="90" rx="3" fill="rgba(141,153,174,.85)" stroke="#9aa3b2" stroke-width="1.2"/><path d="M106 140 L106 60" stroke="#9aa3b2" stroke-width="2"/><path d="M174 140 L174 60" stroke="#9aa3b2" stroke-width="2"/><text x="140" y="300" text-anchor="middle" font-size="11.5" fill="var(--fig-ink)">dil. H2SO4</text><text x="140" y="318" text-anchor="middle" direction="rtl" font-size="10" fill="var(--fig-mut)">(محلول مخفف)</text><rect x="300" y="170" width="120" height="110" rx="6" fill="rgba(90,140,200,.16)" stroke="#9aa3b2" stroke-width="1.6"/><rect x="318" y="140" width="16" height="90" rx="3" fill="rgba(141,153,174,.85)" stroke="#9aa3b2" stroke-width="1.2"/><rect x="386" y="140" width="16" height="90" rx="3" fill="rgba(141,153,174,.85)" stroke="#9aa3b2" stroke-width="1.2"/><path d="M326 140 L326 60" stroke="#9aa3b2" stroke-width="2"/><path d="M394 140 L394 60" stroke="#9aa3b2" stroke-width="2"/><text x="360" y="300" text-anchor="middle" font-size="11.5" fill="var(--fig-ink)">CuSO4</text><text x="360" y="318" text-anchor="middle" direction="rtl" font-size="10" fill="var(--fig-mut)">(محلول كبريتات النحاس II)</text><rect x="520" y="170" width="120" height="110" rx="6" fill="rgba(90,140,200,.16)" stroke="#9aa3b2" stroke-width="1.6"/><rect x="538" y="140" width="16" height="90" rx="3" fill="rgba(141,153,174,.85)" stroke="#9aa3b2" stroke-width="1.2"/><rect x="606" y="140" width="16" height="90" rx="3" fill="rgba(141,153,174,.85)" stroke="#9aa3b2" stroke-width="1.2"/><path d="M546 140 L546 60" stroke="#9aa3b2" stroke-width="2"/><path d="M614 140 L614 60" stroke="#9aa3b2" stroke-width="2"/><text x="580" y="300" text-anchor="middle" font-size="11.5" fill="var(--fig-ink)">AgNO3</text><text x="580" y="318" text-anchor="middle" direction="rtl" font-size="10" fill="var(--fig-mut)">(محلول نترات الفضة)</text></svg><figcaption>ثلاث خلايا تحليل متصلة على التوالي لتحقيق القانون الثاني لفاراداي<span class="fig-credit">رسم توضيحي بقلم الموقع</span></figcaption></figure>
+<p>ولأن الخلايا متصلة على التوالي فإن كمية الكهرباء المارة في كل خلية واحدة، ومع ذلك تختلف كتل المواد المترسبة عند كاثود كل خلية، والسبب أن لكل عنصر كتلته المكافئة الخاصة به. ولذلك يلاحظ أن النسبة بين كتل المواد المترسبة تكون بالنسبة بين كتلتها المكافئة:</p>
+<p class="eq" dir="ltr" style="text-align:center">mass(1) / mass(2) = Eq(1) / Eq(2)</p>
+<p>فإذا كانت كتلة الفضة المترسبة ضعف كتلة النحاس المترسبة في نفس الظروف، فمعنى ذلك أن الكتلة المكافئة للفضة ضعف الكتلة المكافئة للنحاس، وهذا ما ستؤكده الحسابات في التدريب التالي.</p>
+</section>
+<section class="body-sec"><h2>٦. الكتلة المكافئة الجرامية</h2>
+<p><b>الكتلة المكافئة الجرامية:</b> هي كتلة المادة التي يكون لها القدرة على فقد أو اكتساب ١ مول من الإلكترونات أثناء التفاعل الكيميائي، وهي كتلة المادة المترسبة أو المتصاعدة عند إمرار واحد فاراداي خلال محلول إلكتروليتي أو مصهور.</p>
+<p class="eq" dir="ltr" style="text-align:center">Equivalent mass = Atomic mass / Valency</p>
+<p>فالكتلة المكافئة تُحسب بقسمة الكتلة الذرية للعنصر على تكافؤه، أي على عدد الإلكترونات التي تفقدها أو تكتسبها الذرة الواحدة في التفاعل.</p>
+<p><b>مثال:</b> احسب الكتلة المكافئة للذهب إذا علمت أن الكتلة الذرية للذهب ١٩٦.٩٨، وأن تفاعل الترسيب عنده:</p>
+<p class="eq" dir="ltr" style="text-align:center"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Au<sup>3+</sup></span><sub>(aq)</sub> + 3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e<sup>-</sup></span> &rarr; <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Au<sup>0</sup></span><sub>(s)</sub></p>
+<p>التكافؤ هنا ثلاثة، لأن كل أيون ذهب يكتسب ثلاثة إلكترونات، فتكون:</p>
+<p class="eq" dir="ltr" style="text-align:center">Eq(Au) = 196.98 / 3 = 65.66 g/equivalent</p>
+<p>أي أن مرور واحد فاراداي في محلول يحتوي على أيونات الذهب III يترسب ٦٥.٦٦ جرامًا من الذهب، وهي كتلته المكافئة الجرامية.</p>
+</section>
+<section class="body-sec"><h2>٧. ملاحظات على حساب الكتلة المكافئة</h2>
+<p>من علاقة الكتلة المكافئة بالكتلة الذرية والتكافؤ نستنتج الحالات الآتية:</p>
+<ul class="bullets">
+<li>إذا كان العنصر أحادي التكافؤ فإن الكتلة المكافئة تساوي الكتلة الذرية.</li>
+<li>إذا كان العنصر ثنائي التكافؤ فإن الكتلة المكافئة تساوي نصف الكتلة الذرية.</li>
+<li>إذا كان العنصر ثلاثي التكافؤ فإن الكتلة المكافئة تساوي ثلث الكتلة الذرية.</li>
+</ul>
+<p class="eq" dir="ltr" style="text-align:center">Eq = M / 1 &nbsp;&nbsp;|&nbsp;&nbsp; Eq = M / 2 &nbsp;&nbsp;|&nbsp;&nbsp; Eq = M / 3</p>
+<p>ويجب الحذر من خطأ شائع: التكافؤ هنا هو عدد الإلكترونات المتبادلة في نصف التفاعل عند القطب، وليس عدد ذرات العنصر في الصيغة. فالنحاس في كبريتات النحاس II تكافؤه ٢ لأن أيون النحاس ثنائي الشحنة، بينما النحاس في كبريتات النحاس I تكافؤه ١ لأن الأيون أحادي الشحنة، وكتلته المكافئة في الحالة الثانية تساوي الكتلة الذرية كاملة.</p>
+<table class="book-table"><thead><tr><th>العنصر</th><th>الأيون</th><th>التكافؤ</th><th>الكتلة الذرية</th><th>الكتلة المكافئة</th></tr></thead><tbody><tr><td>الفضة</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ag<sup>+</sup></span></td><td>١</td><td>١٠٨</td><td>١٠٨ جرام مكافئ</td></tr><tr><td>النحاس II</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu<sup>2+</sup></span></td><td>٢</td><td>٦٣.٥</td><td>٣١.٧٥ جرام مكافئ</td></tr><tr><td>الذهب III</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Au<sup>3+</sup></span></td><td>٣</td><td>١٩٧</td><td>٦٥.٦٦ جرام مكافئ</td></tr><tr><td>الحديد III</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Fe<sup>3+</sup></span></td><td>٣</td><td>٥٥.٨</td><td>١٨.٦ جرام مكافئ</td></tr><tr><td>الكلور</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl<sup>-</sup></span></td><td>١</td><td>٣٥.٥</td><td>٣٥.٥ جرام مكافئ</td></tr></tbody></table>
+</section>
+<section class="body-sec"><h2>٨. تدريب محلول: ترتيب كتل الفلزات المترسبة</h2>
+<p><b>التدريب:</b> عند مرور نفس كمية الكهرباء في ثلاثة محاليل إلكتروليتية متصلة على التوالي تحتوي على أيونات <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu<sup>2+</sup></span></span> و<span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ag<sup>+</sup></span></span> و<span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Au<sup>3+</sup></span></span> على التوالي، ما الترتيب المعبر عن كتل الفلزات المترسبة على كاثود كل خلية؟</p>
+<p>المعطيات: <span dir="ltr">[Cu = 63.5 , Ag = 108 , Au = 197]</span></p>
+<p><b>الحل:</b> نحسب الكتلة المكافئة لكل فلز أولًا، لأن كتل المواد المترسبة عند مرور نفس كمية الكهرباء تتناسب مع كتلتها المكافئة:</p>
+<p class="eq" dir="ltr" style="text-align:center">Eq(Ag) = 108 / 1 = 108 g/equivalent</p>
+<p class="eq" dir="ltr" style="text-align:center">Eq(Au) = 197 / 3 = 65.66 g/equivalent</p>
+<p class="eq" dir="ltr" style="text-align:center">Eq(Cu) = 63.5 / 2 = 31.75 g/equivalent</p>
+<p>وبمقارنة الكتل المكافئة الثلاث نجد أن كتلة الفضة أكبر من كتلة الذهب أكبر من كتلة النحاس، ولذلك يكون ترتيب كتل المواد المترسبة: <span dir="ltr">Ag &gt; Au &gt; Cu</span>، وهي الإجابة (ب).</p>
+<p>لاحظ أن الترتيب لم يعتمد على الكتلة الذرية وحدها، فالذهب أكبر الفلزات الثلاثة كتلة ذرية لكنه ثلاثي التكافؤ فتنخفض كتلته المكافئة إلى الثلث، بينما الفضة أحادية التكافؤ فتبقى كتلتها المكافئة كاملة، ولهذا تترسب الفضة أكثر من الذهب عند نفس كمية الكهرباء.</p>
+</section>
+<section class="body-sec"><h2>٩. الأمبير والفاراداي</h2>
+<p><b>الأمبير:</b> هو كمية الكهرباء التي إذا تم إمرارها لمدة ١ ثانية في محلول أيونات الفضة تكفي لترسيب ١.١١٨ ملي جرام.</p>
+<p>ومن هذا التعريف يمكن حساب كمية الكهرباء اللازمة لترسيب الكتلة المكافئة الجرامية من الفضة، وهي ١٠٧.٨٨ جرام:</p>
+<p class="eq" dir="ltr" style="text-align:center">1 C &rarr; 0.001118 g Ag</p>
+<p class="eq" dir="ltr" style="text-align:center">Q C &rarr; 107.88 g Ag</p>
+<p class="eq" dir="ltr" style="text-align:center">Q = (1 &times; 107.88) / 0.001118 &cong; 96494 &cong; 96500 C</p>
+<p>ولذلك اعتُبرت كمية الكهرباء ٩٦٥٠٠ كولوم هي كمية الكهرباء اللازمة لترسيب الكتلة المكافئة الجرامية من أي مادة، وأُطلق عليها اسم <b>الفاراداي</b>.</p>
+<p class="note">الفاراداي: هو كمية الكهرباء اللازمة لذوبان أو تصاعد أو ترسيب الكتلة المكافئة الجرامية لأي مادة عند أحد الأقطاب أثناء التفاعل الكيميائي، وقيمتها ٩٦٥٠٠ كولوم.</p>
+<figure class="fig"><svg viewBox="0 0 640 330" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Tahoma,sans-serif"><rect x="200" y="130" width="240" height="130" rx="8" fill="rgba(90,140,200,.16)" stroke="#9aa3b2" stroke-width="1.8"/><rect x="238" y="96" width="18" height="120" rx="3" fill="rgba(141,153,174,.9)" stroke="#9aa3b2" stroke-width="1.2"/><rect x="384" y="96" width="18" height="120" rx="3" fill="rgba(141,153,174,.9)" stroke="#9aa3b2" stroke-width="1.2"/><text x="247" y="90" text-anchor="middle" font-size="10.5" fill="var(--fig-mut)">Ag</text><text x="393" y="90" text-anchor="middle" font-size="10.5" fill="var(--fig-mut)">Ag</text><text x="320" y="200" text-anchor="middle" direction="rtl" font-size="11.5" fill="var(--fig-ink)">محلول نترات الفضة AgNO₃</text><path d="M247 96 L247 50 L440 50" stroke="#9aa3b2" stroke-width="2" fill="none"/><circle cx="440" cy="50" r="17" fill="#1a2230" stroke="#9aa3b2" stroke-width="1.8"/><text x="440" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fig-ink)">A</text><path d="M457 50 L560 50 L560 96" stroke="#9aa3b2" stroke-width="2" fill="none"/><path d="M560 96 L393 96" stroke="#9aa3b2" stroke-width="2" fill="none"/><text x="150" y="44" text-anchor="middle" direction="rtl" font-size="11" fill="var(--fig-ink)">تيار شدته 1 أمبير</text><text x="150" y="66" text-anchor="middle" direction="rtl" font-size="11" fill="var(--fig-ink)">لمدة 1 ثانية</text><text x="320" y="288" text-anchor="middle" direction="rtl" font-size="11.5" fill="#8a6a10">يترسب 1.118 ملي جرام من الفضة = 1 كولوم</text><text x="320" y="312" text-anchor="middle" direction="rtl" font-size="11" fill="var(--fig-mut)">هذا هو الأساس الذي بُني عليه تعريف الأمبير</text></svg><figcaption>الأساس العملي لتعريف الأمبير: ترسيب الفضة عند مرور كولوم واحد<span class="fig-credit">رسم توضيحي بقلم الموقع</span></figcaption></figure>
+<p>وفي الحسابات المدرسية نستخدم القيمة المقربة ٩٦٥٠٠ كولوم، أما القيمة الأدق فهي ٩٦٤٨٥ كولوم، والفرق بينهما لا يؤثر في النتائج لأن المسائل تعتمد على التقريب نفسه. وقد استُخدمت في الاشتقاق كتلة مكافئة للفضة مقدارها ١٠٧.٨٨ جرام، وهي القيمة الدقيقة، بينما تُقرب في المسائل إلى ١٠٨ جرام.</p>
+</section>
+<section class="body-sec"><h2>١٠. القانون العام للتحليل الكهربي</h2>
+<p>ومن ذلك تم استنتاج ما يُعرف بالقانون العام للتحليل الكهربي:</p>
+<p class="note">عند مرور كمية كهرباء قدرها ٩٦٥٠٠ كولوم، أي واحد فاراداي، فإن ذلك يؤدي إلى تصاعد أو ترسيب أو ذوبان كتلة مكافئة جرامية من أي عنصر عند أحد الأقطاب.</p>
+<p>أي أن:</p>
+<p class="eq" dir="ltr" style="text-align:center">96500 C &rarr; Equivalent mass (g)</p>
+<p class="eq" dir="ltr" style="text-align:center">Q (C) &rarr; mass deposited (g)</p>
+<p>ومن هذه النسبة نحصل على الصيغة التي تُحل بها كل مسائل التحليل الكهربي، ثم نستبدل كمية الكهرباء بحاصل ضرب شدة التيار في الزمن عند الحاجة:</p>
+<p class="eq" dir="ltr" style="text-align:center">m = (Q &times; Eq) / 96500</p>
+<p class="eq" dir="ltr" style="text-align:center">m = (I &times; t &times; Eq) / 96500</p>
+<p>وفيما يأتي القوانين المهمة التي يحتاجها الطالب عند حل المسائل مجموعة في مكان واحد:</p>
+<div class="note">
+<ul class="bullets">
+<li>الكتلة المترسبة أو المتصاعدة أو المستهلكة = (كمية الكهرباء × الكتلة المكافئة) ÷ ٩٦٥٠٠.</li>
+<li>الكتلة المترسبة أو المتصاعدة أو المستهلكة = (شدة التيار × الزمن × الكتلة المكافئة) ÷ ٩٦٥٠٠.</li>
+<li>الكتلة المكافئة للعنصر = الكتلة الذرية ÷ التكافؤ.</li>
+<li>الكتلة الذرية = الكتلة المكافئة × التكافؤ.</li>
+<li>الكتلة الذرية الجرامية = جرام ÷ ذرة = مول ذرة = ذرة جرامية.</li>
+<li>الكتلة المكافئة = مكافئ جرامي.</li>
+<li>القانون الثاني لفاراداي: كتلة المترسبة للمنصر الأول ÷ كتلة المترسبة للمنصر الثاني = الكتلة المكافئة للمنصر الأول ÷ الكتلة المكافئة للمنصر الثاني.</li>
+<li>لترسيب كتلة مكافئة من أي عنصر يلزم كمية كهرباء قدرها ١ فاراداي.</li>
+<li>عدد الفاراداي اللازم لترسيب الكتلة الذرية = ١ فاراداي × التكافؤ.</li>
+<li>كل ١ فاراداي يؤدي إلى فقد أو اكتساب ١ مول من الإلكترونات.</li>
+</ul>
+</div>
+<p><b>مثال:</b> لترسيب ١ مول من أيونات النحاس <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu<sup>2+</sup></span></span> يلزم كمية كهرباء قدرها ٢ فاراداي، لأن نصف التفاعل هو:</p>
+<p class="eq" dir="ltr" style="text-align:center"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu<sup>2+</sup></span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e<sup>-</sup></span> &rarr; <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu<sup>0</sup></span></p>
+<p class="eq" dir="ltr" style="text-align:center">Q = 2 F = 2 &times; 1 F = 193000 C</p>
+<p>فمول واحد من ذرات النحاس يحتاج إلى مولين من الإلكترونات، وكل فاراداي يحمل مولًا واحدًا من الإلكترونات، ولذلك يلزم فارادايان لترسيب مول نحاس كامل، أي ٦٣.٥ جرامًا.</p>
+</section>
+<section class="body-sec"><h2>١١. تصعيد كمية من غاز نشط</h2>
+<p>عند حساب كتلة أو حجم غاز متصاعد عند أحد الأقطاب، لا نحسب كتلته المكافئة من الكتلة الذرية للذرة الواحدة فقط، لأن الغاز المتصاعد يتكون من جزيئات ثنائية الذرة في أغلب الحالات، ولذلك تُحسب كمية الغاز المتصاعدة من العلاقة الآتية:</p>
+<p class="note">تصعيد كمية من غاز نشط = عدد مولات الجزيئات × عدد مولات الذرات × التكافؤ</p>
+<p><b>تدريب:</b> لإنتاج ربع مول من الأكسجين بالتحليل الكهربي للماء بين قطبين خاملين يلزم كمية من الكهرباء بالفاراداي تساوي .........، علمًا بأن نصف تفاعل الأنود:</p>
+<p class="eq" dir="ltr" style="text-align:center">2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">O<sup>2-</sup></span><sub>(aq)</sub> &rarr; O<sub>2(g)</sub> + 4<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e<sup>-</sup></span></p>
+<p><b>الحل:</b> عدد مولات الجزيئات ربع مول، وعدد مولات الذرات في الجزيء الواحد اثنان، والتكافؤ اثنان، فتكون كمية الكهرباء:</p>
+<p class="eq" dir="ltr" style="text-align:center">Q = 0.25 &times; 2 &times; 2 = 1 Faraday</p>
+<p>أي أن ربع مول من الأكسجين يحتاج فاراداي واحدًا، وهذا يتفق مع نصف التفاعل: مول واحد من الأكسجين يحتاج ٤ فاراداي، وربعه يحتاج فاراداي واحدًا.</p>
+<p>وللتحويل بين مولات الغاز وحجمه في الظروف القياسية نستخدم أن حجم المول من أي غاز يساوي ٢٢.٤ لترًا، وحجم الغاز باللتر = عدد المولات × ٢٢.٤.</p>
+</section>
+<section class="body-sec"><h2>١٢. مقارنة بين قانونَي فاراداي</h2>
+<p>يجمع الجدول الآتي الفرق بين القانونين في مجال كل منهما والمتغير الذي يثبته كل قانون:</p>
+<table class="book-table"><thead><tr><th>وجه المقارنة</th><th>القانون الأول</th><th>القانون الثاني</th></tr></thead><tbody><tr><td>ما يربطه</td><td>كتلة المادة المتحررة بكمية الكهرباء المارة</td><td>كتل مواد مختلفة بنفس كمية الكهرباء</td></tr><tr><td>ما يثبته</td><td>نوع الإلكتروليت ثابت، وكمية الكهرباء متغيرة</td><td>كمية الكهرباء ثابتة، ونوع الإلكتروليت متغير</td></tr><tr><td>العلاقة</td><td>تناسب طردي بين الكتلة وكمية الكهرباء</td><td>تناسب بين الكتل والكتل المكافئة</td></tr><tr><td>التطبيق العملي</td><td>خلية واحدة يمر فيها تيار بأزمنة أو شدات مختلفة</td><td>خلايا متصلة على التوالي بمحاليل مختلفة</td></tr><tr><td>الصيغة</td><td>m = (Q × Eq) ÷ 96500</td><td>m₁ ÷ m₂ = Eq₁ ÷ Eq₂</td></tr></tbody></table>
+<p>والقانونان معًا هما أساس الحسابات في هذا الباب: الأول يعطينا كتلة المادة من كمية الكهرباء، والثاني يعطينا كتلة مادة من كتلة مادة أخرى عند مرور نفس كمية الكهرباء دون الحاجة إلى حساب كمية الكهرباء نفسها.</p>
+</section>
+<section class="body-sec"><h2>١٣. مسائل محلولة</h2>
+<h3 class="sub-h">المسألة الأولى</h3>
+<p>احسب كتلة كل من الذهب وغاز الكلور الناتجين من إمرار ١٠٠٠٠ كولوم من الكهرباء في محلول مائي من كلوريد الذهب III، علمًا بأن التفاعلات عند الأقطاب هي:</p>
+<p class="eq" dir="ltr" style="text-align:center"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Au<sup>3+</sup></span><sub>(aq)</sub> + 3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e<sup>-</sup></span> &rarr; <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Au<sup>0</sup></span><sub>(s)</sub> &nbsp;&nbsp;&nbsp; , &nbsp;&nbsp;&nbsp; 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl<sup>-</sup></span><sub>(aq)</sub> &rarr; Cl<sub>2(g)</sub> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e<sup>-</sup></span></p>
+<p><span dir="ltr">[Au = 196.98 , Cl = 35.5]</span></p>
+<p><b>الحل:</b> نحسب الكتلة المكافئة لكل من الذهب والكلور:</p>
+<p class="eq" dir="ltr" style="text-align:center">Eq(Au) = 196.98 / 3 = 65.66 g/equivalent</p>
+<p class="eq" dir="ltr" style="text-align:center">Eq(Cl) = 35.5 / 1 = 35.5 g/equivalent</p>
+<p>١- بالنسبة للذهب: مرور ٩٦٥٠٠ كولوم يترسب ٦٥.٦٦ جرامًا، فكم يترسب عند مرور ١٠٠٠٠ كولوم؟</p>
+<p class="eq" dir="ltr" style="text-align:center">m(Au) = (10000 &times; 65.66) / 96500 = 6.804 g</p>
+<p>٢- بالنسبة للكلور: مرور ٩٦٥٠٠ كولوم يصعّد ٣٥.٥ جرامًا، فكم يصعّد عند مرور ١٠٠٠٠ كولوم؟</p>
+<p class="eq" dir="ltr" style="text-align:center">m(Cl) = (10000 &times; 35.5) / 96500 = 3.679 g</p>
+<p>فالكتلة المترسبة من الذهب ٦.٨٠٤ جرام، وكتلة الكلور المتصاعد ٣.٦٧٩ جرام. وإذا أردنا حجم غاز الكلور في الظروف القياسية قسمنا كتلته على كتلة مول جزيء الكلور ٧١ جرامًا لنحصل على عدد المولات، ثم ضربنا في ٢٢.٤.</p>
+<h3 class="sub-h">المسألة الثانية</h3>
+<p>احسب كمية الكهرباء بالكولوم اللازمة لفصل ٥.٦ جرام من الحديد في مصهور كلوريد الحديد III، علمًا بأن تفاعل الكاثود هو:</p>
+<p class="eq" dir="ltr" style="text-align:center"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Fe<sup>3+</sup></span><sub>(aq)</sub> + 3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e<sup>-</sup></span> &rarr; <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Fe<sup>0</sup></span><sub>(s)</sub> &nbsp;&nbsp;&nbsp; , &nbsp;&nbsp;&nbsp; [Fe = 55.8]</p>
+<p><b>الحل:</b> نحسب الكتلة المكافئة للحديد ثم نعوض في القانون العام:</p>
+<p class="eq" dir="ltr" style="text-align:center">Eq(Fe) = 55.8 / 3 = 18.6 g/equivalent</p>
+<p class="eq" dir="ltr" style="text-align:center">Q = (m &times; 96500) / Eq = (5.6 &times; 96500) / 18.6 = 29053.7 C</p>
+<p>فيلزم نحو ٢٩٠٥٤ كولوم لفصل ٥.٦ جرام من الحديد، وهو ما يعادل تقريبًا ٠.٣ فاراداي.</p>
+<h3 class="sub-h">المسألة الثالثة</h3>
+<p>حجم غاز الأكسجين الناتج في معدل الضغط ودرجة الحرارة (S.T.P) عند إمرار كمية من الكهرباء مقدارها ٥ فاراداي في محلول إلكتروليتي يساوي ......... لتر، علمًا بأن تفاعل الأنود:</p>
+<p class="eq" dir="ltr" style="text-align:center">2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">O<sup>2-</sup></span><sub>(aq)</sub> &rarr; O<sub>2(g)</sub> + 4<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e<sup>-</sup></span></p>
+<p><b>الحل:</b> من نصف التفاعل نجد أن تصعيد مول واحد من الأكسجين يحتاج ٤ فاراداي، فنحسب عدد مولات الأكسجين الناتجة من ٥ فاراداي:</p>
+<p class="eq" dir="ltr" style="text-align:center">4 F &rarr; 1 mol O<sub>2</sub> &nbsp;&nbsp; , &nbsp;&nbsp; 5 F &rarr; x mol O<sub>2</sub></p>
+<p class="eq" dir="ltr" style="text-align:center">x = (1 &times; 5) / 4 = 1.25 mol</p>
+<p>ثم نحول المولات إلى حجم في الظروف القياسية:</p>
+<p class="eq" dir="ltr" style="text-align:center">V = 1.25 &times; 22.4 = 28 L</p>
+<p>فالحجم يساوي ٢٨ لترًا من غاز الأكسجين.</p>
+<h3 class="sub-h">المسألة الرابعة</h3>
+<p>في عملية التحليل الكهربي لمحلول كلوريد الصوديوم بإمرار تيار كهربي شدته ٢ أمبير لمدة ½ ساعة، احسب:</p>
+<p>١- حجم غاز الكلور المتصاعد في الظروف القياسية، علمًا بأن <span dir="ltr">[Cl = 35.5]</span>.</p>
+<p>٢- إذا لزم ٢٠ سم³ من محلول حمض الهيدروكلوريك مولار ٠.٢ لمعايرة ١٠ سم³ من المحلول بعد التحليل، فما هي كتلة هيدروكسيد الصوديوم الناتجة إذا كان حجم المحلول ½ لتر؟ <span dir="ltr">[Na = 23 , O = 16 , H = 1]</span></p>
+<p><b>الحل:</b> أولًا نحسب كمية الكهرباء المارة، مع تحويل الزمن إلى ثوانٍ:</p>
+<p class="eq" dir="ltr" style="text-align:center">Q = I &times; t = 2 &times; 0.5 &times; 60 &times; 60 = 3600 C</p>
+<p>ثم نحسب كتلة الكلور المتصاعد من القانون العام، والكتلة المكافئة للكلور ٣٥.٥:</p>
+<p class="eq" dir="ltr" style="text-align:center">m(Cl) = (3600 &times; 35.5) / 96500 = 1.32 g</p>
+<p>وكتلة مول جزيء الكلور <span dir="ltr">Cl<sub>2</sub></span> تساوي ٣٥.٥ × ٢ = ٧١ جرامًا، فيكون عدد المولات المتصاعدة:</p>
+<p class="eq" dir="ltr" style="text-align:center">n = 1.32 / 71 = 0.0185 mol</p>
+<p class="eq" dir="ltr" style="text-align:center">V = 0.0185 &times; 22.4 = 0.4178 L</p>
+<p>فحجم غاز الكلور المتصاعد ٠.٤١٧٨ لتر تقريبًا.</p>
+<p>ولحساب كتلة هيدروكسيد الصوديوم نبدأ من المعايرة، وتفاعل التعادل هو:</p>
+<p class="eq" dir="ltr" style="text-align:center">NaOH + HCl &rarr; NaCl + H<sub>2</sub>O</p>
+<p class="eq" dir="ltr" style="text-align:center">(M<sub>a</sub> &times; V<sub>a</sub>) / n<sub>a</sub> = (M<sub>b</sub> &times; V<sub>b</sub>) / n<sub>b</sub></p>
+<p>حيث الحمض هو <span dir="ltr">HCl</span> والقاعدة هي <span dir="ltr">NaOH</span>، وعدد مولات كل منهما في التفاعل واحد:</p>
+<p class="eq" dir="ltr" style="text-align:center">(0.2 &times; 20) / 1 = (M<sub>b</sub> &times; 10) / 1 &nbsp;&nbsp; &rarr; &nbsp;&nbsp; M<sub>b</sub> = 0.4 M</p>
+<p>فتركيز هيدروكسيد الصوديوم الناتج ٠.٤ مولار، وعدد مولاته في نصف لتر يساوي:</p>
+<p class="eq" dir="ltr" style="text-align:center">n(NaOH) = 0.4 &times; 0.5 = 0.2 mol</p>
+<p>وكتلة مول هيدروكسيد الصوديوم = ٢٣ + ١٦ + ١ = ٤٠ جرامًا، فتكون الكتلة الناتجة:</p>
+<p class="eq" dir="ltr" style="text-align:center">m(NaOH) = 0.2 &times; 40 = 8 g</p>
+<p>فكتلة هيدروكسيد الصوديوم الناتجة ٨ جرامات، وهي تتكون عند الكاثود مع تصاعد الهيدروجين، بينما يتصاعد الكلور عند الأنود.</p>
+</section>
+<section class="body-sec"><h2>أسئلة مراجعة</h2>
+<h3 class="sub-h">أولًا: أكمل العبارات الآتية</h3>
+<details class="qa"><summary>١. ينص القانون الأول لفاراداي على أن كمية المادة المتصاعدة أو المترسبة عند أي قطب تتناسب ......... مع كمية الكهرباء المارة في الإلكتروليت.</summary><div class="qa-a"><b>الإجابة:</b> طرديًا.</div></details>
+<details class="qa"><summary>٢. الكولوم هو كمية الكهرباء الناتجة عن إمرار تيار شدته ......... لمدة ......... خلال أي موصل.</summary><div class="qa-a"><b>الإجابة:</b> واحد أمبير، ثانية واحدة.</div></details>
+<details class="qa"><summary>٣. الفاراداي الواحد يساوي ......... كولوم، ويترسب عنده ......... من أي عنصر.</summary><div class="qa-a"><b>الإجابة:</b> ٩٦٥٠٠، الكتلة المكافئة الجرامية.</div></details>
+<details class="qa"><summary>٤. الكتلة المكافئة للعنصر تساوي الكتلة الذرية مقسومة على ......... .</summary><div class="qa-a"><b>الإجابة:</b> التكافؤ.</div></details>
+<details class="qa"><summary>٥. في الخلايا المتصلة على التوالي تكون كمية الكهرباء المارة في كل خلية ......... وتختلف ......... المواد المترسبة.</summary><div class="qa-a"><b>الإجابة:</b> واحدة، كتل.</div></details>
+<details class="qa"><summary>٦. حجم المول الواحد من أي غاز في الظروف القياسية يساوي ......... لتر.</summary><div class="qa-a"><b>الإجابة:</b> ٢٢.٤.</div></details>
+<h3 class="sub-h">ثانيًا: علل لما يأتي</h3>
+<details class="qa"><summary>١. تختلف كتل المواد المترسبة عند مرور نفس كمية الكهرباء في خلايا متصلة على التوالي.</summary><div class="qa-a"><b>الإجابة:</b> لأن كتلة كل مادة تتناسب مع كتلتها المكافئة، ولكل عنصر كتلة مكافئة تختلف عن الآخر حسب كتلته الذرية وتكافؤه.</div></details>
+<details class="qa"><summary>٢. ترسب الفضة كتلة أكبر من النحاس عند مرور نفس كمية الكهرباء.</summary><div class="qa-a"><b>الإجابة:</b> لأن الكتلة المكافئة للفضة ١٠٨ جرام مكافئ بينما الكتلة المكافئة للنحاس II تساوي ٣١.٧٥ جرام مكافئ، فكتلة الفضة المترسبة أكبر.</div></details>
+<details class="qa"><summary>٣. لا يمكن استخدام الكتلة الذرية وحدها للمقارنة بين كتل المواد المترسبة.</summary><div class="qa-a"><b>الإجابة:</b> لأن الترسيب يعتمد على عدد الإلكترونات المتبادلة أيضًا، والكتلة المكافئة تجمع بين الكتلة الذرية والتكافؤ معًا.</div></details>
+<details class="qa"><summary>٤. يلزم فارادايان لترسيب مول واحد من النحاس.</summary><div class="qa-a"><b>الإجابة:</b> لأن أيون النحاس ثنائي التكافؤ فيحتاج إلى مولين من الإلكترونات، وكل فاراداي يحمل مولًا واحدًا من الإلكترونات.</div></details>
+<h3 class="sub-h">ثالثًا: اختر الإجابة الصحيحة</h3>
+<details class="qa"><summary>١. عند مرور ٩٦٥٠٠ كولوم في محلول يحتوي على أيونات الفضة فإن كتلة الفضة المترسبة تساوي: (أ) ٣١.٧٥ جرام (ب) ٦٥.٦٦ جرام (ج) ١٠٨ جرام (د) ١٩٦.٩٨ جرام</summary><div class="qa-a"><b>الإجابة:</b> (ج) ١٠٨ جرام، لأن الفضة أحادية التكافؤ فكتلتها المكافئة تساوي كتلتها الذرية.</div></details>
+<details class="qa"><summary>٢. كمية الكهرباء الناتجة عن مرور تيار شدته ٣ أمبير لمدة دقيقتين تساوي: (أ) ٦ كولوم (ب) ١٢٠ كولوم (ج) ٣٦٠ كولوم (د) ٦٠٠ كولوم</summary><div class="qa-a"><b>الإجابة:</b> (ج) ٣٦٠ كولوم، لأن الزمن ٢ × ٦٠ = ١٢٠ ثانية وكمية الكهرباء = ٣ × ١٢٠.</div></details>
+<details class="qa"><summary>٣. لإنتاج مول واحد من غاز الهيدروجين بالتحليل الكهربي للماء يلزم كمية كهرباء تساوي: (أ) ١ فاراداي (ب) ٢ فاراداي (ج) ٤ فاراداي (د) ٩٦٥٠٠ فاراداي</summary><div class="qa-a"><b>الإجابة:</b> (ب) ٢ فاراداي، لأن كل جزيء هيدروجين يحتوي على ذرتين وكل ذرة تحتاج إلكترونًا واحدًا.</div></details>
+<details class="qa"><summary>٤. الكتلة المكافئة لعنصر كتلته الذرية ٥٦ وتكافؤه ٢ تساوي: (أ) ١١٢ جرام مكافئ (ب) ٥٦ جرام مكافئ (ج) ٢٨ جرام مكافئ (د) ١٤ جرام مكافئ</summary><div class="qa-a"><b>الإجابة:</b> (ج) ٢٨ جرام مكافئ، لأن ٥٦ ÷ ٢ = ٢٨.</div></details>
+<details class="qa"><summary>٥. أي العوامل الآتية لا تؤثر في كتلة المادة المترسبة عند الكاثود؟ (أ) شدة التيار (ب) زمن التحليل (ج) نوع القطب الخامل (د) التكافؤ</summary><div class="qa-a"><b>الإجابة:</b> (ج) نوع القطب الخامل، فطالما كان القطب خاملًا لا يتغير، والكتلة تعتمد على كمية الكهرباء والكتلة المكافئة.</div></details>
+</section>
+
+<div class="lesson-nav">
+<a href="chemistry-ch4-l4.html">→ الدرس السابق</a>
+<a href="chemistry-ch4.html">كل دروس الباب</a>
+<a href="chemistry-ch4-l6.html">الدرس التالي ←</a>
+</div>
+
 </main>
 <footer>منهج الكيمياء للصف الثالث الثانوي</footer>
 <script src="progress.js"></script>

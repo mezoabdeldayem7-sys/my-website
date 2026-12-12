@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090c12">
-<title>الخلايا الإلكتروليتية - الكيمياء</title>
+<title>التآكل والخلايا الإلكتروليتية - الكيمياء</title>
 <style>
 :root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -114,6 +114,10 @@ body.light-mode .book-table th{background:rgba(166,124,13,.10)}
 .qa-a b{color:var(--gold)}
 
 @media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+body.light-mode .fig svg [stroke="#9aa3b2"]{stroke:#8b93a1}
+body.light-mode .fig svg [fill="#9aa3b2"]{fill:#8b93a1}
+body.light-mode .fig svg [fill="#1a2230"]{fill:#ffffff}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 </head>
@@ -125,84 +129,223 @@ body.light-mode .book-table th{background:rgba(166,124,13,.10)}
 <main class="wrap">
 <section class="lesson-head">
 <span class="eyebrow">الباب الرابع · الدرس الرابع</span>
-<h1>الخلايا الإلكتروليتية و<span>قوانين فاراداي</span></h1>
-<p class="lead">هنا بنعكس الاتجاه: بدل ما التفاعل التلقائي يدينا كهرباء، إحنا بندي كهرباء عشان نعمل تفاعل غير تلقائي. الدرس ده فيه الخلية الإلكتروليتية، وقانونَي فاراداي، والقانون العام اللي بتحسب بيه كتلة أي مادة تترسب أو تتصاعد.</p>
+<h1>تآكل المعادن <span>والخلايا الإلكتروليتية</span></h1>
+<p class="lead">الحديد اللي بيفضل في الهوا الرطب بيفضل يصدأ لحد ما يخلص، والصدأ مش مجرد «تأثير للهوا»، ده <b>خلية جلفانية صغيرة</b> بتتكون على سطح المعدن نفسه. في الدرس ده هنفهم ميكانيكية التآكل بالمعادلات، وعوامله، وطرق الحماية منه، وبعدها ننتقل للـ<b>خلية الإلكتروليتية</b> والتحليل الكهربي للمصاهير والمحاليل.</p>
 <div class="lesson-actions"><a class="btn" href="chemistry-ch4-l4-summary.html">المختصر 📄</a><a class="btn ghost" href="chemistry-ch4.html">كل دروس الباب</a></div>
-</section><section class="body-sec"><h2>١. الخلية الإلكتروليتية</h2>
-<p>الخلايا الإلكتروليتية هي خلايا كهربية بتُستخدم فيها الطاقة من مصدر خارجي لإحداث تفاعل أكسدة واختزال غير تلقائي.</p>
-<p>وهي عبارة عن إناء كلابين يحتوي على محلول إلكتروليتي (سواء كان محلولًا لأحد الأملاح أو القواعد أو الأحماض أو مصهور لأحد الأملاح) مغمورًا به قطبين: قطب من مادة واحدة (زي الكربون أو البلاتين) أو كل منهما من مادة مختلفة (زي النحاس والخارصين).</p>
-<table class="book-table wide"><thead><tr><th></th><th>الخلية الجلفانية</th><th>الخلية الإلكتروليتية</th></tr></thead><tbody><tr><td>مصدر الطاقة</td><td>التفاعل التلقائي نفسه</td><td>مصدر خارجي للتيار الكهربي</td></tr><tr><td>نوع التفاعل</td><td>تلقائي (ΔE موجب)</td><td>غير تلقائي، يُجبر على الحدوث</td></tr><tr><td>الأنود (المصعد)</td><td>القطب السالب</td><td>القطب الموجب</td></tr><tr><td>الكاثود (المهبط)</td><td>القطب الموجب</td><td>القطب السالب</td></tr><tr><td>الاستخدام</td><td>إنتاج طاقة كهربية</td><td>التحليل الكهربي: طلاء، تنقية، استخلاص</td></tr></tbody></table>
-<h3 class="sub-h">مثال: تحليل محلول كلوريد النحاس II</h3>
-<p>لو كان المحلول الإلكتروليتي في هذه الخلية عبارة عن محلول كلوريد النحاس CuCl₂، فإن تفاعلات الأكسدة والاختزال التالية سوف تحدث في الخلية الإلكتروليتية:</p>
-<table class="book-table wide"><thead><tr><th>القطب</th><th>التفاعل</th><th>الجهد</th></tr></thead><tbody><tr><td>الأنود (المصعد) وهو القطب الموجب</td><td>2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl⁻</span>(aq) → Cl₂(g) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span>  (أكسدة)</td><td>E° = −1.36 V</td></tr><tr><td>الكاثود (المهبط) وهو القطب السالب</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>(aq) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Cu(s)  (اختزال)</td><td>E° = +0.34 V</td></tr></tbody></table>
-<p class="eq" dir="ltr" style="text-align:center"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>(aq) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl⁻</span>(aq) → Cu(s) + Cl₂(g)</p>
-<p class="eq" dir="ltr" style="text-align:center">E°cell = −1.36 + 0.34 = −1.02 V</p>
-<p>والإشارة السالبة لجهد الخلية هنا بتعني أن التفاعل الكلي <b>لا يتم تلقائيًا</b> في الخلية، لكنه يتم في خلية إلكتروليتية باستخدام طاقة كهربية من مصدر خارجي. ويُطلق على مثل هذه العملية التي تم فيها فصل مكونات المحلول الإلكتروليتي (مثل تصاعد الكلور وترسيب النحاس) بـ<b>التحليل الكهربي</b> (Electrolysis).</p>
-<p class="note"><b>التحليل الكهربي:</b> هو التحلل الكيميائي للمحلول الإلكتروليتي بفعل مرور التيار الكهربي به.</p>
-</section><section class="body-sec"><h2>٢. القانون الأول لفاراداي</h2>
-<p>مما سبق يتضح أنه يمكن استخدام ظاهرة مرور التيار الكهربي في محاليل التوصيل الكهربي، وما يتبعها من تعادل أيونات هذه المحاليل وتحولها في تطبيقات كثيرة صناعية وعملية، وحتى يمكن وضع أساس علمي لهذه العمليات، فقد قام العالم فاراداي باستنباط العلاقة بين كمية الكهرباء التي يتم تمريرها في محلول وبين كمية المادة التي يتم تحريرها عند الأقطاب، ويخص هذه العلاقة في قانونين سميا باسمه.</p>
-<p class="note"><b>القانون الأول:</b> تتناسب كمية المادة المتكوّنة أو المستهلكة عند أي قطب سواء كانت غازية أو صلبة تناسبًا طرديًا مع كمية الكهرباء التي تمر في المحلول أو المصهور الإلكتروليتي.</p>
-<p>وتحقيق القانون الأول لفاراداي: بتمرير كميات مختلفة من التيار في نفس المحلول وحساب نسبة كتل المواد المتكوّنة على الكاثود أو الأنودة من الأند نسب هذه النسب تتناسب مع كميات الكهرباء التي تم تمريرها.</p>
-<p class="eq" dir="ltr" style="text-align:center">كتلة المادة ∝ كمية الكهرباء   ،   m = Z × Q</p>
-<p>و<b>كمية الكهرباء</b> (بالكولوم) = شدة التيار (بالأمبير) × زمن المرور (بالثانية):</p>
-<p class="eq" dir="ltr" style="text-align:center">[C] = [A] × [s]   ،   1 C = 1 A × 1 s</p>
-</section><section class="body-sec"><h2>٣. القانون الثاني لفاراداي والكتلة المكافئة</h2>
-<p class="note"><b>القانون الثاني:</b> كميات المواد المختلفة المتكوّنة أو المستهلكة بمرور نفس كمية الكهرباء في عدة إلكتروليتات متصلة على التوالي تتناسب مع كتلتها المكافئة.</p>
-<p class="eq" dir="ltr" style="text-align:center">كتلة العنصر الأول ÷ كتلة العنصر الثاني = الكتلة المكافئة للعنصر الأول ÷ الكتلة المكافئة للعنصر الثاني</p>
-<p>وتُعرّف <b>الكتلة المكافئة الجرامية</b> بأنها كتلة المادة التي لها القدرة على فقد أو اكتساب مول واحد من الإلكترونات أثناء التفاعل الكيميائي:</p>
-<p class="eq" dir="ltr" style="text-align:center">الكتلة المكافئة الجرامية = الكتلة الذرية الجرامية ÷ عدد شحنات أيون العنصر (Z)</p>
-<p>وتحقيق القانون الثاني لفاراداي: يمكن اختبار صحة قانون فاراداي الثاني بأمرار نفس كمية الكهرباء في مجموعة محاليل: كبريتات النحاس II، ونترات الفضة، ومصهور كلوريد الألومنيوم. فنجد أن كتلة المواد المتكوّنة عند الكاثود هي: النحاس والفضة والألومنيوم على التوالي، وتتناسب مع الكتل المكافئة لهذه المواد، أي بنسبة Cu : Ag : Al = 31.75 : 107.88 : 9 على التوالي.</p>
-<table class="book-table wide"><thead><tr><th>العنصر</th><th>الكتلة الذرية</th><th>عدد الإلكترونات (Z)</th><th>الكتلة المكافئة = الكتلة الذرية ÷ Z</th></tr></thead><tbody><tr><td>النحاس Cu</td><td>63.5</td><td>2</td><td>31.75</td></tr><tr><td>الفضة Ag</td><td>107.88</td><td>1</td><td>107.88</td></tr><tr><td>الألومنيوم Al</td><td>27</td><td>3</td><td>9</td></tr></tbody></table>
-<h3 class="sub-h">الفاراداي والقانون العام</h3>
-<p>عند إمرار كمية من الكهرباء مقدارها كولوم واحد في محلول أيونات الفضة نجد أن 1.118 ملليجرام من الفضة يترسب (أي 0.001118 جم). ومن ذلك نستنتج أن ترسيب أو إذابة كتلة مكافئة جرامية من الفضة (107.88 جم) يتطلب كمية كهرباء مقدارها:</p>
-<p class="eq" dir="ltr" style="text-align:center">F = 107.88 ÷ 0.001118 ≈ 96500 C</p>
-<p>وهي أيضًا نفس كمية التيار المطلوبة لترسيب أو إذابة الكتلة المكافئة الجرامية لأي عنصر آخر. وقد أطلق على هذه الكمية وحدة الفاراداي، حيث واحد فاراداي يساوي 96500 كولوم تقريبًا.</p>
-<p class="eq" dir="ltr" style="text-align:center">m = (I × t × Eq) ÷ 96500</p>
-<p>حيث m كتلة المادة المترسبة بالجرام، و I شدة التيار بالأمبير، و t الزمن بالثواني، و Eq الكتلة المكافئة الجرامية للمادة.</p>
-<p>ومن الأمثلة البسيطة: كمية التيار الكهربي اللازمة لترسيب <b>1 جرام/ذرة</b> من الفضة تساوي 1 فاراداي (1F)، وكمية التيار اللازمة لترسيب <b>1 جرام/ذرة</b> من النحاس تساوي 2 فاراداي (2F)، لأن:</p>
-<p class="eq" dir="ltr" style="text-align:center"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ag⁺</span>(aq) + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Ag(s)   (1F)</p>
-<p class="eq" dir="ltr" style="text-align:center"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>(aq) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Cu(s)   (2F)</p>
-</section><section class="body-sec"><h2>٤. أمثلة محلولة</h2>
-<h3 class="sub-h">مثال ١: الذهب والكلور من نفس كمية الكهرباء</h3>
-<p>ما كتلة كل من الذهب والكلور الناتجين من إمرار 10000 كولوم في محلول مائي من كلوريد الذهب III، علمًا بأن التفاعلات التي تحدث عند الأقطاب هي:</p>
-<p class="eq" dir="ltr" style="text-align:center"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Au³⁺</span>(aq) + 3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Au(s)</p>
-<p class="eq" dir="ltr" style="text-align:center">2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl⁻</span>(aq) → Cl₂(g) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span></p>
-<p><b>الحل:</b> الكتلة المكافئة للذهب = 196.98 ÷ 3 = 65.66 جم، وللكلور = 35.45 ÷ 1 = 35.45 جم.</p>
-<p class="eq" dir="ltr" style="text-align:center">m(Au) = (65.66 × 10000) ÷ 96500 = 6.80 g</p>
-<p class="eq" dir="ltr" style="text-align:center">m(Cl₂) = (35.45 × 10000) ÷ 96500 = 3.67 g</p>
-<h3 class="sub-h">مثال ٢: كمية الكهرباء اللازمة لترسيب الحديد</h3>
-<p>ما كمية الكهرباء اللازمة لفصل 5.6 جم من الحديد من محلول كلوريد الحديد III، علمًا بأن تفاعل الكاثود هو <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Fe³⁺</span> + 3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Fe، و (Fe = 55.86)؟</p>
-<p><b>الحل:</b> الكتلة المكافئة للحديد = 55.86 ÷ 3 = 18.62 جم، ومعنى ذلك أن ترسيب 18.62 جم حديد يحتاج إلى 96500 كولوم، إذن:</p>
-<p class="eq" dir="ltr" style="text-align:center">Q = (96500 × 5.6) ÷ 18.62 ≈ 29023 C ≈ <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">2.9 × 10⁴</span> C</p>
-<p class="note">ملاحظة على التقريب: بعض المراجع تستخدم 18.56 جم ككتلة مكافئة للحديد فتحصل على 29117 كولوم. الفرق كله في التقريب، والطريقة واحدة.</p>
-<h3 class="sub-h">مثال ٣: الترسيب بتيار وزمن معلومين</h3>
-<p>يُمرَّر تيار شدته 2 أمبير لمدة 30 دقيقة في محلول نترات الفضة. احسب كتلة الفضة المترسبة (Ag = 108).</p>
-<p><b>الحل:</b> الزمن بالثواني = 30 × 60 = 1800 ثانية، وكمية الكهرباء = 2 × 1800 = 3600 كولوم.</p>
-<p class="eq" dir="ltr" style="text-align:center">m = (108 × 3600) ÷ 96500 = 4.03 g</p>
-<h3 class="sub-h">مثال ٤: الزمن اللازم</h3>
-<p>كم دقيقة تلزم لترسيب 21.5 جم من الفضة من محلول نترات الفضة بتيار شدته 10 أمبير (Ag = 107.88)؟</p>
-<p><b>الحل:</b> الكتلة المكافئة للفضة = 107.88 جم، إذن:</p>
-<p class="eq" dir="ltr" style="text-align:center">Q = (21.5 ÷ 107.88) × 96500 = 19232 C</p>
-<p class="eq" dir="ltr" style="text-align:center">t = Q ÷ I = 19232 ÷ 10 = 1923 s ≈ 32 min</p>
-</section><section class="body-sec"><h2>٥. مسائل للتدريب</h2>
-<table class="book-table wide"><thead><tr><th>المطلوب</th><th>المعطيات</th><th>الخطوة الأولى</th></tr></thead><tbody><tr><td>كتلة الكالسيوم المترسبة</td><td>98650 كولوم في مصهور كلوريد الكالسيوم، Ca = 40</td><td>الكتلة المكافئة = 40 ÷ 2 = 20 جم</td></tr><tr><td>كمية الكهرباء لترسيب 10 جم فضة بالطلاء</td><td>Ag = 108</td><td>Q = (10 ÷ 108) × 96500</td></tr><tr><td>زمن إنتاج 10500 كولوم</td><td>شدة التيار 25 أمبير</td><td>t = Q ÷ I ثم التحويل لدقائق</td></tr><tr><td>كتلة الألومنيوم من مصهور Al₂O₃</td><td>مول واحد من الألومنيوم، Al = 27</td><td>3 فاراداي = 3 × 96500 كولوم</td></tr></tbody></table>
-</section><section class="body-sec"><h2>أسئلة مراجعة</h2>
-<h3 class="sub-h">أكمل</h3>
-<details class="qa"><summary>١. في الخلية الإلكتروليتية يكون الأنود هو القطب ...... والكاثود هو القطب ......</summary><div class="qa-a"><b>الإجابة:</b> الموجب / السالب (عكس الخلية الجلفانية)</div></details>
-<details class="qa"><summary>٢. واحد فاراداي يساوي ...... كولوم، وهي كمية الكهرباء اللازمة لترسيب ......</summary><div class="qa-a"><b>الإجابة:</b> 96500 / كتلة مكافئة جرامية من أي عنصر</div></details>
-<details class="qa"><summary>٣. الكتلة المكافئة الجرامية = ...... ÷ ......</summary><div class="qa-a"><b>الإجابة:</b> الكتلة الذرية الجرامية / عدد شحنات أيون العنصر</div></details>
-<h3 class="sub-h">علل لما يأتي</h3>
-<details class="qa"><summary>١. جهد خلية تحليل كلوريد النحاس II يساوي −1.02 فولت.</summary><div class="qa-a"><b>الإجابة:</b> لأن جهد أكسدة الكلور −1.36 فولت وجهد اختزال النحاس +0.34 فولت، فمجموعهما −1.02 فولت؛ والإشارة السالبة تعني أن التفاعل غير تلقائي ويحتاج مصدر طاقة خارجي.</div></details>
-<details class="qa"><summary>٢. كمية الكهرباء اللازمة لترسيب مول من النحاس ضعف اللازمة لترسيب مول من الفضة.</summary><div class="qa-a"><b>الإجابة:</b> لأن أيون الفضة أحادي الشحنة فيحتاج إلكترونًا واحدًا، أما أيون النحاس II فثنائي الشحنة ويحتاج إلكترونين، والكتلة المكافئة للنحاس = الكتلة الذرية ÷ 2.</div></details>
-<details class="qa"><summary>٣. استخدام مصدر تيار مستمر في التحليل الكهربي.</summary><div class="qa-a"><b>الإجابة:</b> لأن التيار المتردد يعكس اتجاهه باستمرار فيعكس اتجاه الأكسدة والاختزال عند نفس القطب، فلا تترسب المادة على قطب واحد ولا يتحقق التحليل.</div></details>
-<h3 class="sub-h">اختر الإجابة الصحيحة</h3>
-<details class="qa"><summary>١. في الخلية الإلكتروليتية تحدث الأكسدة عند: (الكاثود / الأنود / القطب السالب)</summary><div class="qa-a"><b>الإجابة:</b> الأنود، وهو القطب الموجب في هذه الخلية</div></details>
-<details class="qa"><summary>٢. كمية الكهرباء اللازمة لترسيب 9 جم من الألومنيوم تساوي: (96500 C / 193000 C / 289500 C)</summary><div class="qa-a"><b>الإجابة:</b> 289500 كولوم = 3 فاراداي، لأن الكتلة المكافئة للألومنيوم 9 جم</div></details>
-<h3 class="sub-h">مسائل</h3>
-<details class="qa"><summary>١. احسب كمية الكهرباء اللازمة لترسيب مول واحد من الألومنيوم من مصهور Al₂O₃ (Al = 27).</summary><div class="qa-a"><b>الإجابة:</b> كل مول ألومنيوم يحتاج 3 فاراداي = 3 × 96500 = 289500 كولوم، وكتلته 27 جم</div></details>
-<details class="qa"><summary>٢. احسب كتلة الكالسيوم المترسبة عند الكاثود نتيجة مرور 98650 كولوم في مصهور كلوريد الكالسيوم (Ca = 40).</summary><div class="qa-a"><b>الإجابة:</b> الكتلة المكافئة = 20 جم، والكتلة = (20 × 98650) ÷ 96500 = 20.44 جم</div></details>
-<details class="qa"><summary>٣. تيار شدته 5 أمبير مرّ في محلول كبريتات النحاس لمدة 20 دقيقة. احسب كتلة النحاس المترسبة (Cu = 63.5).</summary><div class="qa-a"><b>الإجابة:</b> Q = 5 × 1200 = 6000 كولوم، والكتلة المكافئة = 31.75 جم، إذن m = (31.75 × 6000) ÷ 96500 = 1.97 جم</div></details>
 </section>
+<section class="body-sec"><h2>١. يعني إيه تآكل؟</h2>
+<p><b>تآكل المعدن:</b> هو تلف المعدن أو فقدانه لخواصه نتيجة تفاعله مع الوسط المحيط به.</p>
+<p>التآكل بيحصل في كل حاجة حوالينا، وبنشوفه بأشكال مختلفة:</p>
+<ol class="bul">
+<li><b>صدأ الحديد:</b> طبقة بنية محمرة من هيدروكسيد الحديد III تتكون على سطح الحديد في الهواء الرطب.</li>
+<li><b>اسوداد الفضة:</b> تكون طبقة من كبريتيد الفضة على سطحها بسبب غازات الكبريت في الهواء.</li>
+<li><b>اللون الأخضر على النحاس:</b> طبقة من كربونات النحاس القاعدية تتكون على سطح النحاس والبرونز.</li>
+</ol>
+<p>ومعظم عمليات التآكل في الحياة اليومية <b>عملية كهروكيميائية</b>: بتتكون على سطح الفلز <b>خلية جلفانية موضعية</b> بين منطقتين مختلفتين في النشاط الكيميائي على نفس السطح، والوسط المحيط بيلعب دور الإلكتروليت. وعلشان كده بنشرح تآكل الحديد بالمعادلات بنفس منطق الخلية الجلفانية اللي درسناها.</p>
+</section>
+<section class="body-sec"><h2>٢. تفسير ميكانيكية تآكل الحديد</h2>
+<p>عند حدوث <b>تشقق أو كسر</b> في قطعة حديد، فإنها تكون <b>خلية جلفانية</b> يكون فيها الحديد هو <b>«الأنود»</b> وشوائب الكربون الموجودة في الحديد <b>«كاثود»</b>، مع وجود الماء المذاب فيه بعض الأيونات ليقوم بدور الإلكتروليت. وتحدث التفاعلات الآتية:</p>
+<p><b>١. الأنود: قطعة الحديد</b></p>
+<p>تتأكسد ذرات الحديد متحولة إلى أيونات حديد II، فتصبح أيونات <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Fe<sup>2+</sup></span></span> جزء من الإلكتروليت وتنتقل الإلكترونات خلال قطعة الحديد للكاثود (أي أن قطعة الحديد تقوم بدور الأنود والدائرة الخارجية معًا).</p>
+<p class="eq" dir="ltr" style="text-align:center">2Fe<sub>(s)</sub> &nbsp;<span style="font-size:11px">oxidation</span>&nbsp;→&nbsp; 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Fe<sup>2+</sup></span><sub>(aq)</sub> + 4<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e<sup>−</sup></span></p>
+<p><b>٢. الكاثود: شوائب الكربون الموجودة في الحديد</b></p>
+<p>يُختزل غاز الأكسجين الذائب في الماء عند الكاثود إلى مجموعات <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">OH<sup>−</sup></span></span>.</p>
+<p class="eq" dir="ltr" style="text-align:center">2H<sub>2</sub>O<sub>(l)</sub> + O<sub>2(g)</sub> + 4<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e<sup>−</sup></span> &nbsp;<span style="font-size:11px">reduction</span>&nbsp;→&nbsp; 4<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">OH<sup>−</sup></span><sub>(aq)</sub></p>
+<p><b>٣. تكوّن هيدروكسيد حديد II</b></p>
+<p>تتحد أيونات حديد II مع مجموعات الهيدروكسيد مكوّنة هيدروكسيد حديد II.</p>
+<p class="eq" dir="ltr" style="text-align:center">2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Fe<sup>2+</sup></span><sub>(aq)</sub> + 4<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">OH<sup>−</sup></span><sub>(aq)</sub> → 2Fe(OH)<sub>2(s)</sub></p>
+<p>ثم يتأكسد هيدروكسيد حديد II بواسطة الأكسجين الذائب في الماء مكوّنًا <b>هيدروكسيد حديد III</b> وهو الصدأ المعروف بلونه البني المحمر:</p>
+<p class="eq" dir="ltr" style="text-align:center">2Fe(OH)<sub>2(s)</sub> + &frac12;O<sub>2(g)</sub> + H<sub>2</sub>O<sub>(l)</sub> → 2Fe(OH)<sub>3(s)</sub></p>
+<figure class="fig"><svg viewBox="0 0 700 400" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Tahoma,sans-serif"><rect x="60" y="105" width="580" height="95" rx="8" fill="rgba(90,140,200,.18)" stroke="#5a8cc8" stroke-width="1.4"/><text x="350" y="42" text-anchor="middle" direction="rtl" font-size="12" fill="var(--fig-ink)">طبقة ماء رقيقة على السطح = الإلكتروليت</text><rect x="60" y="200" width="580" height="110" rx="8" fill="rgba(141,153,174,.45)" stroke="#9aa3b2" stroke-width="1.6"/><text x="175" y="262" text-anchor="middle" direction="rtl" font-size="12.5" fill="var(--fig-ink)">حديد (أنود)</text><rect x="430" y="215" width="80" height="80" rx="8" fill="rgba(60,64,72,.55)" stroke="#9aa3b2" stroke-width="1.2"/><text x="470" y="252" text-anchor="middle" font-size="12" fill="#fff">C</text><text x="470" y="272" text-anchor="middle" direction="rtl" font-size="10.5" fill="#fff">كاثود</text><path d="M250 240 L410 240" stroke="#4f9e8f" stroke-width="2.4"/><polygon points="418,240 398,232 398,248" fill="#4f9e8f"/><text x="330" y="232" text-anchor="middle" font-size="12" fill="var(--fig-ink)">e⁻</text><path d="M175 200 L175 145" stroke="#c1553f" stroke-width="2"/><polygon points="175,135 168,153 182,153" fill="#c1553f"/><text x="196" y="160" text-anchor="start" font-size="11.5" fill="#c1553f">Fe²⁺</text><path d="M470 145 L470 205" stroke="#5a8cc8" stroke-width="2"/><polygon points="470,213 463,196 477,196" fill="#5a8cc8"/><text x="492" y="180" text-anchor="start" font-size="11.5" fill="#3f6f9f">OH⁻</text><text x="600" y="140" text-anchor="middle" font-size="11.5" fill="#3f6f9f">O₂</text><text x="600" y="158" text-anchor="middle" direction="rtl" font-size="10" fill="var(--fig-mut)">مذاب</text><ellipse cx="200" cy="78" rx="78" ry="20" fill="rgba(150,88,52,.55)" stroke="#8d5a34" stroke-width="1.2"/><text x="200" y="82" text-anchor="middle" direction="rtl" font-size="11" fill="#fff">صدأ Fe(OH)₃</text><path d="M200 98 L200 118" stroke="#8d5a34" stroke-width="1.6" stroke-dasharray="5 4"/><text x="350" y="352" text-anchor="middle" direction="rtl" font-size="12" fill="var(--fig-mut)">خلية جلفانية موضعية: الحديد أنود، وشوائب الكربون كاثود، والماء الرطب هو الإلكتروليت</text></svg><figcaption>خلية جلفانية موضعية على سطح الحديد: الحديد أنود يتأكسد، وشوائب الكربون كاثود يُختزل عنده الأكسجين، والماء الرطب هو الإلكتروليت.<span class="fig-credit">رسم توضيحي بقلم الموقع</span></figcaption></figure>
+</section>
+<section class="body-sec"><h2>٣. التفاعل الكلي والرمز الاصطلاحي للخلية</h2>
+<p>وبجمع المعادلات السابقة يكون التفاعل الكلي لعملية الصدأ كالتالي:</p>
+<p class="eq" dir="ltr" style="text-align:center">2Fe<sub>(s)</sub> + 3H<sub>2</sub>O<sub>(l)</sub> + <sup>3</sup>&frasl;<sub>2</sub>O<sub>2(g)</sub> → 2Fe(OH)<sub>3(s)</sub></p>
+<p>وبالتالي يتكون هيدروكسيد حديد III طبقة <b>هشة مسامية</b> تسبب استمرار التآكل: الماء والأكسجين بيوصلوا من خلال المسام للحديد اللي تحت الطبقة، فالطبقة نفسها مش بتحمي الحديد زي ما بتعمل طبقة أكسيد الألومنيوم.</p>
+<p><b>الرمز الاصطلاحي للخلية المتكونة:</b></p>
+<p class="eq" dir="ltr" style="text-align:center">Fe / <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Fe<sup>2+</sup></span> // O<sub>2</sub> , H<sub>2</sub>O / <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">OH<sup>−</sup></span></p>
+<p>وهو نفس المعنى لو كتبناها على صورة <span dir="ltr">2Fe / 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Fe<sup>3+</sup></span> // <sup>3</sup>&frasl;<sub>2</sub>O<sub>2</sub> / 3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">O<sup>2−</sup></span></span>، لأن الناتج النهائي للتفاعل هو هيدروكسيد حديد III، فالحديد في الطرف الآخر وصل لحالة التأكسد <span dir="ltr">+3</span>.</p>
+<p class="note">خد بالك: في معادلة الأنود بندوّن الحديد متأكسدًا لأيون حديد II، وفي النهاية الناتج النهائي فيه حديد III، لأن أكسدة الحديد من II إلى III بتحصل في خطوة تالية بواسطة الأكسجين الذائب مش عند القطب.</p>
+</section>
+<section class="body-sec"><h2>٤. ملاحظات هامة عن عملية الصدأ</h2>
+<ol class="bul">
+<li><b>لا يصدأ الحديد إلا في الهواء الرطب:</b> لابد من وجود غاز الأكسجين والماء معًا. لو غاب أحدهما مافيش صدأ.</li>
+<li><b>تكون عملية الصدأ أسرع عند <span dir="ltr">pH</span> منخفضة:</b> أي في الوسط الحامضي، ولكن الحديد يتآكل في أي وسط.</li>
+<li><b>يصدأ الحديد أسرع عند وجود محلول أيوني:</b> أي عند وفرة من الأيونات في الوسط المحيط.</li>
+</ol>
+</section>
+<section class="body-sec"><h2>٥. تقسيم الطبقات المتكونة فوق سطح الفلز المتآكل</h2>
+<p>ومما سبق نستنتج أنه يمكن تقسيم الطبقات المتكونة فوق سطح الفلز المتآكل تبعًا لما يلي:</p>
+<table class="book-table"><thead><tr><th>١. نوع الطبقة المتكونة</th><th>٢. مدى تماسك الطبقة</th></tr></thead><tbody><tr><td>أ. طبقة من <b>أكسيد الفلز</b> (الكروم - الألومنيوم)</td><td>أ. طبقة <b>صلبة غير مسامية</b> تمنع التآكل (تحدث في: الكروم - الألومنيوم)</td></tr><tr><td>ب. طبقة من <b>هيدروكسيد الفلز</b> (الأكسيد المائي للفلز)</td><td>ب. طبقة <b>هشة مسامية</b> تسبب استمرار التآكل (تحدث في: الحديد)</td></tr></tbody></table>
+<p>الخلاصة العملية: الفلز اللي بيكوّن طبقة أكسيد صلبة غير مسامية وملتصقة بسطحه بيتحمى بنفسه، والفلز اللي بيكوّن طبقة هيدروكسيد هشة مسامية بيفضل يتآكل.</p>
+</section>
+<section class="body-sec"><h2>٦. علل لما يأتي</h2>
+<details class="qa"><summary>١. صعوبة صدأ الألومنيوم بالرغم من أنه من العناصر التي تقع في مقدمة المتسلسلة.</summary><div class="qa-a"><b>الإجابة:</b> لأن الألومنيوم يتفاعل مع الهواء الجوي مكوّنًا طبقة <b>غير مسامية صلبة</b> من أكسيد الألومنيوم لا تذوب في الماء، فتعزله عن الوسط وتحفظه من التآكل، رغم أنه من العناصر النشطة التي تقع في مقدمة المتسلسلة.</div></details>
+<details class="qa"><summary>٢. الصدأ عملية بطيئة.</summary><div class="qa-a"><b>الإجابة:</b> لأن الماء إلكتروليت ضعيف يحتوي على كمية محدودة من الأيونات، فمرور التيار داخل الخلية الجلفانية الموضعية يكون ضعيفًا.</div></details>
+</section>
+<section class="body-sec"><h2>٧. تدريب على ميكانيكية الصدأ</h2>
+<p>أمامك بعض الملاحظات على ميكانيكية صدأ الحديد:</p>
+<ol class="bul">
+<li>يعتبر الحديد هو مصدر الإلكترونات.</li>
+<li>يتحد كل أيون حديد II مع أيون هيدروكسيد.</li>
+<li>يمثل الحديد المادة الموصلة بين الأنود والكاثود.</li>
+<li>يختزل الأكسجين عند الكاثود مكوّنًا <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">OH<sup>−</sup></span></span>.</li>
+</ol>
+<p><b>أي العبارات السابقة صحيحة؟</b></p>
+<table class="book-table"><thead><tr><th></th><th>الاختيار</th></tr></thead><tbody><tr><td>أ</td><td>(١) و(٢) فقط</td></tr><tr><td>ب</td><td>(١) و(٢) و(٣) و(٤)</td></tr><tr><td>ج</td><td>(٣) و(٤) فقط</td></tr><tr><td>د</td><td>(٣) فقط</td></tr></tbody></table>
+<details class="qa"><summary>الإجابة الصحيحة</summary><div class="qa-a"><b>الإجابة:</b> <b>(ب) كل العبارات صحيحة.</b> الحديد هو مصدر الإلكترونات عند الأنود، والحديد نفسه هو الموصّل الذي تمر فيه الإلكترونات للكاثود، والأكسجين يُختزل عند الكاثود مكوّنًا <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">OH<sup>−</sup></span></span>، وأيون حديد II يتحد مع مجموعات الهيدروكسيد مكوّنًا <span dir="ltr">Fe(OH)<sub>2</sub></span> (ونسبة الاتحاد الصحيحة <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Fe<sup>2+</sup></span> : <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">OH<sup>−</sup></span> = 1 : 2</span>).</div></details>
+<p class="note">تنبيه: الاختيار (ج) المطبوع في بعض النسخ لا يتفق مع تحليل العبارات نفسه؛ التحليل الصح إن الأربع عبارات صحيحة، فالإجابة (ب).</p>
+</section>
+<section class="body-sec"><h2>٨. عوامل التآكل: أولًا عوامل تتعلق بالفلز نفسه (ثلاثات مختلفة النشاط)</h2>
+<p><b>١. عدم تجانس السبيكة</b></p>
+<p>معظم العناصر المستخدمة صناعيًا تكون في صورة سبائك غير متجانسة التركيب، لذا ينشأ عدد لا نهائي من الخلايا الجلفانية الموضعية والتي تؤدي لتآكل الفلز الأكثر نشاطًا.</p>
+<p class="note">لاحظ أن: يصعب تحضير السبائك في صورة متجانسة التركيب.</p>
+<p><b>٢. اتصال الفلزات ببعضها</b></p>
+<p>عند مواضع اللحام أو استخدام مسامير برشام من فلزات مختلفة النشاط تتكون خلية جلفانية موضعية تؤدي لتآكل الفلز الأكثر نشاطًا.</p>
+<p><b>أمثلة:</b></p>
+<ol class="bul">
+<li>تلامس الخارصين مع النحاس يؤدي لتآكل الخارصين أولًا لأنه الأكثر نشاطًا.</li>
+<li>تلامس الحديد مع النحاس يؤدي لتآكل الحديد أولًا لأنه الأكثر نشاطًا.</li>
+<li>يزداد معدل التآكل كلما زاد البعد بين العنصرين في متسلسلة الجهود الكهربية.</li>
+</ol>
+</section>
+<section class="body-sec"><h2>٩. ثانيًا: عوامل تتعلق بالوسط المحيط (عوامل خارجية)</h2>
+<p>مثل: الماء والأكسجين والأملاح المعدنية، والتي تزيد من سرعة تآكل المعادن.</p>
+<ol class="bul">
+<li>إذا كان الوسط <b>غنيًا بالأيونات</b> ← يكون التآكل <b>سريعًا</b>.</li>
+<li>إذا كان الوسط <b>فقيرًا بالأيونات</b> ← يكون التآكل <b>بطيئًا</b>.</li>
+</ol>
+<p><b>ملاحظات هامة:</b></p>
+<ol class="bul">
+<li>كلما زاد عدد مولات الأيونات زاد معدل التآكل.</li>
+<li>تزداد سرعة الصدأ بزيادة تركيز الأيونات في المحلول. <b>مثال:</b> تصدأ قطعة من حديد موضوعة في محلول يحتوي على حمض الكبريتيك أسرع من قطعة موضوعة في محلول يحتوي على حمض الهيدروكلوريك لهما نفس التركيز.</li>
+<li>كلما زادت قوة الحمض (قيمة <span dir="ltr">K<sub>a</sub></span>) زاد معدل التآكل.</li>
+</ol>
+<details class="qa"><summary>تدريب: إذا كان معدل تآكل (A) في محلول من حمض (X) أسرع بكثير منه في محلول من حمض (Y)، فما هو التفسير المحتمل لذلك؟<br>(أ) <span dir="ltr">X</span> قد يكون <span dir="ltr">NH<sub>4</sub>OH</span> و<span dir="ltr">Y</span> قد يكون <span dir="ltr">NaOH</span><br>(ب) <span dir="ltr">X</span> قد يكون <span dir="ltr">HNO<sub>2</sub></span> و<span dir="ltr">Y</span> قد يكون <span dir="ltr">HCl</span><br>(ج) <span dir="ltr">X</span> قد يكون <span dir="ltr">NaOH</span> و<span dir="ltr">Y</span> قد يكون <span dir="ltr">NH<sub>4</sub>OH</span><br>(د) <span dir="ltr">X</span> قد يكون <span dir="ltr">H<sub>2</sub>SO<sub>4</sub></span> و<span dir="ltr">Y</span> قد يكون <span dir="ltr">HNO<sub>2</sub></span></summary><div class="qa-a"><b>الإجابة:</b> <b>(د)</b>. يزداد معدل التآكل كلما زادت قوة الحمض: <span dir="ltr">X</span> حمض قوي (<span dir="ltr">H<sub>2</sub>SO<sub>4</sub></span>) و<span dir="ltr">Y</span> حمض ضعيف (<span dir="ltr">HNO<sub>2</sub></span>). وفي باقي الاختيارات <span dir="ltr">X</span> إما قاعدة أو حمض ضعيف، فلا يفسر السرعة الأكبر.</div></details>
+</section>
+<section class="body-sec"><h2>١٠. تدريب على سرعة التآكل في أوساط مختلفة</h2>
+<p>أمامك عدة أنابيب ادرسها جيدًا ثم أجب:</p>
+<table class="book-table"><thead><tr><th>الأنبوب</th><th>المحتوى</th></tr></thead><tbody><tr><td>A</td><td>قطعة حديد في ماء صنبور فقط</td></tr><tr><td>B</td><td>قطعة حديد متصلة بقطعة كربون في ماء صنبور</td></tr><tr><td>C</td><td>قطعة حديد متصلة بقطعة كربون في ماء مالح</td></tr><tr><td>D</td><td>قطعة حديد في ماء مالح</td></tr></tbody></table>
+<p><b>الترتيب الصحيح حسب سرعة تآكل الحديد في الأنابيب:</b></p>
+<table class="book-table"><thead><tr><th></th><th>الاختيار</th></tr></thead><tbody><tr><td>أ</td><td><span dir="ltr">D &gt; A &gt; C &gt; B</span></td></tr><tr><td>ب</td><td><span dir="ltr">A &gt; D &gt; C &gt; B</span></td></tr><tr><td>ج</td><td><span dir="ltr">B &gt; D &gt; A &gt; C</span></td></tr><tr><td>د</td><td><span dir="ltr">C &gt; B &gt; D &gt; A</span></td></tr></tbody></table>
+<details class="qa"><summary>الإجابة الصحيحة</summary><div class="qa-a"><b>الإجابة:</b> <b>(د) <span dir="ltr">C &gt; B &gt; D &gt; A</span>.</b> معدل التآكل أكبر ما يمكن في الأنبوبين <span dir="ltr">C</span> و<span dir="ltr">B</span> لاتصال قطعة الحديد بقطعة كربون (خلية جلفانية موضعية)، ولكن المعدل أكبر في الأنبوب <span dir="ltr">C</span> بسبب الماء المالح لاحتوائه على وفرة من الأيونات. وأقل معدل ممكن في الأنبوب <span dir="ltr">A</span> لأن ماء الصنبور محدود الأيونات والحديد غير متصل بالكربون. أما <span dir="ltr">D</span> ففيه أيونات كثيرة ولكن بدون خلية جلفانية، فيقع بين <span dir="ltr">B</span> و<span dir="ltr">A</span>.</div></details>
+<p class="note">تنبيه: الاختيار (ج) المطبوع في بعض النسخ لا يتفق مع التحليل نفسه؛ الترتيب الصحيح هو <span dir="ltr">C &gt; B &gt; D &gt; A</span> أي (د).</p>
+</section>
+<section class="body-sec"><h2>١١. طرق وقاية الحديد من الصدأ</h2>
+<p><b>١. الطلاء بالمواد العضوية</b> كالزيت والورنيش والسليكون، وهي طريقة <b>غير فعالة على المدى البعيد</b> لأن الطبقة تتأثر بالخدش والعوامل الجوية.</p>
+<p><b>٢. التغطية بفلزات مقاومة للتآكل</b></p>
+<p><b>أمثلة:</b></p>
+<ol class="bul">
+<li><b>جلفنة الصلب</b> وذلك بغمسه في الخارصين المنصهر.</li>
+<li>استخدام <b>الماغنسيوم</b> في وقاية الصلب المستخدم في السفن.</li>
+<li>استخدام <b>القصدير</b> لوقاية الحديد المستخدم في صناعة علب المأكولات.</li>
+</ol>
+<p>والتغطية بالفلزات تنقسم إلى نوعين حسب نشاط الفلز الواقي:</p>
+<ol class="bul">
+<li><b>الحماية الأنودية</b></li>
+<li><b>الحماية الكاثودية</b></li>
+</ol>
+</section>
+<section class="body-sec"><h2>١٢. الحماية الأنودية والحماية الكاثودية</h2>
+<p><b>١. الحماية الأنودية «الفلطاء الأنودي»:</b> تغطية الفلز المراد حمايته بفلز آخر <b>أكثر منه نشاطًا</b> (يسبقه في المتسلسلة) حيث يعمل الفلز الواقي «كأنود».</p>
+<p>يكون الفلز الواقي أكثر نشاطًا (مثل الخارصين) والفلز الأصلي أقل نشاطًا (مثل الحديد). وعند حدوث خدش تتكون خلية جلفانية موضعية يكون فيها الفلز الأكثر نشاطًا هو الأنود فيتآكل أولًا، ويظل المعدن الأصلي سليمًا.</p>
+<p><b>٢. الحماية الكاثودية:</b> تغطية الفلز بفلز آخر <b>أقل منه نشاطًا</b> (أسفل منه في المتسلسلة) فيعمل الفلز الواقي «ككاثود». وفي هذه الحالة تُستخدم عناصر أسفل المتسلسلة لحماية عناصر مقدمة المتسلسلة.</p>
+<figure class="fig"><svg viewBox="0 0 700 330" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Tahoma,sans-serif"><rect x="365" y="40" width="300" height="250" rx="14" fill="none" stroke="#9aa3b2" stroke-width="1.4" stroke-dasharray="7 5"/><text x="515" y="30" text-anchor="middle" direction="rtl" font-size="12.5" font-weight="700" fill="var(--fig-ink)">حماية أنودية: الفلطاء أكثر نشاطًا</text><rect x="405" y="110" width="220" height="28" rx="4" fill="rgba(231,189,69,.5)" stroke="#c9a227" stroke-width="1.2"/><text x="515" y="129" text-anchor="middle" font-size="11.5" fill="#6d5309">Zn (فلطاء)</text><rect x="405" y="138" width="220" height="58" rx="4" fill="rgba(141,153,174,.45)" stroke="#9aa3b2" stroke-width="1.4"/><text x="515" y="172" text-anchor="middle" direction="rtl" font-size="11.5" fill="var(--fig-ink)">الحديد (أقل نشاطًا)</text><path d="M470 110 L490 138 L510 110" fill="none" stroke="#8d5a34" stroke-width="2.4"/><text x="490" y="102" text-anchor="middle" direction="rtl" font-size="11" fill="#8d5a34">خدش</text><text x="515" y="228" text-anchor="middle" direction="rtl" font-size="11" fill="#8a6a10">الفلطاء هو الأنود فيتآكل هو</text><text x="515" y="252" text-anchor="middle" direction="rtl" font-size="11" fill="#8a6a10">والحديد سليم تمامًا</text><rect x="35" y="40" width="300" height="250" rx="14" fill="none" stroke="#9aa3b2" stroke-width="1.4" stroke-dasharray="7 5"/><text x="185" y="30" text-anchor="middle" direction="rtl" font-size="12.5" font-weight="700" fill="var(--fig-ink)">حماية كاثودية: الفلطاء أقل نشاطًا</text><rect x="75" y="110" width="220" height="28" rx="4" fill="rgba(141,153,174,.8)" stroke="#9aa3b2" stroke-width="1.2"/><text x="185" y="129" text-anchor="middle" font-size="11.5" fill="var(--fig-ink)">Sn (فلطاء)</text><rect x="75" y="138" width="220" height="58" rx="4" fill="rgba(141,153,174,.45)" stroke="#9aa3b2" stroke-width="1.4"/><text x="185" y="172" text-anchor="middle" direction="rtl" font-size="11.5" fill="var(--fig-ink)">الحديد (أكثر نشاطًا)</text><path d="M140 110 L160 138 L180 110" fill="none" stroke="#c1553f" stroke-width="2.4"/><text x="160" y="102" text-anchor="middle" direction="rtl" font-size="11" fill="#c1553f">خدش</text><text x="185" y="228" text-anchor="middle" direction="rtl" font-size="11" fill="#c1553f">الحديد هو الأنود فيتآكل</text><text x="185" y="252" text-anchor="middle" direction="rtl" font-size="11" fill="#c1553f">أسرع من كونه غير مغطى</text><text x="350" y="316" text-anchor="middle" direction="rtl" font-size="11.5" fill="var(--fig-mut)">الفلطاء الأنودي يحمي الحديد حتى بعد خدشه، والفلطاء الكاثودي يعمل العكس عند الخدش</text></svg><figcaption>مقارنة بين الفلطاء الأنودي والفلطاء الكاثودي عند حدوث خدش في الطبقة.<span class="fig-credit">رسم توضيحي بقلم الموقع</span></figcaption></figure>
+<details class="qa"><summary>علل: الفلطاء الأنودي أفضل من الفلطاء الكاثودي.</summary><div class="qa-a"><b>الإجابة:</b> لأنه عند حدوث خدش في طبقة الفلطاء الأنودي تتكون خلية جلفانية موضعية يكون فيها الفلطاء هو الأنود فيتآكل الفلطاء تمامًا قبل حدوث أي تآكل للمعدن الأصلي. أما في حالة الفلطاء الكاثودي فتتكون خلية جلفانية موضعية يكون فيها الفلطاء هو الكاثود فيتآكل المعدن الأصلي أسرع من كونه غير مغطى.</div></details>
+</section>
+<section class="body-sec"><h2>١٣. القطب المضحي</h2>
+<p>هياكل السفن ومواسير الصرف الصحي تكون أكثر عرضة للتآكل وذلك لاتصالها الدائم بالماء والأملاح، ولحمايتها يتم جعلها <b>كاثود</b> وذلك بتوصيلها بفلز آخر <b>أكثر نشاطًا</b> من الحديد مثل الماغنسيوم ليعمل <b>كأنود</b>، فيتآكل الماغنسيوم بدلًا من الحديد، لذا يُعرف الماغنسيوم باسم <b>«القطب المضحي»</b>.</p>
+<figure class="fig"><svg viewBox="0 0 700 320" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Tahoma,sans-serif"><rect x="90" y="120" width="500" height="90" rx="45" fill="rgba(141,153,174,.45)" stroke="#9aa3b2" stroke-width="1.8"/><text x="340" y="172" text-anchor="middle" direction="rtl" font-size="13" fill="var(--fig-ink)">أنبوب أو هيكل من الحديد</text><rect x="300" y="210" width="110" height="60" rx="8" fill="rgba(231,189,69,.45)" stroke="#c9a227" stroke-width="1.4"/><text x="355" y="246" text-anchor="middle" font-size="12.5" fill="var(--fig-ink)">Mg</text><path d="M355 210 L355 196" stroke="#9aa3b2" stroke-width="2"/><path d="M300 250 L250 250 L250 172" fill="none" stroke="#4f9e8f" stroke-width="2"/><polygon points="250,162 243,180 257,180" fill="#4f9e8f"/><text x="236" y="215" text-anchor="end" font-size="11.5" fill="#3d7d70">e⁻</text><text x="355" y="296" text-anchor="middle" direction="rtl" font-size="12" fill="var(--fig-ink)">قطعة الماغنسيوم = القطب المضحي (تتآكل هي بدلًا من الحديد)</text><text x="340" y="90" text-anchor="middle" direction="rtl" font-size="11.5" fill="var(--fig-mut)">توصيل الهيكل بفلز أكثر نشاطًا يجعله كاثود فلا يتآكل</text></svg><figcaption>القطب المضحي: قطعة ماغنسيوم متصلة بهيكل حديدي تتآكل هي وتحمي الحديد.<span class="fig-credit">رسم توضيحي بقلم الموقع</span></figcaption></figure>
+<p class="note">تعريف القطب المضحي: هو فلز أكثر نشاطًا يتآكل بدلًا من فلز آخر أقل نشاطًا لحمايته من الصدأ.</p>
+</section>
+<section class="body-sec"><h2>١٤. تدريب على متسلسلة الجهود</h2>
+<p>من خلال الجدول المقابل:</p>
+<table class="book-table"><thead><tr><th>العناصر</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody><tr><td>جهد الأكسدة</td><td>+1.18V</td><td>+0.74V</td><td>−0.80V</td><td>−1.50V</td></tr></tbody></table>
+<p><b>أ.</b> العنصر الذي تنتقل منه الإلكترونات دائمًا عند اتصاله بأي عنصر آخر من باقي هذه العناصر هو ......... (أ) <span dir="ltr">A</span> (ب) <span dir="ltr">B</span> (ج) <span dir="ltr">C</span> (د) <span dir="ltr">D</span></p>
+<p><b>ب.</b> العنصر الذي يمكن استخدامه كغطاء أنودي لـ <span dir="ltr">C</span> وكغطاء كاثودي لـ <span dir="ltr">A</span> هو ......... (أ) <span dir="ltr">A</span> (ب) <span dir="ltr">B</span> (ج) <span dir="ltr">C</span> (د) <span dir="ltr">D</span></p>
+<details class="qa"><summary>الإجابتان</summary><div class="qa-a"><b>الإجابة:</b> <b>أ. (أ) <span dir="ltr">A</span>:</b> الجدول بجهود الأكسدة، وأكبر جهد أكسدة معناه أن العنصر هو <b>الأكثر نشاطًا</b>، فيعمل دائمًا كأنود وتنتقل منه الإلكترونات عند اتصاله بأي عنصر آخر.<br><b>ب. (ب) <span dir="ltr">B</span>:</b> الغطاء الأنودي لازم يكون أكثر نشاطًا من <span dir="ltr">C</span> (جهد أكسدة أعلى من <span dir="ltr">−0.80V</span>)، والغطاء الكاثودي لازم يكون أقل نشاطًا من <span dir="ltr">A</span> (جهد أكسدة أقل من <span dir="ltr">+1.18V</span>)، والوحيد الذي يحقق الشرطين هو <span dir="ltr">B</span> (<span dir="ltr">+0.74V</span>).</div></details>
+<p class="note">ترتيب النشاط من الجدول: <span dir="ltr">A &gt; B &gt; C &gt; D</span>. وبعض النسخ تكتب في الشرح أن <span dir="ltr">A</span> يعمل «كاثود دائمًا»، وده تعبير غير دقيق: بما أن <span dir="ltr">A</span> أكبر جهد أكسدة فهو <b>الأنود</b> الدائم، وهو ما يتفق مع إجابة السؤال نفسه.</p>
+</section>
+<section class="body-sec"><h2>١٥. الخلية الإلكتروليتية</h2>
+<p>الخلية الإلكتروليتية هي الخلية اللي بنمرر فيها تيارًا كهربيًا من <b>مصدر خارجي</b> لإحداث تفاعل <b>غير تلقائي</b>. وعلامتها المميزة:</p>
+<p class="note">القوة الدافعة الكهربية للخلية التحليلية تكون <b>بإشارة سالبة دائمًا</b>، وهذا دليل على أن التيار الكهربي يكون من مصدر خارجي.</p>
+<p><b>وفيها:</b> القطب <b>السالب</b> هو <b>الكاثود</b> (عنده اختزال)، والقطب <b>الموجب</b> هو <b>الأنود</b> (عنده أكسدة).</p>
+<table class="book-table"><thead><tr><th>وجه المقارنة</th><th>الخلية الجلفانية</th><th>الخلية الإلكتروليتية</th></tr></thead><tbody><tr><td>مصدر التيار</td><td>التفاعل التلقائي نفسه</td><td>مصدر خارجي</td></tr><tr><td>القوة الدافعة الكهربية</td><td>موجبة</td><td>سالبة</td></tr><tr><td>الأنود</td><td>القطب السالب</td><td>القطب الموجب</td></tr><tr><td>الكاثود</td><td>القطب الموجب</td><td>القطب السالب</td></tr><tr><td>نوع التفاعل</td><td>تلقائي (يولّد كهرباء)</td><td>غير تلقائي (يستهلك كهرباء)</td></tr></tbody></table>
+</section>
+<section class="body-sec"><h2>١٦. التحليل الكهربي لمصاهير الأملاح</h2>
+<p>عند التحليل الكهربي لمصهور كلوريد الصوديوم باستخدام أقطاب خاملة فإن:</p>
+<p><b>١. أيونات <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl<sup>−</sup></span></span></b> تتحرك نحو الأنود حيث تتأكسد متحولة إلى غاز الكلور:</p>
+<p class="eq" dir="ltr" style="text-align:center">2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl<sup>−</sup></span><sub>(l)</sub> &nbsp;<span style="font-size:11px">oxidation</span>&nbsp;→&nbsp; Cl<sub>2(g)</sub> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e<sup>−</sup></span></p>
+<p><b>٢. أيونات <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Na<sup>+</sup></span></span></b> تتحرك نحو الكاثود حيث تُختزل متحولة إلى ذرات صوديوم:</p>
+<p class="eq" dir="ltr" style="text-align:center">2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Na<sup>+</sup></span><sub>(l)</sub> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e<sup>−</sup></span> &nbsp;<span style="font-size:11px">reduction</span>&nbsp;→&nbsp; 2Na<sub>(s)</sub></p>
+<p><b>التفاعل الكلي:</b></p>
+<p class="eq" dir="ltr" style="text-align:center">2NaCl<sub>(l)</sub> → 2Na<sub>(s)</sub> + Cl<sub>2(g)</sub></p>
+<figure class="fig"><svg viewBox="0 0 700 380" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Tahoma,sans-serif"><path d="M120 110 L120 300 L580 300 L580 110" fill="rgba(90,140,200,.14)" stroke="#9aa3b2" stroke-width="2"/><text x="350" y="285" text-anchor="middle" font-size="13" fill="var(--fig-ink)">NaCl (مصهور)</text><rect x="215" y="150" width="34" height="130" rx="6" fill="rgba(60,64,72,.6)" stroke="#9aa3b2" stroke-width="1.2"/><rect x="455" y="150" width="34" height="130" rx="6" fill="rgba(60,64,72,.6)" stroke="#9aa3b2" stroke-width="1.2"/><text x="232" y="140" text-anchor="middle" direction="rtl" font-size="11.5" fill="var(--fig-ink)">جرافيت (أنود)</text><text x="472" y="140" text-anchor="middle" direction="rtl" font-size="11.5" fill="var(--fig-ink)">جرافيت (كاثود)</text><path d="M232 150 L232 60 L330 60" fill="none" stroke="#9aa3b2" stroke-width="2"/><path d="M472 150 L472 60 L370 60" fill="none" stroke="#9aa3b2" stroke-width="2"/><rect x="330" y="46" width="40" height="28" rx="4" fill="none" stroke="#9aa3b2" stroke-width="2"/><path d="M322 60 L330 60 M370 60 L378 60" stroke="#9aa3b2" stroke-width="2"/><text x="350" y="34" text-anchor="middle" direction="rtl" font-size="11" fill="var(--fig-mut)">مصدر تيار مستمر</text><text x="232" y="326" text-anchor="middle" direction="rtl" font-size="12" font-weight="700" fill="var(--fig-ink)">القطب الموجب (+)</text><text x="472" y="326" text-anchor="middle" direction="rtl" font-size="12" font-weight="700" fill="var(--fig-ink)">القطب السالب (−)</text><circle cx="232" cy="196" r="7" fill="#c9d24a" opacity=".85"/><circle cx="232" cy="172" r="5" fill="#c9d24a" opacity=".85"/><text x="150" y="200" text-anchor="middle" font-size="11.5" fill="var(--fig-ink)">Cl₂</text><circle cx="472" cy="196" r="7" fill="#e7bd45" opacity=".9"/><circle cx="472" cy="172" r="5" fill="#e7bd45" opacity=".9"/><text x="556" y="200" text-anchor="middle" font-size="11.5" fill="var(--fig-ink)">Na</text><path d="M300 250 L262 214" stroke="#c1553f" stroke-width="2"/><polygon points="254,207 262,215 270,206" fill="#c1553f"/><text x="300" y="244" text-anchor="start" font-size="11" fill="#c1553f">Cl⁻</text><path d="M400 250 L440 214" stroke="#3f6f9f" stroke-width="2"/><polygon points="448,207 440,215 432,206" fill="#3f6f9f"/><text x="396" y="244" text-anchor="end" font-size="11" fill="#3f6f9f">Na⁺</text><text x="350" y="364" text-anchor="middle" direction="rtl" font-size="11.5" fill="var(--fig-mut)">التحليل الكهربي لمصهور كلوريد الصوديوم: كلور عند الأنود وصوديوم عند الكاثود</text></svg><figcaption>التحليل الكهربي لمصهور كلوريد الصوديوم بأقطاب جرافيت خاملة.<span class="fig-credit">رسم توضيحي بقلم الموقع</span></figcaption></figure>
+<p>ولاحظ إن الناتج هنا فلز <b>نشط</b> جدًا (الصوديوم) لأننا بنحلل المصهور مش المحلول: مافيش ماء يتنافس مع أيونات الصوديوم عند الكاثود.</p>
+</section>
+<section class="body-sec"><h2>١٧. التحليل الكهربي لمحاليل الأملاح</h2>
+<p><b>١. عند التحليل الكهربي لمحلول مركز من كلوريد الصوديوم:</b></p>
+<p>يحتوي الإلكتروليت على أيونات <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl<sup>−</sup></span></span> و<span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Na<sup>+</sup></span></span> من الملح، وجزيئات الماء. وتتحرك أيونات <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Na<sup>+</sup></span></span> وجزيئات الماء باتجاه الكاثود، وأيون <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl<sup>−</sup></span></span> وجزيئات الماء باتجاه الأنود.</p>
+<p><b>عند الكاثود:</b> جهد اختزال الماء أكبر من جهد اختزال أيونات الصوديوم، فتختزل جزيئات الماء إلى الهيدروجين ويتصاعد غاز الهيدروجين عند الكاثود:</p>
+<p class="eq" dir="ltr" style="text-align:center">2H<sub>2</sub>O<sub>(l)</sub> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e<sup>−</sup></span> → H<sub>2(g)</sub> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">OH<sup>−</sup></span><sub>(aq)</sub></p>
+<p><b>عند الأنود:</b> جهد أكسدة أيون الكلوريد أكبر من جهد أكسدة جزيئات الماء عمليًا، فيحدث أكسدة لأيونات <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl<sup>−</sup></span></span> ويتصاعد غاز الكلور عند الأنود:</p>
+<p class="eq" dir="ltr" style="text-align:center">2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl<sup>−</sup></span><sub>(aq)</sub> → Cl<sub>2(g)</sub> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e<sup>−</sup></span></p>
+<p><b>ويعبر عن التحليل الكهربي:</b></p>
+<p class="eq" dir="ltr" style="text-align:center">2H<sub>2</sub>O<sub>(l)</sub> + 2NaCl<sub>(aq)</sub> → Cl<sub>2(g)</sub> + H<sub>2(g)</sub> + 2NaOH<sub>(aq)</sub></p>
+<p>أي أن الناتج في المحلول هو <b>هيدروكسيد الصوديوم</b> وليس الصوديوم الفلزي، وهذا فرق جوهري بين تحليل المصهور وتحليل المحلول.</p>
+</section>
+<section class="body-sec"><h2>١٨. ملاحظات هامة في التحليل الكهربي</h2>
+<ol class="bul">
+<li>تظهر ظاهرة التنافس بين الأيونات في المحاليل المائية ولا تظهر في المصاهير.</li>
+<li>كاتيونات الفلزات الأقل نشاطًا مثل الذهب والفضة والبالاتين تختزل إلى عناصرها في محاليلها المائية، وكاتيونات العناصر النشطة (عناصر مقدمة المتسلسلة) لا تختزل في محاليلها المائية ويختزل الماء عوضًا عنها.</li>
+<li>يمكن الحصول على فلزات أسفل المتسلسلة من التحليل الكهربي لمصاهير أو محاليل أملاحها، بينما يمكن الحصول على فلزات أعلى المتسلسلة من التحليل الكهربي لمصاهير أملاحها فقط.</li>
+<li><b>تتنافس الأيونات الموجبة عند الكاثود والأسهل في الاختزال يُختزل:</b>
+<br>إذا حدث تنافس بين جزيئات الماء وكاتيونات عناصر أسفل المتسلسلة مثل: <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ag<sup>+</sup></span>, <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Au<sup>3+</sup></span>, <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu<sup>2+</sup></span></span> تُختزل كاتيونات عناصر أسفل المتسلسلة وتترسب على الكاثود.</li>
+<li><b>تتنافس الأيونات السالبة عند الأنود والأسهل في الأكسدة يتأكسد:</b>
+<br>إذا حدث تنافس بين أيونات الهالوجينات عدا الفلوريد والأيونات الأكسجينية مثل: الكبريتات والنترات والكربونات والفوسفات تتأكسد أيونات الهالوجين ويتصاعد الهالوجين.
+<br>إذا حدث تنافس بين جزيئات الماء والأيونات الأكسجينية تتأكسد جزيئات الماء ويتصاعد غاز الأكسجين.</li>
+<li>تتصاعد جميع الغازات عند الأنود عدا الهيدروجين فيتصاعد عند الكاثود (باستثناء حالات الهيدريدات مثل <span dir="ltr">NaH</span>).</li>
+</ol>
+</section>
+<section class="body-sec"><h2>١٩. الأقطاب المستخدمة في التحليل الكهربي</h2>
+<p><b>١. أقطاب خاملة: (البلاتين - الكربون)</b></p>
+<p>لا تشارك في عملية الأكسدة، ويحدث التحليل الكهربي للإلكتروليت. مثل: التحليل الكهربي لمحلول كلوريد النحاس II باستخدام أقطاب من البلاتين (يقل تركيز الإلكتروليت).</p>
+<p><b>٢. أقطاب غير خاملة (نشطة)</b></p>
+<p>تحدث عملية أكسدة للقطب نفسه وتُختزل الأيونات عند الكاثود، ولا يتحلل الإلكتروليت (يظل التركيز ثابتًا). مثل: التحليل الكهربي لمحلول كلوريد النحاس II باستخدام أقطاب من النحاس (مادة الأنود نفس نوع الإلكتروليت).</p>
+<table class="book-table"><thead><tr><th>وجه المقارنة</th><th>أقطاب خاملة</th><th>أقطاب نشطة</th></tr></thead><tbody><tr><td>مثال</td><td>البلاتين - الجرافيت</td><td>نحاس - فضة</td></tr><tr><td>الأنود</td><td>لا يشترك في التفاعل</td><td>يتأكسد هو نفسه ويذوب</td></tr><tr><td>تركيز الإلكتروليت</td><td>يقل</td><td>يظل ثابتًا</td></tr><tr><td>تطبيقات</td><td>تحليل المحاليل</td><td>الطلاء الكهربي والتنقية</td></tr></tbody></table>
+</section>
+<section class="body-sec"><h2>٢٠. تدريبات محلولة على الخلايا الإلكتروليتية</h2>
+<details class="qa"><summary>١. أي العمليات الآتية تحدث عند كاثود خلية التحليل الكهربي لمصهور بروميد الرصاص II؟</summary><div class="qa-a"><b>الإجابة:</b> يترسب <b>الرصاص</b> عند الكاثود. المصهور يحتوي على <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Pb<sup>2+</sup></span></span> و<span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Br<sup>−</sup></span></span>، وعند الكاثود تُختزل أيونات الرصاص: <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Pb<sup>2+</sup></span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e<sup>−</sup></span> → Pb</span>، وعند الأنود تتأكسد أيونات البروميد ويتصاعد بخار البروم: <span dir="ltr">2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Br<sup>−</sup></span> → Br<sub>2</sub> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e<sup>−</sup></span></span>.</div></details>
+<details class="qa"><summary>٢. عند توصيل بطارية سيارة بخلية مظلمة لتكون من لوحين من <span dir="ltr">X</span> و<span dir="ltr">Y</span> تصاعد عند القطب <span dir="ltr">Y</span> أبخرة برتقالية حمراء، أي مما يلي صحيح؟<br>(أ) القطب <span dir="ltr">Y</span> كاثود ومحلول الخلية <span dir="ltr">KBr</span><br>(ب) القطب <span dir="ltr">Y</span> أنود ومحلول الخلية <span dir="ltr">KNO<sub>3</sub></span><br>(ج) القطب <span dir="ltr">X</span> كاثود ومحلول الخلية <span dir="ltr">KBr</span><br>(د) القطب <span dir="ltr">X</span> أنود ومحلول الخلية <span dir="ltr">KI</span></summary><div class="qa-a"><b>الإجابة:</b> <b>(ج)</b>. الأبخرة البرتقالية الحمراء ناتجة من أكسدة أيون البروميد، والقطب <span dir="ltr">Y</span> الموجب يحدث عنده عملية أكسدة (فهو الأنود)، والقطب <span dir="ltr">X</span> السالب يحدث عنده عملية اختزال (فهو الكاثود)، ومحلول الخلية لازم يحتوي على البروميد وهو <span dir="ltr">KBr</span>.</div></details>
+<details class="qa"><summary>٣. مستعينًا بالجهود التالية: <span dir="ltr">Fe/<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Fe<sup>2+</sup></span> = 0.44V , Co/<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Co<sup>2+</sup></span> = +0.28V</span><br>أمامك خلية تتكون من أقطاب من الجرافيت تحتوي على مصهور كلوريد حديد ثنائي وكلوريد كوبلت ثنائي، إذا علمت أن جهد المصدر المستخدم <span dir="ltr">0.30V</span>، فأي مما يأتي صحيح <b>ما عدا</b> .........<br>(أ) يتصاعد غاز الكلور عند القطب <span dir="ltr">Y</span><br>(ب) تزداد كتلة القطب <span dir="ltr">X</span> بمقدار <span dir="ltr">56</span> جرام<br>(ج) تزداد كتلة القطب <span dir="ltr">X</span> بمقدار <span dir="ltr">59</span> جرام<br>(د) يحدث اختزال لأيونات <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Co<sup>2+</sup></span></span><br>[<span dir="ltr">Co = 59 g/mole , Fe = 56 g/mole</span>]</summary><div class="qa-a"><b>الإجابة:</b> <b>(ب)</b>. القطب <span dir="ltr">Y</span> هو القطب الموجب (أنود) يحدث عنده أكسدة لأيونات الكلوريد ويتصاعد الكلور، والقطب <span dir="ltr">X</span> هو القطب السالب (كاثود) يحدث عنده اختزال. وبمقارنة الجهدين: <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Co<sup>2+</sup></span></span> جهد اختزاله أعلى من <span dir="ltr"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Fe<sup>2+</sup></span></span> فيُختزل أولًا ويترسب الكوبلت على الكاثود، فتزداد كتلته بمقدار <span dir="ltr">59</span> جرام لكل مول. إذن (أ) و(ج) و(د) صحيحة، والعبارة الخاطئة هي (ب).</div></details>
+</section>
+<section class="body-sec"><h2>أسئلة مراجعة</h2>
+<h3 class="sub-h">أولًا: أكمل العبارات الآتية</h3>
+<details class="qa"><summary>١. في عملية صدأ الحديد يمثل الحديد ......... وشوائب الكربون ......... .</summary><div class="qa-a"><b>الإجابة:</b> الأنود، الكاثود.</div></details>
+<details class="qa"><summary>٢. الطبقة المتكونة على سطح الحديد بعد الصدأ هي ......... وهي طبقة ......... ......... تسبب استمرار التآكل.</summary><div class="qa-a"><b>الإجابة:</b> هيدروكسيد حديد III، هشة مسامية.</div></details>
+<details class="qa"><summary>٣. يستخدم ......... كقطب مضحٍ لحماية هياكل السفن من الصدأ.</summary><div class="qa-a"><b>الإجابة:</b> الماغنسيوم.</div></details>
+<details class="qa"><summary>٤. القوة الدافعة الكهربية للخلية التحليلية تكون بإشارة ......... دائمًا.</summary><div class="qa-a"><b>الإجابة:</b> سالبة.</div></details>
+<details class="qa"><summary>٥. عند التحليل الكهربي لمحلول مركز من كلوريد الصوديوم يتصاعد غاز ......... عند الأنود وغاز ......... عند الكاثود.</summary><div class="qa-a"><b>الإجابة:</b> الكلور، الهيدروجين.</div></details>
+<h3 class="sub-h">ثانيًا: علل لما يأتي</h3>
+<details class="qa"><summary>١. لا يصدأ الحديد في الهواء الجاف.</summary><div class="qa-a"><b>الإجابة:</b> لأن الصدأ يحتاج إلى وجود غاز الأكسجين والماء معًا ليكوّنا الخلية الجلفانية الموضعية والإلكتروليت.</div></details>
+<details class="qa"><summary>٢. الفلطاء الأنودي أفضل من الفلطاء الكاثودي.</summary><div class="qa-a"><b>الإجابة:</b> لأنه عند خدش الفلطاء الأنودي يتآكل الفلطاء نفسه (فهو الأنود) ويبقى المعدن الأصلي سليمًا، أما الفلطاء الكاثودي فيتآكل المعدن الأصلي أسرع من كونه غير مغطى.</div></details>
+<details class="qa"><summary>٣. يزداد معدل التآكل بزيادة البعد بين العنصرين في متسلسلة الجهود.</summary><div class="qa-a"><b>الإجابة:</b> لأن فرق الجهد بينهما يزداد فتزداد القوة الدافعة الكهربية للخلية الجلفانية الموضعية ويزداد معدل التآكل.</div></details>
+<details class="qa"><summary>٤. يبقى تركيز الإلكتروليت ثابتًا عند استخدام أقطاب نحاس في التحليل الكهربي لمحلول كلوريد النحاس II.</summary><div class="qa-a"><b>الإجابة:</b> لأن الأنود النحاسي يتأكسد ويذوب بمعدل يساوي معدل ترسيب أيونات النحاس عند الكاثود، فلا يتغير تركيز المحلول.</div></details>
+<details class="qa"><summary>٥. تظهر ظاهرة التنافس بين الأيونات في المحاليل ولا تظهر في المصاهير.</summary><div class="qa-a"><b>الإجابة:</b> لأن المصهور لا يحتوي إلا على أيونات الملح نفسه، بينما المحلول المائي يحتوي على أيونات الملح وجزيئات الماء التي تتنافس معها عند الأقطاب.</div></details>
+<h3 class="sub-h">ثالثًا: اختر الإجابة الصحيحة</h3>
+<details class="qa"><summary>١. عند حدوث تشقق في قطعة حديد في الهواء الرطب فإن: (أ) الحديد يعمل ككاثود (ب) شوائب الكربون تعمل كأنود (ج) الحديد يعمل كأنود (د) لا يحدث تفاعل</summary><div class="qa-a"><b>الإجابة:</b> (ج) الحديد يعمل كأنود، لأنه الأكثر نشاطًا فيتأكسد.</div></details>
+<details class="qa"><summary>٢. أي الفلزات الآتية يعطي طبقة أكسيد صلبة غير مسامية تحمي الفلز؟ (أ) الحديد (ب) الألومنيوم (ج) الصوديوم (د) الماغنسيوم</summary><div class="qa-a"><b>الإجابة:</b> (ب) الألومنيوم، لأن طبقة أكسيد الألومنيوم صلبة غير مسامية ولا تذوب في الماء.</div></details>
+<details class="qa"><summary>٣. أي مما يأتي يعمل كغطاء كاثودي للحديد؟ (أ) الخارصين (ب) الماغنسيوم (ج) القصدير (د) الألومنيوم</summary><div class="qa-a"><b>الإجابة:</b> (ج) القصدير، لأنه أقل نشاطًا من الحديد فيعمل ككاثود عند الخدش.</div></details>
+<details class="qa"><summary>٤. عند التحليل الكهربي لمصهور كلوريد الصوديوم فإن الناتج عند الكاثود هو: (أ) غاز الكلور (ب) غاز الهيدروجين (ج) فلز الصوديوم (د) هيدروكسيد الصوديوم</summary><div class="qa-a"><b>الإجابة:</b> (ج) فلز الصوديوم، لأن المصهور لا يحتوي على ماء يتنافس مع أيونات الصوديوم.</div></details>
+<details class="qa"><summary>٥. في الخلية الإلكتروليتية القطب الموجب هو: (أ) الكاثود وعنده اختزال (ب) الأنود وعنده أكسدة (ج) الكاثود وعنده أكسدة (د) الأنود وعنده اختزال</summary><div class="qa-a"><b>الإجابة:</b> (ب) الأنود وعنده أكسدة.</div></details>
+</section>
+
+<div class="lesson-nav">
+<a href="chemistry-ch4-l3.html">→ الدرس السابق</a>
+<a href="chemistry-ch4.html">كل دروس الباب</a>
+<a href="chemistry-ch4-l5.html">الدرس التالي ←</a>
+</div>
+
 </main>
 <footer>منهج الكيمياء للصف الثالث الثانوي</footer>
 <script src="progress.js"></script>
