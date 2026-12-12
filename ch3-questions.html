@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="أسئلة اختيار من متعدد وأسئلة مقالية ومسائل محلولة على الحث الكهرومغناطيسي.">
+<title>بنك أسئلة الباب الثالث | أكاديمية الفيزياء</title>
+<style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--gold);font-size:18px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link,.theme-fallback{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
+.progress-wrap{height:3px;background:#222b38}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
+.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
+.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"⚡";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
+.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:720px;color:var(--muted);margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
+.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+.nav-list{display:grid;gap:5px}
+.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
+.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
+.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px}
+.content{min-width:0}
+.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:17px;box-shadow:0 8px 25px #0002}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
+h2.section-title{font-size:22px;margin:0;color:var(--gold2)}
+.lesson-section p{color:#d5dce7;margin:10px 0}
+.points{list-style:none;padding:0;margin:12px 0}
+.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.points li:before{content:"✓";position:absolute;right:13px;color:var(--gold);font-weight:bold}
+.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:#3b3014;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
+.callout strong{color:var(--gold2)}
+.formula{margin:16px 0;padding:19px;text-align:center;border-radius:14px;background:#090e17;border:1px solid #80682d}
+.formula .eq{font-size:clamp(23px,4vw,31px);font-weight:800;color:var(--gold2);direction:ltr;unicode-bidi:isolate}
+.formula small{display:block;color:var(--muted);margin-top:6px}
+.example{margin-top:15px;padding:17px;border-radius:13px;background:var(--panel2);border-right:4px solid var(--gold)}
+.example h3{margin:0 0 8px;color:var(--gold2);font-size:17px}
+.solution{padding:10px 13px;margin-top:10px;background:#ffffff08;border-radius:9px;color:#dce4ef}
+.answer{color:var(--gold2);font-weight:bold}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:450px}
+th,td{padding:12px;border:1px solid var(--line);text-align:center}
+th{background:#e8bd4c18;color:var(--gold2)}
+td{color:#d9e0eb}
+.quiz-intro{color:var(--muted);font-size:14px}
+.question{padding:17px;margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:13px}
+.question h3{font-size:16px;margin:0 0 12px}
+.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;margin:7px 0;border:1px solid #293548;border-radius:9px;cursor:pointer;color:#dbe2ec}
+.option:hover{border-color:#9c7c32;background:#e8bd4c0b}
+.option input{margin-top:7px;accent-color:var(--gold)}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:11px 19px;font-weight:bold;cursor:pointer}
+.primary-btn{background:var(--gold);color:#16120a}
+.secondary-btn{background:#273244;color:#eef2f7}
+#quiz-result{display:none;margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--line);background:#ffffff08}
+#quiz-result strong{color:var(--gold2)}
+.quiz-feedback{font-size:13px;color:var(--muted);margin-top:10px}
+.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode td,body.light-mode .option{color:#344052}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .formula{background:#f8f8f5}
+body.light-mode .example{background:#f7f8fa}
+body.light-mode .callout{color:#574719}
+body.light-mode .option{border-color:#d9dee7}
+body.light-mode .secondary-btn{background:#e2e7ef;color:#17202d}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:600px){.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link,.theme-fallback{padding:7px 9px;font-size:11px}.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-heading{align-items:flex-start}.section-title{font-size:19px!important}.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}.hero-card:after{font-size:75px}.formula{padding:14px}}
+</style>
+<style>
+.m{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.solution p{unicode-bidi:plaintext;text-align:right}
+td{unicode-bidi:plaintext}
+.points li{unicode-bidi:plaintext}
+.formula small{unicode-bidi:plaintext}
+.td{unicode-bidi:normal;direction:rtl}
+.solution p{unicode-bidi:normal;direction:rtl;text-align:right}
+.example p{direction:rtl}
+
+.fig{margin:16px 0;padding:14px;border-radius:14px;background:#090e17;border:1px solid var(--line);text-align:center}
+.fig svg{width:100%;max-width:420px;height:auto}
+.fig img{width:100%;max-width:520px;height:auto;display:block;margin:auto;border-radius:10px;background:#fff}
+.fig figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+body.light-mode .fig{background:#f8f8f5}
+@media(max-width:600px){table{min-width:0}th,td{padding:8px 6px;font-size:13px}.table-wrap{overflow-x:visible}}
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.lesson-tile-wrap{display:flex;flex-direction:column;gap:7px}
+.lesson-tile-wrap a.tile-sum{display:block;padding:9px 12px;border:1px dashed var(--line);border-radius:11px;text-align:center;text-decoration:none;color:var(--muted);font-size:13px;background:var(--panel2)}
+.lesson-tile-wrap a.tile-sum:hover{color:var(--gold2);border-color:#80682d}
+.chapter-grid a.lesson-tile{display:block;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none}
+.chapter-grid a.lesson-tile:hover{border-color:#80682d}
+.lesson-tile b{display:block;color:var(--gold2);font-size:13px;margin-bottom:6px}
+.lesson-tile strong{display:block;font-size:16px;margin-bottom:6px}
+.lesson-tile span{color:var(--muted);font-size:13px}
+.mindmap-wrap{background:#090e17;border:1px solid var(--line);border-radius:16px;padding:14px}
+.mmap-center{margin:0 auto 18px;max-width:520px;text-align:center;padding:20px 16px;border-radius:18px;background:linear-gradient(135deg,#3a2f12,#1a1409);border:1px solid #80682d}
+.mmap-center b{display:block;color:var(--gold2);font-size:19px;margin-bottom:4px}
+.mmap-center span{display:block;color:#e6d9b4;font-size:14px}
+.mmap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mmap-branch{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px}
+.mmap-branch h4{margin:0 0 8px;color:var(--gold2);font-size:15px}
+.mmap-branch ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:13px;line-height:1.85}
+.mmap-branch li{unicode-bidi:plaintext}
+details.sol{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel2)}
+details.sol summary{cursor:pointer;color:var(--gold2);font-weight:700}
+details.sol[open] summary{margin-bottom:8px}
+</style>
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="بنك أسئلة الباب الثالث | أكاديمية الفيزياء">
+<meta property="og:description" content="أسئلة اختيار من متعدد وأسئلة مقالية ومسائل محلولة على الحث الكهرومغناطيسي.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/ch3-questions.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="موقعي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="بنك أسئلة الباب الثالث | أكاديمية الفيزياء">
+<meta name="twitter:description" content="أسئلة اختيار من متعدد وأسئلة مقالية ومسائل محلولة على الحث الكهرومغناطيسي.">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">⚛️ أكاديمية الفيزياء</div>
+    <div class="top-actions">
+      <a class="top-link" href="lessons.html">← قائمة الدروس</a>
+      <a class="top-link" href="physics.html">صفحة الفيزياء</a>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="readingProgress"></div></div>
+</header>
+
+<section class="hero">
+  <div class="hero-card">
+    <span class="eyebrow">الباب الثالث · تدريب</span>
+    <h1>بنك أسئلة الباب</h1>
+    <p>خمسة عشر سؤال اختيار، وعشرة أسئلة مقالية، وثماني مسائل محلولة خطوة بخطوة.</p>
+    <div class="hero-meta">
+      <span class="meta-chip">📝 اختيار</span><span class="meta-chip">✍️ مقالي</span><span class="meta-chip">🧮 مسائل محلولة</span>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>محتويات الصفحة</h2>
+    <nav class="nav-list" id="lessonNav">
+      <a href="#q1">01 · أسئلة الاختيار</a>
+      <a href="#q2">02 · الأسئلة المقالية</a>
+      <a href="#q3">03 · مسائل محلولة</a>
+    </nav>
+    <div class="sidebar-note">حل الأول بنفسك قبل ما تفتح الإجابة، ده اللي بيثبّت.</div>
+  </aside>
+  <main class="content">
+    <section class="lesson-section" id="q1">
+      <div class="section-heading"><span class="section-number">01</span><h2 class="section-title">أسئلة اختيار من متعدد</h2></div>
+      <div class="question"><h3>1) الحث الكهرومغناطيسي يتحقق في الملف عندما:</h3>
+<p style="margin:4px 0">أ ) يكون المغناطيس ساكناً داخله</p><p style="margin:4px 0">  ) يتغير عدد خطوط الفيض المغناطيسي التي تقطع الملف</p><p style="margin:4px 0">ب ) يكون الملف موصولاً ببطارية</p><p style="margin:4px 0">  ) تزيد مقاومة الملف</p>
+<details class="sol"><summary>الإجابة الصحيحة</summary><p><strong> </strong> — الانحراف يحدث فقط عند تغير الفيض المقطوع.</p></details></div><div class="question"><h3>2) قانون فاراداي يُكتب على الصورة:</h3>
+<p style="margin:4px 0">أ ) emf = Bℓv</p><p style="margin:4px 0">  ) emf = -N ΔΦ/Δt</p><p style="margin:4px 0">ب ) emf = -L ΔI/Δt</p><p style="margin:4px 0">  ) emf = IR</p>
+<details class="sol"><summary>الإجابة الصحيحة</summary><p><strong> </strong> — قانون فاراداي: emf = -N ΔΦ/Δt.</p></details></div><div class="question"><h3>3) اتجاه التيار المستحث يعاكس التغير المسبب له، وهذا نص:</h3>
+<p style="margin:4px 0">أ ) قاعدة فلمنج</p><p style="margin:4px 0">  ) قاعدة لنز</p><p style="margin:4px 0">ب ) قانون أوم</p><p style="margin:4px 0">  ) قاعدة أمبير</p>
+<details class="sol"><summary>الإجابة الصحيحة</summary><p><strong> </strong> — قاعدة لنز.</p></details></div><div class="question"><h3>4) وحدة معامل الحث (المتبادل أو الذاتي) هي:</h3>
+<p style="margin:4px 0">أ ) الويبر</p><p style="margin:4px 0">  ) الهنري</p><p style="margin:4px 0">ب ) التسلا</p><p style="margin:4px 0">  ) الفولت</p>
+<details class="sol"><summary>الإجابة الصحيحة</summary><p><strong> </strong> — الهنري = V·s/A.</p></details></div><div class="question"><h3>5) الحث الذاتي يحدث في:</h3>
+<p style="margin:4px 0">أ ) ملفين متجاورين</p><p style="margin:4px 0">  ) نفس الملف عند تغير شدة التيار فيه</p><p style="margin:4px 0">ب ) المكثف</p><p style="margin:4px 0">  ) المقاومة</p>
+<details class="sol"><summary>الإجابة الصحيحة</summary><p><strong> </strong> — الحث الذاتي داخل الملف نفسه.</p></details></div><div class="question"><h3>6) التيارات الدوامية تُقلَّل في قلب المحول بواسطة:</h3>
+<p style="margin:4px 0">أ ) قلب مصمت</p><p style="margin:4px 0">  ) شرائح رقيقة معزولة من الحديد المطاوع السليكوني</p><p style="margin:4px 0">ب ) قلب نحاسي</p><p style="margin:4px 0">  ) زيادة عدد اللفات</p>
+<details class="sol"><summary>الإجابة الصحيحة</summary><p><strong> </strong> — الشرائح المعزولة تقطع مسارات التيارات الدوامية.</p></details></div><div class="question"><h3>7) القوة الدافعة المستحثة في سلك مستقيم متحرك تكون نهاية عظمى عند:</h3>
+<p style="margin:4px 0">أ ) θ = 0°</p><p style="margin:4px 0">  ) θ = 30°</p><p style="margin:4px 0">ب ) θ = 90°</p><p style="margin:4px 0">  ) θ = 180°</p>
+<details class="sol"><summary>الإجابة الصحيحة</summary><p><strong>ب</strong> — sin 90° = 1.</p></details></div><div class="question"><h3>8) النهاية العظمى للقوة الدافعة في مولد تعطى بـ:</h3>
+<p style="margin:4px 0">أ ) NBAω</p><p style="margin:4px 0">  ) 0.707 NBA</p><p style="margin:4px 0">ب ) Bℓv</p><p style="margin:4px 0">  ) NΔΦ/Δt</p>
+<details class="sol"><summary>الإجابة الصحيحة</summary><p><strong>أ</strong> — emf(max) = N B A ω.</p></details></div><div class="question"><h3>9) القيمة الفعالة للتيار المتردد تساوي من النهاية العظمى:</h3>
+<p style="margin:4px 0">أ ) 0.5</p><p style="margin:4px 0">  ) 0.707</p><p style="margin:4px 0">ب ) 1.41</p><p style="margin:4px 0">  ) 2</p>
+<details class="sol"><summary>الإجابة الصحيحة</summary><p><strong> </strong> — I(eff) = 0.707 I(max).</p></details></div><div class="question"><h3>10) محول عدد لفات ابتدائيه 400 وثانويه 1600 فهو:</h3>
+<p style="margin:4px 0">أ ) خافض للجهد</p><p style="margin:4px 0">  ) رافع للجهد</p><p style="margin:4px 0">ب ) بلا فقد</p><p style="margin:4px 0">  ) لا يعمل</p>
+<details class="sol"><summary>الإجابة الصحيحة</summary><p><strong> </strong> — Ns أكبر من Np فهو رافع للجهد.</p></details></div><div class="question"><h3>11) في محول مثالي شدة التيار في الملفين:</h3>
+<p style="margin:4px 0">أ ) طردية مع عدد اللفات</p><p style="margin:4px 0">  ) عكسية مع عدد اللفات</p><p style="margin:4px 0">ب ) متساوية</p><p style="margin:4px 0">  ) لا علاقة لها باللفات</p>
+<details class="sol"><summary>الإجابة الصحيحة</summary><p><strong> </strong> — Ip/Is = Ns/Np.</p></details></div><div class="question"><h3>12) محرك التيار المستمر يحوّل:</h3>
+<p style="margin:4px 0">أ ) ميكانيكية إلى كهربية</p><p style="margin:4px 0">  ) كهربية إلى ميكانيكية</p><p style="margin:4px 0">ب ) حرارة إلى كهربية</p><p style="margin:4px 0">  ) ضوء إلى كهربية</p>
+<details class="sol"><summary>الإجابة الصحيحة</summary><p><strong> </strong> — المحرك: كهربية ← ميكانيكية.</p></details></div><div class="question"><h3>13) وظيفة الأسطوانة المشقوقة في المحرك:</h3>
+<p style="margin:4px 0">أ ) زيادة المجال</p><p style="margin:4px 0">  ) عكس التيار في الملف كل نصف دورة</p><p style="margin:4px 0">ب ) تقليل الفقد</p><p style="margin:4px 0">  ) توليد تيار مستحث</p>
+<details class="sol"><summary>الإجابة الصحيحة</summary><p><strong> </strong> — بها يستمر الدوران في اتجاه واحد.</p></details></div><div class="question"><h3>14) ينعدم عزم الازدواج على ملف المحرك عندما يكون مستواه:</h3>
+<p style="margin:4px 0">أ ) موازياً لخطوط الفيض</p><p style="margin:4px 0">  ) عمودياً على خطوط الفيض</p><p style="margin:4px 0">ب ) بزاوية 45°</p><p style="margin:4px 0">  ) خارج المجال</p>
+<details class="sol"><summary>الإجابة الصحيحة</summary><p><strong> </strong> — عند التعامد ينعدم العزم ويستمر الدوران بالقصور الذاتي.</p></details></div>
+    </section>
+    <section class="lesson-section" id="q2">
+      <div class="section-heading"><span class="section-number">02</span><h2 class="section-title">أسئلة مقالية</h2></div>
+      <ol class="points"><li>اشرح تجربة فاراداي للحث الكهرومغناطيسي، واذكر الملاحظات التي سجلها.</li><li>اذكر العوامل التي تتوقف عليها القوة الدافعة الكهربية المستحثة، ثم اكتب قانون فاراداي.</li><li>نص قاعدة لنز، وطبّقها على تقريب القطب الشمالي من ملف ثم إبعاده.</li><li>اشرح قاعدة اليد اليمنى لفلمنج وحدد وظيفة كل إصبع.</li><li>ما المقصود بالحث المتبادل؟ واذكر العوامل التي يتوقف عليها معامل الحث المتبادل.</li><li>ما المقصود بالحث الذاتي؟ واذكر العوامل التي يتوقف عليها معامل الحث الذاتي.</li><li>ما هي التيارات الدوامية؟ اذكر فائدة لها وضرراً لها وكيف نقلل ضررها.</li><li>اشرح تركيب مولد التيار المتردد، وكيف يمكن تحويله إلى مولد تيار مستمر.</li><li>اذكر أسباب الفقد في المحول، وكيف نقلل كل سبب منها.</li><li>قارن بين المولد الكهربي والمحرك الكهربي من حيث تحويل الطاقة والقاعدة المستخدمة.</li></ol>
+    </section>
+    <section class="lesson-section" id="q3">
+      <div class="section-heading"><span class="section-number">03</span><h2 class="section-title">مسائل محلولة</h2></div>
+      <div class="example"><p><strong>مسألة 1:</strong> ملف عدد لفاته 300 لفة، تغير الفيض المغناطيسي الذي يقطعه من 0.01 إلى 0.05 ويبر في زمن 0.2 ثانية. احسب متوسط القوة الدافعة المستحثة.</p>
+<details class="sol"><summary>الحل خطوة بخطوة</summary><div class="solution"><p>ΔΦ = 0.05 − 0.01 = 0.04 Wb<br>emf = -N ΔΦ/Δt = -300 × (0.04/0.2) = -60 V، أي 60 فولت.</p></div></details></div><div class="example"><p><strong>مسألة 2:</strong> ملفان معامل الحث المتبادل بينهما 0.5 هنري، تغيرت شدة التيار في الابتدائي من 3 إلى 7 أمبير في 0.08 ثانية. احسب القوة الدافعة المستحثة في الثانوي.</p>
+<details class="sol"><summary>الحل خطوة بخطوة</summary><div class="solution"><p>ΔI = 4 A<br>emf = -M ΔI/Δt = -0.5 × (4/0.08) = -25 V.</p></div></details></div><div class="example"><p><strong>مسألة 3:</strong> ملف معامل حثه الذاتي 0.4 هنري، نقصت شدة التيار فيه من 5 إلى 2 أمبير في 0.06 ثانية. احسب القوة الدافعة المستحثة بالحث الذاتي.</p>
+<details class="sol"><summary>الحل خطوة بخطوة</summary><div class="solution"><p>ΔI = -3 A<br>emf = -L ΔI/Δt = -0.4 × (-3/0.06) = +20 V، أي 20 فولت في اتجاه التيار الأصلي.</p></div></details></div><div class="example"><p><strong>مسألة 4:</strong> سلك مستقيم طوله 0.6 متر يتحرك بسرعة 8 م/ث عمودياً على مجال مغناطيسي كثافة فيضه 0.25 تسلا. احسب القوة الدافعة المستحثة، ثم احسبها لو كانت الزاوية 30°.</p>
+<details class="sol"><summary>الحل خطوة بخطوة</summary><div class="solution"><p>emf = Bℓv = 0.25 × 0.6 × 8 = 1.2 V<br>عند 30°: emf = 1.2 × 0.5 = 0.6 V.</p></div></details></div><div class="example"><p><strong>مسألة 5:</strong> ملف في مولد عدد لفاته 200 لفة، مساحة وجهه 0.05 م²، يدور بتردد 50 هرتز في مجال كثافة فيضه 0.4 تسلا. احسب النهاية العظمى للقوة الدافعة المستحثة.</p>
+<details class="sol"><summary>الحل خطوة بخطوة</summary><div class="solution"><p>emf(max) = N B A 2πf = 200 × 0.4 × 0.05 × 2π × 50 = 1256.6 V تقريباً.</p></div></details></div><div class="example"><p><strong>مسألة 6:</strong> محول كفاءته 90%، جهد ابتدائيه 220 فولت وثانويه 22 فولت، وشدة التيار في الثانوي 8 أمبير. احسب عدد لفات الابتدائي إذا كان الثانوي 100 لفة، وشدة تيار الابتدائي.</p>
+<details class="sol"><summary>الحل خطوة بخطوة</summary><div class="solution"><p>Np = Ns × (Vp/Vs) = 100 × (220/22) = 1000 لفة.<br>قدرة الخرج = 22 × 8 = 176 W، وقدرة الدخل = 176/0.9 = 195.6 W، إذن Ip = 195.6/220 = 0.89 A تقريباً.</p></div></details></div><div class="example"><p><strong>مسألة 7:</strong> إذا كانت شدة التيار الفعالة 5 أمبير وفرق الجهد الفعال 120 فولت، احسب النهاية العظمى لكل منهما.</p>
+<details class="sol"><summary>الحل خطوة بخطوة</summary><div class="solution"><p>I(max) = 5/0.707 = 7.07 A<br>V(max) = 120/0.707 = 169.7 V.</p></div></details></div><div class="example"><p><strong>مسألة 8:</strong> ملف لولبي طوله 0.2 متر ومساحة مقطعه 4×10⁻⁴ م² وعدد لفاته 500 لفة وقلبه من مادة نفاذيتها 4π×10⁻⁷ وبر/أمبير·متر. احسب معامل حثه الذاتي.</p>
+<details class="sol"><summary>الحل خطوة بخطوة</summary><div class="solution"><p>L = μ N² A / ℓ = (4π×10⁻⁷ × 250000 × 4×10⁻⁴) / 0.2 = 6.28×10⁻⁴ هنري تقريباً.</p></div></details></div>
+    </section>
+    <a class="back-button" href="ch3.html">← العودة إلى الباب الثالث</a>
+  </main>
+</div>
+<footer class="footer">جميع الحقوق محفوظة © 2026 · منصة التعلم</footer>
+<script src="theme.js"></script>
+<script>
+/* شريط تقدم القراءة */
+const progressBar=document.getElementById('readingProgress');
+function updateReadingProgress(){
+  const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+  const percent=scrollable>0?(window.scrollY/scrollable)*100:0;
+  progressBar.style.width=Math.min(100,Math.max(0,percent))+'%';
+}
+window.addEventListener('scroll',updateReadingProgress,{passive:true});
+window.addEventListener('resize',updateReadingProgress);
+updateReadingProgress();
+
+/* تمييز الجزء الظاهر في الفهرس */
+const navLinks=[...document.querySelectorAll('#lessonNav a')];
+const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+      }
+    });
+  },{rootMargin:'-20% 0px -65% 0px'});
+  sections.forEach(section=>observer.observe(section));
+}
+</script>
+<script type="module" src="visitor-tracker.js"></script>
+    <script src="progress.js"></script>
+    <script src="site-analytics.js" defer></script>
+</body>
+</html>
