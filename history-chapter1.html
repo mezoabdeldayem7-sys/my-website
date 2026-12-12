@@ -121,6 +121,32 @@ button{min-height:44px}
 
 .quiz-progress{color:var(--muted);font-weight:700;margin:14px 0}
 #gradeBtn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ===== History: chapter figure + drills ===== */
+.hist-fig{margin:0 0 18px;padding:0;border:1px solid var(--line,var(--border,rgba(255,255,255,.14)));border-radius:16px;overflow:hidden;background:var(--panel,#111824);box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.hist-fig img{display:block;width:100%;height:auto}
+.hist-fig figcaption{padding:12px 16px;font-size:14.5px;line-height:1.85;color:var(--muted,#aeb9c9);border-top:1px solid var(--line,var(--border,rgba(255,255,255,.14)))}
+.hist-fig .cap{display:block;color:var(--text,#f4f6fa)}
+.hist-fig .src{display:block;margin-top:6px;font-size:12.5px}
+.hist-fig .src a{color:var(--gold,#e9c46a);text-decoration:underline}
+#drills .drill{border:1px solid var(--line,var(--border,rgba(255,255,255,.14)));border-radius:13px;padding:14px 16px;margin:12px 0;background:var(--panel2,#151e2b)}
+#drills .drill>p{margin:0 0 6px;font-weight:bold;color:var(--text,#f4f6fa)}
+#drills .opts{list-style:none;padding:0;margin:8px 0 4px}
+#drills .opts li{padding:7px 2px;border-bottom:1px dashed var(--line,var(--border,rgba(255,255,255,.12)));color:var(--text,#f4f6fa)}
+#drills .opts li:last-child{border-bottom:0}
+#drills .opts .ol{color:var(--gold,#e9c46a);font-weight:bold;margin-left:7px}
+#drills details{margin-top:8px}
+#drills summary{cursor:pointer;list-style:none;display:inline-block;min-height:44px;padding:9px 16px;border-radius:10px;background:rgba(233,196,106,.12);border:1px solid var(--line,var(--border,rgba(233,196,106,.32)));color:var(--gold,#e9c46a);font-weight:bold;font-size:14px}
+#drills summary::-webkit-details-marker{display:none}
+#drills summary:hover{background:rgba(233,196,106,.2)}
+#drills .ans{margin-top:10px;padding:11px 14px;border-radius:10px;background:rgba(42,150,94,.10);border:1px solid rgba(42,190,120,.35);color:var(--text,#f4f6fa);font-size:15px;line-height:1.9}
+#drills .ans b{color:var(--gold,#e9c46a)}
+#drills .grp{color:var(--gold,#e9c46a);font-size:18px;margin:18px 0 6px}
+@media(max-width:520px){
+ .hist-fig figcaption{padding:10px 12px;font-size:13.5px}
+ #drills .drill{padding:12px 13px}
+ #drills .opts li{font-size:14.5px}
+}
 </style><link rel="stylesheet" href="print-watermark.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
@@ -153,7 +179,7 @@ button{min-height:44px}
       <a href="#landing">3. نزول الحملة والمقاومة</a>
       <a href="#departure">4. جلاء الحملة</a>
       <a href="#effects">5. آثار الوجود الفرنسي</a>
-      <a href="#quiz">6. اختبر نفسك</a>
+      <a href="#quiz">6. اختبر نفسك</a><a href="#drills">7. تدريبات</a>
     </nav>
   </details>
   <a class="start-quiz" href="#quiz">ابدأ الاختبار مباشرة ←</a>
@@ -162,11 +188,15 @@ button{min-height:44px}
 <div class="container layout">
 <aside class="sidebar">
 <div class="sidebar-box"><h3>محتويات الفصل</h3>
-<a href="#causes">أسباب الحملة الفرنسية</a><a href="#society">المجتمع المصري قبيل الحملة</a><a href="#landing">نزول الحملة والمقاومة</a><a href="#departure">جلاء الحملة عن مصر</a><a href="#effects">آثار الوجود الفرنسي</a><a href="#quiz">اختبر نفسك</a>
+<a href="#causes">أسباب الحملة الفرنسية</a><a href="#society">المجتمع المصري قبيل الحملة</a><a href="#landing">نزول الحملة والمقاومة</a><a href="#departure">جلاء الحملة عن مصر</a><a href="#effects">آثار الوجود الفرنسي</a><a href="#quiz">اختبر نفسك</a><a href="#drills">تدريبات</a>
 </div>
 <div class="sidebar-box"><h3>تواريخ مهمة</h3><span class="date">1798م</span><p style="color:var(--muted);margin:4px 0 10px">قدوم الحملة وأبي قير وثورة القاهرة الأولى</p><span class="date">1800م</span><p style="color:var(--muted);margin:4px 0 10px">ثورة القاهرة الثانية</p><span class="date">1801م</span><p style="color:var(--muted);margin:4px 0 0">جلاء الحملة الفرنسية</p></div>
 </aside>
 <div class="content">
+<figure class="hist-fig">
+<img src="assets/history/ch1.jpg" alt="لوحة تاريخية تصور معركة الأهرام بين القوات الفرنسية وقوات المماليك سنة 1798" width="1200" height="524" loading="lazy" decoding="async">
+<figcaption><span class="cap">لوحة «معركة الأهرام» (1806) للمصور الفرنسي ليون-فرانسوا لوجين، وتصور اشتباك الجيش الفرنسي بقيادة نابليون مع قوات المماليك في يوليو 1798م قرب الجيزة.</span><span class="src">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Battle_of_the_Pyramids_(by_Louis-Fran%C3%A7ois_Lejeune).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · ملكية عامة (Public domain)</span></figcaption>
+</figure>
 <section class="panel" id="causes"><h2>1. محاولات فرنسا الاستيلاء على مصر</h2>
 <p>عرض الكتاب محاولات فرنسية سابقة سبقت الحملة العسكرية؛ منها محاولة في عهد لويس الرابع عشر سنة 1673م، ثم تجددت الفكرة في عهد لويس الخامس عشر سنة 1747م. وبعد الثورة الفرنسية ارتبط التفكير في مصر بالتنافس مع إنجلترا وتأمين المصالح الفرنسية.</p>
 <h3>العوامل التي أدت إلى قدوم الحملة الفرنسية سنة 1798م</h3>
@@ -200,6 +230,38 @@ button{min-height:44px}
 <div class="quiz-actions"><button type="button" id="gradeBtn" disabled onclick="gradeQuiz()">تصحيح الاختبار</button> <button type="button" class="secondary-btn" id="retryBtn" onclick="resetQuiz()" hidden>إعادة الاختبار</button></div>
 <div id="result" aria-live="polite"></div>
 <div id="correctionDetails" aria-live="polite"></div>
+</section>
+<section class="panel" id="drills">
+<h2>تدريبات الفصل</h2>
+<p style="color:var(--muted,#aeb9c9)">ستة أسئلة اختيار من متعدد وأربعة أسئلة مقالية قصيرة، كلها من مضمون الفصل. أجب بنفسك أولًا، ثم اضغط «أظهر الإجابة» للتأكد من إجابتك.</p>
+<h3 class="grp">أ) اختيار من متعدد</h3>
+<div class="drill"><p>1. من قاد الحملة الفرنسية إلى مصر سنة 1798م؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> نلسون</li><li><span class="ol">ب)</span> نابليون بونابرت</li><li><span class="ol">ج)</span> كليبر</li><li><span class="ol">د)</span> فرديناند دي لسبس</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — قاد نابليون بونابرت الحملة الفرنسية إلى مصر سنة 1798م.</div></details></div>
+<div class="drill"><p>2. من قاد مقاومة أهالي الإسكندرية للقوات الفرنسية، وكيف انتهت مقاومته؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> عمر مكرم، وانتهت بإبعاده عن القاهرة</li><li><span class="ol">ب)</span> السيد محمد كريم، وانتهت باعتقاله وإعدامه رميًا بالرصاص في سبتمبر 1798م</li><li><span class="ol">ج)</span> أحمد عرابي، وانتهت بنفيه إلى سرنديب</li><li><span class="ol">د)</span> محمد علي، وانتهت بتعيينه واليًا على مصر</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — قاوم الأهالي القوات الفرنسية بقيادة السيد محمد كريم، وانتهت المقاومة باعتقاله وإعدامه رميًا بالرصاص في سبتمبر 1798م.</div></details></div>
+<div class="drill"><p>3. بم انتهت مواجهتا شبراخيت وإمبابة بين الفرنسيين والمماليك؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> بانتصار المماليك ودخولهم القاهرة</li><li><span class="ol">ب)</span> بتراجع المماليك ودخول الفرنسيين القاهرة</li><li><span class="ol">ج)</span> بتوقيع صلح بين الطرفين</li><li><span class="ol">د)</span> بجلاء الفرنسيين عن مصر</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — انتهت المواجهتان بتراجع المماليك ودخول الفرنسيين القاهرة.</div></details></div>
+<div class="drill"><p>4. أين تم تدمير الأسطول الفرنسي على يد الأسطول الإنجليزي بقيادة نلسون؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> في موقعة شبراخيت</li><li><span class="ol">ب)</span> في موقعة إمبابة</li><li><span class="ol">ج)</span> في موقعة أبي قير البحرية</li><li><span class="ol">د)</span> في ميناء الإسكندرية عند الجلاء</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ج</b> — في أغسطس 1798م دمّر الأسطول الإنجليزي بقيادة نلسون الأسطول الفرنسي في موقعة أبي قير البحرية.</div></details></div>
+<div class="drill"><p>5. في أي شهر وقعت ثورة القاهرة الأولى؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> أغسطس 1798م</li><li><span class="ol">ب)</span> أكتوبر 1798م</li><li><span class="ol">ج)</span> مارس 1800م</li><li><span class="ol">د)</span> يوليو 1801م</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — وقعت ثورة القاهرة الأولى في أكتوبر 1798م، وقاد الأزهر الشريف لواء المقاومة فيها.</div></details></div>
+<div class="drill"><p>6. ما المؤسسة العلمية التي أُنشئت في القاهرة في عهد الحملة الفرنسية؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> المجمع العلمي المصري</li><li><span class="ol">ب)</span> دار الكتب المصرية</li><li><span class="ol">ج)</span> الجامعة الأهلية</li><li><span class="ol">د)</span> الجمعية الجغرافية الملكية</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — صاحب الحملة عدد من العلماء والفنانين، وأُنشئ المجمع العلمي المصري في القاهرة.</div></details></div>
+<h3 class="grp">ب) أسئلة مقالية قصيرة</h3>
+<div class="drill"><p>7. اذكر ثلاثة من العوامل التي أدت إلى قدوم الحملة الفرنسية إلى مصر سنة 1798م.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> (١) التنافس الاستعماري بين إنجلترا وفرنسا والرغبة في توجيه ضربة لمصالح الإنجليز في الشرق. (٢) محاولة تسهيل مرور التجارة الفرنسية إلى الشرق بدلًا من طريق رأس الرجاء الصالح الذي يسيطر عليه الأسطول الإنجليزي. (٣) رغبة فرنسا في إنشاء مستعمرة فرنسية في الشرق.</div></details></div>
+<div class="drill"><p>8. ما النتائج المباشرة لموقعة أبي قير البحرية على الحملة الفرنسية؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> تدمير الأسطول الفرنسي في أغسطس 1798م، وبالتالي حُرمت الحملة من إمداداتها البحرية وارتبطها بالبر، وهو ما أضعف موقفها العسكري بعد ذلك.</div></details></div>
+<div class="drill"><p>9. اذكر مظهرًا واحدًا على الأقل لأثر الوجود الفرنسي في مجال الصحة العامة، ومظهرًا في مجال القضاء.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> الصحة العامة: إنشاء محاجر صحية في بعض المدن إلى جانب مستشفى عسكري. القضاء: إدخال تغييرات في تنظيم القضاء والرسوم وإجراءات التقاضي.</div></details></div>
+<div class="drill"><p>10. ما العملان العلميان المرتبطان بالحملة الفرنسية اللذان ساعدا على قراءة تاريخ مصر القديم؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> العثور على حجر رشيد الذي ساعد لاحقًا في قراءة الكتابة المصرية القديمة، وتأليف كتاب «وصف مصر». (ويُضاف إليهما محاولة شق قناة تربط البحرين الأحمر والمتوسط.)</div></details></div>
 </section>
 </div></div></main>
 <button type="button" class="to-top" id="toTop" aria-label="العودة إلى أعلى الصفحة" title="العودة للأعلى">↑</button>
