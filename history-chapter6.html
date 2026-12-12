@@ -20,6 +20,32 @@ p{margin:9px 0}ul,ol{padding-right:24px}li{margin:6px 0}.note{background:#182d43
 table{width:100%;border-collapse:collapse;margin:14px 0;overflow:hidden;border-radius:10px}th,td{padding:10px;border:1px solid var(--line);text-align:right;vertical-align:top}th{background:#1b3048;color:#f3d98e}td{background:#0d1b2c}
 .question{background:#0d1b2c;border:1px solid var(--line);padding:16px;border-radius:13px;margin:14px 0}.question h3{margin:0 0 10px;color:var(--text)}.option{display:block;padding:8px 10px;margin:6px 0;border:1px solid #29415d;border-radius:9px;cursor:pointer}.option:hover{background:#172b42}.option input{margin-left:8px;accent-color:var(--gold)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:0;border-radius:10px;padding:12px 20px;font-weight:bold;cursor:pointer;font-size:15px}.primary{background:var(--gold);color:#17202a}.secondary{background:#243b55;color:white}.result{display:none;padding:18px;border-radius:12px;margin-top:18px;background:#132b3e;border:1px solid var(--line)}.correct{color:#70d6a6}.incorrect{color:#ff9999}.explain{color:var(--muted);font-size:14px;margin:5px 0 12px}.small{color:var(--muted);font-size:14px}footer{text-align:center;color:var(--muted);padding:24px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static}.grid{grid-template-columns:1fr} .card{padding:18px}}
+
+/* ===== History: chapter figure + drills ===== */
+.hist-fig{margin:0 0 18px;padding:0;border:1px solid var(--line,var(--border,rgba(255,255,255,.14)));border-radius:16px;overflow:hidden;background:var(--panel,#111824);box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.hist-fig img{display:block;width:100%;height:auto}
+.hist-fig figcaption{padding:12px 16px;font-size:14.5px;line-height:1.85;color:var(--muted,#aeb9c9);border-top:1px solid var(--line,var(--border,rgba(255,255,255,.14)))}
+.hist-fig .cap{display:block;color:var(--text,#f4f6fa)}
+.hist-fig .src{display:block;margin-top:6px;font-size:12.5px}
+.hist-fig .src a{color:var(--gold,#e9c46a);text-decoration:underline}
+#drills .drill{border:1px solid var(--line,var(--border,rgba(255,255,255,.14)));border-radius:13px;padding:14px 16px;margin:12px 0;background:var(--panel2,#151e2b)}
+#drills .drill>p{margin:0 0 6px;font-weight:bold;color:var(--text,#f4f6fa)}
+#drills .opts{list-style:none;padding:0;margin:8px 0 4px}
+#drills .opts li{padding:7px 2px;border-bottom:1px dashed var(--line,var(--border,rgba(255,255,255,.12)));color:var(--text,#f4f6fa)}
+#drills .opts li:last-child{border-bottom:0}
+#drills .opts .ol{color:var(--gold,#e9c46a);font-weight:bold;margin-left:7px}
+#drills details{margin-top:8px}
+#drills summary{cursor:pointer;list-style:none;display:inline-block;min-height:44px;padding:9px 16px;border-radius:10px;background:rgba(233,196,106,.12);border:1px solid var(--line,var(--border,rgba(233,196,106,.32)));color:var(--gold,#e9c46a);font-weight:bold;font-size:14px}
+#drills summary::-webkit-details-marker{display:none}
+#drills summary:hover{background:rgba(233,196,106,.2)}
+#drills .ans{margin-top:10px;padding:11px 14px;border-radius:10px;background:rgba(42,150,94,.10);border:1px solid rgba(42,190,120,.35);color:var(--text,#f4f6fa);font-size:15px;line-height:1.9}
+#drills .ans b{color:var(--gold,#e9c46a)}
+#drills .grp{color:var(--gold,#e9c46a);font-size:18px;margin:18px 0 6px}
+@media(max-width:520px){
+ .hist-fig figcaption{padding:10px 12px;font-size:13.5px}
+ #drills .drill{padding:12px 13px}
+ #drills .opts li{font-size:14.5px}
+}
 </style>
 <style id="site-light-mode">
 /* الوضع الفاتح لصفحات التاريخ */
@@ -71,9 +97,13 @@ body.light-mode header h1{color:#8a6807}
 <a href="#syria">سوريا ولبنان من الانتداب للاستقلال</a>
 <a href="#iraq">العراق من الانتداب للاستقلال</a>
 <a href="#review">مراجعة مركزة</a>
-<a href="#quiz">اختبر نفسك</a>
+<a href="#quiz">اختبر نفسك</a><a href="#drills">تدريبات</a>
 </aside>
 <main>
+<figure class="hist-fig">
+<img src="assets/history/ch6.jpg" alt="خريطة اتفاقية سايكس بيكو الموقعة سنة 1916 ومناطق النفوذ A و B" width="900" height="873" loading="lazy" decoding="async">
+<figcaption><span class="cap">خريطة اتفاقية سايكس بيكو الموقعة في 8 مايو 1916م، وتظهر فيها مناطق النفوذ التي قُسمت بين بريطانيا وفرنسا في الولايات العربية التابعة للدولة العثمانية.</span><span class="src">المصدر: <a href="https://commons.wikimedia.org/wiki/File:MPK1-426_Sykes_Picot_Agreement_Map_signed_8_May_1916.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · ملكية عامة (Public domain)</span></figcaption>
+</figure>
 <section class="card" id="intro">
 <h2>أولًا: الحرب العالمية الأولى ومصير الدولة العثمانية</h2>
 <p>دخلت الدولة العثمانية الحرب العالمية الأولى إلى جانب ألمانيا والنمسا، على أمل استعادة ما فقدته من أراضٍ ونفوذ، ومواجهة ضغوط دول الوفاق، وهي بريطانيا وفرنسا وروسيا. وكان لهذا القرار أثر كبير في مستقبل الولايات العربية التي كانت خاضعة للحكم العثماني.</p>
@@ -189,6 +219,38 @@ body.light-mode header h1{color:#8a6807}
 </div>
 </form>
 <div class="result" id="result" aria-live="polite"></div>
+<section class="card" id="drills">
+<h2>تدريبات الفصل</h2>
+<p style="color:var(--muted,#aeb9c9)">ستة أسئلة اختيار من متعدد وأربعة أسئلة مقالية قصيرة من مضمون الفصل. أجب أولًا بنفسك، ثم اضغط «أظهر الإجابة» للمراجعة.</p>
+<h3 class="grp">أ) اختيار من متعدد</h3>
+<div class="drill"><p>1. في أي سنة دخلت الدولة العثمانية الحرب العالمية الأولى؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> 1912م</li><li><span class="ol">ب)</span> 1914م</li><li><span class="ol">ج)</span> 1916م</li><li><span class="ol">د)</span> 1918م</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — دخلت الدولة العثمانية الحرب العالمية الأولى سنة 1914م إلى جانب ألمانيا والنمسا، وهو ما فتح الطريق لتفكك سيطرتها على الولايات العربية بعد هزيمتها.</div></details></div>
+<div class="drill"><p>2. في أي شهر وسنة أعلن الشريف حسين الثورة العربية؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> يونيو 1916م</li><li><span class="ol">ب)</span> يوليو 1920م</li><li><span class="ol">ج)</span> مارس 1919م</li><li><span class="ol">د)</span> نوفمبر 1914م</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — أعلن الشريف حسين الثورة العربية في يونيو 1916م، وبدأت قواته عملياتها في الحجاز ضد الوجود العثماني.</div></details></div>
+<div class="drill"><p>3. من المندوب السامي البريطاني في مصر الذي تبادل المراسلات مع الشريف حسين في 1915–1916م؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> هنري مكماهون</li><li><span class="ol">ب)</span> مارك سايكس</li><li><span class="ol">ج)</span> فرانسوا جورج بيكو</li><li><span class="ol">د)</span> اللورد كرومر</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — تبادل الشريف حسين والمندوب السامي البريطاني في مصر هنري مكماهون المراسلات خلال عامي 1915 و1916م.</div></details></div>
+<div class="drill"><p>4. أي دولة وافقت على اتفاقية سايكس بيكو إلى جانب بريطانيا وفرنسا؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> إيطاليا</li><li><span class="ol">ب)</span> ألمانيا</li><li><span class="ol">ج)</span> روسيا القيصرية</li><li><span class="ol">د)</span> الولايات المتحدة</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ج</b> — توصلت بريطانيا وفرنسا، بموافقة روسيا القيصرية، إلى اتفاق سري لتقسيم مناطق النفوذ في الولايات العربية التابعة للدولة العثمانية.</div></details></div>
+<div class="drill"><p>5. ما النظام الذي وضعته عصبة الأمم لإدارة أقاليم بعد الحرب العالمية الأولى تحت إشراف دولة منتدبة؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> الانتداب</li><li><span class="ol">ب)</span> الحماية</li><li><span class="ol">ج)</span> الامتياز</li><li><span class="ol">د)</span> الحياد</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — الانتداب نظام وضعته عصبة الأمم لإدارة أقاليم بعد الحرب، تحت إشراف دولة منتدبة.</div></details></div>
+<div class="drill"><p>6. في أي سنة قامت الثورة العراقية التي أنهت النظام الملكي وأعلنت قيام الجمهورية؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> 1930م</li><li><span class="ol">ب)</span> 1932م</li><li><span class="ol">ج)</span> 1946م</li><li><span class="ol">د)</span> 14 يوليو 1958م</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: د</b> — في 14 يوليو 1958م قامت ثورة في العراق أنهت النظام الملكي وأعلنت قيام الجمهورية.</div></details></div>
+<h3 class="grp">ب) أسئلة مقالية قصيرة</h3>
+<div class="drill"><p>7. لماذا دخلت الدولة العثمانية الحرب العالمية الأولى؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> الرغبة في استرداد الأراضي التي فقدتها الدولة العثمانية، ومواجهة التوسع الروسي والضغوط الأوروبية، والاستفادة من التحالف مع ألمانيا والنمسا لتقوية موقفها العسكري والسياسي.</div></details></div>
+<div class="drill"><p>8. اذكر ثلاثة من أسباب الثورة العربية سنة 1916م.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> (١) رغبة العرب في التخلص من الحكم العثماني وتحقيق الاستقلال. (٢) تصاعد الشعور القومي العربي والمطالبة بإدارة شؤون البلاد العربية. (٣) سياسات جمعية الاتحاد والترقي واتجاهها إلى المركزية والتتريك. (ويُضاف: اتصالات الشريف حسين ببريطانيا والوعود والمراسلات بشأن مستقبل البلاد العربية.)</div></details></div>
+<div class="drill"><p>9. ما أهم ما ترتب على اتفاقية سايكس بيكو؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> حصلت فرنسا على مناطق في بلاد الشام شملت الساحل السوري وأجزاء من الداخل ومناطق في جنوب الأناضول، وحصلت بريطانيا على مناطق في العراق ومناطق في جنوب بلاد الشام مع ترتيبات خاصة بفلسطين، ووُضعت فلسطين في إطار نظام دولي خاص، وقُسمت المنطقة العربية إلى مناطق نفوذ بريطانية وفرنسية بدلًا من الوحدة العربية.</div></details></div>
+<div class="drill"><p>10. اذكر أبرز محطات الكفاح الوطني في سوريا ولبنان حتى الجلاء.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> معركة ميسلون في يوليو 1920م ودخول الفرنسيين دمشق، وإعلان دولة لبنان الكبير سنة 1920م، والثورة السورية الكبرى سنة 1925م بقيادة سلطان باشا الأطرش، ثم استقلال لبنان سنة 1943م، وأخيرًا جلاء القوات الفرنسية عن سوريا ولبنان سنة 1946م.</div></details></div>
+</section>
 </section>
 </main>
 </div>
