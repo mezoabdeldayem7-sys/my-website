@@ -10,6 +10,32 @@
 header{text-align:center;padding:38px 18px;background:linear-gradient(130deg,#12243a,#07111f);border-bottom:1px solid var(--line)}header .kicker{color:var(--gold);font-weight:bold}h1{font-size:clamp(24px,4vw,38px);color:#f6e4ad;margin:8px 0}header p{color:var(--muted);margin:0}
 .layout{max-width:1260px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}aside,.card{background:#101e30;border:1px solid var(--line);border-radius:18px}aside{padding:17px;height:max-content;position:sticky;top:12px}aside h3{color:var(--gold);margin:0 0 10px}aside a{display:block;text-decoration:none;color:var(--text);padding:7px 9px;border-radius:9px}aside a:hover{background:var(--panel2);color:var(--gold)}main{min-width:0}.card{padding:23px;margin-bottom:18px;box-shadow:0 12px 28px #0002}.card h2{font-size:22px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 14px}.card h3{font-size:18px;color:#ecd99e;margin:20px 0 7px}p{margin:8px 0}ul,ol{padding-right:24px}li{margin:5px 0}.note{background:#192e45;border-right:4px solid var(--gold);padding:12px 15px;border-radius:10px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:12px}.mini strong{color:var(--gold)}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{padding:9px;border:1px solid var(--line);text-align:right;vertical-align:top}th{background:#203650;color:#f3dda0}td{background:#0d1b2c}.timeline{border-right:2px solid var(--gold);padding-right:18px;margin:12px 10px}.event{position:relative;margin:13px 0}.event:before{content:"";position:absolute;right:-25px;top:12px;width:10px;height:10px;background:var(--gold);border-radius:50%}.date{color:var(--gold);font-weight:bold}.question{background:#0d1b2c;border:1px solid var(--line);border-radius:13px;padding:15px;margin:13px 0}.question h3{color:var(--text);margin:0 0 9px}.option{display:block;border:1px solid #29415d;padding:8px 10px;border-radius:9px;margin:6px 0;cursor:pointer}.option:hover{background:#172b42}.option input{accent-color:var(--gold);margin-left:8px}.feedback{margin-top:8px}.correct{color:#70d6a6}.incorrect{color:#ff9999}.explain{font-size:14px;color:var(--muted)}button{border:0;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:bold;cursor:pointer}.primary{background:var(--gold);color:#18202a}.secondary{background:#29415d;color:white}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.result{display:none;background:#172d43;border:1px solid var(--line);border-radius:12px;padding:17px;margin-top:18px}.small{color:var(--muted);font-size:14px}footer{text-align:center;color:var(--muted);padding:24px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static}.grid{grid-template-columns:1fr}.card{padding:17px}}
+
+/* ===== History: chapter figure + drills ===== */
+.hist-fig{margin:0 0 18px;padding:0;border:1px solid var(--line,var(--border,rgba(255,255,255,.14)));border-radius:16px;overflow:hidden;background:var(--panel,#111824);box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.hist-fig img{display:block;width:100%;height:auto}
+.hist-fig figcaption{padding:12px 16px;font-size:14.5px;line-height:1.85;color:var(--muted,#aeb9c9);border-top:1px solid var(--line,var(--border,rgba(255,255,255,.14)))}
+.hist-fig .cap{display:block;color:var(--text,#f4f6fa)}
+.hist-fig .src{display:block;margin-top:6px;font-size:12.5px}
+.hist-fig .src a{color:var(--gold,#e9c46a);text-decoration:underline}
+#drills .drill{border:1px solid var(--line,var(--border,rgba(255,255,255,.14)));border-radius:13px;padding:14px 16px;margin:12px 0;background:var(--panel2,#151e2b)}
+#drills .drill>p{margin:0 0 6px;font-weight:bold;color:var(--text,#f4f6fa)}
+#drills .opts{list-style:none;padding:0;margin:8px 0 4px}
+#drills .opts li{padding:7px 2px;border-bottom:1px dashed var(--line,var(--border,rgba(255,255,255,.12)));color:var(--text,#f4f6fa)}
+#drills .opts li:last-child{border-bottom:0}
+#drills .opts .ol{color:var(--gold,#e9c46a);font-weight:bold;margin-left:7px}
+#drills details{margin-top:8px}
+#drills summary{cursor:pointer;list-style:none;display:inline-block;min-height:44px;padding:9px 16px;border-radius:10px;background:rgba(233,196,106,.12);border:1px solid var(--line,var(--border,rgba(233,196,106,.32)));color:var(--gold,#e9c46a);font-weight:bold;font-size:14px}
+#drills summary::-webkit-details-marker{display:none}
+#drills summary:hover{background:rgba(233,196,106,.2)}
+#drills .ans{margin-top:10px;padding:11px 14px;border-radius:10px;background:rgba(42,150,94,.10);border:1px solid rgba(42,190,120,.35);color:var(--text,#f4f6fa);font-size:15px;line-height:1.9}
+#drills .ans b{color:var(--gold,#e9c46a)}
+#drills .grp{color:var(--gold,#e9c46a);font-size:18px;margin:18px 0 6px}
+@media(max-width:520px){
+ .hist-fig figcaption{padding:10px 12px;font-size:13.5px}
+ #drills .drill{padding:12px 13px}
+ #drills .opts li{font-size:14.5px}
+}
 </style><style id="site-light-mode">
 /* الوضع الفاتح لصفحات التاريخ */
 body.light-mode{--bg:#f4f5f7;--panel:#ffffff;--panel2:#eceef3;--text:#17191e;--muted:#5c6470;--line:#d5dce6;--gold:#a67c0d;--gold2:#8a6807;
@@ -49,8 +75,12 @@ body.light-mode header h1{color:#8a6807}
 <a href="history.html" style="display:inline-block;margin-top:10px;padding:7px 16px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px">← العودة إلى قسم التاريخ</a></header>
 <div class="layout">
 <aside><h3>فهرس الفصل</h3>
-<a href="#nationalism">تطور الحركة القومية العربية</a><a href="#league">مصر وإنشاء جامعة الدول العربية</a><a href="#egypt">دور مصر في استقلال الدول العربية</a><a href="#palestine">الصراع العربي الإسرائيلي</a><a href="#balfour">فلسطين والتصريحات البريطانية</a><a href="#wars">حروب 1948 و1956 و1967</a><a href="#attrition">حرب الاستنزاف</a><a href="#october">حرب أكتوبر 1973</a><a href="#peace">التحول نحو السلام</a><a href="#review">مراجعة مركزة</a><a href="#quiz">اختبر نفسك</a></aside>
+<a href="#nationalism">تطور الحركة القومية العربية</a><a href="#league">مصر وإنشاء جامعة الدول العربية</a><a href="#egypt">دور مصر في استقلال الدول العربية</a><a href="#palestine">الصراع العربي الإسرائيلي</a><a href="#balfour">فلسطين والتصريحات البريطانية</a><a href="#wars">حروب 1948 و1956 و1967</a><a href="#attrition">حرب الاستنزاف</a><a href="#october">حرب أكتوبر 1973</a><a href="#peace">التحول نحو السلام</a><a href="#review">مراجعة مركزة</a><a href="#quiz">اختبر نفسك</a><a href="#drills">تدريبات</a></aside>
 <main>
+<figure class="hist-fig">
+<img src="assets/history/ch7.jpg" alt="خريطة قرار تقسيم فلسطين 1947 باللغة العربية" width="627" height="1147" loading="lazy" decoding="async">
+<figcaption><span class="cap">خريطة قرار الجمعية العامة للأمم المتحدة رقم 181 (29 نوفمبر 1947م) بتقسيم فلسطين إلى دولتين عربية ويهودية مع وضع القدس في إطار نظام دولي خاص.</span><span class="src">المصدر: <a href="https://commons.wikimedia.org/wiki/File:UN_Partition_Plan_For_Palestine_1947_Arabic.png" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · ملكية عامة (Public domain)</span></figcaption>
+</figure>
 <section class="card" id="nationalism">
 <h2>أولًا: تطور الحركة القومية العربية</h2>
 <p>يقصد بالقومية العربية شعور أبناء الأمة العربية بوحدة الانتماء والتاريخ واللغة والثقافة والمصالح، والسعي إلى التعاون والتقارب بين أقطارها. وقد واجهت الحركة القومية العربية تحديات متعددة في العصر الحديث.</p>
@@ -264,6 +294,38 @@ body.light-mode header h1{color:#8a6807}
 <div id="questions"></div>
 <div class="actions"><button class="primary" type="button" id="gradeBtn">تصحيح الاختبار</button><button class="secondary" type="button" id="resetBtn">إعادة الاختبار</button></div>
 <div class="result" id="result" aria-live="polite"></div>
+<section class="card" id="drills">
+<h2>تدريبات الفصل</h2>
+<p style="color:var(--muted,#aeb9c9)">ستة أسئلة اختيار من متعدد وأربعة أسئلة مقالية قصيرة من مضمون الفصل. أجب بنفسك أولًا، ثم اضغط «أظهر الإجابة» للتأكد من إجابتك.</p>
+<h3 class="grp">أ) اختيار من متعدد</h3>
+<div class="drill"><p>1. من أصدر تصريح بلفور سنة 1917م، وما منصبه؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> آرثر جيمس بلفور، وزير الخارجية البريطاني</li><li><span class="ol">ب)</span> تيودور هرتزل، زعيم الحركة الصهيونية</li><li><span class="ol">ج)</span> اللورد كرومر، المندوب السامي البريطاني</li><li><span class="ol">د)</span> هنري مكماهون، المندوب السامي في مصر</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — أصدر وزير الخارجية البريطاني آرثر جيمس بلفور تصريحًا في نوفمبر 1917م أعلن فيه تأييد الحكومة البريطانية إقامة وطن قومي لليهود في فلسطين.</div></details></div>
+<div class="drill"><p>2. أي كتاب أبيض صدر سنة 1939م وتضمن قيودًا على الهجرة اليهودية ونصوصًا عن مستقبل فلسطين؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> الكتاب الأبيض الأول 1922م</li><li><span class="ol">ب)</span> الكتاب الأبيض الثاني 1930م</li><li><span class="ol">ج)</span> الكتاب الأبيض 1939م</li><li><span class="ol">د)</span> قرار التقسيم 181</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ج</b> — صدر الكتاب الأبيض سنة 1939م وتضمن قيودًا على الهجرة اليهودية ونصوصًا تتعلق بمستقبل فلسطين، لكنه لم ينهِ الصراع.</div></details></div>
+<div class="drill"><p>3. في أي سنة أُعلنت دولة إسرائيل بعد انتهاء الانتداب البريطاني؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> 1947م</li><li><span class="ol">ب)</span> 1948م</li><li><span class="ol">ج)</span> 1949م</li><li><span class="ol">د)</span> 1956م</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — أعلنت بريطانيا انتهاء الانتداب في مايو 1948م، وأُعلنت دولة إسرائيل في مايو 1948م، ثم اندلعت الحرب بين القوات العربية والقوات الإسرائيلية.</div></details></div>
+<div class="drill"><p>4. أين أصبح مقر جامعة الدول العربية بعد توقيع ميثاقها في 22 مارس 1945م؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> القاهرة</li><li><span class="ol">ب)</span> الإسكندرية</li><li><span class="ol">ج)</span> دمشق</li><li><span class="ol">د)</span> بغداد</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — وُقع الميثاق في 22 مارس 1945م، وأصبحت القاهرة مقرًا للجامعة، واختير عبد الرحمن عزام أول أمين عام لها.</div></details></div>
+<div class="drill"><p>5. في أي سنة أُعلن وقف إطلاق النار الذي أنهى مرحلة حرب الاستنزاف؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> 1967م</li><li><span class="ol">ب)</span> 1969م</li><li><span class="ol">ج)</span> 1970م</li><li><span class="ol">د)</span> 1973م</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ج</b> — انتهت مرحلة حرب الاستنزاف بإعلان وقف إطلاق النار سنة 1970م، بينما واصلت مصر إعداد قواتها.</div></details></div>
+<div class="drill"><p>6. أين وُقعت معاهدة السلام المصرية الإسرائيلية في 26 مارس 1979م؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> في واشنطن</li><li><span class="ol">ب)</span> في كامب ديفيد</li><li><span class="ol">ج)</span> في القاهرة</li><li><span class="ol">د)</span> في جنيف</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — وُقعت معاهدة السلام المصرية الإسرائيلية في واشنطن يوم 26 مارس 1979م، بعد اتفاقيتي كامب ديفيد سنة 1978م.</div></details></div>
+<h3 class="grp">ب) أسئلة مقالية قصيرة</h3>
+<div class="drill"><p>7. اذكر ثلاثة من العوامل التي أضعفت الوحدة العربية.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> (١) التجزئة الاستعمارية وتقسيم الوطن العربي إلى مناطق نفوذ وحدود جمركية وسياسية. (٢) إضعاف فكرة الوحدة وتشجيع النزعات الإقليمية والخلافات بين الأقطار. (٣) إثارة الانقسامات الاجتماعية والطائفية. (ويُضاف: تعدد النظم السياسية والاقتصادية، وإضعاف التعليم والثقافة العربية، والتدخل في الشؤون الداخلية، وخلق مصالح متعارضة.)</div></details></div>
+<div class="drill"><p>8. ما مضمون قرار الجمعية العامة للأمم المتحدة رقم 181 (قرار التقسيم)؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> صدر في 29 نوفمبر 1947م، ونص على تقسيم فلسطين إلى دولتين: عربية ويهودية، ووضع القدس في إطار نظام دولي خاص، وإنهاء الانتداب البريطاني على فلسطين.</div></details></div>
+<div class="drill"><p>9. اذكر أسباب فشل العدوان الثلاثي على مصر سنة 1956م.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> المقاومة المصرية الشعبية والعسكرية ورفض الشعب الاحتلال، والضغط الدولي وخاصة موقف الولايات المتحدة والاتحاد السوفيتي، وتهديد الاتحاد السوفيتي باتخاذ موقف حازم ضد المعتدين، والضغوط الاقتصادية والسياسية على بريطانيا وفرنسا، وتأييد الرأي العام العالمي لحق مصر في السيادة على قناة السويس.</div></details></div>
+<div class="drill"><p>10. ما أهداف حرب الاستنزاف؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> إعادة الثقة إلى القوات المسلحة والشعب بعد هزيمة 1967م، وإلحاق خسائر بالقوات الإسرائيلية وإجبارها على عدم الشعور بالأمان في مواقعها، ومنع إسرائيل من تثبيت احتلالها لسيناء وتحويله إلى أمر دائم، وإعداد القوات المسلحة لمعركة التحرير واستعادة الأراضي.</div></details></div>
+</section>
 </section>
 </main></div><footer>الفصل السابع – مصر وقضايا العالم العربي المعاصر</footer>
 <script>
