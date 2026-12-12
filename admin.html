@@ -340,17 +340,17 @@ body.light-mode .dash-dot{stroke:#fff}
         </div>
 
         <div class="stats-grid dash-stats">
-          <article class="stat-card"><span>مشاهدات النهاردة</span><strong id="dashViewsToday">—</strong><small>كل صفحة اتفتحت من نص الليل</small></article>
-          <article class="stat-card"><span>زوار النهاردة</span><strong id="dashVisitorsToday">—</strong><small>متصفحات مختلفة</small></article>
-          <article class="stat-card"><span>مشاهدات آخر ساعة</span><strong id="dashLastHour">—</strong><small>آخر ٦٠ دقيقة</small></article>
-          <article class="stat-card"><span>متوسط المشاهدات للزائر</span><strong id="dashAvg">—</strong><small>مشاهدات ÷ زوار النهاردة</small></article>
+          <article class="stat-card"><span>مشاهدات النهاردة</span><strong id="dashViewsToday">—</strong><small id="dashViewsTodayNote">من daily_visits، نفس رقم تاب الإحصائيات</small></article>
+          <article class="stat-card"><span>زوار النهاردة</span><strong id="dashVisitorsToday">—</strong><small id="dashVisitorsTodayNote">من daily_visits، نفس رقم تاب الإحصائيات</small></article>
+          <article class="stat-card"><span>مشاهدات آخر ساعة</span><strong id="dashLastHour">—</strong><small>من سجل الأحداث، مصدر تاني مش daily_visits</small></article>
+          <article class="stat-card"><span>متوسط المشاهدات للزائر</span><strong id="dashAvg">—</strong><small>مشاهدات ÷ زوار النهاردة (daily_visits)</small></article>
         </div>
 
         <section class="card">
           <div class="toolbar">
             <div>
               <h2 style="margin:0">حركة الموقع — آخر ٢٤ ساعة</h2>
-              <div class="smallmuted">كل نقطة = عدد مشاهدات الصفحات في الساعة دي (بتوقيت القاهرة).</div>
+              <div class="smallmuted">كل نقطة = عدد مشاهدات الصفحات في الساعة دي (بتوقيت القاهرة)، من سجل الأحداث مش من daily_visits.</div>
             </div>
             <div style="display:flex;align-items:center;gap:10px">
               <span class="dash-toolbar-note" id="dashChartNote">—</span>
@@ -1783,7 +1783,7 @@ updateLivePreview();
 
     var total = data.reduce(function (a, d) { return a + d.v; }, 0);
     var note = $("dashChartNote");
-    if (note) note.textContent = num(total) + " مشاهدة في ٢٤ ساعة";
+    if (note) note.textContent = num(total) + " مشاهدة في ٢٤ ساعة (سجل الأحداث)";
   }
 
   function drawTop(rows) {
@@ -1856,29 +1856,48 @@ updateLivePreview();
       sb.rpc("admin_today_stats").then(function (r) { return r; }, function (e) { return { error: e }; }),
       sb.rpc("admin_page_stats", { p_days: 7 }).then(function (r) { return r; }, function (e) { return { error: e }; }),
       sb.rpc("admin_ad_stats", { p_days: 7 }).then(function (r) { return r; }, function (e) { return { error: e }; }),
-      sb.from("ads").select("*").then(function (r) { return r; }, function (e) { return { error: e }; })
+      sb.from("ads").select("*").then(function (r) { return r; }, function (e) { return { error: e }; }),
+      sb.from("daily_visits").select("visit_date,page_views,unique_visitors")
+        .order("visit_date", { ascending: false }).limit(3700)
+        .then(function (r) { return r; }, function (e) { return { error: e }; })
     ]).then(function (res) {
       var live = res[0] || {}, hourly = res[1] || {}, today = res[2] || {},
-          pages = res[3] || {}, adsStats = res[4] || {}, ads = res[5] || {};
+          pages = res[3] || {}, adsStats = res[4] || {}, ads = res[5] || {}, daily = res[6] || {};
 
       var liveRow = !live.error && live.data && live.data[0] ? live.data[0] : null;
       var todayRow = !today.error && today.data && today.data[0] ? today.data[0] : { visitors: 0, views: 0 };
-      var visitors = Number(todayRow.visitors || 0);
-      var views = Number(todayRow.views || 0);
+
+      /* مصدر كروت النهاردة = daily_visits، نفس مصدر تاب «الإحصائيات والتقارير» بالظبط */
+      var dvOk = false, dvToday = { u: 0, v: 0 };
+      if (!daily.error && daily.data) {
+        var cairoDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+        daily.data.forEach(function (r) {
+          if (String(r.visit_date) === cairoDay) {
+            dvToday.u += Number(r.unique_visitors || 0);
+            dvToday.v += Number(r.page_views || 0);
+          }
+        });
+        dvOk = true;
+      }
+      var visitors = dvOk ? dvToday.u : Number(todayRow.visitors || 0);
+      var views = dvOk ? dvToday.v : Number(todayRow.views || 0);
+
+      var vNote = $("dashViewsTodayNote"), sNote = $("dashVisitorsTodayNote");
+      if (vNote) vNote.textContent = dvOk ? "من daily_visits، نفس رقم تاب الإحصائيات" : "daily_visits مش متاح، الرقم من سجل الأحداث";
+      if (sNote) sNote.textContent = dvOk ? "من daily_visits، نفس رقم تاب الإحصائيات" : "daily_visits مش متاح، الرقم من سجل الأحداث";
+
+      countTo($("dashViewsToday"), views);
+      countTo($("dashVisitorsToday"), visitors);
 
       if (liveRow) {
         showHint(false);
         countTo($("dashOnline"), liveRow.online);
         countTo($("dashLastHour"), liveRow.last_hour);
-        countTo($("dashViewsToday"), liveRow.views_today != null ? liveRow.views_today : views);
-        countTo($("dashVisitorsToday"), liveRow.visitors_today != null ? liveRow.visitors_today : visitors);
       } else {
         showHint(true);
         var on = $("dashOnline");
         if (on) { on.textContent = "—"; on.setAttribute("data-v", "0"); }
         countTo($("dashLastHour"), 0);
-        countTo($("dashViewsToday"), views);
-        countTo($("dashVisitorsToday"), visitors);
       }
 
       var avgEl = $("dashAvg");
