@@ -16,6 +16,32 @@ table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid v
 .question{padding:15px;border:1px solid var(--line);border-radius:12px;margin:12px 0;background:#0d1a2a}.question h3{font-size:16px;color:var(--text);margin:0 0 8px}.option{display:block;padding:7px 10px;margin:5px 0;border-radius:8px;cursor:pointer}.option:hover{background:#1b3048}.option input{margin-left:8px;accent-color:var(--gold)}
 button{border:0;border-radius:10px;padding:12px 20px;background:var(--gold);color:#17130a;font-weight:bold;font-size:16px;cursor:pointer;margin:5px}button:hover{background:var(--gold2)}#result{display:none;margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#13243a}.correct{border-right:4px solid var(--good);padding:8px}.incorrect{border-right:4px solid var(--bad);padding:8px}.small{font-size:13px;color:var(--muted)}footer{text-align:center;color:var(--muted);padding:22px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static}.grid{grid-template-columns:1fr}.card{padding:17px}table{font-size:13px;display:block;overflow-x:auto}}
+
+/* ===== History: chapter figure + drills ===== */
+.hist-fig{margin:0 0 18px;padding:0;border:1px solid var(--line,var(--border,rgba(255,255,255,.14)));border-radius:16px;overflow:hidden;background:var(--panel,#111824);box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.hist-fig img{display:block;width:100%;height:auto}
+.hist-fig figcaption{padding:12px 16px;font-size:14.5px;line-height:1.85;color:var(--muted,#aeb9c9);border-top:1px solid var(--line,var(--border,rgba(255,255,255,.14)))}
+.hist-fig .cap{display:block;color:var(--text,#f4f6fa)}
+.hist-fig .src{display:block;margin-top:6px;font-size:12.5px}
+.hist-fig .src a{color:var(--gold,#e9c46a);text-decoration:underline}
+#drills .drill{border:1px solid var(--line,var(--border,rgba(255,255,255,.14)));border-radius:13px;padding:14px 16px;margin:12px 0;background:var(--panel2,#151e2b)}
+#drills .drill>p{margin:0 0 6px;font-weight:bold;color:var(--text,#f4f6fa)}
+#drills .opts{list-style:none;padding:0;margin:8px 0 4px}
+#drills .opts li{padding:7px 2px;border-bottom:1px dashed var(--line,var(--border,rgba(255,255,255,.12)));color:var(--text,#f4f6fa)}
+#drills .opts li:last-child{border-bottom:0}
+#drills .opts .ol{color:var(--gold,#e9c46a);font-weight:bold;margin-left:7px}
+#drills details{margin-top:8px}
+#drills summary{cursor:pointer;list-style:none;display:inline-block;min-height:44px;padding:9px 16px;border-radius:10px;background:rgba(233,196,106,.12);border:1px solid var(--line,var(--border,rgba(233,196,106,.32)));color:var(--gold,#e9c46a);font-weight:bold;font-size:14px}
+#drills summary::-webkit-details-marker{display:none}
+#drills summary:hover{background:rgba(233,196,106,.2)}
+#drills .ans{margin-top:10px;padding:11px 14px;border-radius:10px;background:rgba(42,150,94,.10);border:1px solid rgba(42,190,120,.35);color:var(--text,#f4f6fa);font-size:15px;line-height:1.9}
+#drills .ans b{color:var(--gold,#e9c46a)}
+#drills .grp{color:var(--gold,#e9c46a);font-size:18px;margin:18px 0 6px}
+@media(max-width:520px){
+ .hist-fig figcaption{padding:10px 12px;font-size:13.5px}
+ #drills .drill{padding:12px 13px}
+ #drills .opts li{font-size:14.5px}
+}
 </style>
 <style id="site-light-mode">
 /* الوضع الفاتح لصفحات التاريخ */
@@ -53,8 +79,12 @@ body.light-mode button{color:#ffffff}
 <a href="history.html" style="display:inline-block;margin-top:10px;padding:7px 16px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px">← العودة إلى قسم التاريخ</a></header>
 <div class="layout">
 <aside><h3>محتويات الفصل</h3>
-<a href="#intro">تمهيد</a><a href="#1919">ثورة 1919</a><a href="#independence">تصريح 28 فبراير 1922</a><a href="#constitution">الحياة الدستورية والنيابية</a><a href="#parties">الأحزاب والصراع السياسي</a><a href="#1935">حركة 1935</a><a href="#treaty">معاهدة 1936</a><a href="#ww2">مصر والحرب العالمية الثانية</a><a href="#review">مراجعة مركزة</a><a href="#quiz">اختبر نفسك</a></aside>
+<a href="#intro">تمهيد</a><a href="#1919">ثورة 1919</a><a href="#independence">تصريح 28 فبراير 1922</a><a href="#constitution">الحياة الدستورية والنيابية</a><a href="#parties">الأحزاب والصراع السياسي</a><a href="#1935">حركة 1935</a><a href="#treaty">معاهدة 1936</a><a href="#ww2">مصر والحرب العالمية الثانية</a><a href="#review">مراجعة مركزة</a><a href="#quiz">اختبر نفسك</a><a href="#drills">تدريبات</a></aside>
 <main>
+<figure class="hist-fig">
+<img src="assets/history/ch4.jpg" alt="صورة تاريخية لمظاهرة شعبية في القاهرة خلال ثورة 1919" width="1005" height="1565" loading="lazy" decoding="async">
+<figcaption><span class="cap">مظاهرة في القاهرة خلال ثورة 1919م؛ ثورة شعبية واسعة شاركت فيها فئات متعددة للمطالبة بالاستقلال وإنهاء الحماية البريطانية.</span><span class="src">المصدر: <a href="https://commons.wikimedia.org/wiki/File:Cairo-manifestation_mars_1919_(cropped).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · ملكية عامة (Public domain)</span></figcaption>
+</figure>
 <section class="card" id="intro"><h2>أولًا: تمهيد – مصر بعد الحرب العالمية الأولى</h2>
 <p>دخلت مصر الحرب العالمية الأولى وهي تحت الحماية البريطانية التي أعلنتها بريطانيا سنة 1914م. وخلال الحرب ازدادت الأعباء الاقتصادية والاجتماعية على المصريين، واتسع رفضهم للسيطرة البريطانية. ومع انتهاء الحرب سنة 1918م، ظهرت فرصة جديدة للمطالبة بالاستقلال، خاصة بعد إعلان مبدأ حق الشعوب في تقرير مصيرها عقب الحرب.</p>
 <div class="grid">
@@ -174,7 +204,39 @@ body.light-mode button{color:#ffffff}
 </tbody></table>
 </section>
 
-<section class="card" id="quiz"><h2>اختبر نفسك – الفصل الرابع</h2><p class="small">أجب عن جميع الأسئلة أولًا. لن يظهر التصحيح أو الدرجة قبل الإجابة عن كل سؤال. بعد التصحيح ستظهر الإجابة الصحيحة وسببها.</p><div id="questions"></div><button type="button" id="gradeBtn">تصحيح الاختبار</button><button type="button" id="resetBtn">إعادة الاختبار</button><div id="result" aria-live="polite"></div></section>
+<section class="card" id="quiz"><h2>اختبر نفسك – الفصل الرابع</h2><p class="small">أجب عن جميع الأسئلة أولًا. لن يظهر التصحيح أو الدرجة قبل الإجابة عن كل سؤال. بعد التصحيح ستظهر الإجابة الصحيحة وسببها.</p><div id="questions"></div><button type="button" id="gradeBtn">تصحيح الاختبار</button><button type="button" id="resetBtn">إعادة الاختبار</button><div id="result" aria-live="polite"></div><section class="card" id="drills">
+<h2>تدريبات الفصل</h2>
+<p style="color:var(--muted,#aeb9c9)">ستة أسئلة اختيار من متعدد وأربعة أسئلة مقالية قصيرة من مضمون الفصل. أجب أولًا بنفسك، ثم اضغط «أظهر الإجابة» للمراجعة.</p>
+<h3 class="grp">أ) اختيار من متعدد</h3>
+<div class="drill"><p>1. إلى أي مؤتمر كان الوفد المصري يسعى لعرض قضية مصر فيه؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> مؤتمر الصلح بباريس</li><li><span class="ol">ب)</span> مؤتمر عصبة الأمم بجنيف</li><li><span class="ol">ج)</span> مؤتمر لندن</li><li><span class="ol">د)</span> مؤتمر برلين</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — تكون الوفد المصري برئاسة سعد زغلول ليمثل مصر في مؤتمر الصلح بباريس ويطالب بالاستقلال وإنهاء الحماية.</div></details></div>
+<div class="drill"><p>2. من عُرفت بلقب «أم المصريين» من رموز مشاركة المرأة في الحركة الوطنية؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> صفية زغلول</li><li><span class="ol">ب)</span> هدى شعراوي</li><li><span class="ol">ج)</span> ملك حفني ناصف</li><li><span class="ol">د)</span> عائشة تيمور</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — صفية زغلول من رموز مشاركة المرأة في الحركة الوطنية، وعُرفت بلقب أم المصريين.</div></details></div>
+<div class="drill"><p>3. من تولى زعامة الوفد بعد سعد زغلول؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> مصطفى النحاس</li><li><span class="ol">ب)</span> عدلي يكن</li><li><span class="ol">ج)</span> إسماعيل صدقي</li><li><span class="ol">د)</span> علي شعراوي</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — تولى مصطفى النحاس زعامة الوفد بعد سعد زغلول، وشكل الوزارة في مراحل متعددة.</div></details></div>
+<div class="drill"><p>4. في أي سنة انتهت الحرب العالمية الثانية؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> 1942م</li><li><span class="ol">ب)</span> 1945م</li><li><span class="ol">ج)</span> 1939م</li><li><span class="ol">د)</span> 1948م</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — اندلعت الحرب العالمية الثانية سنة 1939م وانتهت سنة 1945م، وبعدها تصاعدت المطالبة بجلاء القوات البريطانية.</div></details></div>
+<div class="drill"><p>5. أي وصف يفرق بين تصريح 28 فبراير 1922م ومعاهدة 1936م من حيث الطبيعة؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> التصريح إعلان بريطاني من جانب واحد، والمعاهدة اتفاق بين مصر وبريطانيا</li><li><span class="ol">ب)</span> التصريح اتفاق ثنائي، والمعاهدة إعلان من جانب واحد</li><li><span class="ol">ج)</span> كلاهما معاهدة موقعة بين الطرفين</li><li><span class="ol">د)</span> كلاهما قرار من عصبة الأمم</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — التصريح كان إعلانًا بريطانيًا من جانب واحد بإنهاء الحماية مع أربعة تحفظات، أما معاهدة 1936م فكانت اتفاقًا بين مصر وبريطانيا نظم العلاقات والوجود العسكري البريطاني.</div></details></div>
+<div class="drill"><p>6. في أي سنة أُعلنت الحماية البريطانية على مصر؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> 1914م</li><li><span class="ol">ب)</span> 1919م</li><li><span class="ol">ج)</span> 1922م</li><li><span class="ol">د)</span> 1936م</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — مع اندلاع الحرب العالمية الأولى أعلنت بريطانيا الأحكام العرفية في مصر، ثم أعلنت الحماية البريطانية عليها في ديسمبر 1914م.</div></details></div>
+<h3 class="grp">ب) أسئلة مقالية قصيرة</h3>
+<div class="drill"><p>7. اذكر ثلاثة من أسباب ثورة 1919م.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> (١) سياسيًا: استمرار الاحتلال البريطاني ورفض المصريين للحماية والقيود على الحريات. (٢) اقتصاديًا واجتماعيًا: ما خلفته الحرب من غلاء وضرائب وأعباء وتجنيد العمال خارج قراهم. (٣) وطنيًا: نمو الشعور الوطني والرغبة في تمثيل مصر بمؤتمر الصلح. (ويُضاف السبب المباشر: رفض المندوب السامي سفر سعد زغلول ورفاقه ثم اعتقالهم ونفيهم إلى مالطة في مارس 1919م.)</div></details></div>
+<div class="drill"><p>8. ما التحفظات الأربعة التي احتفظت بها بريطانيا في تصريح 28 فبراير 1922م؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> (١) تأمين مواصلات الإمبراطورية البريطانية في مصر. (٢) الدفاع عن مصر ضد أي اعتداء أو تدخل أجنبي. (٣) حماية المصالح الأجنبية والأقليات في مصر. (٤) السودان.</div></details></div>
+<div class="drill"><p>9. اذكر أهم نتائج معاهدة 1936م.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> انتهاء الاحتلال العسكري البريطاني للمدن المصرية الرئيسية خارج منطقة القناة وفق الترتيبات المتفق عليها، ودخول مصر عصبة الأمم سنة 1937م، وبقاء قوات بريطانية في منطقة قناة السويس، واستمرار الخلاف الوطني حول المعاهدة لعدم تحقق الجلاء الكامل.</div></details></div>
+<div class="drill"><p>10. كيف أثرت الحرب العالمية الثانية على مصر؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> زيادة الأعباء الاقتصادية وارتفاع الأسعار ونقص بعض السلع، وتأثر التجارة والنقل والإنتاج بظروف الحرب، وتزايد الأهمية العسكرية لمصر بسبب قناة السويس وموقعها، واستمرار الوجود العسكري البريطاني وما صاحبه من تدخل في الشؤون السياسية، ومن أبرز صوره أزمة فبراير 1942م.</div></details></div>
+</section>
+</section>
 </main></div><footer>الفصل الرابع – مصر بعد الحرب العالمية الأولى</footer>
 <script>
 const quiz=[
