@@ -223,4 +223,5 @@ renderQuiz();
 <script>
 function gradeQuiz(){const answers={q1:"a",q2:"b",q3:"a",q4:"c",q5:"a"};let score=0,answered=0;for(const [q,a] of Object.entries(answers)){const s=document.querySelector('input[name="'+q+'"]:checked');if(s){answered++;if(s.value===a)score++;}}document.getElementById("result").textContent=answered<5?`أجبت عن ${answered} من 5. نتيجتك الحالية ${score} من 5.`:`نتيجتك ${score} من 5 ${score===5?"ممتاز!":"راجع إجاباتك ثم حاول مرة أخرى."}`;}
 </script>
+<script type="module" src="visitor-tracker.js"></script>
 </body></html>
