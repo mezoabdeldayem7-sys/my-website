@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>معمل الفلك — المدارات والجاذبية | المعمل الافتراضي للفيزياء</title>
+<meta name="description" content="تجربة تفاعلية للمدارات: سرعة المدار وزمن الدورة وسرعة الإفلات وعجلة الجاذبية عند أي نصف قطر.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;overflow-x:hidden;max-width:100%}
+:root{--bg:#090d15;--panel:#111927;--panel2:#101825;--line:#34445a;--gold:#eac46e;--gold2:#c49b43;--text:#e8edf5;--muted:#a7b5c8;--ok:#55dba6;--warn:#f0a35e;--bad:#e2707a}
+body.light-mode{--bg:#f4f7fb;--panel:#ffffff;--panel2:#eef3f9;--line:#d3dce8;--text:#1b2736;--muted:#5c6d81;--gold:#a8791f;--gold2:#c49b43}
+.shell-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:var(--panel);border-bottom:1px solid var(--gold2);position:sticky;top:0;z-index:30;flex-wrap:wrap}
+.shell-brand{font-weight:700;color:var(--gold);font-size:15px}
+.shell-actions{display:flex;gap:7px;flex-wrap:wrap}
+.shell-actions a,.shell-actions button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px 11px;font:inherit;font-size:12.5px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.shell-actions a:hover,.shell-actions button:hover{border-color:var(--gold)}
+.wrap{max-width:1140px;margin:0 auto;padding:14px 13px 46px}
+h1{font-size:clamp(19px,4.6vw,29px);margin:8px 0 5px;color:var(--gold);line-height:1.35}
+.lead{color:var(--muted);margin:0 0 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:13px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
+.stage{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;touch-action:manipulation}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px}
+.ctl{margin-bottom:12px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--muted);margin-bottom:4px}
+.ctl label b{color:var(--gold);font-variant-numeric:tabular-nums;font-size:13.5px;direction:ltr;unicode-bidi:isolate}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--line);border-radius:5px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--gold);border:2px solid rgba(255,255,255,.35);box-shadow:0 2px 6px #0006}
+input[type=range]::-moz-range-track{height:6px;background:var(--line);border-radius:5px}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:none;border-radius:50%;background:var(--gold)}
+select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit;font-size:13.5px}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.read>div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12.5px;min-width:0}
+.read span{display:block;color:var(--muted);font-size:11px;margin-bottom:1px}
+.read b{font-size:14.5px;color:var(--text);font-variant-numeric:tabular-nums;display:block;overflow-wrap:anywhere}
+.read b.num{direction:ltr;text-align:right;unicode-bidi:isolate}
+.read .wide{grid-column:1/-1}
+.idea{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-right:3px solid var(--gold);border-radius:12px;padding:13px}
+.idea h2{margin:0 0 7px;font-size:15.5px;color:var(--gold)}
+.idea p{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+.eq{font-family:"Cambria Math",Georgia,"Times New Roman",serif;direction:ltr;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:var(--text);font-size:14px;overflow-x:auto;margin:0 0 7px;white-space:nowrap}
+.btnrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
+.btnrow button{flex:1 1 auto;min-width:100px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px;font:inherit;font-size:13.5px;cursor:pointer}
+.btnrow button.primary{background:#9b7429;border-color:var(--gold);color:#fff}
+.btnrow button:hover{border-color:var(--gold)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.tabs button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:7px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.tabs button.active{background:#176b50;border-color:var(--ok);color:#fff}
+body.light-mode .tabs button.active{color:#08301f}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px 10px 26px}
+</style>
+</head>
+<body>
+<div class="shell-top">
+  <div class="shell-brand">&#9889; معمل الفلك</div>
+  <div class="shell-actions">
+    <a href="lab.html" data-ar="&larr; كل فروع المعمل" data-en="&larr; All lab branches">&larr; كل فروع المعمل</a>
+    <a href="physics.html" data-ar="الفيزياء" data-en="Physics">الفيزياء</a>
+  </div>
+</div>
+<main class="wrap">
+
+<h1 data-ar="معمل الفلك" data-en="Astronomy Lab">معمل الفلك</h1>
+<p class="lead" data-ar="حط قمر صناعي على مدار حوالين الأرض أو القمر أو الشمس: غيّر نصف قطر المدار وشوف السرعة المطلوبة وزمن الدورة وسرعة الإفلات — وليه المدار الثابت بيقف عند ارتفاع معين." data-en="Put a satellite in orbit around the Earth, Moon or Sun: change the orbital radius and see the required speed, the period and the escape speed — and why a geostationary orbit sits at one altitude.">حط قمر صناعي على مدار حوالين الأرض أو القمر أو الشمس: غيّر نصف قطر المدار وشوف السرعة المطلوبة وزمن الدورة وسرعة الإفلات — وليه المدار الثابت بيقف عند ارتفاع معين.</p>
+
+<div class="grid">
+  <div class="stage"><canvas id="cv" aria-label="orbit simulation"></canvas></div>
+  <aside class="panel">
+    <div class="ctl"><label><span data-ar="الجسم المركزي" data-en="Central body">الجسم المركزي</span></label>
+      <select id="body">
+        <option value="earth" data-ar="الأرض" data-en="Earth">الأرض</option>
+        <option value="moon" data-ar="القمر" data-en="Moon">القمر</option>
+        <option value="sun" data-ar="الشمس" data-en="Sun">الشمس</option>
+      </select>
+    </div>
+    <div class="ctl"><label><span data-ar="نصف قطر المدار r" data-en="Orbital radius">نصف قطر المدار r</span> <b id="rV"></b></label><input id="r" type="range" min="6600" max="60000" step="100" value="8000"></div>
+    <div class="ctl"><label><span data-ar="سرعة العرض" data-en="Playback speed">سرعة العرض</span> <b id="spV"></b></label><input id="sp" type="range" min="1" max="5" step="1" value="2"></div>
+    <div class="read">
+      <div><span data-ar="سرعة المدار v" data-en="Orbital speed">سرعة المدار v</span><b id="rSv" class="num">—</b></div>
+      <div><span data-ar="زمن الدورة T" data-en="Orbital period">زمن الدورة T</span><b id="rT" class="num">—</b></div>
+      <div><span data-ar="سرعة الإفلات" data-en="Escape speed">سرعة الإفلات</span><b id="rE" class="num">—</b></div>
+      <div><span data-ar="عجلة الجاذبية g" data-en="Gravity g">عجلة الجاذبية g</span><b id="rG" class="num">—</b></div>
+      <div class="wide"><span data-ar="ملاحظة" data-en="Note">ملاحظة</span><b id="rNote">—</b></div>
+    </div>
+    <p class="hint" data-ar="جرّب مع الأرض: عند r ≈ ٤٢١٦٤ كم بيطلع زمن الدورة ٢٤ ساعة — ده مدار الأقمار الثابتة (geostationary)." data-en="Try Earth at r ≈ 42,164 km: the period comes out at 24 hours — the geostationary orbit.">جرّب مع الأرض: عند r ≈ ٤٢١٦٤ كم بيطلع زمن الدورة ٢٤ ساعة — ده مدار الأقمار الثابتة (geostationary).</p>
+  </aside>
+</div>
+
+<section class="idea">
+  <h2 data-ar="الفكرة الفيزيائية" data-en="The physics">الفكرة الفيزيائية</h2>
+  <p data-ar="الجاذبية هي القوة المركزية: GMm/r² = mv²/r، ومنها السرعة المطلوبة للمدار. كل ما المدار يبعد، السرعة تقل وزمن الدورة يزيد (قانون كبلر الثالث)." data-en="Gravity provides the centripetal force: GMm/r² = mv²/r, which gives the orbital speed. The farther the orbit, the slower the speed and the longer the period (Kepler's third law).">الجاذبية هي القوة المركزية: GMm/r² = mv²/r، ومنها السرعة المطلوبة للمدار. كل ما المدار يبعد، السرعة تقل وزمن الدورة يزيد (قانون كبلر الثالث).</p>
+  <div class="eq">v = &radic;(G&middot;M / r) &nbsp;&nbsp;|&nbsp;&nbsp; T = 2&pi;r / v</div>
+  <div class="eq">v<sub>esc</sub> = &radic;(2G&middot;M / r) &nbsp;&nbsp;|&nbsp;&nbsp; g = G&middot;M / r&sup2;</div>
+</section>
+
+</main>
+<footer data-ar="المعمل الافتراضي للفيزياء &middot; منصة مذاكرة" data-en="Virtual Physics Lab &middot; Study platform">المعمل الافتراضي للفيزياء &middot; منصة مذاكرة</footer>
+<script src="theme.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script>
+function fit(cv,aspect,minH){
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var w=cv.parentElement.clientWidth||360;
+  var h=Math.max(minH||240,Math.round(w*aspect));
+  cv.style.width=w+'px';cv.style.height=h+'px';
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+  var ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx:ctx,w:w,h:h};
+}
+function pal(){
+  var light=document.body.classList.contains('light-mode');
+  return light?{bg:'#ffffff',grid:'#e3ebf4',axis:'#8fa2b8',text:'#1b2736',muted:'#5c6d81',gold:'#a8791f',accent:'#2a7fb8',ok:'#1f9d6f',bad:'#c94a58',fill:'rgba(42,127,184,.14)'}
+              :{bg:'#101825',grid:'#1d2a3c',axis:'#5d7290',text:'#e8edf5',muted:'#a7b5c8',gold:'#eac46e',accent:'#59b0e6',ok:'#55dba6',bad:'#e2707a',fill:'rgba(89,176,230,.16)'};
+}
+function nf(x,d){ if(!isFinite(x))return '∞'; var a=Math.abs(x); if(a>=1e5||(a>0&&a<1e-3))return x.toExponential(2); return x.toFixed(d===undefined?2:d); }
+function bindRange(id,fn){var el=document.getElementById(id);var out=document.getElementById(id+'V');
+  function upd(){if(out)out.textContent=el.dataset.fmt?window[el.dataset.fmt](parseFloat(el.value)):el.value;fn(parseFloat(el.value));}
+  el.addEventListener('input',upd);upd();return el;}
+function drawArrow(ctx,x1,y1,x2,y2,color,w){
+  var a=Math.atan2(y2-y1,x2-x1),L=7+(w||2)*1.6;
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=w||2;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-L*Math.cos(a-0.4),y2-L*Math.sin(a-0.4));
+  ctx.lineTo(x2-L*Math.cos(a+0.4),y2-L*Math.sin(a+0.4));
+  ctx.closePath();ctx.fill();
+}
+
+(function(){
+  var cv=document.getElementById('cv'), dim=null;
+  var G=6.674e-11;
+  var BODIES={earth:{M:5.972e24,R:6371,min:6600,max:60000,step:100,def:8000,name:'الأرض'},
+              moon:{M:7.348e22,R:1737,min:1900,max:20000,step:50,def:3000,name:'القمر'},
+              sun:{M:1.989e30,R:696000,min:1.0e6,max:3.0e8,step:100000,def:1.5e7,name:'الشمس'}};
+  var st={body:'earth',r:8000,speed:2,theta:0};
+  function measure(){dim=fit(cv,0.72,270);draw();}
+  function calc(){
+    var b=BODIES[st.body], r=st.r*1000;
+    var v=Math.sqrt(G*b.M/r);
+    var T=2*Math.PI*r/v;
+    var ve=Math.sqrt(2*G*b.M/r);
+    var g=G*b.M/(r*r);
+    return {v:v,T:T,ve:ve,g:g,r:r,b:b};
+  }
+  function fmtT(T){
+    if(T<120) return nf(T,0)+' s';
+    if(T<7200) return nf(T/60,1)+' min';
+    if(T<172800) return nf(T/3600,2)+' h';
+    return nf(T/86400,1)+' day';
+  }
+  function readouts(){
+    var k=calc();
+    document.getElementById('rV').textContent=(st.r>=1e6? nf(st.r/1e6,2)+' ×10⁶ km' : nf(st.r,0)+' km');
+    document.getElementById('spV').textContent='×'+st.speed;
+    document.getElementById('rSv').textContent=nf(k.v/1000,2)+' km/s';
+    document.getElementById('rT').textContent=fmtT(k.T);
+    document.getElementById('rE').textContent=nf(k.ve/1000,2)+' km/s';
+    document.getElementById('rG').textContent=nf(k.g,2)+' m/s²';
+    var note='—';
+    if(st.body==='earth' && Math.abs(k.T-86164)<3600) note='مدار ثابت تقريبًا (٢٤ ساعة)';
+    else if(st.body==='earth' && k.T<5400) note='دورة سريعة — مدار منخفض';
+    else if(k.T>86400*30) note='دورة طويلة جدًا';
+    document.getElementById('rNote').textContent=note;
+  }
+  function draw(){
+    if(!dim)return;
+    var ctx=dim.ctx,W=dim.w,H=dim.h,P=pal(),k=calc();
+    ctx.clearRect(0,0,W,H); ctx.fillStyle=P.bg; ctx.fillRect(0,0,W,H); ctx.direction='ltr';
+    var cx=W/2, cy=H/2;
+    var B=BODIES[st.body];
+    var maxPx=Math.min(W,H)*0.40;
+    var scale=maxPx/B.max;
+    var frac=(st.r-B.min)/Math.max(1,(B.max-B.min));
+    var orbitPx=maxPx*(0.30+0.70*Math.min(1,Math.max(0,frac)));
+    // starfield
+    ctx.fillStyle=P.grid;
+    for(var i=0;i<28;i++){
+      var sx=(i*97)%W, sy=(i*53)%H;
+      ctx.fillRect(sx,sy,1.6,1.6);
+    }
+    // central body
+    var br=Math.min(26,Math.max(9, BODIES[st.body].R*scale));
+    var g=ctx.createRadialGradient(cx-br*0.3,cy-br*0.3,br*0.2,cx,cy,br);
+    g.addColorStop(0, st.body==='sun'?'#ffd97a':'#7fc7ff');
+    g.addColorStop(1, st.body==='sun'?'#c47a12':'#20537d');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,br,0,7); ctx.fill();
+    // orbit
+    ctx.strokeStyle=P.axis; ctx.lineWidth=1.4; ctx.setLineDash([5,5]);
+    ctx.beginPath(); ctx.arc(cx,cy,orbitPx,0,7); ctx.stroke(); ctx.setLineDash([]);
+    // satellite
+    var sx=cx+orbitPx*Math.cos(st.theta), sy=cy+orbitPx*Math.sin(st.theta);
+    ctx.fillStyle=P.gold; ctx.beginPath(); ctx.arc(sx,sy,5,0,7); ctx.fill();
+    // radius + velocity arrows
+    ctx.strokeStyle=P.muted; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(sx,sy); ctx.stroke();
+    var vx=-Math.sin(st.theta), vy=Math.cos(st.theta);
+    drawArrow(ctx,sx,sy,sx+vx*34,sy+vy*34,P.ok,2);
+    ctx.fillStyle=P.muted; ctx.font='11px Arial'; ctx.textAlign='left';
+    ctx.fillText('v = '+nf(k.v/1000,2)+' km/s',sx+8,sy-8);
+    ctx.fillStyle=P.text; ctx.textAlign='center'; ctx.font='12px Arial';
+    ctx.fillText(BODIES[st.body].name, cx, cy+br+16);
+    // scale note
+    ctx.fillStyle=P.muted; ctx.font='10.5px Arial'; ctx.textAlign='left';
+    ctx.fillText('r = '+(st.r>=1e6? nf(st.r/1e6,2)+'e6 km' : nf(st.r,0)+' km'), 8, H-8);
+  }
+  var rEl=document.getElementById('r');
+  function applyBody(){
+    var b=BODIES[st.body];
+    rEl.min=b.min; rEl.max=b.max; rEl.step=b.step; rEl.value=b.def; st.r=b.def;
+    readouts(); draw();
+  }
+  document.getElementById('body').addEventListener('change',function(ev){ st.body=ev.target.value; applyBody(); });
+  rEl.addEventListener('input',function(ev){ st.r=parseFloat(ev.target.value); readouts(); draw(); });
+  document.getElementById('sp').addEventListener('input',function(ev){ st.speed=parseFloat(ev.target.value); readouts(); });
+  var last=0;
+  function loop(ts){
+    if(!last)last=ts;
+    var dt=Math.min(0.06,(ts-last)/1000); last=ts;
+    var k=calc();
+    var omega=k.v/k.r;                  // rad/s real
+    st.theta += omega*dt*st.speed*40;   // scaled for visibility
+    draw();
+    requestAnimationFrame(loop);
+  }
+  window.addEventListener('resize',measure);
+  measure(); applyBody(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

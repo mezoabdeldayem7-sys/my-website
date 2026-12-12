@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>معمل الفيزياء النووية — الانحلال الإشعاعي | المعمل الافتراضي للفيزياء</title>
+<meta name="description" content="تجربة تفاعلية للانحلال الإشعاعي: عمر النصف وثابت الانحلال والنشاط ومنحنى N = N0(1/2)^(t/T).">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;overflow-x:hidden;max-width:100%}
+:root{--bg:#090d15;--panel:#111927;--panel2:#101825;--line:#34445a;--gold:#eac46e;--gold2:#c49b43;--text:#e8edf5;--muted:#a7b5c8;--ok:#55dba6;--warn:#f0a35e;--bad:#e2707a}
+body.light-mode{--bg:#f4f7fb;--panel:#ffffff;--panel2:#eef3f9;--line:#d3dce8;--text:#1b2736;--muted:#5c6d81;--gold:#a8791f;--gold2:#c49b43}
+.shell-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:var(--panel);border-bottom:1px solid var(--gold2);position:sticky;top:0;z-index:30;flex-wrap:wrap}
+.shell-brand{font-weight:700;color:var(--gold);font-size:15px}
+.shell-actions{display:flex;gap:7px;flex-wrap:wrap}
+.shell-actions a,.shell-actions button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px 11px;font:inherit;font-size:12.5px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.shell-actions a:hover,.shell-actions button:hover{border-color:var(--gold)}
+.wrap{max-width:1140px;margin:0 auto;padding:14px 13px 46px}
+h1{font-size:clamp(19px,4.6vw,29px);margin:8px 0 5px;color:var(--gold);line-height:1.35}
+.lead{color:var(--muted);margin:0 0 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:13px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
+.stage{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;touch-action:manipulation}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px}
+.ctl{margin-bottom:12px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--muted);margin-bottom:4px}
+.ctl label b{color:var(--gold);font-variant-numeric:tabular-nums;font-size:13.5px;direction:ltr;unicode-bidi:isolate}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--line);border-radius:5px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--gold);border:2px solid rgba(255,255,255,.35);box-shadow:0 2px 6px #0006}
+input[type=range]::-moz-range-track{height:6px;background:var(--line);border-radius:5px}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:none;border-radius:50%;background:var(--gold)}
+select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit;font-size:13.5px}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.read>div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12.5px;min-width:0}
+.read span{display:block;color:var(--muted);font-size:11px;margin-bottom:1px}
+.read b{font-size:14.5px;color:var(--text);font-variant-numeric:tabular-nums;display:block;overflow-wrap:anywhere}
+.read b.num{direction:ltr;text-align:right;unicode-bidi:isolate}
+.read .wide{grid-column:1/-1}
+.idea{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-right:3px solid var(--gold);border-radius:12px;padding:13px}
+.idea h2{margin:0 0 7px;font-size:15.5px;color:var(--gold)}
+.idea p{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+.eq{font-family:"Cambria Math",Georgia,"Times New Roman",serif;direction:ltr;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:var(--text);font-size:14px;overflow-x:auto;margin:0 0 7px;white-space:nowrap}
+.btnrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
+.btnrow button{flex:1 1 auto;min-width:100px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px;font:inherit;font-size:13.5px;cursor:pointer}
+.btnrow button.primary{background:#9b7429;border-color:var(--gold);color:#fff}
+.btnrow button:hover{border-color:var(--gold)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.tabs button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:7px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.tabs button.active{background:#176b50;border-color:var(--ok);color:#fff}
+body.light-mode .tabs button.active{color:#08301f}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px 10px 26px}
+</style>
+</head>
+<body>
+<div class="shell-top">
+  <div class="shell-brand">&#9889; معمل الفيزياء النووية</div>
+  <div class="shell-actions">
+    <a href="lab.html" data-ar="&larr; كل فروع المعمل" data-en="&larr; All lab branches">&larr; كل فروع المعمل</a>
+    <a href="physics.html" data-ar="الفيزياء" data-en="Physics">الفيزياء</a>
+  </div>
+</div>
+<main class="wrap">
+
+<h1 data-ar="معمل الفيزياء النووية" data-en="Nuclear Physics Lab">معمل الفيزياء النووية</h1>
+<p class="lead" data-ar="اضبط عمر النصف وشوف ١٠٠ نواة بتتحلل واحدة واحدة بشكل عشوائي، وقارن العدّاد الفعلي بالمنحنى النظري — ده الانحلال الإشعاعي بعينه." data-en="Set the half-life and watch 100 nuclei decay one by one at random, and compare the actual count with the theoretical curve — radioactive decay itself.">اضبط عمر النصف وشوف ١٠٠ نواة بتتحلل واحدة واحدة بشكل عشوائي، وقارن العدّاد الفعلي بالمنحنى النظري — ده الانحلال الإشعاعي بعينه.</p>
+
+<div class="grid">
+  <div class="stage"><canvas id="cv" aria-label="radioactive decay simulation"></canvas></div>
+  <aside class="panel">
+    <div class="ctl"><label><span data-ar="عمر النصف T½" data-en="Half-life">عمر النصف T½</span> <b id="TV"></b></label><input id="T" type="range" min="1" max="20" step="1" value="6"></div>
+    <div class="ctl"><label><span data-ar="سرعة العرض" data-en="Playback speed">سرعة العرض</span> <b id="spV"></b></label><input id="sp" type="range" min="1" max="4" step="1" value="1"></div>
+    <div class="read">
+      <div><span data-ar="الزمن المنقضي" data-en="Elapsed time">الزمن المنقضي</span><b id="rT" class="num">—</b></div>
+      <div><span data-ar="النوى المتبقية" data-en="Nuclei left">النوى المتبقية</span><b id="rN" class="num">—</b></div>
+      <div><span data-ar="النسبة المتبقية" data-en="Fraction left">النسبة المتبقية</span><b id="rP" class="num">—</b></div>
+      <div><span data-ar="ثابت الانحلال &lambda;" data-en="Decay constant">ثابت الانحلال</span><b id="rLam" class="num">—</b></div>
+      <div class="wide"><span data-ar="النشاط A = &lambda;N" data-en="Activity">النشاط</span><b id="rA" class="num">—</b></div>
+    </div>
+    <div class="btnrow">
+      <button type="button" class="primary" id="btnRun" data-ar="تشغيل / إيقاف" data-en="Run / Pause">تشغيل / إيقاف</button>
+      <button type="button" id="btnReset" data-ar="من البداية" data-en="Reset">من البداية</button>
+    </div>
+    <p class="hint" data-ar="بعد كل عمر نصف بيتبقى نص اللي فاضل — عشوائي لكل نواة، لكن المجموع بيمشي على القانون." data-en="After each half-life half of what remains is left — random per nucleus, but the total follows the law.">بعد كل عمر نصف بيتبقى نص اللي فاضل — عشوائي لكل نواة، لكن المجموع بيمشي على القانون.</p>
+  </aside>
+</div>
+
+<section class="idea">
+  <h2 data-ar="الفكرة الفيزيائية" data-en="The physics">الفكرة الفيزيائية</h2>
+  <p data-ar="الانحلال الإشعاعي عملية إحصائية: مفيش طريقة تتوقع نواة بعينها، لكن نسبة كبيرة بتتحلل بمعدل ثابت. عمر النصف هو الزمن اللي بتتبقى بعده نص النوى." data-en="Radioactive decay is statistical: no single nucleus can be predicted, but a large sample decays at a fixed rate. The half-life is the time for half the nuclei to decay.">الانحلال الإشعاعي عملية إحصائية: مفيش طريقة تتوقع نواة بعينها، لكن نسبة كبيرة بتتحلل بمعدل ثابت. عمر النصف هو الزمن اللي بتتبقى بعده نص النوى.</p>
+  <div class="eq">N = N<sub>0</sub> &middot; (1/2)<sup>t/T½</sup> &nbsp;&nbsp;|&nbsp;&nbsp; &lambda; = ln2 / T½</div>
+  <div class="eq">A = &lambda;&middot;N</div>
+</section>
+
+</main>
+<footer data-ar="المعمل الافتراضي للفيزياء &middot; منصة مذاكرة" data-en="Virtual Physics Lab &middot; Study platform">المعمل الافتراضي للفيزياء &middot; منصة مذاكرة</footer>
+<script src="theme.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script>
+function fit(cv,aspect,minH){
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var w=cv.parentElement.clientWidth||360;
+  var h=Math.max(minH||240,Math.round(w*aspect));
+  cv.style.width=w+'px';cv.style.height=h+'px';
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+  var ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx:ctx,w:w,h:h};
+}
+function pal(){
+  var light=document.body.classList.contains('light-mode');
+  return light?{bg:'#ffffff',grid:'#e3ebf4',axis:'#8fa2b8',text:'#1b2736',muted:'#5c6d81',gold:'#a8791f',accent:'#2a7fb8',ok:'#1f9d6f',bad:'#c94a58',fill:'rgba(42,127,184,.14)'}
+              :{bg:'#101825',grid:'#1d2a3c',axis:'#5d7290',text:'#e8edf5',muted:'#a7b5c8',gold:'#eac46e',accent:'#59b0e6',ok:'#55dba6',bad:'#e2707a',fill:'rgba(89,176,230,.16)'};
+}
+function nf(x,d){ if(!isFinite(x))return '∞'; var a=Math.abs(x); if(a>=1e5||(a>0&&a<1e-3))return x.toExponential(2); return x.toFixed(d===undefined?2:d); }
+function bindRange(id,fn){var el=document.getElementById(id);var out=document.getElementById(id+'V');
+  function upd(){if(out)out.textContent=el.dataset.fmt?window[el.dataset.fmt](parseFloat(el.value)):el.value;fn(parseFloat(el.value));}
+  el.addEventListener('input',upd);upd();return el;}
+function drawArrow(ctx,x1,y1,x2,y2,color,w){
+  var a=Math.atan2(y2-y1,x2-x1),L=7+(w||2)*1.6;
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=w||2;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-L*Math.cos(a-0.4),y2-L*Math.sin(a-0.4));
+  ctx.lineTo(x2-L*Math.cos(a+0.4),y2-L*Math.sin(a+0.4));
+  ctx.closePath();ctx.fill();
+}
+
+(function(){
+  var cv=document.getElementById('cv'), dim=null;
+  var N0=100;
+  var st={T:6,speed:1,running:true,t:0};
+  var alive=[];
+  function reset(){ alive=[]; for(var i=0;i<N0;i++) alive.push(true); st.t=0; }
+  reset();
+  function measure(){dim=fit(cv,0.62,265);draw();}
+  function readouts(){
+    var n=alive.filter(Boolean).length;
+    var lam=Math.LN2/st.T;
+    document.getElementById('TV').textContent=st.T+' s';
+    document.getElementById('spV').textContent='×'+st.speed;
+    document.getElementById('rT').textContent=nf(st.t,1)+' s';
+    document.getElementById('rN').textContent=n+' / '+N0;
+    document.getElementById('rP').textContent=nf(100*n/N0,0)+' %';
+    document.getElementById('rLam').textContent=nf(lam,3)+' s⁻¹';
+    document.getElementById('rA').textContent=nf(lam*n,2)+' Bq';
+  }
+  function draw(){
+    if(!dim)return;
+    var ctx=dim.ctx,W=dim.w,H=dim.h,P=pal();
+    ctx.clearRect(0,0,W,H); ctx.fillStyle=P.bg; ctx.fillRect(0,0,W,H); ctx.direction='ltr';
+    // grid of nuclei (left)
+    var gw=W*0.52, cols=10, cell=Math.min(gw/cols, 22), gx0=8, gy0=10;
+    for(var i=0;i<N0;i++){
+      var r=Math.floor(i/cols), cc=i%cols;
+      var x=gx0+cc*cell, y=gy0+r*cell;
+      ctx.fillStyle=alive[i]?P.gold:P.grid;
+      ctx.beginPath(); ctx.arc(x+cell*0.42,y+cell*0.42,cell*0.30,0,7); ctx.fill();
+    }
+    // chart (right)
+    var cx0=W*0.60, cx1=W-12, cy0=H*0.16, cy1=H*0.80;
+    ctx.strokeStyle=P.grid; ctx.lineWidth=1;
+    ctx.strokeRect(cx0,cy0,cx1-cx0,cy1-cy0);
+    var tmax=st.T*4;
+    ctx.strokeStyle=P.accent; ctx.lineWidth=2; ctx.beginPath();
+    for(var s=0;s<=60;s++){
+      var tt=tmax*s/60, frac=Math.pow(0.5,tt/st.T);
+      var X=cx0+(cx1-cx0)*s/60, Y=cy1-(cy1-cy0)*frac;
+      if(s===0)ctx.moveTo(X,Y);else ctx.lineTo(X,Y);
+    }
+    ctx.stroke();
+    // live point
+    var n=alive.filter(Boolean).length, frac=n/N0;
+    var px=cx0+(cx1-cx0)*Math.min(1,st.t/tmax), py=cy1-(cy1-cy0)*frac;
+    ctx.fillStyle=P.ok; ctx.beginPath(); ctx.arc(px,py,4,0,7); ctx.fill();
+    ctx.fillStyle=P.muted; ctx.font='10.5px Arial'; ctx.textAlign='left';
+    ctx.fillText('N/N₀',cx0+2,cy0-4);
+    ctx.fillText('t →',cx1-20,cy1+13);
+    ctx.fillStyle=P.text; ctx.font='12px Arial'; ctx.textAlign='right';
+    ctx.fillText('N = '+n, cx1, cy0-4);
+  }
+  document.getElementById('T').addEventListener('input',function(ev){st.T=parseFloat(ev.target.value);readouts();draw();});
+  document.getElementById('sp').addEventListener('input',function(ev){st.speed=parseFloat(ev.target.value);readouts();});
+  document.getElementById('btnRun').addEventListener('click',function(){st.running=!st.running;});
+  document.getElementById('btnReset').addEventListener('click',function(){reset();readouts();draw();});
+  var last=0;
+  function loop(ts){
+    if(!last)last=ts;
+    var dt=Math.min(0.06,(ts-last)/1000); last=ts;
+    if(st.running){
+      var sdt=dt*st.speed;
+      st.t+=sdt;
+      var pDecay=1-Math.pow(0.5,sdt/st.T);
+      for(var i=0;i<N0;i++){ if(alive[i] && Math.random()<pDecay) alive[i]=false; }
+      readouts(); draw();
+    }
+    requestAnimationFrame(loop);
+  }
+  window.addEventListener('resize',measure);
+  measure(); readouts(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
