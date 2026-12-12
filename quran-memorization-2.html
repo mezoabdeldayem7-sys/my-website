@@ -202,6 +202,19 @@ font-family:'Amiri Quran','Scheherazade New',Tahoma,Arial,sans-serif;font-size:1
   function words(t) { return clean(t).split(' ').filter(Boolean); }
   function firstW(t, k) { return words(t).slice(0, k).join(' '); }
   function lastW(t, k) { return words(t).slice(-k).join(' '); }
+  function prefixK(a, minK) {
+    var w = words(a.t), k = Math.max(2, minK);
+    while (k < w.length - 1) {
+      var p = w.slice(0, k).join(' '), dup = false;
+      for (var i = 0; i < ayat.length; i++) {
+        if (ayat[i].n === a.n) continue;
+        if (words(ayat[i].t).slice(0, k).join(' ') === p) { dup = true; break; }
+      }
+      if (!dup) break;
+      k++;
+    }
+    return k;
+  }
   function rnd(n) { return Math.floor(Math.random() * n); }
   function shuffle(a) {
     for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1); var x = a[i]; a[i] = a[j]; a[j] = x; }
@@ -238,14 +251,15 @@ font-family:'Amiri Quran','Scheherazade New',Tahoma,Arial,sans-serif;font-size:1
         }
         QS.push({
           type: 'order',
-          ask: 'الآية اللي بعد «<span class="qv">' + firstW(a.t, 5) + ' …</span>» هي:',
+          ask: 'الآية اللي بعد «<span class="qv">' + firstW(a.t, prefixK(a, 4)) + ' …</span>» هي:',
           correct: opts[0],
           options: shuffle(opts.slice()),
           note: 'الآية ' + toAr(correct.n) + ' تبدأ بـ «' + firstW(correct.t, 5) + ' …»'
         });
       } else {
         var w = words(a.t);
-        var k1 = Math.max(2, Math.floor(w.length * 0.45));
+        var k1 = prefixK(a, Math.max(2, Math.floor(w.length * 0.45)));
+        k1 = Math.min(k1, Math.max(2, w.length - 2));
         var k2 = Math.max(2, Math.min(5, w.length - k1));
         if (k2 < 2) k2 = 2;
         var answer = lastW(a.t, k2);
