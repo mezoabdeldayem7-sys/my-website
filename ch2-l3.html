@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="شرح كامل للقوة المؤثرة على سلك يمر به تيار في مجال مغناطيسي: F = BIℓ sinθ، قاعدة فلمنج لليد اليسرى، وحدة التسلا، والقوة المتبادلة بين سلكين متوازيين.">
+<title>الباب الثاني · الدرس الثالث | القوة المغناطيسية على سلك يمر به تيار ⚡</title>
+<style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--gold);font-size:18px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link,.theme-fallback{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
+.progress-wrap{height:3px;background:#222b38}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
+.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
+.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"⚡";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
+.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:720px;color:var(--muted);margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
+.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+.nav-list{display:grid;gap:5px}
+.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
+.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
+.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px}
+.content{min-width:0}
+.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:17px;box-shadow:0 8px 25px #0002}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
+h2.section-title{font-size:22px;margin:0;color:var(--gold2)}
+.lesson-section p{color:#d5dce7;margin:10px 0}
+.points{list-style:none;padding:0;margin:12px 0}
+.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.points li:before{content:"✓";position:absolute;right:13px;color:var(--gold);font-weight:bold}
+.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:#3b3014;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
+.callout strong{color:var(--gold2)}
+.formula{margin:16px 0;padding:19px;text-align:center;border-radius:14px;background:#090e17;border:1px solid #80682d}
+.formula .eq{font-size:clamp(23px,4vw,31px);font-weight:800;color:var(--gold2);direction:ltr;unicode-bidi:isolate}
+.formula small{display:block;color:var(--muted);margin-top:6px}
+.example{margin-top:15px;padding:17px;border-radius:13px;background:var(--panel2);border-right:4px solid var(--gold)}
+.example h3{margin:0 0 8px;color:var(--gold2);font-size:17px}
+.solution{padding:10px 13px;margin-top:10px;background:#ffffff08;border-radius:9px;color:#dce4ef}
+.answer{color:var(--gold2);font-weight:bold}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:450px}
+th,td{padding:12px;border:1px solid var(--line);text-align:center}
+th{background:#e8bd4c18;color:var(--gold2)}
+td{color:#d9e0eb}
+.quiz-intro{color:var(--muted);font-size:14px}
+.question{padding:17px;margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:13px}
+.question h3{font-size:16px;margin:0 0 12px}
+.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;margin:7px 0;border:1px solid #293548;border-radius:9px;cursor:pointer;color:#dbe2ec}
+.option:hover{border-color:#9c7c32;background:#e8bd4c0b}
+.option input{margin-top:7px;accent-color:var(--gold)}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:11px 19px;font-weight:bold;cursor:pointer}
+.primary-btn{background:var(--gold);color:#16120a}
+.secondary-btn{background:#273244;color:#eef2f7}
+#quiz-result{display:none;margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--line);background:#ffffff08}
+#quiz-result strong{color:var(--gold2)}
+.quiz-feedback{font-size:13px;color:var(--muted);margin-top:10px}
+.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode td,body.light-mode .option{color:#344052}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .formula{background:#f8f8f5}
+body.light-mode .example{background:#f7f8fa}
+body.light-mode .callout{color:#574719}
+body.light-mode .option{border-color:#d9dee7}
+body.light-mode .secondary-btn{background:#e2e7ef;color:#17202d}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:600px){.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link,.theme-fallback{padding:7px 9px;font-size:11px}.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-heading{align-items:flex-start}.section-title{font-size:19px!important}.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}.hero-card:after{font-size:75px}.formula{padding:14px}}
+</style>
+<style>
+.m{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.solution p{unicode-bidi:plaintext;text-align:right}
+td{unicode-bidi:plaintext}
+.points li{unicode-bidi:plaintext}
+.formula small{unicode-bidi:plaintext}
+.td{unicode-bidi:normal;direction:rtl}
+.solution p{unicode-bidi:normal;direction:rtl;text-align:right}
+.example p{direction:rtl}
+
+.fig{margin:16px 0;padding:14px;border-radius:14px;background:#090e17;border:1px solid var(--line);text-align:center}
+.fig svg{width:100%;max-width:420px;height:auto}
+.fig img{width:100%;max-width:520px;height:auto;display:block;margin:auto;border-radius:10px;background:#fff}
+.fig figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+body.light-mode .fig{background:#f8f8f5}
+@media(max-width:600px){table{min-width:0}th,td{padding:8px 6px;font-size:13px}.table-wrap{overflow-x:visible}}
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.lesson-tile-wrap{display:flex;flex-direction:column;gap:7px}
+.lesson-tile-wrap a.tile-sum{display:block;padding:9px 12px;border:1px dashed var(--line);border-radius:11px;text-align:center;text-decoration:none;color:var(--muted);font-size:13px;background:var(--panel2)}
+.lesson-tile-wrap a.tile-sum:hover{color:var(--gold2);border-color:#80682d}
+.chapter-grid a.lesson-tile{display:block;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none}
+.chapter-grid a.lesson-tile:hover{border-color:#80682d}
+.lesson-tile b{display:block;color:var(--gold2);font-size:13px;margin-bottom:6px}
+.lesson-tile strong{display:block;font-size:16px;margin-bottom:6px}
+.lesson-tile span{color:var(--muted);font-size:13px}
+.mindmap-wrap{background:#090e17;border:1px solid var(--line);border-radius:16px;padding:14px}
+.mmap-center{margin:0 auto 18px;max-width:520px;text-align:center;padding:20px 16px;border-radius:18px;background:linear-gradient(135deg,#3a2f12,#1a1409);border:1px solid #80682d}
+.mmap-center b{display:block;color:var(--gold2);font-size:19px;margin-bottom:4px}
+.mmap-center span{display:block;color:#e6d9b4;font-size:14px}
+.mmap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mmap-branch{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px}
+.mmap-branch h4{margin:0 0 8px;color:var(--gold2);font-size:15px}
+.mmap-branch ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:13px;line-height:1.85}
+.mmap-branch li{unicode-bidi:plaintext}
+details.sol{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel2)}
+details.sol summary{cursor:pointer;color:var(--gold2);font-weight:700}
+details.sol[open] summary{margin-bottom:8px}
+</style>
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الباب الثاني · الدرس الثالث | القوة المغناطيسية على سلك يمر به تيار ⚡">
+<meta property="og:description" content="شرح كامل للقوة المؤثرة على سلك يمر به تيار في مجال مغناطيسي: F = BIℓ sinθ، قاعدة فلمنج لليد اليسرى، وحدة التسلا، والقوة المتبادلة بين سلكين متوازيين.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/ch2-l3.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="موقعي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الباب الثاني · الدرس الثالث | القوة المغناطيسية على سلك يمر به تيار ⚡">
+<meta name="twitter:description" content="شرح كامل للقوة المؤثرة على سلك يمر به تيار في مجال مغناطيسي: F = BIℓ sinθ، قاعدة فلمنج لليد اليسرى، وحدة التسلا، والقوة المتبادلة بين سلكين متوازيين.">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">⚛️ أكاديمية الفيزياء</div>
+    <div class="top-actions">
+      <a class="top-link" href="lessons.html">← قائمة الدروس</a>
+      <a class="top-link" href="physics.html">صفحة الفيزياء</a>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="readingProgress"></div></div>
+</header>
+
+<section class="hero">
+  <div class="hero-card">
+    <span class="eyebrow">الباب الثاني · الدرس الثالث · شرح كامل</span>
+    <h1>القوة المغناطيسية <span>على سلك يمر به تيار</span> ⚡</h1>
+    <p>المجال المغناطيسي مش بس بيأثر على الإبرة، هو كمان بيزُق سلك يمر به تيار. الدرس ده بيشرح القانون، والزاوية، واتجاه القوة بقاعدة فلمنج، والقوة بين سلكين متوازيين.</p>
+    <div class="hero-meta">
+      <span class="meta-chip">🧲 F = BIℓ sinθ</span><span class="meta-chip">🖐️ قاعدة فلمنج</span><span class="meta-chip">📏 وحدة التسلا</span><span class="meta-chip">🔗 سلكان متوازيان</span><span class="meta-chip">📝 اختبار تفاعلي</span>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>محتويات الشرح</h2>
+    <nav class="nav-list" id="lessonNav">
+      <a href="#s01">01 · القوة على السلك</a><a href="#s02">02 · وحدة التسلا</a><a href="#s03">03 · تأثير الزاوية</a><a href="#s04">04 · قاعدة فلمنج</a><a href="#s05">05 · أمثلة محلولة</a><a href="#s06">06 · سلكان متوازيان</a><a href="#s07">07 · مثال السلكين</a><a href="#s08">08 · ملاحظات وتطبيقات</a><a href="#s09">09 · صندوق القوانين</a><a href="#s10">10 · أهم النقاط</a>
+    </nav>
+    <div class="sidebar-note">💡 ثبّت الحاجة اللي بتتسأل أكتر: القوة بتكون <b>أقصى ما يمكن</b> لما السلك يبقى عمودي على المجال، و<b>صفر</b> لما يبقى موازي له.</div>
+  </aside>
+
+  <main class="content">
+
+    <section class="lesson-section" id="s01">
+      <div class="section-heading"><span class="section-number">01</span><h2 class="section-title">القوة المؤثرة على سلك يمر به تيار</h2></div>
+      
+      <p>لو حطّينا سلك يمر به تيار كهربي داخل مجال مغناطيسي، السلك بيتأثر بقوة. القوة دي هي أساس فكرة الموتور الكهربي وأجهزة القياس.</p>
+      <div class="formula"><div class="eq">F = B I ℓ</div><small>القوة المؤثرة على سلك طوله ℓ يمر به تيار I، موضوع عموديًا على مجال كثافته B</small></div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>الرمز</th><th>معناه</th><th>الوحدة</th></tr>
+          <tr><td><span class="m">F</span></td><td>القوة المؤثرة على السلك</td><td>نيوتن <span class="m">N</span></td></tr>
+          <tr><td><span class="m">B</span></td><td>كثافة الفيض المغناطيسي</td><td>تسلا <span class="m">T</span></td></tr>
+          <tr><td><span class="m">I</span></td><td>شدة التيار المار في السلك</td><td>أمبير <span class="m">A</span></td></tr>
+          <tr><td><span class="m">ℓ</span></td><td>طول الجزء من السلك الموجود داخل المجال</td><td>متر <span class="m">m</span></td></tr>
+        </table>
+      </div>
+      <figure class="fig"><img src="assets/physics/ch2/l3-force.png" alt="القوة المؤثرة على سلك يمر به تيار داخل مجال مغناطيسي" loading="lazy"><figcaption>القوة المؤثرة على سلك يمر به تيار داخل مجال مغناطيسي</figcaption></figure>
+      <div class="callout"><strong>لاحظ:</strong> <span class="m">ℓ</span> هي طول السلك <strong>الموجود داخل المجال</strong> بس، مش طول السلك كله. لو جزء من السلك خارج المجال، متحسبهوش.</div>
+
+    </section>
+    <section class="lesson-section" id="s02">
+      <div class="section-heading"><span class="section-number">02</span><h2 class="section-title">من القانون لتعريف وحدة التسلا</h2></div>
+      
+      <p>القانون <span class="m">F = B I ℓ</span> بيدينا تعريف دقيق لوحدة كثافة الفيض المغناطيسي.</p>
+      <div class="formula"><div class="eq">B = F / (I ℓ)</div><small>ومنها: التسلا = نيوتن / (أمبير × متر)</small></div>
+      <ul class="points">
+        <li><strong>التسلا:</strong> <span class="m">T = N/(A·m)</span>.</li>
+        <li><strong>وصور تانية لنفس الوحدة:</strong> <span class="m">T = Wb/m²</span> (من تعريف الفيض المغناطيسي).</li>
+        <li><strong>معنى التسلا:</strong> كثافة فيض مغناطيسي مقداره تسلا واحد بتؤثر بقوة نيوتن واحد على سلك طوله متر يمر به تيار أمبير واحد، عمودي على المجال.</li>
+      </ul>
+
+    </section>
+    <section class="lesson-section" id="s03">
+      <div class="section-heading"><span class="section-number">03</span><h2 class="section-title">تأثير الزاوية بين السلك والمجال</h2></div>
+      
+      <p>لو السلك مش عمودي على المجال، القوة بتقل. القانون العام بياخد جيب الزاوية.</p>
+      <div class="formula"><div class="eq">F = B I ℓ sin θ</div><small>θ هي الزاوية بين اتجاه السلك واتجاه المجال المغناطيسي</small></div>
+      <figure class="fig"><img src="assets/physics/ch2/l3-angle.png" alt="الزاوية بين السلك والمجال: القوة أقصى ما يمكن عند 90° وتنعدم عند 0°" loading="lazy"><figcaption>الزاوية بين السلك والمجال: القوة أقصى ما يمكن عند 90° وتنعدم عند 0°</figcaption></figure>
+      <div class="table-wrap">
+        <table>
+          <tr><th>الزاوية θ</th><th>وضع السلك</th><th>القوة F</th></tr>
+          <tr><td><span class="m">90°</span></td><td>السلك عمودي على المجال</td><td><strong>أقصى قيمة</strong> <span class="m">F = B I ℓ</span></td></tr>
+          <tr><td><span class="m">30°</span></td><td>مائل</td><td><span class="m">F = 0.5 B I ℓ</span> (لأن <span class="m">sin 30° = 0.5</span>)</td></tr>
+          <tr><td><span class="m">45°</span></td><td>مائل</td><td><span class="m">F = 0.707 B I ℓ</span></td></tr>
+          <tr><td><span class="m">0°</span> أو <span class="m">180°</span></td><td>السلك موازي للمجال</td><td><strong>صفر</strong> (لأن <span class="m">sin 0 = 0</span>)</td></tr>
+        </table>
+      </div>
+      <div class="callout"><strong>سبب منطقي:</strong> لما السلك يبقى موازي للمجال، مفيش خطوط مجال "بتقطع" السلك، فمفيش قوة. ولما يبقى عمودي، أكبر عدد من الخطوط بيقطع السلك، فالقوة أقصى ما يمكن.</div>
+
+    </section>
+    <section class="lesson-section" id="s04">
+      <div class="section-heading"><span class="section-number">04</span><h2 class="section-title">اتجاه القوة: قاعدة فلمنج لليد اليسرى</h2></div>
+      
+      <p>القانون بيدينا مقدار القوة، لكن اتجاهها بيتحدد بقاعدة اليد اليسرى.</p>
+      <div class="callout"><strong>قاعدة فلمنج لليد اليسرى:</strong> افتح كف اليد اليسرى بحيث:
+      <br>• <strong>الإبهام</strong> يشير إلى اتجاه <strong>القوة</strong> (الحركة).
+      <br>• <strong>السبابة</strong> تشير إلى اتجاه <strong>المجال المغناطيسي</strong>.
+      <br>• <strong>الوسطى</strong> تشير إلى اتجاه <strong>التيار الكهربي</strong>.
+      <br>والأصابع الثلاثة متعامدة على بعضها.</div>
+      <figure class="fig"><img src="assets/physics/ch2/l3-fleming.png" alt="قاعدة فلمنج لليد اليسرى: الإبهام للقوة، السبابة للمجال، الوسطى للتيار" loading="lazy"><figcaption>قاعدة فلمنج لليد اليسرى: الإبهام للقوة، السبابة للمجال، الوسطى للتيار</figcaption></figure>
+      <ul class="points">
+        <li><strong>القوة عمودية على الاتنين:</strong> القوة دايمًا عمودية على مستوى السلك والمجال مع بعض.</li>
+        <li><strong>عكس التيار:</strong> يعكس اتجاه القوة.</li>
+        <li><strong>عكس المجال:</strong> يعكس اتجاه القوة كمان.</li>
+        <li><strong>عكس الاتنين مع بعض:</strong> اتجاه القوة يفضل زي ما هو.</li>
+      </ul>
+
+    </section>
+    <section class="lesson-section" id="s05">
+      <div class="section-heading"><span class="section-number">05</span><h2 class="section-title">أمثلة محلولة على القوة</h2></div>
+      
+      <div class="example">
+        <h3>مثال ١ (عمودي)</h3>
+        <p>سلك طوله <span class="m">20 cm</span> يمر به تيار <span class="m">5 A</span>، موضوع عموديًا على مجال مغناطيسي كثافته <span class="m">0.4 T</span>. احسب القوة المؤثرة على السلك.</p>
+        <div class="solution">
+          <p><span class="m">ℓ = 0.2 m</span>، و<span class="m">θ = 90°</span> يعني <span class="m">sin θ = 1</span>.</p>
+          <p><span class="m">F = B I ℓ = 0.4 × 5 × 0.2</span></p>
+          <p><span class="m">F = <span class="answer">0.4 N</span></span></p>
+        </div>
+      </div>
+      <div class="example">
+        <h3>مثال ٢ (بزاوية)</h3>
+        <p>نفس السلك ونفس المجال، لكن السلك بيميل بزاوية <span class="m">30°</span> على اتجاه المجال. احسب القوة.</p>
+        <div class="solution">
+          <p><span class="m">F = B I ℓ sin 30° = 0.4 × 5 × 0.2 × 0.5</span></p>
+          <p><span class="m">F = <span class="answer">0.2 N</span></span> — يعني نص القوة في الوضع العمودي.</p>
+        </div>
+      </div>
+      <div class="example">
+        <h3>مثال ٣ (عكسي)</h3>
+        <p>سلك طوله <span class="m">50 cm</span> يمر به تيار، موضوع عموديًا على مجال <span class="m">0.2 T</span>، والقوة المؤثرة عليه <span class="m">0.3 N</span>. أوجد شدة التيار.</p>
+        <div class="solution">
+          <p><span class="m">I = F / (B ℓ) = 0.3 / (0.2 × 0.5)</span></p>
+          <p><span class="m">I = 0.3 / 0.1 = <span class="answer">3 A</span></span></p>
+        </div>
+      </div>
+
+    </section>
+    <section class="lesson-section" id="s06">
+      <div class="section-heading"><span class="section-number">06</span><h2 class="section-title">القوة المتبادلة بين سلكين متوازيين</h2></div>
+      
+      <p>كل سلك بيعمل مجال مغناطيسي حواليه، والمجال ده بيأثر على السلك التاني. يعني السلكين بيتأثروا بقوة متبادلة من غير ما يلمسوا بعض.</p>
+      <div class="formula"><div class="eq">F = μ₀ I₁ I₂ ℓ / (2 π d)</div><small>القوة المتبادلة بين سلكين متوازيين طول الجزء المتقابل ℓ والمسافة بينهما d</small></div>
+      <figure class="fig"><img src="assets/physics/ch2/l3-parallel.png" alt="سلكان متوازيان: تجاذب لما التيارين في نفس الاتجاه، وتنافر لما يكونوا متضادين" loading="lazy"><figcaption>سلكان متوازيان: تجاذب لما التيارين في نفس الاتجاه، وتنافر لما يكونوا متضادين</figcaption></figure>
+      <div class="table-wrap">
+        <table>
+          <tr><th>اتجاه التيارين</th><th>نوع القوة</th><th>سبب بسيط</th></tr>
+          <tr><td>في <strong>نفس</strong> الاتجاه</td><td><strong>تجاذب</strong></td><td>المجال الناتج عن كل سلك بيشد التاني ناحيته</td></tr>
+          <tr><td>في <strong>اتجاهين متضادين</strong></td><td><strong>تنافر</strong></td><td>المجالين بيتنافروا فيدفعوا السلكين بعيد</td></tr>
+        </table>
+      </div>
+      <ul class="points">
+        <li><strong>طردي مع التيارين:</strong> <span class="m">F ∝ I₁ I₂</span>.</li>
+        <li><strong>عكسي مع المسافة:</strong> <span class="m">F ∝ 1/d</span>.</li>
+        <li><strong>طردي مع الطول:</strong> <span class="m">F ∝ ℓ</span>، فلو عايز القوة لكل متر نقسم على ℓ.</li>
+        <li><strong>القوة متساوية على السلكين:</strong> نفس المقدار على كل سلك، حتى لو التيارات مختلفة (فعل ورد فعل).</li>
+      </ul>
+
+    </section>
+    <section class="lesson-section" id="s07">
+      <div class="section-heading"><span class="section-number">07</span><h2 class="section-title">مثال محلول على السلكين المتوازيين</h2></div>
+      
+      <div class="example">
+        <h3>مثال</h3>
+        <p>سلكان مستقيمان متوازيان، المسافة بينهما <span class="m">10 cm</span>، يمر في الأول تيار <span class="m">2 A</span> وفي الثاني تيار <span class="m">3 A</span> في نفس الاتجاه. احسب القوة المتبادلة بينهما لكل متر من طولهما، وحدد نوعها.</p>
+        <div class="solution">
+          <p><span class="m">ℓ = 1 m</span>، <span class="m">d = 0.1 m</span></p>
+          <p><span class="m">F = (μ₀ I₁ I₂ ℓ) / (2 π d)</span></p>
+          <p><span class="m">F = (4π × 10⁻⁷ × 2 × 3 × 1) / (2π × 0.1)</span></p>
+          <p><span class="m">F = (2 × 10⁻⁷ × 6) / 0.1 = <span class="answer">1.2 × 10⁻⁵ N</span></span></p>
+          <p><strong>النوع:</strong> التياران في نفس الاتجاه ← قوة <strong>تجاذب</strong>.</p>
+        </div>
+      </div>
+      <div class="callout"><strong>حيلة الحساب:</strong> <span class="m">μ₀ / (2π) = 2 × 10⁻⁷</span>، فالقانون بيبقى <span class="m">F = 2 × 10⁻⁷ × (I₁ I₂ ℓ / d)</span> — أسرع بكتير في التعويض.</div>
+
+    </section>
+    <section class="lesson-section" id="s08">
+      <div class="section-heading"><span class="section-number">08</span><h2 class="section-title">ملاحظات وتطبيقات</h2></div>
+      
+      <ul class="points">
+        <li><strong>الموتور الكهربي:</strong> ملف يمر به تيار داخل مجال، فبيتأثر بعزم بيخليه يلف (هنشرحه في الدرس الجاي).</li>
+        <li><strong>مكبر الصوت:</strong> ملف متحرك داخل مجال مغناطيسي، التيار المتغير بيحركه فيولّد صوت.</li>
+        <li><strong>الجلفانومتر:</strong> ملف بيتحرك بزاوية بتتناسب مع التيار المار فيه.</li>
+        <li><strong>القوة مش بتشتغل على سلك ثابت:</strong> لو السلك مثبت، القوة بتظهر كشد على المثبتات.</li>
+      </ul>
+      <div class="callout"><strong>ترتيب الحل في المسائل:</strong> (١) حوّل الطول والمسافة للمتر، (٢) حدد الزاوية، (٣) عوّض في القانون، (٤) لو المطلوب اتجاه، استخدم قاعدة فلمنج.</div>
+
+    </section>
+    <section class="lesson-section" id="s09">
+      <div class="section-heading"><span class="section-number">09</span><h2 class="section-title">صندوق القوانين</h2></div>
+      
+      <div class="formula"><div class="eq">F = B I ℓ sin θ</div><small>القوة على سلك في مجال مغناطيسي</small></div>
+      <div class="formula"><div class="eq">F = B I ℓ</div><small>الحالة الخاصة: السلك عمودي على المجال (θ = 90°)</small></div>
+      <div class="formula"><div class="eq">B = F / (I ℓ)</div><small>تعريف وحدة التسلا: T = N/(A·m)</small></div>
+      <div class="formula"><div class="eq">F = μ₀ I₁ I₂ ℓ / (2 π d)</div><small>القوة المتبادلة بين سلكين متوازيين</small></div>
+      <div class="formula"><div class="eq">F / ℓ = 2 × 10⁻⁷ × (I₁ I₂ / d)</div><small>القوة لكل متر من السلكين (في الهواء)</small></div>
+
+    </section>
+    <section class="lesson-section" id="s10">
+      <div class="section-heading"><span class="section-number">10</span><h2 class="section-title">أهم النقاط والأخطاء الشائعة</h2></div>
+      
+      <ul class="points">
+        <li><strong>ℓ داخل المجال بس:</strong> الطول الفعّال هو الجزء الموجود في المجال.</li>
+        <li><strong>sin θ بالسالب مرفوض:</strong> بناخد الزاوية بين 0 و90، والقيمة المطلقة.</li>
+        <li><strong>القوة أقصى عند 90° وأقل ما يمكن (صفر) عند 0°.</strong></li>
+        <li><strong>التسلا:</strong> <span class="m">N/(A·m)</span> أو <span class="m">Wb/m²</span>.</li>
+        <li><strong>السلكان المتوازيان:</strong> نفس الاتجاه ← تجاذب، متضادين ← تنافر.</li>
+        <li><strong>القوة على السلكين متساوية:</strong> حتى لو التيارين مختلفين.</li>
+        <li><strong>قاعدة فلمنج لليد اليسرى</strong> للقوة، و<strong>اليمنى</strong> للمجال الناتج عن تيار. متلخبطهمش.</li>
+      </ul>
+
+    </section>
+    <section class="lesson-section" id="squiz">
+      <div class="section-heading"><span class="section-number">11</span><h2 class="section-title">اختبر نفسك</h2></div>
+      <p class="quiz-intro">اختر إجابة واحدة لكل سؤال، ثم اضغط «تصحيح الإجابات» لمعرفة نتيجتك والتغذية الراجعة.</p>
+      <form id="quizForm">
+<div class="question"><h3>1) سلك طوله <span class="m">0.5 m</span> يمر به تيار <span class="m">4 A</span> موضوع عموديًا على مجال <span class="m">0.2 T</span>. القوة المؤثرة عليه:</h3>
+<label class="option"><input type="radio" name="q1" value="a"> 0.4 N</label>
+<label class="option"><input type="radio" name="q1" value="b"> 4 N</label>
+<label class="option"><input type="radio" name="q1" value="c"> 0.04 N</label>
+<label class="option"><input type="radio" name="q1" value="d"> 1.6 N</label>
+</div>
+<div class="question"><h3>2) تكون القوة المؤثرة على سلك يمر به تيار داخل مجال مغناطيسي صفرًا عندما:</h3>
+<label class="option"><input type="radio" name="q2" value="a"> السلك عمودي على المجال</label>
+<label class="option"><input type="radio" name="q2" value="b"> السلك موازي للمجال</label>
+<label class="option"><input type="radio" name="q2" value="c"> السلك بزاوية 45°</label>
+<label class="option"><input type="radio" name="q2" value="d"> التيار كبير جدًا</label>
+</div>
+<div class="question"><h3>3) وحدة كثافة الفيض المغناطيسي (التسلا) تساوي:</h3>
+<label class="option"><input type="radio" name="q3" value="a"> N·m/A</label>
+<label class="option"><input type="radio" name="q3" value="b"> N/(A·m)</label>
+<label class="option"><input type="radio" name="q3" value="c"> A·m/N</label>
+<label class="option"><input type="radio" name="q3" value="d"> J/(A·m)</label>
+</div>
+<div class="question"><h3>4) سلكان متوازيان يمر بهما تياران في اتجاهين متضادين، فإن القوة بينهما:</h3>
+<label class="option"><input type="radio" name="q4" value="a"> تجاذب</label>
+<label class="option"><input type="radio" name="q4" value="b"> تنافر</label>
+<label class="option"><input type="radio" name="q4" value="c"> صفر</label>
+<label class="option"><input type="radio" name="q4" value="d"> عزم دوراني</label>
+</div>
+<div class="question"><h3>5) سلك موضوع عموديًا على مجال، فإذا عُكس اتجاه التيار وعُكس اتجاه المجال معًا، فإن اتجاه القوة:</h3>
+<label class="option"><input type="radio" name="q5" value="a"> ينعكس مرة واحدة</label>
+<label class="option"><input type="radio" name="q5" value="b"> يفضل زي ما هو</label>
+<label class="option"><input type="radio" name="q5" value="c"> يبقى صفرًا</label>
+<label class="option"><input type="radio" name="q5" value="d"> يبقى عموديًا على المستوى الأصلي</label>
+</div>
+<div class="question"><h3>6) القوة المتبادلة بين سلكين متوازيين تتناسب:</h3>
+<label class="option"><input type="radio" name="q6" value="a"> طرديًا مع المسافة بينهما</label>
+<label class="option"><input type="radio" name="q6" value="b"> عكسيًا مع حاصل ضرب التيارين</label>
+<label class="option"><input type="radio" name="q6" value="c"> عكسيًا مع المسافة بينهما</label>
+<label class="option"><input type="radio" name="q6" value="d"> لا تتأثر بالمسافة</label>
+</div>
+<div class="quiz-actions"><button class="primary-btn" type="button" id="gradeQuiz">تصحيح الإجابات</button><button class="secondary-btn" type="button" id="resetQuiz">إعادة الاختبار</button></div></form>
+<div id="quiz-result" aria-live="polite"></div>
+    </section>
+
+    <a class="back-button" href="ch2.html">← العودة إلى دروس الباب الثاني</a>
+  </main>
+</div>
+<footer class="footer">جميع الحقوق محفوظة © 2026 · منصة التعلم</footer>
+
+<script src="theme.js"></script>
+<script>
+/* شريط تقدم القراءة */
+const progressBar=document.getElementById('readingProgress');
+function updateReadingProgress(){
+  const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+  const percent=scrollable>0?(window.scrollY/scrollable)*100:0;
+  progressBar.style.width=Math.min(100,Math.max(0,percent))+'%';
+}
+window.addEventListener('scroll',updateReadingProgress,{passive:true});
+window.addEventListener('resize',updateReadingProgress);
+updateReadingProgress();
+
+/* تمييز الجزء الظاهر في الفهرس */
+const navLinks=[...document.querySelectorAll('#lessonNav a')];
+const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+      }
+    });
+  },{rootMargin:'-20% 0px -65% 0px'});
+  sections.forEach(section=>observer.observe(section));
+}
+</script>
+<script>
+const quizForm=document.getElementById('quizForm');
+if(quizForm){
+const resultBox=document.getElementById('quiz-result');
+const gradeButton=document.getElementById('gradeQuiz');
+const resetButton=document.getElementById('resetQuiz');
+const correctAnswers={"q1": {"value": "a", "why": "F = BIℓ = 0.2 × 4 × 0.5 = 0.4 N."}, "q2": {"value": "b", "why": "F = BIℓ sinθ، وعند التوازي θ = 0 فتكون sin 0 = 0، يعني القوة تنعدم."}, "q3": {"value": "b", "why": "من F = BIℓ: B = F/(Iℓ)، فالوحدة نيوتن/(أمبير·متر)، وهي نفسها Wb/m²."}, "q4": {"value": "b", "why": "التياران المتضادان بينتج عنهما تنافر، والتياران في نفس الاتجاه بينتج عنهما تجاذب."}, "q5": {"value": "b", "why": "عكس التيار لوحده يعكس القوة، وعكس المجال لوحده يعكسها، وعكس الاتنين مع بعض بيرجّع القوة لاتجاهها الأصلي."}, "q6": {"value": "c", "why": "F = μ₀I₁I₂ℓ/(2πd)، فالقوة عكسية مع المسافة d وطردية مع التيارين والطول."}};
+const TOTAL=Object.keys(correctAnswers).length;
+
+function gradeQuiz(){
+  let score=0,answered=0,details='';
+  Object.keys(correctAnswers).forEach((name,index)=>{
+    const selected=quizForm.querySelector('input[name="'+name+'"]:checked');
+    if(selected) answered++;
+    const isCorrect=Boolean(selected&&selected.value===correctAnswers[name].value);
+    if(isCorrect) score++;
+    const status=isCorrect
+      ? '<span style="color:#43c98b;font-weight:bold">إجابة صحيحة ✓</span>'
+      : '<span style="color:#ff7373;font-weight:bold">'+(selected?'إجابة غير صحيحة ✗':'لم تتم الإجابة')+'</span>';
+    details+='<div style="margin-top:9px;padding-top:9px;border-top:1px solid #ffffff14">'+
+      '<strong>سؤال '+(index+1)+':</strong> '+status+
+      '<div class="quiz-feedback">'+correctAnswers[name].why+'</div></div>';
+  });
+  const percent=Math.round((score/TOTAL)*100);
+  resultBox.style.display='block';
+  resultBox.innerHTML='<strong>نتيجتك: '+score+' من '+TOTAL+' ('+percent+'%)</strong>'+
+    '<div class="quiz-feedback">'+(answered<TOTAL?'فيه أسئلة لم تتم الإجابة عليها. ':'')+
+    (score===TOTAL?'ممتاز، الدرس متثبت عندك 👏':'راجع الأجزاء اللي غلطت فيها من الصفحة فوق ثم أعد الاختبار.')+
+    '</div>'+details;
+  resultBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function resetQuiz(){quizForm.reset();resultBox.style.display='none';resultBox.innerHTML='';}
+gradeButton.addEventListener('click',gradeQuiz);
+resetButton.addEventListener('click',resetQuiz);
+}
+</script>
+<script type="module" src="visitor-tracker.js"></script>
+    <script src="progress.js"></script>
+    <script src="site-analytics.js" defer></script>
+</body>
+</html>
