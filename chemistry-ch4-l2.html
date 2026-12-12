@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090c12">
-<title>البطاريات والخلايا - الكيمياء</title>
+<title>متسلسلة الجهود - الكيمياء</title>
 <style>
 :root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -114,6 +114,10 @@ body.light-mode .book-table th{background:rgba(166,124,13,.10)}
 .qa-a b{color:var(--gold)}
 
 @media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+body.light-mode .fig svg [stroke="#9aa3b2"]{stroke:#8b93a1}
+body.light-mode .fig svg [fill="#9aa3b2"]{fill:#8b93a1}
+body.light-mode .fig svg [fill="#1a2230"]{fill:#ffffff}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 </head>
@@ -125,110 +129,225 @@ body.light-mode .book-table th{background:rgba(166,124,13,.10)}
 <main class="wrap">
 <section class="lesson-head">
 <span class="eyebrow">الباب الرابع · الدرس الثاني</span>
-<h1>البطاريات و<span>الخلايا الجلفانية التجارية</span></h1>
-<p class="lead">الخلايا اللي بنستخدمها كل يوم (ساعة، ريموت، موبايل، بطارية عربية) كلها تطبيقات على نفس الفكرة. الدرس ده بيفرّق بين الخلايا الأولية والثانوية، ويشرح أربع خلايا بالتفاعلات وأرقامها: خلية الزئبق، وخلية الوقود، ومركم الرصاص، وبطارية أيون الليثيوم.</p>
+<h1>متسلسلة الجهود الكهربية و<span>القوة الدافعة الكهربية</span></h1>
+<p class="lead">إزاي نعرف من غير تجربة إن فلز هيحل محل فلز تاني ولا لأ؟ وإزاي نحسب فرق الجهد اللي هتنتجه الخلية قبل ما نعملها؟ الدرس ده مبني على فكرة واحدة: <b>متسلسلة الجهود الكهربية</b>، وبعدها القوة الدافعة الكهربية وخلاياها وأنواعها.</p>
 <div class="lesson-actions"><a class="btn" href="chemistry-ch4-l2-summary.html">المختصر 📄</a><a class="btn ghost" href="chemistry-ch4.html">كل دروس الباب</a></div>
-</section><section class="body-sec"><h2>١. تقسيم الخلايا الجلفانية</h2>
-<p>الخلايا الجلفانية بتتقسم حسب طبيعة عملها لإنتاج الطاقة الكهربية إلى نوعين:</p>
-<table class="book-table wide"><thead><tr><th>النوع</th><th>الفكرة</th><th>إعادة الشحن</th><th>أمثلة</th></tr></thead><tbody><tr><td>خلايا أولية (Primary cells)</td><td>أنظمة بتخزّن الطاقة في صورة كيميائية وتحوّلها لطاقة كهربية خلال تفاعل أكسدة واختزال <b>غير انعكاسي</b></td><td>لا يمكن إعادة شحنها (التفاعل غير انعكاسي، أو غير اقتصادي)</td><td>خلية الزئبق، الخلية الجافة، خلية الوقود</td></tr><tr><td>خلايا ثانوية (Secondary cells)</td><td>خلايا جلفانية تفاعلاتها الكيميائية <b>انعكاسية</b>، فبتخزّن الطاقة على هيئة طاقة كيميائية وتحوّلها لكهربية عند اللزوم</td><td>يمكن إعادة شحنها بتمرير تيار كهربي خارجي في الاتجاه العكسي</td><td>مركم الرصاص، بطارية أيون الليثيوم</td></tr></tbody></table>
-<p>والخلايا الأولية نوعان من حيث الشكل: بطاريات جافة تُستخدم في الأجهزة المتنقلة (لأنها تُصنع في أحجام صغيرة)، وخلايا وقود.</p>
-</section><section class="body-sec"><h2>٢. الخلايا الأولية: خلية الزئبق</h2>
-<p>خلية الزئبق (Mercury cell) بتُصنع في شكل أسطواني أو على هيئة قرص، وده اللي بيصغّر حجمها فبتنتشر في ساعات الأذن والساعات والأجهزة الخاصة بالتصوير.</p>
-<ul class="bul">
-<li><b>الأنود (القطب السالب):</b> الخارصين.</li>
-<li><b>الكاثود (القطب الموجب):</b> أكسيد الزئبق.</li>
-<li><b>الإلكتروليت:</b> هيدروكسيد البوتاسيوم.</li>
-<li>الخلية مغلقة بإحكام، وبتدي قوة دافعة كهربية ثابتة طول فترة تشغيلها.</li>
-</ul>
-<p class="eq" dir="ltr" style="text-align:center">Zn(s) + HgO(s) → ZnO(s) + Hg(l)   ،   E°cell = 1.35 V</p>
-<p class="note">خلية الزئبق لازم نتخلص منها بطريقة آمنة، لأنها تحتوي على الزئبق وهو مادة سامة.</p>
-</section><section class="body-sec"><h2>٣. الخلايا الأولية: خلية الوقود</h2>
-<p>خلية الوقود (Fuel cell) من المعروف أن الهيدروجين بيحترق في الهواء وينتج عن عملية الاحتراق ضوء وحرارة:</p>
-<p class="eq" dir="ltr" style="text-align:center">2H₂(g) + O₂(g) → 2H₂O(l) + Energy</p>
-<p>وقد تمكن العلماء من إجراء هذا التفاعل تحت ظروف يتم التحكم فيها داخل ما يعرف بـ<b>خلية الوقود</b>، بدل ما الطاقة تطلع كضوء وحرارة، بتطلع كتيار كهربائي.</p>
-<h3 class="sub-h">تركيب الخلية</h3>
-<ul class="bul">
-<li>وعاء مجوّف مبطن بطبقة من الكربون المسامي.</li>
-<li>قطبان، كل منهما على هيئة أنبوبة أو صفيحة، تسمح بالاتصال بين الأقطاب والمحلول.</li>
-<li>الإلكتروليت الموجود بها غالبًا محلول هيدروكسيد البوتاسيوم.</li>
-<li>الهيدروجين يغذي القطب الأول والأكسجين يغذي القطب الثاني.</li>
-</ul>
-<h3 class="sub-h">التفاعلات داخل الخلية</h3>
-<table class="book-table wide"><thead><tr><th>نصف التفاعل</th><th>المعادلة</th><th>الجهد</th></tr></thead><tbody><tr><td>تفاعل الأكسدة (الأنود)</td><td>2H₂ + 4<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">OH⁻</span> → 4H₂O + 4<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span></td><td>E° = 0.83 V</td></tr><tr><td>تفاعل الاختزال (الكاثود)</td><td>O₂ + 2H₂O + 4<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → 4<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">OH⁻</span></td><td>E° = 0.40 V</td></tr><tr><td>التفاعل الكلي</td><td>2H₂ + O₂ → 2H₂O</td><td>E°cell = 1.23 V</td></tr></tbody></table>
-<h3 class="sub-h">مميزاتها واستخداماتها</h3>
-<ul class="bul">
-<li>بتعطي قوة دافعة كهربية 1.23 فولت، وكثافتها عالية بالنسبة لوزنها.</li>
-<li>بتشتغل عند درجة حرارة عالية، والناتج النهائي هو <b>ماء</b> نقي، فالخلية صديقة للبيئة.</li>
-<li>الماء الناتج في رحلات الفضاء كان بيُستخدم كمياه شرب لرواد الفضاء بعد تكثيفه.</li>
-<li>على عكس البطاريات الأخرى، خلايا الوقود <b>لا تخزّن الطاقة</b>، لأن عملها بيتطلب إمدادًا مستمرًا بالوقود وإزالة مستمرة للنواتج.</li>
-</ul>
-</section><section class="body-sec"><h2>٤. الخلايا الثانوية: مركم الرصاص الحمضي</h2>
-<p>هذا النوع من البطاريات أصبح أنسب أنواع البطاريات المستخدمة في السيارات (تُعرف ببطارية السيارة)، وبتتكون عادة من <b>ستة خلايا</b> متصلة على التوالي، كل خلية بتدي E°cell = 2.05 فولت، فتكون القوة الدافعة الكلية للبطارية حوالي 12 فولت.</p>
-<h3 class="sub-h">التركيب</h3>
-<ul class="bul">
-<li><b>الأنود (المصعد):</b> شبكة من الرصاص مملوءة برصاص إسفنجي Pb.</li>
-<li><b>الكاثود (المهبط):</b> شبكة من الرصاص مملوءة بثاني أكسيد الرصاص PbO₂.</li>
-<li><b>الإلكتروليت:</b> محلول حمض الكبريتيك المخفف، وبتُفصل الألواح عن بعضها بصفائح عازلة، وكلها موضوعة في وعاء من البلاستيك (بولي ستيرين) لا يتأثر بالأحماض.</li>
-</ul>
-<h3 class="sub-h">(أ) تفاعل التفريغ (Discharge)</h3>
-<table class="book-table wide"><thead><tr><th>القطب</th><th>المعادلة</th><th>الجهد</th></tr></thead><tbody><tr><td>الأنود (المصعد)</td><td>Pb(s) + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">SO₄²⁻</span>(aq) → PbSO₄(s) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span></td><td>E° = 0.36 V</td></tr><tr><td>الكاثود (المهبط)</td><td>PbO₂(s) + 4<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H⁺</span>(aq) + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">SO₄²⁻</span>(aq) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → PbSO₄(s) + 2H₂O(l)</td><td>E° = 1.69 V</td></tr></tbody></table>
-<p class="eq" dir="ltr" style="text-align:center">Pb(s) + PbO₂(s) + 4<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H⁺</span>(aq) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">SO₄²⁻</span>(aq) → 2PbSO₄(s) + 2H₂O(l)   ،   E°cell = 2.05 V</p>
-<p>التفاعل الكلي بيستهلك أيونات الهيدروجين وكبريتات، فالتركيز بيقل، والماء الناتج بيخفف الحمض.</p>
-<h3 class="sub-h">متى نعرف إن البطارية محتاجة شحن؟</h3>
-<p>بنعرف حالة البطارية بقياس كثافة محلول الحمض بواسطة الهيدروميتر:</p>
-<table class="book-table wide"><thead><tr><th>كثافة الحمض</th><th>معنى القراءة</th></tr></thead><tbody><tr><td>1.28 g/cm³</td><td>البطارية كاملة الشحن (الحالة الطبيعية)</td></tr><tr><td>أقل من 1.2 g/cm³</td><td>البطارية محتاجة إعادة شحن، لأن الحمض استُهلك وتكوّن ماء</td></tr><tr><td>تزيد عن 1.28</td><td>زيادة تركيز الحمض، وده مؤشر على نقص الماء في الخلية</td></tr></tbody></table>
-<h3 class="sub-h">(ب) تفاعل الشحن (Charging)</h3>
-<p>طول مدة استعمال البطارية بيخفف تركيز الحمض، وبالتالي بتتكوّن كمية كبيرة من كبريتات الرصاص PbSO₄ على الألواح، وده بيقلل كمية التيار الكهربي المار في الدائرة، فتحتاج البطارية لإعادة الشحن.</p>
-<p>وبتوصيل قطبي البطارية بمصدر تيار كهربي مستمر بجهد أكبر قليلًا من جهد البطارية، بيحدث تفاعل عكسي: كبريتات الرصاص بتتحول لرصاص إسفنجي عند الأنود ولثاني أكسيد الرصاص عند الكاثود، ويرجع تركيز الحمض كما كان.</p>
-<p class="eq" dir="ltr" style="text-align:center">2PbSO₄(s) + 2H₂O(l) → Pb(s) + PbO₂(s) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">SO₄²⁻</span>(aq) + 4<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H⁺</span>(aq)</p>
-<p class="note">أثناء الشحن البطارية بتعمل كخلية إلكتروليتية، يعني فيه تفاعل كيميائي غير تلقائي بيتم بمساعدة تيار كهربي خارجي. وده اللي بيخلي الخلايا الثانوية تُعتبر «مراكم» لتخزين الطاقة.</p>
-</section><section class="body-sec"><h2>٥. الخلايا الثانوية: بطارية أيون الليثيوم</h2>
-<p>بطارية أيون الليثيوم من البطاريات الجافة القابلة لإعادة الشحن، وبتُستخدم في أجهزة التليفون المحمول والكمبيوتر المحمول، وفي بعض السيارات الحديثة كبديل لبطارية الرصاص المركم.</p>
-<h3 class="sub-h">ليه الليثيوم؟</h3>
-<ul class="bul">
-<li>الليثيوم <b>أخف فلز معروف</b>، فوزنه خفيف جدًا بالنسبة لسعته.</li>
-<li>جهده الاختزالي القياسي هو الأصغر بالنسبة لباقي الفلزات (−3.04 فولت)، فبيخلي جهد الخلية كبيرًا.</li>
-</ul>
-<h3 class="sub-h">التركيب</h3>
-<ul class="bul">
-<li><b>الإلكترود الموجب (الكاثود):</b> بيتكون من أكسيد الليثيوم كوبالت LiCoO₂.</li>
-<li><b>الإلكترود السالب (الأنود):</b> بيتكون من جرافيت الليثيوم LiC₆.</li>
-<li><b>العازل:</b> شريحة رقيقة جدًا من البلاستيك تعمل على عزل الإلكترود الموجب عن السالب، مع السماح للأيونات بالمرور من خلاله.</li>
-<li><b>الإلكتروليت:</b> مذيب عضوي مذاب فيه سداس فلوروفوسفيد الليثيوم LiPF₆.</li>
-</ul>
-<h3 class="sub-h">التفاعلات</h3>
-<table class="book-table wide"><thead><tr><th>نصف التفاعل</th><th>المعادلة</th></tr></thead><tbody><tr><td>تفاعل الأنود</td><td>LiC₆(s) → C₆(s) + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Li⁺</span>(aq) + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span></td></tr><tr><td>تفاعل الكاثود</td><td>CoO₂(s) + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Li⁺</span>(aq) + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → LiCoO₂(s)</td></tr></tbody></table>
-<p class="eq" dir="ltr" style="text-align:center">LiC₆(s) + CoO₂(s) ⇌ C₆(s) + LiCoO₂(s)   ،   E°cell = 3 V</p>
-<p>أثناء التفريغ بتنتقل أيونات الليثيوم من الأنود للكاثود خلال الإلكتروليت، وأثناء الشحن بترجع في الاتجاه العكسي، ولهذا السبب بتسمى بطارية «أيون الليثيوم».</p>
-</section><section class="body-sec"><h2>٦. مقارنة سريعة بين الخلايا</h2>
-<table class="book-table wide"><thead><tr><th>الخلية</th><th>النوع</th><th>الأنود</th><th>الكاثود</th><th>الإلكتروليت</th><th>الجهد</th></tr></thead><tbody><tr><td>دانيال</td><td>جلفانية بسيطة</td><td>Zn</td><td>Cu</td><td>ZnSO₄ / CuSO₄</td><td>1.10 V</td></tr><tr><td>الزئبق</td><td>أولية</td><td>Zn</td><td>HgO</td><td>KOH</td><td>1.35 V</td></tr><tr><td>خلية الوقود</td><td>أولية (وقود مستمر)</td><td>H₂ عند القطب الأول</td><td>O₂ عند القطب الثاني</td><td>KOH</td><td>1.23 V</td></tr><tr><td>مركم الرصاص</td><td>ثانوية</td><td>Pb إسفنجي</td><td>PbO₂</td><td>H₂SO₄ مخفف</td><td>2.05 V للخلية / 12 V للبطارية</td></tr><tr><td>أيون الليثيوم</td><td>ثانوية</td><td>LiC₆</td><td>LiCoO₂</td><td>LiPF₆ في مذيب عضوي</td><td>3 V</td></tr></tbody></table>
-</section><section class="body-sec"><h2>٧. مسائل محلولة</h2>
-<h3 class="sub-h">مثال ١: عدد خلايا بطارية السيارة</h3>
-<p>بطارية سيارة مكوّنة من خلايا مركم رصاص موصلة على التوالي، وجهد الخلية الواحدة 2.05 فولت. كم خلية نحتاج للحصول على 12 فولت تقريبًا؟</p>
-<p><b>الحل:</b> عدد الخلايا = 12 ÷ 2.05 ≈ 5.85، يعني <b>6 خلايا</b>، والجهد الكلي = 6 × 2.05 = 12.3 فولت (تُقرأ عمليًا 12 فولت).</p>
-<h3 class="sub-h">مثال ٢: جهد خلية الوقود من جهود الأقطاب</h3>
-<p>احسب جهد خلية الوقود إذا كان جهد اختزال الأكسجين في الوسط القلوي 0.40 فولت وجهد أكسدة الهيدروجين 0.83 فولت.</p>
-<p class="eq" dir="ltr" style="text-align:center">E°cell = E°(اختزال الكاثود) + E°(أكسدة الأنود) = 0.40 + 0.83 = 1.23 V</p>
-<h3 class="sub-h">مثال ٣: كتلة PbSO₄ المتكوّنة</h3>
-<p>خلية مركم رصاص تفاعل فيها 0.5 مول من الرصاص. احسب كتلة كبريتات الرصاص المتكوّنة (Pb = 207، S = 32، O = 16).</p>
-<p><b>الحل:</b> من المعادلة الكلية، كل 1 مول Pb بيدي 2 مول PbSO₄، إذن عدد مولات PbSO₄ = 1 مول. والكتلة المولية = 207 + 32 + 64 = 303 جم/مول، إذن الكتلة = <b>303 جم</b>.</p>
-</section><section class="body-sec"><h2>أسئلة مراجعة</h2>
-<h3 class="sub-h">أكمل</h3>
-<details class="qa"><summary>١. البطارية الأولية هي التي ......، أما البطارية الثانوية فهي التي ......</summary><div class="qa-a"><b>الإجابة:</b> لا يمكن إعادة شحنها لأن تفاعلها غير انعكاسي / يمكن إعادة شحنها لأن تفاعلها انعكاسي</div></details>
-<details class="qa"><summary>٢. في بطارية السيارة، الأنود عبارة عن ...... والكاثود عبارة عن ...... والإلكتروليت ......</summary><div class="qa-a"><b>الإجابة:</b> شبكة رصاص مملوءة برصاص إسفنجي / شبكة رصاص مملوءة بثاني أكسيد الرصاص / محلول حمض كبريتيك مخفف</div></details>
-<details class="qa"><summary>٣. القوة الدافعة الكهربية لخلية الوقود تساوي ...... فولت، والناتج النهائي لتفاعلها هو ......</summary><div class="qa-a"><b>الإجابة:</b> 1.23 / الماء</div></details>
-<details class="qa"><summary>٤. عند شحن مركم الرصاص يتحول PbSO₄ إلى ...... عند الأنود وإلى ...... عند الكاثود</summary><div class="qa-a"><b>الإجابة:</b> رصاص إسفنجي Pb / ثاني أكسيد الرصاص PbO₂</div></details>
-<h3 class="sub-h">علل لما يأتي</h3>
-<details class="qa"><summary>١. أهمية خلايا الوقود بالنسبة لمركبات الفضاء.</summary><div class="qa-a"><b>الإجابة:</b> لأنها تعطي طاقة كهربية عالية بالنسبة لوزنها، وماءها الناتج نقي ويمكن استخدامه كمياه شرب لرواد الفضاء، فبتوفر الطاقة والماء في نفس الوقت.</div></details>
-<details class="qa"><summary>٢. تفضل بطارية أيون الليثيوم عن بطارية الرصاص المركم في بعض السيارات الحديثة.</summary><div class="qa-a"><b>الإجابة:</b> لأن الليثيوم أخف فلز معروف، فتعطي كمية كبيرة من الطاقة بالنسبة لوزنها وحجمها، وجهده الاختزالي الأصغر (−3.04 فولت) يجعل جهد الخلية 3 فولت.</div></details>
-<details class="qa"><summary>٣. يُقاس تركيز حمض البطارية لمعرفة حالة شحنها.</summary><div class="qa-a"><b>الإجابة:</b> لأن تفاعل التفريغ يستهلك أيونات الهيدروجين والكبريتات وينتج ماءً، فتقل كثافة الحمض؛ فكثافة 1.28 g/cm³ تعني بطارية مشحونة تمامًا، وأقل من 1.2 تعني حاجة لإعادة الشحن.</div></details>
-<h3 class="sub-h">اختر الإجابة الصحيحة</h3>
-<details class="qa"><summary>١. أي مما يلي خلية أولية؟ (مركم الرصاص / خلية الزئبق / بطارية أيون الليثيوم)</summary><div class="qa-a"><b>الإجابة:</b> خلية الزئبق</div></details>
-<details class="qa"><summary>٢. في خلية الزئبق، القطب الموجب هو: (الخارصين / أكسيد الزئبق / البلاتين)</summary><div class="qa-a"><b>الإجابة:</b> أكسيد الزئبق HgO</div></details>
-<h3 class="sub-h">مسائل</h3>
-<details class="qa"><summary>١. بطارية مكوّنة من 6 خلايا مركم رصاص موصلة على التوالي، جهد الخلية 2.05 فولت. احسب الجهد الكلي.</summary><div class="qa-a"><b>الإجابة:</b> 6 × 2.05 = 12.3 فولت</div></details>
-<details class="qa"><summary>٢. بطارية مركم رصاص كثافة حمضها 1.15 g/cm³. ما حالتها؟ وما الإجراء اللازم؟</summary><div class="qa-a"><b>الإجابة:</b> الكثافة أقل من 1.2 g/cm³، إذن البطارية فقدت شحنتها وتحتاج إعادة شحن بمصدر تيار مستمر بجهد أكبر قليلًا من جهدها.</div></details>
 </section>
+<section class="body-sec"><h2>١. متسلسلة الجهود الكهربية</h2>
+<p>قام العلماء بقياس جهود المناصر باستخدام <b>قطب الهيدروجين القياسي</b> وترتيبهم في متسلسلة تعرف بمتسلسلة الجهود الكهربية.</p>
+<p><b>متسلسلة الجهود الكهربية للمناصر:</b> هي ترتيب المناصر ترتيبًا تنازليًا تبعًا لجهود اختزالها السالبة، تصاعديًا تبعًا لجهود اختزالها الموجبة.</p>
+<p><b>أو:</b> هي ترتيب المناصر ترتيبًا تنازليًا تبعًا لجهود تأكسدها الموجبة، تصاعديًا تبعًا لجهود تأكسدها السالبة، بالنسبة لجهد قطب الهيدروجين القياسي.</p>
+<table class="book-table wide"><thead><tr><th>المنصر</th><th>تفاعل نصف الخلية</th><th>جهد الاختزال القياسي E°<sub>red</sub> (V)</th><th>جهد الأكسدة القياسي E°<sub>oxid</sub> (V)</th></tr></thead><tbody><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Li</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Li⁺</span> + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Li°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-3.045</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+3.045</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">K</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">K⁺</span> + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → K°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-2.925</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+2.925</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Ca</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ca²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Ca°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-2.87</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+2.87</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Na</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Na⁺</span> + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Na°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-2.714</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+2.714</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Mg</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Mg²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Mg°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-2.37</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+2.37</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Al</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Al³⁺</span> + 3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Al°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-1.66</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+1.66</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Zn</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Zn°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-0.76</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+0.76</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Cr</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cr³⁺</span> + 3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Cr°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-0.74</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+0.74</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Fe</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Fe²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Fe°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-0.44</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+0.44</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Cd</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cd²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Cd°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-0.403</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+0.403</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Ni</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ni²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Ni°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-0.25</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+0.25</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Sn</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Sn²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Sn°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-0.14</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+0.14</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Pb</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Pb²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Pb°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-0.126</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+0.126</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">H₂</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → H₂</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">0.000</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">0.000</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Cu</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Cu°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+0.34</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-0.34</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">I₂</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">I₂ + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">I⁻</span></span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+0.533</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-0.533</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Hg</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Hg²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Hg°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+0.789</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-0.789</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Ag</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ag⁺</span> + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Ag°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+0.799</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-0.799</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Br₂</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Br₂ + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Br⁻</span></span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+1.08</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-1.08</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Cl₂</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Cl₂ + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl⁻</span></span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+1.360</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-1.360</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Au</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Au³⁺</span> + 3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Au°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+1.50</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-1.50</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">F₂</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">F₂ + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">F⁻</span></span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">+2.87</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">-2.87</span></td></tr></tbody></table>
+<p class="note">لاحظ إن كل نصف خلية ليه قيمتين: جهد اختزال وجهد أكسدة، والقيمتين متساويتان في المقدار ومختلفتان في الإشارة فقط، وده اللي بيخلّي المتسلسلة تنفع تتقرأ من فوق لتحت أو من تحت لفوق. وفي الجدول المطبوع جاء جهد أكسدة اليود ‎-0.535‎ وهو خطأ مطبعي، والصحيح ‎-0.533‎ لأن جهد الأكسدة = سالب جهد الاختزال بنفس المقدار.</p>
+</section>
+<section class="body-sec"><h2>٢. ملاحظات على متسلسلة الجهود الكهربية</h2>
+<p>ومن متسلسلة الجهود الكهربية نلاحظ أن:</p>
+<ol class="bul">
+<li><b>المناصر ذات جهود الاختزال الأكثر سالبية</b> تقع في قمة المتسلسلة وتعمل كعوامل مختزلة قوية، حيث تميل لفقد الإلكترونات بسهولة.</li>
+<li><b>المناصر ذات جهود الاختزال الأكثر إيجابية</b> تقع أسفل المتسلسلة وتعمل كعوامل مؤكسدة قوية، حيث تميل لاكتساب الإلكترونات.</li>
+<li><b>عناصر أعلى المتسلسلة</b> تحل محل المناصر التي تليها في محاليل أملاحها، وكلما زاد البعد بين العنصرين في المتسلسلة زادت سرعة الإحلال.</li>
+<li><b>جميع المناصر التي تقع أعلى الهيدروجين</b> تحل محل الهيدروجين في محاليل الأحماض.</li>
+</ol>
+<p class="eq" dir="ltr" style="text-align:center">Fe<sub>(s)</sub> + 2HCl<sub>(aq)</sub> → FeCl<sub>2(aq)</sub> + H<sub>2(g)</sub> ↑</p>
+<p>وكما زادت القيمة السالبة لجهد الاختزال تزداد قدرة المنصر على الإحلال محل الهيدروجين.</p>
+</section>
+<section class="body-sec"><h2>٣. علل، وفرق مهم بين متسلسلتين</h2>
+<details class="qa"><summary>علل لما يأتي: لا يحل النحاس محل الهيدروجين في أي من الماء والأحماض المخففة، ولكن يحل الصوديوم محل هيدروجين كل من الماء والأحماض.</summary><div class="qa-a"><b>الإجابة:</b> لأن النحاس يلي الهيدروجين في متسلسلة الجهود الكهربية (جهد أكسدة النحاس أقل من جهد أكسدة الهيدروجين)، أما الصوديوم فيسبق الهيدروجين في متسلسلة الجهود الكهربية (جهد أكسدة الصوديوم أكبر من جهد أكسدة الهيدروجين).</div></details>
+<p class="note"><b>ملاحظة هامة:</b> تختلف متسلسلة الجهود الكهربية عن متسلسلة النشاط الكيميائي.</p>
+<p>الفرق إن متسلسلة النشاط الكيميائي ترتيب لنشاط العناصر في التفاعلات عمومًا، أما متسلسلة الجهود الكهربية فمبنية على <b>قياس كمّي</b> لجهد كل نصف خلية بالنسبة لقطب الهيدروجين القياسي، وعشان كده هي اللي بنستخدمها في حساب القوة الدافعة الكهربية وتحديد الأنود والكاثود.</p>
+</section>
+<section class="body-sec"><h2>٤. جهد الاختزال وجهد الأكسدة لنصف الخلية</h2>
+<p>ويلاحظ أن لكل نصف خلية قياسي قيمتين، إحداهما سالبة والأخرى موجبة، حيث يكون:</p>
+<p class="eq" dir="ltr" style="text-align:center">جهد الاختزال القياسي = − جهد الأكسدة القياسي</p>
+<p><b>مثال:</b></p>
+<table class="book-table"><thead><tr><th>نصف الخلية</th><th>نوع العملية</th><th>الجهد</th></tr></thead><tbody><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Zn° → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span></span></td><td>أكسدة (oxidation)</td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">E° = +0.76 V</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Zn°</span></td><td>اختزال (reduction)</td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">E° = −0.76 V</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Cu°</span></td><td>اختزال (reduction)</td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">E° = +0.34 V</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Cu° → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span></span></td><td>أكسدة (oxidation)</td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">E° = −0.34 V</span></td></tr></tbody></table>
+<p>فالخارصين جهد أكسدته موجب (+0.76V) لأنه فلز نشط يتأكسد بسهولة، وجهد اختزال أيوناته سالب. والنحاس العكس: جهد اختزال أيوناته موجب (+0.34V) وجهد أكسدته سالب، لأنه فلز محدود النشاط.</p>
+</section>
+<section class="body-sec"><h2>٥. المتسلسلة بتفيدنا في إيه</h2>
+<p>مما سبق نستنتج أن متسلسلة الجهود الكهربية تمكّننا من معرفة:</p>
+<ol class="bul">
+<li>تحديد مدى إمكانية حدوث تفاعل أكسدة واختزال بين المناصر والأيونات المختلفة.</li>
+<li>تحديد مدى إمكانية إحلال فلزات محل بعضها في محاليل أملاحها أو محل هيدروجين الماء والأحماض.</li>
+<li>تحديد مواقع المناصر بالنسبة لبعضها عندما يُغمس كل عنصر في محلول عنصر آخر.</li>
+<li>تحديد <b>e.m.f</b> عند تكوين خلية جلفانية أو تحليلية.</li>
+</ol>
+</section>
+<section class="body-sec"><h2>٦. صور الأكسدة والصور الاختزال</h2>
+<p><b>ملاحظات هامة:</b></p>
+<ol class="bul">
+<li>تحدث عملية <b>الأكسدة</b> لذرات الفلز وأيونات اللافلز.</li>
+<li>تحدث عملية <b>الاختزال</b> لكاتيونات الفلز وذرات اللافلز.</li>
+<li><b>الصورة المتأكسدة</b> تكون أيونات الفلز وذرات اللافلز.</li>
+<li><b>الصورة المختزلة</b> تكون أيونات اللافلز وذرات الفلز.</li>
+</ol>
+<table class="book-table wide"><thead><tr><th>العنصر</th><th>الصورة المختزلة</th><th>الصورة المتأكسدة</th><th>عملية الأكسدة تحدث لـ</th><th>عملية الاختزال تحدث لـ</th></tr></thead><tbody><tr><td>فلز (Zn)</td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Zn°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span></span></td><td>ذرات الفلز</td><td>كاتيونات الفلز</td></tr><tr><td>لافلز (Cl₂)</td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl⁻</span></span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Cl₂</span></td><td>أيونات اللافلز</td><td>ذرات اللافلز</td></tr></tbody></table>
+</section>
+<section class="body-sec"><h2>٧. الطريقة «الصفرية» في شرح المتسلسلة</h2>
+<ul class="bul">
+<li>المنصر الأعلى في جهد التأكسد يتأكسد بسهولة.</li>
+<li>المنصر الأعلى في جهد الاختزال يُختزل بسهولة.</li>
+</ul>
+<p>ومن دراسة الجهود الكهربية نجد أن:</p>
+<table class="book-table wide"><thead><tr><th>عناصر أعلى المتسلسلة</th><th>عناصر أسفل المتسلسلة</th></tr></thead><tbody><tr><td>جهد أكسدتها موجب، وجهد اختزال أيوناتها سالب</td><td>جهد أكسدتها سالب، وجهد اختزال أيوناتها موجب</td></tr><tr><td>عناصر نشطة</td><td>عناصر محدودة النشاط</td></tr><tr><td>لا توجد منفردة في الطبيعة</td><td>توجد منفردة في الطبيعة</td></tr><tr><td>تتميز بكبر جهد تأكسدها وصغر جهد اختزالها</td><td>تتميز بكبر جهد اختزالها وصغر جهد أكسدتها</td></tr><tr><td>تتأكسد بسهولة ويصعب اختزال أيوناتها</td><td>أيوناتها تُختزل بسهولة ويصعب أكسدة ذراتها</td></tr><tr><td>عوامل مختزلة قوية</td><td>عوامل مؤكسدة قوية</td></tr><tr><td>تعمل كأنود عند توصيلها بقطب الهيدروجين القياسي أو عند توصيلها بقطب من المناصر التي تليها</td><td>تعمل ككاثود عند توصيلها بقطب الهيدروجين القياسي أو عند توصيلها بقطب من المناصر التي تسبقها</td></tr><tr><td>تحل محل المناصر التي تليها في محاليلها</td><td>لا تحل محل الهيدروجين في محاليل الأحماض</td></tr><tr><td>تحل محل الهيدروجين في محاليل الأحماض</td><td>تُصنع أوعية منها لحفظ محاليل المناصر التي تسبقها</td></tr></tbody></table>
+</section>
+<section class="body-sec"><h2>٨. علل، وحالة الليثيوم</h2>
+<details class="qa"><summary>علل لما يأتي: لا يُحفظ محلول فهلنج في وعاء من الحديد.</summary><div class="qa-a"><b>الإجابة:</b> لأن الحديد من عناصر مقدمة المتسلسلة، فيحل محل النحاس الموجود في محلول فهلنج: <span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Fe<sub>(s)</sub> + CuSO<sub>4(aq)</sub> → FeSO<sub>4(aq)</sub> + Cu<sub>(s)</sub></span>، فيتلف المحلول.</div></details>
+<p class="note"><b>ملاحظة هامة:</b> لا يسلك الليثيوم سلوك العامل المؤكسد في التفاعل الكيميائي، فهو يعمل دائمًا كأنود. والسبب إن جهده الاختزالي هو الأكثر سالبية في المتسلسلة ‎(-3.045 V)‎، فذراته تفقد الإلكترونات بسهولة شديدة ولا تقدر تكسبها.</p>
+</section>
+<section class="body-sec"><h2>٩. مقربات: نشاط الفلز ومحل الهيدروجين</h2>
+<ul class="bul">
+<li><b>الفلز شديد النشاط</b> مثل <b>Mg</b> ← يحل محل أيونات <b><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H⁺</span></b> في الماء البارد والأحماض.</li>
+<li><b>الفلز متوسط النشاط</b> مثل <b>Fe</b> ← يحل محل أيونات <b><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H⁺</span></b> في الأحماض والماء الساخن.</li>
+<li><b>الفلز محدود النشاط</b> مثل (Cu - Ag - Au - Pt) ← لا يحل محل أيونات <b><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H⁺</span></b> في الأحماض والماء الساخن.</li>
+</ul>
+<details class="qa"><summary>تدريب: ثلاثة عناصر A و B و C: العنصر A يتفاعل مع حمض HCl البارد، والعنصر B يتفاعل مع حمض HCl الساخن فقط، والعنصر C لا يتفاعل مع حمض HCl. أي مما يأتي يمثل خلية جلفانية لها أكبر قيمة emf؟ (أ) B كاثود و C أنود الخلية (ب) H₂ كاثود و C أنود الخلية (ج) A أنود و C كاثود الخلية (د) H₂ كاثود و B أنود الخلية</summary><div class="qa-a"><b>الإجابة:</b> الإجابة (ج). العنصر A نشط ويسبق الهيدروجين في المتسلسلة، والعنصر B متوسط النشاط ويسبق الهيدروجين كذلك، والعنصر C لا يتفاعل مع الحمض فهو يلي الهيدروجين. وأكبر قوة دافعة كهربية تتحقق دائمًا بين العنصرين الأبعد عن بعضهما في المتسلسلة، وهما A و C، ويكون A أنود (يتأكسد) و C كاثود.</div></details>
+</section>
+<section class="body-sec"><h2>١٠. مقربات: تحديد موضع فلز بالنسبة لفلز آخر</h2>
+<p>عند غمس كل عنصر في محلول أيونات العنصر الآخر، بنشوف أنهي تفاعل بيحدث وبنرتّب على أساسه. مثال: العناصر X و Y و Z:</p>
+<p class="eq" dir="ltr" style="text-align:center">X<sub>(s)</sub> + YSO<sub>4(aq)</sub> → XSO<sub>4(aq)</sub> + Y<sub>(s)</sub></p>
+<p class="eq" dir="ltr" style="text-align:center">X<sub>(s)</sub> + ZSO<sub>4(aq)</sub> → XSO<sub>4(aq)</sub> + Z<sub>(s)</sub></p>
+<p class="eq" dir="ltr" style="text-align:center">Y<sub>(s)</sub> + ZSO<sub>4(aq)</sub> → لا يحدث تفاعل</p>
+<p>من التفاعل الأول والثاني: X حل محل كل من Y و Z، فهو أكثرهم نشاطًا. ومن التفاعل الثالث: Y ما قدرش يحل محل Z، فهو أقل نشاطًا من Z. إذن ترتيب الفلزات السابقة في المتسلسلة حسب جهد الأكسدة:</p>
+<p class="eq" dir="ltr" style="text-align:center">X  &gt;  Z  &gt;  Y</p>
+<p><b>تدريب:</b> العناصر W و X و Y و Z أربعة عناصر فلزية أُجريت عليها التفاعلات التالية:</p>
+<ol class="bul">
+<li>الفلز Z + أكسيد W ← أكسيد Z + الفلز W</li>
+<li>الفلز X + أكسيد Z ← لا يحدث تفاعل</li>
+<li>الفلز X + أكسيد Y ← أكسيد X + الفلز Y</li>
+<li>الفلز X + أكسيد W ← لا يحدث تفاعل</li>
+</ol>
+<p>فإن ترتيب هذه الفلزات حسب نشاطها كالتالي: (أ) Y أصغر من X أصغر من W أصغر من Z &nbsp;&nbsp; (ب) Y أصغر من Z أصغر من W أصغر من X &nbsp;&nbsp; (ج) X أكبر من Y أكبر من Z أكبر من W &nbsp;&nbsp; (د) X أكبر من Z أكبر من W أكبر من Y</p>
+<p><b>الإجابة (أ).</b> من التجربة الأولى: Z حل محل W في أكسيده، إذن Z أكبر من W. ومن الثانية: X ما حلش محل Z، إذن Z أكبر من X. ومن الثالثة: X حل محل Y، إذن X أكبر من Y. ومن الرابعة: X ما حلش محل W، إذن W أكبر من X. بجمع النتائج: <b>Z أكبر من W أكبر من X أكبر من Y</b>، وده نفس ترتيب الاختيار (أ) مكتوب من الأصغر للأكبر.</p>
+</section>
+<section class="body-sec"><h2>١١. مقربات: إحلال فلز محل أيونات فلز آخر</h2>
+<p><b>الفلز الأكثر نشاطًا</b> (الأكبر في جهد الأكسدة) يحل محل أيونات <b>الفلز الأقل نشاطًا</b> (الأقل في جهد الأكسدة)، أي يختزلها.</p>
+<p class="eq" dir="ltr" style="text-align:center">Zn<sub>(s)</sub> + CuSO<sub>4(aq)</sub> → ZnSO<sub>4(aq)</sub> + Cu<sub>(s)</sub></p>
+<details class="qa"><summary>تدريب: إذا علمت أن المنصر X أكثر نشاطًا من المنصر Y و Z، وعند وضع ساق من فلز المنصر Y في محلول Z لا يحدث ترسيب، فعند وضع ساق من فلز المنصر Z في محلول يحتوي على كلوريدات X و Y، يحدث كلٌّ مما يأتي ما عدا ......... (أ) يزداد تركيز <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Z²⁺</span> ويقل تركيز <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Y²⁺</span> (ب) يحتوي المحلول على أيونات <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Z²⁺</span> و <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X²⁺</span> و <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl⁻</span> (ج) تقل كتلة Z ويزداد تركيز <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X²⁺</span> (د) يُختزل <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Y²⁺</span> ويتوقف التفاعل بعد فترة</summary><div class="qa-a"><b>الإجابة:</b> الإجابة (ج). من المعطى الأول: X أكبر من Y و X أكبر من Z. ومن المعطى الثاني: Y ما قدرش يحل محل Z، إذن Z أكبر من Y. فالترتيب: X أكبر من Z أكبر من Y. وعند وضع Z في محلول فيه <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X²⁺</span> و <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Y²⁺</span>، فـ Z يقدر يختزل <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Y²⁺</span> فقط (لأنه أكبر منه نشاطًا) وما يقدرش يختزل <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X²⁺</span> (لأن X أكبر منه). إذن: تركيز <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Z²⁺</span> يزيد، وتركيز <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Y²⁺</span> يقل، و <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X²⁺</span> ثابت، وكتلة Z تقل، والتفاعل يتوقف لما تنضب أيونات <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Y²⁺</span>. الاختيار (ج) هو الخطأ لأنه بيقول إن تركيز <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X²⁺</span> يزداد، والحقيقة إنه ثابت.</div></details>
+<p class="note">الكتاب كتب ترتيب الفلزات في الحل المطبوع بالشكل Y أكبر من Z أكبر من X، وهو نفس الترتيب لكن مقلوب الاتجاه (من الأقل نشاطًا إلى الأعلى)، وعشان كده الاختيار الصحيح هو (ج) زي ما وضّحنا من المعطيات نفسها.</p>
+</section>
+<section class="body-sec"><h2>١٢. مقربات: لون المحلول بيقولنا مين الأكثر نشاطًا</h2>
+<p>عند وضع فلز X في محلول الفلز Y الملوّن، بمرور الزمن لوحظ عدم تغيّر لون المحلول Y، لأن الفلز X لا يستطيع أن يحل محل أيونات Y في محاليل أملاحه. وعند عمل خلية جلفانية مكونة من X و Y يكون <b>X هو الكاثود</b> و <b>Y هو الأنود</b>.</p>
+<details class="qa"><summary>تدريب: أمامك دورق A ودورق B، ادرسهما جيدًا ثم أجب. دورق A فيه محلول YSO₄ أزرق اللون، ودورق B فيه محلول XSO₄ أخضر اللون. إذا علمت أن Y أكثر نشاطًا من X، فإنه عند وضع ساق من Y في محلول XSO₄ يحدث كلٌّ مما يأتي ما عدا ......... (أ) يقل تركيز <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X²⁺</span> ويزداد تركيز <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Y²⁺</span> (ب) تزداد حدة اللون الأزرق وتقل حدة اللون الأخضر (ج) تنتج طاقة كهربية بسبب التفاعل X° + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Y²⁺</span> → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X²⁺</span> + Y° (د) يظل تركيز <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">SO₄²⁻</span> ثابتًا وتزداد كتلة X المترسبة</summary><div class="qa-a"><b>الإجابة:</b> الإجابة (ج). Y أكثر نشاطًا من X، فهو اللي يتأكسد ويدخل المحلول، و X هو اللي تختزل أيوناته وتترسب. فالتفاعل الصح هو Y° + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X²⁺</span> → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Y²⁺</span> + X°. الاختيار (ج) مكتوب فيه تفاعل معكوس (X هو اللي يتأكسد)، وكمان ما فيش تيار كهربي في الحالة دي لأن الإحلال بيحدث في نفس الإناء على تلامس مباشر بين الفلز والمحلول، من غير خلية بنصفي خلية وقنطرة ملحية.</div></details>
+</section>
+<section class="body-sec"><h2>١٣. اللافلزات في المتسلسلة</h2>
+<p><b>مقربات:</b> أيونات اللافلز ذات جهد الاختزال الأقل تختزل ذرات اللافلز ذات جهد الاختزال الأكبر.</p>
+<table class="book-table"><thead><tr><th>اللافلز</th><th>جهد اختزاله (V)</th></tr></thead><tbody><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">F₂</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">2.87</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Cl₂</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">1.36</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Br₂</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">1.07</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">I₂</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">0.54</span></td></tr></tbody></table>
+<details class="qa"><summary>تدريب: بدراسة الجدول الذي أمامك، أيٌّ من التفاعلات التالية تحدث بشكل تلقائي؟ (أ) 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl⁻</span> + Br₂ → 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Br⁻</span> + Cl₂ (ب) 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">F⁻</span> + Cl₂ → F₂ + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl⁻</span> (ج) 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Br⁻</span> + F₂ → Br₂ + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">F⁻</span> (د) 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Br⁻</span> + I₂ → Br₂ + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">I⁻</span></summary><div class="qa-a"><b>الإجابة:</b> الإجابة (ج). ترتيب اللافلزات في المتسلسلة: F₂ أكبر من Cl₂ أكبر من Br₂ أكبر من I₂، والأقوى في جهد الاختزال هو اللي يقدر يأكسد الأضعف منه. الفلور أقوى عامل مؤكسد (2.87V)، فهو يأكسد أيونات البروم: 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Br⁻</span> + F₂ → Br₂ + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">F⁻</span>. أما باقي الاختيارات فبتحتاج لافلز أضعف يأكسد أيونات لافلز أقوى، وده ما بيحدثش تلقائيًا.</div></details>
+</section>
+<section class="body-sec"><h2>١٤. القوة الدافعة الكهربية e.m.f وقوانين حسابها</h2>
+<p>ولحساب <b>ق.د.ك</b> يُستخدم أحد القوانين التالية:</p>
+<p class="eq" dir="ltr" style="text-align:center">e.m.f = جهد تأكسد الأنود − جهد تأكسد الكاثود</p>
+<p class="eq" dir="ltr" style="text-align:center">e.m.f = جهد اختزال الكاثود − جهد اختزال الأنود</p>
+<p class="eq" dir="ltr" style="text-align:center">e.m.f = جهد تأكسد الأنود + جهد اختزال الكاثود</p>
+<p>القوانين الثلاثة بتدّي نفس النتيجة، فاختار اللي البيانات معاك مناسبه. ولو جهد الأنود والكاثود الاتنين مكتوبين كجهود اختزال، الأسهل القانون التاني: جهد اختزال الكاثود ناقص جهد اختزال الأنود.</p>
+</section>
+<section class="body-sec"><h2>١٥. حساب ق.د.ك لخلية دانيال وإشارتها</h2>
+<p><b>حساب ق.د.ك لخلية دانيال:</b> الخارصين أنود والنحاس كاثود.</p>
+<p class="eq" dir="ltr" style="text-align:center">e.m.f = 0.76 − (−0.34) = +1.1 V</p>
+<p>والإشارة <b>الموجبة</b> لـ e.m.f تدل على أن الخلية <b>جلفانية</b> وأن تفاعل الأكسدة والاختزال <b>تلقائي</b> وينتج عنها تيار كهربي.</p>
+<p>والإشارة <b>السالبة</b> لـ e.m.f تدل على أن الخلية <b>تحليلية</b> وأن تفاعل الأكسدة والاختزال <b>غير تلقائي</b>، وتستمد التيار الكهربي من مصدر خارجي لإحداث تفاعل أكسدة واختزال غير تلقائي.</p>
+</section>
+<section class="body-sec"><h2>١٦. ملاحظات هامة على e.m.f</h2>
+<ol class="bul">
+<li>كلما زاد البعد بين عنصرين في المتسلسلة تزداد سرعة الإحلال، فتزداد القوة الدافعة الكهربية e.m.f.</li>
+<li>إذا كان: <p class="eq" dir="ltr" style="text-align:center">X → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> ,  E<sub>cell</sub> = Y</p> فعند عكس العملية يتم عكس إشارة الجهد: <p class="eq" dir="ltr" style="text-align:center"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → X ,  E<sub>cell</sub> = −Y</p></li>
+<li>عند ضرب المعادلة في معامل يظل الجهد كما هو: <p class="eq" dir="ltr" style="text-align:center">2X → 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X²⁺</span> + 4<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> ,  E<sub>cell</sub> = Y</p></li>
+</ol>
+<p class="note">السبب إن الجهد <b>شدة</b> مش <b>كمية</b>: بيعتمد على نوع المادة وتركيزها، مش على كمية المادة اللي بتتفاعل. عشان كده مضاعفة المعادلة بتضاعف كمية الكهربية (عدد الكولوم) لكن ما بتغيّرش فرق الجهد.</p>
+</section>
+<section class="body-sec"><h2>١٧. علل: نوع الخلية من إشارة ق.د.ك</h2>
+<details class="qa"><summary>علل لما يأتي: يمكن التعرف على نوع الخلية من إشارة ق.د.ك.</summary><div class="qa-a"><b>الإجابة:</b> حيث إن الإشارة الموجبة لـ ق.د.ك تدل على أن الخلية جلفانية، بينما الإشارة السالبة تدل على أنها خلية تحليلية.</div></details>
+</section>
+<section class="body-sec"><h2>١٨. مثال محلول: عنصران X و Y</h2>
+<p><b>مثال:</b> عنصران X و Y جهود أكسدتهما 0.8V و 2.5V على الترتيب، وكان X أحادي التكافؤ و Y ثنائي التكافؤ. وعند توصيلهما لعمل خلية، عيّن كلًّا من: الأنود، الكاثود، التفاعل الكلي، الرمز الاصطلاحي، ق.د.ك، نوع الخلية.</p>
+<table class="book-table wide"><thead><tr><th>البند</th><th>الإجابة</th></tr></thead><tbody><tr><td>جهود الأكسدة</td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">X = 0.8 V</span> &nbsp;&nbsp; <span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Y = 2.5 V</span></td></tr><tr><td>الأنود</td><td>Y (الأكبر في جهد الأكسدة، فهو اللي يتأكسد)</td></tr><tr><td>تفاعل الأنود</td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Y° → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Y²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span></span> &nbsp;(oxidation)</td></tr><tr><td>الكاثود</td><td>X (الأصغر في جهد الأكسدة)</td></tr><tr><td>تفاعل الكاثود</td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → 2X°</span> &nbsp;(reduction)</td></tr><tr><td>التفاعل الكلي</td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Y° + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X⁺</span> → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Y²⁺</span> + 2X°</span></td></tr><tr><td>الرمز الاصطلاحي</td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Y° / <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Y²⁺</span> // 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X⁺</span> / 2X°</span></td></tr><tr><td>ق.د.ك</td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">e.m.f = 2.5 − 0.8 = +1.7 V</span></td></tr><tr><td>نوع الخلية</td><td>جلفانية، لأن ق.د.ك بإشارة موجبة</td></tr></tbody></table>
+<p>لاحظ إن X أحادي التكافؤ، فاتزّن تفاعل الكاثود بمعامل 2 عشان عدد الإلكترونات يتساوى مع تفاعل الأنود (2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span>).</p>
+</section>
+<section class="body-sec"><h2>١٩. مثال محلول: ترتيب الأنصاف وأكبر ق.د.ك</h2>
+<p><b>مثال:</b> رتّب الأنصاف التالية تصاعديًا حسب قوتها كعوامل مختزلة، ثم اكتب الرمز الاصطلاحي للخلية الجلفانية التي تعطي أكبر قوة دافعة كهربية من أنصاف الخلايا التالية، موضحًا اتجاه سريان التيار الكهربي فيها:</p>
+<table class="book-table"><thead><tr><th>نصف الخلية</th><th>الجهد</th></tr></thead><tbody><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span>/Zn°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">E° = −0.76 V</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Mg²⁺</span>/Mg°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">E° = −2.37 V</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl⁻</span>/Cl₂</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">E° = −1.36 V</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">K⁺</span>/K°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">E° = −2.925 V</span></td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Pt²⁺</span>/Pt°</span></td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">E° = +1.2 V</span></td></tr></tbody></table>
+<p><b>١- ترتيب الفلزات حسب قوتها كعوامل مختزلة:</b></p>
+<p class="eq" dir="ltr" style="text-align:center">K  &gt;  Mg  &gt;  Zn  &gt;  Pt  &gt;  Cl₂</p>
+<p>الفلز الأكثر سالبية في جهد الاختزال هو الأقوى كعامل مختزل، واللافلز (Cl₂) هو الأضعف كعامل مختزل لأنه أقوى العوامل المؤكسدة.</p>
+<p><b>٢- الرمز الاصطلاحي:</b></p>
+<p class="eq" dir="ltr" style="text-align:center">K° / <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">K⁺</span>  //  Cl₂ / 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cl⁻</span></p>
+<p>حيث K هو الأنود (يتأكسد) و Cl₂ هو الكاثود (تختزل ذراته إلى أيونات).</p>
+<p><b>٣- أكبر قوة دافعة كهربية</b> تتحقق عند توصيل K مع Cl₂:</p>
+<p class="eq" dir="ltr" style="text-align:center">e.m.f = 1.36 − (−2.925) = +4.285 V</p>
+<p class="note">في الجدول المطبوع جاء جهد نصف خلية الكلور بإشارة سالبة ‎(-1.36V)‎، والقيمة الصحيحة لجهد اختزاله هي ‎+1.36V‎، وعليها يكون الحساب: ‎1.36 − (−2.925) = +4.285V‎، وهو نفس الناتج المطبوع. والاتجاه: التيار في السلك من الكاثود (Cl₂) إلى الأنود (K)، والإلكترونات في الاتجاه المعاكس.</p>
+</section>
+<section class="body-sec"><h2>٢٠. من المثال السابق، استنتج</h2>
+<ol class="bul">
+<li>كم خلية جلفانية يكون فيها البلاتين أنود؟ <b>واحدة</b> (عند توصيله مع الكلور).</li>
+<li>كم خلية جلفانية يكون فيها البلاتين كاثود؟ <b>3</b> (عند توصيله مع البوتاسيوم والماغنسيوم والخارصين).</li>
+<li>كم خلية جلفانية يكون فيها الماغنسيوم أنود؟ <b>3</b> (عند توصيله مع الخارصين والبلاتين والكلور).</li>
+<li>كم خلية جلفانية يكون فيها الماغنسيوم كاثود؟ <b>واحدة</b> (عند توصيله مع البوتاسيوم).</li>
+</ol>
+<p>القاعدة اللي بنمشي عليها: العنصر الأعلى نشاطًا في المتسلسلة (الأكثر سالبية في جهد الاختزال) هو اللي يكون أنود، والأقل نشاطًا هو اللي يكون كاثود.</p>
+</section>
+<section class="body-sec"><h2>٢١. مثال محلول: القطبان A و B</h2>
+<p><b>مثال:</b> خلية جلفانية مكونة من قطبين (A , B)، وكان محلول أيونات <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">A⁺</span> أزرق اللون، بينما محلول أيونات <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">B²⁺</span> أحمر اللون. وعند التوصيل الكهربي تقل زرقة المحلول A وتزداد حمرة المحلول B.</p>
+<table class="book-table wide"><thead><tr><th>المطلوب</th><th>الإجابة والتعليل</th></tr></thead><tbody><tr><td>١- عيّن كلًّا من الأنود والكاثود</td><td>تقل زرقة المحلول A يعني أن أيونات <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">A⁺</span> يحدث لها اختزال (يقل تركيزها)، إذن <b>A يعمل ككاثود</b>. وتزداد حمرة المحلول B يعني أن ذرات B يحدث لها أكسدة ويزداد تركيز <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">B²⁺</span>، إذن <b>B يعمل كأنود</b>.</td></tr><tr><td>٢- الرمز الاصطلاحي للخلية</td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">B° / <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">B²⁺</span>  //  2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">A⁺</span> / 2A°</span></td></tr><tr><td>٣- اتجاه حركة الإلكترونات</td><td>من القطب B إلى القطب A</td></tr><tr><td>٤- اتجاه حركة الأيونات</td><td>تتجه الأنيونات إلى نصف خلية القطب B، بينما تتجه الكاتيونات إلى نصف خلية القطب A</td></tr><tr><td>٥- ماذا يحدث لكتلة كل من A و B؟</td><td>يتأكسد القطب B ويتآكل فتقل كتلته، وتختزل أيونات A فتزداد كتلة القطب A</td></tr></tbody></table>
+</section>
+<section class="body-sec"><h2>٢٢. الخلايا الجلفانية وأنواعها</h2>
+<p><b>الخلايا الجلفانية:</b> هي أنظمة كهربية يمكن الحصول منها على تيار كهربي نتيجة حدوث تفاعل أكسدة واختزال تلقائي.</p>
+<p>وتنقسم الخلايا الجلفانية تبعًا لطبيعة عملها إلى:</p>
+<ol class="bul">
+<li>خلايا أولية</li>
+<li>خلايا ثانوية</li>
+</ol>
+<table class="book-table wide"><thead><tr><th>خلايا أولية</th><th>خلايا ثانوية</th></tr></thead><tbody><tr><td>إنتاج تيار كهربي من خلال تفاعل أكسدة واختزال تلقائي غير انعكاسي</td><td>إنتاج تيار كهربي من خلال تفاعل أكسدة واختزال تلقائي انعكاسي</td></tr><tr><td>غير قابلة للشحن (لا يمكن إعادة شحنها)</td><td>قابلة للشحن (يمكن إعادة شحنها لإعادة مكوناتها الأصلية)</td></tr><tr><td>مثال: خلية الزئبق وخلية الوقود</td><td>مثال: بطارية الرصاص الحامضية وبطارية أيون الليثيوم</td></tr></tbody></table>
+</section>
+<section class="body-sec"><h2>٢٣. الخلايا الأولية: مميزاتها وعيوبها</h2>
+<p><b>الخلايا الأولية:</b> هي أنظمة كهربية تختزن الطاقة الكيميائية والتي يمكن تحويلها عند اللزوم إلى طاقة كهربية من خلال تفاعل أكسدة واختزال «تلقائي غير انعكاسي»، أي أنه لا يمكن إعادة شحنها.</p>
+<h3 class="sub-h">مميزات الخلايا الأولية</h3>
+<p><b>علل:</b> تُصنع في الصورة الجافة.</p>
+<p>لأن الخلايا الجافة تكون أصغر حجمًا وأخف وزنًا وأسهل في النقل والتداول، كما تمطي تيارًا ثابت الشدة لفترة زمنية طويلة.</p>
+<h3 class="sub-h">عيوب الخلايا الأولية</h3>
+<ol class="bul">
+<li>تتوقف الخلايا الأولية عن العمل عندها:
+  <ul class="bul">
+  <li>أ. تستنفذ مادة المصعد (تتأكسد جميع ذراته).</li>
+  <li>ب. تنضب أيونات المهبط (تختزل جميع أيوناته).</li>
+  </ul>
+</li>
+<li>يصعب إعادة شحنها لإعادة مكوناتها للصورة الأصلية (غير قابلة للشحن).</li>
+</ol>
+</section>
+<section class="body-sec"><h2>٢٤. ملخص المحاضرة الثانية</h2>
+<table class="book-table wide"><thead><tr><th>جهد الاختزال</th><th>جهد الأكسدة</th></tr></thead><tbody><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Li</span> &nbsp; تنازلي سالب ↓</td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Li</span> &nbsp; تنازلي موجب ↓</td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">H₂</span> &nbsp; Zero</td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">H₂</span> &nbsp; Zero</td></tr><tr><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">F₂</span> &nbsp; تصاعدي موجب ↓</td><td><span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">F₂</span> &nbsp; تصاعدي سالب ↓</td></tr></tbody></table>
+<p><b>استنتج أن:</b></p>
+<ol class="bul">
+<li>إذا كان جهد العملية بإشارة موجبة تكون العملية تلقائية.</li>
+<li>إذا كان جهد العملية بإشارة سالبة تكون العملية غير تلقائية.</li>
+</ol>
+<p>والملخص كله بيتلخص في نقطتين: <b>المتسلسلة</b> بتقولنا مين يقدر يحل محل مين، و<b>e.m.f</b> بتقولنا الخلية هتشتغل ولا لأ وقد إيه فرق الجهد اللي هتنتجه.</p>
+</section>
+<section class="body-sec"><h2>أسئلة مراجعة</h2>
+<h3 class="sub-h">أولًا: أكمل</h3>
+<details class="qa"><summary>١. جهد الاختزال القياسي يساوي ......... جهد الأكسدة القياسي لنفس نصف الخلية.</summary><div class="qa-a"><b>الإجابة:</b> سالب (نفس المقدار وإشارة معاكسة).</div></details>
+<details class="qa"><summary>٢. الفلزات ذات جهود الاختزال الأكثر سالبية تقع في ......... المتسلسلة وتعمل كعوامل .........</summary><div class="qa-a"><b>الإجابة:</b> قمة (أعلى)، مختزلة قوية.</div></details>
+<details class="qa"><summary>٣. كلما زاد البعد بين عنصرين في متسلسلة الجهود الكهربية زادت سرعة ......... وزادت قيمة .........</summary><div class="qa-a"><b>الإجابة:</b> الإحلال، القوة الدافعة الكهربية (e.m.f).</div></details>
+<details class="qa"><summary>٤. إذا كانت ق.د.ك لخلية بإشارة سالبة فإن الخلية تكون ......... والتفاعل فيها .........</summary><div class="qa-a"><b>الإجابة:</b> تحليلية، غير تلقائي (ويحتاج مصدرًا خارجيًا).</div></details>
+<details class="qa"><summary>٥. الخلايا التي يمكن إعادة شحنها لإعادة مكوناتها الأصلية تسمى خلايا ......... ومثالها .........</summary><div class="qa-a"><b>الإجابة:</b> ثانوية، بطارية الرصاص الحامضية (أو بطارية أيون الليثيوم).</div></details>
+<h3 class="sub-h">ثانيًا: علل لما يأتي</h3>
+<details class="qa"><summary>١. تختلف متسلسلة الجهود الكهربية عن متسلسلة النشاط الكيميائي.</summary><div class="qa-a"><b>الإجابة:</b> لأن متسلسلة الجهود مبنية على قياس كمّي لجهد كل نصف خلية بالنسبة لقطب الهيدروجين القياسي، بينما متسلسلة النشاط ترتيب لنشاط العناصر في التفاعلات عمومًا.</div></details>
+<details class="qa"><summary>٢. لا يتغير جهد نصف الخلية عند ضرب معادلته في معامل.</summary><div class="qa-a"><b>الإجابة:</b> لأن الجهد شدة وليس كمية، فهو يعتمد على نوع المادة وتركيزها وليس على كمية المادة المتفاعلة.</div></details>
+<details class="qa"><summary>٣. الماغنسيوم يعمل كأنود عند توصيله بالخارصين أو النحاس.</summary><div class="qa-a"><b>الإجابة:</b> لأن الماغنسيوم أعلى من الخارصين والنحاس في المتسلسلة (جهده الاختزالي أكثر سالبية)، فيتأكسد هو ويختزل أيونات الفلز الآخر.</div></details>
+<details class="qa"><summary>٤. لا يتولد تيار كهربي عند وضع ساق من الزنك في محلول كبريتات النحاس مباشرة.</summary><div class="qa-a"><b>الإجابة:</b> لأن التفاعل يحدث على تلامس مباشر بين الفلز والمحلول في نفس الإناء، فلا يوجد مسار خارجي للإلكترونات ولا نصفي خلية منفصلين، فتتحول الطاقة إلى حرارة بدلًا من تيار كهربي.</div></details>
+<h3 class="sub-h">ثالثًا: اختر الإجابة الصحيحة</h3>
+<details class="qa"><summary>١. في متسلسلة الجهود الكهربية، العنصر الذي يعمل دائمًا كأنود ولا يسلك سلوك العامل المؤكسد هو: (أ) النحاس (ب) الفضة (ج) الليثيوم (د) الهيدروجين</summary><div class="qa-a"><b>الإجابة:</b> (ج) الليثيوم، لأن جهده الاختزالي هو الأكثر سالبية في المتسلسلة.</div></details>
+<details class="qa"><summary>٢. خلية جلفانية من الخارصين والنحاس، فإن ق.د.ك لها تساوي: (أ) +0.42V (ب) +1.10V (ج) −1.10V (د) +2.44V</summary><div class="qa-a"><b>الإجابة:</b> (ب) +1.10V، لأن e.m.f = 0.76 − (−0.34) = +1.10V.</div></details>
+<details class="qa"><summary>٣. عند وضع ساق من الفضة في محلول كبريتات النحاس: (أ) تترسب الفضة (ب) يزرقّ المحلول أكثر (ج) لا يحدث تفاعل (د) يتصاعد غاز</summary><div class="qa-a"><b>الإجابة:</b> (ج) لا يحدث تفاعل، لأن الفضة أقل نشاطًا من النحاس (تليه في المتسلسلة)، فلا تحل محله.</div></details>
+<details class="qa"><summary>٤. التفاعل الذي يحدث تلقائيًا هو: (أ) Cu + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span> → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span> + Zn (ب) Zn + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span> → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span> + Cu (ج) Cu + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H⁺</span> → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span> + H₂ (د) Ag + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span> → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ag⁺</span> + Cu</summary><div class="qa-a"><b>الإجابة:</b> (ب)، لأن الخارصين أعلى من النحاس في المتسلسلة، فهو يحل محل أيوناته.</div></details>
+</section>
+
+<div class="lesson-nav">
+<a href="chemistry-ch4-l1.html">→ الدرس السابق</a>
+<a href="chemistry-ch4.html">كل دروس الباب</a>
+<a href="chemistry-ch4-l3.html">الدرس التالي ←</a>
+</div>
+
 </main>
 <footer>منهج الكيمياء للصف الثالث الثانوي</footer>
 <script src="progress.js"></script>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090c12">
-<title>الخلايا الجلفانية - الكيمياء</title>
+<title>الخلية الجلفانية - الكيمياء</title>
 <style>
 :root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -114,6 +114,10 @@ body.light-mode .book-table th{background:rgba(166,124,13,.10)}
 .qa-a b{color:var(--gold)}
 
 @media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+body.light-mode .fig svg [stroke="#9aa3b2"]{stroke:#8b93a1}
+body.light-mode .fig svg [fill="#9aa3b2"]{fill:#8b93a1}
+body.light-mode .fig svg [fill="#1a2230"]{fill:#ffffff}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 </head>
@@ -126,97 +130,185 @@ body.light-mode .book-table th{background:rgba(166,124,13,.10)}
 <section class="lesson-head">
 <span class="eyebrow">الباب الرابع · الدرس الأول</span>
 <h1>الخلايا الجلفانية و<span>جهود الأقطاب</span></h1>
-<p class="lead">إزاي تفاعل كيميائي تلقائي يتحوّل لتيار كهربائي؟ الدرس ده بيبني الخلية الجلفانية من الأول: نصفَي الخلية، والقنطرة الملحية، وقطب الهيدروجين القياسي، وسلسلة الجهود الكهربية اللي منها بنحسب القوة الدافعة الكهربية لأي خلية.</p>
+<p class="lead">إزاي تفاعل أكسدة واختزال تلقائي يتحوّل لتيار كهربي؟ الدرس ده بيبني الخلية الجلفانية من أولها: نصفي الخلية، والقنطرة الملحية، والرمز الاصطلاحي، وقطب الهيدروجين القياسي اللي عليه بيتقاس جهد أي قطب تاني.</p>
 <div class="lesson-actions"><a class="btn" href="chemistry-ch4-l1-summary.html">المختصر 📄</a><a class="btn ghost" href="chemistry-ch4.html">كل دروس الباب</a></div>
-</section><section class="body-sec"><h2>١. يعني إيه خلية جلفانية؟</h2>
-<p>الخلية الجلفانية (Galvanic cell) هي نظام بيحوّل الطاقة الكيميائية الناتجة عن تفاعل <b>أكسدة واختزال تلقائي</b> إلى طاقة كهربية. يعني التفاعل بيحصل لوحده، وإحنا بنستغلّه بدل ما نسيبه يضيع كحرارة.</p>
-<p>الفكرة الأساسية إننا <b>نفصل</b> نصفي التفاعل عن بعض: عملية الأكسدة تحصل في مكان، وعملية الاختزال في مكان تاني، والإلكترونات اللي بتنتقل بينهم تمرّ في سلك خارجي، فالحركة دي بتعمل تيار كهربائي.</p>
-<p class="note">شرط الخلية الجلفانية: التفاعل لازم يكون تلقائيًا (بيمشي لوحده)، ولازم نصفَي التفاعل يكونوا منفصلين عن بعض.</p>
-</section><section class="body-sec"><h2>٢. خلية دانيال: أبسط نموذج</h2>
-<p>خلية دانيال (Daniell cell) بتتكوّن من نصفي خلية: إناء فيه لوح <b>خارصين</b> مغمور في محلول كبريتات الخارصين (ZnSO₄)، وإناء تاني فيه لوح <b>نحاس</b> مغمور في محلول كبريتات النحاس (CuSO₄)، والإناءين متوصلين بقنطرة ملحية وبسلك خارجي.</p>
-<table class="book-table wide"><thead><tr><th>الجزء</th><th>المادة</th><th>اللي بيحصل فيه</th><th>إشارة القطب</th></tr></thead><tbody><tr><td>الأنود (Anode)</td><td>لوح الخارصين</td><td>أكسدة: الخارصين بيفقد إلكترونين ويتحول لأيونات <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span> تذوب في المحلول</td><td>القطب السالب (−)</td></tr><tr><td>الكاثود (Cathode)</td><td>لوح النحاس</td><td>اختزال: أيونات <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span> بتاخد إلكترونين وتترسب نحاس على سطح اللوح</td><td>القطب الموجب (+)</td></tr><tr><td>الإلكتروليت</td><td>محلولا ZnSO₄ و CuSO₄</td><td>بيوصّل التيار داخل الخلية عن طريق حركة الأيونات</td><td>—</td></tr></tbody></table>
-<p class="eq" dir="ltr" style="text-align:center">Zn(s) → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span>(aq) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span>   (أكسدة عند الأنود)</p>
-<p class="eq" dir="ltr" style="text-align:center"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>(aq) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Cu(s)   (اختزال عند الكاثود)</p>
-<p class="eq" dir="ltr" style="text-align:center">Zn(s) + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>(aq) → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span>(aq) + Cu(s)</p>
-<p>التفاعل الكلي هو مجموع نصفي التفاعل. الخارصين بيذوب تدريجيًا، والنحاس بيترسب على لوح النحاس، والإلكترونات بتسير في السلك من الخارصين للنحاس، فالتيار الكهربائي بيمر في الدائرة الخارجية.</p>
-<h3 class="sub-h">ملاحظات لازم تثبت</h3>
-<ul class="bul">
-<li>عملية <b>الأكسدة بتحدث دايمًا عند المصعد (الأنود)</b>، وعملية <b>الاختزال بتحدث دايمًا عند المهبط (الكاثود)</b>، وده ثابت في كل أنواع الخلايا.</li>
-<li>في الخلية الجلفانية: الأنود هو القطب <b>السالب</b> والكاثود هو القطب <b>الموجب</b>.</li>
-<li>الإلكترونات بتتحرك في السلك الخارجي من الأنود إلى الكاثود، والتيار الاصطلاحي في الاتجاه المضاد.</li>
-<li>الفلز الأكثر نشاطًا (الأقل جهد اختزال) هو اللي بيتأكسد، يعني هو الأنود.</li>
-</ul>
-</section><section class="body-sec"><h2>٣. القنطرة الملحية (Salt bridge)</h2>
-<p>القنطرة الملحية عبارة عن أنبوبة زجاجية على هيئة حرف U مملوءة بمحلول إلكتروليتي (زي كبريتات الصوديوم Na₂SO₄) لا يتفاعل أيوناته مع أيونات محلولي نصفي الخلية.</p>
-<p>وظيفتها إنها <b>توصل بين محلولي نصفي الخلية</b> وتقوم بمعادلة الأيونات الموجبة والسالبة الزائدة اللي بتتكوّن نتيجة التفاعل، فتحافظ على التعادل الكهربي في كل نصف.</p>
-<table class="book-table wide"><thead><tr><th>بدون قنطرة ملحية</th><th>مع القنطرة الملحية</th></tr></thead><tbody><tr><td>أيونات <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span> بتتراكم في نصف خلية الخارصين فيزداد الشحن الموجب</td><td>أيونات <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">SO₄²⁻</span> من القنطرة بتدخل نصف الخلية الموجب لمعادلة الشحنة</td></tr><tr><td>أيونات <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span> بتقل في نصف خلية النحاس فيزداد الشحن السالب</td><td>أيونات <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Na⁺</span> من القنطرة بتدخل نصف الخلية السالب لمعادلة الشحنة</td></tr><tr><td>بيتوقف تفاعل الأكسدة والاختزال، وبالتالي يتوقف مرور التيار الكهربائي</td><td>التفاعل بيستمر والتيار الكهربائي بيمر بانتظام</td></tr></tbody></table>
-</section><section class="body-sec"><h2>٤. قياس جهود الأقطاب وقطب الهيدروجين القياسي</h2>
-<p>مفيش طريقة مؤكدة ومباشرة لقياس <b>الفرق المطلق</b> في الجهد الكهربي بين قطب فلز ومحلول أيوناته. اللي بنقدر نقيسه بسهولة هو الفرق بين جهدي قطبي خلية جلفانية، فنضطر نختار قطب مرجعي جهده معلوم وثابت.</p>
-<p>واتفق العلماء على استخدام <b>قطب الهيدروجين القياسي</b> كقطب مرجعي، وجهد الهيدروجين القياسي = <b>صفر</b>.</p>
-<h3 class="sub-h">مكونات قطب الهيدروجين القياسي (SHE)</h3>
-<ul class="bul">
-<li>لوح من البلاتين الأسود المطلي بمادة إسفنجية (لزيادة مساحة التفاعل).</li>
-<li>غاز الهيدروجين بضغط مقداره ضغط جوي واحد (1 atm) بيتدفق تحت ضغط ثابت.</li>
-<li>القطب مغمور في محلول حمض الهيدروكلوريك تركيزه 1 مولار (1 M) من أيونات <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H⁺</span>.</li>
-<li>درجة الحرارة ثابتة عند 25 °م.</li>
-</ul>
-<p class="eq" dir="ltr" style="text-align:center">2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H⁺</span>(aq) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> ⇌ H₂(g)   ،   E° = 0.00 V</p>
-<p>وبالتالي أي قطب آخر بيتوصل مع قطب الهيدروجين القياسي، الجهد اللي بيظهر على الفولتميتر هو جهد اختزال القطب ده بالنسبة للصفر.</p>
-<p class="note">مهم: جهد القطب بيتغير لو تغيّر تركيز أيونات الهيدروجين في المحلول، أو تغيّر الضغط الجزئي للغاز، فبنثبّت كل الظروف عند القيم القياسية.</p>
-</section><section class="body-sec"><h2>٥. سلسلة الجهود الكهربية للعناصر</h2>
-<p>سلسلة الجهود الكهربية هي ترتيب العناصر <b>تنازليًا</b> حسب جهود الأكسدة القياسية، أو ترتيبها <b>تصاعديًا</b> حسب جهود الاختزال القياسية بالنسبة لقطب الهيدروجين القياسي (صفر).</p>
-<table class="book-table wide"><thead><tr><th>العنصر</th><th>نصف تفاعل الاختزال</th><th>جهد الاختزال القياسي E° (فولت)</th><th>جهد الأكسدة (فولت)</th></tr></thead><tbody><tr><td>Li</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Li⁺</span> + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Li</td><td>−3.045</td><td>+3.045</td></tr><tr><td>K</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">K⁺</span> + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → K</td><td>−2.924</td><td>+2.924</td></tr><tr><td>Na</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Na⁺</span> + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Na</td><td>−2.711</td><td>+2.711</td></tr><tr><td>Mg</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Mg²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Mg</td><td>−2.375</td><td>+2.375</td></tr><tr><td>Al</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Al³⁺</span> + 3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Al</td><td>−1.670</td><td>+1.670</td></tr><tr><td>Mn</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Mn²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Mn</td><td>−1.029</td><td>+1.029</td></tr><tr><td>Zn</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Zn</td><td>−0.762</td><td>+0.762</td></tr><tr><td>Cr</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cr³⁺</span> + 3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Cr</td><td>−0.740</td><td>+0.740</td></tr><tr><td>Fe</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Fe²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Fe</td><td>−0.409</td><td>+0.409</td></tr><tr><td>Cd</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cd²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Cd</td><td>−0.402</td><td>+0.402</td></tr><tr><td>Co</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Co²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Co</td><td>−0.280</td><td>+0.280</td></tr><tr><td>Ni</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ni²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Ni</td><td>−0.230</td><td>+0.230</td></tr><tr><td>Sn</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Sn²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Sn</td><td>−0.150</td><td>+0.150</td></tr><tr><td>Pb</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Pb²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Pb</td><td>−0.126</td><td>+0.126</td></tr><tr><td>H₂</td><td>2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → H₂</td><td>صفر</td><td>صفر</td></tr><tr><td>Cu</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span> + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Cu</td><td>+0.340</td><td>−0.340</td></tr><tr><td>Ag</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ag⁺</span> + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Ag</td><td>+0.800</td><td>−0.800</td></tr><tr><td>Au</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Au³⁺</span> + 3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → Au</td><td>+1.420</td><td>−1.420</td></tr><tr><td>F₂</td><td>F₂ + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span> → 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">F⁻</span></td><td>+2.87</td><td>−2.87</td></tr></tbody></table>
-<h3 class="sub-h">ملاحظات على السلسلة</h3>
-<ul class="bul">
-<li>جهد الأكسدة لقطب = جهد الاختزال لنفس القطب ولكن بإشارة مخالفة.</li>
-<li>الترتيب التنازلي لجهود الأكسدة هو ترتيب تصاعدي لجهود الاختزال.</li>
-<li>العناصر <b>المتقدمة</b> في السلسلة (جهود أكسدة كبيرة) عوامل مختزلة قوية.</li>
-<li>العناصر <b>المتأخرة</b> في السلسلة (جهود اختزال كبيرة) عوامل مؤكسدة.</li>
-<li>الترتيب التنازلي حسب جهود الأكسدة هو ترتيب تنازلي حسب النشاط الكيميائي.</li>
-<li>العناصر المتقدمة في السلسلة تصلح كأنود في الخلايا الجلفانية.</li>
-<li>العناصر المتقدمة تحلّ محل العناصر التي تليها في محاليل أملاحها (مثال: الخارصين بيحلّ محل النحاس في محلول كبريتات النحاس).</li>
-<li>العناصر التي تسبق الهيدروجين في السلسلة تحلّ محلّه في الماء والأحماض المخففة.</li>
-</ul>
-<p class="eq" dir="ltr" style="text-align:center">Fe(s) + 2HCl(aq) → FeCl₂(aq) + H₂(g)</p>
-<p>في التفاعل ده الحديد بيتأكسد (فقد إلكترونات) والهيدروجين بيتختزل، فالحديد أنود والهيدروجين كاثود، وده لأن الحديد يسبق الهيدروجين في السلسلة.</p>
-</section><section class="body-sec"><h2>٦. حساب القوة الدافعة الكهربية للخلية</h2>
-<p>القوة الدافعة الكهربية (emf) أو جهد الخلية E°cell هي الفرق بين جهدي قطبي الخلية، وهي قيمة <b>موجبة دائمًا</b> في الخلية الجلفانية. وبنحسبها بثلاث طرق متكافئة:</p>
-<table class="book-table wide"><thead><tr><th>الطريقة</th><th>الصيغة</th><th>مثال خلية Zn / Cu</th></tr></thead><tbody><tr><td>فرق جهود الاختزال</td><td>E°cell = E°(الكاثود) − E°(الأنود)</td><td>0.34 − (−0.76) = 1.10 فولت</td></tr><tr><td>فرق جهود الأكسدة</td><td>E°cell = E°(أكسدة الأنود) − E°(أكسدة الكاثود)</td><td>0.76 − (−0.34) = 1.10 فولت</td></tr><tr><td>مجموع جهود نصفي التفاعل</td><td>E°cell = E°(أكسدة الأنود) + E°(اختزال الكاثود)</td><td>0.76 + 0.34 = 1.10 فولت</td></tr></tbody></table>
-<p>وبالتالي جهد خلية دانيال القياسي = <b>1.10 فولت</b>، وهي القيمة اللي بنشوفها على الفولتميتر في الشكل.</p>
-<h3 class="sub-h">شرط أن يكون التفاعل تلقائيًا</h3>
-<p>التفاعل بيمشي لوحده لو كانت القوة الدافعة الكهربية للخلية <b>موجبة</b>. ولو طلعت سالبة، فالتفاعل غير تلقائي ومحتاج مصدر طاقة خارجي (وده موضوع الخلايا الإلكتروليتية في الدرس الرابع).</p>
-</section><section class="body-sec"><h2>٧. أمثلة محلولة</h2>
-<h3 class="sub-h">مثال ١: خلية من الفضة والقصدير</h3>
-<p>خلية جلفانية مكوّنة من قطب Ag في محلول <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ag⁺</span> وقطب Sn في محلول <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Sn²⁺</span>. إذا علمت أن جهد الاختزال القياسي للفضة +0.80 فولت وللقصدير −0.15 فولت، احسب القوة الدافعة الكهربية للخلية واكتب التفاعل الكلي.</p>
-<p><b>الحل:</b> الفضة أعلى في السلسلة (جهد اختزال أكبر) فهي الكاثود، والقصدير أنود.</p>
-<p class="eq" dir="ltr" style="text-align:center">E°cell = 0.80 − (−0.15) = 0.95 V</p>
-<p class="eq" dir="ltr" style="text-align:center">Sn(s) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ag⁺</span>(aq) → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Sn²⁺</span>(aq) + 2Ag(s)</p>
-<p>الجهد موجب، إذن التفاعل تلقائي والخلية بتشتغل.</p>
-<h3 class="sub-h">مثال ٢: خلية من الخارصين والنيكل</h3>
-<p>إذا كانت جهود الاختزال القياسية: <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span>/Zn = −0.762 فولت، <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ni²⁺</span>/Ni = −0.230 فولت، احسب emf للخلية.</p>
-<p class="eq" dir="ltr" style="text-align:center">E°cell = −0.230 − (−0.762) = 0.532 ≈ 0.53 V</p>
-<h3 class="sub-h">مثال ٣: هل يحدث التفاعل؟</h3>
-<p>هل يذوب لوح نحاس في محلول نترات الفضة؟ جهد الاختزال القياسي: <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>/Cu = +0.34 فولت، <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ag⁺</span>/Ag = +0.80 فولت.</p>
-<p><b>الحل:</b> الفضة أعلى في السلسلة، فهي بتتختزل والنحاس بيتأكسد:</p>
-<p class="eq" dir="ltr" style="text-align:center">Cu(s) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ag⁺</span>(aq) → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>(aq) + 2Ag(s)   ،   E°cell = 0.80 − 0.34 = 0.46 V</p>
-<p>الجهد موجب، إذن التفاعل تلقائي وبيفضل النحاس يذوب وتترسب الفضة على سطحه.</p>
-<p class="note">وبالمثل: لو حطينا لوح نحاس في محلول كبريتات الخارصين مش هيحصل تفاعل، لأن الخارصين أعلى في السلسلة من النحاس، فالاتجاه التلقائي هو العكس.</p>
-</section><section class="body-sec"><h2>أسئلة مراجعة</h2>
-<h3 class="sub-h">أكمل</h3>
-<details class="qa"><summary>١. في الخلية الجلفانية تحدث عملية الأكسدة عند ...... وعملية الاختزال عند ......</summary><div class="qa-a"><b>الإجابة:</b> الأنود (المصعد) / الكاثود (المهبط)</div></details>
-<details class="qa"><summary>٢. جهد قطب الهيدروجين القياسي يساوي ...... درجة، ويرجع ذلك إلى ......</summary><div class="qa-a"><b>الإجابة:</b> صفر / الاتفاق العلمي على استخدامه كقطب مرجعي تُقاس بالنسبة له جهود الأقطاب الأخرى</div></details>
-<details class="qa"><summary>٣. القنطرة الملحية تقوم بتوصيل ...... بين محلولي نصفي الخلية</summary><div class="qa-a"><b>الإجابة:</b> الأيونات (فتحافظ على التعادل الكهربي في كل نصف)</div></details>
-<h3 class="sub-h">علل لما يأتي</h3>
-<details class="qa"><summary>١. لا يمكن قياس الجهد المطلق لقطب منفرد.</summary><div class="qa-a"><b>الإجابة:</b> لأن أي قياس يحتاج دائرتين كاملتين، والجهد المقاس هو الفرق بين جهدي القطبين، فنحتاج قطبًا مرجعيًا جهده معلوم وثابت مثل قطب الهيدروجين القياسي.</div></details>
-<details class="qa"><summary>٢. يتوقف مرور التيار الكهربائي في الخلية الجلفانية عند إزالة القنطرة الملحية.</summary><div class="qa-a"><b>الإجابة:</b> لأن أيونات نصفي الخلية بتتراكم وتخلق شحنات زائدة تمنع استمرار التفاعل، فبدون القنطرة لا يحدث التعادل الكهربي ويتوقف تفاعل الأكسدة والاختزال.</div></details>
-<details class="qa"><summary>٣. الخارصين يحل محل النحاس في محلول كبريتات النحاس، والعكس لا يحدث.</summary><div class="qa-a"><b>الإجابة:</b> لأن الخارصين يسبق النحاس في سلسلة الجهود (جهده أقل)، فهو أكثر نشاطًا ويتأكسد، أما النحاس فأقل نشاطًا ولا يستطيع أكسدة الخارصين.</div></details>
-<h3 class="sub-h">اختر الإجابة الصحيحة</h3>
-<details class="qa"><summary>١. في خلية دانيال، القطب السالب هو: (الخارصين / النحاس / البلاتين)</summary><div class="qa-a"><b>الإجابة:</b> الخارصين، لأنه الأنود الذي تحدث عنده الأكسدة</div></details>
-<details class="qa"><summary>٢. إذا كان جهد اختزال قطب ما = −0.76 فولت، فإن جهد أكسدته يساوي: (−0.76 / +0.76 / صفر)</summary><div class="qa-a"><b>الإجابة:</b> +0.76 فولت، لأن جهود الأكسدة هي نفس القيم بإشارة مخالفة</div></details>
-<h3 class="sub-h">مسائل</h3>
-<details class="qa"><summary>١. احسب emf لخلية مكوّنة من قطبي الماغنسيوم والفضة، علمًا بأن جهد اختزال الماغنسيوم −2.375 فولت وجهد اختزال الفضة +0.80 فولت.</summary><div class="qa-a"><b>الإجابة:</b> الفضة كاثود والماغنسيوم أنود: E°cell = 0.80 − (−2.375) = 3.175 فولت</div></details>
-<details class="qa"><summary>٢. خلية جلفانية فيها قطب حديد (E° = −0.409 فولت) وقطب نحاس (E° = +0.34 فولت). اكتب التفاعل الكلي واحسب جهد الخلية.</summary><div class="qa-a"><b>الإجابة:</b> الحديد أنود والنحاس كاثود: Fe + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span> → <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Fe²⁺</span> + Cu، و E°cell = 0.34 − (−0.409) = 0.749 فولت</div></details>
 </section>
+<section class="body-sec"><h2>١. الكيمياء الكهربية: تعريفها ومجالها</h2>
+<p><b>الكيمياء الكهربية</b> هي أحد فروع علم الكيمياء يهتم بدراسة التحول المتبادل من <b>الطاقة الكيميائية إلى الطاقة الكهربية</b> والعكس، وذلك من خلال تفاعلات الأكسدة والاختزال التي تنتقل فيها الإلكترونات من أحد المواد المتفاعلة إلى مادة أخرى، أو تتحرك فيها الأيونات الموجودة في الإلكتروليت (محلول أو مصهور).</p>
+<p class="eq" dir="ltr" style="text-align:center">طاقة كيميائية  ⇄  طاقة كهربية</p>
+<p>الخلية اللي بتحوّل كيميائي إلى كهربي اسمها <b>خلية جلفانية</b> (Galvanic / Voltaic cell)، والخلية اللي بتحوّل كهربي إلى كيميائي اسمها <b>خلية إلكتروليتية</b> (Electrolytic cell). الاتنين مبنيين على نفس فكرة نصفَي التفاعل، والفرق بينهم في اتجاه سير التفاعل وهل هو تلقائي ولا محتاج مصدر خارجي.</p>
+<p class="note">الأكسدة: فقدان إلكترونات (أو زيادة عدد التأكسد). الاختزال: اكتساب إلكترونات (أو نقصان عدد التأكسد). العمليتان تحدثان معًا دائمًا، ومجموع الإلكترونات المفقودة = مجموع الإلكترونات المكتسبة.</p>
+</section>
+<section class="body-sec"><h2>٢. مكونات الخلية الجلفانية</h2>
+<p>لعمل أي خلية جلفانية يلزم الآتي:</p>
+<ul class="bul">
+<li><b>ساق من الفلز في محلول أحد أملاحه، والفلز هو الأكثر نشاطًا:</b> يعمل كأنود، يتأكسد ويزداد تركيز أيوناته في المحلول، ويتآكل وتقل كتلته.</li>
+<li><b>ساق من الفلز في محلول أحد أملاحه، والفلز هو الأقل نشاطًا:</b> يعمل ككاثود، تختزل أيونات الفلز إلى ذرات تترسب على الكاثود وتزداد كتلته.</li>
+<li><b>سلك معدني</b> لمرور الإلكترونات من الأنود إلى الكاثود في الدائرة الخارجية.</li>
+<li><b>قنطرة ملحية</b> للوصول إلى حالة التعادل الكهربي بين محلولي نصفي الخلية.</li>
+</ul>
+<figure class="fig"><svg viewBox="0 0 700 390" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Tahoma,sans-serif"><rect x="60" y="170" width="240" height="140" rx="8" fill="rgba(90,140,200,.12)" stroke="#9aa3b2" stroke-width="1.6"/><rect x="400" y="170" width="240" height="140" rx="8" fill="rgba(90,140,200,.12)" stroke="#9aa3b2" stroke-width="1.6"/><path d="M300 185 Q300 148 350 148 Q400 148 400 185" fill="none" stroke="#4f9e8f" stroke-width="13" opacity=".6"/><text x="350" y="132" text-anchor="middle" direction="rtl" font-size="12" fill="var(--fig-mut)">قنطرة ملحية</text><path d="M120 78 L120 285" stroke="#8d99ae" stroke-width="15" stroke-linecap="round"/><path d="M580 78 L580 285" stroke="#b87333" stroke-width="15" stroke-linecap="round"/><path d="M120 78 L120 52 L332 52" fill="none" stroke="#9aa3b2" stroke-width="2"/><path d="M580 78 L580 52 L368 52" fill="none" stroke="#9aa3b2" stroke-width="2"/><circle cx="350" cy="52" r="17" fill="none" stroke="#9aa3b2" stroke-width="2"/><text x="350" y="58" text-anchor="middle" font-size="13" fill="var(--fig-ink)">V</text><polygon points="200,46 224,52 200,58" fill="#c1553f"/><text x="212" y="38" text-anchor="middle" font-size="11" fill="#c1553f">e⁻</text><text x="150" y="215" text-anchor="middle" direction="ltr" font-size="11.5" fill="var(--fig-mut)">Zn²⁺</text><text x="215" y="250" text-anchor="middle" font-size="13" fill="var(--fig-ink)">ZnSO₄</text><text x="520" y="215" text-anchor="middle" direction="ltr" font-size="11.5" fill="var(--fig-mut)">Cu²⁺</text><text x="520" y="250" text-anchor="middle" font-size="13" fill="var(--fig-ink)">CuSO₄</text><text x="120" y="345" text-anchor="middle" direction="rtl" font-size="12.5" font-weight="700" fill="var(--fig-ink)">أنود (−) خارصين</text><text x="580" y="345" text-anchor="middle" direction="rtl" font-size="12.5" font-weight="700" fill="var(--fig-ink)">كاثود (+) نحاس</text><text x="350" y="382" text-anchor="middle" direction="rtl" font-size="11.5" fill="var(--fig-mut)">الإلكترونات في السلك من الأنود إلى الكاثود</text></svg><figcaption>خلية جلفانية من الخارصين والنحاس: الأنود خارصين (سالب) والكاثود نحاس (موجب)، والقنطرة الملحية تقفل الدائرة داخل الخلية.<span class="fig-credit">رسم توضيحي من إعداد الموقع</span></figcaption></figure>
+</section>
+<section class="body-sec"><h2>٣. اللي بيحصل عند توصيل نصفي الخلية</h2>
+<p>عند توصيل نصفي الخلية يحدث ما يلي:</p>
+<ol class="bul">
+<li><b>في نصف خلية الخارصين، عند الأنود:</b> تتأكسد ذرات الخارصين Zn متحولة إلى أيونات خارصين <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span> (يتآكل ساق الخارصين وتقل كتلته) تاركة الإلكترونات على قطب الخارصين، وبذلك يكون قطب الخارصين هو القطب السالب، ويزداد عدد الأيونات الموجبة في المحلول فيزداد عدد الأيونات الموجبة عن عدد أيونات الكبريتات، وبذلك يكون المحلول غير متعادل كهربيًا.</li>
+<li><b>تنتقل الإلكترونات من الأنود إلى الكاثود</b> في صورة تيار كهربي في السلك الخارجي من قطب الخارصين إلى قطب النحاس.</li>
+<li><b>في نصف خلية النحاس، عند الكاثود:</b> تختزل أيونات النحاس <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span> متحولة إلى ذرات نحاس Cu (تترسب على الساق فتزداد كتلته)، ويقل تركيز أيونات النحاس الموجبة، فيزداد تركيز أيونات الكبريتات السالبة عن عدد أيونات النحاس الموجبة، وبذلك يكون المحلول غير متعادل كهربيًا.</li>
+</ol>
+<p class="eq" dir="ltr" style="text-align:center">Zn(s)  →  <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span>(aq) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span>        (oxidation)</p>
+<p class="eq" dir="ltr" style="text-align:center"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>(aq) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span>  →  Cu(s)        (reduction)</p>
+<p>ويمكن تمثيل التفاعل الكلي كالآتي:</p>
+<p class="eq" dir="ltr" style="text-align:center">Zn(s) + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>(aq)  →  <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span>(aq) + Cu(s)</p>
+<p class="note">تحدث عملية الأكسدة دائمًا عند الأنود، وعملية الاختزال دائمًا عند الكاثود.</p>
+<p>باستمرار حدوث تفاعلي نصفي الخلية يحدث التالي:</p>
+<ul class="bul">
+<li>تقل كتلة الأنود (يتآكل) ويزداد [<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span>] في محلول نصف خلية الخارصين.</li>
+<li>تزداد كتلة الكاثود ويقل [<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>] في محلول نصف خلية النحاس، ويزداد [<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">SO₄²⁻</span>] في محلول نصف خلية النحاس.</li>
+</ul>
+<p class="note">دقّق في النقطة الأخيرة: تركيز أيونات الكبريتات نفسه لا يتغيّر لأنه لا يشارك في التفاعل. اللي بيتغيّر هو <b>النسبة</b> بينه وبين أيونات النحاس الموجبة: لما <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span> تقل تبقى الكبريتات هي الأكثر في المحلول، فيصبح فيه زيادة شحنة سالبة، وده بالظبط اللي القنطرة الملحية بتعالجه.</p>
+<h3 class="sub-h">علل لما يأتي</h3>
+<details class="qa"><summary>يعمل الخارصين كأنود (مصعد) في خلية دانيال.</summary><div class="qa-a"><b>الإجابة:</b> لأنه الفلز الأكثر نشاطًا في الخلية، فتحدث له عملية الأكسدة ويفقد إلكترونات.</div></details>
+<details class="qa"><summary>الأنود هو القطب السالب في الخلايا الجلفانية.</summary><div class="qa-a"><b>الإجابة:</b> بسبب تراكم الإلكترونات السالبة فوق سطحه، لأن الأكسدة تترك الإلكترونات على القطب.</div></details>
+</section>
+<section class="body-sec"><h2>٤. القنطرة الملحية</h2>
+<p><b>القنطرة الملحية</b> عبارة عن أنبوبة زجاجية على هيئة حرف U مقلوب، تمتلئ بمحلول إلكتروليتي لا تتأين أيوناته مع أيونات محاليل نصفي الخلية ولا مع مواد الأقطاب، مثل كبريتات الصوديوم Na₂SO₄.</p>
+<h3 class="sub-h">أهمية القنطرة الملحية</h3>
+<ul class="bul">
+<li>التوصيل بين محلولي نصفي الخلية دون اتصال مباشر.</li>
+<li>مبادلة الشحنات الموجبة والسالبة الناتجة عن عمليتي الأكسدة والاختزال: حيث تتحرك أيونات الكبريتات نحو نصف خلية الخارصين لمبادلة كاتيونات الخارصين الزائدة، وتتحرك كاتيونات الصوديوم نحو نصف خلية النحاس لمبادلة أيونات الكبريتات الزائدة.</li>
+<li>تكوين فرق جهد بين نصفي الخلية يسمح بمرور التيار الكهربي، في حين أنها تمنع وجود فرق جهد بين محلولي نصفي الخلية.</li>
+</ul>
+<details class="qa"><summary>ما هو أثر غياب القنطرة الملحية؟</summary><div class="qa-a"><b>الإجابة:</b> تتراكم الشحنات الموجبة والسالبة في المحلول، فتتوقف عمليتا الأكسدة والاختزال ويتوقف مرور التيار الكهربي.</div></details>
+<h3 class="sub-h">متى يتوقف مرور التيار الكهربي؟</h3>
+<ol class="bul">
+<li>يذوب فلز الخارصين تمامًا في المحلول.</li>
+<li>تنضب كل أيونات النحاس في المحلول.</li>
+<li>رفع القنطرة الملحية.</li>
+<li>عند استبدال محلول كبريتات الصوديوم في القنطرة الملحية بمحلول أحد أيوناته يكون راسبًا مع أيونات محلولي نصفي الخلية، مثل كلوريد الباريوم أو كبريتيد الصوديوم.</li>
+</ol>
+</section>
+<section class="body-sec"><h2>٥. الرمز الاصطلاحي للخلية الجلفانية</h2>
+<p><b>الرمز الاصطلاحي</b> هو مجموعة من الرموز البسيطة التي تعبّر عن تفاعلات الأكسدة والاختزال الحادثة في الخلية. وقد اتفق العلماء على تمثيل الخلايا الجلفانية برمز مبسط يسمى <b>الرمز الاصطلاحي</b>:</p>
+<p class="eq" dir="ltr" style="text-align:center">M°(s) / <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">M²⁺</span>(aq)  //  <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X²⁺</span>(aq) / X°(s)</p>
+<ul class="bul">
+<li><b>الطرف الأيسر (يمثل نصف خلية الأنود):</b> يكتب تفاعل الأكسدة، ويتم الفصل بين قطب الفلز وأيوناته في المحلول الإلكتروليتي بخط مائل.</li>
+<li><b>الطرف الأيمن (يمثل نصف خلية الكاثود):</b> يكتب تفاعل الاختزال، ويتم الفصل بين أيونات الفلز في المحلول الإلكتروليتي وقطبه بخط مائل.</li>
+<li><b>الخطان المائلان (//)</b> يمثلان القنطرة الملحية بين نصفي الخلية.</li>
+</ul>
+<p class="note">في الرمز الاصطلاحي يجب وزن المعادلة بحيث يكون عدد مولات الإلكترونات المفقودة والمكتسبة متساويًا.</p>
+<h3 class="sub-h">الرمز الاصطلاحي لخلية دانيال</h3>
+<p class="eq" dir="ltr" style="text-align:center">Zn°(s) / <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Zn²⁺</span>(aq)  //  <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>(aq) / Cu°(s)</p>
+<h3 class="sub-h">مثال محلول: خلية يحدث فيها التفاعلان التاليان</h3>
+<p class="eq" dir="ltr" style="text-align:center">Mg(s)  →  <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Mg²⁺</span>(aq) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span>        (oxidation)</p>
+<p class="eq" dir="ltr" style="text-align:center"><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ni²⁺</span>(aq) + 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span>  →  Ni(s)        (reduction)</p>
+<p>عدد الإلكترونات المفقودة يساوي عدد الإلكترونات المكتسبة (٢ = ٢)، فالمعادلة موزونة كما هي، ويكون الرمز الاصطلاحي:</p>
+<p class="eq" dir="ltr" style="text-align:center">Mg°(s) / <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Mg²⁺</span>(aq)  //  <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Ni²⁺</span>(aq) / Ni°(s)</p>
+<h3 class="sub-h">مثال محلول: فلز A ثلاثي التكافؤ في محلول BCl، و A أكثر نشاطًا</h3>
+<p class="eq" dir="ltr" style="text-align:center">A(s)  →  <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">A³⁺</span>(aq) + 3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span>        (oxidation)</p>
+<p class="eq" dir="ltr" style="text-align:center">3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">B⁺</span>(aq) + 3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">e⁻</span>  →  3B°(s)        (reduction)</p>
+<p class="eq" dir="ltr" style="text-align:center">A(s) + 3<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">B⁺</span>(aq)  →  <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">A³⁺</span>(aq) + 3B°(s)        (التفاعل الكلي)</p>
+<p>من التفاعل السابق: عدد مولات A الخارجة = <b>⅓</b> عدد مولات B المترسبة. لأن كل مول واحد من A يفقد ٣ إلكترونات تكفي لترسيب ٣ مولات من B.</p>
+</section>
+<section class="body-sec"><h2>٦. تدريبات الكتاب المحلولة</h2>
+<h3 class="sub-h">تدريب ١: حركة الأيونات في خلية جلفانية</h3>
+<p>التفاعل الذي أمامك يحدث في أحد الخلايا الجلفانية:</p>
+<p class="eq" dir="ltr" style="text-align:center">Mn° + <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Fe²⁺</span>  →  <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Mn²⁺</span> + Fe°</p>
+<p>أيًا مما يأتي يعبّر عن حركة الأيونات بشكل صحيح؟</p>
+<table class="book-table wide"><thead><tr><th>الاختيار</th><th>الكاتيونات</th><th>الأنيونات</th></tr></thead><tbody><tr><td>أ</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">K⁺</span> باتجاه قطب Fe</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">CO₃²⁻</span> باتجاه قطب Mn</td></tr><tr><td>ب</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Na⁺</span> باتجاه قطب Mn</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">NO₃⁻</span> باتجاه قطب Fe</td></tr><tr><td>ج</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">K⁺</span> باتجاه قطب Fe</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">NO₃⁻</span> باتجاه قطب Mn</td></tr><tr><td>د</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">NH₄⁺</span> باتجاه قطب Fe</td><td><span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">CO₃²⁻</span> باتجاه قطب Mn</td></tr></tbody></table>
+<p><b>الإجابة: ج.</b> من المعادلة: المنجنيز هو الأنود (تأكسد) والحديد هو الكاثود (اختزال)، فالكاتيونات تتجه نحو قطب الحديد والأنيونات تتجه نحو قطب المنجنيز. الاختياران (أ) و(د) مستبعدان بسبب أيونات الكربونات، لأنها تكون راسبًا مع أيونات المحلول فتقطع عمل الخلية.</p>
+<h3 class="sub-h">تدريب ٢: إيه اللي يقلل زمن عمل الخلية؟</h3>
+<p>أمامك إحدى الخلايا الجلفانية (باريوم في BaCl₂ ونحاس في CuCl₂) ادرسها جيدًا ثم أجب: أيًا مما يأتي يقلل من زمن عمل الخلية الجلفانية؟</p>
+<p>أ) HCl &nbsp; ب) KNO₃ &nbsp; ج) Pb(NO₃)₂ &nbsp; د) NH₄Cl</p>
+<p><b>الإجابة: ج.</b> المادة التي تقلل من زمن عمل الخلية الجلفانية هي مادة تكون راسبًا مع أحد محاليل الخلية، وهنا يتكون راسب أبيض من PbCl₂.</p>
+<h3 class="sub-h">تدريب ٣: شرط توقف الخلية في أقل زمن</h3>
+<p>أي من الآتي ينطبق على خلية جلفانية تتوقف عن العمل في أقل زمن ممكن؟</p>
+<p>أ) كتلة الأنود ضعف كتلة الكاثود وتركيز كاتيونات الكاثود كبير.<br>
+ب) كتلة الكاثود نصف كتلة الأنود وتركيز كاتيونات الكاثود قليل.<br>
+ج) كتلة الكاثود ضعف كتلة الأنود وتركيز كاتيونات الأنود قليل.<br>
+د) كتلة الكاثود ضعف كتلة الأنود وتركيز كاتيونات الكاثود قليل.</p>
+<p><b>الإجابة: د.</b> أقل زمن ممكن أن يكون الأنود كتلته أقل ما يمكن وتركيز كاتيونات الكاثود قليل، لأن الخلية تقف لما الأنود يستهلك والكاتيونات تنضب.</p>
+</section>
+<section class="body-sec"><h2>٧. إمتى الخلية الجلفانية تتوقف عن العمل؟</h2>
+<p>تتوقف الخلية الجلفانية عن العمل بعد مرور زمن أكبر من بداية تشغيلها عندما:</p>
+<ol class="bul">
+<li>تكون كتلة الأنود <b>أقل</b> ما يمكن في نصف خلية الأنود.</li>
+<li>يكون تركيز الكاتيونات <b>أقل</b> ما يمكن في نصف خلية الكاثود.</li>
+</ol>
+<p class="note">في النسخة المطبوعة من الكتاب مكتوب في البندين «أكبر ما يمكن»، وده قلب واضح: الأنود بيتآكل فكتلته بتقل لحد ما تختفي، وكاتيونات الكاثود بتستهلك في التفاعل فتركيزها بيقل لحد ما ينضب. الاستنتاج الصح هو «أقل ما يمكن» في الحالتين، وهو اللي بتأكده التدريبات نفسها في نفس الدرس.</p>
+</section>
+<section class="body-sec"><h2>٨. قياس جهود الأقطاب وقطب الهيدروجين القياسي</h2>
+<p>لا يمكن قياس فرق الجهد المطلق بين قطب فلز ومحلول أيوناته بطريقة مباشرة، ولكن يمكن قياس فرق الجهد بين قطبي الخلية الجلفانية بجهاز الفولتميتر.</p>
+<ul class="bul">
+<li>لذا اقترح العلماء تكوين خلية جلفانية من قطبين، أحدهما <b>القطب المراد قياسه</b> والآخر <b>قطب قياسي</b> ذو جهد ثابت ومعلوم، وبقياس القوة الدافعة الكهربية للخلية يتم تعيين جهد القطب غير المعلوم.</li>
+<li>القطب المعلوم الجهد الذي يستخدم في قياس جهود الأقطاب الأخرى هو <b>قطب الهيدروجين القياسي</b> (S.H.E).</li>
+</ul>
+<h3 class="sub-h">تركيبه</h3>
+<p>يتكون قطب الهيدروجين القياسي من صفيحة من البلاتين مساحتها 1cm² مغطاة بطبقة من البلاتين الأسود «الإسفنجي» يمر عليها غاز الهيدروجين تحت ضغط ثابت 1atm، مغمورة في محلول 1M لحمض قوي.</p>
+<figure class="fig"><svg viewBox="0 0 620 360" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Tahoma,sans-serif"><rect x="150" y="120" width="300" height="210" rx="10" fill="rgba(90,140,200,.10)" stroke="#9aa3b2" stroke-width="1.6"/><path d="M300 60 L300 285" stroke="#8d99ae" stroke-width="12"/><rect x="272" y="255" width="56" height="26" rx="4" fill="#b9c0c9" stroke="#9aa3b2" stroke-width="1.2"/><text x="365" y="272" text-anchor="start" font-size="11" fill="var(--fig-mut)">Pt</text><path d="M120 60 L120 40 L300 40 L300 60" fill="none" stroke="#9aa3b2" stroke-width="2"/><text x="112" y="80" text-anchor="middle" font-size="11" fill="var(--fig-mut)">H₂</text><polygon points="140,66 120,60 140,54" fill="#4f9e8f"/><text x="200" y="92" text-anchor="middle" direction="rtl" font-size="11" fill="var(--fig-mut)">1 atm</text><text x="330" y="150" text-anchor="middle" direction="rtl" font-size="12" fill="var(--fig-ink)">HCl 1M</text><text x="300" y="330" text-anchor="middle" direction="rtl" font-size="11.5" fill="var(--fig-mut)">صفيحة بلاتين مغطاة بالبلاتين الأسود يمر عليها غاز الهيدروجين</text><path d="M470 120 L470 40" stroke="#9aa3b2" stroke-width="1.6"/><text x="470" y="30" text-anchor="middle" font-size="11" fill="var(--fig-mut)">E° = 0.00 V</text></svg><figcaption>قطب الهيدروجين القياسي: صفيحة بلاتين مطلية بطبقة بالبلاتين الأسود، غاز هيدروجين بضغط 1atm، ومحلول حمض تركيزه 1M عند 25°C.<span class="fig-credit">رسم توضيحي من إعداد الموقع</span></figcaption></figure>
+<h3 class="sub-h">جهده</h3>
+<p><b>جهد قطب الهيدروجين القياسي</b> هو فرق الجهد بين الهيدروجين وأيوناته في محلول مولاري من أيوناته، تحت الظروف القياسية من ضغط الغاز وتركيز الحمض، ويكون جهد قطب الهيدروجين مساويًا <b>صفرًا</b>.</p>
+<h3 class="sub-h">الرمز الاصطلاحي لنصف خلية الهيدروجين القياسي</h3>
+<ul class="bul">
+<li><b>عندما يستخدم قطب الهيدروجين كأنود:</b> Pt + H₂(g) (1atm) / 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H⁺</span>(aq) (1M)، وفي هذه الحالة يزداد [<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H₃O⁺</span>] ويقل pH ويزداد pOH.</li>
+<li><b>عندما يستخدم قطب الهيدروجين ككاثود:</b> 2<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H⁺</span>(aq) (1M) / Pt + H₂(g) (1atm)، وفي هذه الحالة يقل [<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H₃O⁺</span>] ويزداد pH ويقل pOH.</li>
+</ul>
+<h3 class="sub-h">ملاحظات هامة</h3>
+<p>يتغير جهد قطب الهيدروجين عندما يتغير:</p>
+<ol class="bul">
+<li>درجة الحرارة عن 25°C.</li>
+<li>الضغط الجزيئي لغاز الهيدروجين عن 1atm.</li>
+<li>تركيز [<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H⁺</span>] في المحلول عن 1M.</li>
+</ol>
+<p>ويمكن استخدام حمض الكبريتيك تركيزه 0.5M أو حمض النيتريك تركيزه 1M بدلًا من حمض الهيدروكلوريك تركيزه 1M.</p>
+</section>
+<section class="body-sec"><h2>٩. تدريب الكتاب على قطب الهيدروجين</h2>
+<p>من الشكل المقابل، إذا علمت أن قيمة pH في نصف الخلية 1 تقل مع استمرار عمل الخلية، فكل مما يأتي صحيح ما عدا:</p>
+<p>أ) اتجاه سريان الكاتيونات من نصف الخلية 1 إلى نصف الخلية 2.<br>
+ب) تتجه الأنيونات باتجاه نصف الخلية 1.<br>
+ج) يحدث اختزال للقطب X.<br>
+د) يقل تركيز <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X²⁺</span> في نصف الخلية 2.</p>
+<p><b>الإجابة: ج.</b> لما pH يقل في الخلية 1 معناها تركيز أيونات الهيدروجين يزيد، فالهيدروجين بيدوب في المحلول ويعمل كأنود، وقطب X يعمل ككاثود. اللي بيحصل عند الكاثود هو <b>اختزال لأيونات X</b> وترسيبها على القطب، مش اختزال للقطب نفسه، وده اللي بيخلي (ج) هي العبارة غير الصحيحة. أما تركيز <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">X²⁺</span> فيقل فعلًا، والأنيونات تتجه نحو قطب الهيدروجين القياسي والكاتيونات تتجه نحو القطب X.</p>
+</section>
+<section class="body-sec"><h2>١٠. مقارنة سريعة: الخلية الجلفانية والخلية الإلكتروليتية</h2>
+<table class="book-table wide"><thead><tr><th>وجه المقارنة</th><th>الخلية الجلفانية</th><th>الخلية الإلكتروليتية</th></tr></thead><tbody><tr><td>تحويل الطاقة</td><td>كيميائية ← كهربية</td><td>كهربية ← كيميائية</td></tr><tr><td>التفاعل</td><td>تلقائي (بيمشي لوحده)</td><td>غير تلقائي (محتاج مصدر خارجي)</td></tr><tr><td>الأنود</td><td>القطب السالب (−)</td><td>القطب الموجب (+)</td></tr><tr><td>الكاثود</td><td>القطب الموجب (+)</td><td>القطب السالب (−)</td></tr><tr><td>اتجاه الإلكترونات في السلك</td><td>من الأنود إلى الكاثود</td><td>من المصدر إلى الكاثود ثم من الأنود للمصدر</td></tr><tr><td>مثال</td><td>خلية دانيال، البطاريات</td><td>التحليل الكهربي للماء أو محلول كلوريد الصوديوم</td></tr></tbody></table>
+</section>
+<section class="body-sec"><h2>١١. ملخص المحاضرة الأولى</h2>
+<p><b>الكيمياء الكهربية</b> أحد فروع علم الكيمياء يهتم بدراسة التحول المتبادل من الطاقة الكيميائية إلى الكهربية والعكس، وذلك من خلال تفاعلات الأكسدة والاختزال التي تنتقل فيها الإلكترونات من أحد المواد المتفاعلة إلى مادة أخرى، أو تتحرك فيها الأيونات الموجودة في الإلكتروليت (محلول أو مصهور).</p>
+<p class="eq" dir="ltr" style="text-align:center">طاقة كيميائية  ⇄  طاقة كهربية</p>
+<h3 class="sub-h">١- لعمل أي خلية جلفانية يلزم التالي</h3>
+<ul class="bul">
+<li><b>أ-</b> ساق من الفلز في محلول أحد أملاحه (الأكثر نشاطًا) يعمل كأنود، يتأكسد ويزداد تركيز أيوناته (يتآكل وتقل كتلته).</li>
+<li><b>ب-</b> ساق من الفلز في محلول أحد أملاحه (الأقل نشاطًا) يعمل ككاثود، تختزل أيونات الفلز إلى ذرات تترسب على الكاثود وتزداد كتلته.</li>
+<li><b>ج-</b> سلك معدني لمرور الإلكترونات من الأنود إلى الكاثود.</li>
+<li><b>د-</b> قنطرة ملحية للوصول إلى حالة التعادل بين محلولي نصفي الخلية.</li>
+</ul>
+<h3 class="sub-h">٢- لقياس جهود الفلزات</h3>
+<p>يتم عمل خلية جلفانية أحد أقطابها قطب الهيدروجين القياسي، وفرق الجهد المقاس بواسطة الفولتميتر يكون جهد القطب، كما يوضح مقداره واتجاه سريان التيار الكهربي.</p>
+</section>
+<section class="body-sec"><h2>أسئلة مراجعة</h2>
+<h3 class="sub-h">أولًا: أكمل</h3>
+<details class="qa"><summary>١. القطب الذي تحدث عنده الأكسدة في الخلية الجلفانية يسمى ......... وهو القطب .........</summary><div class="qa-a"><b>الإجابة:</b> الأنود (المصعد)، وهو القطب السالب.</div></details>
+<details class="qa"><summary>٢. في خلية دانيال تزداد كتلة ......... وتقل كتلة .........</summary><div class="qa-a"><b>الإجابة:</b> تزداد كتلة الكاثود (النحاس)، وتقل كتلة الأنود (الخارصين).</div></details>
+<details class="qa"><summary>٣. جهد قطب الهيدروجين القياسي يساوي ......... عند ضغط ......... وتركيز ......... ودرجة حرارة .........</summary><div class="qa-a"><b>الإجابة:</b> صفرًا، عند ضغط 1atm وتركيز 1M ودرجة حرارة 25°C.</div></details>
+<details class="qa"><summary>٤. يفصل بين نصفَي الخلية في الرمز الاصطلاحي ......... بينما يفصل بين القطب وأيوناته .........</summary><div class="qa-a"><b>الإجابة:</b> خطان مائلان (//) يمثلان القنطرة الملحية، وخط مائل واحد (/).</div></details>
+<h3 class="sub-h">ثانيًا: علل لما يأتي</h3>
+<details class="qa"><summary>١. لا يمكن قياس جهد قطب مفرد قياسًا مطلقًا.</summary><div class="qa-a"><b>الإجابة:</b> لأنه لا يمكن قياس فرق جهد بين قطب ومحلوله إلا بوجود قطب آخر، فبنقيس فرق الجهد بين قطبي خلية كاملة، ولذلك اتُّخذ قطب الهيدروجين القياسي مرجعًا جهده صفر.</div></details>
+<details class="qa"><summary>٢. استبدال محلول القنطرة الملحية بمحلول يعطي راسبًا مع أحد محاليل الخلية يوقف عمل الخلية.</summary><div class="qa-a"><b>الإجابة:</b> لأن الراسب يسدّ مسار الأيونات في القنطرة، فتتوقف مبادلة الشحنات وتتراكم الشحنات في نصفي الخلية ويتوقف التيار.</div></details>
+<details class="qa"><summary>٣. قطب الهيدروجين مغطى بالبلاتين الأسود الإسفنجي.</summary><div class="qa-a"><b>الإجابة:</b> لأن البلاتين الأسود مساحة سطحه كبيرة جدًا، فيزيد معدل امتزاز غاز الهيدروجين وتسهيل تفاعل التأكسد أو الاختزال عليه.</div></details>
+<details class="qa"><summary>٤. تتجه الأنيونات في القنطرة الملحية نحو نصف خلية الأنود.</summary><div class="qa-a"><b>الإجابة:</b> لأن نصف خلية الأنود يزداد فيه عدد الكاتيونات (من تأكسد الفلز) فيحتاج أيونات سالبة تعادل شحنتها الزائدة.</div></details>
+<h3 class="sub-h">ثالثًا: اختر الإجابة الصحيحة</h3>
+<details class="qa"><summary>١. في الخلية الجلفانية، القطب الذي تترسب عليه ذرات الفلز هو: (أ) الأنود (ب) الكاثود (ج) القنطرة (د) لا شيء</summary><div class="qa-a"><b>الإجابة:</b> (ب) الكاثود، لأن عنده يحدث الاختزال.</div></details>
+<details class="qa"><summary>٢. الرمز الاصطلاحي الصحيح لخلية من Mg و Cu هو: (أ) Cu/<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span> // <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Mg²⁺</span>/Mg (ب) Mg/<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Mg²⁺</span> // <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>/Cu (ج) Mg/Cu // <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>/<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Mg²⁺</span> (د) <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>/Cu // Mg/<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Mg²⁺</span></summary><div class="qa-a"><b>الإجابة:</b> (ب) Mg/<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Mg²⁺</span> // <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">Cu²⁺</span>/Cu، لأن الأنود (الأكثر نشاطًا) على اليسار.</div></details>
+<details class="qa"><summary>٣. عند استخدام قطب الهيدروجين ككاثود فإن: (أ) pH يقل (ب) pH يزداد (ج) pH يثبت (د) pOH يزداد</summary><div class="qa-a"><b>الإجابة:</b> (ب) pH يزداد، لأن أيونات <span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H⁺</span> تُستهلك في الاختزال فيقل [<span dir="ltr" style="white-space:nowrap;unicode-bidi:isolate">H₃O⁺</span>].</div></details>
+<details class="qa"><summary>٤. عدد مولات الفلز المترسب على الكاثود بالنسبة لمولات الفلز المتأكسد عند الأنود يعتمد على: (أ) الكتلة الذرية (ب) عدد إلكترونات التكافؤ (ج) حجم المحلول (د) مساحة القطب</summary><div class="qa-a"><b>الإجابة:</b> (ب) عدد إلكترونات التكافؤ، لأن مولا واحدًا من فلز ثلاثي يفقد ٣ إلكترونات.</div></details>
+</section>
+
+<div class="lesson-nav">
+<a href="chemistry-ch4.html">→ كل دروس الباب</a>
+<a href="chemistry-ch4-l2.html">الدرس التالي ←</a>
+</div>
+
 </main>
 <footer>منهج الكيمياء للصف الثالث الثانوي</footer>
 <script src="progress.js"></script>
