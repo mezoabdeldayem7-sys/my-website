@@ -4,92 +4,339 @@
     <script src="i18n.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b11">
-<title>القوانين 📐</title>
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="95 قانون من أبواب الفيزياء الثمانية: الصيغة ومعاني الرموز ووحداتها وشرط الاستخدام، مع بحث وفلترة بالباب.">
+<title>قوانين الفيزياء لكل الأبواب | مراجعة شاملة</title>
 <style>
-:root{--bg:#080b11;--panel:#111824;--panel2:#151e2b;--text:#f4f6fa;--muted:#aeb9c9;--gold:#e9c46a;--gold2:#c89b3c;--border:rgba(233,196,106,.20);--shadow:0 18px 50px rgba(0,0,0,.28);--code:#0b1018}
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
 *{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 80% 0%,rgba(185,139,39,.10),transparent 34%),var(--bg);color:var(--text);line-height:1.7}
-a{color:inherit;text-decoration:none}
-.container{width:min(1160px,92%);margin:auto}
-.site-header{position:sticky;top:0;z-index:20;background:rgba(8,11,17,.91);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--gold)}
-.brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111}
-.header-actions{display:flex;gap:9px;align-items:center}
-.home-link,.theme-control{display:inline-flex;align-items:center;justify-content:center;min-height:41px;padding:8px 15px;border:1px solid var(--border);border-radius:999px;background:var(--panel);color:var(--text);font:inherit;cursor:pointer}
-.home-link:hover,.theme-control:hover{background:var(--gold);color:#111}
-.hero{position:relative;overflow:hidden;padding:60px 0 40px;text-align:center}
-.hero:before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(203,157,58,.13),transparent 68%);top:-260px;right:-100px;pointer-events:none}
-.hero-content{position:relative;max-width:850px;margin:auto}
-.eyebrow{display:inline-flex;padding:7px 14px;border:1px solid var(--border);border-radius:999px;background:rgba(233,196,106,.07);color:var(--gold);font-size:14px;font-weight:700}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.3;margin:18px 0 10px}
-h1 span{color:var(--gold)}
-.hero p{max-width:700px;margin:0 auto;color:var(--muted);font-size:17px}
-.section{padding:10px 0 70px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card{display:flex;flex-direction:column;min-height:255px;padding:23px;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);transition:.23s}
-.card:hover,.law-card:hover{transform:translateY(-4px);border-color:rgba(233,196,106,.58)}
-.card-top{display:flex;align-items:center;gap:13px;margin-bottom:13px}
-.card-icon{width:49px;height:49px;display:grid;place-items:center;border:1px solid var(--border);border-radius:15px;background:rgba(233,196,106,.09);font-size:25px;flex:none}
-.card h3{margin:0;color:var(--gold);font-size:19px}
-.card p{color:var(--muted);margin:0 0 20px;flex:1;font-size:15px}
-.card-link{display:flex;align-items:center;justify-content:center;min-height:43px;padding:9px 13px;border:1px solid var(--gold2);border-radius:11px;color:var(--gold);font-weight:800;text-align:center;transition:.2s}
-.card-link:hover{background:var(--gold);color:#111}
-.laws-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
-.law-card{padding:22px;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);transition:.23s;min-width:0}
-.law-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.law-num{width:36px;height:36px;display:grid;place-items:center;flex:none;border-radius:11px;background:rgba(233,196,106,.1);border:1px solid var(--border);color:var(--gold);font-weight:800;font-size:15px}
-.law-card h3{margin:0;color:var(--gold);font-size:18px;line-height:1.5}
-.formula{direction:ltr;text-align:center;font-size:25px;font-weight:bold;color:var(--text);background:var(--code);border:1px solid var(--border);border-radius:13px;padding:14px;margin-top:10px;overflow-x:auto}
-.symbols{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-.symbols span{padding:5px 11px;border-radius:999px;background:rgba(233,196,106,.07);border:1px solid var(--border);color:var(--muted);font-size:14px}
-footer{padding:23px 0;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:14px}
-body.light-mode{--bg:#f4f6fa;--panel:#fff;--panel2:#fff;--text:#172033;--muted:#586579;--gold:#a77b20;--gold2:#c99b3c;--border:rgba(167,123,32,.22);--shadow:0 18px 45px rgba(35,45,65,.09);--code:#f3f5f9;background:var(--bg);color:var(--text)}
-body.light-mode .site-header{background:rgba(244,246,250,.92)}
-body.light-mode .home-link,body.light-mode .theme-control{background:#fff;color:#172033}
-@media(max-width:850px){.laws-grid,.cards{grid-template-columns:1fr}}
-@media(max-width:600px){.header-inner{min-height:65px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}.home-link,.theme-control{padding:7px 10px;font-size:13px}.hero{padding:44px 0 28px}.law-card{padding:18px 14px}.formula{font-size:21px;padding:12px 8px}.law-card h3{font-size:17px}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--gold);font-size:18px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link,.theme-fallback{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
+.progress-wrap{height:3px;background:#222b38}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
+.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
+.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"⚡";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
+.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:720px;color:var(--muted);margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
+.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+.nav-list{display:grid;gap:5px}
+.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
+.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
+.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px}
+.content{min-width:0}
+.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:17px;box-shadow:0 8px 25px #0002}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
+h2.section-title{font-size:22px;margin:0;color:var(--gold2)}
+.lesson-section p{color:#d5dce7;margin:10px 0}
+.points{list-style:none;padding:0;margin:12px 0}
+.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.points li:before{content:"✓";position:absolute;right:13px;color:var(--gold);font-weight:bold}
+.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:#3b3014;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
+.callout strong{color:var(--gold2)}
+.formula{margin:16px 0;padding:19px;text-align:center;border-radius:14px;background:#090e17;border:1px solid #80682d}
+.formula .eq{font-size:clamp(23px,4vw,31px);font-weight:800;color:var(--gold2);direction:ltr;unicode-bidi:isolate}
+.formula small{display:block;color:var(--muted);margin-top:6px}
+.example{margin-top:15px;padding:17px;border-radius:13px;background:var(--panel2);border-right:4px solid var(--gold)}
+.example h3{margin:0 0 8px;color:var(--gold2);font-size:17px}
+.solution{padding:10px 13px;margin-top:10px;background:#ffffff08;border-radius:9px;color:#dce4ef}
+.answer{color:var(--gold2);font-weight:bold}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:450px}
+th,td{padding:12px;border:1px solid var(--line);text-align:center}
+th{background:#e8bd4c18;color:var(--gold2)}
+td{color:#d9e0eb}
+.quiz-intro{color:var(--muted);font-size:14px}
+.question{padding:17px;margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:13px}
+.question h3{font-size:16px;margin:0 0 12px}
+.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;margin:7px 0;border:1px solid #293548;border-radius:9px;cursor:pointer;color:#dbe2ec}
+.option:hover{border-color:#9c7c32;background:#e8bd4c0b}
+.option input{margin-top:7px;accent-color:var(--gold)}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:11px 19px;font-weight:bold;cursor:pointer}
+.primary-btn{background:var(--gold);color:#16120a}
+.secondary-btn{background:#273244;color:#eef2f7}
+#quiz-result{display:none;margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--line);background:#ffffff08}
+#quiz-result strong{color:var(--gold2)}
+.quiz-feedback{font-size:13px;color:var(--muted);margin-top:10px}
+.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode td,body.light-mode .option{color:#344052}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .formula{background:#f8f8f5}
+body.light-mode .example{background:#f7f8fa}
+body.light-mode .callout{color:#574719}
+body.light-mode .option{border-color:#d9dee7}
+body.light-mode .secondary-btn{background:#e2e7ef;color:#17202d}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:600px){.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link,.theme-fallback{padding:7px 9px;font-size:11px}.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-heading{align-items:flex-start}.section-title{font-size:19px!important}.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}.hero-card:after{font-size:75px}.formula{padding:14px}}
+</style>
+<style>
+.m{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.solution p{unicode-bidi:plaintext;text-align:right}
+td{unicode-bidi:plaintext}
+.points li{unicode-bidi:plaintext}
+.formula small{unicode-bidi:plaintext}
+.td{unicode-bidi:normal;direction:rtl}
+.solution p{unicode-bidi:normal;direction:rtl;text-align:right}
+.example p{direction:rtl}
+
+.fig{margin:16px 0;padding:14px;border-radius:14px;background:#090e17;border:1px solid var(--line);text-align:center}
+.fig svg{width:100%;max-width:420px;height:auto}
+.fig img{width:100%;max-width:520px;height:auto;display:block;margin:auto;border-radius:10px;background:#fff}
+.fig figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+body.light-mode .fig{background:#f8f8f5}
+@media(max-width:600px){table{min-width:0}th,td{padding:8px 6px;font-size:13px}.table-wrap{overflow-x:visible}}
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.lesson-tile-wrap{display:flex;flex-direction:column;gap:7px}
+.lesson-tile-wrap a.tile-sum{display:block;padding:9px 12px;border:1px dashed var(--line);border-radius:11px;text-align:center;text-decoration:none;color:var(--muted);font-size:13px;background:var(--panel2)}
+.lesson-tile-wrap a.tile-sum:hover{color:var(--gold2);border-color:#80682d}
+.chapter-grid a.lesson-tile{display:block;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none}
+.chapter-grid a.lesson-tile:hover{border-color:#80682d}
+.lesson-tile b{display:block;color:var(--gold2);font-size:13px;margin-bottom:6px}
+.lesson-tile strong{display:block;font-size:16px;margin-bottom:6px}
+.lesson-tile span{color:var(--muted);font-size:13px}
+.mindmap-wrap{background:#090e17;border:1px solid var(--line);border-radius:16px;padding:14px}
+.mmap-center{margin:0 auto 18px;max-width:520px;text-align:center;padding:20px 16px;border-radius:18px;background:linear-gradient(135deg,#3a2f12,#1a1409);border:1px solid #80682d}
+.mmap-center b{display:block;color:var(--gold2);font-size:19px;margin-bottom:4px}
+.mmap-center span{display:block;color:#e6d9b4;font-size:14px}
+.mmap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mmap-branch{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px}
+.mmap-branch h4{margin:0 0 8px;color:var(--gold2);font-size:15px}
+.mmap-branch ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:13px;line-height:1.85}
+.mmap-branch li{unicode-bidi:plaintext}
+details.sol{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel2)}
+details.sol summary{cursor:pointer;color:var(--gold2);font-weight:700}
+details.sol[open] summary{margin-bottom:8px}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="القوانين 📐">
-<meta property="og:description" content="القوانين 📐">
+<meta property="og:title" content="قوانين الفيزياء لكل الأبواب | مراجعة شاملة">
+<meta property="og:description" content="95 قانون من أبواب الفيزياء الثمانية: الصيغة ومعاني الرموز ووحداتها وشرط الاستخدام، مع بحث وفلترة بالباب.">
 <meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
 <meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/laws.html">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="موقعي">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="القوانين 📐">
-<meta name="twitter:description" content="القوانين 📐">
+<meta name="twitter:title" content="قوانين الفيزياء لكل الأبواب | مراجعة شاملة">
+<meta name="twitter:description" content="95 قانون من أبواب الفيزياء الثمانية: الصيغة ومعاني الرموز ووحداتها وشرط الاستخدام، مع بحث وفلترة بالباب.">
 <meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<style>
+.filterbar{position:sticky;top:54px;z-index:40;background:#0d121bf2;backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 16px}
+.search-in{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-family:inherit;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit}
+.chip.on{background:#e8bd4c1f;border-color:#80682d;color:var(--gold2);font-weight:700}
+.count{color:var(--muted);font-size:12px;margin-top:9px}
+.law{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px;margin:10px 0}
+.law-top{display:flex;align-items:center;gap:9px;margin-bottom:9px;flex-wrap:wrap}
+.law-top h3{margin:0;font-size:16px;color:var(--gold2);line-height:1.5}
+.ch-badge{flex:none;font-size:11px;padding:3px 9px;border-radius:8px;background:#e8bd4c18;border:1px solid #80682d;color:var(--gold)}
+.law .formula{margin:10px 0;padding:12px 10px}
+.law .formula .m{font-size:clamp(15px,4.6vw,21px);font-weight:800;color:var(--gold2);direction:ltr;unicode-bidi:isolate;display:inline-block;word-break:break-word}
+.law p{margin:7px 0;font-size:13.5px;color:#d5dce7}
+.law p b{color:var(--gold)}
+.ch-group{margin:22px 0 6px;padding:9px 13px;border-radius:12px;background:#e8bd4c0f;border-right:4px solid var(--gold);color:var(--gold2);font-size:15px;font-weight:700}
+.empty{display:none;padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+body.light-mode .filterbar{background:#fffffff2}
+body.light-mode .law p{color:#344052}
+@media(max-width:600px){.filterbar{top:50px;padding:10px}.law{padding:12px}.chips{gap:6px}.chip{padding:6px 10px;font-size:12px}}
+</style>
 </head>
 <body>
-<header class="site-header">
-<div class="container header-inner">
-<a class="brand" href="index.html"><span class="brand-mark">🚀</span><span>موقعي</span></a>
-<div class="header-actions"><a class="home-link" href="physics.html">→ الفيزياء</a><a class="home-link" href="index.html">⌂ الرئيسية</a></div>
-</div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">⚛️ أكاديمية الفيزياء</div>
+    <div class="top-actions">
+      <a class="top-link" href="lessons.html">← قائمة الدروس</a>
+      <a class="top-link" href="physics.html">صفحة الفيزياء</a>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="readingProgress"></div></div>
 </header>
-<main>
-<section class="hero"><div class="container hero-content">
-<span class="eyebrow">📐 الفيزياء · الصف الثالث الثانوي</span>
-<h1>قوانين <span>الفيزياء</span></h1>
-<p>اختر الباب الذي تريد مذاكرة قوانينه.</p>
-</div></section>
-<section class="section"><div class="container">
-<div class="cards">
-<article class="card">
-<div class="card-top"><div class="card-icon">⚡</div><h3>قوانين الباب الأول</h3></div>
-<p>جميع قوانين الباب الأول في الكهربية بطريقة منظمة وسهلة للمذاكرة.</p>
-<a class="card-link" href="laws1.html">دخول القوانين ←</a>
-</article>
-</div>
-</div></section>
-</main>
-<footer>جميع الحقوق محفوظة © 2026</footer>
+<section class="hero"><div class="hero-card"><span class="eyebrow">الفيزياء · مراجعة شاملة</span><h1>قوانين الفيزياء <span>لكل الأبواب</span></h1><p>95 قانون من أبواب المنهج الثمانية بترتيب الكتاب. لكل قانون: الصيغة، معنى كل رمز ووحدته، وشرط الاستخدام. دوّر بالاسم أو اختار الباب.</p><div class="hero-meta"><span class="meta-chip">📐 95 قانون</span><span class="meta-chip">📚 ٨ أبواب</span><span class="meta-chip">🔎 بحث وفلترة</span></div></div></section>
+<div class="layout">
+<aside class="sidebar"><h2>الأبواب</h2><nav class="nav-list"><a href="#ch1">باب ١ · التيار الكهربي وقانون أوم</a><a href="#ch2">باب ٢ · التأثير المغناطيسي والتيار الكهربي</a><a href="#ch3">باب ٣ · الحث الكهرومغناطيسي</a><a href="#ch4">باب ٤ · دوائر التيار المتردد</a><a href="#ch5">باب ٥ · ازدواجية الموجة والجسيم</a><a href="#ch6">باب ٦ · الأطياف الذرية</a><a href="#ch7">باب ٧ · الليزر</a><a href="#ch8">باب ٨ · الإلكترونيات الحديثة</a></nav><div class="sidebar-note">القوانين مرتبة بترتيب الكتاب من الباب الأول للثامن، وكل قانون مكتوب برموز المنهج.</div></aside>
+<main class="content">
+<div class="filterbar"><input class="search-in" id="lawSearch" type="search" placeholder="دوّر على قانون بالاسم أو الرمز…" aria-label="بحث في القوانين"><div class="chips"><button class="chip on" data-ch="all" type="button">كل الأبواب</button><button class="chip" data-ch="1" type="button">باب ١</button><button class="chip" data-ch="2" type="button">باب ٢</button><button class="chip" data-ch="3" type="button">باب ٣</button><button class="chip" data-ch="4" type="button">باب ٤</button><button class="chip" data-ch="5" type="button">باب ٥</button><button class="chip" data-ch="6" type="button">باب ٦</button><button class="chip" data-ch="7" type="button">باب ٧</button><button class="chip" data-ch="8" type="button">باب ٨</button></div><div class="count" id="lawCount"></div></div>
+<section class="lesson-section">
+<h2 class="ch-group">باب ١ · التيار الكهربي وقانون أوم</h2>
+<article class="law" data-ch="1" data-t="شدة التيار الكهربي i = q / t i شدة التيار (a) · q الشحنة (c) · t الزمن (s) تيار ثابت؛ ولو التيار متغير فالناتج تيار متوسط التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>شدة التيار الكهربي</h3></div><div class="formula"><span class="m">I = Q / t</span></div><p><b>الرموز:</b> I شدة التيار (A) · Q الشحنة (C) · t الزمن (s)</p><p><b>شرط الاستخدام:</b> تيار ثابت؛ ولو التيار متغير فالناتج تيار متوسط</p></article>
+<article class="law" data-ch="1" data-t="فرق الجهد بين نقطتين v = w / q v فرق الجهد (v) · w الشغل أو الطاقة (j) · q الشحنة (c) تعريف فرق الجهد: الشغل المبذول لنقل وحدة الشحنة التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>فرق الجهد بين نقطتين</h3></div><div class="formula"><span class="m">V = W / Q</span></div><p><b>الرموز:</b> V فرق الجهد (V) · W الشغل أو الطاقة (J) · Q الشحنة (C)</p><p><b>شرط الاستخدام:</b> تعريف فرق الجهد: الشغل المبذول لنقل وحدة الشحنة</p></article>
+<article class="law" data-ch="1" data-t="قانون أوم v = i r v فرق الجهد (v) · i التيار (a) · r المقاومة (ω) موصل أومي ودرجة الحرارة ثابتة التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>قانون أوم</h3></div><div class="formula"><span class="m">V = I R</span></div><p><b>الرموز:</b> V فرق الجهد (V) · I التيار (A) · R المقاومة (Ω)</p><p><b>شرط الاستخدام:</b> موصل أومي ودرجة الحرارة ثابتة</p></article>
+<article class="law" data-ch="1" data-t="المقاومة النوعية r = ρ ℓ / a ، σ = 1/ρ ρ المقاومة النوعية (ω·m) · ℓ الطول (m) · a مساحة المقطع (m²) · σ التوصيلية (s/m) سلك منتظم المقطع ودرجة حرارته ثابتة التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>المقاومة النوعية</h3></div><div class="formula"><span class="m">R = ρ ℓ / A ، σ = 1/ρ</span></div><p><b>الرموز:</b> ρ المقاومة النوعية (Ω·m) · ℓ الطول (m) · A مساحة المقطع (m²) · σ التوصيلية (S/m)</p><p><b>شرط الاستخدام:</b> سلك منتظم المقطع ودرجة حرارته ثابتة</p></article>
+<article class="law" data-ch="1" data-t="مساحة مقطع سلك دائري a = π d² / 4 a مساحة المقطع (m²) · d القطر (m) سلك مقطعه دائري؛ حوّل المليمتر للمتر قبل التربيع التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>مساحة مقطع سلك دائري</h3></div><div class="formula"><span class="m">A = π d² / 4</span></div><p><b>الرموز:</b> A مساحة المقطع (m²) · d القطر (m)</p><p><b>شرط الاستخدام:</b> سلك مقطعه دائري؛ حوّل المليمتر للمتر قبل التربيع</p></article>
+<article class="law" data-ch="1" data-t="القدرة الكهربية p = v i = i² r = v² / r p القدرة (w) · v الجهد (v) · i التيار (a) · r المقاومة (ω) الصيغتان الأخيرتان للحمل الأومي فقط التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>القدرة الكهربية</h3></div><div class="formula"><span class="m">P = V I = I² R = V² / R</span></div><p><b>الرموز:</b> P القدرة (W) · V الجهد (V) · I التيار (A) · R المقاومة (Ω)</p><p><b>شرط الاستخدام:</b> الصيغتان الأخيرتان للحمل الأومي فقط</p></article>
+<article class="law" data-ch="1" data-t="الطاقة الكهربية المستهلكة e = p t ، 1 kwh = 3.6 × 10⁶ j e الطاقة (j) · p القدرة (w) · t الزمن (s) قدرة ثابتة؛ الكيلووات ساعة وحدة طاقة التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>الطاقة الكهربية المستهلكة</h3></div><div class="formula"><span class="m">E = P t ، 1 kWh = 3.6 × 10⁶ J</span></div><p><b>الرموز:</b> E الطاقة (J) · P القدرة (W) · t الزمن (s)</p><p><b>شرط الاستخدام:</b> قدرة ثابتة؛ الكيلووات ساعة وحدة طاقة</p></article>
+<article class="law" data-ch="1" data-t="المقاومة المكافئة على التوالي r_eq = r₁ + r₂ + … r_eq المقاومة المكافئة (ω) مقاومات على التوالي: التيار واحد والجهود تتوزع التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>المقاومة المكافئة على التوالي</h3></div><div class="formula"><span class="m">R_eq = R₁ + R₂ + …</span></div><p><b>الرموز:</b> R_eq المقاومة المكافئة (Ω)</p><p><b>شرط الاستخدام:</b> مقاومات على التوالي: التيار واحد والجهود تتوزع</p></article>
+<article class="law" data-ch="1" data-t="توالي n مقاومة متساوية r_eq = n r n عدد المقاومات · r قيمة كل مقاومة (ω) المقاومات متساوية ومتصلة على التوالي التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>توالي n مقاومة متساوية</h3></div><div class="formula"><span class="m">R_eq = n R</span></div><p><b>الرموز:</b> n عدد المقاومات · R قيمة كل مقاومة (Ω)</p><p><b>شرط الاستخدام:</b> المقاومات متساوية ومتصلة على التوالي</p></article>
+<article class="law" data-ch="1" data-t="المقاومة المكافئة على التوازي 1/r_eq = 1/r₁ + 1/r₂ + … r_eq المقاومة المكافئة (ω) على التوازي: الجهد واحد والتيار يتوزع التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>المقاومة المكافئة على التوازي</h3></div><div class="formula"><span class="m">1/R_eq = 1/R₁ + 1/R₂ + …</span></div><p><b>الرموز:</b> R_eq المقاومة المكافئة (Ω)</p><p><b>شرط الاستخدام:</b> على التوازي: الجهد واحد والتيار يتوزع</p></article>
+<article class="law" data-ch="1" data-t="مقاومتان على التوازي r_eq = r₁r₂ / (r₁ + r₂) r₁ و r₂ المقاومتان (ω) مقاومتان فقط على التوازي التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>مقاومتان على التوازي</h3></div><div class="formula"><span class="m">R_eq = R₁R₂ / (R₁ + R₂)</span></div><p><b>الرموز:</b> R₁ و R₂ المقاومتان (Ω)</p><p><b>شرط الاستخدام:</b> مقاومتان فقط على التوازي</p></article>
+<article class="law" data-ch="1" data-t="توازي n مقاومة متساوية r_eq = r / n n عدد المقاومات · r قيمة كل مقاومة (ω) المقاومات متساوية ومتصلة على التوازي التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>توازي n مقاومة متساوية</h3></div><div class="formula"><span class="m">R_eq = R / n</span></div><p><b>الرموز:</b> n عدد المقاومات · R قيمة كل مقاومة (Ω)</p><p><b>شرط الاستخدام:</b> المقاومات متساوية ومتصلة على التوازي</p></article>
+<article class="law" data-ch="1" data-t="القوة الدافعة الكهربية ε = w / q ε القوة الدافعة (v) · w الطاقة (j) · q الشحنة (c) تعريف: الطاقة التي يوفرها المصدر لكل كولوم التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>القوة الدافعة الكهربية</h3></div><div class="formula"><span class="m">ε = W / Q</span></div><p><b>الرموز:</b> ε القوة الدافعة (V) · W الطاقة (J) · Q الشحنة (C)</p><p><b>شرط الاستخدام:</b> تعريف: الطاقة التي يوفرها المصدر لكل كولوم</p></article>
+<article class="law" data-ch="1" data-t="تيار الدائرة المغلقة i = ε / (r + r) ε القوة الدافعة (v) · r الحمل (ω) · r المقاومة الداخلية (ω) حلقة بسيطة بمصدر واحد التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>تيار الدائرة المغلقة</h3></div><div class="formula"><span class="m">I = ε / (R + r)</span></div><p><b>الرموز:</b> ε القوة الدافعة (V) · R الحمل (Ω) · r المقاومة الداخلية (Ω)</p><p><b>شرط الاستخدام:</b> حلقة بسيطة بمصدر واحد</p></article>
+<article class="law" data-ch="1" data-t="الجهد الطرفي v = ε − i r (تفريغ) ، v = ε + i r (شحن) v الجهد الطرفي (v) · i التيار (a) · r المقاومة الداخلية (ω) i مقدار موجب؛ الأولى أثناء التفريغ والثانية أثناء الشحن التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>الجهد الطرفي</h3></div><div class="formula"><span class="m">V = ε − I r (تفريغ) ، V = ε + I r (شحن)</span></div><p><b>الرموز:</b> V الجهد الطرفي (V) · I التيار (A) · r المقاومة الداخلية (Ω)</p><p><b>شرط الاستخدام:</b> I مقدار موجب؛ الأولى أثناء التفريغ والثانية أثناء الشحن</p></article>
+<article class="law" data-ch="1" data-t="الجهد الطرفي عند عدم مرور تيار v = ε v الجهد الطرفي (v) · ε القوة الدافعة (v) الدائرة مفتوحة (i = 0) التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>الجهد الطرفي عند عدم مرور تيار</h3></div><div class="formula"><span class="m">V = ε</span></div><p><b>الرموز:</b> V الجهد الطرفي (V) · ε القوة الدافعة (V)</p><p><b>شرط الاستخدام:</b> الدائرة مفتوحة (I = 0)</p></article>
+<article class="law" data-ch="1" data-t="قانون كيرشوف الأول σ i_in = σ i_out i شدة التيار (a) عند أي عقدة؛ تعبير عن حفظ الشحنة التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>قانون كيرشوف الأول</h3></div><div class="formula"><span class="m">Σ I_in = Σ I_out</span></div><p><b>الرموز:</b> I شدة التيار (A)</p><p><b>شرط الاستخدام:</b> عند أي عقدة؛ تعبير عن حفظ الشحنة</p></article>
+<article class="law" data-ch="1" data-t="قانون كيرشوف الثاني σ δv = 0 ، σ ε = σ i r δv فروق الجهد (v) · ε القوة الدافعة (v) حول مسار مغلق، مع الالتزام باتجاه الجولة والإشارات التيار الكهربي وقانون أوم"><div class="law-top"><span class="ch-badge">باب ١</span><h3>قانون كيرشوف الثاني</h3></div><div class="formula"><span class="m">Σ ΔV = 0 ، Σ ε = Σ I R</span></div><p><b>الرموز:</b> ΔV فروق الجهد (V) · ε القوة الدافعة (V)</p><p><b>شرط الاستخدام:</b> حول مسار مغلق، مع الالتزام باتجاه الجولة والإشارات</p></article>
+<h2 class="ch-group">باب ٢ · التأثير المغناطيسي والتيار الكهربي</h2>
+<article class="law" data-ch="2" data-t="المجال المغناطيسي لسلك مستقيم b = μ i / (2 π d) b كثافة الفيض (t) · i التيار (a) · d المسافة العمودية (m) · μ النفاذية سلك مستقيم طويل والمجال عند نقطة على مسافة d منه التأثير المغناطيسي والتيار الكهربي"><div class="law-top"><span class="ch-badge">باب ٢</span><h3>المجال المغناطيسي لسلك مستقيم</h3></div><div class="formula"><span class="m">B = μ I / (2 π d)</span></div><p><b>الرموز:</b> B كثافة الفيض (T) · I التيار (A) · d المسافة العمودية (m) · μ النفاذية</p><p><b>شرط الاستخدام:</b> سلك مستقيم طويل والمجال عند نقطة على مسافة d منه</p></article>
+<article class="law" data-ch="2" data-t="المجال في مركز ملف دائري b = μ n i / (2 r) n عدد اللفات · r نصف قطر الملف (m) المجال في مركز ملف دائري في الهواء التأثير المغناطيسي والتيار الكهربي"><div class="law-top"><span class="ch-badge">باب ٢</span><h3>المجال في مركز ملف دائري</h3></div><div class="formula"><span class="m">B = μ N I / (2 r)</span></div><p><b>الرموز:</b> N عدد اللفات · r نصف قطر الملف (m)</p><p><b>شرط الاستخدام:</b> المجال في مركز ملف دائري في الهواء</p></article>
+<article class="law" data-ch="2" data-t="المجال داخل ملف لولبي b = μ n i = μ (n / ℓ) i n عدد اللفات في المتر · ℓ طول الملف (m) داخل ملف لولبي طويل، بعيدًا عن طرفيه التأثير المغناطيسي والتيار الكهربي"><div class="law-top"><span class="ch-badge">باب ٢</span><h3>المجال داخل ملف لولبي</h3></div><div class="formula"><span class="m">B = μ n I = μ (N / ℓ) I</span></div><p><b>الرموز:</b> n عدد اللفات في المتر · ℓ طول الملف (m)</p><p><b>شرط الاستخدام:</b> داخل ملف لولبي طويل، بعيدًا عن طرفيه</p></article>
+<article class="law" data-ch="2" data-t="نفاذية الفراغ μ₀ = 4 π × 10⁻⁷ wb/(a·m) μ₀ نفاذية الفراغ · الوحدة t·m/a للوسط الهوائي أو الفراغ التأثير المغناطيسي والتيار الكهربي"><div class="law-top"><span class="ch-badge">باب ٢</span><h3>نفاذية الفراغ</h3></div><div class="formula"><span class="m">μ₀ = 4 π × 10⁻⁷ Wb/(A·m)</span></div><p><b>الرموز:</b> μ₀ نفاذية الفراغ · الوحدة T·m/A</p><p><b>شرط الاستخدام:</b> للوسط الهوائي أو الفراغ</p></article>
+<article class="law" data-ch="2" data-t="القوة على سلك يمر به تيار في مجال f = b i ℓ sin θ f القوة (n) · b الفيض (t) · ℓ الطول (m) · θ الزاوية بين السلك والمجال السلك في مجال مغناطيسي منتظم التأثير المغناطيسي والتيار الكهربي"><div class="law-top"><span class="ch-badge">باب ٢</span><h3>القوة على سلك يمر به تيار في مجال</h3></div><div class="formula"><span class="m">F = B I ℓ sin θ</span></div><p><b>الرموز:</b> F القوة (N) · B الفيض (T) · ℓ الطول (m) · θ الزاوية بين السلك والمجال</p><p><b>شرط الاستخدام:</b> السلك في مجال مغناطيسي منتظم</p></article>
+<article class="law" data-ch="2" data-t="القوة بين سلكين متوازيين f = μ₀ i₁ i₂ ℓ / (2 π d) i₁ و i₂ التياران (a) · d المسافة بين السلكين (m) · ℓ الطول المتقابل (m) سلكان طويلان متوازيان في الهواء التأثير المغناطيسي والتيار الكهربي"><div class="law-top"><span class="ch-badge">باب ٢</span><h3>القوة بين سلكين متوازيين</h3></div><div class="formula"><span class="m">F = μ₀ I₁ I₂ ℓ / (2 π d)</span></div><p><b>الرموز:</b> I₁ و I₂ التياران (A) · d المسافة بين السلكين (m) · ℓ الطول المتقابل (m)</p><p><b>شرط الاستخدام:</b> سلكان طويلان متوازيان في الهواء</p></article>
+<article class="law" data-ch="2" data-t="العزم على ملف يمر به تيار τ = b i a n sin θ τ العزم (n·m) · a مساحة وجه الملف (m²) · θ بين مستوى الملف والمجال ملف في مجال منتظم التأثير المغناطيسي والتيار الكهربي"><div class="law-top"><span class="ch-badge">باب ٢</span><h3>العزم على ملف يمر به تيار</h3></div><div class="formula"><span class="m">τ = B I A N sin θ</span></div><p><b>الرموز:</b> τ العزم (N·m) · A مساحة وجه الملف (m²) · θ بين مستوى الملف والمجال</p><p><b>شرط الاستخدام:</b> ملف في مجال منتظم</p></article>
+<article class="law" data-ch="2" data-t="العزم المغناطيسي للملف m = i a n m العزم المغناطيسي (a·m²) · a مساحة الوجه (m²) ملف عدد لفاته n التأثير المغناطيسي والتيار الكهربي"><div class="law-top"><span class="ch-badge">باب ٢</span><h3>العزم المغناطيسي للملف</h3></div><div class="formula"><span class="m">m = I A N</span></div><p><b>الرموز:</b> m العزم المغناطيسي (A·m²) · A مساحة الوجه (m²)</p><p><b>شرط الاستخدام:</b> ملف عدد لفاته N</p></article>
+<article class="law" data-ch="2" data-t="العزم بدلالة العزم المغناطيسي τ = m b sin θ θ الزاوية بين m و b في مجال مغناطيسي منتظم التأثير المغناطيسي والتيار الكهربي"><div class="law-top"><span class="ch-badge">باب ٢</span><h3>العزم بدلالة العزم المغناطيسي</h3></div><div class="formula"><span class="m">τ = m B sin θ</span></div><p><b>الرموز:</b> θ الزاوية بين m و B</p><p><b>شرط الاستخدام:</b> في مجال مغناطيسي منتظم</p></article>
+<article class="law" data-ch="2" data-t="حساسية الجلفانومتر الحساسية = θ / i θ زاوية الانحراف · i التيار جلفانومتر حرّ الحركة التأثير المغناطيسي والتيار الكهربي"><div class="law-top"><span class="ch-badge">باب ٢</span><h3>حساسية الجلفانومتر</h3></div><div class="formula"><span class="m">الحساسية = θ / I</span></div><p><b>الرموز:</b> θ زاوية الانحراف · I التيار</p><p><b>شرط الاستخدام:</b> جلفانومتر حرّ الحركة</p></article>
+<article class="law" data-ch="2" data-t="مجزئ التيار (أميتر) r_s = i_g r_g / (i − i_g) r_s مقاومة المجزئ (ω) · i_g تيار الانحراف الكامل · r_g مقاومة الجلفانومتر المجزئ صغير جدًا ومتصل على التوازي مع الجلفانومتر التأثير المغناطيسي والتيار الكهربي"><div class="law-top"><span class="ch-badge">باب ٢</span><h3>مجزئ التيار (أميتر)</h3></div><div class="formula"><span class="m">R_s = I_g R_g / (I − I_g)</span></div><p><b>الرموز:</b> R_s مقاومة المجزئ (Ω) · I_g تيار الانحراف الكامل · R_g مقاومة الجلفانومتر</p><p><b>شرط الاستخدام:</b> المجزئ صغير جدًا ومتصل على التوازي مع الجلفانومتر</p></article>
+<article class="law" data-ch="2" data-t="مضاعف الجهد (فولتميتر) r_m = (v − i_g r_g) / i_g r_m المقاومة المضاعفة (ω) · v أقصى جهد يقيسه المضاعف كبير ومتصل على التوالي التأثير المغناطيسي والتيار الكهربي"><div class="law-top"><span class="ch-badge">باب ٢</span><h3>مضاعف الجهد (فولتميتر)</h3></div><div class="formula"><span class="m">R_m = (V − I_g R_g) / I_g</span></div><p><b>الرموز:</b> R_m المقاومة المضاعفة (Ω) · V أقصى جهد يقيسه</p><p><b>شرط الاستخدام:</b> المضاعف كبير ومتصل على التوالي</p></article>
+<article class="law" data-ch="2" data-t="المقاومة الكلية للفولتميتر r = v / i_g r المقاومة الكلية (ω) = r_g + r_m التأثير المغناطيسي والتيار الكهربي"><div class="law-top"><span class="ch-badge">باب ٢</span><h3>المقاومة الكلية للفولتميتر</h3></div><div class="formula"><span class="m">R = V / I_g</span></div><p><b>الرموز:</b> R المقاومة الكلية (Ω)</p><p><b>شرط الاستخدام:</b> = R_g + R_m</p></article>
+<article class="law" data-ch="2" data-t="المقاومة الكلية للأوميتر r = v_البطارية / i_g v_البطارية جهد البطارية (v) عند أقصى انحراف للمؤشر التأثير المغناطيسي والتيار الكهربي"><div class="law-top"><span class="ch-badge">باب ٢</span><h3>المقاومة الكلية للأوميتر</h3></div><div class="formula"><span class="m">R = V_البطارية / I_g</span></div><p><b>الرموز:</b> V_البطارية جهد البطارية (V)</p><p><b>شرط الاستخدام:</b> عند أقصى انحراف للمؤشر</p></article>
+<h2 class="ch-group">باب ٣ · الحث الكهرومغناطيسي</h2>
+<article class="law" data-ch="3" data-t="قانون فاراداي للحث emf = − n δφ / δt emf بالفولت (v) · n عدد اللفات · φ الفيض (wb) · t الزمن (s) تغير الفيض المغناطيسي المخترق للملف الحث الكهرومغناطيسي"><div class="law-top"><span class="ch-badge">باب ٣</span><h3>قانون فاراداي للحث</h3></div><div class="formula"><span class="m">emf = − N ΔΦ / Δt</span></div><p><b>الرموز:</b> emf بالفولت (V) · N عدد اللفات · Φ الفيض (Wb) · t الزمن (s)</p><p><b>شرط الاستخدام:</b> تغير الفيض المغناطيسي المخترق للملف</p></article>
+<article class="law" data-ch="3" data-t="الحث المتبادل بين ملفين emf = − m δi / δt m معامل الحث المتبادل (h) · i التيار (a) ملفان متجاوران وأحد التيارين متغير الحث الكهرومغناطيسي"><div class="law-top"><span class="ch-badge">باب ٣</span><h3>الحث المتبادل بين ملفين</h3></div><div class="formula"><span class="m">emf = − M ΔI / Δt</span></div><p><b>الرموز:</b> M معامل الحث المتبادل (H) · I التيار (A)</p><p><b>شرط الاستخدام:</b> ملفان متجاوران وأحد التيارين متغير</p></article>
+<article class="law" data-ch="3" data-t="الحث الذاتي emf = − l δi / δt l معامل الحث الذاتي (h) تغير التيار في الملف نفسه الحث الكهرومغناطيسي"><div class="law-top"><span class="ch-badge">باب ٣</span><h3>الحث الذاتي</h3></div><div class="formula"><span class="m">emf = − L ΔI / Δt</span></div><p><b>الرموز:</b> L معامل الحث الذاتي (H)</p><p><b>شرط الاستخدام:</b> تغير التيار في الملف نفسه</p></article>
+<article class="law" data-ch="3" data-t="القوة الدافعة في سلك متحرك emf = b ℓ v sin θ b الفيض (t) · ℓ الطول (m) · v السرعة (m/s) · θ بين السرعة والمجال سلك مستقيم يتحرك في مجال منتظم الحث الكهرومغناطيسي"><div class="law-top"><span class="ch-badge">باب ٣</span><h3>القوة الدافعة في سلك متحرك</h3></div><div class="formula"><span class="m">emf = B ℓ v sin θ</span></div><p><b>الرموز:</b> B الفيض (T) · ℓ الطول (m) · v السرعة (m/s) · θ بين السرعة والمجال</p><p><b>شرط الاستخدام:</b> سلك مستقيم يتحرك في مجال منتظم</p></article>
+<article class="law" data-ch="3" data-t="القوة الدافعة اللحظية في المولد emf = n b a ω sin θ a مساحة وجه الملف (m²) · ω السرعة الزاوية (rad/s) ملف يدور بسرعة زاوية ثابتة في مجال منتظم الحث الكهرومغناطيسي"><div class="law-top"><span class="ch-badge">باب ٣</span><h3>القوة الدافعة اللحظية في المولد</h3></div><div class="formula"><span class="m">emf = N B A ω sin θ</span></div><p><b>الرموز:</b> A مساحة وجه الملف (m²) · ω السرعة الزاوية (rad/s)</p><p><b>شرط الاستخدام:</b> ملف يدور بسرعة زاوية ثابتة في مجال منتظم</p></article>
+<article class="law" data-ch="3" data-t="النهاية العظمى للقوة الدافعة emf(max) = n b a 2 π f f التردد (hz) تحدث عند θ = 90° الحث الكهرومغناطيسي"><div class="law-top"><span class="ch-badge">باب ٣</span><h3>النهاية العظمى للقوة الدافعة</h3></div><div class="formula"><span class="m">emf(max) = N B A 2 π f</span></div><p><b>الرموز:</b> f التردد (Hz)</p><p><b>شرط الاستخدام:</b> تحدث عند θ = 90°</p></article>
+<article class="law" data-ch="3" data-t="القيمة الفعالة للتيار والجهد i_eff = 0.707 i_max ، v_eff = 0.707 v_max i_max و v_max القيم العظمى تيار متردد جيبي؛ أجهزة القياس تقرأ القيمة الفعالة الحث الكهرومغناطيسي"><div class="law-top"><span class="ch-badge">باب ٣</span><h3>القيمة الفعالة للتيار والجهد</h3></div><div class="formula"><span class="m">I_eff = 0.707 I_max ، V_eff = 0.707 V_max</span></div><p><b>الرموز:</b> I_max و V_max القيم العظمى</p><p><b>شرط الاستخدام:</b> تيار متردد جيبي؛ أجهزة القياس تقرأ القيمة الفعالة</p></article>
+<article class="law" data-ch="3" data-t="علاقة جهود المحول بلفاته v_s / v_p = n_s / n_p v_s و v_p الجهود (v) · n_s و n_p عدد اللفات محول مثالي؛ رافع إذا n_s أكبر من n_p الحث الكهرومغناطيسي"><div class="law-top"><span class="ch-badge">باب ٣</span><h3>علاقة جهود المحول بلفاته</h3></div><div class="formula"><span class="m">V_s / V_p = N_s / N_p</span></div><p><b>الرموز:</b> V_s و V_p الجهود (V) · N_s و N_p عدد اللفات</p><p><b>شرط الاستخدام:</b> محول مثالي؛ رافع إذا N_s أكبر من N_p</p></article>
+<article class="law" data-ch="3" data-t="علاقة تياري المحول بلفاته i_p / i_s = n_s / n_p i_p و i_s التياران (a) محول مثالي: التيار يتناسب عكسيًا مع اللفات الحث الكهرومغناطيسي"><div class="law-top"><span class="ch-badge">باب ٣</span><h3>علاقة تياري المحول بلفاته</h3></div><div class="formula"><span class="m">I_p / I_s = N_s / N_p</span></div><p><b>الرموز:</b> I_p و I_s التياران (A)</p><p><b>شرط الاستخدام:</b> محول مثالي: التيار يتناسب عكسيًا مع اللفات</p></article>
+<article class="law" data-ch="3" data-t="كفاءة المحول η = (طاقة الخرج ÷ طاقة الدخل) × 100% η الكفاءة (%) · قدرة الدخل = v_p i_p · قدرة الخرج = v_s i_s محول حقيقي؛ الكفاءة دائمًا أقل من 100% الحث الكهرومغناطيسي"><div class="law-top"><span class="ch-badge">باب ٣</span><h3>كفاءة المحول</h3></div><div class="formula"><span class="m">η = (طاقة الخرج ÷ طاقة الدخل) × 100%</span></div><p><b>الرموز:</b> η الكفاءة (%) · قدرة الدخل = V_p I_p · قدرة الخرج = V_s I_s</p><p><b>شرط الاستخدام:</b> محول حقيقي؛ الكفاءة دائمًا أقل من 100%</p></article>
+<article class="law" data-ch="3" data-t="الفيض المغناطيسي الذي يقطعه الملف φ = b a cos θ φ الفيض (wb) · a المساحة (m²) · θ بين العمودي على المساحة والمجال مجال منتظم وسطح مستوٍ الحث الكهرومغناطيسي"><div class="law-top"><span class="ch-badge">باب ٣</span><h3>الفيض المغناطيسي الذي يقطعه الملف</h3></div><div class="formula"><span class="m">Φ = B A cos θ</span></div><p><b>الرموز:</b> Φ الفيض (Wb) · A المساحة (m²) · θ بين العمودي على المساحة والمجال</p><p><b>شرط الاستخدام:</b> مجال منتظم وسطح مستوٍ</p></article>
+<article class="law" data-ch="3" data-t="معامل الحث الذاتي للملف اللولبي l = μ n² a / ℓ μ نفاذية القلب · n عدد اللفات · a مساحة المقطع (m²) · ℓ الطول (m) ملف لولبي بطول كبير بالنسبة لقطره الحث الكهرومغناطيسي"><div class="law-top"><span class="ch-badge">باب ٣</span><h3>معامل الحث الذاتي للملف اللولبي</h3></div><div class="formula"><span class="m">L = μ N² A / ℓ</span></div><p><b>الرموز:</b> μ نفاذية القلب · N عدد اللفات · A مساحة المقطع (m²) · ℓ الطول (m)</p><p><b>شرط الاستخدام:</b> ملف لولبي بطول كبير بالنسبة لقطره</p></article>
+<h2 class="ch-group">باب ٤ · دوائر التيار المتردد</h2>
+<article class="law" data-ch="4" data-t="المفاعلة الحثية x_l = 2 π f l x_l المفاعلة الحثية (ω) · f التردد (hz) · l الحث (h) ملف في دائرة تيار متردد دوائر التيار المتردد"><div class="law-top"><span class="ch-badge">باب ٤</span><h3>المفاعلة الحثية</h3></div><div class="formula"><span class="m">X_L = 2 π f L</span></div><p><b>الرموز:</b> X_L المفاعلة الحثية (Ω) · f التردد (Hz) · L الحث (H)</p><p><b>شرط الاستخدام:</b> ملف في دائرة تيار متردد</p></article>
+<article class="law" data-ch="4" data-t="المفاعلة السعوية x_c = 1 / (2 π f c) x_c المفاعلة السعوية (ω) · c السعة (f) مكثف في دائرة تيار متردد دوائر التيار المتردد"><div class="law-top"><span class="ch-badge">باب ٤</span><h3>المفاعلة السعوية</h3></div><div class="formula"><span class="m">X_C = 1 / (2 π f C)</span></div><p><b>الرموز:</b> X_C المفاعلة السعوية (Ω) · C السعة (F)</p><p><b>شرط الاستخدام:</b> مكثف في دائرة تيار متردد</p></article>
+<article class="law" data-ch="4" data-t="المعاوقة في دائرة r-l z = √(r² + x_l²) z المعاوقة (ω) · r المقاومة (ω) دائرة على التوالي؛ الجهد يسبق التيار دوائر التيار المتردد"><div class="law-top"><span class="ch-badge">باب ٤</span><h3>المعاوقة في دائرة R-L</h3></div><div class="formula"><span class="m">Z = √(R² + X_L²)</span></div><p><b>الرموز:</b> Z المعاوقة (Ω) · R المقاومة (Ω)</p><p><b>شرط الاستخدام:</b> دائرة على التوالي؛ الجهد يسبق التيار</p></article>
+<article class="law" data-ch="4" data-t="المعاوقة في دائرة r-c z = √(r² + x_c²) z المعاوقة (ω) دائرة على التوالي؛ الجهد يتأخر عن التيار دوائر التيار المتردد"><div class="law-top"><span class="ch-badge">باب ٤</span><h3>المعاوقة في دائرة R-C</h3></div><div class="formula"><span class="m">Z = √(R² + X_C²)</span></div><p><b>الرموز:</b> Z المعاوقة (Ω)</p><p><b>شرط الاستخدام:</b> دائرة على التوالي؛ الجهد يتأخر عن التيار</p></article>
+<article class="law" data-ch="4" data-t="المعاوقة في دائرة r-l-c z = √(r² + (x_l − x_c)²) z المعاوقة (ω) عناصر على التوالي؛ المفاعلتان متضادتان في الطور دوائر التيار المتردد"><div class="law-top"><span class="ch-badge">باب ٤</span><h3>المعاوقة في دائرة R-L-C</h3></div><div class="formula"><span class="m">Z = √(R² + (X_L − X_C)²)</span></div><p><b>الرموز:</b> Z المعاوقة (Ω)</p><p><b>شرط الاستخدام:</b> عناصر على التوالي؛ المفاعلتان متضادتان في الطور</p></article>
+<article class="law" data-ch="4" data-t="زاوية الطور tan θ = (x_l − x_c) / r θ زاوية الطور (درجة) موجبة حثية، سالبة سعوية، صفر أومية دوائر التيار المتردد"><div class="law-top"><span class="ch-badge">باب ٤</span><h3>زاوية الطور</h3></div><div class="formula"><span class="m">tan θ = (X_L − X_C) / R</span></div><p><b>الرموز:</b> θ زاوية الطور (درجة)</p><p><b>شرط الاستخدام:</b> موجبة حثية، سالبة سعوية، صفر أومية</p></article>
+<article class="law" data-ch="4" data-t="الجهد الكلي في r-l-c v = √(v_r² + (v_l − v_c)²) v الجهود (v) الجهود تُجمع متجهيًا لا جبريًا دوائر التيار المتردد"><div class="law-top"><span class="ch-badge">باب ٤</span><h3>الجهد الكلي في R-L-C</h3></div><div class="formula"><span class="m">V = √(V_R² + (V_L − V_C)²)</span></div><p><b>الرموز:</b> V الجهود (V)</p><p><b>شرط الاستخدام:</b> الجهود تُجمع متجهيًا لا جبريًا</p></article>
+<article class="law" data-ch="4" data-t="المفاعلة الحثية لملفات على التوالي x_l = x_l1 + x_l2 + … x_l المفاعلة (ω) ملفات على التوالي دوائر التيار المتردد"><div class="law-top"><span class="ch-badge">باب ٤</span><h3>المفاعلة الحثية لملفات على التوالي</h3></div><div class="formula"><span class="m">X_L = X_L1 + X_L2 + …</span></div><p><b>الرموز:</b> X_L المفاعلة (Ω)</p><p><b>شرط الاستخدام:</b> ملفات على التوالي</p></article>
+<article class="law" data-ch="4" data-t="مكثفات على التوالي 1/c = 1/c₁ + 1/c₂ + … c السعة (f) الشحنة متساوية على المكثفات دوائر التيار المتردد"><div class="law-top"><span class="ch-badge">باب ٤</span><h3>مكثفات على التوالي</h3></div><div class="formula"><span class="m">1/C = 1/C₁ + 1/C₂ + …</span></div><p><b>الرموز:</b> C السعة (F)</p><p><b>شرط الاستخدام:</b> الشحنة متساوية على المكثفات</p></article>
+<article class="law" data-ch="4" data-t="مكثفات على التوازي c = c₁ + c₂ + … c السعة (f) فرق الجهد متساوٍ على المكثفات دوائر التيار المتردد"><div class="law-top"><span class="ch-badge">باب ٤</span><h3>مكثفات على التوازي</h3></div><div class="formula"><span class="m">C = C₁ + C₂ + …</span></div><p><b>الرموز:</b> C السعة (F)</p><p><b>شرط الاستخدام:</b> فرق الجهد متساوٍ على المكثفات</p></article>
+<article class="law" data-ch="4" data-t="تردد الرنين f = 1 / (2 π √(l c)) f التردد (hz) · l الحث (h) · c السعة (f) دائرة مهتزة عند x_l = x_c دوائر التيار المتردد"><div class="law-top"><span class="ch-badge">باب ٤</span><h3>تردد الرنين</h3></div><div class="formula"><span class="m">f = 1 / (2 π √(L C))</span></div><p><b>الرموز:</b> f التردد (Hz) · L الحث (H) · C السعة (F)</p><p><b>شرط الاستخدام:</b> دائرة مهتزة عند X_L = X_C</p></article>
+<article class="law" data-ch="4" data-t="شحنة المكثف والتيار q = c v ، i = δq/δt = c δv/δt q الشحنة (c) · c السعة (f) · v الجهد (v) التيار يتقدم على الجهد بـ 90° دوائر التيار المتردد"><div class="law-top"><span class="ch-badge">باب ٤</span><h3>شحنة المكثف والتيار</h3></div><div class="formula"><span class="m">Q = C V ، I = ΔQ/Δt = C ΔV/Δt</span></div><p><b>الرموز:</b> Q الشحنة (C) · C السعة (F) · V الجهد (V)</p><p><b>شرط الاستخدام:</b> التيار يتقدم على الجهد بـ 90°</p></article>
+<article class="law" data-ch="4" data-t="القدرة المستهلكة في دائرة متردد p = i² r = v_r i p القدرة (w) الملف والمكثف لا يستهلكان قدرة دوائر التيار المتردد"><div class="law-top"><span class="ch-badge">باب ٤</span><h3>القدرة المستهلكة في دائرة متردد</h3></div><div class="formula"><span class="m">P = I² R = V_R I</span></div><p><b>الرموز:</b> P القدرة (W)</p><p><b>شرط الاستخدام:</b> الملف والمكثف لا يستهلكان قدرة</p></article>
+<h2 class="ch-group">باب ٥ · ازدواجية الموجة والجسيم</h2>
+<article class="law" data-ch="5" data-t="طاقة الفوتون e = h f e الطاقة (j) · h = 6.625 × 10⁻³⁴ j·s · f التردد (hz) فوتون واحد؛ ويمكن استخدام e = h c / λ ازدواجية الموجة والجسيم"><div class="law-top"><span class="ch-badge">باب ٥</span><h3>طاقة الفوتون</h3></div><div class="formula"><span class="m">E = h f</span></div><p><b>الرموز:</b> E الطاقة (J) · h = 6.625 × 10⁻³⁴ J·s · f التردد (Hz)</p><p><b>شرط الاستخدام:</b> فوتون واحد؛ ويمكن استخدام E = h c / λ</p></article>
+<article class="law" data-ch="5" data-t="تكميم الطاقة e = n h f n عدد صحيح · f التردد (hz) الطاقة تُشع أو تُمتص في كمّات صحيحة ازدواجية الموجة والجسيم"><div class="law-top"><span class="ch-badge">باب ٥</span><h3>تكميم الطاقة</h3></div><div class="formula"><span class="m">E = n h f</span></div><p><b>الرموز:</b> n عدد صحيح · f التردد (Hz)</p><p><b>شرط الاستخدام:</b> الطاقة تُشع أو تُمتص في كمّات صحيحة</p></article>
+<article class="law" data-ch="5" data-t="دالة الشغل w = h f₀ w دالة الشغل (j) · f₀ التردد الحرج (hz) تعتمد على نوع المادة وليس على شدة الضوء ازدواجية الموجة والجسيم"><div class="law-top"><span class="ch-badge">باب ٥</span><h3>دالة الشغل</h3></div><div class="formula"><span class="m">W = h f₀</span></div><p><b>الرموز:</b> W دالة الشغل (J) · f₀ التردد الحرج (Hz)</p><p><b>شرط الاستخدام:</b> تعتمد على نوع المادة وليس على شدة الضوء</p></article>
+<article class="law" data-ch="5" data-t="معادلة أينشتاين الكهروضوئية h f = w + ½ m v² m كتلة الإلكترون (kg) · v سرعته (m/s) ضوء بتردد أكبر من التردد الحرج ازدواجية الموجة والجسيم"><div class="law-top"><span class="ch-badge">باب ٥</span><h3>معادلة أينشتاين الكهروضوئية</h3></div><div class="formula"><span class="m">h f = W + ½ m v²</span></div><p><b>الرموز:</b> m كتلة الإلكترون (kg) · v سرعته (m/s)</p><p><b>شرط الاستخدام:</b> ضوء بتردد أكبر من التردد الحرج</p></article>
+<article class="law" data-ch="5" data-t="تكافؤ الكتلة والطاقة e = m c² ، m = h f / c² c = 3 × 10⁸ m/s · m الكتلة (kg) كتلة الفوتون المكافئة لطاقته ازدواجية الموجة والجسيم"><div class="law-top"><span class="ch-badge">باب ٥</span><h3>تكافؤ الكتلة والطاقة</h3></div><div class="formula"><span class="m">E = m c² ، m = h f / c²</span></div><p><b>الرموز:</b> c = 3 × 10⁸ m/s · m الكتلة (kg)</p><p><b>شرط الاستخدام:</b> كتلة الفوتون المكافئة لطاقته</p></article>
+<article class="law" data-ch="5" data-t="كمية حركة الفوتون p = e / c = h / λ p كمية الحركة (kg·m/s) · λ الطول الموجي (m) للفوتون كتلة وكمية حركة رغم عدم وجود كتلة سكون ازدواجية الموجة والجسيم"><div class="law-top"><span class="ch-badge">باب ٥</span><h3>كمية حركة الفوتون</h3></div><div class="formula"><span class="m">p = E / c = h / λ</span></div><p><b>الرموز:</b> p كمية الحركة (kg·m/s) · λ الطول الموجي (m)</p><p><b>شرط الاستخدام:</b> للفوتون كتلة وكمية حركة رغم عدم وجود كتلة سكون</p></article>
+<article class="law" data-ch="5" data-t="علاقة دي بروي λ = h / p = h / (m v) λ الطول الموجي (m) · m الكتلة (kg) · v السرعة (m/s) الموجة المصاحبة لجسيم متحرك ازدواجية الموجة والجسيم"><div class="law-top"><span class="ch-badge">باب ٥</span><h3>علاقة دي بروي</h3></div><div class="formula"><span class="m">λ = h / p = h / (m v)</span></div><p><b>الرموز:</b> λ الطول الموجي (m) · m الكتلة (kg) · v السرعة (m/s)</p><p><b>شرط الاستخدام:</b> الموجة المصاحبة لجسيم متحرك</p></article>
+<article class="law" data-ch="5" data-t="القوة من حزمة فوتونات منعكسة f = 2 p / c f القوة (n) · p قدرة الحزمة (w) انعكاس كامل، وسطح عمودي على الحزمة ازدواجية الموجة والجسيم"><div class="law-top"><span class="ch-badge">باب ٥</span><h3>القوة من حزمة فوتونات منعكسة</h3></div><div class="formula"><span class="m">F = 2 P / c</span></div><p><b>الرموز:</b> F القوة (N) · P قدرة الحزمة (W)</p><p><b>شرط الاستخدام:</b> انعكاس كامل، وسطح عمودي على الحزمة</p></article>
+<article class="law" data-ch="5" data-t="سرعة إلكترون معجَّل ½ m v² = e v ⇒ v = √(2 e v / m) e = 1.6 × 10⁻¹⁹ c · v فرق الجهد المعجّل (v) إلكترون بدأ من السكون وعُجّل بفرق جهد v ازدواجية الموجة والجسيم"><div class="law-top"><span class="ch-badge">باب ٥</span><h3>سرعة إلكترون معجَّل</h3></div><div class="formula"><span class="m">½ m v² = e V ⇒ v = √(2 e V / m)</span></div><p><b>الرموز:</b> e = 1.6 × 10⁻¹⁹ C · V فرق الجهد المعجّل (V)</p><p><b>شرط الاستخدام:</b> إلكترون بدأ من السكون وعُجّل بفرق جهد V</p></article>
+<article class="law" data-ch="5" data-t="قانون فين λ_max ∝ 1 / t λ_max الطول الموجي عند أقصى شدة (m) · t الحرارة المطلقة (k) إشعاع جسم أسود؛ كلما زادت t قصر الطول الموجي ازدواجية الموجة والجسيم"><div class="law-top"><span class="ch-badge">باب ٥</span><h3>قانون فين</h3></div><div class="formula"><span class="m">λ_max ∝ 1 / T</span></div><p><b>الرموز:</b> λ_max الطول الموجي عند أقصى شدة (m) · T الحرارة المطلقة (K)</p><p><b>شرط الاستخدام:</b> إشعاع جسم أسود؛ كلما زادت T قصر الطول الموجي</p></article>
+<h2 class="ch-group">باب ٦ · الأطياف الذرية</h2>
+<article class="law" data-ch="6" data-t="طاقة الفوتون المنبعث أو الممتص h f = e₂ − e₁ e₂ و e₁ طاقتا المستويين (j أو ev) انتقال إلكترون بين مستويين مسموحين الأطياف الذرية"><div class="law-top"><span class="ch-badge">باب ٦</span><h3>طاقة الفوتون المنبعث أو الممتص</h3></div><div class="formula"><span class="m">h f = E₂ − E₁</span></div><p><b>الرموز:</b> E₂ و E₁ طاقتا المستويين (J أو eV)</p><p><b>شرط الاستخدام:</b> انتقال إلكترون بين مستويين مسموحين</p></article>
+<article class="law" data-ch="6" data-t="طاقة مستوى ذرة الهيدروجين eₙ = −13.6 / n² eₙ بالإلكترون فولت (ev) · n رقم المستوى = 1, 2, 3… لذرة الهيدروجين فقط الأطياف الذرية"><div class="law-top"><span class="ch-badge">باب ٦</span><h3>طاقة مستوى ذرة الهيدروجين</h3></div><div class="formula"><span class="m">Eₙ = −13.6 / n²</span></div><p><b>الرموز:</b> Eₙ بالإلكترون فولت (eV) · n رقم المستوى = 1, 2, 3…</p><p><b>شرط الاستخدام:</b> لذرة الهيدروجين فقط</p></article>
+<article class="law" data-ch="6" data-t="شرط بور للمدار المسموح 2 π r = n λ r نصف قطر المدار (m) · λ طول موجة الإلكترون (m) الموجة المصاحبة موجة موقوفة على محيط المدار الأطياف الذرية"><div class="law-top"><span class="ch-badge">باب ٦</span><h3>شرط بور للمدار المسموح</h3></div><div class="formula"><span class="m">2 π r = n λ</span></div><p><b>الرموز:</b> r نصف قطر المدار (m) · λ طول موجة الإلكترون (m)</p><p><b>شرط الاستخدام:</b> الموجة المصاحبة موجة موقوفة على محيط المدار</p></article>
+<article class="law" data-ch="6" data-t="الطول الموجي للفوتون λ = c / f = h c / δe δe فرق الطاقة (j) · c = 3 × 10⁸ m/s فوتون منبعث من انتقال بين مستويين الأطياف الذرية"><div class="law-top"><span class="ch-badge">باب ٦</span><h3>الطول الموجي للفوتون</h3></div><div class="formula"><span class="m">λ = c / f = h c / ΔE</span></div><p><b>الرموز:</b> ΔE فرق الطاقة (J) · c = 3 × 10⁸ m/s</p><p><b>شرط الاستخدام:</b> فوتون منبعث من انتقال بين مستويين</p></article>
+<article class="law" data-ch="6" data-t="طاقة الإلكترون المعجَّل e = e v e = 1.6 × 10⁻¹⁹ c · v فرق الجهد (v) إلكترون عُجّل بفرق جهد v الأطياف الذرية"><div class="law-top"><span class="ch-badge">باب ٦</span><h3>طاقة الإلكترون المعجَّل</h3></div><div class="formula"><span class="m">E = e V</span></div><p><b>الرموز:</b> e = 1.6 × 10⁻¹⁹ C · V فرق الجهد (V)</p><p><b>شرط الاستخدام:</b> إلكترون عُجّل بفرق جهد V</p></article>
+<article class="law" data-ch="6" data-t="أقصر طول موجي للأشعة السينية λ_min = h c / (e v) v فرق الجهد بين الفتيلة والهدف (v) أنبوب أشعة سينية؛ يتوقف على v فقط الأطياف الذرية"><div class="law-top"><span class="ch-badge">باب ٦</span><h3>أقصر طول موجي للأشعة السينية</h3></div><div class="formula"><span class="m">λ_min = h c / (e V)</span></div><p><b>الرموز:</b> V فرق الجهد بين الفتيلة والهدف (V)</p><p><b>شرط الاستخدام:</b> أنبوب أشعة سينية؛ يتوقف على V فقط</p></article>
+<article class="law" data-ch="6" data-t="طاقة الأشعة السينية المميزة h c / λ = δe δe فرق الطاقة بين مستويين في ذرة مادة الهدف الطيف المميز يعتمد على مادة الهدف الأطياف الذرية"><div class="law-top"><span class="ch-badge">باب ٦</span><h3>طاقة الأشعة السينية المميزة</h3></div><div class="formula"><span class="m">h c / λ = ΔE</span></div><p><b>الرموز:</b> ΔE فرق الطاقة بين مستويين في ذرة مادة الهدف</p><p><b>شرط الاستخدام:</b> الطيف المميز يعتمد على مادة الهدف</p></article>
+<article class="law" data-ch="6" data-t="شرط براج للحيود 2 d sin θ = n λ d المسافة بين مستويات الذرات (m) · θ زاوية السقوط · n رتبة الحيود حيود الأشعة السينية في البلورات الأطياف الذرية"><div class="law-top"><span class="ch-badge">باب ٦</span><h3>شرط براج للحيود</h3></div><div class="formula"><span class="m">2 d sin θ = n λ</span></div><p><b>الرموز:</b> d المسافة بين مستويات الذرات (m) · θ زاوية السقوط · n رتبة الحيود</p><p><b>شرط الاستخدام:</b> حيود الأشعة السينية في البلورات</p></article>
+<article class="law" data-ch="6" data-t="طاقة تأين ذرة الهيدروجين 13.6 ev الطاقة اللازمة لطرد الإلكترون من المستوى الأرضي من المستوى n = 1 إلى خارج الذرة الأطياف الذرية"><div class="law-top"><span class="ch-badge">باب ٦</span><h3>طاقة تأين ذرة الهيدروجين</h3></div><div class="formula"><span class="m">13.6 eV</span></div><p><b>الرموز:</b> الطاقة اللازمة لطرد الإلكترون من المستوى الأرضي</p><p><b>شرط الاستخدام:</b> من المستوى n = 1 إلى خارج الذرة</p></article>
+<h2 class="ch-group">باب ٧ · الليزر</h2>
+<article class="law" data-ch="7" data-t="شرط انتقال الإلكترون بالليزر h f = e₂ − e₁ e₂ و e₁ طاقتا المستويين (j) انتقال بين مستويين مسموحين في ذرة الغاز الليزر"><div class="law-top"><span class="ch-badge">باب ٧</span><h3>شرط انتقال الإلكترون بالليزر</h3></div><div class="formula"><span class="m">h f = E₂ − E₁</span></div><p><b>الرموز:</b> E₂ و E₁ طاقتا المستويين (J)</p><p><b>شرط الاستخدام:</b> انتقال بين مستويين مسموحين في ذرة الغاز</p></article>
+<article class="law" data-ch="7" data-t="الطول الموجي في الفراغ λ = c / f λ الطول الموجي (m) · c سرعة الضوء · f التردد (hz) في وسط مادي نستخدم سرعة الموجة في الوسط الليزر"><div class="law-top"><span class="ch-badge">باب ٧</span><h3>الطول الموجي في الفراغ</h3></div><div class="formula"><span class="m">λ = c / f</span></div><p><b>الرموز:</b> λ الطول الموجي (m) · c سرعة الضوء · f التردد (Hz)</p><p><b>شرط الاستخدام:</b> في وسط مادي نستخدم سرعة الموجة في الوسط</p></article>
+<article class="law" data-ch="7" data-t="شدة الإشعاع المتوسطة i = p / a i الشدة (w/m²) · p القدرة (w) · a المساحة (m²) القدرة موزعة على المساحة الليزر"><div class="law-top"><span class="ch-badge">باب ٧</span><h3>شدة الإشعاع المتوسطة</h3></div><div class="formula"><span class="m">I = P / A</span></div><p><b>الرموز:</b> I الشدة (W/m²) · P القدرة (W) · A المساحة (m²)</p><p><b>شرط الاستخدام:</b> القدرة موزعة على المساحة</p></article>
+<article class="law" data-ch="7" data-t="قانون التربيع العكسي i = p / (4 π r²) r المسافة من المصدر (m) مصدر نقطي يشع في كل الاتجاهات وبدون فقد الليزر"><div class="law-top"><span class="ch-badge">باب ٧</span><h3>قانون التربيع العكسي</h3></div><div class="formula"><span class="m">I = P / (4 π r²)</span></div><p><b>الرموز:</b> r المسافة من المصدر (m)</p><p><b>شرط الاستخدام:</b> مصدر نقطي يشع في كل الاتجاهات وبدون فقد</p></article>
+<article class="law" data-ch="7" data-t="المسافة بنبضة الضوء المرتدة d = c δt / 2 d المسافة (m) · δt زمن الذهاب والعودة (s) القياس بالرادار أو الليزر في الهواء الليزر"><div class="law-top"><span class="ch-badge">باب ٧</span><h3>المسافة بنبضة الضوء المرتدة</h3></div><div class="formula"><span class="m">d = c Δt / 2</span></div><p><b>الرموز:</b> d المسافة (m) · Δt زمن الذهاب والعودة (s)</p><p><b>شرط الاستخدام:</b> القياس بالرادار أو الليزر في الهواء</p></article>
+<article class="law" data-ch="7" data-t="فرق الطور نتيجة فرق المسار δφ = (2 π / λ) δl δφ فرق الطور (rad) · δl فرق المسار (m) نفس الطول الموجي، وفرق المسار صغير الليزر"><div class="law-top"><span class="ch-badge">باب ٧</span><h3>فرق الطور نتيجة فرق المسار</h3></div><div class="formula"><span class="m">Δφ = (2 π / λ) ΔL</span></div><p><b>الرموز:</b> Δφ فرق الطور (rad) · ΔL فرق المسار (m)</p><p><b>شرط الاستخدام:</b> نفس الطول الموجي، وفرق المسار صغير</p></article>
+<article class="law" data-ch="7" data-t="الشدة وسعة الموجة i ∝ a² i الشدة · a سعة الموجة عند مقارنة موجات في الظروف نفسها الليزر"><div class="law-top"><span class="ch-badge">باب ٧</span><h3>الشدة وسعة الموجة</h3></div><div class="formula"><span class="m">I ∝ a²</span></div><p><b>الرموز:</b> I الشدة · a سعة الموجة</p><p><b>شرط الاستخدام:</b> عند مقارنة موجات في الظروف نفسها</p></article>
+<h2 class="ch-group">باب ٨ · الإلكترونيات الحديثة</h2>
+<article class="law" data-ch="8" data-t="معادلة الحياد – نوع n n = p + n_d⁺ n تركيز الإلكترونات · p تركيز الفجوات · n_d⁺ أيونات المانح (cm⁻³) المادة متعادلة كهربيًا الإلكترونيات الحديثة"><div class="law-top"><span class="ch-badge">باب ٨</span><h3>معادلة الحياد – نوع n</h3></div><div class="formula"><span class="m">n = p + N_D⁺</span></div><p><b>الرموز:</b> n تركيز الإلكترونات · p تركيز الفجوات · N_D⁺ أيونات المانح (cm⁻³)</p><p><b>شرط الاستخدام:</b> المادة متعادلة كهربيًا</p></article>
+<article class="law" data-ch="8" data-t="تقريب نوع n n ≈ n_d⁺ n_d⁺ تركيز ذرات المانح (cm⁻³) الفجوات أقلية نادرة الإلكترونيات الحديثة"><div class="law-top"><span class="ch-badge">باب ٨</span><h3>تقريب نوع n</h3></div><div class="formula"><span class="m">n ≈ N_D⁺</span></div><p><b>الرموز:</b> N_D⁺ تركيز ذرات المانح (cm⁻³)</p><p><b>شرط الاستخدام:</b> الفجوات أقلية نادرة</p></article>
+<article class="law" data-ch="8" data-t="معادلة الحياد – نوع p p = n_a⁻ + n n_a⁻ أيونات المستقبل (cm⁻³) المادة متعادلة كهربيًا الإلكترونيات الحديثة"><div class="law-top"><span class="ch-badge">باب ٨</span><h3>معادلة الحياد – نوع p</h3></div><div class="formula"><span class="m">p = N_A⁻ + n</span></div><p><b>الرموز:</b> N_A⁻ أيونات المستقبل (cm⁻³)</p><p><b>شرط الاستخدام:</b> المادة متعادلة كهربيًا</p></article>
+<article class="law" data-ch="8" data-t="تقريب نوع p p ≈ n_a⁻ n_a⁻ تركيز ذرات المستقبل (cm⁻³) الإلكترونات أقلية نادرة الإلكترونيات الحديثة"><div class="law-top"><span class="ch-badge">باب ٨</span><h3>تقريب نوع p</h3></div><div class="formula"><span class="m">p ≈ N_A⁻</span></div><p><b>الرموز:</b> N_A⁻ تركيز ذرات المستقبل (cm⁻³)</p><p><b>شرط الاستخدام:</b> الإلكترونات أقلية نادرة</p></article>
+<article class="law" data-ch="8" data-t="قانون فعل الكتلة n · p = n_i² n_i تركيز الحاملات في المادة النقية (cm⁻³) درجة حرارة ثابتة الإلكترونيات الحديثة"><div class="law-top"><span class="ch-badge">باب ٨</span><h3>قانون فعل الكتلة</h3></div><div class="formula"><span class="m">n · p = n_i²</span></div><p><b>الرموز:</b> n_i تركيز الحاملات في المادة النقية (cm⁻³)</p><p><b>شرط الاستخدام:</b> درجة حرارة ثابتة</p></article>
+<article class="law" data-ch="8" data-t="حاملة الأقلية في نوع n p = n_i² / n_d⁺ p تركيز الفجوات (cm⁻³) بعد التطعيم بمانح الإلكترونيات الحديثة"><div class="law-top"><span class="ch-badge">باب ٨</span><h3>حاملة الأقلية في نوع n</h3></div><div class="formula"><span class="m">p = n_i² / N_D⁺</span></div><p><b>الرموز:</b> p تركيز الفجوات (cm⁻³)</p><p><b>شرط الاستخدام:</b> بعد التطعيم بمانح</p></article>
+<article class="law" data-ch="8" data-t="حاملة الأقلية في نوع p n = n_i² / n_a⁻ n تركيز الإلكترونات (cm⁻³) بعد التطعيم بمستقبل الإلكترونيات الحديثة"><div class="law-top"><span class="ch-badge">باب ٨</span><h3>حاملة الأقلية في نوع p</h3></div><div class="formula"><span class="m">n = n_i² / N_A⁻</span></div><p><b>الرموز:</b> n تركيز الإلكترونات (cm⁻³)</p><p><b>شرط الاستخدام:</b> بعد التطعيم بمستقبل</p></article>
+<article class="law" data-ch="8" data-t="تيارات الترانزستور i_e = i_c + i_b i_e باعث · i_c مجمع · i_b قاعدة (a) قانون كيرشوف للتيار في الترانزستور الإلكترونيات الحديثة"><div class="law-top"><span class="ch-badge">باب ٨</span><h3>تيارات الترانزستور</h3></div><div class="formula"><span class="m">I_E = I_C + I_B</span></div><p><b>الرموز:</b> I_E باعث · I_C مجمع · I_B قاعدة (A)</p><p><b>شرط الاستخدام:</b> قانون كيرشوف للتيار في الترانزستور</p></article>
+<article class="law" data-ch="8" data-t="معامل التكبير α α = i_c / i_e α بلا وحدة، أقل من 1 توصيل القاعدة المشتركة الإلكترونيات الحديثة"><div class="law-top"><span class="ch-badge">باب ٨</span><h3>معامل التكبير α</h3></div><div class="formula"><span class="m">α = I_C / I_E</span></div><p><b>الرموز:</b> α بلا وحدة، أقل من 1</p><p><b>شرط الاستخدام:</b> توصيل القاعدة المشتركة</p></article>
+<article class="law" data-ch="8" data-t="معامل التكبير β β = i_c / i_b β بلا وحدة، أكبر من 1 بكتير توصيل الباعث المشترك الإلكترونيات الحديثة"><div class="law-top"><span class="ch-badge">باب ٨</span><h3>معامل التكبير β</h3></div><div class="formula"><span class="m">β = I_C / I_B</span></div><p><b>الرموز:</b> β بلا وحدة، أكبر من 1 بكتير</p><p><b>شرط الاستخدام:</b> توصيل الباعث المشترك</p></article>
+<article class="law" data-ch="8" data-t="العلاقة بين α و β β = α/(1 − α) ، α = β/(1 + β) α و β بلا وحدة للتحويل بين المعاملين الإلكترونيات الحديثة"><div class="law-top"><span class="ch-badge">باب ٨</span><h3>العلاقة بين α و β</h3></div><div class="formula"><span class="m">β = α/(1 − α) ، α = β/(1 + β)</span></div><p><b>الرموز:</b> α و β بلا وحدة</p><p><b>شرط الاستخدام:</b> للتحويل بين المعاملين</p></article>
+<article class="law" data-ch="8" data-t="حلقة الخرج للترانزستور v_cc = v_ce + i_c r_c v_cc جهد المصدر · v_ce جهد المجمع–الباعث (v) · r_c مقاومة المجمع (ω) دائرة المجمع في الترانزستور الإلكترونيات الحديثة"><div class="law-top"><span class="ch-badge">باب ٨</span><h3>حلقة الخرج للترانزستور</h3></div><div class="formula"><span class="m">V_CC = V_CE + I_C R_C</span></div><p><b>الرموز:</b> V_CC جهد المصدر · V_CE جهد المجمع–الباعث (V) · R_C مقاومة المجمع (Ω)</p><p><b>شرط الاستخدام:</b> دائرة المجمع في الترانزستور</p></article>
+<div class="empty" id="lawEmpty">مفيش قانون مطابق للبحث. جرّب كلمة تانية أو اختار «كل الأبواب».</div>
+</section>
+<a class="back-button" href="physics.html">→ رجوع لصفحة الفيزياء</a>
+</main></div>
+<script>
+(function(){
+ var inp=document.getElementById('lawSearch'), chips=document.querySelectorAll('.chip'), laws=[].slice.call(document.querySelectorAll('.law')),
+     groups=[].slice.call(document.querySelectorAll('.ch-group')), countEl=document.getElementById('lawCount'), empty=document.getElementById('lawEmpty');
+ var cur='all';
+ function apply(){
+   var q=(inp.value||'').trim().toLowerCase(); var shown=0;
+   laws.forEach(function(el){
+     var okCh=(cur==='all'||el.getAttribute('data-ch')===cur);
+     var okQ=(!q||el.getAttribute('data-t').indexOf(q)>-1);
+     var vis=okCh&&okQ; el.style.display=vis?'':'none'; if(vis) shown++;
+   });
+   groups.forEach(function(g){
+     var any=false, n=g.nextElementSibling;
+     while(n&&!n.classList.contains('ch-group')){ if(n.classList&&n.classList.contains('law')&&n.style.display!=='none') any=true; n=n.nextElementSibling; }
+     g.style.display=any?'':'none';
+   });
+   countEl.textContent='بتبيّن '+shown+' من '+laws.length+' قانون';
+   empty.style.display=shown?'none':'block';
+ }
+ chips.forEach(function(c){ c.addEventListener('click',function(){ chips.forEach(function(x){x.classList.remove('on')}); c.classList.add('on'); cur=c.getAttribute('data-ch'); apply(); }); });
+ inp.addEventListener('input',apply); apply();
+})();
+</script>
+<footer class="footer">جميع الحقوق محفوظة © 2026 · منصة التعلم</footer>
+
 <script src="theme.js"></script>
+<script>
+/* شريط تقدم القراءة */
+const progressBar=document.getElementById('readingProgress');
+function updateReadingProgress(){
+  const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+  const percent=scrollable>0?(window.scrollY/scrollable)*100:0;
+  progressBar.style.width=Math.min(100,Math.max(0,percent))+'%';
+}
+window.addEventListener('scroll',updateReadingProgress,{passive:true});
+window.addEventListener('resize',updateReadingProgress);
+updateReadingProgress();
+
+/* تمييز الجزء الظاهر في الفهرس */
+const navLinks=[...document.querySelectorAll('#lessonNav a')];
+const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+      }
+    });
+  },{rootMargin:'-20% 0px -65% 0px'});
+  sections.forEach(section=>observer.observe(section));
+}
+</script>
+
 <script type="module" src="visitor-tracker.js"></script>
     <script src="progress.js"></script>
     <script src="site-analytics.js" defer></script>
