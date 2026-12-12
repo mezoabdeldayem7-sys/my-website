@@ -47,6 +47,18 @@ body.light-mode .quiz{background:#f7f8fa;border-color:#e0e3e9}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.content{grid-column:1;grid-row:2}.sidebar{grid-column:1;grid-row:1;position:static;grid-template-columns:1fr 1fr}.sidebar-box:first-child{grid-column:1/-1}}
 @media(max-width:600px){.header-inner{min-height:64px}.brand{font-size:17px}.brand-mark{width:34px;height:34px}.back{font-size:13px;padding:7px 10px}.hero{padding:38px 0 25px}.layout{gap:13px}.sidebar{grid-template-columns:1fr}.sidebar-box:first-child{grid-column:auto}.panel{padding:18px}.panel h2{font-size:21px}}
 .quiz-progress{color:var(--muted);font-weight:700;margin:14px 0}#gradeBtn:disabled{opacity:.5;cursor:not-allowed}.question-feedback{margin-top:10px;padding:12px;border-radius:10px}.question-feedback.correct{background:rgba(42,150,94,.13);border:1px solid rgba(42,190,120,.4)}.question-feedback.incorrect{background:rgba(190,70,70,.12);border:1px solid rgba(230,100,100,.4)}.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.secondary-btn{background:var(--panel2);color:var(--text);border:1px solid var(--border)}\n</style><link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الفصل الأول | الحملة الفرنسية على مصر والشام">
+<meta property="og:description" content="الفصل الأول | الحملة الفرنسية على مصر والشام">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/history-chapter2.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="موقعي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الفصل الأول | الحملة الفرنسية على مصر والشام">
+<meta name="twitter:description" content="الفصل الأول | الحملة الفرنسية على مصر والشام">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
 </head>
 <body>
 <header><div class="container header-inner"><a class="brand" href="index.html"><span class="brand-mark">🚀</span><span>موقعي</span></a><a class="back" href="history.html">← العودة إلى قسم التاريخ</a></div></header>
@@ -224,4 +236,6 @@ renderQuiz();
 function gradeQuiz(){const answers={q1:"a",q2:"b",q3:"a",q4:"c",q5:"a"};let score=0,answered=0;for(const [q,a] of Object.entries(answers)){const s=document.querySelector('input[name="'+q+'"]:checked');if(s){answered++;if(s.value===a)score++;}}document.getElementById("result").textContent=answered<5?`أجبت عن ${answered} من 5. نتيجتك الحالية ${score} من 5.`:`نتيجتك ${score} من 5 ${score===5?"ممتاز!":"راجع إجاباتك ثم حاول مرة أخرى."}`;}
 </script>
 <script type="module" src="visitor-tracker.js"></script>
+    <script src="progress.js"></script>
+    <script src="site-analytics.js" defer></script>
 </body></html>
