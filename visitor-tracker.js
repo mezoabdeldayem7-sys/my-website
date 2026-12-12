@@ -23,6 +23,16 @@ function cairoToday() {
   }).format(new Date());
 }
 
+/* متصفح المالك أو متصفح الفحص: مفيش أي تسجيل خالص.
+   المفتاح بيتحط لما حد يسجل دخول ناجح في admin.html على نفس الـorigin. */
+function isOwnerBrowser() {
+  try {
+    return localStorage.getItem("mezo_owner") === "1";
+  } catch (e) {
+    return false; /* المتصفح مانع التخزين: نكمل عادي */
+  }
+}
+
 /* مدة عدم تكرار حساب المشاهدة لنفس الصفحة، بالدقايق. غيّر الرقم ده بس لو مطلوب وقت تاني. */
 const PAGE_VIEW_WINDOW_MINUTES = 30;
 const PAGE_VIEW_WINDOW_MS = PAGE_VIEW_WINDOW_MINUTES * 60 * 1000;
@@ -62,6 +72,8 @@ function isNewVisitorToday() {
 }
 
 async function recordVisit() {
+  // متصفح المالك أو الفحص: مفيش زيارة ولا مشاهدة ولا زائر
+  if (isOwnerBrowser()) return;
   // نفس الصفحة من نفس المتصفح خلال آخر ٣٠ دقيقة: مفيش أي إرسال خالص
   if (pageviewSeenRecently()) return;
   markPageviewSeen();

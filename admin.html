@@ -805,6 +805,9 @@ async function verifyAdmin(user) {
 
 function showDashboard(user) {
   currentUser = user;
+  /* مالك الموقع: أي دخول ناجح للوحة الأدمن = المتصفح ده بتاع المالك، فمفيش إحصائيات بتتسجل منه.
+     بيتشال بمسح بيانات الموقع من المتصفح، أو localStorage.removeItem("mezo_owner") في الكونسول. */
+  try { localStorage.setItem("mezo_owner", "1"); } catch (e) {}
   loginView.classList.add("hidden");
   dashboard.classList.remove("hidden");
   logoutBtn.classList.remove("hidden");
