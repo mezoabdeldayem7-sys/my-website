@@ -98,6 +98,7 @@ td{unicode-bidi:plaintext}
 
 .fig{margin:16px 0;padding:14px;border-radius:14px;background:#090e17;border:1px solid var(--line);text-align:center}
 .fig svg{width:100%;max-width:420px;height:auto}
+.fig img{width:100%;max-width:420px;height:auto;display:block;margin:auto;border-radius:10px;background:#fff}
 .fig figcaption{color:var(--muted);font-size:12px;margin-top:8px}
 body.light-mode .fig{background:#f8f8f5}
 @media(max-width:600px){table{min-width:0}th,td{padding:8px 6px;font-size:13px}.table-wrap{overflow-x:visible}}
@@ -220,6 +221,7 @@ body.light-mode .fig{background:#f8f8f5}
         </svg>
         <figcaption data-i18n-en="One path for the current: the same current passes through the three resistors in turn.">مسار واحد للتيار: نفس شدة التيار بتمر في المقاومات الثلاثة بالترتيب.</figcaption>
       </figure>
+      <figure class="fig"><img alt="دائرة توالٍ: مصدر ومفتاح وثلاث مقاومات على مسار واحد، مع أميتر على التوالي مع كل مقاومة وفولتميتر على التوازي معها" loading="lazy" src="assets/physics/ch1/ch1-fig-1-2.png"/><figcaption>المقاومات الثلاثة على مسار واحد: أميتر على التوالي مع كل مقاومة، وفولتميتر على التوازي معها. قراءات الأميتر واحدة، وقراءات الفولتميتر مختلفة.</figcaption></figure>
       <p>في الشكل اللي في الكتاب، كل مقاومة موصول معاها <strong>أميتر على التوالي</strong> لقياس شدة التيار المار فيها، و<strong>فولتميتر على التوازي</strong> مع كل مقاومة لقياس فرق الجهد بين طرفيها. لما تقرا القراءات، هتلاقي الأمبيرات كلها بتقرا نفس القيمة، والفولتات بتختلف.</p>
       <div class="formula"><div class="eq">Iₜ = I₁ = I₂ = I₃</div><small>شدة التيار متساوية في جميع المقاومات، لأنه لا يحدث تفرع للتيار في مسار واحد</small></div>
       <div class="formula"><div class="eq">Vₜ = V₁ + V₂ + V₃</div><small>الجهد الكلي بين طرفي المجموعة = مجموع الجهود على المقاومات، ويتجزأ بينها بنفس نسب المقاومات</small></div>
@@ -304,6 +306,7 @@ body.light-mode .fig{background:#f8f8f5}
         </svg>
         <figcaption data-i18n-en="The terminals a and b are shared by the three resistors: the same potential difference, and the current divides over the paths.">الطرفان a و b مشتركان بين المقاومات الثلاثة: نفس فرق الجهد، والتيار بيتوزع على المسارات.</figcaption>
       </figure>
+      <figure class="fig"><img alt="دائرة توازٍ: ثلاث مقاومات بين نفس النقطتين، أميتر لكل فرع وفولتميتر على كل مقاومة، وأميتر رئيسي وفولتميتر على المجموعة كلها" loading="lazy" src="assets/physics/ch1/ch1-fig-1-4.png"/><figcaption>الثلاثة بين نفس النقطتين: أميتر لكل فرع وفولتميتر على كل مقاومة. الجهود متساوية، والتيارات مجموعها التيار الرئيسي.</figcaption></figure>
       <div class="formula"><div class="eq">Vₜ = V₁ = V₂ = V₃</div><small>فرق الجهد متساوٍ في جميع المقاومات، لأنها موصولة بين نفس النقطتين</small></div>
       <div class="formula"><div class="eq">Iₜ = I₁ + I₂ + I₃</div><small>يتجزأ التيار الكلي على المقاومات حسب قيمة كل مقاومة</small></div>
       <div class="formula"><div class="eq">1/Rₜ = 1/R₁ + 1/R₂ + 1/R₃</div><small>مقلوب المقاومة الكلية يساوي مجموع مقلوبات المقاومات</small></div>
