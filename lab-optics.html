@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>معمل البصريات — العدسات والمرايا | المعمل الافتراضي للفيزياء</title>
+<meta name="description" content="تجربة تفاعلية للعدسة الرقيقة والمرآة المقعرة: بُعد الصورة والتكبير ونوع الصورة من قانون 1/f = 1/di + 1/do.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;overflow-x:hidden;max-width:100%}
+:root{--bg:#090d15;--panel:#111927;--panel2:#101825;--line:#34445a;--gold:#eac46e;--gold2:#c49b43;--text:#e8edf5;--muted:#a7b5c8;--ok:#55dba6;--warn:#f0a35e;--bad:#e2707a}
+body.light-mode{--bg:#f4f7fb;--panel:#ffffff;--panel2:#eef3f9;--line:#d3dce8;--text:#1b2736;--muted:#5c6d81;--gold:#a8791f;--gold2:#c49b43}
+.shell-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:var(--panel);border-bottom:1px solid var(--gold2);position:sticky;top:0;z-index:30;flex-wrap:wrap}
+.shell-brand{font-weight:700;color:var(--gold);font-size:15px}
+.shell-actions{display:flex;gap:7px;flex-wrap:wrap}
+.shell-actions a,.shell-actions button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px 11px;font:inherit;font-size:12.5px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.shell-actions a:hover,.shell-actions button:hover{border-color:var(--gold)}
+.wrap{max-width:1140px;margin:0 auto;padding:14px 13px 46px}
+h1{font-size:clamp(19px,4.6vw,29px);margin:8px 0 5px;color:var(--gold);line-height:1.35}
+.lead{color:var(--muted);margin:0 0 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:13px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
+.stage{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;touch-action:manipulation}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px}
+.ctl{margin-bottom:12px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--muted);margin-bottom:4px}
+.ctl label b{color:var(--gold);font-variant-numeric:tabular-nums;font-size:13.5px;direction:ltr;unicode-bidi:isolate}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--line);border-radius:5px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--gold);border:2px solid rgba(255,255,255,.35);box-shadow:0 2px 6px #0006}
+input[type=range]::-moz-range-track{height:6px;background:var(--line);border-radius:5px}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:none;border-radius:50%;background:var(--gold)}
+select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit;font-size:13.5px}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.read>div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12.5px;min-width:0}
+.read span{display:block;color:var(--muted);font-size:11px;margin-bottom:1px}
+.read b{font-size:14.5px;color:var(--text);font-variant-numeric:tabular-nums;display:block;overflow-wrap:anywhere}
+.read b.num{direction:ltr;text-align:right;unicode-bidi:isolate}
+.read .wide{grid-column:1/-1}
+.idea{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-right:3px solid var(--gold);border-radius:12px;padding:13px}
+.idea h2{margin:0 0 7px;font-size:15.5px;color:var(--gold)}
+.idea p{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+.eq{font-family:"Cambria Math",Georgia,"Times New Roman",serif;direction:ltr;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:var(--text);font-size:14px;overflow-x:auto;margin:0 0 7px;white-space:nowrap}
+.btnrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
+.btnrow button{flex:1 1 auto;min-width:100px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px;font:inherit;font-size:13.5px;cursor:pointer}
+.btnrow button.primary{background:#9b7429;border-color:var(--gold);color:#fff}
+.btnrow button:hover{border-color:var(--gold)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.tabs button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:7px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.tabs button.active{background:#176b50;border-color:var(--ok);color:#fff}
+body.light-mode .tabs button.active{color:#08301f}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px 10px 26px}
+</style>
+</head>
+<body>
+<div class="shell-top">
+  <div class="shell-brand">&#9889; معمل البصريات</div>
+  <div class="shell-actions">
+    <a href="lab.html" data-ar="&larr; كل فروع المعمل" data-en="&larr; All lab branches">&larr; كل فروع المعمل</a>
+    <a href="physics.html" data-ar="الفيزياء" data-en="Physics">الفيزياء</a>
+  </div>
+</div>
+<main class="wrap">
+
+<h1 data-ar="معمل البصريات" data-en="Optics Lab">معمل البصريات</h1>
+<p class="lead" data-ar="حرّك الجسم والعدسة أو المرآة وشوف الصورة بتتكوّن فين، حقيقية ولا تقديرية، ومقلوبة ولا معتدلة — والحساب بيتحقق من الرسم." data-en="Move the object, the lens or the mirror and see where the image forms, real or virtual, inverted or upright — and the numbers check the drawing.">حرّك الجسم والعدسة أو المرآة وشوف الصورة بتتكوّن فين، حقيقية ولا تقديرية، ومقلوبة ولا معتدلة — والحساب بيتحقق من الرسم.</p>
+
+<div class="grid">
+  <div class="stage"><canvas id="cv" aria-label="lens and mirror ray diagram"></canvas></div>
+  <aside class="panel">
+    <div class="tabs" id="modes">
+      <button type="button" class="active" data-mode="lens" data-ar="عدسة محدبة" data-en="Convex lens">عدسة محدبة</button>
+      <button type="button" data-mode="lensneg" data-ar="عدسة مقعرة" data-en="Concave lens">عدسة مقعرة</button>
+      <button type="button" data-mode="mirror" data-ar="مرآة مقعرة" data-en="Concave mirror">مرآة مقعرة</button>
+    </div>
+    <div class="ctl"><label><span data-ar="البعد البؤري f" data-en="Focal length f">البعد البؤري f</span> <b id="fV"></b></label><input id="f" type="range" min="8" max="60" step="1" value="20"></div>
+    <div class="ctl"><label><span data-ar="بُعد الجسم" data-en="Object distance">بُعد الجسم</span> <b id="doV"></b></label><input id="do" type="range" min="6" max="120" step="1" value="45"></div>
+    <div class="ctl"><label><span data-ar="ارتفاع الجسم" data-en="Object height">ارتفاع الجسم</span> <b id="hV"></b></label><input id="h" type="range" min="2" max="14" step="1" value="8"></div>
+    <div class="read">
+      <div><span data-ar="بُعد الصورة" data-en="Image distance">بُعد الصورة</span><b id="rDi" class="num">—</b></div>
+      <div><span data-ar="التكبير m" data-en="Magnification">التكبير m</span><b id="rM" class="num">—</b></div>
+      <div><span data-ar="ارتفاع الصورة" data-en="Image height">ارتفاع الصورة</span><b id="rHi" class="num">—</b></div>
+      <div><span data-ar="نوع الصورة" data-en="Image type">نوع الصورة</span><b id="rType">—</b></div>
+      <div class="wide"><span data-ar="تحقق القانون" data-en="Law check">تحقق القانون</span><b id="rChk" class="num">—</b></div>
+    </div>
+    <div class="btnrow"><button type="button" id="btnFocus" data-ar="ضع الجسم عند البؤرة" data-en="Place object at focus">ضع الجسم عند البؤرة</button></div>
+    <p class="hint" data-ar="جرّب: قرّب الجسم من البؤرة وشوف الصورة الحقيقية بتكبر وتتحرك بعيد." data-en="Try it: move the object toward the focus and watch the real image grow and move away.">جرّب: قرّب الجسم من البؤرة وشوف الصورة الحقيقية بتكبر وتتحرك بعيد.</p>
+  </aside>
+</div>
+
+<section class="idea">
+  <h2 data-ar="الفكرة الفيزيائية" data-en="The physics">الفكرة الفيزيائية</h2>
+  <p data-ar="العدسة الرقيقة والمرآة المقعرة بيحققوا نفس قانون الصورة. علامة بُعد الصورة بتقول نوعها: موجب = حقيقية على الجهة التانية، سالب = تقديرية على نفس جهة الجسم." data-en="A thin lens and a concave mirror obey the same image law. The sign of the image distance gives its type: positive = real on the far side, negative = virtual on the object side.">العدسة الرقيقة والمرآة المقعرة بيحققوا نفس قانون الصورة. علامة بُعد الصورة بتقول نوعها: موجب = حقيقية على الجهة التانية، سالب = تقديرية على نفس جهة الجسم.</p>
+  <div class="eq">1/f = 1/d<sub>i</sub> + 1/d<sub>o</sub>  &nbsp;&rarr;&nbsp;  d<sub>i</sub> = f&middot;d<sub>o</sub> / (d<sub>o</sub> &minus; f)</div>
+  <div class="eq">m = h<sub>i</sub>/h<sub>o</sub> = &minus;d<sub>i</sub>/d<sub>o</sub></div>
+  <p data-ar="لو d<sub>o</sub> أكبر من 2f: صورة حقيقية مقلوبة مصغّرة. بين f و2f: حقيقية مقلوبة مكبّرة. أقل من f: تقديرية معتدلة مكبّرة (زي العدسة المكبّرة)." data-en="d<sub>o</sub> &gt; 2f: real, inverted, diminished. Between f and 2f: real, inverted, magnified. Below f: virtual, upright, magnified (like a magnifying glass).">لو d<sub>o</sub> أكبر من 2f: صورة حقيقية مقلوبة مصغّرة. بين f و2f: حقيقية مقلوبة مكبّرة. أقل من f: تقديرية معتدلة مكبّرة (زي العدسة المكبّرة).</p>
+</section>
+
+</main>
+<footer data-ar="المعمل الافتراضي للفيزياء &middot; منصة مذاكرة" data-en="Virtual Physics Lab &middot; Study platform">المعمل الافتراضي للفيزياء &middot; منصة مذاكرة</footer>
+<script src="theme.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script>
+function fit(cv,aspect,minH){
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var w=cv.parentElement.clientWidth||360;
+  var h=Math.max(minH||240,Math.round(w*aspect));
+  cv.style.width=w+'px';cv.style.height=h+'px';
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+  var ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx:ctx,w:w,h:h};
+}
+function pal(){
+  var light=document.body.classList.contains('light-mode');
+  return light?{bg:'#ffffff',grid:'#e3ebf4',axis:'#8fa2b8',text:'#1b2736',muted:'#5c6d81',gold:'#a8791f',accent:'#2a7fb8',ok:'#1f9d6f',bad:'#c94a58',fill:'rgba(42,127,184,.14)'}
+              :{bg:'#101825',grid:'#1d2a3c',axis:'#5d7290',text:'#e8edf5',muted:'#a7b5c8',gold:'#eac46e',accent:'#59b0e6',ok:'#55dba6',bad:'#e2707a',fill:'rgba(89,176,230,.16)'};
+}
+function nf(x,d){ if(!isFinite(x))return '∞'; var a=Math.abs(x); if(a>=1e5||(a>0&&a<1e-3))return x.toExponential(2); return x.toFixed(d===undefined?2:d); }
+function bindRange(id,fn){var el=document.getElementById(id);var out=document.getElementById(id+'V');
+  function upd(){if(out)out.textContent=el.dataset.fmt?window[el.dataset.fmt](parseFloat(el.value)):el.value;fn(parseFloat(el.value));}
+  el.addEventListener('input',upd);upd();return el;}
+function drawArrow(ctx,x1,y1,x2,y2,color,w){
+  var a=Math.atan2(y2-y1,x2-x1),L=7+(w||2)*1.6;
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=w||2;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-L*Math.cos(a-0.4),y2-L*Math.sin(a-0.4));
+  ctx.lineTo(x2-L*Math.cos(a+0.4),y2-L*Math.sin(a+0.4));
+  ctx.closePath();ctx.fill();
+}
+
+(function(){
+  var cv=document.getElementById('cv'), dim=null;
+  var st={mode:'lens',f:20,do:45,h:8};
+
+  function measure(){ dim=fit(cv,0.62,270); draw(); }
+  function setLabels(){
+    document.getElementById('fV').textContent=st.f+' cm';
+    document.getElementById('doV').textContent=st.do+' cm';
+    document.getElementById('hV').textContent=st.h+' cm';
+  }
+  function calc(){
+    var fe = st.mode==='lensneg' ? -st.f : st.f;
+    var den = st.do - fe;
+    var di = Math.abs(den)<1e-6 ? Infinity : (fe*st.do)/den;
+    var m = isFinite(di)? -di/st.do : Infinity;
+    return {fe:fe,di:di,m:m,hi:m*st.h};
+  }
+  function readouts(){
+    var c=calc(), real=c.di>0;
+    document.getElementById('rDi').textContent = isFinite(c.di)? nf(c.di,1)+' cm' : '∞';
+    document.getElementById('rM').textContent = isFinite(c.m)? nf(c.m,2)+'×' : '∞';
+    document.getElementById('rHi').textContent = isFinite(c.hi)? nf(Math.abs(c.hi),1)+' cm' : '∞';
+    document.getElementById('rType').textContent = isFinite(c.di)
+      ? (real?'حقيقية':'تقديرية')+' · '+(c.hi<0?'مقلوبة':'معتدلة')+' · '+(Math.abs(c.m)>1.02?'مكبّرة':(Math.abs(c.m)<0.98?'مصغّرة':'نفس الحجم'))
+      : 'مفيش صورة — الأشعة متوازية';
+    document.getElementById('rChk').textContent = isFinite(c.di)
+      ? '1/'+st.do+' + 1/'+nf(c.di,1)+' = '+nf(1/st.do+1/c.di,4)+'  |  1/'+nf(c.fe,0)+' = '+nf(1/c.fe,4)
+      : 'd0 = f';
+  }
+  function edge(ctx,x,y,dx,dy,color,w){
+    var t=3000; ctx.strokeStyle=color; ctx.lineWidth=w||1.6;
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+dx*t,y+dy*t); ctx.stroke();
+  }
+  function draw(){
+    if(!dim) return;
+    var ctx=dim.ctx,W=dim.w,H=dim.h,P=pal();
+    ctx.clearRect(0,0,W,H); ctx.fillStyle=P.bg; ctx.fillRect(0,0,W,H); ctx.direction='ltr';
+    var c=calc(), ax=H*0.56;
+    var di = isFinite(c.di)? c.di : 0;
+    var leftExt, rightExt;
+    if(st.mode==='mirror'){
+      leftExt  = Math.max(st.do, di>0?di:0, 1);
+      rightExt = Math.max(di<0?-di:0, st.f*0.35, 1);
+    } else {
+      leftExt  = Math.max(st.do, di<0?-di:0, 1);
+      rightExt = Math.max(di>0?di:0, st.f*1.35, 1);
+    }
+    var s = Math.min((W-46)/(leftExt+rightExt), 11);
+    var Lx = 24 + leftExt*s;
+
+    ctx.strokeStyle=P.grid; ctx.lineWidth=1;
+    for(var gx=0;gx<W;gx+=30){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke();}
+    for(var gy=0;gy<H;gy+=30){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();}
+    ctx.strokeStyle=P.axis; ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(0,ax);ctx.lineTo(W,ax);ctx.stroke();
+
+    var fs=st.f*s;
+    function mark(x,label,color){
+      if(x<8||x>W-8) return;
+      ctx.strokeStyle=color;ctx.lineWidth=1;ctx.setLineDash([4,4]);
+      ctx.beginPath();ctx.moveTo(x,ax-22);ctx.lineTo(x,ax+22);ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle=color;ctx.font='11px Arial';ctx.textAlign='center';ctx.fillText(label,x,ax+37);
+    }
+    if(st.mode==='mirror'){ mark(Lx-fs,'F',P.muted); mark(Lx-2*fs,'C',P.muted); }
+    else{ mark(Lx-fs,'F',P.muted); mark(Lx+fs,"F'",P.muted); }
+
+    var hh=Math.min(H*0.36,110);
+    ctx.strokeStyle=P.gold; ctx.lineWidth=3; ctx.fillStyle=P.fill;
+    if(st.mode==='mirror'){
+      var R=2*fs, Cx=Lx-R;
+      if(Math.abs(R)>8){
+        ctx.beginPath(); ctx.arc(Cx,ax,Math.abs(R),-0.5,0.5); ctx.stroke();
+      }else{
+        ctx.beginPath();ctx.moveTo(Lx,ax-hh);ctx.lineTo(Lx,ax+hh);ctx.stroke();
+      }
+    }else if(st.mode==='lens'){
+      ctx.beginPath(); ctx.ellipse(Lx,ax,12,hh,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    }else{
+      ctx.beginPath(); ctx.moveTo(Lx,ax-hh); ctx.lineTo(Lx-12,ax); ctx.lineTo(Lx,ax+hh); ctx.lineTo(Lx+12,ax); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    var xo=Lx-st.do*s, yo=ax-st.h*s;
+    drawArrow(ctx,xo,ax,xo,yo,P.accent,2.5);
+    ctx.fillStyle=P.accent;ctx.font='12px Arial';ctx.textAlign='center';ctx.fillText('O',xo,yo-7);
+
+    ctx.lineWidth=1.6;
+    if(st.mode==='mirror'){
+      var R2=Math.abs(2*fs), Cx2=Lx-R2, dy=yo-ax;
+      var xm = R2>2 ? Cx2+Math.sqrt(Math.max(1,R2*R2-dy*dy)) : Lx;
+      ctx.strokeStyle=P.accent;
+      ctx.beginPath();ctx.moveTo(xo,yo);ctx.lineTo(xm,yo);ctx.stroke();
+      var Fx=Lx-fs, d1x=Fx-xm, d1y=ax-yo, l1=Math.hypot(d1x,d1y)||1;
+      edge(ctx,xm,yo,d1x/l1,d1y/l1,P.accent);
+      ctx.strokeStyle=P.ok;
+      var d2x=Cx2-xo, d2y=ax-yo, l2=Math.hypot(d2x,d2y)||1;
+      var hx=xo+d2x/l2*R2, hy=yo+d2y/l2*R2;
+      ctx.beginPath();ctx.moveTo(xo,yo);ctx.lineTo(hx,hy);ctx.stroke();
+      edge(ctx,hx,hy,-d2x/l2,-d2y/l2,P.ok);
+    }else{
+      ctx.strokeStyle=P.accent;
+      ctx.beginPath();ctx.moveTo(xo,yo);ctx.lineTo(Lx,yo);ctx.stroke();
+      var fx=Lx+c.fe*s, d1x=fx-Lx, d1y=ax-yo, l1=Math.hypot(d1x,d1y)||1;
+      edge(ctx,Lx,yo,d1x/l1,d1y/l1,P.accent);
+      var d2x=Lx-xo, d2y=ax-yo, l2=Math.hypot(d2x,d2y)||1;
+      ctx.strokeStyle=P.ok;
+      edge(ctx,xo,yo,d2x/l2,d2y/l2,P.ok);
+      if(st.mode==='lens' && Math.abs(st.do-st.f)>1){
+        var F2x=Lx-fs, den=(F2x-xo);
+        if(Math.abs(den)>1){
+          var yL=yo+(ax-yo)*(Lx-xo)/den;
+          if(yL>4 && yL<H-4){
+            ctx.strokeStyle=P.warn;
+            ctx.beginPath();ctx.moveTo(xo,yo);ctx.lineTo(Lx,yL);ctx.stroke();
+            edge(ctx,Lx,yL,1,0,P.warn);
+          }
+        }
+      }
+    }
+
+    if(isFinite(c.di) && Math.abs(c.di)>0.01){
+      var xi = st.mode==='mirror' ? Lx-c.di*s : Lx+c.di*s;
+      var yi = ax - c.hi*s;
+      var virtual = c.di<0;
+      ctx.setLineDash(virtual?[5,5]:[]);
+      drawArrow(ctx,xi,ax,xi,yi,virtual?P.warn:P.bad,2.5);
+      ctx.setLineDash([]);
+      ctx.fillStyle=virtual?P.warn:P.bad;ctx.font='12px Arial';
+      ctx.textAlign = xi>W-30 ? 'right' : 'center';
+      ctx.fillText('I',xi,yi+(c.hi<0?-8:15));
+      if(virtual){
+        ctx.strokeStyle=P.warn;ctx.lineWidth=1;ctx.setLineDash([3,4]);
+        ctx.beginPath();ctx.moveTo(xi,yi);ctx.lineTo(Lx,ax);ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+    ctx.direction='ltr'; ctx.fillStyle=P.muted;ctx.font='11px Arial';ctx.textAlign='left';
+    ctx.fillText(nf(s,1)+'px/cm',8,H-8);
+  }
+
+  ['f','do','h'].forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener('input',function(){ st[id]=parseFloat(el.value); setLabels(); readouts(); draw(); });
+  });
+  document.querySelectorAll('#modes button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#modes button').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active'); st.mode=b.dataset.mode;
+      var el=document.getElementById('do'); el.value = (st.mode==='mirror')?60:45; st.do=parseFloat(el.value);
+      setLabels(); readouts(); draw();
+    });
+  });
+  document.getElementById('btnFocus').addEventListener('click',function(){
+    var el=document.getElementById('do'); el.value=Math.max(6,st.f-1); st.do=parseFloat(el.value);
+    setLabels(); readouts(); draw();
+  });
+  window.addEventListener('resize',measure);
+  measure(); setLabels(); readouts();
+})();
+</script>
+</body>
+</html>

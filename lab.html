@@ -359,7 +359,7 @@ body.light-mode .mag-equipment-item{background:#fff;color:#263449;border-color:#
 <main class="home-screen" id="homeScreen">
   <div class="home-intro">
     <h1 id="homeTitle">اكتشف فروع الفيزياء داخل معمل واحد</h1>
-    <p id="homeDescription">اختر الفرع الذي تريد التجربة فيه. معمل الكهرباء الحالي محفوظ كما هو، وستُضاف بقية الفروع تدريجيًا.</p>
+    <p id="homeDescription">اختر الفرع الذي تريد التجربة فيه. كل فرع فيه تجربة تفاعلية كاملة: تحكّم في المتغيرات، وشوف النتيجة والحسابات بتتغير معاك.</p>
   </div>
   <section class="branch-grid" aria-label="فروع الفيزياء">
     <button class="branch-card available" type="button" onclick="openBranch('electricity')">
@@ -374,31 +374,31 @@ body.light-mode .mag-equipment-item{background:#fff;color:#263449;border-color:#
       <span class="branch-icon">🧲</span><strong data-ar="المغناطيسية" data-en="Magnetism">المغناطيسية</strong>
       <small data-ar="المغناطيس والمجالات والملفات الكهرومغناطيسية." data-en="Magnets, fields and electromagnetic coils.">المغناطيس والمجالات والملفات الكهرومغناطيسية.</small>
     </button>
-    <button class="branch-card" type="button" onclick="showComingSoon('optics')">
+    <button class="branch-card available" type="button" onclick="location.href='lab-optics.html'">
       <span class="branch-icon">🔭</span><strong data-ar="البصريات" data-en="Optics">البصريات</strong>
       <small data-ar="المرايا والعدسات والمنشور ومسارات الضوء." data-en="Mirrors, lenses, prisms and light paths.">المرايا والعدسات والمنشور ومسارات الضوء.</small>
     </button>
-    <button class="branch-card" type="button" onclick="showComingSoon('waves')">
+    <button class="branch-card available" type="button" onclick="location.href='lab-waves.html'">
       <span class="branch-icon">〰️</span><strong data-ar="الموجات والصوت" data-en="Waves & Sound">الموجات والصوت</strong>
       <small data-ar="الاهتزازات والتداخل والحيود والرنين." data-en="Oscillations, interference, diffraction and resonance.">الاهتزازات والتداخل والحيود والرنين.</small>
     </button>
-    <button class="branch-card" type="button" onclick="showComingSoon('thermal')">
+    <button class="branch-card available" type="button" onclick="location.href='lab-heat.html'">
       <span class="branch-icon">🌡️</span><strong data-ar="الحرارة" data-en="Thermal Physics">الحرارة</strong>
       <small data-ar="انتقال الحرارة والتمدد والتحولات الحرارية." data-en="Heat transfer, expansion and thermal changes.">انتقال الحرارة والتمدد والتحولات الحرارية.</small>
     </button>
-    <button class="branch-card" type="button" onclick="showComingSoon('fluids')">
+    <button class="branch-card available" type="button" onclick="location.href='lab-fluids.html'">
       <span class="branch-icon">💧</span><strong data-ar="الموائع" data-en="Fluids">الموائع</strong>
       <small data-ar="الضغط والكثافة والطفو ومبدأ برنولي." data-en="Pressure, density, buoyancy and Bernoulli's principle.">الضغط والكثافة والطفو ومبدأ برنولي.</small>
     </button>
-    <button class="branch-card" type="button" onclick="showComingSoon('modern')">
+    <button class="branch-card available" type="button" onclick="location.href='lab-modern.html'">
       <span class="branch-icon">⚛️</span><strong data-ar="الفيزياء الحديثة" data-en="Modern Physics">الفيزياء الحديثة</strong>
       <small data-ar="الذرة والفوتونات والتأثير الكهروضوئي." data-en="Atoms, photons and the photoelectric effect.">الذرة والفوتونات والتأثير الكهروضوئي.</small>
     </button>
-    <button class="branch-card" type="button" onclick="showComingSoon('nuclear')">
+    <button class="branch-card available" type="button" onclick="location.href='lab-nuclear.html'">
       <span class="branch-icon">☢️</span><strong data-ar="الفيزياء النووية" data-en="Nuclear Physics">الفيزياء النووية</strong>
       <small data-ar="النواة والنشاط الإشعاعي والتحولات النووية." data-en="Nuclei, radioactivity and nuclear transformations.">النواة والنشاط الإشعاعي والتحولات النووية.</small>
     </button>
-    <button class="branch-card" type="button" onclick="showComingSoon('astronomy')">
+    <button class="branch-card available" type="button" onclick="location.href='lab-astronomy.html'">
       <span class="branch-icon">🪐</span><strong data-ar="الفلك" data-en="Astronomy">الفلك</strong>
       <small data-ar="الجاذبية والمدارات وحركة الكواكب." data-en="Gravity, orbits and planetary motion.">الجاذبية والمدارات وحركة الكواكب.</small>
     </button>
@@ -861,7 +861,7 @@ document.getElementById("languageBtn").addEventListener("click",()=>{
   document.getElementById("languageBtn").textContent = english ? "العربية" : "English";
   document.getElementById("shellBrand").textContent = english ? "⚛️ Virtual Physics Lab" : "⚛️ المعمل الافتراضي للفيزياء";
   document.getElementById("homeTitle").textContent = english ? "Explore physics in one virtual lab" : "اكتشف فروع الفيزياء داخل معمل واحد";
-  document.getElementById("homeDescription").textContent = english ? "Choose a field to explore. The existing electricity lab is preserved, and other fields will be added gradually." : "اختر الفرع الذي تريد التجربة فيه. معمل الكهرباء الحالي محفوظ كما هو، وستُضاف بقية الفروع تدريجيًا.";
+  document.getElementById("homeDescription").textContent = english ? "Choose a field to explore. The existing electricity lab is preserved, and other fields will be added gradually." : "اختر الفرع الذي تريد التجربة فيه. كل فرع فيه تجربة تفاعلية كاملة: تحكّم في المتغيرات، وشوف النتيجة والحسابات بتتغير معاك.";
   document.querySelectorAll("[data-ar][data-en]").forEach(el=>{el.textContent=el.dataset[shellLanguage];});
   document.getElementById("workspaceTitle").textContent = english ? "⚡ Electricity Lab" : "⚡ معمل الكهرباء";
   document.getElementById("backHomeBtn").textContent = english ? "↩ Back to lab branches" : "↩ العودة إلى فروع المعمل";
