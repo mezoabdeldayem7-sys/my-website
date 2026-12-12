@@ -104,11 +104,51 @@
     } catch (e) {}
   }
 
+  /* ---------------- منع تكرار المشاهدة لنفس الصفحة ---------------- */
+
+  /* مدة عدم تكرار حساب المشاهدة لنفس الصفحة، بالدقايق. غيّر الرقم ده بس لو مطلوب وقت تاني. */
+  var PAGE_VIEW_WINDOW_MINUTES = 30;
+  var PAGE_VIEW_WINDOW_MS = PAGE_VIEW_WINDOW_MINUTES * 60 * 1000;
+  var PAGE_VIEW_STORE_KEY = "pvwin_events:";
+
+  function pvCairoDay() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    } catch (e) { return ""; }
+  }
+
+  /* شفنا نفس الصفحة من نفس المتصفح خلال آخر ٣٠ دقيقة؟ */
+  function pageviewSeenRecently() {
+    try {
+      var raw = localStorage.getItem(PAGE_VIEW_STORE_KEY + pageKey());
+      if (!raw) return false;
+      var parts = String(raw).split("|");
+      if (parts[0] !== pvCairoDay()) return false;
+      var last = Number(parts[1]);
+      if (!isFinite(last)) return false;
+      return (Date.now() - last) < PAGE_VIEW_WINDOW_MS;
+    } catch (e) {
+      return false; /* المتصفح مانع التخزين (وضع خاص): نرسل عادي */
+    }
+  }
+
+  function markPageviewSeen() {
+    try {
+      localStorage.setItem(PAGE_VIEW_STORE_KEY + pageKey(), pvCairoDay() + "|" + String(Date.now()));
+    } catch (e) {}
+  }
+
   /* ---------------- الطابور والإرسال ---------------- */
 
   function push(type, adId) {
     if (isAdminPage()) return;
     if (!window.fetch) return;
+
+    /* المشاهدة الواحدة بتتحسب مرة كل ٣٠ دقيقة لنفس الصفحة من نفس المتصفح */
+    if (type === "pageview") {
+      if (pageviewSeenRecently()) return;
+      markPageviewSeen();
+    }
 
     queue.push({
       t: type,
