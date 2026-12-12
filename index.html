@@ -145,10 +145,47 @@ body.light-mode .ar-branches .tag-adabi{color:#fff}
 .track-btn{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 26px;font:inherit;font-weight:bold;cursor:pointer;transition:.2s}
 .track-btn.active,.track-btn:hover{background:var(--gold);color:#111;border-color:var(--gold)}
 .subject-card[hidden]{display:none}
+/* ===== رسالة الترحيب (أول زيارة فقط) ===== */
+body.welcome-open{overflow:hidden}
+.welcome-modal{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:18px}
+.welcome-modal[hidden]{display:none}
+.welcome-backdrop{position:absolute;inset:0;background:rgba(4,7,12,.74);backdrop-filter:blur(6px)}
+body.light-mode .welcome-backdrop{background:rgba(23,32,51,.32)}
+.welcome-card{position:relative;width:min(520px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid rgba(233,196,106,.35);border-radius:24px;padding:24px 22px 20px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:welcomeIn .32s ease-out}
+@keyframes welcomeIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.welcome-x{position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:rgba(233,196,106,.08);color:var(--text);font-size:14px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.welcome-x:hover{background:rgba(233,196,106,.22);color:var(--gold)}
+.welcome-icon{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:27px;background:rgba(233,196,106,.12);border:1px solid var(--border);margin-bottom:14px}
+.welcome-card h2{margin:0 0 6px;font-size:23px;color:var(--gold);line-height:1.45}
+.welcome-sub{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+.welcome-list{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.welcome-list li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.7;color:var(--text)}
+.welcome-list li b{flex:0 0 auto;font-size:16px;line-height:1.5}
+.welcome-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 18px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--gold),#c99b3c);color:#101010;font:inherit;font-weight:bold;font-size:16px;cursor:pointer;box-shadow:0 8px 24px rgba(201,155,60,.18)}
+.welcome-btn:hover{filter:brightness(1.06)}
+.welcome-foot{margin:10px 0 0;text-align:center;color:var(--muted);font-size:12.5px}
+@media(max-width:650px){.welcome-card{padding:20px 16px 16px;border-radius:20px}.welcome-card h2{font-size:20px}.welcome-list li{font-size:13.5px}.welcome-btn{padding:12px 16px;font-size:15px}}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 </head>
 <body>
+<div class="welcome-modal" id="welcomeModal" hidden>
+<div class="welcome-backdrop" data-welcome-close></div>
+<div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-describedby="welcomeSub">
+<button class="welcome-x" type="button" aria-label="إغلاق" data-welcome-close>✕</button>
+<div class="welcome-icon">🎓</div>
+<h2 id="welcomeTitle">أهلًا بيك 👋</h2>
+<p class="welcome-sub" id="welcomeSub">منصة مذاكرة للصف الثالث الثانوي الأزهري — كل موادك في مكان واحد.</p>
+<ul class="welcome-list">
+<li><b>📘</b><span>شرح كل باب كامل، درس درس، بأمثلة محلولة وتدريبات.</span></li>
+<li><b>⚡</b><span>مختصر لكل درس تراجعه قبل الامتحان في دقايق.</span></li>
+<li><b>🧠</b><span>خريطة ذهنية بتجمع الباب كله في صفحة واحدة.</span></li>
+<li><b>🧪</b><span>بنك أسئلة ومعامل تفاعلية، زي معمل الأحياء والمترجم.</span></li>
+</ul>
+<button class="welcome-btn" type="button" id="welcomeStart">يلا نبدأ <span>←</span></button>
+<p class="welcome-foot">هتظهر مرة واحدة بس، ومش هتظهر تاني.</p>
+</div>
+</div>
 <header>
 <div class="container header-inner">
 <a class="brand" href="#home"><span class="brand-mark">🚀</span><span>موقعي</span></a>
@@ -416,6 +453,32 @@ document.getElementById('themeQuickBtn')?.addEventListener('click',()=>{
 if(typeof toggleTheme==='function') toggleTheme();
 else document.body.classList.toggle('light-mode');
 });
+</script>
+<script>
+(function(){
+var KEY='welcomeSeenV1';
+var modal=document.getElementById('welcomeModal');
+if(!modal) return;
+var seen=false;
+try{seen=localStorage.getItem(KEY)==='1'}catch(e){}
+if(seen){modal.parentNode.removeChild(modal);return}
+modal.hidden=false;
+document.body.classList.add('welcome-open');
+function close(goSubjects){
+try{localStorage.setItem(KEY,'1')}catch(e){}
+modal.hidden=true;
+document.body.classList.remove('welcome-open');
+if(goSubjects){
+var s=document.getElementById('subjects');
+if(s) s.scrollIntoView({behavior:'smooth',block:'start'});
+}
+}
+modal.querySelectorAll('[data-welcome-close]').forEach(function(el){el.addEventListener('click',function(){close(false)})});
+var startBtn=document.getElementById('welcomeStart');
+if(startBtn) startBtn.addEventListener('click',function(){close(true)});
+document.addEventListener('keydown',function(e){if(!modal.hidden&&e.key==='Escape') close(false)});
+if(startBtn) try{startBtn.focus({preventScroll:true})}catch(e){}
+})();
 </script>
 <script type="module" src="visitor-tracker.js"></script>
 <script src="site-analytics.js" defer></script>
