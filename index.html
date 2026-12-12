@@ -137,6 +137,10 @@ nav.open{display:flex}
 
 .subject-card-soon{opacity:.55;filter:grayscale(1)}
 .soon-pill{display:inline-flex;align-self:flex-start;width:fit-content;margin-top:18px;padding:4px 14px;border-radius:999px;background:rgba(174,185,201,.18);border:1px solid rgba(174,185,201,.35);color:var(--muted);font-size:13px;font-weight:bold}
+.ar-branches{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.ar-branches li{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(233,196,106,.07);color:var(--text);font-size:13px;font-weight:bold;line-height:1.6;white-space:nowrap}
+.ar-branches .tag-adabi{padding:1px 8px;border-radius:999px;background:var(--gold);color:#111;font-size:11px;font-weight:bold;line-height:1.6}
+body.light-mode .ar-branches .tag-adabi{color:#fff}
 .track-filter{display:flex;justify-content:center;gap:10px;margin:0 0 26px;flex-wrap:wrap}
 .track-btn{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 26px;font:inherit;font-weight:bold;cursor:pointer;transition:.2s}
 .track-btn.active,.track-btn:hover{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -256,7 +260,13 @@ nav.open{display:flex}
 <article data-track="both" class="card subject-card subject-card-soon">
   <div class="card-icon">📚</div>
   <h3>اللغة العربية</h3>
-  <p>النحو والبلاغة والأدب والنصوص والقراءة.</p>
+  <p>مادة واحدة شاملة: النحو والصرف، والبلاغة، والأدب والنصوص، والمطالعة والإنشاء.</p>
+  <ul class="ar-branches">
+    <li>نحو وصرف</li>
+    <li>بلاغة</li>
+    <li>أدب ونصوص</li>
+    <li>مطالعة وإنشاء <span class="tag-adabi">أدبي</span></li>
+  </ul>
   <span class="soon-pill">قريباً</span>
 </article>
 <article data-track="both" class="card subject-card subject-card-soon">
@@ -293,24 +303,6 @@ nav.open{display:flex}
   <div class="card-icon">⚖️</div>
   <h3>الفقه</h3>
   <p>دراسة المسائل الفقهية وأحكامها.</p>
-  <span class="soon-pill">قريباً</span>
-</article>
-<article data-track="both" class="card subject-card subject-card-soon">
-  <div class="card-icon">✍️</div>
-  <h3>النحو والصرف</h3>
-  <p>القواعد والتطبيقات اللغوية والتدريبات.</p>
-  <span class="soon-pill">قريباً</span>
-</article>
-<article data-track="both" class="card subject-card subject-card-soon">
-  <div class="card-icon">🗣️</div>
-  <h3>البلاغة</h3>
-  <p>فهم الأساليب البلاغية والتطبيق عليها.</p>
-  <span class="soon-pill">قريباً</span>
-</article>
-<article data-track="lit" class="card subject-card subject-card-soon">
-  <div class="card-icon">📝</div>
-  <h3>الأدب والنصوص</h3>
-  <p>دراسة النصوص والأدب وتحليل الأفكار.</p>
   <span class="soon-pill">قريباً</span>
 </article>
 </div>
