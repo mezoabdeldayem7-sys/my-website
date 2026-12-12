@@ -105,6 +105,22 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 body.light-mode .book-table th{background:rgba(166,124,13,.10)}
 @media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
 @media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+/* ===== تدريبات الدرس ===== */
+#drills .drill{border:1px solid var(--border);border-radius:13px;padding:14px 16px;margin:12px 0;background:var(--surface-2)}
+#drills .drill>p{margin:0 0 6px;font-weight:bold;color:var(--text)}
+#drills .opts{list-style:none;padding:0;margin:8px 0 4px}
+#drills .opts li{padding:7px 2px;border-bottom:1px dashed var(--border);color:var(--text)}
+#drills .opts li:last-child{border-bottom:0}
+#drills .opts .ol{color:var(--gold);font-weight:bold;margin-left:7px}
+#drills details{margin-top:8px}
+#drills summary{cursor:pointer;list-style:none;display:inline-block;min-height:44px;padding:9px 16px;border-radius:10px;background:rgba(231,189,69,.12);border:1px solid rgba(231,189,69,.32);color:var(--gold);font-weight:bold;font-size:14px}
+#drills summary::-webkit-details-marker{display:none}
+#drills summary:hover{background:rgba(231,189,69,.2)}
+#drills .ans{margin-top:10px;padding:11px 14px;border-radius:10px;background:rgba(42,150,94,.10);border:1px solid rgba(42,190,120,.35);color:var(--text);font-size:15px;line-height:1.9}
+#drills .ans b{color:var(--gold)}
+#drills .grp{color:var(--gold);font-size:18px;margin:18px 0 6px}
+@media(max-width:520px){#drills .drill{padding:12px 13px}#drills .opts li{font-size:14.5px}}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -842,6 +858,39 @@ body.light-mode .book-table th{background:rgba(166,124,13,.10)}
         <li><a href="https://commons.wikimedia.org/wiki/File:Knee_diagram-ar.svg" target="_blank" rel="noopener">File:Knee diagram-ar.svg</a> &middot; Mysid &middot; Public domain &middot; دون تعديل</li>
       </ul>
     </div>
+
+    <section class="panel" id="drills">
+<h2>تدريبات الدرس</h2>
+<p style="color:var(--muted,#aeb9c9)">ستة أسئلة اختيار من متعدد وأربعة أسئلة مقالية قصيرة، كلها من مضمون الدرس. أجب بنفسك أولًا، ثم اضغط «أظهر الإجابة» للتأكد من إجابتك.</p>
+<h3 class="grp">أ) اختيار من متعدد</h3>
+<div class="drill"><p>1. المادة التي تترسب على السطح الداخلي لجدر الخلايا الإسكلرنشيمية مثل الألياف والخلايا الحجرية هي:</p>
+<ul class="opts"><li><span class="ol">أ)</span> السليولوز</li><li><span class="ol">ب)</span> اللجنين</li><li><span class="ol">ج)</span> الكيوتين</li><li><span class="ol">د)</span> السيوبرين</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — اللجنين يترسب على السطح الداخلي لجدر الخلايا الإسكلرنشيمية، مثل الألياف والخلايا الحجرية، ويكسبها الصلابة والقوة.</div></details></div>
+<div class="drill"><p>2. أي المواد الآتية منفذة للماء على عكس الباقي؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> اللجنين</li><li><span class="ol">ب)</span> الكيوتين</li><li><span class="ol">ج)</span> السليولوز</li><li><span class="ol">د)</span> السيوبرين</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ج</b> — الكيوتين والسيوبرين واللجنين مواد غير منفذة للماء، أما السليولوز فمادة منفذة للماء.</div></details></div>
+<div class="drill"><p>3. عدد عظام الهيكل المحوري في الهيكل العظمي للإنسان:</p>
+<ul class="opts"><li><span class="ol">أ)</span> 80 عظمة</li><li><span class="ol">ب)</span> 126 عظمة</li><li><span class="ol">ج)</span> 206 عظمة</li><li><span class="ol">د)</span> 33 عظمة</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — الهيكل المحوري 80 عظمة (العمود الفقري والجمجمة والقفص الصدري)، والهيكل الطرفي 126 عظمة، والمجموع 206 عظمة.</div></details></div>
+<div class="drill"><p>4. عدد الفقرات الظهرية في العمود الفقري:</p>
+<ul class="opts"><li><span class="ol">أ)</span> 7 فقرات</li><li><span class="ol">ب)</span> 12 فقرة</li><li><span class="ol">ج)</span> 5 فقرات</li><li><span class="ol">د)</span> 4 فقرات</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — العمود الفقري 33 فقرة: العنقية 7، الظهرية 12، القطنية 5، العجزية 5، العصعصية 4.</div></details></div>
+<div class="drill"><p>5. المفصل الذي يربط الفك السفلي بعظام الجمجمة هو:</p>
+<ul class="opts"><li><span class="ol">أ)</span> مفصل ليفي</li><li><span class="ol">ب)</span> مفصل غضروفي</li><li><span class="ol">ج)</span> مفصل زلالي</li><li><span class="ol">د)</span> مفصل ملتحم</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ج</b> — كل مفاصل الجمجمة ليفية ما عدا مفصل الفك السفلي فهو مفصل زلالي واسع الحركة.</div></details></div>
+<div class="drill"><p>6. النسيج الذي خلاياه حية وجدرها مغلظة بمادة السليولوز تغلظًا غير منتظم هو:</p>
+<ul class="opts"><li><span class="ol">أ)</span> البرانشيمي</li><li><span class="ol">ب)</span> الكولنشيمي</li><li><span class="ol">ج)</span> الإسكلرنشيمي</li><li><span class="ol">د)</span> برانشيم الخشب</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — النسيج الكولنشيمي خلاياه حية وجدرها أكثر سمكًا من البرانشيمي ومغلظة بالسليولوز تغلظًا غير منتظم، ويمد النبات بالمرونة.</div></details></div>
+<h3 class="grp">ب) أسئلة مقالية قصيرة</h3>
+<div class="drill"><p>7. علل: الغضاريف لا تحتوي على أوعية دموية.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> حتى لا تتمزق الشعيرات الدموية عند احتكاك الغضاريف ببعضها أثناء الحركة فيحدث نزيف؛ ولذلك تحصل الغضاريف على الغذاء والأكسجين من خلايا العظام بالانتشار، وتلتحم ببطء.</div></details></div>
+<div class="drill"><p>8. اذكر وظائف الجهاز الهيكلي.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> شكل مميز للجسم، والتدعيم، وحماية الأعضاء الداخلية، والحركة (بمساعدة العضلات).</div></details></div>
+<div class="drill"><p>9. قارن بين المفاصل الغضروفية والمفاصل الزلالية من حيث الحركة والمثال.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> المفاصل الغضروفية تسمح بحركة محدودة جدًا ومثالها المفاصل بين أجسام فقرات العمود الفقري. المفاصل الزلالية تسمح بسهولة الحركة وتشكل معظم مفاصل الجسم مثل مفصل الكوع والركبة والكتف والفخذ.</div></details></div>
+<div class="drill"><p>10. علل: معظم عظام الإنسان مجوفة.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> لأن التجويف يجعلها خفيفة، ولأن بداخلها نخاع العظام المسؤول عن إنتاج خلايا الدم المختلفة.</div></details></div>
+</section>
 
     <div class="lesson-nav">
       <a href="biology-v2-ch1.html">→ كل دروس الفصل</a>

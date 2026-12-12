@@ -123,6 +123,22 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 .qbox>b{display:block;color:var(--gold);margin-bottom:6px}
 .qbox ul{margin:6px 0 0}
 .book-table th,.book-table td{vertical-align:top}
+
+/* ===== تدريبات الدرس ===== */
+#drills .drill{border:1px solid var(--border);border-radius:13px;padding:14px 16px;margin:12px 0;background:var(--surface-2)}
+#drills .drill>p{margin:0 0 6px;font-weight:bold;color:var(--text)}
+#drills .opts{list-style:none;padding:0;margin:8px 0 4px}
+#drills .opts li{padding:7px 2px;border-bottom:1px dashed var(--border);color:var(--text)}
+#drills .opts li:last-child{border-bottom:0}
+#drills .opts .ol{color:var(--gold);font-weight:bold;margin-left:7px}
+#drills details{margin-top:8px}
+#drills summary{cursor:pointer;list-style:none;display:inline-block;min-height:44px;padding:9px 16px;border-radius:10px;background:rgba(231,189,69,.12);border:1px solid rgba(231,189,69,.32);color:var(--gold);font-weight:bold;font-size:14px}
+#drills summary::-webkit-details-marker{display:none}
+#drills summary:hover{background:rgba(231,189,69,.2)}
+#drills .ans{margin-top:10px;padding:11px 14px;border-radius:10px;background:rgba(42,150,94,.10);border:1px solid rgba(42,190,120,.35);color:var(--text);font-size:15px;line-height:1.9}
+#drills .ans b{color:var(--gold)}
+#drills .grp{color:var(--gold);font-size:18px;margin:18px 0 6px}
+@media(max-width:520px){#drills .drill{padding:12px 13px}#drills .opts li{font-size:14.5px}}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -675,6 +691,39 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
       </ul>
     </div>
 
+
+    <section class="panel" id="drills">
+<h2>تدريبات الدرس</h2>
+<p style="color:var(--muted,#aeb9c9)">ستة أسئلة اختيار من متعدد وأربعة أسئلة مقالية قصيرة، كلها من مضمون الدرس. أجب بنفسك أولًا، ثم اضغط «أظهر الإجابة» للتأكد من إجابتك.</p>
+<h3 class="grp">أ) اختيار من متعدد</h3>
+<div class="drill"><p>1. العالم الذي استنتج وجود رسائل كيميائية تنتقل بالدم بعد قطع الاتصال العصبي بين البنكرياس والأعضاء:</p>
+<ul class="opts"><li><span class="ol">أ)</span> هكسلي</li><li><span class="ol">ب)</span> ستارلنج</li><li><span class="ol">ج)</span> بويسن-جنسن</li><li><span class="ol">د)</span> دارون</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — ستارلنج عام 1905 وجد أن البنكرياس يفرز عصارته حتى بعد قطع الاتصال العصبي، فاستنتج وجود تنبيه غير عصبي عبر رسائل كيميائية في الدم سُميت هرمونات.</div></details></div>
+<div class="drill"><p>2. تأثير هرمون النمو (GH) على عظام الشخص البالغ:</p>
+<ul class="opts"><li><span class="ol">أ)</span> يزيد طول العظام فقط</li><li><span class="ol">ب)</span> يزيد سمك العظام دون الطول</li><li><span class="ol">ج)</span> لا يؤثر في العظام</li><li><span class="ol">د)</span> يزيد الطول والسمك معًا</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — في البالغين تلتحم الطبقة الغضروفية وتتعظم بفعل الهرمونات الجنسية، فيعمل هرمون النمو على زيادة سمك العظام دون الطول.</div></details></div>
+<div class="drill"><p>3. الهرمون الذي يقلل كمية البول بإعادة امتصاص الماء من أنيبيبات النفرون:</p>
+<ul class="opts"><li><span class="ol">أ)</span> الأوكسيتوسين</li><li><span class="ol">ب)</span> البرولاكتين</li><li><span class="ol">ج)</span> الفازوبريسين (ADH)</li><li><span class="ol">د)</span> الثيروكسين</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ج</b> — الفازوبريسين يعمل على تقليل كمية البول بإعادة امتصاص الماء من أنيبيبات النفرون، ويرفع ضغط الدم بانقباض العضلات الملساء في الأوعية.</div></details></div>
+<div class="drill"><p>4. الهرمون الذي يقلل نسبة الكالسيوم في الدم هو:</p>
+<ul class="opts"><li><span class="ol">أ)</span> الباراثورمون</li><li><span class="ol">ب)</span> الكالسيتونين</li><li><span class="ol">ج)</span> الثيروكسين</li><li><span class="ol">د)</span> الألدوستيرون</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — الكالسيتونين يفرز من الخلايا الجار حويصلية بالغدة الدرقية ويقلل الكالسيوم بمنع سحبه من العظام وتقليل إعادة امتصاصه من النفرونات وامتصاصه من الأمعاء.</div></details></div>
+<div class="drill"><p>5. الإنسولين يفرز من:</p>
+<ul class="opts"><li><span class="ol">أ)</span> الخلايا ألفا في جزر لانجرهانز</li><li><span class="ol">ب)</span> الخلايا بيتا في جزر لانجرهانز</li><li><span class="ol">ج)</span> الخلايا الحويصلية للبنكرياس</li><li><span class="ol">د)</span> قشرة الغدة الكظرية</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — جزر لانجرهانز بالبنكرياس تحتوي خلايا ألفا وخلايا بيتا، وخلايا بيتا هي التي تفرز الإنسولين الذي يخفض سكر الدم.</div></details></div>
+<div class="drill"><p>6. هرمونا «النجدة والطوارئ» يفرزان من:</p>
+<ul class="opts"><li><span class="ol">أ)</span> قشرة الغدة الكظرية</li><li><span class="ol">ب)</span> نخاع الغدة الكظرية</li><li><span class="ol">ج)</span> الغدة النخامية</li><li><span class="ol">د)</span> الغدد جارات الدرقية</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — نخاع الغدة الكظرية يفرز الأدرينالين والنورأدرينالين، ووظيفتهما في حالات الطوارئ كالخوف والقتال والهروب والامتحان.</div></details></div>
+<h3 class="grp">ب) أسئلة مقالية قصيرة</h3>
+<div class="drill"><p>7. علل: التأثير العصبي أسرع من التأثير الهرموني.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> لأن التأثير العصبي ينتقل بالسيالات العصبية عبر الأعصاب في جزء من الثانية حتى يصل إلى العضو، أما التأثير الهرموني فيحتاج إفراز الهرمون من الغدة ثم انتقاله عبر تيار الدم إلى العضو، فيستغرق وقتًا أطول.</div></details></div>
+<div class="drill"><p>8. علل: لا يمكن أخذ الهرمونات البروتينية كدواء عن طريق الفم.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> لأنها تُهضم وتتكسر روابطها الببتيدية في المعدة والأمعاء، ولذلك يؤخذ الإنسولين مثلًا بالحقن ولا يوجد في صورة أقراص.</div></details></div>
+<div class="drill"><p>9. اشرح كيف ينظم الكالسيتونين والباراثورمون نسبة الكالسيوم في الدم.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> إذا ارتفع مستوى الكالسيوم في الدم تفرز الغدة الدرقية الكالسيتونين فيقل الكالسيوم، وإذا انخفض مستوى الكالسيوم تفرز الغدد جارات الدرقية الباراثورمون فيرتفع الكالسيوم، وبذلك يشترك الهرمونان في الحفاظ على المعدل الطبيعي للكالسيوم.</div></details></div>
+<div class="drill"><p>10. علل: تحتاج الغدد الصماء إلى شبكة كثيفة من الشعيرات الدموية.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> لأنها تصب إفرازاتها في الدم مباشرة، ولأن خلاياها الإفرازية نشطة تحتاج إمدادًا وافرًا من الأكسجين والجلوكوز اللازمين لإنتاج الطاقة.</div></details></div>
+</section>
 
     <div class="lesson-nav">
       <a href="biology-v2-ch2.html">→ كل دروس الفصل</a>
