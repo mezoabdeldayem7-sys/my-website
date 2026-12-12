@@ -123,6 +123,22 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 .qbox>b{display:block;color:var(--gold);margin-bottom:6px}
 .qbox ul{margin:6px 0 0}
 .book-table th,.book-table td{vertical-align:top}
+
+/* ===== تدريبات الدرس ===== */
+#drills .drill{border:1px solid var(--border);border-radius:13px;padding:14px 16px;margin:12px 0;background:var(--surface-2)}
+#drills .drill>p{margin:0 0 6px;font-weight:bold;color:var(--text)}
+#drills .opts{list-style:none;padding:0;margin:8px 0 4px}
+#drills .opts li{padding:7px 2px;border-bottom:1px dashed var(--border);color:var(--text)}
+#drills .opts li:last-child{border-bottom:0}
+#drills .opts .ol{color:var(--gold);font-weight:bold;margin-left:7px}
+#drills details{margin-top:8px}
+#drills summary{cursor:pointer;list-style:none;display:inline-block;min-height:44px;padding:9px 16px;border-radius:10px;background:rgba(231,189,69,.12);border:1px solid rgba(231,189,69,.32);color:var(--gold);font-weight:bold;font-size:14px}
+#drills summary::-webkit-details-marker{display:none}
+#drills summary:hover{background:rgba(231,189,69,.2)}
+#drills .ans{margin-top:10px;padding:11px 14px;border-radius:10px;background:rgba(42,150,94,.10);border:1px solid rgba(42,190,120,.35);color:var(--text);font-size:15px;line-height:1.9}
+#drills .ans b{color:var(--gold)}
+#drills .grp{color:var(--gold);font-size:18px;margin:18px 0 6px}
+@media(max-width:520px){#drills .drill{padding:12px 13px}#drills .opts li{font-size:14.5px}}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -215,7 +231,40 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
         <text x="360" y="186" text-anchor="middle" style="fill:var(--fig-ink)" font-size="13">جيل جرثومي لا جنسي يتعاقب مع جيل مشيجي جنسي</text>
         </svg>
         <figcaption>شكل توضيحي: دورة حياة نبات الفوجير وتعاقب الجيل الجرثومي مع الجيل المشيجي.</figcaption>
-      </figure></section>    <div class="lesson-nav">
+      </figure></section>    <section class="panel" id="drills">
+<h2>تدريبات الدرس</h2>
+<p style="color:var(--muted,#aeb9c9)">ستة أسئلة اختيار من متعدد وأربعة أسئلة مقالية قصيرة، كلها من مضمون الدرس. أجب بنفسك أولًا، ثم اضغط «أظهر الإجابة» للتأكد من إجابتك.</p>
+<h3 class="grp">أ) اختيار من متعدد</h3>
+<div class="drill"><p>1. يلجأ طحلب الإسبيروجيرا إلى التكاثر الجنسي بالاقتران في الظروف:</p>
+<ul class="opts"><li><span class="ol">أ)</span> المناسبة</li><li><span class="ol">ب)</span> غير المناسبة كالجفاف وتغير الحرارة</li><li><span class="ol">ج)</span> عند زيادة الضوء فقط</li><li><span class="ol">د)</span> في وجود الأمشاج</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — في الظروف المناسبة يتكاثر الإسبيروجيرا بالانقسام الميتوزي، أما في الظروف غير المناسبة كالجفاف وتغير قلوية المياه والحرارة فيلجأ إلى الاقتران.</div></details></div>
+<div class="drill"><p>2. نوع الاقتران الأكثر تنوعًا في الصفات الوراثية في الإسبيروجيرا:</p>
+<ul class="opts"><li><span class="ol">أ)</span> الجانبي</li><li><span class="ol">ب)</span> السلمي</li><li><span class="ol">ج)</span> الدوري</li><li><span class="ol">د)</span> التبرعمي</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — الاقتران السلمي أصعب وأفضل وأكثر تنوعًا في الصفات الوراثية، ويحدث بين خيطين متجاورين.</div></details></div>
+<div class="drill"><p>3. اللاقحة (الزوجة) الناتجة عن الاقتران في الإسبيروجيرا:</p>
+<ul class="opts"><li><span class="ol">أ)</span> أحادية المجموعة (ن) ولا تنقسم</li><li><span class="ol">ب)</span> ثنائية المجموعة (2ن) وتنقسم ميوزيًا قبل الإنبات</li><li><span class="ol">ج)</span> ثنائية وتنقسم ميتوزيًا فقط</li><li><span class="ol">د)</span> لا تتكون لاقحة</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — تتكون اللاقحة 2ن، ثم تنقسم انقسامًا ميوزيًا قبل الإنبات ليعود العدد الفردي ن ويُنتج خيط جديد.</div></details></div>
+<div class="drill"><p>4. الطور المعدي للإنسان في دورة حياة بلازموديوم الملاريا هو:</p>
+<ul class="opts"><li><span class="ol">أ)</span> الميروزويتات</li><li><span class="ol">ب)</span> السبوروزويتات</li><li><span class="ol">ج)</span> الأطوار المشيجية</li><li><span class="ol">د)</span> الزيجوت</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — الطور المعدي للإنسان هو السبوروزويتات التي تنتقل مع لعاب أنثى بعوضة الأنوفيلين، أما الطور المعدي للبعوضة فهو الأطوار المشيجية.</div></details></div>
+<div class="drill"><p>5. ذكر بعوضة الأنوفيلين لا ينقل مرض الملاريا لأنه:</p>
+<ul class="opts"><li><span class="ol">أ)</span> يموت سريعًا</li><li><span class="ol">ب)</span> لا يتغذى على الدم وأجزاء فمه لا تصلح لثقب الجلد</li><li><span class="ol">ج)</span> لا يدخل الكبد</li><li><span class="ol">د)</span> يقتل الطفيل</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — ذكر الأنوفيلين لا يتغذى على الدم، فأجزاء فمه لا تصلح لثقب الجلد، بينما الأنثى لها أجزاء فم ثاقبة ماصة.</div></details></div>
+<div class="drill"><p>6. ظاهرة تعاقب الأجيال هي:</p>
+<ul class="opts"><li><span class="ol">أ)</span> تكاثر الكائن لاجنسيًا فقط</li><li><span class="ol">ب)</span> تعاقب جيل يتكاثر جنسيًا مع جيل أو أكثر يتكاثر لاجنسيًا في دورة الحياة</li><li><span class="ol">ج)</span> تكاثر الكائن جنسيًا فقط</li><li><span class="ol">د)</span> انتقال الكائن بين بيئتين</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — تعاقب الأجيال ظاهرة يتعاقب فيها جيل أو أكثر في دورة حياة الكائن، جيل يتكاثر جنسيًا وجيل أو أكثر يتكاثر لاجنسيًا، فيحقق ميزتي السرعة والتنوع الوراثي.</div></details></div>
+<h3 class="grp">ب) أسئلة مقالية قصيرة</h3>
+<div class="drill"><p>7. عرّف التلقيح واذكر نوعيه.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> التلقيح هو انتقال المشيج الذكري إلى مكان المشيج المؤنث. ونوعاه: التلقيح الخارجي ويكون في الماء كما في الأسماك العظمية والضفادع، والتلقيح الداخلي كما في الزواحف والطيور والثدييات.</div></details></div>
+<div class="drill"><p>8. علل: التكاثر الجنسي أكثر فائدة من اللاجنسي في مقاومة تقلبات البيئة.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> لأنه يحقق التنوع الوراثي في الأفراد الناتجة، وهذا التنوع يمكّن النوع من الانتشار ومقاومة تقلبات البيئة، بينما يحقق اللاجنسي سرعة التكاثر ووفرة النسل فقط.</div></details></div>
+<div class="drill"><p>9. لماذا تظهر أعراض حمى الملاريا كل يومين؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> لأن الميروزويتات داخل كريات الدم الحمراء تقضي فيها عدة دورات لاجنسية بالانقطاع وتتحرر أعداد هائلة منها كل يومين نتيجة تحطم كريات الدم الحمراء المصابة، فيصاحب ذلك الرعشة وارتفاع الحرارة والعرق والغثيان.</div></details></div>
+<div class="drill"><p>10. اذكر مراحل دورة بلازموديوم الملاريا داخل أنثى بعوضة الأنوفيلين.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> تُهضم كل الأطوار عدا الخلايا المشيجية، فتنقسم نواة الخلية المشيجية المذكرة لتنتج أمشاجًا ذكرية، وتتحول المؤنثة إلى مشيج مؤنث واحد، ثم يتم الإخصاب فيتكون الزيجوت (2ن) الذي يتحول إلى طور حركي يخترق جدار المعدة وينمو مكونًا كيس البيض، الذي ينقسم لاجنسيًا بالانقطاع منتجًا السبوروزويتات (ن) التي تتجه إلى الغدد اللعابية.</div></details></div>
+</section>
+
+    <div class="lesson-nav">
       <a href="biology-v2-ch3.html">→ كل دروس الفصل</a>
       <a href="biology-v2-ch3-l2.html">→ الدرس السابق</a>
       <a href="#sharh">الشرح</a>
