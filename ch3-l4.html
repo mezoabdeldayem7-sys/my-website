@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="الحث الذاتي، معامل الحث الذاتي للملف، قانون emf = -L ΔI/Δt، التيارات الدوامية وتطبيقاتها.">
+<title>الحث الذاتي والتيارات الدوامية | الباب الثالث</title>
+<style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--gold);font-size:18px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link,.theme-fallback{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
+.progress-wrap{height:3px;background:#222b38}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
+.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
+.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"⚡";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
+.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:720px;color:var(--muted);margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
+.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+.nav-list{display:grid;gap:5px}
+.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
+.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
+.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px}
+.content{min-width:0}
+.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:17px;box-shadow:0 8px 25px #0002}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
+h2.section-title{font-size:22px;margin:0;color:var(--gold2)}
+.lesson-section p{color:#d5dce7;margin:10px 0}
+.points{list-style:none;padding:0;margin:12px 0}
+.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.points li:before{content:"✓";position:absolute;right:13px;color:var(--gold);font-weight:bold}
+.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:#3b3014;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
+.callout strong{color:var(--gold2)}
+.formula{margin:16px 0;padding:19px;text-align:center;border-radius:14px;background:#090e17;border:1px solid #80682d}
+.formula .eq{font-size:clamp(23px,4vw,31px);font-weight:800;color:var(--gold2);direction:ltr;unicode-bidi:isolate}
+.formula small{display:block;color:var(--muted);margin-top:6px}
+.example{margin-top:15px;padding:17px;border-radius:13px;background:var(--panel2);border-right:4px solid var(--gold)}
+.example h3{margin:0 0 8px;color:var(--gold2);font-size:17px}
+.solution{padding:10px 13px;margin-top:10px;background:#ffffff08;border-radius:9px;color:#dce4ef}
+.answer{color:var(--gold2);font-weight:bold}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:450px}
+th,td{padding:12px;border:1px solid var(--line);text-align:center}
+th{background:#e8bd4c18;color:var(--gold2)}
+td{color:#d9e0eb}
+.quiz-intro{color:var(--muted);font-size:14px}
+.question{padding:17px;margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:13px}
+.question h3{font-size:16px;margin:0 0 12px}
+.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;margin:7px 0;border:1px solid #293548;border-radius:9px;cursor:pointer;color:#dbe2ec}
+.option:hover{border-color:#9c7c32;background:#e8bd4c0b}
+.option input{margin-top:7px;accent-color:var(--gold)}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:11px 19px;font-weight:bold;cursor:pointer}
+.primary-btn{background:var(--gold);color:#16120a}
+.secondary-btn{background:#273244;color:#eef2f7}
+#quiz-result{display:none;margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--line);background:#ffffff08}
+#quiz-result strong{color:var(--gold2)}
+.quiz-feedback{font-size:13px;color:var(--muted);margin-top:10px}
+.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode td,body.light-mode .option{color:#344052}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .formula{background:#f8f8f5}
+body.light-mode .example{background:#f7f8fa}
+body.light-mode .callout{color:#574719}
+body.light-mode .option{border-color:#d9dee7}
+body.light-mode .secondary-btn{background:#e2e7ef;color:#17202d}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:600px){.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link,.theme-fallback{padding:7px 9px;font-size:11px}.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-heading{align-items:flex-start}.section-title{font-size:19px!important}.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}.hero-card:after{font-size:75px}.formula{padding:14px}}
+</style>
+<style>
+.m{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.solution p{unicode-bidi:plaintext;text-align:right}
+td{unicode-bidi:plaintext}
+.points li{unicode-bidi:plaintext}
+.formula small{unicode-bidi:plaintext}
+.td{unicode-bidi:normal;direction:rtl}
+.solution p{unicode-bidi:normal;direction:rtl;text-align:right}
+.example p{direction:rtl}
+
+.fig{margin:16px 0;padding:14px;border-radius:14px;background:#090e17;border:1px solid var(--line);text-align:center}
+.fig svg{width:100%;max-width:420px;height:auto}
+.fig img{width:100%;max-width:520px;height:auto;display:block;margin:auto;border-radius:10px;background:#fff}
+.fig figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+body.light-mode .fig{background:#f8f8f5}
+@media(max-width:600px){table{min-width:0}th,td{padding:8px 6px;font-size:13px}.table-wrap{overflow-x:visible}}
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.lesson-tile-wrap{display:flex;flex-direction:column;gap:7px}
+.lesson-tile-wrap a.tile-sum{display:block;padding:9px 12px;border:1px dashed var(--line);border-radius:11px;text-align:center;text-decoration:none;color:var(--muted);font-size:13px;background:var(--panel2)}
+.lesson-tile-wrap a.tile-sum:hover{color:var(--gold2);border-color:#80682d}
+.chapter-grid a.lesson-tile{display:block;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none}
+.chapter-grid a.lesson-tile:hover{border-color:#80682d}
+.lesson-tile b{display:block;color:var(--gold2);font-size:13px;margin-bottom:6px}
+.lesson-tile strong{display:block;font-size:16px;margin-bottom:6px}
+.lesson-tile span{color:var(--muted);font-size:13px}
+.mindmap-wrap{background:#090e17;border:1px solid var(--line);border-radius:16px;padding:14px}
+.mmap-center{margin:0 auto 18px;max-width:520px;text-align:center;padding:20px 16px;border-radius:18px;background:linear-gradient(135deg,#3a2f12,#1a1409);border:1px solid #80682d}
+.mmap-center b{display:block;color:var(--gold2);font-size:19px;margin-bottom:4px}
+.mmap-center span{display:block;color:#e6d9b4;font-size:14px}
+.mmap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mmap-branch{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px}
+.mmap-branch h4{margin:0 0 8px;color:var(--gold2);font-size:15px}
+.mmap-branch ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:13px;line-height:1.85}
+.mmap-branch li{unicode-bidi:plaintext}
+details.sol{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel2)}
+details.sol summary{cursor:pointer;color:var(--gold2);font-weight:700}
+details.sol[open] summary{margin-bottom:8px}
+</style>
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الحث الذاتي والتيارات الدوامية | الباب الثالث">
+<meta property="og:description" content="الحث الذاتي، معامل الحث الذاتي للملف، قانون emf = -L ΔI/Δt، التيارات الدوامية وتطبيقاتها.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/ch3-l4.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="موقعي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الحث الذاتي والتيارات الدوامية | الباب الثالث">
+<meta name="twitter:description" content="الحث الذاتي، معامل الحث الذاتي للملف، قانون emf = -L ΔI/Δt، التيارات الدوامية وتطبيقاتها.">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">⚛️ أكاديمية الفيزياء</div>
+    <div class="top-actions">
+      <a class="top-link" href="lessons.html">← قائمة الدروس</a>
+      <a class="top-link" href="physics.html">صفحة الفيزياء</a>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="readingProgress"></div></div>
+</header>
+
+<section class="hero">
+  <div class="hero-card">
+    <span class="eyebrow">الباب الثالث · الحث الكهرومغناطيسي</span>
+    <h1>الدرس الرابع: الحث الذاتي والتيارات الدوامية</h1>
+    <p>الملف بيحث نفسه بنفسه لما تياره يتغير، والتيارات الدوامية بتظهر في المعادن. الاتنين وراء تطبيقات مهمة.</p>
+    <div class="hero-meta">
+      <span class="meta-chip">🌀 الحث الذاتي</span><span class="meta-chip">🔥 التيارات الدوامية</span><span class="meta-chip">✅ أسئلة على الدرس</span>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>محتويات الشرح</h2>
+    <nav class="nav-list" id="lessonNav">
+      <a href="#s1">01 · الحث الذاتي</a><a href="#s2">02 · عوامل L</a><a href="#s3">03 · التيارات الدوامية</a><a href="#s4">04 · مثال محلول</a>
+    </nav>
+    <div class="sidebar-note">خلي بالك من الفرق: الحث المتبادل بين ملفين، والحث الذاتي داخل الملف نفسه.</div>
+  </aside>
+
+  <main class="content">
+
+    <section class="lesson-section" id="s1">
+      <div class="section-heading"><span class="section-number">01</span><h2 class="section-title">الحث الذاتي: الملف يحث نفسه</h2></div>
+      
+<p>لما يمر تيار كهربي في ملف، بيتولد عنه مجال مغناطيسي، وخطوط الفيض بتقطع لفات الملف نفسه. فلو تغيرت شدة التيار في الملف (زيادة أو نقصاً)، يتغير الفيض اللي يقطع لفات الملف، فتتولد فيه قوة دافعة مستحثة <strong>تقاوم التغير</strong>.</p>
+<div class="callout"><strong>الحث الذاتي:</strong> هو التأثير الكهرومغناطيسي الحادث في نفس الموصل أثناء تغير شدة التيار فيه زيادةً أو نقصاً، لمقاومة هذا التغير.</div>
+<p>والقوة الدافعة المستحثة في لفات الملف ككل ناتجة عن الحث الذاتي للملف نفسه، والقانون:</p>
+<div class="formula"><span class="m">emf = - L · (ΔI / Δt)</span><br><small>L: معامل الحث الذاتي للملف (بالهنري) · ΔI: التغير في شدة التيار · Δt: الزمن</small></div>
+<p>ويعرَّف <strong>معامل الحث الذاتي</strong> عددياً بأنه القوة الدافعة الكهربية المتولدة بالحث في الملف عندما يكون المعدل الزمني لتغير التيار فيه 1 أمبير/ثانية. ووحدته <strong>الهنري</strong>.</p>
+
+    </section>
+    <section class="lesson-section" id="s2">
+      <div class="section-heading"><span class="section-number">02</span><h2 class="section-title">عوامل معامل الحث الذاتي</h2></div>
+      
+<p>معامل الحث الذاتي للملف بيتوقف على:</p>
+<ul class="points">
+  <li><strong>شكله الهندسي</strong>.</li>
+  <li><strong>عدد لفاته</strong>.</li>
+  <li><strong>المسافة بين اللفات</strong> (أي على طول الملف).</li>
+  <li><strong>نفاذية القلب المغناطيسية</strong>.</li>
+</ul>
+<p>وللملف اللولبي (عدد لفاته N، مساحة مقطعه A، وطوله ℓ، وقلبه مادة نفاذيتها μ):</p>
+<div class="formula"><span class="m">L = μ · N² · A / ℓ</span></div>
+<div class="callout"><strong>تطبيق مهم:</strong> من تطبيقات الحث الذاتي <strong>بدء إضاءة المصباح الفلوروسنت</strong> باستخدام ملف لولبي معامل حثه الذاتي كبير.</div>
+
+    </section>
+    <section class="lesson-section" id="s3">
+      <div class="section-heading"><span class="section-number">03</span><h2 class="section-title">التيارات الدوامية: تيارات مستحثة داخل المعدن</h2></div>
+      
+<p>لو تغير عدد خطوط الفيض المغناطيسي اللي تخترق قطعة معدنية، بتتولد فيها تيارات مستحثة بتسمى <strong>التيارات الدوامية</strong>. والتغير ده ممكن يحصل بطريقتين: إما بتحريك القطعة المعدنية في مجال مغناطيسي ثابت، أو بتعريضها لمجال مغناطيسي متغير (زي المجال الناشئ عن تيار متردد).</p>
+<ul class="points">
+  <li><strong>تطبيق مفيد:</strong> أفران الحث، اللي بتستخدم في صهر الفلزات.</li>
+  <li><strong>ضرر لازم نقلله:</strong> في قلب المحولات والمحركات، التيارات الدوامية بتحول جزءاً من الطاقة إلى حرارة، فبنقللها بصناعة القلب من <strong>شرائح رقيقة معزولة</strong> من الحديد المطاوع السليكوني.</li>
+</ul>
+
+    </section>
+    <section class="lesson-section" id="s4">
+      <div class="section-heading"><span class="section-number">04</span><h2 class="section-title">مثال محلول على الحث الذاتي</h2></div>
+      
+<div class="example">
+<p><strong>مثال:</strong> ملف معامل حثه الذاتي 0.25 هنري، تغيرت شدة التيار فيه من 4 أمبير إلى 1 أمبير في زمن 0.03 ثانية. احسب القوة الدافعة الكهربية المستحثة بالحث الذاتي.</p>
+<div class="solution">
+<p><span class="m">ΔI = 1 − 4 = -3 A</span></p>
+<p><span class="m">emf = - L · (ΔI / Δt) = - 0.25 × (-3 / 0.03) = + 25 V</span></p>
+<p>مقدارها <strong>25 فولت</strong>، واتجاهها في نفس اتجاه التيار الأصلي لتعويض النقص (قاعدة لنز).</p>
+</div>
+</div>
+
+    </section>
+    <section class="lesson-section" id="squiz">
+      <div class="section-heading"><span class="section-number">05</span><h2 class="section-title">اختبر نفسك</h2></div>
+      <p class="quiz-intro">اختر إجابة واحدة لكل سؤال، ثم اضغط «تصحيح الإجابات» لمعرفة نتيجتك والتغذية الراجعة.</p>
+      <form id="quizForm">
+<div class="question"><h3>1) الحث الذاتي بيحدث في:</h3>
+<label class="option"><input type="radio" name="q1" value="a"> ملفين متجاورين</label>
+<label class="option"><input type="radio" name="q1" value="b"> نفس الملف عند تغير شدة التيار فيه</label>
+<label class="option"><input type="radio" name="q1" value="c"> المكثف فقط</label>
+<label class="option"><input type="radio" name="q1" value="d"> المقاومة الأومية</label>
+</div>
+<div class="question"><h3>2) وحدة معامل الحث الذاتي هي:</h3>
+<label class="option"><input type="radio" name="q2" value="a"> الويبر</label>
+<label class="option"><input type="radio" name="q2" value="b"> التسلا</label>
+<label class="option"><input type="radio" name="q2" value="c"> الهنري</label>
+<label class="option"><input type="radio" name="q2" value="d"> الأوم</label>
+</div>
+<div class="question"><h3>3) التيارات الدوامية تتولد عند:</h3>
+<label class="option"><input type="radio" name="q3" value="a"> مرور تيار مستمر في سلك مستقيم</label>
+<label class="option"><input type="radio" name="q3" value="b"> تغير عدد خطوط الفيض المغناطيسي التي تخترق قطعة معدنية</label>
+<label class="option"><input type="radio" name="q3" value="c"> تسخين المعدن مباشرة</label>
+<label class="option"><input type="radio" name="q3" value="d"> وضع مكثف في دائرة</label>
+</div>
+<div class="question"><h3>4) لتقليل الفقد بسبب التيارات الدوامية في قلب المحول نستخدم:</h3>
+<label class="option"><input type="radio" name="q4" value="a"> قلباً مصمتاً من الحديد</label>
+<label class="option"><input type="radio" name="q4" value="b"> شرائح رقيقة معزولة من الحديد المطاوع السليكوني</label>
+<label class="option"><input type="radio" name="q4" value="c"> قلباً من النحاس</label>
+<label class="option"><input type="radio" name="q4" value="d"> قلباً من الخشب</label>
+</div>
+<div class="quiz-actions"><button class="primary-btn" type="button" id="gradeQuiz">تصحيح الإجابات</button><button class="secondary-btn" type="button" id="resetQuiz">إعادة الاختبار</button></div></form>
+<div id="quiz-result" aria-live="polite"></div>
+    </section>
+
+    <a class="back-button" href="ch3.html">← العودة إلى دروس الباب الثالث</a>
+  </main>
+</div>
+<footer class="footer">جميع الحقوق محفوظة © 2026 · منصة التعلم</footer>
+
+<script src="theme.js"></script>
+<script>
+/* شريط تقدم القراءة */
+const progressBar=document.getElementById('readingProgress');
+function updateReadingProgress(){
+  const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+  const percent=scrollable>0?(window.scrollY/scrollable)*100:0;
+  progressBar.style.width=Math.min(100,Math.max(0,percent))+'%';
+}
+window.addEventListener('scroll',updateReadingProgress,{passive:true});
+window.addEventListener('resize',updateReadingProgress);
+updateReadingProgress();
+
+/* تمييز الجزء الظاهر في الفهرس */
+const navLinks=[...document.querySelectorAll('#lessonNav a')];
+const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+      }
+    });
+  },{rootMargin:'-20% 0px -65% 0px'});
+  sections.forEach(section=>observer.observe(section));
+}
+</script>
+<script>
+const quizForm=document.getElementById('quizForm');
+if(quizForm){
+const resultBox=document.getElementById('quiz-result');
+const gradeButton=document.getElementById('gradeQuiz');
+const resetButton=document.getElementById('resetQuiz');
+const correctAnswers={"q1": {"value": "b", "why": "الحث الذاتي تأثير كهرومغناطيسي داخل نفس الموصل نتيجة تغير التيار فيه."}, "q2": {"value": "c", "why": "معامل الحث الذاتي L يقاس بالهنري."}, "q3": {"value": "b", "why": "التغير في الفيض المغناطيسي المخترق للمعدن يولّد تيارات مستحثة دوامية."}, "q4": {"value": "b", "why": "الشرائح المعزولة تقلل مسارات التيارات الدوامية فيقل الفقد الحراري."}};
+const TOTAL=Object.keys(correctAnswers).length;
+
+function gradeQuiz(){
+  let score=0,answered=0,details='';
+  Object.keys(correctAnswers).forEach((name,index)=>{
+    const selected=quizForm.querySelector('input[name="'+name+'"]:checked');
+    if(selected) answered++;
+    const isCorrect=Boolean(selected&&selected.value===correctAnswers[name].value);
+    if(isCorrect) score++;
+    const status=isCorrect
+      ? '<span style="color:#43c98b;font-weight:bold">إجابة صحيحة ✓</span>'
+      : '<span style="color:#ff7373;font-weight:bold">'+(selected?'إجابة غير صحيحة ✗':'لم تتم الإجابة')+'</span>';
+    details+='<div style="margin-top:9px;padding-top:9px;border-top:1px solid #ffffff14">'+
+      '<strong>سؤال '+(index+1)+':</strong> '+status+
+      '<div class="quiz-feedback">'+correctAnswers[name].why+'</div></div>';
+  });
+  const percent=Math.round((score/TOTAL)*100);
+  resultBox.style.display='block';
+  resultBox.innerHTML='<strong>نتيجتك: '+score+' من '+TOTAL+' ('+percent+'%)</strong>'+
+    '<div class="quiz-feedback">'+(answered<TOTAL?'فيه أسئلة لم تتم الإجابة عليها. ':'')+
+    (score===TOTAL?'ممتاز، الدرس متثبت عندك 👏':'راجع الأجزاء اللي غلطت فيها من الصفحة فوق ثم أعد الاختبار.')+
+    '</div>'+details;
+  resultBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function resetQuiz(){quizForm.reset();resultBox.style.display='none';resultBox.innerHTML='';}
+gradeButton.addEventListener('click',gradeQuiz);
+resetButton.addEventListener('click',resetQuiz);
+}
+</script>
+<script type="module" src="visitor-tracker.js"></script>
+    <script src="progress.js"></script>
+    <script src="site-analytics.js" defer></script>
+</body>
+</html>
