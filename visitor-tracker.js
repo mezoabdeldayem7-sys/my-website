@@ -23,6 +23,32 @@ function cairoToday() {
   }).format(new Date());
 }
 
+/* مدة عدم تكرار حساب المشاهدة لنفس الصفحة، بالدقايق. غيّر الرقم ده بس لو مطلوب وقت تاني. */
+const PAGE_VIEW_WINDOW_MINUTES = 30;
+const PAGE_VIEW_WINDOW_MS = PAGE_VIEW_WINDOW_MINUTES * 60 * 1000;
+const PAGE_VIEW_STORE_KEY = "pvwin_daily:";
+
+/* المشاهدة بتتحسب مرة واحدة لنفس الصفحة من نفس المتصفح كل ٣٠ دقيقة */
+function pageviewSeenRecently() {
+  try {
+    const raw = localStorage.getItem(PAGE_VIEW_STORE_KEY + location.pathname);
+    if (!raw) return false;
+    const [day, ts] = String(raw).split("|");
+    if (day !== cairoToday()) return false; /* يوم جديد = مشاهدة جديدة */
+    const last = Number(ts);
+    if (!isFinite(last)) return false;
+    return (Date.now() - last) < PAGE_VIEW_WINDOW_MS;
+  } catch (e) {
+    return false; /* المتصفح مانع التخزين (وضع خاص): نرسل عادي */
+  }
+}
+
+function markPageviewSeen() {
+  try {
+    localStorage.setItem(PAGE_VIEW_STORE_KEY + location.pathname, cairoToday() + "|" + String(Date.now()));
+  } catch (e) {}
+}
+
 // زائر جديد اليوم؟ نخزن تاريخ آخر يوم في المتصفح، من غير أي بيانات شخصية
 function isNewVisitorToday() {
   try {
@@ -36,6 +62,9 @@ function isNewVisitorToday() {
 }
 
 async function recordVisit() {
+  // نفس الصفحة من نفس المتصفح خلال آخر ٣٠ دقيقة: مفيش أي إرسال خالص
+  if (pageviewSeenRecently()) return;
+  markPageviewSeen();
   // العدّاد القديم (الإجمالي) زي ما هو
   try {
     await callRpc("record_site_visit", {});
