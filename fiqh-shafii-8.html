@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>باب الحضانة — الفقه الشافعي | الفقه</title>
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+.ayah{display:block;margin:16px 0;padding:14px 16px 12px;border:1px solid var(--border);border-inline-start:4px solid var(--gold);background:rgba(231,189,69,.06);border-radius:14px;font-size:19px;line-height:2.3;color:var(--text);word-break:break-word;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+.ayah .ref{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.ayah-inline{color:var(--gold-2);font-weight:700;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.05em}
+body.light-mode .ayah{background:rgba(166,124,13,.07)}
+body.light-mode .ayah-inline{color:#8a6807}
+.src{margin:30px 0 6px;padding:14px 16px;border:1px dashed var(--border);border-radius:14px;background:var(--surface);font-size:13px;color:var(--muted);line-height:1.95}
+.src b{color:var(--gold)}
+.src span{display:block;margin-top:4px}
+.book-table-wrap{overflow-x:auto}
+@media(max-width:520px){.ayah{font-size:17px;padding:12px 13px;line-height:2.2}.src{font-size:12px}}
+.chapter-card.soon{opacity:.55;border-style:dashed}
+.chapter-card.soon .chapter-link{border-style:dashed}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="باب الحضانة — المذهب الشافعي">
+<meta property="og:description" content="شرح باب الحضانة من المختار من الإقناع: تعريفها والأحق بها وشروطها وسقوطها وأسئلة وتدريبات.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/fiqh-shafii-8.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="موقعي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="باب الحضانة — المذهب الشافعي">
+<meta name="twitter:description" content="شرح باب الحضانة من المختار من الإقناع: تعريفها والأحق بها وشروطها وسقوطها وأسئلة وتدريبات.">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">⚖️</span> الفقه</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero">
+<a class="back-link" href="fiqh.html">→ رجوع لقسم الفقه</a>
+<span class="eyebrow">المذهب الشافعي · الباب الثامن</span>
+<h1>باب <span>الحضانة</span></h1>
+<p class="meta-line">تعريفها وأهميتها، والأحق بها قبل التمييز وبعده، وشروط من يستحقها، وسقوطها، وحكم المحضون إذا بلغ.</p>
+</section>
+<section class="section lesson-ar">
+<p class="intro">الحضانة — بفتح الحاء — تربيةُ من لا يستقل بأموره بما يصلحه ويقيه عما يضره. وهي نوعُ ولايةٍ وسلطنة، لكن الإناث أليق بها؛ لأنهما أشفق وأهدى إلى التربية وأصبر على القيام بها. وهذا الباب يعرض تعريفها والأحقَّ بها قبل التمييز وبعده، وشروط من يستحقها، وسقوطها، وحكم المحضون إذا بلغ.</p>
+
+<section class="body-sec">
+<h2>١. تعريفها وأهميتها</h2>
+<p><b>لغةً:</b> بفتح الحاء الضمُّ، مأخوذةٌ من الحضن، وبكسرها وهو الجنب؛ لضمِّ الحاضنة الطفل إليه.</p>
+<p><b>وشرعًا:</b> تربيةُ من لا يستقل بأموره بما يصلحه ويقيه عما يضره، ولو كبيرًا مجنونًا، كأن يتعهده بغسل جسده وثيابه ودهنه وكحله وربط الصغير في المهد وتحريكه لينام.</p>
+<p>وهي نوعُ ولايةٍ وسلطنة، لكن الإناث أليق بها؛ لأنهما أشفق وأهدى إلى التربية وأصبر على القيام بها.</p>
+</section>
+
+<section class="body-sec">
+<h2>٢. الأحق بالحضانة قبل التمييز</h2>
+<p>إذا فارق الرجل زوجته بطلاقٍ أو فسخٍ أو لعانٍ وله منها ولدٌ لا يميز — ذكرًا كان أو أنثى أو خنثى — <b>فهي أحقُّ بحضانته إلى سبع سنين</b>؛ لوفور شفقتها.</p>
+<p>ثم بعد الأم <b>أمهاتها</b> الوارثات، وإن علت الأم قُدِّمت القربى فالقربى. ثم <b>أمهات الأب</b> كذلك، وخرج بالوارثات غيرهن، وهي من أدلت بذكرٍ بين أنثيين كأم أبي أم. ثم <b>أخت</b>؛ لأنها أقرب من الخالة. ثم <b>خالة</b>؛ لأنها تدلي بالأم. ثم <b>بنت أخت</b>. ثم <b>بنت أخ</b> كالأخت مع الأخ. ثم <b>عمة</b>.</p>
+<p><b>تنبيه:</b> وتُقدَّم أختٌ وخالةٌ وعمةٌ لأبوين عليهن لأبٍ؛ لزيادة قرابتهن، وتُقدَّم أختٌ وخالةٌ وعمةٌ لأبٍ عليهن لأمٍ؛ لقوة الجهة.</p>
+</section>
+
+<section class="body-sec">
+<h2>٣. الأحق بالحضانة بعد التمييز</h2>
+<p>ثم المميِّز <b>يُخيَّر</b> ندبًا <b>بين أبويه</b> إن صلحا للحضانة بالشروط الآتية، ولو فُضِّل أحدهما الآخر دينًا أو مالًا أو محبة، <b>فأيهما اختار سُلِّم إليه</b>؛ لأنه ﷺ «خيَّر غلامًا بين أبيه وأمه»، ولأن المقصود بالكفالة الحفظ للولد، والمميِّز أعرف بحفظه فيرجع إليه.</p>
+<p>وسنُّ التمييز غالبًا سبع سنين أو ثمانٍ تقريبًا، وقد يتقدم على السبع وقد يتأخر عن الثمان، فمداره عليه لا على السن، كما يُخيَّر بين أبٍ وأختٍ لغير أبٍ أو خالةٍ كالأم. وله بعد اختيار أحدهما تحوُّلٌ للآخر وإن تكرر منه ذلك؛ لأنه قد يظهر له الأمر على خلاف ما ظنه، أو يتغير حال من اختاره. نعم إن غلب على الظن أن سبب تكرره قلةُ تمييزه تُرك عند من يكون عنده قبل التمييز.</p>
+<p>فإن اختار الأبَ ذكرٌ لم يمنعه زيارة أمه، ولا يُكلِّفها الخروج لزيارته؛ لئلا يكون ساعيًا في العقوق وقطع الرحم، وهو أولى منها بالخروج؛ لأنه ليس بعورة. ويمنع الأبُ أنثى إذا اختارته من زيارة أمها؛ لتألُّف الصيانة وعدم البروز، والأم أولى منها بالخروج لزيارتها. ولا تمنع الأمُّ زيارة ولديها على العادة كيومٍ في أيامٍ لا في كل يوم، ولا يمنعها من دخولها بيته، وإذا زارت لا تطيل المكث، وهي أولى بتمريضها عنده؛ لأنها أشفق وأهدى إليه، هذا إن رضي به وإلا فعندها ويعودهما، ويُتحرَّز في الحالين عن الخلوة بها.</p>
+<p>وإذا اختارها ذكرٌ فعندها ليلًا وعنده نهارًا؛ ليعلمه الأمور الدينية والدنيوية على ما يليق به؛ لأن ذلك من مصالحه. أو اختارتها أنثى فعندها ليلًا ونهارًا؛ لاستواء الزمنين في حقها، ويزورها الأب على العادة ولا يطلب إحضارها عنده. وإن اختارهما مميِّزٌ أُقرِع بينهما، ويكون عند من خرجت قرعته، أو لم يختر واحدًا منهما فالأم أولى؛ لأن الحضانة لها ولم يختر غيرها.</p>
+</section>
+
+<section class="body-sec">
+<h2>٤. شروط من يستحق الحضانة</h2>
+<p>وشرائط استحقاق الحضانة:</p>
+<ul>
+<li><b>العقل:</b> فلا حضانة لمجنونٍ وإن كان جنونه متقطعًا؛ لأنها ولايةٌ وليس هو من أهلها، ولأنه لا يتأتى منه الحفظ والتعهد، بل هو في نفسه يحتاج إلى من يحضنه. نعم إن كان يسيرًا كيومٍ في سنةٍ لم تسقط الحضانة كمرضٍ يطرأ ويزول.</li>
+<li><b>الدين</b> أي الإسلام: فلا حضانة لكافرٍ على مسلم؛ إذ لا ولاية له عليه، ولأنه ربما فتنه في دينه، فيحضنه أقاربه المسلمون على الترتيب المارّ، فإن لم يوجد أحدٌ منهم حضنه المسلمون، ومؤنته في ماله، فإن لم يكن له مالٌ فعلى من تلزمه نفقته، فإن لم يكن فهو من محاويج المسلمين. وتثبت الحضانة للكافر على الكافر، وللمسلم على الكافر بالأولى؛ لأن فيه مصلحةً له.</li>
+<li><b>العفة والأمانة:</b> جمع المصنف بينهما لتلازمهما، إذ العفة الكفُّ عما لا يحل ولا يُحمد، والأمانة ضد الخيانة، فكل عفيفٍ أمينٌ وعكسه، فلا حضانة لفاسقٍ؛ لأن الفاسق لا يلي ولا يُؤتمن، ولأن المحضون لا حظَّ له في حضانته؛ لأنه ينشأ على طريقته. وتكفي العدالة الظاهرة كشهود النكاح، نعم إن وقع نزاعٌ في الأهلية فلا بدَّ من ثبوتها عند القاضي.</li>
+<li><b>الإقامة</b> في بلد الطفل: بأن يكون أبواه مقيمين في بلدٍ واحد، فلو أراد أحدهما سفرًا لا لنقلةٍ كحجٍّ وتجارةٍ فالمقيم أولى بالولد مميزًا كان أو لا حتى يعود المسافر؛ لخطر السفر. أو لنقلةٍ فالعصبة من أبٍ أو غيره ولو غير محرمٍ أولى به من الأم؛ حفظًا للنسب إن أمن خوفًا في طريقه ومقصده، وإلا فالأم أولى. وقد عُلم مما مرَّ أنه لا تُسلَّم مشتهاةٌ لغير محرمٍ كابن عمٍّ؛ حذرًا من الخلوة المحرمة، بل لثقةٍ ترافقها كبنته.</li>
+<li><b>الخلو من زوجٍ</b> لا حق له في الحضانة: فلا حضانة لمن تزوجت به وإن لم يدخل بها وإن رضي أن يدخل الولد داره؛ لخبر أن امرأة قالت: يا رسول الله، إن ابني هذا كان بطني له وعاء، وحجري له حواء، وثديي له سقاء، وإن أباه طلَّقني وزعم أن ينزعه مني، فقال ﷺ: «أنتِ أحقُّ به ما لم تنكحي»؛ ولأنها مشغولةٌ عنه بحق الزوج. فإن كان له فيها حقٌّ كعمِّ الطفل وابن عمه فلا يبطل حقها بنكاحه؛ لأن من نكحته له حقٌّ في الحضانة، وشفقته تحمله على رعايته فيتعاونان في كفالته.</li>
+<li><b>أن تكون الحاضنة مرضعةً للطفل</b> إن كان المحضون رضيعًا، فإن لم يكن لها لبنٌ أو امتنعت من الإرضاع فلا حضانة لها.</li>
+<li><b>ألا يكون بها مرضٌ دائم</b> كالسلِّ والفالج إن عاق تألُّمه عن نظر المحضون بحيث يشغله تألُّمه عن كفالته وتدبُّر أمره، أو عن حركة من يباشر الحضانة، فتسقط في حقه دون من يدبر الأمور بنظره ويباشرها غيره.</li>
+<li><b>ألا يكون أبرصَ ولا أجذمَ، ولا أعمى، ولا مغفَّلًا، ولا صغيرًا</b>؛ لأنها ولايةٌ وليس هو من أهلها.</li>
+</ul>
+</section>
+
+<section class="body-sec">
+<h2>٥. سقوط الحضانة</h2>
+<p>فإن اختلَّ شرطٌ منها <b>سقطت</b> حضانته، أي لم يستحق الحضانة كما تقرر. نعم لو خالعها الأب على ألفٍ مثلًا وحضانة ولده الصغير سنةً فلا يسقط حقها في تلك المدة.</p>
+<p>وتستحق المطلقة الحضانة في الحال قبل انقضاء العدة على المذهب. ولو غابت الأم أو امتنعت من الحضانة فللجدة مثلًا أم الأم، كما لو ماتت أو جُنَّت، وضابط ذلك: أن القريب إن امتنع كانت الحضانة لمن يليه. وظاهر كلامهم عدم إجبار الأم عند الامتناع، وهو مقيَّدٌ بما إذا لم تجب النفقة عليها للولد المحضون، فإن وجبت — كأن لم يكن له أبٌ ولا مال — أُجبرت؛ لأنها من جملة النفقة فهي حينئذٍ كالأب.</p>
+</section>
+
+<section class="body-sec">
+<h2>٦. حكم المحضون إذا بلغ</h2>
+<p>إن بلغ المحضون رشيدًا <b>ولِيَ أمرَ نفسه</b>؛ لاستغنائه عمن يكفله، فلا يُجبر على الإقامة عند أحد أبويه، والأولى أنه لا يفارقهما؛ ليبرَّهما.</p>
+</section>
+
+<section class="body-sec">
+<h2>٧. أسئلة وتدريبات</h2>
+<details class="qa"><summary>١. ما الحضانة؟ ومن الأليق بها؟</summary><div class="qa-a"><b>الإجابة:</b> هي تربيةُ من لا يستقل بأموره بما يصلحه ويقيه عما يضره. وهي نوعُ ولايةٍ وسلطنة، لكن الإناث أليق بها؛ لأنهما أشفق وأهدى إلى التربية وأصبر على القيام بها.</div></details>
+<details class="qa"><summary>٢. هل يجوز للمميِّز بعد الاختيار التحول إلى غير من اختاره؟ ولماذا؟ وما الحكم لو تكرر منه ذلك؟</summary><div class="qa-a"><b>الإجابة:</b> نعم، له التحول وإن تكرر؛ لأنه قد يظهر له الأمر على خلاف ما ظنه، أو يتغير حال من اختاره. فإن غلب على الظن أن سبب تكرره قلةُ تمييزه تُرك عند من يكون عنده قبل التمييز.</div></details>
+<details class="qa"><summary>٣. هل تجوز الحضانة لغير المسلم على المسلم، أو للفاسق على غيره؟ وهل تجوز للمغفَّل؟</summary><div class="qa-a"><b>الإجابة:</b> لا حضانة لكافرٍ على مسلم؛ إذ لا ولاية له عليه، ولا حضانة لفاسقٍ؛ لأن الفاسق لا يلي ولا يُؤتمن. ولا حضانة للمغفَّل؛ لأنها ولايةٌ وليس هو من أهلها.</div></details>
+<details class="qa"><summary>٤. متى تُجبر الأم على الحضانة إن امتنعت عنها؟ وما الحكم لو بلغ المحضون رشيدًا؟ مع التعليل.</summary><div class="qa-a"><b>الإجابة:</b> تُجبر إذا وجبت النفقة عليها للولد المحضون، كأن لم يكن له أبٌ ولا مال؛ لأنها من جملة النفقة. وإذا بلغ المحضون رشيدًا وَلِيَ أمرَ نفسه؛ لاستغنائه عمن يكفله.</div></details>
+<details class="qa"><summary>٥. اختر الإجابة الصحيحة مع التعليل: (أ) اختار الأبُ ذكرًا. (ب) تزوجت من عمِّ المحضون. (ج) كان المحضون رضيعًا ولم يكن للحاضنة لبن. (د) سافر الحاضن لتجارة.</summary><div class="qa-a"><b>الإجابة:</b> (أ) لا يمنعه من زيارة أمه. (ب) لا يبطل حقها في الحضانة؛ لأن من نكحته له حقٌّ في الحضانة، وشفقته تحمله على رعايته. (ج) لا حضانة لها. (د) المقيم أحقُّ بالمحضون حتى يعود المسافر؛ لخطر السفر.</div></details>
+</section>
+
+<div class="src"><b>المصدر:</b> المختار من الإقناع في حل ألفاظ أبي شجاع — الجزء الثالث، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م.
+<span>الموضوع في الكتاب: فصل في الحضانة، ص ٦٨–٧٤.</span></div>
+
+<div class="lesson-nav">
+<a href="fiqh-shafii-7.html">→ الباب السابق: الرضاع</a>
+<a href="fiqh-shafii-9.html">→ الباب التالي: الجنايات</a>
+</div>
+</section>
+
+</main>
+
+<footer>مادة الفقه — الصف الثالث الثانوي الأزهري</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>
