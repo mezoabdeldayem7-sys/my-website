@@ -128,6 +128,22 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 .graph-legend{list-style:none;padding:0;margin:10px 0 0;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center}
 .graph-legend li{display:flex;align-items:center;gap:6px}
 .graph-legend .lg{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* ===== تدريبات الدرس ===== */
+#drills .drill{border:1px solid var(--border);border-radius:13px;padding:14px 16px;margin:12px 0;background:var(--surface-2)}
+#drills .drill>p{margin:0 0 6px;font-weight:bold;color:var(--text)}
+#drills .opts{list-style:none;padding:0;margin:8px 0 4px}
+#drills .opts li{padding:7px 2px;border-bottom:1px dashed var(--border);color:var(--text)}
+#drills .opts li:last-child{border-bottom:0}
+#drills .opts .ol{color:var(--gold);font-weight:bold;margin-left:7px}
+#drills details{margin-top:8px}
+#drills summary{cursor:pointer;list-style:none;display:inline-block;min-height:44px;padding:9px 16px;border-radius:10px;background:rgba(231,189,69,.12);border:1px solid rgba(231,189,69,.32);color:var(--gold);font-weight:bold;font-size:14px}
+#drills summary::-webkit-details-marker{display:none}
+#drills summary:hover{background:rgba(231,189,69,.2)}
+#drills .ans{margin-top:10px;padding:11px 14px;border-radius:10px;background:rgba(42,150,94,.10);border:1px solid rgba(42,190,120,.35);color:var(--text);font-size:15px;line-height:1.9}
+#drills .ans b{color:var(--gold)}
+#drills .grp{color:var(--gold);font-size:18px;margin:18px 0 6px}
+@media(max-width:520px){#drills .drill{padding:12px 13px}#drills .opts li{font-size:14.5px}}
 </style>
 <style>
 .sm-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
@@ -209,6 +225,39 @@ RNA هو ناقل المعلومة الوراثية من DNA إلى مواقع �
       <h2>عاشرًا: أثر تغير القواعد على البروتين</h2>
 <p class="note">لأن كل ثلاث قواعد تحدد حمضًا أمينيًا واحدًا، فإن أي تغير في القواعد ينعكس على البروتين الناتج، وقد ينعكس على الصفة كلها.</p><span class="sm-cap">أنواع التغيرات وأثرها</span><table class="sm-table"><thead><tr><th>نوع التغير</th><th>الأثر</th></tr></thead><tbody><tr><th scope="row">استبدال قاعدة بأخرى</th><td data-col="الأثر">قد يتغير الحمض الأميني، وقد يبقى كما هو (تغير صامت)</td></tr><tr><th scope="row">حذف قاعدة أو إضافتها</th><td data-col="الأثر">يختل إطار القراءة فتتغير كل الأحماض الأمينية بعده</td></tr><tr><th scope="row">تغير في كودون البداية أو التوقف</th><td data-col="الأثر">قد لا يتكون البروتين أصلًا أو يتكون ناقصًا</td></tr></tbody></table><ul class=""><li>هذا هو سبب خطورة الطفرات الجينية: تغير صغير في الحمض النووي قد يسبب مرضًا وراثيًا كاملًا.</li><li>في المقابل قد تعطي الطفرة بروتينًا جديدًا مفيدًا، وهو أساس التنوع الذي يعمل عليه الانتخاب الطبيعي.</li><li>بعض الفيروسات (مثل فيروس نقص المناعة وفيروسات الإنفلونزا) مادتها الوراثية RNA، ولذلك تتغير سريعًا وتفلت من الأجسام المضادة.</li></ul>
     </section>
+
+    <section class="panel" id="drills">
+<h2>تدريبات الدرس</h2>
+<p style="color:var(--muted,#aeb9c9)">ستة أسئلة اختيار من متعدد وأربعة أسئلة مقالية قصيرة، كلها من مضمون الدرس. أجب بنفسك أولًا، ثم اضغط «أظهر الإجابة» للتأكد من إجابتك.</p>
+<h3 class="grp">أ) اختيار من متعدد</h3>
+<div class="drill"><p>1. السكر الموجود في RNA هو:</p>
+<ul class="opts"><li><span class="ol">أ)</span> الديؤوكسي ريبوز</li><li><span class="ol">ب)</span> الريبوز</li><li><span class="ol">ج)</span> الجلوكوز</li><li><span class="ol">د)</span> الفركتوز</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — RNA يتكون من سلسلة واحدة من النيوكليوتيدات، سكره ريبوز وليس ديؤوكسي ريبوز، وفيه اليوراسيل U بدل الثايمين T.</div></details></div>
+<div class="drill"><p>2. تكوين جزيء mRNA من DNA يسمى:</p>
+<ul class="opts"><li><span class="ol">أ)</span> الترجمة</li><li><span class="ol">ب)</span> النسخ</li><li><span class="ol">ج)</span> التضاعف</li><li><span class="ol">د)</span> الاستنساخ</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — النسخ تكوين جزيء mRNA متمم لسلسلة DNA داخل النواة، أما الترجمة فتكوين البروتين على الريبوسوم في السيتوبلازم.</div></details></div>
+<div class="drill"><p>3. عدد الكودونات الممكنة:</p>
+<ul class="opts"><li><span class="ol">أ)</span> ٢٠ كودونًا</li><li><span class="ol">ب)</span> ٤٦ كودونًا</li><li><span class="ol">ج)</span> ٦٤ كودونًا</li><li><span class="ol">د)</span> ١٢٨ كودونًا</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ج</b> — الكودون ثلاث قواعد متتالية، وعدد الكودونات الممكنة = ٤³ = ٦٤ كودونًا، وهي تشفر عن ٢٠ حمضًا أمينيًا.</div></details></div>
+<div class="drill"><p>4. كودون البداية في الشفرة الوراثية هو:</p>
+<ul class="opts"><li><span class="ol">أ)</span> UAA</li><li><span class="ol">ب)</span> AUG</li><li><span class="ol">ج)</span> UGA</li><li><span class="ol">د)</span> UAG</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — كودون البداية هو AUG، وكودونات التوقف هي UAA وUAG وUGA.</div></details></div>
+<div class="drill"><p>5. كل tRNA يحمل:</p>
+<ul class="opts"><li><span class="ol">أ)</span> حمضًا أمينيًا محددًا وكودونًا مضادًا متممًا لكودون mRNA</li><li><span class="ol">ب)</span> نسخة من DNA</li><li><span class="ol">ج)</span> إنزيمًا يقطع DNA</li><li><span class="ol">د)</span> عدة أحماض أمينية في وقت واحد</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — كل tRNA يحمل حمضًا أمينيًا محددًا وله كودون مضاد متمم لكودون mRNA، فيقرأ الريبوسوم الكودونات بالترتيب ويضمن عدم حدوث خطأ في التسلسل.</div></details></div>
+<div class="drill"><p>6. الفيروسات التي مادتها الوراثية RNA مثل فيروس نقص المناعة والإنفلونزا:</p>
+<ul class="opts"><li><span class="ol">أ)</span> لا تتغير أبدًا</li><li><span class="ol">ب)</span> تتغير سريعًا وتفلت من الأجسام المضادة</li><li><span class="ol">ج)</span> لا تصيب الإنسان</li><li><span class="ol">د)</span> تحتوي على DNA أيضًا</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — لأن مادتها الوراثية RNA فإنها تتغير سريعًا وتفلت من الأجسام المضادة، وهذا يفسر تكرار الإصابة بالإنفلونزا.</div></details></div>
+<h3 class="grp">ب) أسئلة مقالية قصيرة</h3>
+<div class="drill"><p>7. اذكر الفروق الأساسية بين DNA وRNA.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> DNA سلسلته مزدوجة وسكره ديؤوكسي ريبوز وفيه الثايمين T، وRNA سلسلته واحدة وسكره ريبوز وفيه اليوراسيل U بدل الثايمين، وRNA هو ناقل المعلومة من DNA إلى مواقع تخليق البروتين.</div></details></div>
+<div class="drill"><p>8. عرّف الشفرة الوراثية واذكر خصائصها.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> الشفرة الوراثية هي ترتيب القواعد النيتروجينية في DNA أو mRNA الذي يحدد ترتيب الأحماض الأمينية في البروتين. وخصائصها: غير متداخلة (كل قاعدة تُقرأ مرة واحدة)، وعالمية (نفس الكودون يشفر نفس الحمض في معظم الكائنات)، ومتكررة (أكثر من كودون قد يشفر نفس الحمض).</div></details></div>
+<div class="drill"><p>9. ما أهمية الريبوسوم و tRNA في الترجمة؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> الريبوسوم يقرأ كودونات mRNA بالترتيب ويضمن عدم حدوث خطأ في تسلسل الأحماض الأمينية، وكل tRNA يحمل حمضًا أمينيًا محددًا وكودونًا مضادًا متممًا لكودون mRNA، فترتبط الأحماض معًا لتكوين سلسلة البروتين.</div></details></div>
+<div class="drill"><p>10. لماذا قد يسبب تغير قاعدة واحدة مرضًا وراثيًا كاملًا؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> لأن كل ثلاث قواعد تحدد حمضًا أمينيًا واحدًا، فأي تغير في القواعد ينعكس على البروتين الناتج وقد ينعكس على الصفة كلها، فتغير صغير في الحمض النووي قد يسبب مرضًا وراثيًا كاملًا.</div></details></div>
+</section>
 
     <div class="credits">
       <h3>المصادر</h3>

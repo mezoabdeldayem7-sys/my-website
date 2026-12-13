@@ -128,6 +128,22 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 .graph-legend{list-style:none;padding:0;margin:10px 0 0;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center}
 .graph-legend li{display:flex;align-items:center;gap:6px}
 .graph-legend .lg{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* ===== تدريبات الدرس ===== */
+#drills .drill{border:1px solid var(--border);border-radius:13px;padding:14px 16px;margin:12px 0;background:var(--surface-2)}
+#drills .drill>p{margin:0 0 6px;font-weight:bold;color:var(--text)}
+#drills .opts{list-style:none;padding:0;margin:8px 0 4px}
+#drills .opts li{padding:7px 2px;border-bottom:1px dashed var(--border);color:var(--text)}
+#drills .opts li:last-child{border-bottom:0}
+#drills .opts .ol{color:var(--gold);font-weight:bold;margin-left:7px}
+#drills details{margin-top:8px}
+#drills summary{cursor:pointer;list-style:none;display:inline-block;min-height:44px;padding:9px 16px;border-radius:10px;background:rgba(231,189,69,.12);border:1px solid rgba(231,189,69,.32);color:var(--gold);font-weight:bold;font-size:14px}
+#drills summary::-webkit-details-marker{display:none}
+#drills summary:hover{background:rgba(231,189,69,.2)}
+#drills .ans{margin-top:10px;padding:11px 14px;border-radius:10px;background:rgba(42,150,94,.10);border:1px solid rgba(42,190,120,.35);color:var(--text);font-size:15px;line-height:1.9}
+#drills .ans b{color:var(--gold)}
+#drills .grp{color:var(--gold);font-size:18px;margin:18px 0 6px}
+@media(max-width:520px){#drills .drill{padding:12px 13px}#drills .opts li{font-size:14.5px}}
 </style>
 <style>
 .sm-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
@@ -212,6 +228,39 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
       <h2>حادي عشر: أسئلة تعليل</h2>
 <ul class=""><li><strong>علل:</strong> يمكن إنتاج الإنسولين البشري في بكتيريا. (لأن الشفرة الوراثية عالمية، فتقرأ البكتيريا الجين البشري وتنتج نفس البروتين).</li><li><strong>علل:</strong> يستخدم نفس إنزيم القطع لقص الجين وفتح البلازميد. (لإنتاج أطراف متكاملة يمكن لحمها بإنزيم اللصق).</li><li><strong>علل:</strong> البكتيريا أنسب خلية مضيفة في كثير من التطبيقات. (لأنها سريعة التكاثر، سهلة الزراعة، وتنتج البروتين بكميات كبيرة).</li></ul>
     </section>
+
+    <section class="panel" id="drills">
+<h2>تدريبات الدرس</h2>
+<p style="color:var(--muted,#aeb9c9)">ستة أسئلة اختيار من متعدد وأربعة أسئلة مقالية قصيرة، كلها من مضمون الدرس. أجب بنفسك أولًا، ثم اضغط «أظهر الإجابة» للتأكد من إجابتك.</p>
+<h3 class="grp">أ) اختيار من متعدد</h3>
+<div class="drill"><p>1. الهندسة الوراثية تسمى أيضًا:</p>
+<ul class="opts"><li><span class="ol">أ)</span> تقنية DNA المعاد تركيبه</li><li><span class="ol">ب)</span> تقنية الاستنساخ</li><li><span class="ol">ج)</span> تقنية البصمة الوراثية</li><li><span class="ol">د)</span> تقنية PCR</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — الهندسة الوراثية (التكنولوجيا الجزيئية) هي تغيير مادة وراثية أو نقل جين من كائن إلى آخر، وتسمى تقنية DNA المعاد تركيبه.</div></details></div>
+<div class="drill"><p>2. الإنزيم الذي يقطع DNA في مواقع محددة يسمى:</p>
+<ul class="opts"><li><span class="ol">أ)</span> إنزيم اللصق</li><li><span class="ol">ب)</span> إنزيم القطع</li><li><span class="ol">ج)</span> بوليميراز DNA</li><li><span class="ol">د)</span> إنزيم الهيالويورونيز</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — إنزيم القطع يقص DNA في مواقع محددة، وإنزيم اللصق يلحم الجين في الناقل بعد إنتاج أطراف متكاملة.</div></details></div>
+<div class="drill"><p>3. الناقل الشائع في البكتيريا في الهندسة الوراثية:</p>
+<ul class="opts"><li><span class="ol">أ)</span> البلازميد</li><li><span class="ol">ب)</span> الريبوسوم</li><li><span class="ol">ج)</span> الكروماتين</li><li><span class="ol">د)</span> الكروموسوم</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — البلازميد هو الناقل الشائع في البكتيريا، يُفتح بإنزيم القطع ويُدخل فيه الجين المرغوب ثم يُعاد إلى البكتيريا لتتكاثر وتنتج البروتين.</div></details></div>
+<div class="drill"><p>4. النعجة دوللي أُخذت نواتها من:</p>
+<ul class="opts"><li><span class="ol">أ)</span> بويضة مخصبة</li><li><span class="ol">ب)</span> خلية جسمية من نعجة أخرى</li><li><span class="ol">ج)</span> خلية جنسية</li><li><span class="ol">د)</span> نواة بكتيريا</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — أُخذت نواة خلية جسمية من نعجة وحقنت في بويضة منزوعة النواة من نعجة أخرى، فأُنتج فرد مطابق وراثيًا.</div></details></div>
+<div class="drill"><p>5. البصمة الوراثية تعتمد على:</p>
+<ul class="opts"><li><span class="ol">أ)</span> قطع DNA بإنزيمات القطع وفصل القطع بالهجرة الكهربية</li><li><span class="ol">ب)</span> ترجمة mRNA</li><li><span class="ol">ج)</span> استنساخ الجين</li><li><span class="ol">د)</span> زراعة الأنسجة</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — في البصمة الوراثية يُقطع DNA بإنزيمات القطع فتنتج قطع بأطوال مختلفة تُفصل بالهجرة الكهربية، فيظهر لكل شخص نمط خاص.</div></details></div>
+<div class="drill"><p>6. الفرق الأساسي بين الهندسة الوراثية والاستنساخ:</p>
+<ul class="opts"><li><span class="ol">أ)</span> لا فرق بينهما</li><li><span class="ol">ب)</span> الهندسة تنقل جينًا والاستنساخ ينتج فردًا كاملًا</li><li><span class="ol">ج)</span> الاستنساخ ينقل جينًا والهندسة تنتج فردًا</li><li><span class="ol">د)</span> الهندسة تعمل على النبات فقط</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — الهندسة الوراثية تنقل جينًا من كائن إلى آخر، أما الاستنساخ فينتج فردًا كاملًا مطابقًا وراثيًا لفرد آخر.</div></details></div>
+<h3 class="grp">ب) أسئلة مقالية قصيرة</h3>
+<div class="drill"><p>7. علل: يمكن إنتاج الإنسولين البشري في بكتيريا.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> لأن الشفرة الوراثية عالمية، فتقرأ البكتيريا الجين البشري وتنتج نفس البروتين، فتحصل على كميات كبيرة بجودة ثابتة وبلا خطر انتقال أمراض من حيوانات المصدر.</div></details></div>
+<div class="drill"><p>8. علل: يستخدم نفس إنزيم القطع لقص الجين وفتح البلازميد.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> لإنتاج أطراف متكاملة متممة يمكن لحمها بعد ذلك بإنزيم اللصق، فلو اختلف الإنزيم لاختلفت الأطراف ولم يحدث الدمج.</div></details></div>
+<div class="drill"><p>9. علل: البكتيريا أنسب خلية مضيفة في كثير من التطبيقات.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> لأنها سريعة التكاثر وسهلة الزراعة وتنتج البروتين بكميات كبيرة، كما أنها تقرأ الجين المنقول بسبب عالمية الشفرة الوراثية.</div></details></div>
+<div class="drill"><p>10. اذكر أهم مخاطر الهندسة الوراثية والأسئلة الأخلاقية المرتبطة بها.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> احتمال انتقال جينات مقاومة المضادات الحيوية بين الميكروبات، ومخاطر بيئية من النباتات المعدلة وراثيًا على التوازن الطبيعي، وأسئلة أخلاقية حول التعديل الوراثي للإنسان والاستنساخ، مع ضرورة قوانين وضوابط واختبارات سلامة قبل الاستخدام التجاري.</div></details></div>
+</section>
 
     <div class="credits">
       <h3>المصادر</h3>
