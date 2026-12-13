@@ -128,6 +128,22 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 .graph-legend{list-style:none;padding:0;margin:10px 0 0;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center}
 .graph-legend li{display:flex;align-items:center;gap:6px}
 .graph-legend .lg{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* ===== تدريبات الدرس ===== */
+#drills .drill{border:1px solid var(--border);border-radius:13px;padding:14px 16px;margin:12px 0;background:var(--surface-2)}
+#drills .drill>p{margin:0 0 6px;font-weight:bold;color:var(--text)}
+#drills .opts{list-style:none;padding:0;margin:8px 0 4px}
+#drills .opts li{padding:7px 2px;border-bottom:1px dashed var(--border);color:var(--text)}
+#drills .opts li:last-child{border-bottom:0}
+#drills .opts .ol{color:var(--gold);font-weight:bold;margin-left:7px}
+#drills details{margin-top:8px}
+#drills summary{cursor:pointer;list-style:none;display:inline-block;min-height:44px;padding:9px 16px;border-radius:10px;background:rgba(231,189,69,.12);border:1px solid rgba(231,189,69,.32);color:var(--gold);font-weight:bold;font-size:14px}
+#drills summary::-webkit-details-marker{display:none}
+#drills summary:hover{background:rgba(231,189,69,.2)}
+#drills .ans{margin-top:10px;padding:11px 14px;border-radius:10px;background:rgba(42,150,94,.10);border:1px solid rgba(42,190,120,.35);color:var(--text);font-size:15px;line-height:1.9}
+#drills .ans b{color:var(--gold)}
+#drills .grp{color:var(--gold);font-size:18px;margin:18px 0 6px}
+@media(max-width:520px){#drills .drill{padding:12px 13px}#drills .opts li{font-size:14.5px}}
 </style>
 <style>
 .sm-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
@@ -208,6 +224,39 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
       <h2>سابعًا: خلاصة في جدول</h2>
 <span class="sm-cap">من التحول إلى إثبات أن DNA هو المادة الوراثية</span><table class="sm-table"><thead><tr><th>العالم والسنة</th><th>ما فعله</th><th>الاستنتاج</th></tr></thead><tbody><tr><th scope="row">جريفيث ١٩٢٨</th><td data-col="ما فعله">حقن مكورات ملساء ميتة مع خشنة حية</td><td data-col="الاستنتاج">وجود عامل تحول مجهول</td></tr><tr><th scope="row">أفيري ومساعدوه ١٩٤٤</th><td data-col="ما فعله">عالجوا العامل بإنزيمات متخصصة</td><td data-col="الاستنتاج">العامل هو DNA</td></tr><tr><th scope="row">هيرشي وتشيس ١٩٥٢</th><td data-col="ما فعله">وسم DNA وبروتين الفاج بنظائر مشعة</td><td data-col="الاستنتاج">DNA يدخل البكتيريا ويحمل المعلومة</td></tr><tr><th scope="row">واطسون وكريك ١٩٥٣</th><td data-col="ما فعله">حللا صور الأشعة السينية لبلورات DNA</td><td data-col="الاستنتاج">نموذج الحلزون المزدوج</td></tr></tbody></table><h3 class="sub-h">أسئلة للمراجعة (أكمل)</h3><ul class=""><li>في تجربة جريفيث تحولت المكورات ...... إلى مكورات ...... بعد اختلاطها بالمكورات الملساء المقتولة بالحرارة.</li><li>الإنزيم الذي أبطل مفعول عامل التحول هو ...... .</li><li>في تجربة هيرشي وتشيس وُسم DNA بـ...... ووُسم البروتين بـ...... .</li><li>وحدة بناء DNA تسمى ...... وتتكون من ...... و...... و...... .</li></ul>
     </section>
+
+    <section class="panel" id="drills">
+<h2>تدريبات الدرس</h2>
+<p style="color:var(--muted,#aeb9c9)">ستة أسئلة اختيار من متعدد وأربعة أسئلة مقالية قصيرة، كلها من مضمون الدرس. أجب بنفسك أولًا، ثم اضغط «أظهر الإجابة» للتأكد من إجابتك.</p>
+<h3 class="grp">أ) اختيار من متعدد</h3>
+<div class="drill"><p>1. في تجربة جريفيث، السلالة التي لها محفظة خارجية وتقتل الفأر هي:</p>
+<ul class="opts"><li><span class="ol">أ)</span> السلالة R الخشنة</li><li><span class="ol">ب)</span> السلالة S الملساء</li><li><span class="ol">ج)</span> السلالتان معًا</li><li><span class="ol">د)</span> لا توجد سلالة ممرضة</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — سلالة S الملساء لها محفظة خارجية وهي ممرضة تقتل الفأر، أما R الخشنة فبدون محفظة وغير ممرضة.</div></details></div>
+<div class="drill"><p>2. العلماء الذين حددوا أن عامل التحول هو DNA باستخدام إنزيمات متخصصة:</p>
+<ul class="opts"><li><span class="ol">أ)</span> جريفيث</li><li><span class="ol">ب)</span> أفيري وماكليود وماكارتي</li><li><span class="ol">ج)</span> هيرشي وتشيس</li><li><span class="ol">د)</span> واطسون وكريك</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — جريفيث اكتشف عامل التحول لكنه لم يعرف نوع المادة، وأفيري وماكليود وماكارتي (١٩٤٤) عالجوا العامل بإنزيمات فوجدوا أن تكسير DNA يوقف التحول.</div></details></div>
+<div class="drill"><p>3. في تجربة هيرشي وتشيس وُسم DNA الفاج بـ:</p>
+<ul class="opts"><li><span class="ol">أ)</span> الكبريت المشع ³⁵S</li><li><span class="ol">ب)</span> الفوسفور المشع ³²P</li><li><span class="ol">ج)</span> النيتروجين المشع</li><li><span class="ol">د)</span> الكربون المشع</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — وُسم DNA بالفوسفور المشع ³²P لأنه يدخل في تركيب DNA ولا يدخل في البروتين، ووُسم البروتين بالكبريت المشع ³⁵S.</div></details></div>
+<div class="drill"><p>4. وحدة بناء جزيء DNA تسمى:</p>
+<ul class="opts"><li><span class="ol">أ)</span> الأحماض الأمينية</li><li><span class="ol">ب)</span> النيوكليوتيد</li><li><span class="ol">ج)</span> النيوكليوسيد</li><li><span class="ol">د)</span> السكر الخماسي</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — DNA يتكون من وحدات متكررة تسمى النيوكليوتيدات، وكل نيوكليوتيد من مجموعة فوسفات وسكر ديؤوكسي ريبوز وقاعدة نيتروجينية.</div></details></div>
+<div class="drill"><p>5. القواعد النيتروجينية التي حلقتها مزدوجة (البيورينات) هي:</p>
+<ul class="opts"><li><span class="ol">أ)</span> السيتوزين والثايمين</li><li><span class="ol">ب)</span> الأدينين والجوانين</li><li><span class="ol">ج)</span> الأدينين والثايمين</li><li><span class="ol">د)</span> الجوانين والسيتوزين</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — البيورينات (الأدينين A والجوانين G) حلقتها مزدوجة، والبيريميدينات (السيتوزين C والثايمين T) حلقتها مفردة.</div></details></div>
+<div class="drill"><p>6. في تجربة هيرشي وتشيس ما الذي دخل إلى البكتيريا؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> الغلاف البروتيني للفاج</li><li><span class="ol">ب)</span> DNA الفاج فقط</li><li><span class="ol">ج)</span> الفاج بكامله</li><li><span class="ol">د)</span> الغلاف والـ DNA معًا</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — الفاج لا يدخل بكامله، فـ DNA فقط هو الذي يدخل البكتيريا ويحمل المعلومة الوراثية، والغلاف البروتيني يبقى خارجًا ووظيفته الحماية والتوصيل.</div></details></div>
+<h3 class="grp">ب) أسئلة مقالية قصيرة</h3>
+<div class="drill"><p>7. علل: لم يمت الفأر عند حقنه بمكورات S مقتولة بالحرارة.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> لأن الحرارة قتلت البكتيريا فلم تعد قادرة على إفراز السموم وإحداث المرض، لكن مادتها الوراثية بقيت قادرة على تحويل المكورات الخشنة الحية إلى ملساء ممرضة عند خلطهما.</div></details></div>
+<div class="drill"><p>8. علل: استخدام الفوسفور المشع لوسم DNA في تجربة هيرشي وتشيس.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> لأن الفوسفور عنصر يدخل في تركيب DNA ولا يدخل في تركيب البروتين، فيكون الوسم خاصًا بـ DNA وحده ويمكن تتبع مصيره داخل البكتيريا.</div></details></div>
+<div class="drill"><p>9. اذكر شروط المادة الوراثية.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> أن تحمل المعلومات الوراثية الخاصة بصفات الكائن، وأن تتضاعف قبل انقسام الخلية لتحصل كل خلية جديدة على نسخة كاملة، وأن تنتقل من جيل إلى جيل، وأن تكون ثابتة نسبيًا مع إمكانية حدوث طفرة فيها.</div></details></div>
+<div class="drill"><p>10. ما الفرق بين ما أثبته جريفيث وما أثبته أفيري ومساعدوه؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> جريفيث أثبت وجود عامل تحول ينتقل من المكورات الميتة إلى الحية فيحوّلها، لكنه لم يعرف نوع المادة. أفيري وماكليود وماكارتي عالجوا العامل بإنزيمات متخصصة، فتوقف التحول عند تكسير DNA فقط، فأثبتوا أن DNA هو المادة الوراثية.</div></details></div>
+</section>
 
     <div class="credits">
       <h3>المصادر</h3>

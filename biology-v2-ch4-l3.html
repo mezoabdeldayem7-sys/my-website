@@ -123,6 +123,22 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
 .qbox>b{display:block;color:var(--gold);margin-bottom:6px}
 .qbox ul{margin:6px 0 0}
 .book-table th,.book-table td{vertical-align:top}
+
+/* ===== تدريبات الدرس ===== */
+#drills .drill{border:1px solid var(--border);border-radius:13px;padding:14px 16px;margin:12px 0;background:var(--surface-2)}
+#drills .drill>p{margin:0 0 6px;font-weight:bold;color:var(--text)}
+#drills .opts{list-style:none;padding:0;margin:8px 0 4px}
+#drills .opts li{padding:7px 2px;border-bottom:1px dashed var(--border);color:var(--text)}
+#drills .opts li:last-child{border-bottom:0}
+#drills .opts .ol{color:var(--gold);font-weight:bold;margin-left:7px}
+#drills details{margin-top:8px}
+#drills summary{cursor:pointer;list-style:none;display:inline-block;min-height:44px;padding:9px 16px;border-radius:10px;background:rgba(231,189,69,.12);border:1px solid rgba(231,189,69,.32);color:var(--gold);font-weight:bold;font-size:14px}
+#drills summary::-webkit-details-marker{display:none}
+#drills summary:hover{background:rgba(231,189,69,.2)}
+#drills .ans{margin-top:10px;padding:11px 14px;border-radius:10px;background:rgba(42,150,94,.10);border:1px solid rgba(42,190,120,.35);color:var(--text);font-size:15px;line-height:1.9}
+#drills .ans b{color:var(--gold)}
+#drills .grp{color:var(--gold);font-size:18px;margin:18px 0 6px}
+@media(max-width:520px){#drills .drill{padding:12px 13px}#drills .opts li{font-size:14.5px}}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 
@@ -623,6 +639,39 @@ body.light-mode .lesson-nav a:hover{color:#17130a}
       
     </section>
 
+
+    <section class="panel" id="drills">
+<h2>تدريبات الدرس</h2>
+<p style="color:var(--muted,#aeb9c9)">ستة أسئلة اختيار من متعدد وأربعة أسئلة مقالية قصيرة، كلها من مضمون الدرس. أجب بنفسك أولًا، ثم اضغط «أظهر الإجابة» للتأكد من إجابتك.</p>
+<h3 class="grp">أ) اختيار من متعدد</h3>
+<div class="drill"><p>1. خط الدفاع الأول في جسم الإنسان يشمل:</p>
+<ul class="opts"><li><span class="ol">أ)</span> البلعمة والالتهاب</li><li><span class="ol">ب)</span> الجلد والأغشية المخاطية</li><li><span class="ol">ج)</span> الأجسام المضادة</li><li><span class="ol">د)</span> الخلايا التائية القاتلة</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — خط الدفاع الأول حواجز ميكانيكية وكيميائية أهمها الجلد والأغشية المخاطية، وخط الدفاع الثاني البلعمة والالتهاب والحمى، والثالث خلطي وخلوي.</div></details></div>
+<div class="drill"><p>2. المادة التي تفرزها الخلايا الصارية والقاعدية فتسبب تمدد الأوعية الدموية وزيادة نفاذيتها:</p>
+<ul class="opts"><li><span class="ol">أ)</span> الإنترلوكينات</li><li><span class="ol">ب)</span> الهيستامين</li><li><span class="ol">ج)</span> البيرفورين</li><li><span class="ol">د)</span> الليمفوكينات</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — عند الجرح ودخول الميكروب تفرز الخلايا الصارية والقاعدية حبيبات الهيستامين التي تمدد الأوعية وتزيد نفاذية جدارها، فتتاح الفرصة لخلايا الدم البيضاء والبلاعم.</div></details></div>
+<div class="drill"><p>3. الخلايا التي تنتج الأجسام المضادة في المناعة الخلطية:</p>
+<ul class="opts"><li><span class="ol">أ)</span> الخلايا التائية السامة</li><li><span class="ol">ب)</span> الخلايا البائية البلازمية</li><li><span class="ol">ج)</span> الخلايا القاتلة الطبيعية</li><li><span class="ol">د)</span> الخلايا البلعمية الكبيرة</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — الخلايا البائية المنشطة تنقسم وتتميز إلى خلايا بلازمية تفرز الأجسام المضادة المتخصصة ضد الأنتيجين.</div></details></div>
+<div class="drill"><p>4. تتعرف الخلايا التائية المساعدة (TH) على الأنتيجين من خلال:</p>
+<ul class="opts"><li><span class="ol">أ)</span> مستقبل CD8 فقط</li><li><span class="ol">ب)</span> بروتين التوافق النسيجي (MHC) المرتبط بالأنتيجين ومستقبل CD4</li><li><span class="ol">ج)</span> الأجسام المضادة على سطحها</li><li><span class="ol">د)</span> الإنترلوكينات</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — لا تستطيع TH التعرف على الأنتيجين إلا بعد معالجته وعرضه بواسطة البلعمية الكبيرة مرتبطًا ببروتين MHC، فترتبط به عن طريق مستقبل CD4.</div></details></div>
+<div class="drill"><p>5. البروتين الذي تفرزه الخلايا التائية السامة لثقب غشاء الخلية الغريبة يسمى:</p>
+<ul class="opts"><li><span class="ol">أ)</span> البيرفورين</li><li><span class="ol">ب)</span> الإنترلوكين</li><li><span class="ol">ج)</span> الهيستامين</li><li><span class="ol">د)</span> الليمفوكين</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — الخلايا التائية السامة تفرز بروتين البيرفورين (البروتين صانع الثقوب) الذي يثقب غشاء الجسم الغريب، وسمومًا ليمفاوية تنشط موت الخلية المبرمج.</div></details></div>
+<div class="drill"><p>6. تحتوي اللقاحات على الجراثيم المسببة للمرض في صورة:</p>
+<ul class="opts"><li><span class="ol">أ)</span> حية نشطة</li><li><span class="ol">ب)</span> ميتة أو مضعفة</li><li><span class="ol">ج)</span> سموم فقط</li><li><span class="ol">د)</span> أجسام مضادة جاهزة</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — اللقاح يحتوي الجراثيم في صورة ميتة أو مضعفة، فلا تقدر على إحداث المرض لكنها تحفز الجهاز المناعي لتكوين أجسام مضادة وخلايا ذاكرة.</div></details></div>
+<h3 class="grp">ب) أسئلة مقالية قصيرة</h3>
+<div class="drill"><p>7. لماذا لا يصاب الإنسان بالحصبة إلا مرة واحدة بينما قد يصاب بالأنفلونزا أكثر من مرة؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> لأن فيروس الحصبة ثابت نسبيًا في تركيبه الوراثي، ففي الإصابة الثانية تنشط خلايا الذاكرة بسرعة وينتج الكثير من الأجسام المضادة في وقت قصير فيُقضى على الفيروس قبل ظهور الأعراض. أما فيروس الأنفلونزا فمتغير باستمرار بالطفرات، فتتغير أنتيجيناته في كل مرة وكأنه فيروس جديد، فتظهر الأعراض مع كل إصابة.</div></details></div>
+<div class="drill"><p>8. علل: الأجسام المضادة غير فعالة في تدمير الخلايا السرطانية.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> لأنها لا تستطيع المرور عبر أغشية الخلية بسبب جزيئاتها الكبيرة، فلا تصل إلى الفيروس المتكاثر داخل الخلية، وفي هذه الحالة تتم المقاومة بواسطة الخلايا الليمفاوية التائية السامة.</div></details></div>
+<div class="drill"><p>9. اذكر شروط الأنتيجين.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> أن يكون غريبًا في التركيب الكيميائي عن أجزاء الجسم، وأن يكون وزنه الجزيئي كبيرًا، وأن يكون تركيبه الكيميائي معقدًا.</div></details></div>
+<div class="drill"><p>10. اشرح أعراض الالتهاب وأسبابها.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> التورم بسبب كمية السوائل المتجمعة في مكان الإصابة، والاحمرار بسبب زيادة الإمداد الدموي للمنطقة المصابة، وارتفاع درجة الحرارة (السخونة) بسبب زيادة الإمداد الدموي أيضًا.</div></details></div>
+</section>
 
     <div class="credits">
       <h3>المصادر والصور</h3>
