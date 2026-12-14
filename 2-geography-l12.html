@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>الأحلاف العسكرية — الجغرافيا السياسية</title>
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+.ayah{display:block;margin:16px 0;padding:14px 16px 12px;border:1px solid var(--border);border-inline-start:4px solid var(--gold);background:rgba(231,189,69,.06);border-radius:14px;font-size:19px;line-height:2.3;color:var(--text);word-break:break-word;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+.ayah .ref{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.ayah-inline{color:var(--gold-2);font-weight:700;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.05em}
+body.light-mode .ayah{background:rgba(166,124,13,.07)}
+body.light-mode .ayah-inline{color:#8a6807}
+.src{margin:30px 0 6px;padding:14px 16px;border:1px dashed var(--border);border-radius:14px;background:var(--surface);font-size:13px;color:var(--muted);line-height:1.95}
+.src b{color:var(--gold)}
+.src span{display:block;margin-top:4px}
+.book-table-wrap{overflow-x:auto}
+@media(max-width:520px){.ayah{font-size:17px;padding:12px 13px;line-height:2.2}.src{font-size:12px}}
+.chapter-card.soon{opacity:.55;border-style:dashed}
+.chapter-card.soon .chapter-link{border-style:dashed}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">🌍</span> الجغرافيا</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero">
+<a class="back-link" href="geography.html">→ رجوع لقسم الجغرافيا</a>
+<span class="eyebrow">الجغرافيا السياسية · الوحدة الثالثة · الدرس الثاني</span>
+<h1>الأحلاف <span>العسكرية</span></h1>
+<p class="meta-line">مفهوم الأحلاف العسكرية وأهدافها وأمثلتها، ونشأة حلف شمال الأطلسي وتوسعه وأثره الدولي والإقليمي وجهوده في حفظ السلام، ثم نشأة حلف وارسو وأسباب انهياره.</p>
+</section>
+<section class="section lesson-ar">
+<p class="intro">تعد الأحلاف العسكرية قديمة قدم التاريخ، فقد شهد العالم على مر العصور صورًا مختلفة من الأحلاف العسكرية، وقد زاد انتشار الأحلاف واتسع نطاق الدول التي تشترك فيها، بحيث أصبحت أحد المعالم الرئيسية لسياسة توازن القوى المعاصرة، ويرجع ذلك إلى زيادة الصراعات بعد الحرب العالمية الثانية بين المعسكرين الشرقي والغربي. ويدور الدرس حول مفهوم الأحلاف وأهدافها وأمثلتها، ثم نموذجين كبيرين: حلف شمال الأطلسي (الناتو) وحلف وارسو.</p>
+<section class="body-sec">
+<h2>١. مفهوم الأحلاف العسكرية</h2>
+<p><b>الأحلاف العسكرية:</b> اتفاق رسمي تتعهد بموجبه مجموعة من الدول بأن تتعاون فيما بينها في مجال الاستخدام المشترك لقدراتها العسكرية ضد دولة أو مجموعة دول. كما تلتزم الدول الموقعة باستخدام القوة أو التشاور باستخدامها في ظروف معينة.</p>
+<div class="note">تساؤل الدرس: ما المقصود بالأحلاف العسكرية؟ وكيف ظهرت؟</div>
+</section>
+<section class="body-sec">
+<h2>٢. أهداف الأحلاف العسكرية</h2>
+<p>يمكن تحديد أهداف الأحلاف العسكرية كما يعرضها الكتاب فيما يلي:</p>
+<ul class="list">
+<li><b>ردع الأعداء:</b> ويكون هدفًا أساسيًا للأحلاف العسكرية الدفاعية، والتي تنشأ بدافع الخوف من خطر مشترك يهدد الدول المتحالفة، دفاعًا عن كيانها الإقليمي، وحماية لأمنها القومي.</li>
+<li><b>زيادة القوة:</b> حيث تسعى الدول إلى زيادة قوتها من خلال سياسة التحالف كبديل لسياسة التسلح المنفردة، والتي تستنزف موارد اقتصادية هائلة.</li>
+<li><b>تسوية النزاعات</b> بين الدول الأعضاء بالطرق السلمية.</li>
+<li><b>حماية المصالح المشتركة</b> وتنمية التعاون الاقتصادي والاجتماعي بين الدول الأعضاء.</li>
+</ul>
+</section>
+<section class="body-sec">
+<h2>٣. أمثلة للأحلاف العسكرية</h2>
+<p>هناك العديد من الأحلاف العسكرية في العالم، بعضها تم حله، وبعضها قائم حتى الآن يسهم في حل بعض النزاعات في بقاع مختلفة من العالم.</p>
+<div class="book-table-wrap"><table class="book-table">
+<tr><th>أحلاف تم حلها</th><th>أحلاف ما زالت قائمة</th></tr>
+<tr><td>حلف وارسو — الحلف المركزي — حلف جنوب شرق آسيا</td><td>حلف شمال الأطلسي (الناتو)</td></tr>
+</table></div>
+<p>ويتناول الكتاب بعض هذه الأحلاف كما يلي.</p>
+</section>
+<section class="body-sec">
+<h2>٤. حلف شمال الأطلسي (الناتو): نشأة الحلف</h2>
+<p>يعد حلف شمال الأطلسي (الناتو) من أهم الأحلاف العسكرية الموجودة على الساحة العالمية، والذي ما زال قائمًا حتى الآن.</p>
+<p>تبلورت فكرة إنشاء حلف عسكري يضم دول غرب أوروبا والولايات المتحدة الأمريكية، إثر قيام الاتحاد السوفيتي (السابق) بتشديد حصاره على برلين الغربية عام ١٩٤٨م، وقد أنشئ الحلف بموجب ميثاق تم توقيعه في واشنطن أبريل ١٩٤٩م، وقد اعتبرت بروكسل عاصمة بلجيكا مقرًا للحلف، وكان دور الحلف في فترة التأسيس تولى مهمة الدفاع عن أوروبا الغربية ضد الاتحاد السوفيتي، والدول المشكلة لحلف وارسو آنذاك في سياق الحرب الباردة.</p>
+<p>وكان عدد الدول الموقعة اثنتي عشرة دولة هي: الولايات المتحدة، وبريطانيا، والدنمارك، وفرنسا، وهولندا، وبلجيكا، ولكسمبورج، وأيسلندا، وإيطاليا، والنرويج، وكندا، والبرتغال. ثم انضمت إلى الحلف تركيا واليونان في عام ١٩٥٢م، وألمانيا الاتحادية (الغربية) في عام ١٩٥٥م.</p>
+<div class="note">معلومة إثرائية: بدأ التفكير في إنشاء حلف شمال الأطلسي إثر نشر كتاب بالولايات المتحدة الأمريكية وهو «الاتحاد في الحال» للكاتب «كارليس ستريت» عام ١٩٣٩م، والذي كان له أثر قوي في الرأي العام الأمريكي.</div>
+</section>
+<section class="body-sec">
+<h2>٥. توسّع الحلف بعد انهيار الاتحاد السوفيتي</h2>
+<p>ومع انهيار الاتحاد السوفيتي، وإلغاء الهيكل العسكري (حلف وارسو) عام ١٩٩١م، بدأ زعماء الحلف يعيدون النظر في استراتيجية الحلف ودوره المستقبلي، وذلك عن طريق:</p>
+<ul class="list">
+<li>السعي نحو توسيع الحلف شرقًا.</li>
+<li>ربط مستقبل الأمن الأوروبي بالدور الذي يقوم به الحلف في الأزمات الكبرى داخل أوروبا وعلى أطرافها.</li>
+<li>إيجاد دور له في الأزمات الأوروبية وفي الشرق الأوسط.</li>
+</ul>
+<p>وعلى أثر ذلك انضمت عدد من الدول المنفصلة عن حلف «وارسو» إلى حلف شمال الأطلسي، وبذلك بلغ أعضاؤه (٢٨) دولة بنهاية عام ٢٠١٥م.</p>
+</section>
+<section class="body-sec">
+<h2>٦. الأثر الدولي والإقليمي للحلف وجهوده في حفظ السلام</h2>
+<p><b>الأثر الدولي والإقليمي للحلف:</b></p>
+<ul class="list">
+<li>زيادة حدة الحرب الباردة بين المعسكرين الشرقي والغربي، إذ أنشأ الاتحاد السوفيتي حلف «وارسو» لمواجهة حلف شمال الأطلسي.</li>
+<li>انهماك الحلفين في سياسة سباق التسليح؛ مما أدى إلى إرهاق اقتصاد الولايات المتحدة والاتحاد السوفيتي بصفة خاصة.</li>
+<li>إضعاف هيئة الأمم المتحدة بسبب التنافس بين القوى الكبرى، مما أدى إلى عدم قدرة المنظمة الدولية على تحقيق الأمن والسلام الدوليين.</li>
+</ul>
+<p><b>أبرز مجهودات حلف شمال الأطلسي في حفظ السلام العالمي:</b></p>
+<div class="book-table-wrap"><table class="book-table">
+<tr><th>المجال</th><th>المجهود</th></tr>
+<tr><td>البوسنة والهرسك</td><td>التدخل في البوسنة والهرسك عام ١٩٩٥م ونشر قوات حفظ السلام فيها.</td></tr>
+<tr><td>مقدونيا</td><td>إرسال قوات الحلف إلى مقدونيا لمهمة حفظ السلام عام ٢٠٠١م.</td></tr>
+<tr><td>باكستان</td><td>تدخل قوات الحلف للتخفيف من آثار الزلزال الذي ضرب باكستان عام ٢٠٠٥م.</td></tr>
+<tr><td>الولايات المتحدة</td><td>إغاثة المتضررين من إعصار كاترينا الذي اجتاح الولايات المتحدة عام ٢٠٠٥م.</td></tr>
+</table></div>
+</section>
+<section class="body-sec">
+<h2>٧. حلف وارسو: نشأة الحلف</h2>
+<p>تأسس الحلف عام ١٩٥٥م لمواجهة تهديدات أعضاء حلف شمال الأطلسي (الناتو)، وكان من أبرز أسباب إنشائه انضمام ألمانيا الغربية لحلف شمال الأطلسي. وقد وقعت ألبانيا وبولندا وتشيكوسلوفاكيا والمجر وألمانيا الديمقراطية (الشرقية) ورومانيا وبلغاريا والاتحاد السوفيتي ميثاق حلف وارسو باسم (معاهدة الصداقة والتعاون والمساعدة المتبادلة) في مدينة وارسو عاصمة بولندا، وإليها نسب الاسم، ولم توقع الصين على المعاهدة، لكنها تعهدت بدعم الأعضاء في الحلف.</p>
+<p>وقد انسحبت ألبانيا من الحلف عام ١٩٦٨م، ردًا على اجتياح القوات السوفيتية لتشيكوسلوفاكيا لقمع الثورة الشعبية فيها. وقد نص ميثاق حلف وارسو على أن يكون مفتوحًا لانضمام الدول المحبة للسلام كافة، بغض النظر عن نظمها السياسية والاجتماعية، ويشترط إجماع الدول الأعضاء.</p>
+</section>
+<section class="body-sec">
+<h2>٨. انهيار حلف وارسو</h2>
+<p>شهد العالم منذ منتصف الثمانينيات من القرن العشرين عددًا من التحولات الكبرى على صعيد الاتحاد السوفيتي وأوروبا الشرقية، وقد أثرت هذه التحولات في العلاقات الدولية.</p>
+<p>كان انهيار حلف وارسو نتيجة تداعيات كثيرة، بدأت منذ عام ١٩٨٥م عندما تولى الرئيس السوفيتي السابق (جورباتشوف) السلطة في الاتحاد السوفيتي، وأعلن عن سياسته الجديدة والتي تمثلت في إعادة البناء الاقتصادي من خلال:</p>
+<ul class="list">
+<li>الشفافية والانفتاح السياسي.</li>
+<li>الاعتماد على القطاع الخاص.</li>
+<li>تشجيع المستثمرين الأجانب على الاستثمار داخل الاتحاد السوفيتي.</li>
+<li>الانفتاح الاقتصادي على الغرب.</li>
+</ul>
+<p>وقد فشلت سياسته في إيجاد نظام اقتصادي أكثر تطورًا، وبدأت النزعة الانفصالية تظهر بين الجمهوريات السوفيتية من ناحية، ودول حلف وارسو من ناحية أخرى.</p>
+<p>وكان عام ١٩٩٠م بداية تسارع التغيرات، إذ هُدم سور برلين، وأعلنت الوحدة الألمانية، وبدأت الجمهوريات السوفيتية بإعلان نفسها دولًا مستقلة، مستغلة الفوضى السياسية في الاتحاد السوفيتي، وهذا ما سهّل على دول حلف وارسو التخلخل من التزاماتها في الحلف، إلى أن أعلنت روسيا في عام ١٩٩١م حل الحلف رسميًا.</p>
+<div class="note">معلومة إثرائية: الاتحاد السوفيتي وحلف وارسو — تأسيس حلف وارسو عام ١٩٥٥م، وانسحاب ألبانيا منه عام ١٩٦٨م، ثم إعلان حل الحلف رسميًا عام ١٩٩١م.</div>
+</section>
+<section class="body-sec">
+<h2>أسئلة الكتاب</h2>
+<p>أسئلة الدرس الثاني من كتاب الأنشطة والتدريبات، مع الإجابات مستخرجة من نص الدرس في الكتاب.</p>
+<details class="qa"><summary>1. نشاط إثرائي (١): باستخدام أحد برامج الحاسب الآلي صمم شعارًا لأحد الأحلاف العسكرية، وانشره على صفحتك على الفيس بوك.</summary><div class="qa-a">نشاط تطبيقي حر. ويستند الشعار إلى مفهوم الحلف وأهدافه في الدرس: ردع الأعداء وحماية الأمن القومي والكيان الإقليمي للدول المتحالفة، وزيادة القوة كبديل لسياسة التسلح المنفردة، وتسوية النزاعات بالطرق السلمية، وحماية المصالح المشتركة وتنمية التعاون الاقتصادي والاجتماعي بين الأعضاء.</div></details>
+<details class="qa"><summary>2. نشاط إثرائي (٢): لو أرادت الدول العربية أن تكوّن حلفًا سياسيًا وعسكريًا، ما متطلبات هذا الحلف؟ وما أهدافه من وجهة نظرك؟</summary><div class="qa-a"><b>المتطلبات:</b> اتفاق رسمي مكتوب تتعهد به الدول بأن تتعاون في الاستخدام المشترك لقدراتها العسكرية، والتزامها باستخدام القوة أو التشاور بشأنها في ظروف معينة، مع اتفاق النظم السياسية بين الدول وتقارب المستوى العسكري والتكنولوجي، وإجماع الدول الأعضاء على القرارات. <b>الأهداف:</b> ردع الأعداء وحماية الأمن القومي والكيان الإقليمي، وزيادة القوة بدلًا من التسلح المنفرد، وتسوية النزاعات بين الأعضاء بالطرق السلمية، وحماية المصالح المشتركة وتنمية التعاون الاقتصادي والاجتماعي.</div></details>
+<details class="qa"><summary>3. ضع علامة (✓) أو (×) مع التصويب: أدى إضعاف حلف شمال الأطلنطي إلى إضعاف هيئة الأمم المتحدة.</summary><div class="qa-a">(×) غير صحيحة، والتصحيح: التنافس بين القوى الكبرى وانهماك الحلفين (الأطلسي ووارسو) في سياسة سباق التسليح أدى إلى إضعاف هيئة الأمم المتحدة، وليس إضعاف حلف شمال الأطلسي هو سبب إضعافها.</div></details>
+<details class="qa"><summary>4. سياسة الرئيس جورباتشوف نجحت في إيجاد نظام أكثر تطورًا.</summary><div class="qa-a">(×) غير صحيحة، والتصحيح: فشلت سياسة جورباتشوف في إيجاد نظام اقتصادي أكثر تطورًا، وبدأت النزعة الانفصالية تظهر بين الجمهوريات السوفيتية ودول حلف وارسو.</div></details>
+<details class="qa"><summary>5. لحلف شمال الأطلسي عدة مجهودات في حفظ السلام العالمي.</summary><div class="qa-a">(✓) صحيحة، ومنها: التدخل في البوسنة والهرسك عام ١٩٩٥م ونشر قوات حفظ السلام فيها، وإرسال قوات الحلف إلى مقدونيا لمهمة حفظ السلام عام ٢٠٠١م، والتدخل للتخفيف من آثار الزلزال الذي ضرب باكستان عام ٢٠٠٥م، وإغاثة المتضررين من إعصار كاترينا في الولايات المتحدة عام ٢٠٠٥م.</div></details>
+<details class="qa"><summary>6. بم تفسر: لجأت كثير من دول العالم لتكوين أحلاف عسكرية؟</summary><div class="qa-a">لردع الأعداء بدافع الخوف من خطر مشترك يهدد الدول المتحالفة، دفاعًا عن كيانها الإقليمي وحماية لأمنها القومي؛ ولزيادة قوتها من خلال سياسة التحالف كبديل لسياسة التسلح المنفردة التي تستنزف موارد اقتصادية هائلة؛ ولتسوية النزاعات بين الدول الأعضاء بالطرق السلمية، وحماية المصالح المشتركة وتنمية التعاون الاقتصادي والاجتماعي بينها.</div></details>
+<details class="qa"><summary>7. بم تفسر: نشأة حلف شمال الأطلسي (الناتو)؟</summary><div class="qa-a">إثر قيام الاتحاد السوفيتي (السابق) بتشديد حصاره على برلين الغربية عام ١٩٤٨م، تبلورت فكرة إنشاء حلف عسكري يضم دول غرب أوروبا والولايات المتحدة الأمريكية، وقد أنشئ الحلف بموجب ميثاق تم توقيعه في واشنطن أبريل ١٩٤٩م، وكان مقره بروكسل، وتولى في فترة التأسيس مهمة الدفاع عن أوروبا الغربية ضد الاتحاد السوفيتي والدول المشكلة لحلف وارسو آنذاك في سياق الحرب الباردة.</div></details>
+<details class="qa"><summary>8. بم تفسر: نشأة حلف وارسو في مايو ١٩٥٥م؟</summary><div class="qa-a">تأسس لمواجهة تهديدات أعضاء حلف شمال الأطلسي (الناتو)، وكان من أبرز أسباب إنشائه انضمام ألمانيا الغربية لحلف شمال الأطلسي عام ١٩٥٥م.</div></details>
+<details class="qa"><summary>9. دل جغرافيًا على صحة هذه العبارة: لحلف الناتو أثر دولي وإقليمي.</summary><div class="qa-a">الدليل ما يذكره الكتاب من آثار: زيادة حدة الحرب الباردة بين المعسكرين الشرقي والغربي، إذ أنشأ الاتحاد السوفيتي حلف «وارسو» لمواجهة حلف شمال الأطلسي؛ وانهماك الحلفين في سياسة سباق التسليح مما أدى إلى إرهاق اقتصاد الولايات المتحدة والاتحاد السوفيتي بصفة خاصة؛ وإضعاف هيئة الأمم المتحدة بسبب التنافس بين القوى الكبرى وعدم قدرتها على تحقيق الأمن والسلام الدوليين.</div></details>
+<details class="qa"><summary>10. دل جغرافيًا على صحة هذه العبارة: كان لجورباتشوف سياسة جديدة عندما تولى السلطة في الاتحاد السوفيتي.</summary><div class="qa-a">الدليل أن سياسته الجديدة تمثلت في إعادة البناء الاقتصادي من خلال: الشفافية والانفتاح السياسي، والاعتماد على القطاع الخاص، وتشجيع المستثمرين الأجانب على الاستثمار داخل الاتحاد السوفيتي، والانفتاح الاقتصادي على الغرب.</div></details>
+<details class="qa"><summary>11. ما النتائج التي ترتبت على انهيار الاتحاد السوفيتي؟</summary><div class="qa-a">إلغاء الهيكل العسكري (حلف وارسو) عام ١٩٩١م، وبدأ زعماء حلف شمال الأطلسي يعيدون النظر في استراتيجية الحلف ودوره المستقبلي بالسعي لتوسيع الحلف شرقًا وربط مستقبل الأمن الأوروبي بدوره في الأزمات الكبرى داخل أوروبا وعلى أطرافها وإيجاد دور له في الأزمات الأوروبية وفي الشرق الأوسط، وعلى أثر ذلك انضمت دول منفصلة عن حلف وارسو إلى حلف شمال الأطلسي حتى بلغ أعضاؤه ٢٨ دولة بنهاية عام ٢٠١٥م.</div></details>
+<details class="qa"><summary>12. ما النتائج التي ترتبت على انهماك الولايات المتحدة والاتحاد السوفيتي (سابقًا) في سياسة سباق التسليح؟</summary><div class="qa-a">إرهاق اقتصاد الولايات المتحدة والاتحاد السوفيتي بصفة خاصة، وإضعاف هيئة الأمم المتحدة بسبب التنافس بين القوى الكبرى، مما أدى إلى عدم قدرة المنظمة الدولية على تحقيق الأمن والسلام الدوليين.</div></details>
+<details class="qa"><summary>13. ما النتائج التي ترتبت على السياسة التي اتبعها الرئيس جورباتشوف في الاتحاد السوفيتي؟</summary><div class="qa-a">فشلت سياسته في إيجاد نظام اقتصادي أكثر تطورًا، وبدأت النزعة الانفصالية تظهر بين الجمهوريات السوفيتية من ناحية ودول حلف وارسو من ناحية أخرى، وكان عام ١٩٩٠م بداية تسارع التغيرات إذ هُدم سور برلين وأعلنت الوحدة الألمانية وأعلنت الجمهوريات السوفيتية نفسها دولًا مستقلة، وهذا سهّل على دول حلف وارسو التخلخل من التزاماتها إلى أن أعلنت روسيا عام ١٩٩١م حل الحلف رسميًا.</div></details>
+<details class="qa"><summary>14. (تدريبات عامة على الوحدة الثالثة) دل جغرافيًا: تغيرت استراتيجية حلف الناتو بعد انهيار حلف وارسو.</summary><div class="qa-a">الدليل أن الحلف بعد إلغاء الهيكل العسكري لحلف وارسو عام ١٩٩١م أعاد النظر في استراتيجيته ودوره المستقبلي عن طريق السعي نحو توسيع الحلف شرقًا، وربط مستقبل الأمن الأوروبي بدوره في الأزمات الكبرى داخل أوروبا وعلى أطرافها، وإيجاد دور له في الأزمات الأوروبية وفي الشرق الأوسط؛ فانضمت إليه دول منفصلة عن حلف وارسو وبلغ أعضاؤه ٢٨ دولة بنهاية عام ٢٠١٥م.</div></details>
+</section>
+<div class="src"><b>المصدر:</b> الجغرافيا السياسية — الصف الثالث الثانوي، كتاب الطالب، الفصل الدراسي الأول، وزارة التربية والتعليم والتعليم الفني، ٢٠٢٦/٢٠٢٧م.
+<span>الموضوع في الكتاب: الوحدة الثالثة — التكتلات الاقتصادية والأحلاف العسكرية، الدرس الثاني: الأحلاف العسكرية، من ص ٩٧ إلى ص ١٠٢. والأسئلة من كتاب الأنشطة والتدريبات المرفق بالكتاب، من ص ٢٧ إلى ص ٢٨.</span></div>
+<div class="lesson-nav">
+<a href="geography.html">→ قسم الجغرافيا</a>
+<a href="geography-l11.html">← الدرس السابق: التكتلات الاقتصادية</a>
+<a href="geography-l13.html">الدرس التالي: ماهية العلاقات الدولية ←</a>
+</div>
+</section>
+</main>
+<footer>مادة الجغرافيا — الصف الثالث الثانوي</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>
