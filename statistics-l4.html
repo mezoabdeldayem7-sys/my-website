@@ -175,6 +175,8 @@ body.light-mode .ayah-inline{color:#8a6807}
 @media(max-width:600px){.shapes{grid-template-columns:1fr}}
 .tbl td.h{background:rgba(231,189,69,.12);color:var(--gold);font-weight:700;white-space:nowrap}
 .tbl td.n{text-align:center}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+.tblwrap .tbl{margin:0}
 </style>
 </head>
 <body>
@@ -259,10 +261,10 @@ body.light-mode .ayah-inline{color:#8a6807}
 <h2>٧. مثال (٣) محلول: الربط بالصناعة</h2>
 
 <p>في أحد المصانع كان الجدول التكراري الآتي يمثل عدد ساعات العمل في أسبوع لعدد ٥٠ عاملًا. والمطلوب إيجاد الرباعيات الثلاثة.</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">عدد ساعات العمل</td><td class="n">٢٢−</td><td class="n">٢٧−</td><td class="n">٣٢−</td><td class="n">٣٧−</td><td class="n">٤٢−</td><td class="n">٤٧−</td></tr>
 <tr><td class="h">عدد العمال (التكرار)</td><td class="n">٩</td><td class="n">٣</td><td class="n">١٠</td><td class="n">٨</td><td class="n">١٢</td><td class="n">٨</td></tr>
-</table>
+</table></div>
 <p>ونكوّن الجدول التكراري المتجمع الصاعد: أقل من ٢٢ ← صفر، أقل من ٢٧ ← ٩، أقل من ٣٢ ← ١٢، أقل من ٣٧ ← ٢٢، أقل من ٤٢ ← ٣٠، أقل من ٤٧ ← ٤٢، أقل من ٥٢ ← ٥٠.</p>
 <p><b>(١) تعيين الربيع الأول ر١:</b> رتبة ر١ = ٥٠ ÷ ٤ = ١٢٫٥، وهي تقع في الفئة (٣٢−٣٧) لأن تكرارها المتجمع ٢٢، إذن بداية الفترة ٣٢، وطولها ٥، والتكرار المناظر ١٠، والتكرار المتجمع السابق ١٢:</p>
 <div class="fx">ر١ = ٣٢ + [(١٢٫٥ − ١٢) ÷ ١٠] × ٥ = ٣٢ + ٠٫٢٥ = <b>٣٢٫٢٥</b></div>
@@ -276,10 +278,10 @@ body.light-mode .ayah-inline{color:#8a6807}
 <h2>٨. مثال (٤) محلول: التعيين بيانيًّا</h2>
 
 <p>إذا كان التوزيع التكراري لدرجات الحرارة خلال ٦٠ يومًا في فصل الربيع كما في الجدول الآتي، فأوجد الرباعيات بيانيًّا.</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">درجة الحرارة</td><td class="n">١٦−</td><td class="n">١٨−</td><td class="n">٢٠−</td><td class="n">٢٢−</td><td class="n">٢٤−</td><td class="n">٢٦−</td><td class="n">٢٨−</td></tr>
 <tr><td class="h">عدد الأيام</td><td class="n">٤</td><td class="n">٧</td><td class="n">١٠</td><td class="n">١٨</td><td class="n">٩</td><td class="n">٧</td><td class="n">٥</td></tr>
-</table>
+</table></div>
 <p><b>الحل:</b> ن = ٦٠، إذن رتبة ر١ = ٦٠ ÷ ٤ = ١٥، ورتبة ر٢ = ٦٠ ÷ ٢ = ٣٠، ورتبة ر٣ = ٣ × ٦٠ ÷ ٤ = ٤٥. ونرسم المنحنى التكراري المتجمع الصاعد (أقل من ١٦ ← صفر، أقل من ١٨ ← ٤، أقل من ٢٠ ← ١١، أقل من ٢٢ ← ٢١، أقل من ٢٤ ← ٣٩، أقل من ٢٦ ← ٤٨، أقل من ٢٨ ← ٥٥، أقل من ٣٠ ← ٦٠). ومن الرسم نجد أن:</p>
 <div class="fx">ر١ ≈ ٢٠٫٨ &nbsp;،&nbsp; ر٢ ≈ ٢٣ &nbsp;،&nbsp; ر٣ ≈ ٢٥٫٣</div>
 <p class="small">ويمكن التحقق جبريًّا: ر١ = ٢٠ + [(١٥ − ١١) ÷ ١٠] × ٢ = ٢٠٫٨، ور٢ = ٢٢ + [(٣٠ − ٢١) ÷ ١٨] × ٢ = ٢٣، ور٣ = ٢٤ + [(٤٥ − ٣٩) ÷ ٩] × ٢ ≈ ٢٥٫٣٣، وهي القيم نفسها التي حصلنا عليها من الرسم.</p>
