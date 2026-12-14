@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>نصف المدى الربيعي — الإحصاء</title>
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+.ayah{display:block;margin:16px 0;padding:14px 16px 12px;border:1px solid var(--border);border-inline-start:4px solid var(--gold);background:rgba(231,189,69,.06);border-radius:14px;font-size:19px;line-height:2.3;color:var(--text);word-break:break-word;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+.ayah .ref{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.ayah-inline{color:var(--gold-2);font-weight:700;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.05em}
+body.light-mode .ayah{background:rgba(166,124,13,.07)}
+body.light-mode .ayah-inline{color:#8a6807}
+.src{margin:30px 0 6px;padding:14px 16px;border:1px dashed var(--border);border-radius:14px;background:var(--surface);font-size:13px;color:var(--muted);line-height:1.95}
+.src b{color:var(--gold)}
+.src span{display:block;margin-top:4px}
+.book-table-wrap{overflow-x:auto}
+@media(max-width:520px){.ayah{font-size:17px;padding:12px 13px;line-height:2.2}.src{font-size:12px}}
+.chapter-card.soon{opacity:.55;border-style:dashed}
+.chapter-card.soon .chapter-link{border-style:dashed}
+
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid rgba(231,189,69,.28);padding:10px 12px;text-align:right;vertical-align:top;line-height:1.6}
+.tbl th{background:rgba(231,189,69,.12);color:#e7bd45;font-weight:700}
+.list{margin:10px 0;padding-inline-start:22px}
+.list li{margin:6px 0}
+.note{background:rgba(231,189,69,.08);border-inline-start:3px solid #e7bd45;padding:10px 14px;border-radius:8px;margin:12px 0}
+
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid rgba(231,189,69,.28);padding:10px 12px;text-align:right;vertical-align:top;line-height:1.6}
+.tbl th{background:rgba(231,189,69,.12);color:#e7bd45;font-weight:700}
+.list{margin:10px 0;padding-inline-start:22px}
+.list li{margin:6px 0}
+.note{background:rgba(231,189,69,.08);border-inline-start:3px solid #e7bd45;padding:10px 14px;border-radius:8px;margin:12px 0}
+
+.fx{background:rgba(231,189,69,.07);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;text-align:center;font-size:17px;line-height:2.1;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 6px;font-size:15px}
+.frac .n{border-bottom:1.5px solid currentColor;padding:0 8px 2px}
+.frac .d{padding:2px 8px 0}
+.small{font-size:14.5px;color:var(--muted)}
+.shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.shapes figure{margin:0;border:1px solid var(--border);border-radius:12px;padding:8px;background:var(--surface);text-align:center}
+.shapes figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.shapes svg{width:100%;height:auto;display:block}
+@media(max-width:600px){.shapes{grid-template-columns:1fr}}
+.tbl td.h{background:rgba(231,189,69,.12);color:var(--gold);font-weight:700;white-space:nowrap}
+.tbl td.n{text-align:center}
+
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid rgba(231,189,69,.28);padding:10px 12px;text-align:right;vertical-align:top;line-height:1.6}
+.tbl th{background:rgba(231,189,69,.12);color:#e7bd45;font-weight:700}
+.list{margin:10px 0;padding-inline-start:22px}
+.list li{margin:6px 0}
+.note{background:rgba(231,189,69,.08);border-inline-start:3px solid #e7bd45;padding:10px 14px;border-radius:8px;margin:12px 0}
+
+.fx{background:rgba(231,189,69,.07);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;text-align:center;font-size:17px;line-height:2.1;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 6px;font-size:15px}
+.frac .n{border-bottom:1.5px solid currentColor;padding:0 8px 2px}
+.frac .d{padding:2px 8px 0}
+.small{font-size:14.5px;color:var(--muted)}
+.shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.shapes figure{margin:0;border:1px solid var(--border);border-radius:12px;padding:8px;background:var(--surface);text-align:center}
+.shapes figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.shapes svg{width:100%;height:auto;display:block}
+@media(max-width:600px){.shapes{grid-template-columns:1fr}}
+.tbl td.h{background:rgba(231,189,69,.12);color:var(--gold);font-weight:700;white-space:nowrap}
+.tbl td.n{text-align:center}
+
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid rgba(231,189,69,.28);padding:10px 12px;text-align:right;vertical-align:top;line-height:1.6}
+.tbl th{background:rgba(231,189,69,.12);color:#e7bd45;font-weight:700}
+.list{margin:10px 0;padding-inline-start:22px}
+.list li{margin:6px 0}
+.note{background:rgba(231,189,69,.08);border-inline-start:3px solid #e7bd45;padding:10px 14px;border-radius:8px;margin:12px 0}
+
+.fx{background:rgba(231,189,69,.07);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;text-align:center;font-size:17px;line-height:2.1;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 6px;font-size:15px}
+.frac .n{border-bottom:1.5px solid currentColor;padding:0 8px 2px}
+.frac .d{padding:2px 8px 0}
+.small{font-size:14.5px;color:var(--muted)}
+.shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.shapes figure{margin:0;border:1px solid var(--border);border-radius:12px;padding:8px;background:var(--surface);text-align:center}
+.shapes figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.shapes svg{width:100%;height:auto;display:block}
+@media(max-width:600px){.shapes{grid-template-columns:1fr}}
+.tbl td.h{background:rgba(231,189,69,.12);color:var(--gold);font-weight:700;white-space:nowrap}
+.tbl td.n{text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">📊</span> الإحصاء</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero">
+<a class="back-link" href="statistics.html">→ رجوع لقسم الإحصاء</a>
+<span class="eyebrow">📊 الإحصاء · الوحدة الثانية: مقاييس متقدمة في الإحصاء</span>
+<h1>نصف المدى الربيعي <span>Quartile Deviation</span></h1>
+<p class="meta-line">الدرس ٥ من ١٥ · الصف الثالث الثانوي · الوحدة الثانية: مقاييس متقدمة في الإحصاء</p>
+</section>
+<section class="section lesson-ar">
+<p class="intro">نصف المدى الربيعي مقياس تشتت يعتمد على ٥٠٪ من البيانات فقط، فلا يتأثر بالقيم المتطرفة. هذا الدرس يشرح تعريفه ومميزاته وعيوبه، وحسابه من الجداول التكرارية ومن بيانات الساق والأوراق، مع أمثلة محلولة وتمارين الكتاب كاملة.</p>
+<section class="body-sec">
+<h2>١. فكر وناقش</h2>
+
+<p>حصل ٧ مجموعات على الدرجات الآتية في أحد الاختبارات، والدرجة العظمى للاختبار ٥٠ درجة: ٣٧، ٢٣، ٤٥، ٣٠، ٣٨، ٤٨، ٤١.</p>
+<p>المطلوب: ما المدى؟ وما الرباعيات الثلاثة؟ وما التمثيل الصندوقي للبيانات؟ ثم ماذا يمثل طول الصندوق؟ وكم يحتوي من البيانات الأصلية؟</p>
+<p><b>الإجابة:</b> نرتب الدرجات: ٢٣، ٣٠، ٣٧، ٣٨، ٤١، ٤٥، ٤٨. المدى = ٤٨ − ٢٣ = <b>٢٥</b> درجة. و ن = ٧ و ن + ١ = ٨ يقبل القسمة على ٤، إذن ر١ = ٣٠ (ترتيب ٢)، والوسيط = ٣٨ (ترتيب ٤)، ور٣ = ٤٥ (ترتيب ٦). وطول الصندوق = ٤٥ − ٣٠ = <b>١٥</b>، وهو يمثل ٥٠٪ من البيانات الأصلية، أي أن نصف البيانات يقع بين الربيع الأدنى والربيع الأعلى.</p>
+
+</section>
+<section class="body-sec">
+<h2>٢. تعريف نصف المدى الربيعي</h2>
+
+<p>نصف المدى الربيعي = (الربيع الأعلى − الربيع الأدنى) ÷ ٢</p>
+<div class="fx">نصف المدى الربيعي = (ر٣ − ر١) ÷ ٢</div>
+<p>حيث ر٣ الربيع الأعلى، ور١ الربيع الأدنى. وسمي نصف المدى الربيعي بهذا الاسم لأنه يساوي نصف المسافة بين الربيع الأعلى والربيع الأدنى.</p>
+<p>ويُستخدم نصف المدى الربيعي لأن الصندوق في التمثيل الصندوقي لا يحتوي على القيم المتطرفة، فهو يعتمد على ٥٠٪ من القيم فقط، أي أنه لا يتأثر بالقيم الشاذة كما يتأثر المدى.</p>
+
+</section>
+<section class="body-sec">
+<h2>٣. مميزاته وعيوبه</h2>
+
+<p><b>مميزاته:</b></p>
+<ol class="list">
+<li>يُفضل استخدامه كمقياس للتشتت في حالة وجود قيم متطرفة، لأنه لا يعتمد على كل القيم.</li>
+<li>بسيط وسهل في الحساب.</li>
+</ol>
+<p><b>عيوبه:</b> لا يأخذ كل القيم في الاعتبار.</p>
+<div class="note"><b>تذكر:</b> من مقاييس التشتت التي سبق دراستها: (١) المدى. (٢) الانحراف المعياري. (٣) التباين.</div>
+<p class="small">الأدوات المستخدمة: برنامج Excel لحساب الرباعيات ونصف المدى الربيعي من الجداول التكرارية.</p>
+
+</section>
+<section class="body-sec">
+<h2>٤. مثال (١) محلول: الربط بالزراعة</h2>
+
+<p>يوضح الجدول التكراري الآتي المساحة المزروعة بالذرة (بالهكتار) في ٦٠ مزرعة. أوجد نصف المدى الربيعي.</p>
+<table class="tbl">
+<tr><td class="h">المساحة</td><td class="n">١٥−</td><td class="n">٢٠−</td><td class="n">٢٥−</td><td class="n">٣٠−</td><td class="n">٣٥−</td><td class="n">٤٠−٤٥</td></tr>
+<tr><td class="h">عدد المزارع</td><td class="n">٣</td><td class="n">٩</td><td class="n">١٥</td><td class="n">١٨</td><td class="n">١٢</td><td class="n">٣</td></tr>
+</table>
+<p><b>الحل:</b> نكوّن الجدول التكراري المتجمع الصاعد: أقل من ١٥ ← صفر، أقل من ٢٠ ← ٣، أقل من ٢٥ ← ١٢، أقل من ٣٠ ← ٢٧، أقل من ٣٥ ← ٤٥، أقل من ٤٠ ← ٥٧، أقل من ٤٥ ← ٦٠.</p>
+<p><b>الربيع الأول ر١:</b> رتبته = ٦٠ ÷ ٤ = ١٥، وتقع في الفئة (٢٥−٣٠) لأن تكرارها المتجمع ٢٧، وبداية الفترة ٢٥، وطولها ٥، والتكرار المناظر ١٥، والتكرار السابق ١٢:</p>
+<div class="fx">ر١ = ٢٥ + [(١٥ − ١٢) ÷ ١٥] × ٥ = ٢٥ + ١ = <b>٢٦</b></div>
+<p><b>الربيع الثالث ر٣:</b> رتبته = ٣ × ٦٠ ÷ ٤ = ٤٥، وتقع في الفئة (٣٠−٣٥):</p>
+<div class="fx">ر٣ = ٣٠ + [(٤٥ − ٢٧) ÷ ١٨] × ٥ = ٣٠ + ٥ = <b>٣٥</b></div>
+<div class="fx">نصف المدى الربيعي = (٣٥ − ٢٦) ÷ ٢ = <b>٤٫٥</b> هكتار</div>
+<p class="small">الهكتار = ١٠٠٠٠ متر مربع، إذن نصف المدى الربيعي = ٤٫٥ × ١٠٠٠٠ = <b>٤٥ ألف متر مربع</b>.</p>
+
+</section>
+<section class="body-sec">
+<h2>٥. حاول أن تحل (١)</h2>
+
+<p>أعمار ٢٠ معلمًا في إحدى المدارس موضحة في الجدول التكراري الآتي. أوجد نصف المدى الربيعي.</p>
+<table class="tbl">
+<tr><td class="h">العمر</td><td class="n">٣٣−</td><td class="n">٣٨−</td><td class="n">٤٣−</td><td class="n">٤٨−</td><td class="n">٥٣−</td></tr>
+<tr><td class="h">عدد المعلمين</td><td class="n">٣</td><td class="n">٧</td><td class="n">٤</td><td class="n">٢</td><td class="n">٤</td></tr>
+</table>
+<p><b>الحل:</b> التكرار المتجمع الصاعد: أقل من ٣٣ ← صفر، أقل من ٣٨ ← ٣، أقل من ٤٣ ← ١٠، أقل من ٤٨ ← ١٤، أقل من ٥٣ ← ١٦، أقل من ٥٨ ← ٢٠.</p>
+<div class="fx">رتبة ر١ = ٢٠ ÷ ٤ = ٥ ← ر١ = ٣٨ + [(٥ − ٣) ÷ ٧] × ٥ ≈ <b>٣٩٫٤٣</b></div>
+<div class="fx">رتبة ر٣ = ٣ × ٢٠ ÷ ٤ = ١٥ ← ر٣ = ٤٨ + [(١٥ − ١٤) ÷ ٢] × ٥ = <b>٥٠٫٥</b></div>
+<div class="fx">نصف المدى الربيعي = (٥٠٫٥ − ٣٩٫٤٣) ÷ ٢ ≈ <b>٥٫٥٤</b></div>
+
+</section>
+<section class="body-sec">
+<h2>٦. مثال (٢) محلول: بيانات الساق والأوراق</h2>
+
+<p>تبين البيانات الآتية درجات مجموعة من التلاميذ في أحد الاختبارات (الساق ٥: ٦ ٩، الساق ٦: ٤ ٥ ٩، الساق ٧: ٠ ١ ٣ ٦ ٧ ٨، الساق ٨: ٠ ٢ ٢ ٥). أوجد نصف المدى الربيعي لهذه الدرجات.</p>
+<p><b>الحل:</b> ن = ١٥ (حيث ن تمثل عدد البيانات)، والبيانات مرتبة تصاعديًّا: ٥٦، ٥٩، ٦٤، ٦٥، ٦٩، ٧٠، ٧١، ٧٣، ٧٦، ٧٧، ٧٨، ٨٠، ٨٢، ٨٢، ٨٥.</p>
+<div class="fx">رتبة الربيع الأول = (ن + ١) ÷ ٤ = ١٦ ÷ ٤ = ٤ ← ر١ = <b>٦٥</b></div>
+<div class="fx">رتبة الربيع الثالث = ٣(ن + ١) ÷ ٤ = ٤٨ ÷ ٤ = ١٢ ← ر٣ = <b>٨٠</b></div>
+<div class="fx">نصف المدى الربيعي = (ر٣ − ر١) ÷ ٢ = (٨٠ − ٦٥) ÷ ٢ = <b>٧٫٥</b></div>
+
+</section>
+<section class="body-sec">
+<h2>٧. حاول أن تحل (٢)</h2>
+
+<p>فيما يلي كمية الإنتاج اليومي من الألبان باللتر لعينة من الأبقار اختيرت من مزرعة: ٣٠، ٢٧، ١٨، ٢٠، ٢٩، ٣٤، ٢٥، ٣٢، ٢٩، ٢١، ٢٨، ٣٥، ١٩. مثّل البيانات بطريقة الساق والأوراق واحسب نصف المدى الربيعي.</p>
+<p><b>الحل:</b> نرتب البيانات: ١٨، ١٩، ٢٠، ٢١، ٢٥، ٢٧، ٢٨، ٢٩، ٢٩، ٣٠، ٣٢، ٣٤، ٣٥ (ن = ١٣). والتمثيل بالساق والأوراق:</p>
+<table class="tbl">
+<tr><td class="h">الساق</td><td class="n">الأوراق</td></tr>
+<tr><td class="n">١</td><td class="n">٨ ٩</td></tr>
+<tr><td class="n">٢</td><td class="n">٠ ١ ٥ ٧ ٨ ٩ ٩</td></tr>
+<tr><td class="n">٣</td><td class="n">٠ ٢ ٤ ٥</td></tr>
+</table>
+<p class="small">المفتاح: ٢|٨ = ٢٨.</p>
+<p>و ن + ١ = ١٤ لا يقبل القسمة على ٤، فنستخدم قانون التعيين:</p>
+<div class="fx">ترتيب ر١ = ١٤ ÷ ٤ = ٣٫٥ ← ر١ = ٢٠ + (٢١ − ٢٠) × ٠٫٥ = <b>٢٠٫٥</b></div>
+<div class="fx">ترتيب ر٣ = ٣ × ١٤ ÷ ٤ = ١٠٫٥ ← ر٣ = ٣٠ + (٣٢ − ٣٠) × ٠٫٥ = <b>٣١</b></div>
+<div class="fx">نصف المدى الربيعي = (٣١ − ٢٠٫٥) ÷ ٢ = <b>٥٫٢٥</b></div>
+
+</section>
+<section class="body-sec">
+<h2>أسئلة الكتاب</h2>
+<details class="qa"><summary>1. أوجد المدى ونصف المدى الربيعي للبيانات الآتية:<br>أ) ٤٦، ٥٢، ٥٦، ٦١، ٦٠، ٦٢، ٤٣، ٥٥، ٥٤، ٥١.<br>ب) ٣، ٤، ٥، ٩، ١٠، ٥، ٤، ٨، ١، ٠، ٢، ١، ٦، ٤، ٢.</summary><div class="qa-a"><b>أ)</b> بعد الترتيب: ٤٣، ٤٦، ٥١، ٥٢، ٥٤، ٥٥، ٥٦، ٦٠، ٦١، ٦٢ (ن = ١٠، ن + ١ = ١١):<br>المدى = ٦٢ − ٤٣ = <b>١٩</b><br>ترتيب ر١ = ٢٫٧٥ ← ر١ = ٤٦ + (٥١ − ٤٦) × ٠٫٧٥ = <b>٤٩٫٧٥</b><br>ترتيب ر٣ = ٨٫٢٥ ← ر٣ = ٦٠ + (٦١ − ٦٠) × ٠٫٢٥ = <b>٦٠٫٢٥</b><br>نصف المدى الربيعي = (٦٠٫٢٥ − ٤٩٫٧٥) ÷ ٢ = <b>٥٫٢٥</b><br><b>ب)</b> بعد الترتيب: ٠، ١، ١، ٢، ٢، ٣، ٤، ٤، ٤، ٥، ٥، ٦، ٨، ٩، ١٠ (ن = ١٥، ن + ١ = ١٦):<br>المدى = ١٠ − ٠ = <b>١٠</b><br>ر١ = ٢ (ترتيب ٤)، ر٣ = ٦ (ترتيب ١٢)<br>نصف المدى الربيعي = (٦ − ٢) ÷ ٢ = <b>٢</b></div></details>
+<details class="qa"><summary>2. الربط بالطول: الجدول التكراري الآتي يوضح أطوال ٢٤٠ طالبة بإحدى الجامعات. أوجد نصف المدى الربيعي مع تمثيل البيانات بطريقة الصندوق.</summary><div class="qa-a">التكرار المتجمع الصاعد: أقل من ١٤٠ ← صفر، ١٤٥ ← ٣، ١٥٠ ← ١٣، ١٥٥ ← ٣٤، ١٦٠ ← ٨٨، ١٦٥ ← ١٦٠، ١٧٠ ← ٢٠٨، ١٧٥ ← ٢٣٣، ١٨٠ ← ٢٣٨، ١٨٥ ← ٢٤٠.<br>رتب ر١ = ٦٠، ور٢ = ١٢٠، ور٣ = ١٨٠:<br>ر١ = ١٥٥ + [(٦٠ − ٣٤) ÷ ٥٤] × ٥ ≈ <b>١٥٧٫٤١</b><br>ر٢ (الوسيط) = ١٦٠ + [(١٢٠ − ٨٨) ÷ ٧٢] × ٥ ≈ <b>١٦٢٫٢٢</b><br>ر٣ = ١٦٥ + [(١٨٠ − ١٦٠) ÷ ٤٨] × ٥ ≈ <b>١٦٧٫٠٨</b><br>نصف المدى الربيعي = (١٦٧٫٠٨ − ١٥٧٫٤١) ÷ ٢ ≈ <b>٤٫٨٤</b> سنتيمتر<br>والتمثيل الصندوقي: أقل قيمة ١٤٠، الربيع الأدنى ١٥٧٫٤١، الوسيط ١٦٢٫٢٢، الربيع الأعلى ١٦٧٫٠٨، أكبر قيمة ١٨٥.</div></details>
+<details class="qa"><summary>3. الربط بالصحة: الجدول التكراري الآتي يوضح أوزان عدد من المواليد خلال ١٤ يومًا في إحدى المستشفيات (أوزان المولود بالكيلوجرام: ٢−(٣)، ٢٫٥−(٧)، ٣−(١٠)، ٣٫٥−(٨)، ٤−(٤)، ٤٫٥−(٢)، المجموع ٣٤). أوجد الانحراف الربيعي (نصف المدى الربيعي).</summary><div class="qa-a">التكرار المتجمع الصاعد: ٣، ١٠، ٢٠، ٢٨، ٣٢، ٣٤، ورتب ر١ = ٨٫٥، ور٣ = ٢٥٫٥:<br>ر١ = ٢٫٥ + [(٨٫٥ − ٣) ÷ ٧] × ٠٫٥ ≈ <b>٢٫٨٩</b> كجم<br>ر٣ = ٣٫٥ + [(٢٥٫٥ − ٢٠) ÷ ٨] × ٠٫٥ ≈ <b>٣٫٨٤</b> كجم<br>الانحراف الربيعي = (٣٫٨٤ − ٢٫٨٩) ÷ ٢ ≈ <b>٠٫٤٨</b> كجم</div></details>
+<details class="qa"><summary>4. كانت البيانات الآتية تمثل درجات ١٤ طالبًا في اختبارين خلال شهرين متتاليين:<br>الاختبار الأول: ١٧، ١٨، ٥، ٤، ١١، ١٤، ١٨، ١٨، ٦، ١٥، ١٤، ١٥، ١١، ١٠.<br>الاختبار الثاني: ٥، ٤، ٨، ١٠، ٨، ١٨، ١٨، ١٣، ١٣، ١٢، ١٢، ٨، ١٧، ١٦.<br>أ) احسب الرباعيات للاختبارين وكذلك نصف المدى الربيعي. ب) قارن بين درجات الطلاب في الاختبارين مستخدمًا الوسيط ونصف المدى الربيعي، وحدد أي الاختبارين كان أداء الطلاب فيه أفضل ولماذا.</summary><div class="qa-a"><b>أ) الاختبار الأول</b> بعد الترتيب: ٤، ٥، ٦، ١٠، ١١، ١١، ١٤، ١٤، ١٥، ١٥، ١٧، ١٨، ١٨، ١٨ (ن = ١٤، ن + ١ = ١٥):<br>ترتيب ر١ = ٣٫٧٥ ← ر١ = ٦ + (١٠ − ٦) × ٠٫٧٥ = <b>٩</b><br>ترتيب ر٢ = ٧٫٥ ← الوسيط = (١٤ + ١٤) ÷ ٢ = <b>١٤</b><br>ترتيب ر٣ = ١١٫٢٥ ← ر٣ = ١٧ + (١٨ − ١٧) × ٠٫٢٥ = <b>١٧٫٢٥</b><br>نصف المدى الربيعي = (١٧٫٢٥ − ٩) ÷ ٢ = <b>٤٫١٢٥</b><br><b>الاختبار الثاني</b> بعد الترتيب: ٤، ٥، ٨، ٨، ٨، ١٠، ١٢، ١٢، ١٣، ١٣، ١٦، ١٧، ١٨، ١٨:<br>ترتيب ر١ = ٣٫٧٥ ← ر١ = ٨ + (٨ − ٨) × ٠٫٧٥ = <b>٨</b><br>ترتيب ر٢ = ٧٫٥ ← الوسيط = (١٢ + ١٢) ÷ ٢ = <b>١٢</b><br>ترتيب ر٣ = ١١٫٢٥ ← ر٣ = ١٦ + (١٧ − ١٦) × ٠٫٢٥ = <b>١٦٫٢٥</b><br>نصف المدى الربيعي = (١٦٫٢٥ − ٨) ÷ ٢ = <b>٤٫١٢٥</b><br><b>ب)</b> الوسيط في الاختبار الأول (١٤) أعلى من الوسيط في الاختبار الثاني (١٢)، وونصف المدى الربيعي متساوٍ في الاختبارين (٤٫١٢٥)، إذن أداء الطلاب كان أفضل في <b>الاختبار الأول</b>: درجاتهم أعلى في المتوسط (الوسيط ١٤ مقابل ١٢) مع نفس درجة التشتت.</div></details>
+<details class="qa"><summary>5. الربط بالزراعة: الرسم البياني الآتي يمثل المساحة المزروعة بالألف فدان في ٢٥ قرية خلال عامين مختلفين. أ) أوجد الربيع الأعلى والربيع الأدنى والوسيط ونصف المدى الربيعي للسنين. ب) ماذا تستنتج من هذه البيانات؟</summary><div class="qa-a"><b>أ) العام الأول ٢٠٢٠م:</b> الربيع الأدنى = ٦٠، الوسيط = ٩٠، الربيع الأعلى = ١٢٠، ونصف المدى الربيعي = (١٢٠ − ٦٠) ÷ ٢ = <b>٣٠</b> ألف فدان.<br><b>العام الثاني ٢٠٢٤م:</b> الربيع الأدنى = ٥٠، الوسيط = ٧٠، الربيع الأعلى = ٨٥، ونصف المدى الربيعي = (٨٥ − ٥٠) ÷ ٢ = <b>١٧٫٥</b> ألف فدان.<br><b>ب) الاستنتاج:</b> انخفض الوسيط من ٩٠ إلى ٧٠ ألف فدان، أي أن متوسط المساحة المزروعة في القرية قلّ في العام الثاني. وانخفض نصف المدى الربيعي من ٣٠ إلى ١٧٫٥، أي أن المساحات أصبحت أقل تشتتًا وأقرب إلى بعضها، فطول الصندوق في العام الثاني أقصر من العام الأول.</div></details>
+</section>
+<div class="src"><b>المصدر:</b> الإحصاء — الصف الثالث الثانوي، كتاب الطالب، الفصل الدراسي الأول، وزارة التربية والتعليم والتعليم الفني، طبعة ٢٠٢٦/٢٠٢٧م.
+<span>الموضوع في الكتاب: الوحدة الثانية، الدرس الثالث (٣−٢) — نصف المدى الربيعي، ص ٤٤–٤٧.</span></div>
+<div class="lesson-nav">
+<a href="statistics-l4.html">→ الدرس السابق: الرباعيات وتمثيلها بيانيًا</a>
+<a href="statistics-l6.html">الدرس التالي: حساب الاحتمال ←</a>
+</div>
+</section>
+</main>
+<footer>مادة الإحصاء — الصف الثالث الثانوي · وزارة التربية والتعليم</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>

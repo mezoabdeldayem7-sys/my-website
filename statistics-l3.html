@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>عرض وتمثيل البيانات بطريقة الساق والأوراق — الإحصاء</title>
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+.ayah{display:block;margin:16px 0;padding:14px 16px 12px;border:1px solid var(--border);border-inline-start:4px solid var(--gold);background:rgba(231,189,69,.06);border-radius:14px;font-size:19px;line-height:2.3;color:var(--text);word-break:break-word;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+.ayah .ref{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.ayah-inline{color:var(--gold-2);font-weight:700;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.05em}
+body.light-mode .ayah{background:rgba(166,124,13,.07)}
+body.light-mode .ayah-inline{color:#8a6807}
+.src{margin:30px 0 6px;padding:14px 16px;border:1px dashed var(--border);border-radius:14px;background:var(--surface);font-size:13px;color:var(--muted);line-height:1.95}
+.src b{color:var(--gold)}
+.src span{display:block;margin-top:4px}
+.book-table-wrap{overflow-x:auto}
+@media(max-width:520px){.ayah{font-size:17px;padding:12px 13px;line-height:2.2}.src{font-size:12px}}
+.chapter-card.soon{opacity:.55;border-style:dashed}
+.chapter-card.soon .chapter-link{border-style:dashed}
+
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid rgba(231,189,69,.28);padding:10px 12px;text-align:right;vertical-align:top;line-height:1.6}
+.tbl th{background:rgba(231,189,69,.12);color:#e7bd45;font-weight:700}
+.list{margin:10px 0;padding-inline-start:22px}
+.list li{margin:6px 0}
+.note{background:rgba(231,189,69,.08);border-inline-start:3px solid #e7bd45;padding:10px 14px;border-radius:8px;margin:12px 0}
+
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid rgba(231,189,69,.28);padding:10px 12px;text-align:right;vertical-align:top;line-height:1.6}
+.tbl th{background:rgba(231,189,69,.12);color:#e7bd45;font-weight:700}
+.list{margin:10px 0;padding-inline-start:22px}
+.list li{margin:6px 0}
+.note{background:rgba(231,189,69,.08);border-inline-start:3px solid #e7bd45;padding:10px 14px;border-radius:8px;margin:12px 0}
+
+.fx{background:rgba(231,189,69,.07);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;text-align:center;font-size:17px;line-height:2.1;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 6px;font-size:15px}
+.frac .n{border-bottom:1.5px solid currentColor;padding:0 8px 2px}
+.frac .d{padding:2px 8px 0}
+.small{font-size:14.5px;color:var(--muted)}
+.shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.shapes figure{margin:0;border:1px solid var(--border);border-radius:12px;padding:8px;background:var(--surface);text-align:center}
+.shapes figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.shapes svg{width:100%;height:auto;display:block}
+@media(max-width:600px){.shapes{grid-template-columns:1fr}}
+.tbl td.h{background:rgba(231,189,69,.12);color:var(--gold);font-weight:700;white-space:nowrap}
+.tbl td.n{text-align:center}
+
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid rgba(231,189,69,.28);padding:10px 12px;text-align:right;vertical-align:top;line-height:1.6}
+.tbl th{background:rgba(231,189,69,.12);color:#e7bd45;font-weight:700}
+.list{margin:10px 0;padding-inline-start:22px}
+.list li{margin:6px 0}
+.note{background:rgba(231,189,69,.08);border-inline-start:3px solid #e7bd45;padding:10px 14px;border-radius:8px;margin:12px 0}
+
+.fx{background:rgba(231,189,69,.07);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;text-align:center;font-size:17px;line-height:2.1;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 6px;font-size:15px}
+.frac .n{border-bottom:1.5px solid currentColor;padding:0 8px 2px}
+.frac .d{padding:2px 8px 0}
+.small{font-size:14.5px;color:var(--muted)}
+.shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.shapes figure{margin:0;border:1px solid var(--border);border-radius:12px;padding:8px;background:var(--surface);text-align:center}
+.shapes figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.shapes svg{width:100%;height:auto;display:block}
+@media(max-width:600px){.shapes{grid-template-columns:1fr}}
+.tbl td.h{background:rgba(231,189,69,.12);color:var(--gold);font-weight:700;white-space:nowrap}
+.tbl td.n{text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">📊</span> الإحصاء</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero">
+<a class="back-link" href="statistics.html">→ رجوع لقسم الإحصاء</a>
+<span class="eyebrow">📊 الإحصاء · الوحدة الثانية: مقاييس متقدمة في الإحصاء</span>
+<h1>الساق والأوراق <span>Stem and Leaves</span></h1>
+<p class="meta-line">الدرس ٣ من ١٥ · الصف الثالث الثانوي · الوحدة الثانية: مقاييس متقدمة في الإحصاء</p>
+</section>
+<section class="section lesson-ar">
+<p class="intro">طريقة تعرض بها مجموعة البيانات كاملة في شكل منظم يشبه الجدول التكراري، دون أن تفقد أي قيمة أصلية. هذا الدرس يشرح خطوات التمثيل بالساق والأوراق، والتمثيل المزدوج لمقارنة مجموعتين، مع أمثلة محلولة وتمارين الكتاب كاملة.</p>
+<section class="body-sec">
+<h2>١. لماذا طريقة الساق والأوراق؟</h2>
+
+<p>لعرض مجموعة من البيانات وتنظيمها نستخدم الجداول التكرارية، لكن هذه الجداول تُفقدنا تفاصيل البيانات الأصلية. أما طريقة <b>الساق والأوراق</b> فتعرض البيانات كاملة في شكل منظم يشبه الجدول التكراري، مع الاحتفاظ بكل قيمة أصلية ظاهرة.</p>
+<p><b>فكر وناقش:</b> سجّل ١٦ لاعبًا في أحد فرق كرة السلة المدرسية النقاط الآتية: ١٩، ٦، ٧، ١٠، ١٣، ١١، ١٨، ٢٥، ٢١، ١٢، ٥، ١٢، ٢٠، ٢١، ١١، ١٢. ما أكبر عدد من النقاط سجله أحد اللاعبين؟ وكم لاعبًا سجل أكثر من ١٠ نقاط؟</p>
+<p class="small">الإجابة: أكبر عدد = ٢٥ نقطة، وعدد اللاعبين الذين سجلوا أكثر من ١٠ نقاط = ١٢ لاعبًا. وقد حصلنا على الإجابتين بسهولة بعد تنظيم البيانات بطريقة الساق والأوراق.</p>
+
+</section>
+<section class="body-sec">
+<h2>٢. خطوات التمثيل بالساق والأوراق</h2>
+
+<p>عند تمثيل البيانات بطريقة الساق والأوراق نرتب البيانات تصاعديًّا، ويكون العدد الموجود في المنزلة الصغرى (الآحاد) <b>ورقة</b>، وباقي العدد ممثلًا <b>للساق</b>، كما هو موضح في الجدول:</p>
+<table class="tbl">
+<tr><td class="h">العدد</td><td class="h">الساق</td><td class="h">الأوراق</td></tr>
+<tr><td class="n">٨</td><td class="n">٠</td><td class="n">٨</td></tr>
+<tr><td class="n">٧١</td><td class="n">٧</td><td class="n">١</td></tr>
+<tr><td class="n">١٣٥</td><td class="n">١٣</td><td class="n">٥</td></tr>
+<tr><td class="n">٣٤٥٢</td><td class="n">٣٤٥</td><td class="n">٢</td></tr>
+</table>
+<p>ونتبع الخطوات الأربع الآتية:</p>
+<ol class="list">
+<li><b>الخطوة الأولى:</b> نوجد أصغر قيمة وأكبر قيمة في البيانات، ثم نحدد رقم العشرات لكل منهما (فمثلًا أصغر قيمة ٥ رقم عشراتها صفر، وأكبر قيمة ٢٥ رقم عشراتها ٢).</li>
+<li><b>الخطوة الثانية:</b> نرسم خطًّا رأسيًّا وآخر أفقيًّا، حيث يتم تسجيل الساق على اليسار ويتم تسجيل الأوراق على اليمين.</li>
+<li><b>الخطوة الثالثة:</b> نكتب الأوراق المناظرة لكل ساق على الجانب الأيمن من الخط (فمثلًا للعدد ١٩: نكتب ٩ إلى يمين ١، وللعدد ٦: نكتب ٦ إلى يمين صفر).</li>
+<li><b>الخطوة الرابعة:</b> نرتب الأوراق تصاعديًّا، مع تكرار الورقة بعدد مرات تكرارها في البيانات، ثم نضع <b>مفتاحًا</b> يوضح كيف تُقرأ البيانات.</li>
+</ol>
+<p class="small">والمفتاح ضروري، فبدونه لا نعرف ماذا تعني الأرقام: فالمفتاح ١|٣ = ١٣ يعني أن الساق ١ والورقة ٣ تمثلان العدد ١٣.</p>
+
+</section>
+<section class="body-sec">
+<h2>٣. مثال (١) محلول</h2>
+
+<p>من بيانات نقاط اللاعبين الستة عشر السابقة، مثل البيانات بطريقة الساق والأوراق، ثم اقرأ منها أكبر عدد من النقاط وعدد اللاعبين الذين سجلوا أكثر من ١٠ نقاط.</p>
+<p><b>الحل:</b> نرتب البيانات تصاعديًّا: ٥، ٦، ٧، ١٠، ١١، ١١، ١٢، ١٢، ١٢، ١٣، ١٨، ١٩، ٢٠، ٢١، ٢١، ٢٥. ثم نكتب الساق (رقم العشرات) والأوراق (رقم الآحاد):</p>
+<table class="tbl">
+<tr><td class="h">الساق</td><td class="h">الأوراق</td></tr>
+<tr><td class="n">٠</td><td class="n">٥ ٦ ٧</td></tr>
+<tr><td class="n">١</td><td class="n">٠ ١ ١ ٢ ٢ ٢ ٣ ٨ ٩</td></tr>
+<tr><td class="n">٢</td><td class="n">٠ ١ ١ ٥</td></tr>
+</table>
+<div class="fx" style="font-size:15px">المفتاح: ١|٣ = ١٣</div>
+
+<p><b>من التمثيل نلاحظ أن:</b> أكبر عدد من النقاط التي سجلها أحد اللاعبين = ٢٥ نقطة، وعدد اللاعبين الذين سجلوا أكثر من ١٠ نقاط = ١٢ لاعبًا.</p>
+<p class="small"><b>تذكر أن:</b> الوسط الحسابي = مجموع القيم ÷ عددها، والوسيط = القيمة التي تتوسط مجموعة القيم المرتبة، والمنوال = القيمة الأكثر تكرارًا أو شيوعًا.</p>
+
+</section>
+<section class="body-sec">
+<h2>٤. مثال (٢) محلول: بيانات عشرية</h2>
+
+<p>البيانات الآتية تمثل زمن سباق الدراجات في إحدى الألعاب الأوليمبية وهو مقاس بالثانية: ٨٩٫٤، ٩٠٫٤، ٨٧٫٥، ٨٤٫٣، ٨٩٫٧، ٩٠٫٣، ٩١٫٤، ٩١، ٨٦٫٧، ٨٤٫١، ٨٩٫٢، ٨٦، ٨٩٫١، ٨٨٫٢، ٨٩٫٥، ٩٠٫٥، ٩٠٫٢، ٨٩٫٢، ٩١٫١، ٨٨٫٩. والمطلوب تمثيلها بطريقة الساق والأوراق، ثم معرفة الزمن الذي استغرقه المتسابق الأخير.</p>
+<p><b>الحل:</b> البيانات تحتوي على أرقام عشرية، فتمثل الأوراق المنزلة الصغرى (الآحاد) وتمثل الساق العشرات؛ أي أن الساق هو رقم العشرات والورقة هي رقم الآحاد بعد الفاصلة. والساق هنا من ٨٤ إلى ٩١.</p>
+<table class="tbl">
+<tr><td class="h" colspan="2">قبل ترتيب الأوراق</td></tr>
+<tr><td class="h">الساق</td><td class="h">الأوراق</td></tr>
+<tr><td class="n">٨٤</td><td class="n">٣ ١</td></tr>
+<tr><td class="n">٨٦</td><td class="n">٧ ٠</td></tr>
+<tr><td class="n">٨٧</td><td class="n">٥</td></tr>
+<tr><td class="n">٨٨</td><td class="n">٢ ٩</td></tr>
+<tr><td class="n">٨٩</td><td class="n">٤ ٧ ٢ ١ ٥ ٢</td></tr>
+<tr><td class="n">٩٠</td><td class="n">٤ ٣ ٥ ٢</td></tr>
+<tr><td class="n">٩١</td><td class="n">٤ ٠ ١</td></tr>
+</table>
+<div class="fx" style="font-size:15px">المفتاح: ٨٨|٢ = ٨٨٫٢</div>
+
+<p>وبعد ترتيب الأوراق تصاعديًّا يصبح التمثيل:</p>
+<table class="tbl">
+<tr><td class="h" colspan="2">بعد ترتيب الأوراق</td></tr>
+<tr><td class="h">الساق</td><td class="h">الأوراق</td></tr>
+<tr><td class="n">٨٤</td><td class="n">١ ٣</td></tr>
+<tr><td class="n">٨٦</td><td class="n">٠ ٧</td></tr>
+<tr><td class="n">٨٧</td><td class="n">٥</td></tr>
+<tr><td class="n">٨٨</td><td class="n">٢ ٩</td></tr>
+<tr><td class="n">٨٩</td><td class="n">١ ٢ ٢ ٤ ٥ ٧</td></tr>
+<tr><td class="n">٩٠</td><td class="n">٢ ٣ ٤ ٥</td></tr>
+<tr><td class="n">٩١</td><td class="n">٠ ١ ٤</td></tr>
+</table>
+<div class="fx" style="font-size:15px">المفتاح: ٨٨|٢ = ٨٨٫٢</div>
+
+<p><b>وبالتالي:</b> المتسابق الأخير (الأبطأ) استغرق <b>٩١٫٤ ثانية</b>.</p>
+
+</section>
+<section class="body-sec">
+<h2>٥. التمثيل المزدوج للساق والأوراق</h2>
+
+<p>يمكن مقارنة مجموعتين من البيانات بالتمثيل <b>المزدوج</b> بطريقة الساق والأوراق، حيث يكون الساق نفسه للمجموعتين، وتكون أوراق المجموعة الأولى على يمين الساق والأوراق للمجموعة الثانية على يسار الساق.</p>
+
+</section>
+<section class="body-sec">
+<h2>٦. مثال (٣) محلول: درجات الحرارة</h2>
+
+<p>البيانات الآتية تمثل درجات الحرارة العظمى والصغرى لمدينة الإسكندرية خلال ٢٠ أسبوعًا. والمطلوب تمثيل درجة الحرارة بالساق والأوراق مع وصف هذه الدرجات، وأي الدرجات أكثر تباينًا.</p>
+<table class="tbl">
+<tr><td class="h">درجة الحرارة العظمى</td><td class="n">١٩</td><td class="n">٢٨</td><td class="n">٢٢</td><td class="n">٢٩</td><td class="n">٢٥</td><td class="n">٢٩</td><td class="n">٣٢</td><td class="n">٣٥</td><td class="n">٣٦</td><td class="n">٣٤</td><td class="n">٣٧</td><td class="n">٣٩</td><td class="n">٤١</td><td class="n">٤٢</td></tr>
+<tr><td class="h">درجة الحرارة الصغرى</td><td class="n">١٣</td><td class="n">٢٢</td><td class="n">١٨</td><td class="n">١٦</td><td class="n">٢١</td><td class="n">٢٠</td><td class="n">٢١</td><td class="n">٢٣</td><td class="n">٢٣</td><td class="n">٢١</td><td class="n">٣٠</td><td class="n">٣٢</td><td class="n">٣١</td></tr>
+</table>
+<p><b>الحل:</b> نلاحظ أن أكبر درجة حرارة عظمى ٤٢ درجة، وأقل درجة حرارة عظمى ١٩ درجة، وأن الساق يكون من ١ إلى ٤. ونمثل المجموعتين في جدول مزدوج:</p>
+<table class="tbl">
+<tr><td class="h">صغرى</td><td class="h">الساق</td><td class="h">عظمى</td></tr>
+<tr><td class="n">٣ ٨ ٦</td><td class="n">١</td><td class="n">٩</td></tr>
+<tr><td class="n">٢ ١ ٠ ١ ٣ ٣ ١</td><td class="n">٢</td><td class="n">٨ ٢ ٩ ٥ ٩</td></tr>
+<tr><td class="n">٠ ٢ ١</td><td class="n">٣</td><td class="n">٢ ٥ ٦ ٤ ٧ ٩</td></tr>
+<tr><td class="n">—</td><td class="n">٤</td><td class="n">١ ٢</td></tr>
+</table>
+<div class="fx" style="font-size:15px">المفتاح: ١|٣ = ١٣</div>
+
+<p><b>من الشكل المقابل نجد أن:</b> كل درجات الحرارة العظمى تتراوح بين (١٩–٤٢)، بينما نجد أن كل الدرجات الصغرى تتراوح بين (١٣–٣٢).</p>
+<p>مدى درجة الحرارة العظمى = ٤٢ − ١٩ = <b>٢٣</b>، ومدى درجة الحرارة الصغرى = ٣٢ − ١٣ = <b>١٩</b>، ومنها نجد أن درجات الحرارة العظمى أكثر تباينًا من درجات الحرارة الصغرى.</p>
+<p class="small"><b>تذكر أن:</b> المدى = الفرق بين أكبر مفردة وأقل مفردة.</p>
+
+</section>
+<section class="body-sec">
+<h2>٧. مميزات الطريقة وعيوبها</h2>
+
+<p><b>المميزات:</b> يتم الاحتفاظ بالبيانات الأصلية، على عكس الجداول التكرارية التي لا يمكن العودة للبيانات الأصلية بعد تمثيلها فيها.</p>
+<p><b>العيوب:</b> لا تكون مناسبة للبيانات ذات الأحجام الكبيرة.</p>
+
+</section>
+<section class="body-sec">
+<h2>٨. حاول أن تحل (١) — الربط بالرياضيات</h2>
+
+<p>البيانات الآتية توضح درجات بعض الطلاب في مادة الرياضيات:</p>
+<table class="tbl">
+<tr><td class="n">٩٢</td><td class="n">٧٨</td><td class="n">٧٣</td><td class="n">٨٩</td><td class="n">٨٦</td></tr><tr><td class="n">٨٥</td><td class="n">٧٦</td><td class="n">٨١</td><td class="n">٧٣</td><td class="n">٨٨</td></tr><tr><td class="n">٨٣</td><td class="n">٧٥</td><td class="n">٨٣</td><td class="n">٨٣</td><td class="n">٧١</td></tr><tr><td class="n">٨٦</td><td class="n">٨٢</td><td class="n">٩٤</td><td class="n">١٠٠</td><td class="n">٩٨</td></tr>
+</table>
+<p>المطلوب: (أ) تمثيل البيانات بطريقة الساق والأوراق. (ب) حساب وسيط هذه الدرجات. (ج) إذا كان تقدير الممتاز يعطى للطلاب الحاصلين على ٨٥ درجة فأكثر، فما عدد الطلاب الحاصلين على تقدير ممتاز؟</p>
+<p><b>الحل:</b> (أ) بعد ترتيب البيانات تصاعديًّا:</p>
+<table class="tbl">
+<tr><td class="h">الساق</td><td class="h">الأوراق</td></tr>
+<tr><td class="n">٧</td><td class="n">١ ٣ ٣ ٥ ٦ ٨</td></tr>
+<tr><td class="n">٨</td><td class="n">١ ٢ ٣ ٣ ٣ ٥ ٦ ٦ ٨ ٩</td></tr>
+<tr><td class="n">٩</td><td class="n">٢ ٤ ٨</td></tr>
+<tr><td class="n">١٠</td><td class="n">٠</td></tr>
+</table>
+<div class="fx" style="font-size:15px">المفتاح: ٨|٣ = ٨٣</div>
+
+<p><b>(ب)</b> عدد القيم ٢٠ (زوجي)، فالوسيط = (القيمة العاشرة + القيمة الحادية عشرة) ÷ ٢ = (٨٣ + ٨٣) ÷ ٢ = <b>٨٣ درجة</b>.</p>
+<p><b>(ج)</b> الدرجات التي تساوي ٨٥ أو تزيد: ٨٥، ٨٦، ٨٦، ٨٨، ٨٩، ٩٢، ٩٤، ٩٨، ١٠٠، وعددها <b>٩ طلاب</b>.</p>
+
+</section>
+<section class="body-sec">
+<h2>٩. حاول أن تحل (٢) — الربط بالأوزان</h2>
+
+<p>التمثيل المجاور يمثل متوسط أوزان الكتاكيت بالجرام. والمطلوب: (أ) ما أقل وأعلى وزن؟ (ب) ما وسيط هذه الأوزان؟ (ج) ما المنوال لهذه الأوزان؟</p>
+<table class="tbl">
+<tr><td class="h">الساق</td><td class="h">الأوراق</td></tr>
+<tr><td class="n">٥</td><td class="n">٠ ٩</td></tr>
+<tr><td class="n">٦</td><td class="n">٤ ٥ ٧ ٨</td></tr>
+<tr><td class="n">٨</td><td class="n">٣ ٣ ٣ ٥ ٧ ٨</td></tr>
+<tr><td class="n">٩</td><td class="n">٠ ١ ٥ ٥ ٩</td></tr>
+</table>
+<div class="fx" style="font-size:15px">المفتاح: ٨|٣ = ٨٣</div>
+
+<p><b>(أ)</b> أقل وزن <b>٥٠ جرامًا</b> وأعلى وزن <b>٩٩ جرامًا</b>.</p>
+<p><b>(ب)</b> عدد القيم ١٧ (فردي)، فالوسيط هو القيمة التاسعة في الترتيب = <b>٨٣ جرامًا</b>.</p>
+<p><b>(ج)</b> المنوال هو القيمة الأكثر تكرارًا = <b>٨٣ جرامًا</b> (تكررت ٣ مرات).</p>
+
+</section>
+<section class="body-sec">
+<h2>١٠. حاول أن تحل (٣) — الربط بالصحة</h2>
+
+<p>الجدول الآتي يمثل أعداد المرضى المترددين من الرجال والنساء على أحد المستشفيات خلال أسبوع:</p>
+<table class="tbl">
+<tr><td class="h">القسم</td><td class="h">رجال</td><td class="h">نساء</td></tr>
+<tr><td class="h">جراحة عامة</td><td class="n">٥٢</td><td class="n">٤٧</td></tr><tr><td class="h">أنف وأذن وحنجرة</td><td class="n">٦١</td><td class="n">٤٢</td></tr><tr><td class="h">باطنة</td><td class="n">٤٢</td><td class="n">٤٢</td></tr><tr><td class="h">القلب</td><td class="n">٦٠</td><td class="n">١٧</td></tr><tr><td class="h">العيون</td><td class="n">٤٤</td><td class="n">٤٢</td></tr><tr><td class="h">الكلى</td><td class="n">٥٠</td><td class="n">٥٤</td></tr><tr><td class="h">الولادة والحساب</td><td class="n">٤٢</td><td class="n">٥٢</td></tr><tr><td class="h">الأطفال</td><td class="n">٥٥</td><td class="n">٤٢</td></tr><tr><td class="h">المسالك البولية</td><td class="n">٤٩</td><td class="n">٢٩</td></tr><tr><td class="h">العظام والكسور</td><td class="n">٤٦</td><td class="n">٣٧</td></tr>
+</table>
+<p>مثل البيانات بطريقة الساق والأوراق مع وصف هذه البيانات، وأي البيانات أكثر تباينًا.</p>
+<p><b>الحل:</b> نمثل المجموعتين تمثيلًا مزدوجًا (الرجال على يمين الساق والنساء على يسارها):</p>
+<table class="tbl">
+<tr><td class="h">صغرى</td><td class="h">الساق</td><td class="h">عظمى</td></tr>
+<tr><td class="n">٧</td><td class="n">١</td><td class="n">—</td></tr>
+<tr><td class="n">٩</td><td class="n">٢</td><td class="n">—</td></tr>
+<tr><td class="n">٧</td><td class="n">٣</td><td class="n">—</td></tr>
+<tr><td class="n">٧ ٢ ٢ ٢ ٢</td><td class="n">٤</td><td class="n">٢ ٤ ٢ ٩ ٦</td></tr>
+<tr><td class="n">٤ ٢</td><td class="n">٥</td><td class="n">٢ ٠ ٥</td></tr>
+<tr><td class="n">—</td><td class="n">٦</td><td class="n">١ ٠</td></tr>
+</table>
+<div class="fx" style="font-size:15px">المفتاح: ٤|٢ = ٤٢</div>
+
+<p><b>الوصف:</b> أعداد الرجال المترددين تتراوح بين ٤٢ و٦١، وأعداد النساء بين ١٧ و٥٤.</p>
+<p>مدى الرجال = ٦١ − ٤٢ = <b>١٩</b>، ومدى النساء = ٥٤ − ١٧ = <b>٣٧</b>، إذن بيانات النساء <b>أكثر تباينًا</b> من بيانات الرجال.</p>
+
+</section>
+<section class="body-sec">
+<h2>أسئلة الكتاب</h2>
+<details class="qa"><summary>1. ضع علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة الخطأ لكل من العبارات الآتية، والتمثيل المقابل يمثل ارتفاع مجموعة من الأشجار بالمتر (الساق ٠: ١ ٢ ٤ ٥ ٦ ٨ ٩، الساق ١: ٠ ١ ١ ٥ ٧، الساق ٢: ٢ ٥، الساق ٣: ٦، والمفتاح ١|٥ = ١٥):<br>أ) معظم الأشجار يكون ارتفاعها أقل من ٢٠ مترًا. &nbsp; ب) الوسيط لارتفاع الأشجار هو ١١ مترًا. &nbsp; ج) المدى لارتفاع الأشجار هو ٣٥ مترًا. &nbsp; د) المنوال لارتفاع الأشجار هو ١١ مترًا.</summary><div class="qa-a">البيانات الأصلية: ١، ٢، ٤، ٥، ٦، ٨، ٩، ١٠، ١١، ١١، ١٥، ١٧، ٢٢، ٢٥، ٣٦ (١٥ شجرة).<br><b>أ) ✓</b> لأن ٩ أشجار من ١٥ ارتفاعها أقل من ٢٠ مترًا.<br><b>ب) ✗</b> الوسيط هو القيمة الثامنة في الترتيب = <b>١٠ أمتار</b> لا ١١.<br><b>ج) ✓</b> المدى = ٣٦ − ١ = ٣٥ مترًا.<br><b>د) ✓</b> القيمة ١١ تكررت مرتين، وهي الأكثر تكرارًا.</div></details>
+<details class="qa"><summary>2. البيانات الآتية تمثل أعداد كتب الرياضيات في مكتبات ١٥ مدرسة: الساق ٠: ١ ١ ١ ٢، الساق ١: ٠ ١ ١ ١ ٢ ٢ ٣ ٣ ٣ ٤، الساق ٢: ١ ١، والمفتاح ١|٣ = ١٣. والمطلوب كتابة البيانات الأصلية لعدد الكتب لكل مدرسة.</summary><div class="qa-a">نقرأ كل ورقة مع ساقها: <b>١، ١، ١، ٢، ١٠، ١١، ١١، ١١، ١٢، ١٢، ١٣، ١٣، ١٣، ١٤، ٢١، ٢١</b> كتابًا.</div></details>
+<details class="qa"><summary>3. الربط بالأطوال: البيانات الآتية تمثل أطوال ٣٠ طالبًا بأحد المدارس الثانوية مقاسة بالسنتيمتر: ١٦١، ١٧٥، ١٧٤، ١٦٥، ١٦٧، ١٧٧، ١٨٠، ١٨٣، ١٧٠، ١٥٧، ١٧٠، ١٧٦، ١٨٥، ١٨٨، ١٦٢، ١٦٥، ١٥٩، ١٧٢، ١٥٨، ١٧١، ١٦٩، ١٧٣، ١٧٥، ١٧٨، ١٦٤، ١٥٨، ١٧٢، ١٧٠، ١٧٨، ١٨١. والمطلوب عرض البيانات بطريقة الساق والأوراق.</summary><div class="qa-a">بعد الترتيب تصاعديًّا:<br><table class="tbl"><tr><td class="h">الساق</td><td class="h">الأوراق</td></tr><tr><td class="n">١٥</td><td class="n">٧ ٨ ٨ ٩</td></tr><tr><td class="n">١٦</td><td class="n">١ ٢ ٤ ٥ ٥ ٧ ٩</td></tr><tr><td class="n">١٧</td><td class="n">٠ ٠ ٠ ١ ٢ ٢ ٣ ٤ ٥ ٥ ٦ ٧ ٨ ٨</td></tr><tr><td class="n">١٨</td><td class="n">٠ ١ ٣ ٥ ٨</td></tr></table><div class="fx" style="font-size:15px">المفتاح: ١٦|٥ = ١٦٥</div></div></details>
+<details class="qa"><summary>4. مثل كل مجموعة من البيانات الآتية بطريقة الساق والأوراق على حدة:<br>المجموعة الأولى: ١٠، ٤٦، ٩، ١٢، ٢٧، ١٣، ١٩، ١٥، ٢٧، ١٢، ٢٩، ٢٢.<br>المجموعة الثانية: ١١، ١٢، ١٠، ١٥، ٣٠، ٩، ٢٩، ٣٥، ١١، ٣٤، ١١، ١٢.<br>المجموعة الثالثة: ١٫١، ٢٫٤، ٣، ٢، ٦٫٦، ٥٫٨، ٠٫٥، ٢٫٥، ٤٫١، ٢٫٢.</summary><div class="qa-a"><b>المجموعة الأولى</b> (بعد الترتيب): ٩، ١٠، ١٢، ١٢، ١٣، ١٥، ١٩، ٢٢، ٢٧، ٢٧، ٢٩، ٤٦<br><table class="tbl"><tr><td class="h">الساق</td><td class="h">الأوراق</td></tr><tr><td class="n">٠</td><td class="n">٩</td></tr><tr><td class="n">١</td><td class="n">٠ ٢ ٢ ٣ ٥ ٩</td></tr><tr><td class="n">٢</td><td class="n">٢ ٧ ٧ ٩</td></tr><tr><td class="n">٤</td><td class="n">٦</td></tr></table><div class="fx" style="font-size:15px">المفتاح: ١|٢ = ١٢</div><b>المجموعة الثانية</b> (بعد الترتيب): ٩، ١٠، ١١، ١١، ١١، ١٢، ١٢، ١٥، ٢٩، ٣٠، ٣٤، ٣٥<br><table class="tbl"><tr><td class="h">الساق</td><td class="h">الأوراق</td></tr><tr><td class="n">٠</td><td class="n">٩</td></tr><tr><td class="n">١</td><td class="n">٠ ١ ١ ١ ٢ ٢ ٥</td></tr><tr><td class="n">٢</td><td class="n">٩</td></tr><tr><td class="n">٣</td><td class="n">٠ ٤ ٥</td></tr></table><div class="fx" style="font-size:15px">المفتاح: ١|١ = ١١</div><b>المجموعة الثالثة</b> (بيانات عشرية، بعد الترتيب): ٠٫٥، ١٫١، ٢، ٢٫٢، ٢٫٤، ٢٫٥، ٣، ٤٫١، ٥٫٨، ٦٫٦<br><table class="tbl"><tr><td class="h">الساق</td><td class="h">الأوراق</td></tr><tr><td class="n">٠</td><td class="n">٥</td></tr><tr><td class="n">١</td><td class="n">١</td></tr><tr><td class="n">٢</td><td class="n">٠ ٢ ٤ ٥</td></tr><tr><td class="n">٣</td><td class="n">٠</td></tr><tr><td class="n">٤</td><td class="n">١</td></tr><tr><td class="n">٥</td><td class="n">٨</td></tr><tr><td class="n">٦</td><td class="n">٦</td></tr></table><div class="fx" style="font-size:15px">المفتاح: ٢|٤ = ٢٫٤</div></div></details>
+<details class="qa"><summary>5. اختر الإجابة الصحيحة من بين الإجابات المعطاة، والتمثيل المقابل (الساق ٢٣: ٤ ٥، الساق ٢٤: ٤ ٧ ٩، الساق ٢٥: ٠ ٤ ٨ ٨، الساق ٢٦: ٣ ٨ ٩، الساق ٢٧: ١ ٢ ٥، والمفتاح ٢٤|٧ = ٢٤٫٧):<br>(١) أكبر عدد هو: (أ) ٢٫٧١ (ب) ٢٣٫٥ (ج) ٢٧٫٥ (د) ٢٧٥<br>(٢) الوسيط هو: (أ) ٢٥٫٤ (ب) ٢٥٫٨ (ج) ٢٥٤ (د) ٢٥٨</summary><div class="qa-a"><b>(١) (ج) ٢٧٫٥</b>، لأن أكبر ورقة في أكبر ساق (٢٧) هي ٥.<br><b>(٢) (ب) ٢٥٫٨</b>؛ فالبيانات ١٥ قيمة مرتبة، والوسيط هو القيمة الثامنة = ٢٥٫٨.</div></details>
+</section>
+<div class="src"><b>المصدر:</b> الإحصاء — الصف الثالث الثانوي، كتاب الطالب، الفصل الدراسي الأول، وزارة التربية والتعليم والتعليم الفني، طبعة ٢٠٢٦/٢٠٢٧م.
+<span>الموضوع في الكتاب: الوحدة الثانية، الدرس الأول (٢−١) — عرض وتمثيل البيانات بطريقة «الساق والأوراق»، ص ٢٨–٣٢.</span></div>
+<div class="lesson-nav">
+<a href="statistics-l2.html">→ الدرس السابق: الانحدار</a>
+<a href="statistics-l4.html">الدرس التالي: الرباعيات ←</a>
+</div>
+</section>
+</main>
+<footer>مادة الإحصاء — الصف الثالث الثانوي · وزارة التربية والتعليم</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>
