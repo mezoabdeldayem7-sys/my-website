@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>الحدود السياسية — الجغرافيا السياسية</title>
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+.ayah{display:block;margin:16px 0;padding:14px 16px 12px;border:1px solid var(--border);border-inline-start:4px solid var(--gold);background:rgba(231,189,69,.06);border-radius:14px;font-size:19px;line-height:2.3;color:var(--text);word-break:break-word;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+.ayah .ref{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.ayah-inline{color:var(--gold-2);font-weight:700;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.05em}
+body.light-mode .ayah{background:rgba(166,124,13,.07)}
+body.light-mode .ayah-inline{color:#8a6807}
+.src{margin:30px 0 6px;padding:14px 16px;border:1px dashed var(--border);border-radius:14px;background:var(--surface);font-size:13px;color:var(--muted);line-height:1.95}
+.src b{color:var(--gold)}
+.src span{display:block;margin-top:4px}
+.book-table-wrap{overflow-x:auto}
+@media(max-width:520px){.ayah{font-size:17px;padding:12px 13px;line-height:2.2}.src{font-size:12px}}
+.chapter-card.soon{opacity:.55;border-style:dashed}
+.chapter-card.soon .chapter-link{border-style:dashed}
+
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid rgba(231,189,69,.28);padding:10px 12px;text-align:right;vertical-align:top;line-height:1.6}
+.tbl th{background:rgba(231,189,69,.12);color:#e7bd45;font-weight:700}
+.list{margin:10px 0;padding-inline-start:22px}
+.list li{margin:6px 0}
+.note{background:rgba(231,189,69,.08);border-inline-start:3px solid #e7bd45;padding:10px 14px;border-radius:8px;margin:12px 0}
+
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid rgba(231,189,69,.28);padding:10px 12px;text-align:right;vertical-align:top;line-height:1.6}
+.tbl th{background:rgba(231,189,69,.12);color:#e7bd45;font-weight:700}
+.list{margin:10px 0;padding-inline-start:22px}
+.list li{margin:6px 0}
+.note{background:rgba(231,189,69,.08);border-inline-start:3px solid #e7bd45;padding:10px 14px;border-radius:8px;margin:12px 0}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">🌍</span> الجغرافيا</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero">
+<a class="back-link" href="geography.html">→ رجوع لقسم الجغرافيا</a>
+<span class="eyebrow">🌍 الجغرافيا السياسية · الوحدة الثانية: الحدود السياسية</span>
+<h1>الحدود <span>السياسية</span></h1>
+<p class="meta-line">الدرس ٦ من ١٤ · الصف الثالث الثانوي · الوحدة الثانية: الحدود السياسية</p>
+</section>
+<section class="section lesson-ar">
+<p class="intro">خطوط ترسم على الخريطة تفصل سيادة دولة عن سيادة دولة أخرى: ما مفهوم الحدود السياسية؟ وكيف تختلف عن التخوم؟ وما العوامل التي أنشأتها؟ وما مراحل تخطيطها ووظائفها؟</p>
+<section class="body-sec">
+<h2>أولًا: مفهوم الحدود السياسية</h2>
+
+<p>تعد الحدود السياسية ظاهرة بشرية؛ لأن الإنسان هو الذي يقوم بتخطيطها تبعًا لمصالحه الاقتصادية والعسكرية والسياسية. وقد كانت الحدود قديمًا عبارة عن نقاط على حواشي الدول المتجاورة كسور الصين العظيم، وأسوار وقلاع أقامها الرومان حول أطراف دولهم، ومنذ ظهور الدولة القومية الحديثة في القرن ١٧ ظهرت الحدود الخطية المعروفة في الوقت الحالي، خاصة مع ظهور الثورة الصناعية الأولى في بداية القرن ١٩م، ومنذ ذلك الحين استُخدمت عمليات المسح الميداني في رسم الحدود بين الدول.</p>
+<p><b>الحدود السياسية</b> خطوط ترسم على الخريطة تحدد الرقعة الأرضية التي تمارس عليها الدولة نفوذها السيادي، ولا بد أن تعترف بهذه الحدود الدول المجاورة والمجتمع الدولي.</p>
+<p>وعليه فإن الحدود السياسية يحددها ما يلي:</p>
+<ul class="list">
+<li>المساحة الأرضية التي تفرض الدولة عليها سيادتها.</li>
+<li>الموارد الأرضية السطحية والباطنية والبحرية التي تسيطر عليها الدولة وتدخل ضمن حدودها.</li>
+<li>المجال الجوي والبحري التابع لسيادة الدولة.</li>
+</ul>
+
+</section>
+<section class="body-sec">
+<h2>ثانيًا: الفرق بين الحدود والتخوم</h2>
+
+<p>كانت التخوم هي الطابع المميز والسائد قبل أن تظهر خطوط الحدود في العالم الحديث؛ حيث كانت تفصل مناطق التخوم غالبًا في المناطق التي تفصل بين نفوذ الدول الكبرى في العصور الوسطى، مثل مناطق التخوم بين الدول العربية والإسلامية والدولة البيزنطية.</p>
+<table class="tbl">
+<tr><th>الحدود السياسية</th><th>التخوم</th></tr>
+<tr><td>عبارة عن خطوط تفصل بين الدول بعضها وبعض، وقد لا يتمادى بعضها بوصات أحيانًا.</td><td>مناطق جغرافية لها مساحة (مثل نهر أو بحر أو صحراء) وعرضها كيلومترات.</td></tr>
+<tr><td>ظاهرة بشرية.</td><td>ظاهرة جغرافية.</td></tr>
+<tr><td>ظاهرة قانونية تعرف تحديد نطاق سيادة الدولة.</td><td>ليس لها أساس قانوني أو معاهدة محددة بإنشائها المكاني.</td></tr>
+<tr><td>ظاهرة قابلة للتقلب والتغيير في حالة الحرب.</td><td>ظاهرة قابلة للتغيير غير المتوقع في الظروف، وقد لا يمكن تحريكها.</td></tr>
+<tr><td>لا تعترف بها سوى الدول التي لها حدود مشتركة.</td><td>تفصل أحيانًا دولًا لها مساحة، كالهضاب والجبال.</td></tr>
+</table>
+
+</section>
+<section class="body-sec">
+<h2>ثالثًا: العوامل المؤثرة على نشأة الحدود السياسية</h2>
+
+<p>ترجع نشأة الحدود السياسية إلى عوامل عدة منها:</p>
+<p><b>١) زيادة عدد السكان:</b> دفعت زيادة سكان كل دولة إلى التوسع في مناطق التخوم المحاذية لها، وصاحب هذا التوسع تقدم وسائل النقل والمواصلات التي سهلت من عملية التوسع، ومع التوسع انتقلت الدول مع بعضها البعض عند نقطة لا بد وأن يحدد فيها أو عندها حدود خطية تحدد سيادة كل دولة بشكل دقيق. ومن أمثلتها ما حدث بقارة أوروبا؛ حيث كانت الجبال والهضاب بمثابة التخوم الفاصلة بين دول القارة، وبإزالة الغابات انكشفت الأرض، وبالتالي رُسمت الحدود الخطية للفصل بين الدول بدلًا من التخوم.</p>
+<p><b>٢) الحاجة إلى تنمية المناطق الهامشية:</b> نشأ الحد السياسي الخطي لأن كلا الطرفين لم يعد راضيًا عن الوضع الغامض لمناطقها الهامشية كالمناطق الصحراوية مثلًا، مما دفعهما إلى تنمية هذه المناطق واستثمارها واكتشاف ما بها من موارد اقتصادية، وبالتالي ترسيم الحدود الخطية على اليابس أو على المسطحات المائية المشتركة بينهما.</p>
+<p><b>٣) المعاهدات المبرمة بين الدول:</b> ظهرت الحدود السياسية الخطية أيضًا نتيجة لإبرام المعاهدات بين الدول، وكثير من حدود العالم اليوم جاء تحديدها بناءً على معاهدة خطية دولية قوية على جانبيها الطبيعة.</p>
+<p><b>٤) تقسيم الاستعمار لمستعمراته:</b> أدى تقسيم الاستعمار لمستعمراته إلى نشأة الكثير من الحدود السياسية، خاصة في المستعمرات الأوروبية بقارات إفريقيا وآسيا وأمريكا الجنوبية.</p>
+<p><b>٥) الحروب:</b> كانت الحروب ذات أثر واضح على نشأة الحدود الخطية، كمثال على ذلك حدود الممالك والمغلوب، وحدود الهدنة التي أصبحت بمثابة حدود سياسية.</p>
+
+</section>
+<section class="body-sec">
+<h2>رابعًا: مراحل تخطيط الحدود السياسية</h2>
+
+<p>لا تلجأ الدول إلى تخطيط الحدود السياسية في منطقة من المناطق إلا إذا أقبل الناس عليها وعمروها ثم استغلوها، وأصبح لازمًا عليهم تعيين الحد السياسي الذي يفصل منطقتهم عن المناطق المجاورة حتى لا يتعدى عليها أحد. ويتم تخطيط وترسيم الحدود بين الدول بأربع مراحل:</p>
+<p><b>١) المرحلة الأولى: التعريف والتخطيط:</b> حيث تُوضع معاهدة الحدود في هذه المرحلة، وتشتمل المعاهدة على وصف الحدود والمناطق التي ستحكمها، وكلما كان الوصف دقيقًا ومفصلًا كلما قلت احتمالات الاحتكاك والنزاع والعكس صحيح.</p>
+<p><b>٢) المرحلة الثانية: التحديد:</b> يتم في هذه المرحلة تحديد الحد؛ فبعد الانتهاء من صياغة معاهدة الحد تُعطى للجنة الجغرافية التي تستعين بالخرائط التفصيلية والصور الجوية والمرئيات الفضائية لتحديد الحد وموقعه على الخرائط. وتبرز في هذه المرحلة المسائل الصغيرة (كمزرعة أو قرية يقع جزء منها في دولة والجزء الآخر في دولة ثانية)، مما قد يؤدي إلى تغيير مسار الحد عدة مئات من الأمتار هنا أو هناك.</p>
+<p><b>٣) المرحلة الثالثة: التثبيت:</b> يتم في هذه المرحلة تعيين خط الحد على الطبيعة وتطبيقه على الخريطة، ويُستعان فيها بعدة أشياء منها: نصوص المعاهدة، والمعلومات التي جمعها الجغرافيون في المرحلة الثانية، والخرائط التفصيلية. وتُستخدم طرق مختلفة في تثبيت الحد مثل الأسلاك الشائكة وأنابيب التفتيش أو الأسمنت المسلح أو بناء الأسوار.</p>
+<p><b>٤) المرحلة الرابعة: إدارة الحد:</b> يتم في هذه المرحلة المحافظة على الحد الخطي السياسي واستبقاء فعاليتها وحراسته، ويتم الاتفاق فيها على: منافذ عبور الحد، ونقاط التفتيش والجمارك والحراسة والتحصينات، ولجان فض المنازعات ووسائلها.</p>
+
+</section>
+<section class="body-sec">
+<h2>خامسًا: وظائف الحدود السياسية</h2>
+
+<p>تتعدد وظائف الحدود السياسية باعتبارها خط انتهاء سيادة دولة وبداية سيادة دولة أخرى:</p>
+<p><b>١) الفصل بين الدول:</b> تلعب الحدود دورًا رئيسًا في الفصل بين الدول، وذلك من خلال توقيع اتفاقيات موثقة في وثائق رسمية بين الدول وموقعتها على الخرائط، وبناءً على ذلك توضع على طول الحدود الحواجز ونقاط التفتيش ومراكز الحراسة والمراقبة الحدودية الخاصة بالدول، بجانب المنافذ الجمركية، وكذلك علامات الحدود بأشكالها وأنواعها المختلفة.</p>
+<p><b>٢) الحماية والأمن:</b> وهي تعد الوظيفة الأكثر أهمية؛ حيث كان الغرض الأساسي من إقامة الحدود في الماضي هو الأمن والحماية من الاعتداءات الغاشمة، وتتركز الدفاعات العسكرية على طول الحدود خاصة في القطاعات المعرضة للأخطار من الغزو والتهريب. وقد ساهمت التقنية الحديثة بدور كبير في حماية الحدود من خلال المراقبة الجوية والأقمار الصناعية، وفي نفس الوقت أثرت التطورات الحديثة التي طرأت على وسائل الحرب — خاصة في مداها وسرعتها وفعاليتها وتخطيها للعقبات الطبيعية كالجبال — على وظيفة الحد الأمنية، وبذلك تسقط نظرية الحد الآمن.</p>
+<p><b>٣) الحماية الاقتصادية:</b> تحدد الحدود السياسية لضبط كل دولة على الموارد، كذلك من خلال الحدود تراقب الدول تدفق السلع والبضائع عبر الحدود في الاتجاهين، وتحاول منع تهريب السلع، كما تحدد الدول الرسوم الجمركية على السلع المستوردة لحماية منتجاتها المحلية، وتسهم في حماية المواطنين من خلال فحص المنتجات المستوردة وتحديد مدى صلاحيتها أو جودتها للاستخدام. ولكي لا تتضارب مصالح الدول عند استثمار مواردها الموجودة عند حدودها، تعمد الدول إلى: تعيين حدودها بدقة حتى لا تحدث منازعات بين الدول نتيجة استغلال هذه الموارد، وعقد اتفاقيات خاصة بتقاسم كل دولة للثروات التي توجد على الحدود كالبترول والغاز الطبيعي والثروات المعدنية التي توجد في باطن الأرض على جانبي خط الحدود (سواء كان بريًا أو بحريًا)، مثل البترول والغاز الطبيعي بين دول الخليج وبين ليبيا وتونس.</p>
+<p><b>٤) الوظيفة السياسية والقانونية للحد:</b> يتكون النظام السياسي العالمي من دول مستقلة ذات سيادة تفصل بينها حدود سياسية، وتسعى كل دولة إلى المحافظة على شخصيتها السياسية داخل حدودها من خلال منع دخول الأشخاص غير المرغوب فيهم خشية تهديد التماسك القومي للبلاد، كما يُمنع على الحدود عبور الصحف والمجلات والكتب التي تمس سلامة الوطن. ومن هنا نجد أن الحد السياسي هو الذي يحدد القوانين التي سيخضع لها كل فرد من الأفراد ما دام يعيش داخل الحدود السياسية للدولة، حتى وإن لم يكن من مواطنيها.</p>
+
+</section>
+<section class="body-sec">
+<h2>أسئلة الكتاب</h2>
+<details class="qa"><summary>1. ما المقصود بالحدود السياسية؟ وما الذي يحدده الحد السياسي؟</summary><div class="qa-a">خطوط ترسم على الخريطة تحدد الرقعة الأرضية التي تمارس عليها الدولة نفوذها السيادي، ولا بد أن تعترف بها الدول المجاورة والمجتمع الدولي. ويحددها: المساحة الأرضية التي تفرض الدولة عليها سيادتها، والموارد السطحية والباطنية والبحرية الداخلة ضمن حدودها، والمجال الجوي والبحري التابع لسيادتها.</div></details>
+<details class="qa"><summary>2. ما الفرق بين الحدود السياسية والتخوم؟</summary><div class="qa-a">الحدود خطوط تفصل بين الدول وقد لا تتمادى بوصات، وهي ظاهرة بشرية وقانونية تحدد نطاق سيادة الدولة، وقابلة للتقلب في حالة الحرب، ولا تعترف بها سوى الدول ذات الحدود المشتركة. أما التخوم فمناطق جغرافية لها مساحة وعرضها كيلومترات، وهي ظاهرة جغرافية ليس لها أساس قانوني أو معاهدة محددة، وقد لا يمكن تحريكها، وتفصل أحيانًا دولًا لها مساحة كالهضاب والجبال.</div></details>
+<details class="qa"><summary>3. اذكر العوامل المؤثرة على نشأة الحدود السياسية.</summary><div class="qa-a">زيادة عدد السكان، والحاجة إلى تنمية المناطق الهامشية، والمعاهدات المبرمة بين الدول، وتقسيم الاستعمار لمستعمراته، والحروب.</div></details>
+<details class="qa"><summary>4. ما مراحل تخطيط الحدود السياسية؟</summary><div class="qa-a">أربع مراحل: التعريف والتخطيط (وضع معاهدة الحدود بوصف دقيق)، والتحديد (تحديد الحد على الخرائط باللجنة الجغرافية والصور الجوية)، والتثبيت (تعيين خط الحد على الطبيعة وتطبيقه على الخريطة بالأسلاك الشائكة أو الأسوار)، وإدارة الحد (المحافظة عليه وحراسته والاتفاق على منافذ العبور ونقاط التفتيش ولجان فض المنازعات).</div></details>
+<details class="qa"><summary>5. اذكر وظائف الحدود السياسية.</summary><div class="qa-a">الفصل بين الدول، والحماية والأمن، والحماية الاقتصادية، والوظيفة السياسية والقانونية للحد.</div></details>
+<details class="qa"><summary>6. علل: تعد وظيفة الحماية والأمن من أهم وظائف الحدود السياسية.</summary><div class="qa-a">لأن الغرض الأساسي من إقامة الحدود في الماضي كان الأمن والحماية من الاعتداءات الغاشمة، وتتركز الدفاعات العسكرية على طول الحدود خاصة في القطاعات المعرضة للغزو والتهريب. وقد ساهمت التقنية الحديثة في حماية الحدود بالمراقبة الجوية والأقمار الصناعية، كما أن تطور وسائل الحرب في مداها وسرعتها جعلها تتخطى العقبات الطبيعية كالجبال، وبذلك تسقط نظرية الحد الآمن.</div></details>
+</section>
+<div class="src"><b>المصدر:</b> الجغرافيا السياسية — الصف الثالث الثانوي، كتاب الطالب، الفصل الدراسي الأول، وزارة التربية والتعليم والتعليم الفني، طبعة ٢٠٢٦/٢٠٢٧م.
+<span>الموضوع في الكتاب: الوحدة الثانية، الدرس الأول — الحدود السياسية، ص ٤٤–٥٠.</span></div>
+<div class="lesson-nav">
+<a href="geography-l5.html">→ الدرس السابق: النظام السياسي والانتخابات</a>
+<a href="geography-l7.html">الدرس التالي: الحدود السياسية في العالم ←</a>
+</div>
+</section>
+</main>
+<footer>مادة الجغرافيا — الصف الثالث الثانوي</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>
