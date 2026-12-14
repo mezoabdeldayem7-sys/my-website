@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="اختبار اختيار من متعدد على ازدواجية الموجة والجسيم: 14 سؤال بوقت محدد، نتيجة فورية، ومراجعة أخطاء.">
+<title>اختبار الباب الخامس: ازدواجية الموجة والجسيم | أكاديمية الفيزياء</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="print-watermark.css">
+<style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+.topbar{position:sticky;top:0;z-index:60;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1000px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;color:var(--gold);font-size:17px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-link{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 11px;border-radius:10px;font-size:12.5px}
+.hero{max-width:1000px;margin:22px auto 14px;padding:0 18px}
+.hero-card{position:relative;overflow:hidden;padding:26px 24px;border:1px solid #59491f;border-radius:20px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"🎯";position:absolute;left:4%;top:2%;font-size:96px;opacity:.06;transform:rotate(-10deg)}
+.eyebrow{display:inline-block;padding:4px 11px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(24px,6vw,36px);line-height:1.4;margin:12px 0 6px}
+.hero p{max-width:640px;color:var(--muted);margin:0;font-size:14.5px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:6px 10px}
+.wrap{max-width:1000px;margin:auto;padding:0 18px 46px}
+.exambar{position:sticky;top:var(--topbar-h,0px);z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px;box-shadow:0 10px 30px #0004}
+.bar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font-weight:800;font-size:18px;color:var(--gold2);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.timer.warn{color:var(--red)}
+.bar-note{font-size:12.5px;color:var(--muted)}
+.bar-note b{color:var(--text)}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:9px 16px;font:inherit;font-weight:bold;font-size:14px;cursor:pointer}
+.primary-btn{background:linear-gradient(135deg,var(--gold),#c99b3c);color:#171205}
+.secondary-btn{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.primary-btn[disabled],.secondary-btn[disabled]{opacity:.5;cursor:not-allowed}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+.qhead{display:flex;align-items:flex-start;gap:10px}
+.qnum{flex:none;min-width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#e8bd4c1a;color:var(--gold);font-weight:800;font-size:14px}
+.qtext{font-size:15px;line-height:1.95;overflow-wrap:anywhere}
+.qtext .m,.opt .m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.figwrap{margin:12px 0;padding:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.figwrap svg{display:block;width:100%;height:auto;max-height:230px;margin:auto}
+.fig .w{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-linecap:round}
+.fig .hot{stroke:var(--gold);stroke-width:1.7;fill:none;stroke-linecap:round}
+.fig .rod{stroke:var(--gold);stroke-width:4;fill:none;stroke-linecap:round}
+.fig .box{stroke:var(--gold);stroke-width:1.5;fill:var(--panel)}
+.fig .mask{fill:var(--panel);stroke:none}
+.fig .shade{fill:rgba(233,196,106,.28);stroke:var(--gold);stroke-width:1.3}
+.fig .dot{fill:var(--gold);stroke:none}
+.fig .lamp{stroke:var(--gold);stroke-width:1.5;fill:var(--panel)}
+.fig .dash{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4;fill:none}
+.fig .ah{fill:var(--gold)}
+.fig text{font-family:Arial,Tahoma,sans-serif}
+.fig .num{fill:var(--muted);font-size:10.5px;direction:ltr}
+.fig .lab{fill:var(--muted);font-size:11px}
+.fig .sym{fill:var(--text);font-size:11px;font-weight:700;direction:ltr}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font:inherit;font-size:14.5px;text-align:right;cursor:pointer;transition:.16s}
+.opt:hover{border-color:#9c7c32}
+.rvcard .opt{cursor:default}
+.rvcard .opt:hover{border-color:var(--line)}
+.rvcard .opt.right:hover{border-color:var(--green)}
+.rvcard .opt.wrong:hover{border-color:var(--red)}
+.opt .ol{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#e8bd4c1a;color:var(--gold);font-weight:800;font-size:12.5px}
+.opt .ot{flex:1;min-width:0;overflow-wrap:anywhere}
+.opt svg{width:100%;height:auto;max-height:120px;margin-top:6px}
+.opt.sel{border-color:var(--gold);background:#e8bd4c16}
+.opt.right{border-color:var(--green);background:#43c98b1f}
+.opt.wrong{border-color:var(--red);background:#ff73731f}
+.opt[disabled]{cursor:default}
+.result{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid #59491f;border-radius:18px;padding:20px;margin:0 0 14px}
+.result h2{margin:0 0 4px;font-size:19px;color:var(--gold2)}
+.score-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
+.score-big{font-size:40px;font-weight:800;color:var(--gold);line-height:1}
+.score-sub{font-size:14px;color:var(--muted)}
+.result p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.best-line{margin-top:10px;font-size:13.5px;color:var(--gold2)}
+.review-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.review-head h2{font-size:18px;margin:0;color:var(--gold2)}
+.filters{display:flex;gap:8px}
+.filter-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;cursor:pointer}
+.filter-btn.active{background:var(--gold);color:#171205;border-color:var(--gold)}
+.rvcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px}
+.rvcard.ok{border-color:#2f6b51}
+.rvcard.no{border-color:#7a3b37}
+.rvtop{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-weight:800;font-size:12px}
+.badge.ok{background:#43c98b22;color:var(--green)}
+.badge.no{background:#ff737322;color:var(--red)}
+.ansline{font-size:13.5px;margin-top:8px}
+.ansline b{font-weight:800}
+.ansline.your b{color:var(--red)}
+.ansline.correct b{color:var(--green)}
+.explain{margin-top:8px;font-size:13.5px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.footer{max-width:1000px;margin:auto;padding:16px 18px 40px;color:var(--muted);font-size:12.5px;text-align:center}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--gold:#a87c1f;--gold2:#8a6416;--shadow:0 12px 30px #26344a12}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .opt{background:#fbfbfd}
+body.light-mode .opt.sel{background:#e8bd4c1f}
+body.light-mode .figwrap,body.light-mode .explain{background:#f6f7fa}
+body.light-mode .primary-btn{color:#fff}
+@media(max-width:520px){
+.top-actions .top-link:nth-child(3){display:none}
+.topbar-inner{padding:10px 14px}
+.brand{font-size:15px}
+.top-link{padding:6px 9px;font-size:12px}
+.hero{margin:16px auto 10px;padding:0 14px}
+.hero-card{padding:20px 16px;border-radius:16px}
+.hero h1{font-size:25px}
+.hero p{font-size:13.5px}
+.wrap{padding:0 14px 40px}
+.exambar{padding:8px 10px;gap:8px;border-radius:12px}
+.timer{font-size:16px}
+.bar-note{font-size:11.5px}
+.primary-btn,.secondary-btn{padding:8px 13px;font-size:13px}
+.qcard{padding:13px;border-radius:14px}
+.qtext{font-size:14px}
+.opt{font-size:13.5px;padding:9px}
+.score-big{font-size:34px}
+}
+.egrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ecard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ecard.soon{opacity:.62;border-style:dashed}
+.ehead{display:flex;gap:11px;align-items:flex-start}
+.eicon{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e8bd4c1a;border:1px solid var(--line);font-size:20px}
+.ecard h3{margin:0;font-size:15.5px;line-height:1.6}
+.emeta{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.ebest{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin-top:auto}
+.ebest b{color:var(--gold);font-size:15px}
+.ebest.has{color:var(--text)}
+.ecard .primary-btn{text-align:center;display:block}
+.soon-pill{display:inline-flex;width:fit-content;padding:4px 13px;border-radius:999px;background:#ffffff10;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:bold}
+@media(max-width:640px){.egrid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="physics.html">⚛️ أكاديمية الفيزياء</a>
+    <div class="top-actions">
+      <a class="top-link" href="exams.html" data-i18n-html-en="All exams">كل الاختبارات</a>
+      <a class="top-link" href="ch5.html">الباب الخامس</a>
+      <a class="top-link" href="ch5-questions.html" data-i18n-html-en="Chapter question bank">بنك أسئلة الباب</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-card">
+    <span class="eyebrow" data-i18n-html-en="Chapter الخامس · Exam">الباب الخامس · اختبار</span>
+    <h1 data-i18n-html-en="Chapter الخامس exam: <span style=&quot;color:var(--gold)&quot;>Wave-particle duality</span>">اختبار الباب الخامس: <span style="color:var(--gold)">ازدواجية الموجة والجسيم</span></h1>
+    <p data-i18n-html-en="Multiple-choice questions from this chapter's question bank: a set time, an instant score, and a review of every mistake.">أسئلة اختيار من متعدد من بنك أسئلة الباب، بوقت محدد، ونتيجة فورية، ومراجعة لكل خطأ.</p>
+    <div class="hero-meta">
+      <span class="meta-chip" data-i18n-html-en="14 multiple-choice questions">14 سؤال اختيار من متعدد</span>
+      <span class="meta-chip" data-i18n-html-en="17 minutes">17 دقيقة</span>
+      <span class="meta-chip" data-i18n-html-en="Mistake review after you submit">مراجعة الأخطاء بعد التسليم</span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="exambar">
+    <div class="bar-left">
+      <span class="timer" id="barTimer">--:--</span>
+      <span class="bar-note" id="barNote"></span>
+    </div>
+    <div class="bar-left">
+      <button class="primary-btn" id="submitBtn" type="button" data-i18n-html-en="Submit exam">سلّم الاختبار</button>
+    </div>
+  </div>
+
+  <div id="qlist"></div>
+
+  <div class="result" id="result" hidden></div>
+
+  <div id="reviewWrap" hidden>
+    <div class="review-head">
+      <h2 data-i18n-html-en="Answer review">مراجعة الأسئلة</h2>
+      <div class="filters">
+        <button class="filter-btn active" type="button" data-filter="all" data-i18n-html-en="All questions">كل الأسئلة</button>
+        <button class="filter-btn" type="button" data-filter="wrong" data-i18n-html-en="Mistakes only">الأخطاء بس</button>
+      </div>
+    </div>
+    <div id="reviewList"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="primary-btn" id="retryBtn" type="button" data-i18n-html-en="Try again">إعادة المحاولة</button>
+      <a class="secondary-btn" href="exams.html" data-i18n-html-en="All exams">كل الاختبارات</a>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">جميع الحقوق محفوظة © 2026 · منصة التعلم</footer>
+
+<script>window.EXAM_DATA = {"ch":"5","minutes":17,"qs":[{"q":"منحنى بلانك يبين العلاقة بين:","fig":"","opts":["شدة الإشعاع والطول الموجي","الجهد وشدة التيار","الطاقة والكتلة","التردد وكمية الحركة"],"correct":0,"explain":"<p> — شدة الإشعاع عند كل طول موجي.<\/p>"},{"q":"طبقاً لقانون فين، الطول الموجي عند أقصى شدة إشعاع:","fig":"","opts":["طردي مع درجة الحرارة المطلقة","عكسي مع درجة الحرارة المطلقة","لا يتوقف عليها","يساوي صفراً"],"correct":1,"explain":"<p> — الحرارة الأعلى تعني طولاً موجياً أقصر لقمة المنحنى.<\/p>"},{"q":"الجسم الأسود جسم:","fig":"","opts":["يعكس كل الإشعاع","يمتص كل الإشعاع ويعيد إشعاعه بصورة مثالية","لا يشع","يشع المرئي فقط"],"correct":1,"explain":"<p> — ممتص مثالي وباعث مثالي.<\/p>"},{"q":"طاقة الفوتون:","fig":"","opts":["E = hf","E = mc²","E = ½mv²","E = h/p"],"correct":0,"explain":"<p> — طاقة الفوتون = ثابت بلانك × التردد.<\/p>"},{"q":"لا تشع الذرة:","fig":"","opts":["عند الانتقال بين مستويين","طالما بقيت في مستوى واحد","عند فقد طاقة","عند اكتساب طاقة"],"correct":1,"explain":"<p> — الإشعاع عند الانتقال فقط.<\/p>"},{"q":"الظاهرة الكهروضوئية هي انطلاق إلكترونات بسبب:","fig":"","opts":["تسخين المعدن","سقوط ضوء عليه","مرور تيار","مجال مغناطيسي"],"correct":1,"explain":"<p> — سقوط ضوء بتردد أعلى من الحرج.<\/p>"},{"q":"دالة الشغل تساوي:","fig":"","opts":["h f₀","½mv²","mc²","h/λ"],"correct":0,"explain":"<p> — دالة الشغل = ثابت بلانك × التردد الحرج.<\/p>"},{"q":"معادلة أينشتاين الكهروضوئية:","fig":"","opts":["hf = W − ½mv²","hf = W + ½mv²","W = hf + ½mv²","½mv² = hf + W"],"correct":1,"explain":"<p> — طاقة الفوتون = دالة الشغل + الطاقة الحركية.<\/p>"},{"q":"في ظاهرة كومتون عند اصطدام فوتون بإلكترون حر:","fig":"","opts":["تردد الفوتون يزيد","تردد الفوتون يقل وتزداد سرعة الإلكترون","لا يتغير شيء","يتوقف الإلكترون"],"correct":1,"explain":"<p> — الفوتون يفقد طاقة للإلكترون.<\/p>"},{"q":"كمية حركة الفوتون:","fig":"","opts":["p = mv فقط","p = h/λ","p = ½mv","p = hf"],"correct":1,"explain":"<p> — p = E/c = h/λ.<\/p>"},{"q":"القوة التي يؤثر بها شعاع منعكس قدرته P:","fig":"","opts":["P/c","2P/c","Pc","P/2c"],"correct":1,"explain":"<p> — تغير كمية الحركة لكل فوتون 2h/λ.<\/p>"},{"q":"علاقة دي بروي:","fig":"","opts":["λ = hf","λ = h/p","λ = p/h","λ = hc"],"correct":1,"explain":"<p> — λ = h/p للجسيم الحر.<\/p>"},{"q":"الدليل العملي على الطبيعة الموجية للإلكترونات:","fig":"","opts":["الظاهرة الكهروضوئية","حيود الإلكترونات","ظاهرة كومتون","إشعاع الجسم الأسود"],"correct":1,"explain":"<p> — حيود وتداخل الإلكترونات.<\/p>"},{"q":"المجهر الإلكتروني يستخدم عدسات:","fig":"","opts":["زجاجية","مغناطيسية","مرايا","لا عدسات"],"correct":1,"explain":"<p> — عدسات مغناطيسية لتركيز شعاع الإلكترونات.<\/p>"}]};</script>
+<script src="exam.js"></script>
+<script src="theme.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+<script src="site-analytics.js" defer></script>
+</body>
+</html>

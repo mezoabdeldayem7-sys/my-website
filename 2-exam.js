@@ -1,0 +1,219 @@
+(function () {
+  "use strict";
+  var D = window.EXAM_DATA;
+  var KEY = "examBest_v1";
+  var qs = D.qs;
+  var n = qs.length;
+  var answers = new Array(n).fill(null);
+  var done = false;
+  var submitted = false;
+  var remaining = D.minutes * 60;
+  var timerId = null;
+  var startedAt = Date.now();
+  var filter = "all";
+  var lastScore = null;
+
+  var UI = {
+    ar: {
+      time: "الوقت", answered: "جاوبت", of: "من", submit: "سلّم الاختبار",
+      notAll: "فيه أسئلة لسه من غير إجابة. اضغط تاني لو عايز تسلّم زي ما هو.",
+      timeUp: "الوقت خلص، الاختبار اتسلّم لوحده.",
+      result: "نتيجتك", correctOf: "سؤال صح", usedTime: "الوقت المستغرق",
+      best: "أفضل نتيجة ليك في الباب ده", firstTime: "دي أول محاولة ليك في الباب ده.",
+      newBest: "دي أحسن نتيجة ليك في الباب ده لحد دلوقتي.",
+      review: "مراجعة الأسئلة", all: "كل الأسئلة", wrongOnly: "الأخطاء بس",
+      your: "إجابتك", correct: "الإجابة الصح", noAnswer: "مكتبتش إجابة",
+      explain: "التوضيح", retry: "إعادة المحاولة", back: "كل الاختبارات",
+      msgs: ["ابدأ بمذاكرة الباب تاني، وبعدها ارجع للاختبار.", "محتاج مراجعة للباب ده، راجع الأخطاء تحت.", "كويس، بس لسه فيه أخطاء تراجعها.", "ممتاز، الباب ده بقى في جيبك."]
+    },
+    en: {
+      time: "Time", answered: "Answered", of: "of", submit: "Submit exam",
+      notAll: "Some questions are still unanswered. Press again to submit anyway.",
+      timeUp: "Time is up. The exam was submitted automatically.",
+      result: "Your score", correctOf: "correct", usedTime: "Time used",
+      best: "Your best score on this chapter", firstTime: "This is your first attempt on this chapter.",
+      newBest: "This is your best score on this chapter so far.",
+      review: "Answer review", all: "All questions", wrongOnly: "Mistakes only",
+      your: "Your answer", correct: "Correct answer", noAnswer: "No answer",
+      explain: "Explanation", retry: "Try again", back: "All exams",
+      msgs: ["Review the chapter again, then come back to the exam.", "This chapter needs another pass, check the mistakes below.", "Good, but there are still mistakes to review.", "Excellent, you have this chapter down."]
+    }
+  };
+
+  function lang() { return (window.getSiteLang ? window.getSiteLang() : "ar") === "en" ? "en" : "ar"; }
+  function t(k) { return UI[lang()][k]; }
+  function text(html) {
+    var d = document.createElement("div");
+    d.innerHTML = html || "";
+    return (d.textContent || "").replace(/\s+/g, " ").trim();
+  }
+  function el(id) { return document.getElementById(id); }
+  function pad(x) { return (x < 10 ? "0" : "") + x; }
+  function fmt(sec) {
+    sec = Math.max(0, sec);
+    return pad(Math.floor(sec / 60)) + ":" + pad(sec % 60);
+  }
+
+  function readBest() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function writeBest(obj) {
+    try { localStorage.setItem(KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+
+  function renderQuestions() {
+    var box = el("qlist");
+    var html = "";
+    for (var i = 0; i < n; i++) {
+      var q = qs[i];
+      html += '<article class="qcard" id="q' + i + '"><div class="qhead"><span class="qnum">' + (i + 1) + "</span>";
+      html += '<div class="qtext">' + q.q + "</div></div>";
+      if (q.fig) html += q.fig;
+      html += '<div class="opts">';
+      for (var j = 0; j < q.opts.length; j++) {
+        html += '<button type="button" class="opt" data-q="' + i + '" data-o="' + j + '"><span class="ol">' + "أبجد"[j] + '</span><span class="ot">' + q.opts[j] + "</span></button>";
+      }
+      html += "</div></article>";
+    }
+    box.innerHTML = html;
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest(".opt");
+      if (!b || done) return;
+      var qi = +b.getAttribute("data-q"), oi = +b.getAttribute("data-o");
+      answers[qi] = oi;
+      var card = el("q" + qi);
+      card.querySelectorAll(".opt").forEach(function (o) { o.classList.remove("sel"); });
+      b.classList.add("sel");
+      updateBar();
+    });
+  }
+
+  function updateBar() {
+    var answered = answers.filter(function (a) { return a !== null; }).length;
+    el("barTimer").textContent = fmt(remaining);
+    el("barTimer").classList.toggle("warn", remaining <= 60 && !done);
+    el("barNote").innerHTML = t("answered") + " <b>" + answered + "</b> " + t("of") + " <b>" + n + "</b>";
+  }
+
+  function tick() {
+    if (done) return;
+    remaining--;
+    if (remaining <= 0) { remaining = 0; updateBar(); finish(true); return; }
+    updateBar();
+  }
+
+  function grade() {
+    var score = 0;
+    for (var i = 0; i < n; i++) if (answers[i] === qs[i].correct) score++;
+    return score;
+  }
+
+  function finish(auto) {
+    if (done) return;
+    done = true;
+    clearInterval(timerId);
+    var score = grade();
+    var pct = Math.round((score / n) * 100);
+    var used = Math.min(D.minutes * 60, Math.round((Date.now() - startedAt) / 1000));
+    lastScore = { score: score, pct: pct, used: used };
+
+    var best = readBest();
+    var prev = best[D.ch] || null;
+    var isNew = !prev || pct > prev.pct || (pct === prev.pct && used < prev.used);
+    if (isNew) {
+      best[D.ch] = { score: score, total: n, pct: pct, used: used, at: new Date().toISOString() };
+      writeBest(best);
+    }
+
+    el("qlist").querySelectorAll(".opt").forEach(function (o) { o.disabled = true; });
+    el("submitBtn").disabled = true;
+    el("barTimer").textContent = fmt(remaining);
+
+    var tier = pct >= 90 ? 3 : pct >= 75 ? 2 : pct >= 50 ? 1 : 0;
+    var res = el("result");
+    res.hidden = false;
+    res.innerHTML =
+      "<h2>" + t("result") + "</h2>" +
+      '<div class="score-row"><span class="score-big">' + pct + '%</span>' +
+      '<span class="score-sub">' + score + " " + t("of") + " " + n + " " + t("correctOf") + "</span></div>" +
+      "<p>" + t("msgs")[tier] + "</p>" +
+      '<p class="best-line">' + (auto ? t("timeUp") + " " : "") +
+      t("usedTime") + ": " + fmt(used) + " · " +
+      (prev ? (isNew ? t("newBest") : t("best") + ": " + prev.pct + "%") : t("firstTime")) + "</p>";
+
+    el("reviewWrap").hidden = false;
+    renderReview();
+    el("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderReview() {
+    var box = el("reviewList");
+    var html = "";
+    for (var i = 0; i < n; i++) {
+      var q = qs[i];
+      var ok = answers[i] === q.correct;
+      if (filter === "wrong" && ok) continue;
+      html += '<div class="rvcard ' + (ok ? "ok" : "no") + '"><div class="rvtop">' +
+        '<span class="badge ' + (ok ? "ok" : "no") + '">' + (ok ? "✓" : "✗") + "</span>" +
+        "<span dir=\"ltr\">" + (i + 1) + " / " + n + "</span></div>" +
+        '<div class="qtext">' + q.q + "</div>";
+      if (q.fig) html += q.fig;
+      html += '<div class="opts">';
+      for (var j = 0; j < q.opts.length; j++) {
+        var cls = "opt";
+        if (j === q.correct) cls += " right";
+        else if (answers[i] === j) cls += " wrong";
+        html += '<div class="' + cls + '"><span class="ol">' + "أبجد"[j] + '</span><span class="ot">' + q.opts[j] + "</span></div>";
+      }
+      html += "</div>";
+      if (!ok) {
+        html += '<div class="ansline your"><b>' + t("your") + ":</b> " +
+          (answers[i] === null ? t("noAnswer") : text(q.opts[answers[i]])) + "</div>" +
+          '<div class="ansline correct"><b>' + t("correct") + ":</b> " + text(q.opts[q.correct]) + "</div>";
+      }
+      if (q.explain) html += '<div class="explain"><b>' + t("explain") + ":</b> " + q.explain + "</div>";
+      html += "</div>";
+    }
+    if (!html) html = '<p class="bar-note">' + (lang() === "en" ? "No mistakes. Well done." : "مفيش أخطاء، تمام.") + "</p>";
+    box.innerHTML = html;
+  }
+
+  function wire() {
+    el("submitBtn").addEventListener("click", function () {
+      if (done) return;
+      if (submitted) { finish(false); return; }
+      var missing = answers.filter(function (a) { return a === null; }).length;
+      if (missing > 0) {
+        submitted = true;
+        el("barNote").innerHTML = "<b>" + t("notAll") + "</b>";
+        return;
+      }
+      finish(false);
+    });
+    el("retryBtn").addEventListener("click", function () { location.reload(); });
+    document.querySelectorAll(".filter-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        filter = b.getAttribute("data-filter");
+        document.querySelectorAll(".filter-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
+        renderReview();
+      });
+    });
+    window.addEventListener("site:lang", function () {
+      if (done) { el("reviewWrap").hidden = false; renderReview(); }
+      updateBar();
+    });
+    window.addEventListener("resize", setBarTop);
+  }
+
+  function setBarTop() {
+    var tb = document.querySelector(".topbar");
+    if (tb) document.documentElement.style.setProperty("--topbar-h", tb.offsetHeight + "px");
+  }
+
+  renderQuestions();
+  updateBar();
+  setBarTop();
+  wire();
+  timerId = setInterval(tick, 1000);
+  window.addEventListener("beforeunload", function () { clearInterval(timerId); });
+})();
