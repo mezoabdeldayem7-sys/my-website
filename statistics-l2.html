@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>الانحدار — الإحصاء</title>
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+.ayah{display:block;margin:16px 0;padding:14px 16px 12px;border:1px solid var(--border);border-inline-start:4px solid var(--gold);background:rgba(231,189,69,.06);border-radius:14px;font-size:19px;line-height:2.3;color:var(--text);word-break:break-word;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+.ayah .ref{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.ayah-inline{color:var(--gold-2);font-weight:700;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.05em}
+body.light-mode .ayah{background:rgba(166,124,13,.07)}
+body.light-mode .ayah-inline{color:#8a6807}
+.src{margin:30px 0 6px;padding:14px 16px;border:1px dashed var(--border);border-radius:14px;background:var(--surface);font-size:13px;color:var(--muted);line-height:1.95}
+.src b{color:var(--gold)}
+.src span{display:block;margin-top:4px}
+.book-table-wrap{overflow-x:auto}
+@media(max-width:520px){.ayah{font-size:17px;padding:12px 13px;line-height:2.2}.src{font-size:12px}}
+.chapter-card.soon{opacity:.55;border-style:dashed}
+.chapter-card.soon .chapter-link{border-style:dashed}
+
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid rgba(231,189,69,.28);padding:10px 12px;text-align:right;vertical-align:top;line-height:1.6}
+.tbl th{background:rgba(231,189,69,.12);color:#e7bd45;font-weight:700}
+.list{margin:10px 0;padding-inline-start:22px}
+.list li{margin:6px 0}
+.note{background:rgba(231,189,69,.08);border-inline-start:3px solid #e7bd45;padding:10px 14px;border-radius:8px;margin:12px 0}
+
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid rgba(231,189,69,.28);padding:10px 12px;text-align:right;vertical-align:top;line-height:1.6}
+.tbl th{background:rgba(231,189,69,.12);color:#e7bd45;font-weight:700}
+.list{margin:10px 0;padding-inline-start:22px}
+.list li{margin:6px 0}
+.note{background:rgba(231,189,69,.08);border-inline-start:3px solid #e7bd45;padding:10px 14px;border-radius:8px;margin:12px 0}
+
+.fx{background:rgba(231,189,69,.07);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;text-align:center;font-size:17px;line-height:2.1;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 6px;font-size:15px}
+.frac .n{border-bottom:1.5px solid currentColor;padding:0 8px 2px}
+.frac .d{padding:2px 8px 0}
+.small{font-size:14.5px;color:var(--muted)}
+.shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.shapes figure{margin:0;border:1px solid var(--border);border-radius:12px;padding:8px;background:var(--surface);text-align:center}
+.shapes figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.shapes svg{width:100%;height:auto;display:block}
+@media(max-width:600px){.shapes{grid-template-columns:1fr}}
+.tbl td.h{background:rgba(231,189,69,.12);color:var(--gold);font-weight:700;white-space:nowrap}
+.tbl td.n{text-align:center}
+
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid rgba(231,189,69,.28);padding:10px 12px;text-align:right;vertical-align:top;line-height:1.6}
+.tbl th{background:rgba(231,189,69,.12);color:#e7bd45;font-weight:700}
+.list{margin:10px 0;padding-inline-start:22px}
+.list li{margin:6px 0}
+.note{background:rgba(231,189,69,.08);border-inline-start:3px solid #e7bd45;padding:10px 14px;border-radius:8px;margin:12px 0}
+
+.fx{background:rgba(231,189,69,.07);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;text-align:center;font-size:17px;line-height:2.1;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 6px;font-size:15px}
+.frac .n{border-bottom:1.5px solid currentColor;padding:0 8px 2px}
+.frac .d{padding:2px 8px 0}
+.small{font-size:14.5px;color:var(--muted)}
+.shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.shapes figure{margin:0;border:1px solid var(--border);border-radius:12px;padding:8px;background:var(--surface);text-align:center}
+.shapes figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.shapes svg{width:100%;height:auto;display:block}
+@media(max-width:600px){.shapes{grid-template-columns:1fr}}
+.tbl td.h{background:rgba(231,189,69,.12);color:var(--gold);font-weight:700;white-space:nowrap}
+.tbl td.n{text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">📊</span> الإحصاء</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero">
+<a class="back-link" href="statistics.html">→ رجوع لقسم الإحصاء</a>
+<span class="eyebrow">📊 الإحصاء · الوحدة الأولى: الارتباط والانحدار</span>
+<h1>الانحدار <span>Regression</span></h1>
+<p class="meta-line">الدرس ٢ من ١٥ · الصف الثالث الثانوي · الوحدة الأولى: الارتباط والانحدار</p>
+</section>
+<section class="section lesson-ar">
+<p class="intro">بعد أن عرفنا قوة العلاقة بين متغيرين واتجاهها، يأتي الانحدار ليعطينا المعادلة التي نقدّر بها قيمة أحد المتغيرين بمعلومية الآخر. هذا الدرس يشرح معادلة خط الانحدار وطريقة المربعات الصغرى وأشكال العلاقة، مع أمثلة محلولة وتمارين الكتاب كاملة.</p>
+<section class="body-sec">
+<h2>١. من الارتباط إلى الانحدار</h2>
+
+<p>درسنا في الدرس السابق الارتباط بين متغيرين: هل يوجد بينهما علاقة؟ وما نوعها؟ وما قوتها؟ ومعامل الارتباط يصف العلاقة ولا يستخدم في التنبؤ. وفي هذا الدرس ننتقل خطوة أبعد: نبحث عن العلاقة الرياضية التي تربط المتغيرين، ويمكن بواسطتها تقدير قيمة أحدهما إذا عُلمت قيمة الآخر.</p>
+<p><b>فكر وناقش:</b> في إحدى المزارع سُجِّلت مساحة الأرض المنزرعة بكل محصول وكمية الإنتاج. هل يمكن تقدير إنتاج محصول جديد بمعلومية مساحته؟ وكيف؟</p>
+
+</section>
+<section class="body-sec">
+<h2>٢. تعريف الانحدار</h2>
+
+<p><b>الانحدار:</b> أسلوب إحصائي يمكن بواسطته تقدير قيمة أحد المتغيرين بمعلومية قيمة المتغير الآخر.</p>
+<p>فالمتغير الذي نقدّر قيمته يسمى <b>المتغير التابع</b> (ص)، والمتغير الذي نستخدم قيمته في التقدير يسمى <b>المتغير المستقل</b> (س). ويمكن تسمية المتغير التابع «المتغير المعتمد» والمتغير المستقل «المتغير المفسِّر».</p>
+
+</section>
+<section class="body-sec">
+<h2>٣. أنواع الانحدار</h2>
+
+<p>يتوقف نوع الانحدار على عدد المتغيرات المستقلة وشكل العلاقة بينها وبين المتغير التابع، ويُقسم إلى:</p>
+<ol class="list">
+<li><b>الانحدار البسيط الخطي:</b> يوجد فيه متغير مستقل واحد، والعلاقة بينه وبين المتغير التابع خطية (تمثلها نقط تقع حول خط مستقيم).</li>
+<li><b>الانحدار المتعدد:</b> يوجد فيه أكثر من متغير مستقل واحد.</li>
+<li><b>الانحدار غير الخطي:</b> يوجد فيه متغير مستقل واحد أو أكثر، والعلاقة بينه وبين المتغير التابع غير خطية (منحنى).</li>
+</ol>
+<p>ويهتم هذا الدرس بالانحدار البسيط الخطي.</p>
+
+</section>
+<section class="body-sec">
+<h2>٤. أشكال العلاقة بين متغيرين</h2>
+
+<p>عند تمثيل أزواج القيم (س، ص) بيانيًّا في شكل الانتشار، وفي كل شكل نرسم الخط المستقيم الذي يمثل أفضل تمثيل لهذه النقاط، تظهر الصور الست الآتية:</p>
+
+<div class="shapes">
+<figure><svg viewBox="0 0 120 100"><line x1="16" y1="86" x2="112" y2="86" stroke="#aab2c0"/><line x1="16" y1="86" x2="16" y2="8" stroke="#aab2c0"/><line x1="24" y1="74" x2="106" y2="26" stroke="#2f80ed" stroke-width="2"/><circle cx="30" cy="70" r="2.6" fill="#d63384"/><circle cx="44" cy="60" r="2.6" fill="#d63384"/><circle cx="58" cy="52" r="2.6" fill="#d63384"/><circle cx="72" cy="44" r="2.6" fill="#d63384"/><circle cx="86" cy="34" r="2.6" fill="#d63384"/><circle cx="100" cy="28" r="2.6" fill="#d63384"/></svg><figcaption>(١) ارتباط طردي تام</figcaption></figure>
+<figure><svg viewBox="0 0 120 100"><line x1="16" y1="86" x2="112" y2="86" stroke="#aab2c0"/><line x1="16" y1="86" x2="16" y2="8" stroke="#aab2c0"/><line x1="24" y1="76" x2="106" y2="22" stroke="#2f80ed" stroke-width="2"/><circle cx="30" cy="70" r="2.6" fill="#d63384"/><circle cx="42" cy="72" r="2.6" fill="#d63384"/><circle cx="52" cy="56" r="2.6" fill="#d63384"/><circle cx="66" cy="50" r="2.6" fill="#d63384"/><circle cx="80" cy="44" r="2.6" fill="#d63384"/><circle cx="92" cy="30" r="2.6" fill="#d63384"/><circle cx="100" cy="24" r="2.6" fill="#d63384"/></svg><figcaption>(٢) ارتباط طردي قوي</figcaption></figure>
+<figure><svg viewBox="0 0 120 100"><line x1="16" y1="86" x2="112" y2="86" stroke="#aab2c0"/><line x1="16" y1="86" x2="16" y2="8" stroke="#aab2c0"/><line x1="24" y1="78" x2="106" y2="24" stroke="#2f80ed" stroke-width="2"/><circle cx="28" cy="80" r="2.6" fill="#d63384"/><circle cx="40" cy="34" r="2.6" fill="#d63384"/><circle cx="50" cy="68" r="2.6" fill="#d63384"/><circle cx="60" cy="30" r="2.6" fill="#d63384"/><circle cx="70" cy="64" r="2.6" fill="#d63384"/><circle cx="84" cy="28" r="2.6" fill="#d63384"/><circle cx="96" cy="60" r="2.6" fill="#d63384"/><circle cx="104" cy="32" r="2.6" fill="#d63384"/></svg><figcaption>(٣) ارتباط طردي متوسط</figcaption></figure>
+<figure><svg viewBox="0 0 120 100"><line x1="16" y1="86" x2="112" y2="86" stroke="#aab2c0"/><line x1="16" y1="86" x2="16" y2="8" stroke="#aab2c0"/><line x1="24" y1="22" x2="106" y2="76" stroke="#2f80ed" stroke-width="2"/><circle cx="30" cy="26" r="2.6" fill="#d63384"/><circle cx="44" cy="34" r="2.6" fill="#d63384"/><circle cx="58" cy="42" r="2.6" fill="#d63384"/><circle cx="72" cy="52" r="2.6" fill="#d63384"/><circle cx="86" cy="60" r="2.6" fill="#d63384"/><circle cx="100" cy="70" r="2.6" fill="#d63384"/></svg><figcaption>(٤) ارتباط عكسي تام</figcaption></figure>
+<figure><svg viewBox="0 0 120 100"><line x1="16" y1="86" x2="112" y2="86" stroke="#aab2c0"/><line x1="16" y1="86" x2="16" y2="8" stroke="#aab2c0"/><line x1="24" y1="20" x2="106" y2="74" stroke="#2f80ed" stroke-width="2"/><circle cx="30" cy="26" r="2.6" fill="#d63384"/><circle cx="42" cy="24" r="2.6" fill="#d63384"/><circle cx="54" cy="40" r="2.6" fill="#d63384"/><circle cx="66" cy="46" r="2.6" fill="#d63384"/><circle cx="80" cy="52" r="2.6" fill="#d63384"/><circle cx="92" cy="66" r="2.6" fill="#d63384"/><circle cx="100" cy="72" r="2.6" fill="#d63384"/></svg><figcaption>(٥) ارتباط عكسي قوي</figcaption></figure>
+<figure><svg viewBox="0 0 120 100"><line x1="16" y1="86" x2="112" y2="86" stroke="#aab2c0"/><line x1="16" y1="86" x2="16" y2="8" stroke="#aab2c0"/><path d="M24 20 C60 26 60 76 106 78" fill="none" stroke="#2f80ed" stroke-width="2"/><circle cx="30" cy="24" r="2.6" fill="#d63384"/><circle cx="42" cy="22" r="2.6" fill="#d63384"/><circle cx="54" cy="34" r="2.6" fill="#d63384"/><circle cx="66" cy="52" r="2.6" fill="#d63384"/><circle cx="80" cy="66" r="2.6" fill="#d63384"/><circle cx="94" cy="74" r="2.6" fill="#d63384"/></svg><figcaption>(٦) ارتباط غير خطي</figcaption></figure>
+</div>
+
+<p class="small">ويعبَّر عن كل شكل من الأشكال السابقة بمعادلة خط مستقيم تُسمى <b>معادلة خط الانحدار</b>، وهي الصورة التي تصف العلاقة بين المتغيرين رياضيًّا.</p>
+
+</section>
+<section class="body-sec">
+<h2>٥. معادلة خط الانحدار</h2>
+
+<p>صورة معادلة خط الانحدار البسيط الخطي هي:</p>
+<div class="fx">ص̂ = أ + ب س</div>
+<p>حيث ص̂ (ص هات) هي القيمة التقديرية للمتغير التابع، س هي قيمة المتغير المستقل، <b>أ</b> مقدار ثابت (الجزء المقطوع من محور الصادات)، و<b>ب</b> معامل الانحدار (ميل الخط).</p>
+
+</section>
+<section class="body-sec">
+<h2>٦. طريقة المربعات الصغرى</h2>
+
+<p>لكي تكون معادلة خط الانحدار ممثلة للعلاقة تمثيلًا جيدًا، يجب أن يكون الخط الذي نختاره أقرب ما يمكن إلى جميع نقاط الانتشار. ويُقاس بُعد النقطة عن الخط بالمقدار (ص − ص̂)، وهو مقدار خطأ التقدير. ولأن مجموع (ص − ص̂) قد يساوي صفرًا بسبب تعادل القيم الموجبة والسالبة، نستخدم مربعات هذه الفروق، ونختار الخط الذي يجعل:</p>
+<div class="fx">Σ (ص − ص̂)² أقل ما يمكن</div>
+<p>ولذلك تسمى هذه الطريقة <b>طريقة المربعات الصغرى</b> (أقل مجموع لمربعات الفروق).</p>
+
+</section>
+<section class="body-sec">
+<h2>٧. قوانين حساب ب و أ</h2>
+
+<p>من شرط أن يكون Σ(ص − ص̂)² أقل ما يمكن، نشتق قيمتي ب و أ من البيانات مباشرة:</p>
+<div class="fx">ب = <span class="frac"><span class="n">ن Σ(س ص) − (Σس)(Σص)</span><span class="d">ن Σس² − (Σس)²</span></span></div>
+<div class="fx">أ = ص̄ − ب س̄ = <span class="frac"><span class="n">Σص − ب Σس</span><span class="d">ن</span></span></div>
+<p class="small">حيث ن عدد أزواج القيم، Σس مجموع قيم المتغير المستقل، Σص مجموع قيم المتغير التابع، Σ(س ص) مجموع حاصل ضرب كل قيمة لـ س في القيمة المقابلة لها من ص، Σس² مجموع مربعات قيم س.</p>
+
+</section>
+<section class="body-sec">
+<h2>٨. استخدامات معادلة خط الانحدار</h2>
+
+<p>بعد الحصول على معادلة خط الانحدار نستخدمها في:</p>
+<ol class="list">
+<li><b>التنبؤ بقيمة المتغير التابع</b> عند قيمة معلومة للمتغير المستقل، بالتعويض في المعادلة.</li>
+<li><b>حساب مقدار الخطأ في التقدير:</b> مقدار الخطأ = |القيمة الجدولية (المشاهدة) − القيمة التي تحقق معادلة خط الانحدار|.</li>
+</ol>
+<p><b>ملاحظة مهمة:</b> لا يصح استخدام معادلة خط الانحدار في التنبؤ بقيم للمتغير المستقل تخرج عن مدى القيم التي بُني عليها الخط، لأن ذلك يجعل التقدير غير دقيق. كما أن معامل الانحدار يدل على نوع الارتباط: إذا كانت قيمته موجبة فالارتباط طردي، وإذا كانت سالبة فالارتباط عكسي.</p>
+<p><b>تفكير ناقد:</b> إذا كانت قيمة معامل الانحدار (ب) سالبة، فما نوع الارتباط بين المتغيرين؟ وإذا كانت موجبة؟</p>
+
+</section>
+<section class="body-sec">
+<h2>٩. مثال (١) محلول</h2>
+
+<p>يبين الجدول الآتي بيانات مساحة الأرض المنزرعة (س) بالفدان، وكمية الإنتاج (ص) بالكيلوجرام في إحدى المزارع. والمطلوب: إيجاد معادلة خط الانحدار، ثم تقدير الإنتاج عندما تكون المساحة ١٠٠ فدان، ثم حساب مقدار الخطأ عند س = ١٢٠.</p>
+<table class="tbl">
+<tr><td class="h">س (المساحة)</td><td class="n">50</td><td class="n">200</td><td class="n">110</td><td class="n">80</td><td class="n">120</td><td class="n">74.5</td><td class="n">88.9</td><td class="n">5.7</td><td class="n">11</td><td class="n">3.2</td></tr>
+<tr><td class="h">ص (الإنتاج)</td><td class="n">140</td><td class="n">500</td><td class="n">400</td><td class="n">300</td><td class="n">356</td><td class="n">240.5</td><td class="n">200.6</td><td class="n">33.5</td><td class="n">69.8</td><td class="n">18.7</td></tr>
+</table>
+<p><b>الحل:</b> باستخدام الآلة الحاسبة (وضع الإحصاء) نحصل على:</p>
+<table class="tbl">
+<tr><td class="h">ن</td><td class="h">Σس</td><td class="h">Σص</td><td class="h">Σس²</td><td class="h">Σ(س ص)</td></tr>
+<tr><td class="n">10</td><td class="n">743.3</td><td class="n">2259.1</td><td class="n">89017.19</td><td class="n">254489.18</td></tr>
+</table>
+<div class="fx">ب = <span class="frac"><span class="n">10 × 254489.18 − 743.3 × 2259.1</span><span class="d">10 × 89017.19 − (743.3)²</span></span> ≈ <b>%(b)s</b></div>
+<div class="fx">أ = <span class="frac"><span class="n">2259.1 − 2.5637 × 743.3</span><span class="d">10</span></span> ≈ <b>35.3501</b></div>
+<p>إذن معادلة خط الانحدار هي:</p>
+<div class="fx">ص̂ = 35.3501 + 2.5637 س</div>
+<p><b>أولًا:</b> تقدير الإنتاج عندما تكون المساحة س = ١٠٠ فدان:</p>
+<div class="fx">ص̂ = 35.3501 + 2.5637 × ١٠٠ = <b>291.72 كيلوجرام</b></div>
+<p><b>ثانيًا:</b> مقدار الخطأ عند س = ١٢٠ (والقيمة الجدولية المقابلة ص = ٣٥٦):</p>
+<div class="fx">ص̂ = 35.3501 + 2.5637 × ١٢٠ = 342.99 ⟵ الخطأ = |٣٥٦ − 342.99| = <b>13.01</b></div>
+
+</section>
+<section class="body-sec">
+<h2>١٠. استخدام برنامج Excel</h2>
+
+<p>يمكن إيجاد معادلة خط الانحدار بالحاسب باستخدام برنامج Excel على النحو الآتي:</p>
+<ol class="list">
+<li>نُدخل قيم س في عمود وقيم ص في عمود آخر.</li>
+<li>نُحدد البيانات، ثم من قائمة Insert نختار Scatter لعمل شكل الانتشار (XY Scatter).</li>
+<li>نضغط بزر الفأرة الأيمن على إحدى النقاط فتظهر قائمة، نختار منها Add Trendline.</li>
+<li>من نافذة Add Trendline نختار Linear (الخط المستقيم)، ثم نعلّم على Display equation on chart.</li>
+<li>نضغط OK فيظهر خط الانحدار على الشكل، وتظهر معادلته مكتوبة عليه.</li>
+</ol>
+<p>وقد طبّقنا ذلك على بيانات المثال (١) فظهرت المعادلة: Y = 2.5637X + 35.35، وهي نفس المعادلة التي حصلنا عليها بالحل الحسابي.</p>
+
+</section>
+<section class="body-sec">
+<h2>١١. استخدام برنامج SPSS</h2>
+
+<p>ويمكن أيضًا استخدام برنامج SPSS للحصول على معادلة خط الانحدار: نُدخل البيانات في عمودين (X و Y)، ثم من قائمة Analyze نختار Regression ← Linear، فنُحدد المتغير التابع والمتغير المستقل، ثم نضغط OK. ويظهر في جدول Coefficients مقدار الثابت (Constant) ومقدار معامل الانحدار، ومنهما نكتب معادلة خط الانحدار.</p>
+
+</section>
+<section class="body-sec">
+<h2>١٢. مثال (٢) محلول</h2>
+
+<p>يبين الجدول الآتي بيانات عن متوسط سعر برميل البترول (س) بالدولار، ومعدلات النمو الاقتصادي (ص) في إحدى الدول خلال ثماني سنوات. والمطلوب: رسم شكل الانتشار وتحديد نوع الارتباط، ثم إيجاد معادلة خط الانحدار، ثم التنبؤ بمعدل النمو عندما يكون سعر البرميل ١٥ دولارًا ثم ٣٥ دولارًا.</p>
+<table class="tbl">
+<tr><td class="h">س</td><td class="n">36</td><td class="n">40</td><td class="n">36.2</td><td class="n">31.1</td><td class="n">29.7</td><td class="n">16.3</td><td class="n">18.7</td><td class="n">14.6</td></tr>
+<tr><td class="h">ص</td><td class="n">0.91</td><td class="n">3.5</td><td class="n">3.2</td><td class="n">2.7</td><td class="n">2.3</td><td class="n">-1</td><td class="n">-0.9</td><td class="n">-1.6</td></tr>
+</table>
+<p><b>الحل:</b> نكوّن جدول الحساب الآتي:</p>
+<table class="tbl">
+<tr><td class="h">س</td><td class="h">ص</td><td class="h">س²</td><td class="h">ص²</td><td class="h">س ص</td></tr>
+<tr><td class="n">36</td><td class="n">0.91</td><td class="n">1296</td><td class="n">0.8281</td><td class="n">32.76</td></tr><tr><td class="n">40</td><td class="n">3.5</td><td class="n">1600</td><td class="n">12.25</td><td class="n">140</td></tr><tr><td class="n">36.2</td><td class="n">3.2</td><td class="n">1310.44</td><td class="n">10.24</td><td class="n">115.84</td></tr><tr><td class="n">31.1</td><td class="n">2.7</td><td class="n">967.21</td><td class="n">7.29</td><td class="n">83.97</td></tr><tr><td class="n">29.7</td><td class="n">2.3</td><td class="n">882.09</td><td class="n">5.29</td><td class="n">68.31</td></tr><tr><td class="n">16.3</td><td class="n">−1</td><td class="n">265.69</td><td class="n">1</td><td class="n">−16.3</td></tr><tr><td class="n">18.7</td><td class="n">−0.9</td><td class="n">349.69</td><td class="n">0.81</td><td class="n">−16.83</td></tr><tr><td class="n">14.6</td><td class="n">−1.6</td><td class="n">213.16</td><td class="n">2.56</td><td class="n">−23.36</td></tr>
+<tr><td class="h">Σس = 222.6</td><td class="h">Σص = 9.11</td><td class="h">Σس² = 6884.28</td><td class="h">Σص² = 40.27</td><td class="h">Σ(س ص) = 384.39</td></tr>
+</table>
+<p><b>أولًا:</b> من شكل الانتشار نجد أن النقاط تميل إلى خط مستقيم صاعد، أي أن الارتباط بين سعر البرميل ومعدل النمو الاقتصادي <b>ارتباط طردي</b>.</p>
+<p><b>ثانيًا:</b> نحسب قيمة الثابت ب من العلاقة:</p>
+<div class="fx">ب = <span class="frac"><span class="n">8 × 384.39 − 222.6 × 9.11</span><span class="d">8 × 6884.28 − (222.6)²</span></span> ≈ <b>%(b)s</b></div>
+<div class="fx">أ = <span class="frac"><span class="n">9.11 − 0.1896 × 222.6</span><span class="d">8</span></span> ≈ <b>−4.1368</b></div>
+<p>إذن معادلة خط الانحدار هي:</p>
+<div class="fx">ص̂ = −4.1368 + 0.1896 س</div>
+<p><b>ثالثًا:</b> التنبؤ بمعدل النمو:</p>
+<div class="fx">عندما س = ١٥: ص̂ = −4.1368 + 0.1896 × ١٥ ≈ <b>−1.2928</b></div>
+<div class="fx">عندما س = ٣٥: ص̂ = −4.1368 + 0.1896 × ٣٥ ≈ <b>2.4991</b></div>
+<p class="small">لاحظ الإشارة في التقدير الأول: عندما ينخفض سعر البرميل إلى ١٥ دولارًا يكون معدل النمو التقديري سالبًا، أي انكماشًا اقتصاديًّا، وهو ما يتفق مع ارتباط طردي قوي بين سعر البترول ومعدل النمو.</p>
+
+</section>
+<section class="body-sec">
+<h2>١٣. حاول أن تحل (١)</h2>
+
+<p>في دراسة العلاقة بين الدخل (س) والاستهلاك (ص) بآلاف الجنيهات كانت النتائج: Σس = ١٢٠، Σص = ١٠٠، Σ(س ص) = ٥١٦، Σس² = ٧٢٠، Σص² = ٤١٠، ن = ٤٠. والمطلوب: معامل الارتباط الخطي بين س، ص وتحديد نوعه، ثم معادلة خط الانحدار، ثم التنبؤ بقيمة الاستهلاك (ص) عندما يصل الدخل إلى ١٠٠٠٠ جنيه.</p>
+<p><b>الحل:</b> معامل الارتباط:</p>
+<div class="fx">ر = <span class="frac"><span class="n">40 × ٥١٦ − ١٢٠ × ١٠٠</span><span class="d">√[(40 × ٧٢٠ − ١٢٠²)(40 × ٤١٠ − ١٠٠²)]</span></span> = <span class="frac"><span class="n">٨٦٤٠</span><span class="d">√(١٤٤٠٠ × ٦٤٠٠)</span></span> = <b>0.9</b></div>
+<p>وبما أن ر موجبة وقريبة من الواحد، فالارتباط <b>طردي قوي</b>.</p>
+<div class="fx">ب = <span class="frac"><span class="n">٨٦٤٠</span><span class="d">١٤٤٠٠</span></span> = <b>%(b)s</b> ، أ = <span class="frac"><span class="n">١٠٠ − %(b)s × ١٢٠</span><span class="d">40</span></span> = <b>0.7</b></div>
+<div class="fx">ص̂ = 0.7 + 0.6 س</div>
+<p>وعندما يصل الدخل إلى ١٠٠٠٠ جنيه (أي س = ١٠ بآلاف الجنيهات):</p>
+<div class="fx">ص̂ = 0.7 + 0.6 × ١٠ = <b>6.7</b> ألف جنيه ≈ <b>6700 جنيهًا</b></div>
+
+</section>
+<section class="body-sec">
+<h2>أسئلة الكتاب</h2>
+<details class="qa"><summary>1. المعادلة الإحصائية لمعادلة خط الانحدار حيث ب معامل الانحدار هي: (أ) ص̂ = أ س + ب (ب) ص̂ = أ + ب س (ج) ص̂ = أ ص + ب (د) ص̂ = أ + ب ص</summary><div class="qa-a"><b>(ب)</b> ص̂ = أ + ب س، لأن أ مقدارًا ثابتًا و ب معامل الانحدار (ميل الخط).</div></details>
+<details class="qa"><summary>2. إذا كانت معادلة خط الانحدار هي ص̂ = ٢ + ٠٫٥ س، فإن قيمة ص المتوقعة عندما س = ٦ هي: (أ) ٤ (ب) ٥ (ج) ٧ (د) ٨</summary><div class="qa-a"><b>(ب) ٥</b>، لأن ص̂ = ٢ + ٠٫٥ × ٦ = ٢ + ٣ = ٥.</div></details>
+<details class="qa"><summary>3. إذا وقعت النقطتان (١٠، ١١٫٥)، (٥، ٦٫٥) على خط انحدار ص على س، فإن الارتباط بين س، ص يكون: (أ) طرديًّا (ب) عكسيًّا (ج) تامًّا (د) منعدمًا</summary><div class="qa-a"><b>(ج) تامًّا</b>؛ فالنقطتان تقعان على الخط نفسه، وميل الخط موجب (١)، أي ارتباط طردي تام.</div></details>
+<details class="qa"><summary>4. إذا وقعت النقطتان (٥، ١٣)، (١٤، ٤) على خط انحدار ص على س، فإن جميع النقاط التالية تقع على نفس الخط ما عدا النقطة: (أ) (٥، ١٥) (ب) (١٠، ٨) (ج) (١٢، ٦) (د) (١٣، ٥)</summary><div class="qa-a">معادلة الخط المار بالنقطتين: الميل = (٤ − ١٣) ÷ (١٤ − ٥) = −١، ومنها ص = ١٨ − س. وبالتحقق: (١٠، ٨) و(١٢، ٦) و(١٣، ٥) تحقق المعادلة، أما (٥، ١٥) فلا (١٨ − ٥ = ١٣ لا ١٥). الإجابة <b>(أ)</b>.</div></details>
+<details class="qa"><summary>5. إذا كانت جميع النقاط في شكل الانتشار تقع على خط مستقيم ميله سالب، فإن معامل الارتباط بين س، ص يساوي: (أ) ١ (ب) صفر (ج) −٠٫٥ (د) −١</summary><div class="qa-a"><b>(د) −١</b>؛ الوقوع التام على خط ميله سالب يعني ارتباطًا عكسيًّا تامًّا.</div></details>
+<details class="qa"><summary>6. إذا كانت جميع النقاط في شكل الانتشار تقع على خط مستقيم ميله موجب، فإن معامل الارتباط بين المتغيرين يساوي: (أ) −١ (ب) صفر (ج) ١/٢ (د) ١</summary><div class="qa-a"><b>(د) ١</b>؛ الوقوع التام على خط ميله موجب يعني ارتباطًا طرديًّا تامًّا.</div></details>
+<details class="qa"><summary>7. الجدول الآتي يبين العلاقة بين متغيرين س، ص: س = ٥، ٨، ١٠، ١٤، ١٦، ٢٠ و ص = ٤، ٦، ٩، ١١، ١٢، ١٥. المطلوب: (أ) ارسم شكل الانتشار. (ب) أوجد معادلة خط الانحدار. (ج) تنبأ بقيمة ص عندما س = ١٢.</summary><div class="qa-a"><b>(أ)</b> نرسم النقاط (٥، ٤)، (٨، ٦)، (١٠، ٩)، (١٤، ١١)، (١٦، ١٢)، (٢٠، ١٥) فتظهر في شكل انتشار تميل نقاطه إلى خط مستقيم صاعد (ارتباط طردي).<br><b>(ب)</b> ن = 6، Σس = 73، Σص = 57، Σس² = 1041، Σ(س ص) = 804:<br>ب = (٦ × ٨٠٤ − ٧٣ × ٥٧) ÷ (٦ × ١٠٤١ − ٧٣²) = ٦٦٣ ÷ ٩١٧ ≈ <b>0.723</b><br>أ = (٥٧ − 0.723 × ٧٣) ÷ ٦ ≈ <b>0.7034</b><br>إذن المعادلة: <b>ص̂ = 0.7034 + 0.723 س</b><br><b>(ج)</b> عند س = ١٢: ص̂ = 0.7034 + 0.723 × ١٢ ≈ <b>9.38</b></div></details>
+<details class="qa"><summary>8. من بيانات الجدول الآتي: س = ٢٠، ٣٣، ٣٠، ٤٠، ١٣، ١٥، ٢٦، ٢٥ و ص = ٧، ٨، ٩، ١١، ٤، ٥، ٨، ٩. المطلوب: (أ) تنبأ بقيمة ص عندما س = ٣٥. (ب) أوجد مقدار الخطأ في ص إذا كانت س = ٣٠.</summary><div class="qa-a">ن = 8، Σس = 202، Σص = 61، Σس² = 5684، Σ(س ص) = 1674:<br>ب = (٨ × ١٦٧٤ − ٢٠٢ × ٦١) ÷ (٨ × ٥٦٨٤ − ٢٠٢²) = ١٠٧٠ ÷ ٤٦٦٨ ≈ <b>0.2292</b><br>أ = (٦١ − 0.2292 × ٢٠٢) ÷ ٨ ≈ <b>1.8372</b>، والمعادلة: <b>ص̂ = 1.8372 + 0.2292 س</b><br><b>(أ)</b> عند س = ٣٥: ص̂ ≈ <b>9.86</b><br><b>(ب)</b> عند س = ٣٠: ص̂ ≈ 8.71، والقيمة الجدولية ص = ٩، إذن مقدار الخطأ = |٩ − 8.71| ≈ <b>0.29</b></div></details>
+<details class="qa"><summary>9. في دراسة إحصائية لإيجاد العلاقة بين متغيرين س، ص حصلنا على: ن = ١٠، س̄ = ٨، ص̄ = ١٠، Σ(س ص) = ٨٧٠، Σس² = ٦٦٥، Σص² = ١٤٠٠. أوجد: (أ) معامل الارتباط الخطي. (ب) معادلة خط الانحدار.</summary><div class="qa-a">Σس = ن س̄ = ٨٠، Σص = ن ص̄ = ١٠٠.<br><b>(أ)</b> ر = (١٠ × ٨٧٠ − ٨٠ × ١٠٠) ÷ √[(١٠ × ٦٦٥ − ٨٠²)(١٠ × ١٤٠٠ − ١٠٠²)] = ٧٠٠ ÷ √(٢٥٠ × ٤٠٠٠) = ٧٠٠ ÷ ١٠٠٠ = <b>0.7</b> (ارتباط طردي قوي)<br><b>(ب)</b> ب = ٧٠٠ ÷ ٢٥٠ = <b>2.8</b>، أ = ١٠ − 2.8 × ٨ = <b>−12.4</b>، إذن <b>ص̂ = −12.4 + 2.8 س</b></div></details>
+<details class="qa"><summary>10. إذا كان: Σس = ٣٠، Σص = ٤٠، Σ(س ص) = ١٦٢، Σس² = ٢١٠، Σص² = ٣٠٤، ن = ٦. فأوجد: (أ) معادلة الانحدار. (ب) معامل الارتباط الخطي بين س، ص محددًا نوعه.</summary><div class="qa-a"><b>(أ)</b> ب = (٦ × ١٦٢ − ٣٠ × ٤٠) ÷ (٦ × ٢١٠ − ٣٠²) = −٢٢٨ ÷ ٣٦٠ ≈ <b>−0.6333</b><br>أ = (٤٠ − (−0.6333) × ٣٠) ÷ ٦ ≈ <b>9.8333</b>، إذن <b>ص̂ = 9.8333 − 0.6333 س</b><br><b>(ب)</b> ر = −٢٢٨ ÷ √(٣٦٠ × ٢٢٤) ≈ <b>−0.8029</b>، وهو ارتباط <b>عكسي قوي</b></div></details>
+<details class="qa"><summary>11. الربط بالمبيعات: في أحد أماكن بيع السيارات المستعملة كانت المبيعات على النحو الآتي: عمر السيارة (س) = ٣، ٢، ١، ١، ٥، ٦، ١، ٤ وثمن البيع (ص) = ٥٤، ٨٠، ٧٤، ٩٨، ٤٥، ٤٠، ٨٥، ٦٠. المطلوب: (أ) معامل الارتباط الخطي لبيرسون. (ب) معادلة خط الانحدار.</summary><div class="qa-a">ن = 8، Σس = 23، Σص = 536، Σس² = 93، Σص² = 38846، Σ(س ص) = 1284<br><b>(أ)</b> ر = (٨ × ١٢٨٤ − ٢٣ × ٥٣٦) ÷ √[(٨ × ٩٣ − ٢٣²)(٨ × ٣٨٨٤٦ − ٥٣٦²)] ≈ −٢٠٥٦ ÷ ٢٢٤٦٫٤ ≈ <b>−0.9152</b><br>أي ارتباط عكسي قوي: كلما زاد عمر السيارة قل ثمن بيعها.<br><b>(ب)</b> ب = −٢٠٥٦ ÷ ٢١٥ ≈ <b>−9.5628</b>، أ = (٥٣٦ + 9.5628 × ٢٣) ÷ ٨ ≈ <b>94.493</b>، إذن <b>ص̂ = 94.493 − 9.5628 س</b></div></details>
+<details class="qa"><summary>12. الربط بالاقتصاد: الجدول الآتي يمثل الدخل الشهري (س) والإنفاق (ص) لمجموعة من الأسر بمئات الجنيهات: س = ٣٨، ٢٧، ٣٩، ٤٠، ٥٦، ٦٦، ٤٢، ٤٤ و ص = ١٩، ٢٥، ٢٠، ٢٨، ٣١، ٣٨، ٢٧، ٢٢. المطلوب: (أ) معامل ارتباط بيرسون ونوعه. (ب) معادلة خط الانحدار. (ج) قدّر قيمة الإنفاق إذا كان الدخل ٥٠٠٠ جنيه. (د) مقدار الخطأ في ص إذا كانت س = ٤٠.</summary><div class="qa-a">ن = 8، Σس = 352، Σص = 210، Σس² = 16486، Σص² = 5788، Σ(س ص) = 9643<br><b>(أ)</b> ر = (٨ × ٩٦٤٣ − ٣٥٢ × ٢١٠) ÷ √[(٨ × ١٦٤٨٦ − ٣٥٢²)(٨ × ٥٧٨٨ − ٢١٠²)] ≈ ٣٢٢٤ ÷ ٤١٩٤٫٩ ≈ <b>0.7686</b> ← ارتباط طردي قوي<br><b>(ب)</b> ب = ٣٢٢٤ ÷ ٧٩٨٤ ≈ <b>0.4038</b>، أ = (٢١٠ − 0.4038 × ٣٥٢) ÷ ٨ ≈ <b>8.4825</b>، إذن <b>ص̂ = 8.4825 + 0.4038 س</b><br><b>(ج)</b> الدخل ٥٠٠٠ جنيه أي س = ٥٠ (بمئات الجنيهات): ص̂ ≈ <b>28.67</b> بمئات الجنيهات ≈ <b>2867 جنيهًا</b><br><b>(د)</b> عند س = ٤٠: ص̂ ≈ 24.63، والقيمة الجدولية ص = ٢٨، إذن مقدار الخطأ ≈ <b>3.37</b></div></details>
+<details class="qa"><summary>13. الربط بالأسرة: لدراسة العلاقة بين الدخل (ص) والاستهلاك (س) بمئات الجنيهات شهريًّا في إحدى المدن، أُخذت عينة مكونة من ٤٠ أسرة فأعطت النتائج: Σس = ١٢٠، Σص = ١٠٠، Σ(س ص) = ٥١٦، Σس² = ٧٢٠، Σص² = ٤١٠. (أ) أوجد معادلة خط الانحدار. (ب) تنبأ بدخل الأسرة التي يبلغ استهلاكها ٧٠٠ جنيه شهريًّا.</summary><div class="qa-a"><b>(أ)</b> ب = (٤٠ × ٥١٦ − ١٢٠ × ١٠٠) ÷ (٤٠ × ٧٢٠ − ١٢٠²) = ٨٦٤٠ ÷ ١٤٤٠٠ = <b>0.6</b>، أ = (١٠٠ − 0.6 × ١٢٠) ÷ ٤٠ = <b>0.7</b>، إذن <b>ص̂ = 0.7 + 0.6 س</b><br><b>(ب)</b> الاستهلاك ٧٠٠ جنيه أي س = ٧ (بمئات الجنيهات): ٧ = 0.7 + 0.6 س ← س ≈ <b>10.5</b> بمئات الجنيهات ≈ <b>1050 جنيهًا</b></div></details>
+</section>
+<div class="src"><b>المصدر:</b> الإحصاء — الصف الثالث الثانوي، كتاب الطالب، الفصل الدراسي الأول، وزارة التربية والتعليم والتعليم الفني، طبعة ٢٠٢٦/٢٠٢٧م.
+<span>الموضوع في الكتاب: الوحدة الأولى، الدرس الثاني — الانحدار، ص ١٦–٢٥، وتمارين (٢−١) ص ٢٤–٢٥.</span></div>
+<div class="lesson-nav">
+<a href="statistics-l1.html">→ الدرس السابق: الارتباط</a>
+<a href="statistics-l3.html">الدرس التالي: الساق والأوراق ←</a>
+</div>
+</section>
+</main>
+<footer>مادة الإحصاء — الصف الثالث الثانوي · وزارة التربية والتعليم</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>
