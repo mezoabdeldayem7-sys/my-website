@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+
+<title>التوزيع الطبيعي — الإحصاء</title>
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+.ayah{display:block;margin:16px 0;padding:14px 16px 12px;border:1px solid var(--border);border-inline-start:4px solid var(--gold);background:rgba(231,189,69,.06);border-radius:14px;font-size:19px;line-height:2.3;color:var(--text);word-break:break-word;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+.ayah .ref{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.ayah-inline{color:var(--gold-2);font-weight:700;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.05em}
+body.light-mode .ayah{background:rgba(166,124,13,.07)}
+body.light-mode .ayah-inline{color:#8a6807}
+.src{margin:30px 0 6px;padding:14px 16px;border:1px dashed var(--border);border-radius:14px;background:var(--surface);font-size:13px;color:var(--muted);line-height:1.95}
+.src b{color:var(--gold)}
+.src span{display:block;margin-top:4px}
+.book-table-wrap{overflow-x:auto}
+@media(max-width:520px){.ayah{font-size:17px;padding:12px 13px;line-height:2.2}.src{font-size:12px}}
+.chapter-card.soon{opacity:.55;border-style:dashed}
+.chapter-card.soon .chapter-link{border-style:dashed}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+.tblwrap .tbl{margin:0}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">📊</span> الإحصاء</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero">
+<a class="back-link" href="statistics.html">→ رجوع لقسم الإحصاء</a>
+<span class="eyebrow">الإحصاء · الوحدة الخامسة · الدرس ٥-١</span>
+<h1>التوزيع <span>الطبيعي</span></h1>
+<p class="meta-line">منحنى الجرس وخصائصه، والتوزيع الطبيعي المعياري، وتحويل المتغير الطبيعي إلى ص، وقراءة جدول المساحات، وحساب الاحتمالات وإيجاد قيمة ك، مع أمثلة الكتاب محلولة وتمارين ٥-١.</p>
+</section>
+<section class="section lesson-ar">
+<p class="intro">أطوال البالغين، وأوزان الأطفال عند الولادة، ودرجات الذكاء: أعداد كثيرة في الطبيعة تتوزع حول قيمة متوسطة، وتقل كلما بعدنا عنها في الاتجاهين. هذا الشكل المتكرر هو التوزيع الطبيعي، ومنحناه هو منحنى الجرس الذي يقوم عليه حساب معظم الاحتمالات في هذا الدرس.</p>
+
+<section class="body-sec">
+<h2>١. المتغير العشوائي الطبيعي</h2>
+<p>يُعد التوزيع الطبيعي من أهم التوزيعات الاحتمالية المتصلة، لما له من خصائص نظرية مهمة، وما يمكن أن تنتجه من نتائج عند تطبيقه على ظواهر حقيقية مثل أطوال البالغين، وأوزان الأطفال عند الولادة، ودرجات الذكاء وغيرها.</p>
+<p>ويوصف التوزيع الطبيعي بمعادلة رياضية تحدد منحناه، وهي تعطينا توزيعًا احتماليًا يمكن أن يأخذ أي قيمة في فترة من الأعداد الحقيقية. ويشبه هذا المنحنى شكل الجرس، وهو متماثل حول المستقيم س = μ (المتوسط)، والانحراف المعياري σ، ويمتد طرفاه إلى ما لا نهاية مقتربًا من المحور الأفقي.</p>
+<p>ويقال للمتغير العشوائي المتصل إنه <b>متغير عشوائي طبيعي</b> إذا كان مداه محددًا بالفترة [−∞، ∞]، وكانت دالة كثافة الاحتمال له ممثلة بمنحنى على شكل الجرس (المنحنى الطبيعي)، ويُسمى منحنى دالة الكثافة بالمنحنى الطبيعي أو «منحنى جاوس».</p>
+<p>ويتحدد شكل المنحنى الطبيعي بمعرفة قيمتين أساسيتين: المتوسط μ والانحراف المعياري σ للمتغير العشوائي، كما هو موضح بالأشكال في الكتاب.</p>
+</section>
+
+<section class="body-sec">
+<h2>٢. خصائص منحنى التوزيع الطبيعي</h2>
+<ul>
+<li>له قمة واحدة، وطرفاه يمتدان في الاتجاهين إلى ما لا نهاية.</li>
+<li>له محور تماثل يمر بالقمة، ويقطع المحور الأفقي عند س = μ.</li>
+<li>المساحة الواقعة أسفل المنحنى الطبيعي وفوق محور السينات تساوي الواحد الصحيح.</li>
+<li>المستقيم س = μ يقسم المساحة الواقعة تحت المنحنى وفوق محور السينات إلى منطقتين، مساحة كل منهما = ٠٫٥.</li>
+</ul>
+<p class="sub-h">نسب المساحات في الفترات الشهيرة</p>
+<p>يمكن حساب المساحة التقريبية للمنطقة أسفل المنحنى وأعلى محور السينات للفترات الآتية:</p>
+<div class="book-table-wrap"><div class="tblwrap"><table class="book-table">
+<tr><th>الفترة</th><th>نسبة المساحة الكلية</th></tr>
+<tr><td>من μ − σ إلى μ + σ</td><td>٦٨٫٢٦٪</td></tr>
+<tr><td>من μ − ٢σ إلى μ + ٢σ</td><td>٩٥٫٤٤٪</td></tr>
+<tr><td>من μ − ٣σ إلى μ + ٣σ</td><td>٩٩٫٧٤٪</td></tr>
+</table></div></div>
+<div class="note">يجب أن يكون عدد البيانات كبيرًا حتى يكون التوزيع الطبيعي تقريبًا صحيحًا.</div>
+</section>
+<section class="body-sec">
+<h2>٣. التوزيع الطبيعي المعياري والتحويل إلى ص</h2>
+<p>لاحظنا في التوزيع الطبيعي أن الاحتمال يُحسب بمساحة تحت المنحنى، وأن أطوال الفترات تكون من مضاعفات الانحراف المعياري. ولكي يمكن حساب الاحتمال لأي متغير طبيعي، نحوّل التوزيعات الطبيعية إلى توزيعات طبيعية معيارية، وذلك بتحويل قيم المتغير (س) إلى قيم معيارية (ص)، بمعرفة المتوسط μ والانحراف المعياري σ.</p>
+<p>فإذا كان التوزيع الاحتمالي للمتغير العشوائي س طبيعيًا بمتوسط μ وانحراف معياري σ، فإن:</p>
+<div class="note">ص = (س − μ) ÷ σ</div>
+<p>ويكون ص متغيرًا عشوائيًا طبيعيًا معياريًا، أي إن توزيعه طبيعي بمتوسط μ = ٠ وانحراف معياري σ = ١، ونرمز له بـ N(٠، ١).</p>
+<p class="sub-h">خصائص التوزيع الطبيعي المعياري N(٠، ١)</p>
+<ul>
+<li>يقع منحنى التوزيع فوق المحور الأفقي (محور السينات).</li>
+<li>المنحنى متماثل بالنسبة للمحور الرأسي (محور الصادات).</li>
+<li>طرفا المنحنى يمتدان إلى ما لا نهاية دون أن يلتقيا بالمحور الأفقي.</li>
+<li>مساحة المنطقة أسفل المنحنى وفوق المحور الأفقي = ١.</li>
+<li>المحور الرأسي يقسم المساحة تحت المنحنى وفوق المحور الأفقي إلى منطقتين متساويتين، مساحة كل منهما = ٠٫٥.</li>
+<li>يمكن حساب المساحة التقريبية للمنطقة أسفل المنحنى المعياري وفقط فوق الفترة [أ، ب] بواسطة جداول خاصة.</li>
+</ul>
+</section>
+
+<section class="body-sec">
+<h2>٤. جدول المساحات تحت المنحنى المعياري</h2>
+<p>الجدول المرفق بنهاية الكتاب يعطي المساحة بين ص = ٠ و ص = ى (حيث ى قيمة موجبة)، أي ل(٠ ≤ ص ≤ ى). نبحث عن خانة العشرات والآحاد في العمود الأول، وعن خانة الجزء من مائة في الصف الأول، ثم نقرأ المساحة عند التقائهما.</p>
+<div class="book-table-wrap"><div class="tblwrap"><table class="book-table">
+<tr><th>ص</th><th>٠٫٠٠</th><th>٠٫٠١</th><th>٠٫٠٢</th><th>٠٫٠٣</th></tr>
+<tr><td>٠٫٥</td><td>٠٫١٩١٥</td><td>٠٫١٩٥٠</td><td>٠٫١٩٨٥</td><td>٠٫٢٠١٩</td></tr>
+<tr><td>١٫٠</td><td>٠٫٣٤١٣</td><td>٠٫٣٤٣٨</td><td>٠٫٣٤٦١</td><td>٠٫٣٤٨٥</td></tr>
+<tr><td>١٫٥</td><td>٠٫٤٣٣٢</td><td>٠٫٤٣٤٥</td><td>٠٫٤٣٥٧</td><td>٠٫٤٣٧٠</td></tr>
+<tr><td>٢٫٠</td><td>٠٫٤٧٧٢</td><td>٠٫٤٧٧٨</td><td>٠٫٤٧٨٣</td><td>٠٫٤٧٨٨</td></tr>
+<tr><td>٢٫٥</td><td>٠٫٤٩٣٨</td><td>٠٫٤٩٤٠</td><td>٠٫٤٩٤١</td><td>٠٫٤٩٤٣</td></tr>
+</table></div></div>
+<p class="sub-h">كيف نقرأ الجدول؟</p>
+<ul>
+<li>ل(٠ ≤ ص ≤ ٠٫٥) = ٠٫١٩١٥، لأننا نبحث بالصف ٠٫٥ والعمود ٠٫٠٠.</li>
+<li>ل(٠ ≤ ص ≤ ٠٫٤) = ٠٫١٥٥٤.</li>
+<li>ل(٠ ≤ ص ≤ ٠٫٦٣) = ٠٫٢٣٥٧.</li>
+<li>ل(٠ ≤ ص ≤ ٢٫٥٧) = ٠٫٤٩٤٩.</li>
+</ul>
+</section>
+
+<section class="body-sec">
+<h2>٥. قواعد حساب الاحتمالات</h2>
+<p>الجدول يعطي المساحة بين الصفر وى فقط، ولذلك نستخدم التماثل وقواعد الجمع والطرح للحصول على أي مساحة أخرى:</p>
+<p class="sub-h">١) المساحة في الفترة [٠، ى]</p>
+<div class="note">ل(٠ ≤ ص ≤ ٠٫٣) = ٠٫١١٧٩ &nbsp;،&nbsp; ل(٠ ≤ ص ≤ ٠٫٦٤) = ٠٫٢٣٨٩ &nbsp;،&nbsp; ل(٠ ≤ ص ≤ ١٫٧) = ٠٫٤٥٥٤</div>
+<p class="sub-h">٢) المساحة على يمين ى (الذيل الأيمن)</p>
+<div class="note">ل(ص ≥ ى) = ٠٫٥ − ل(٠ ≤ ص ≤ ى)<br>ل(ص ≥ ١٫٤) = ٠٫٥ − ٠٫٤١٩٢ = ٠٫٠٨٠٨</div>
+<p class="sub-h">٣) المساحة على يسار ى (الذيل الأيسر)</p>
+<div class="note">ل(ص ≤ ى) = ٠٫٥ + ل(٠ ≤ ص ≤ ى)<br>ل(ص ≤ ٠٫٩٥) = ٠٫٥ + ٠٫٣٢٨٩ = ٠٫٨٢٨٩</div>
+<p class="sub-h">٤) المساحة في الفترة [−ى، ٠]</p>
+<p>من تماثل المنحنى حول المحور الرأسي فإن المساحة على يسار الصفر تساوي المساحة على يمينه:</p>
+<div class="note">ل(−ى ≤ ص ≤ ٠) = ل(٠ ≤ ص ≤ ى)<br>ل(−١٫٢٥ ≤ ص ≤ ٠) = ٠٫٣٩٤٤ &nbsp;،&nbsp; ل(−١٫٦ ≤ ص ≤ ٠) = ٠٫٤٤٥٢</div>
+<p class="sub-h">٥) المساحة في ذيول القيم السالبة</p>
+<div class="note">ل(ص ≤ −ى) = ٠٫٥ − ل(٠ ≤ ص ≤ ى) &nbsp;←&nbsp; ل(ص ≤ −١٫٦) = ٠٫٥ − ٠٫٤٤٥٢ = ٠٫٠٥٤٨<br>ل(ص ≥ −ى) = ٠٫٥ + ل(٠ ≤ ص ≤ ى) &nbsp;←&nbsp; ل(ص ≥ −٢٫٣٢) = ٠٫٥ + ٠٫٤٨٩٨ = ٠٫٩٨٩٨</div>
+<p class="sub-h">٦) المساحة في فترة متماثلة حول الصفر</p>
+<div class="note">ل(−ى ≤ ص ≤ ى) = ٢ × ل(٠ ≤ ص ≤ ى)<br>ل(−١٫٤ ≤ ص ≤ ١٫٤) = ٢ × ٠٫٤١٩٢ = ٠٫٨٣٨٤<br>ل(−٢٫٢ ≤ ص ≤ ٢٫٢) = ٢ × ٠٫٤٧٧٢ = ٠٫٩٥٤٤</div>
+<p class="sub-h">٧) المساحة بين قيمتين إحداهما سالبة والأخرى موجبة</p>
+<div class="note">ل(أ ≤ ص ≤ ب) = ل(أ ≤ ص ≤ ٠) + ل(٠ ≤ ص ≤ ب)<br>ل(−٠٫٧ ≤ ص ≤ ٢٫٤) = ٠٫٢٥٨٠ + ٠٫٤٩١٨ = ٠٫٧٤٩٨<br>ل(−١٫٦٢ ≤ ص ≤ ٠٫٤٤) = ٠٫٤٤٧٤ + ٠٫١٧٠٠ = ٠٫٦١٧٤</div>
+<p class="sub-h">٨) المساحة بين قيمتين سالبتين أو موجبتين</p>
+<div class="note">ل(أ ≤ ص ≤ ب) = ل(٠ ≤ ص ≤ ب) − ل(٠ ≤ ص ≤ أ)<br>ل(٠٫٤ ≤ ص ≤ ١٫٦) = ٠٫٤٤٥٢ − ٠٫١٥٥٤ = ٠٫٢٨٩٨<br>ل(−١٫٤ ≤ ص ≤ −٠٫٣٤) = ٠٫٤١٩٢ − ٠٫١٣٣١ = ٠٫٢٨٦١</div>
+</section>
+<section class="body-sec">
+<h2>٦. أمثلة محلولة من الكتاب</h2>
+
+<p class="sub-h">مثال ١: أطوال طلاب إحدى المدارس</p>
+<p>إذا كان أطوال طلاب إحدى المدارس تتبع توزيعًا طبيعيًا بمتوسط ١٦٠ سم، وانحراف معياري ٤ سم، اختر طالبًا عشوائيًا، أوجد احتمال أن يكون:</p>
+<p>أ) طوله أقل من ١٥٦ سم. &nbsp; ب) أطول من ١٧٢ سم. &nbsp; ج) محصورًا بين ١٥٦ سم، ١٦٨ سم.</p>
+<p><b>الحل:</b> من المعطيات: μ = ١٦٠، σ = ٤، ونحوّل إلى ص = (س − ١٦٠) ÷ ٤.</p>
+<ul>
+<li>أ) ل(س &lt; ١٥٦) = ل(ص &lt; −١) = ٠٫٥ − ٠٫٣٤١٣ = ٠٫١٥٨٧</li>
+<li>ب) ل(س &gt; ١٧٢) = ل(ص &gt; ٣) = ٠٫٥ − ٠٫٤٩٨٧ = ٠٫٠٠١٣</li>
+<li>ج) ل(١٥٦ &lt; س &lt; ١٦٨) = ل(−١ &lt; ص &lt; ٢) = ٠٫٣٤١٣ + ٠٫٤٧٧٢ = ٠٫٨١٨٥</li>
+</ul>
+<p class="sub-h">حاول أن تحل ١</p>
+<p>إذا كان أوزان الطلاب في إحدى الكليات تتبع توزيعًا طبيعيًا متوسطه ٦٨ كجم وتباينه ١٦ كجم²، أوجد:</p>
+<p>أ) احتمال أن يكون وزن الطالب أكبر من ٧٢ كجم. &nbsp; ب) النسبة المئوية للطلاب الذين تقع أوزانهم بين ٦٤ كجم، ٧٢ كجم. &nbsp; ج) عدد الطلاب الذين يزيد وزنهم عن ٦٤ كجم إذا كان عدد الطلاب ٢٠٠٠ طالب.</p>
+<p><b>الحل:</b> σ = ٤ (الجذر التربيعي للتباين).</p>
+<ul>
+<li>أ) ل(س &gt; ٧٢) = ل(ص &gt; ١) = ٠٫٥ − ٠٫٣٤١٣ = ٠٫١٥٨٧</li>
+<li>ب) ل(٦٤ &lt; س &lt; ٧٢) = ل(−١ &lt; ص &lt; ١) = ٢ × ٠٫٣٤١٣ = ٠٫٦٨٢٦ = ٦٨٫٢٦٪</li>
+<li>ج) ل(س &gt; ٦٤) = ٠٫٥ + ٠٫٣٤١٣ = ٠٫٨٤١٣، والعدد = ٠٫٨٤١٣ × ٢٠٠٠ ≈ ١٦٨٣ طالبًا</li>
+</ul>
+
+<p class="sub-h">مثال ٢: المساحة تحت المنحنى المعياري</p>
+<p>إذا كان ص متغيرًا عشوائيًا طبيعيًا معياريًا، أوجد: أ) ل(ص ≤ ١٫١٢) &nbsp; ب) ل(ص ≥ ١٫٦٤) &nbsp; ج) ل(٠٫٤٨ ≤ ص ≤ ٢٫١)</p>
+<p><b>الحل:</b></p>
+<ul>
+<li>أ) ل(ص ≤ ١٫١٢) = ٠٫٥ + ٠٫٣٦٨٦ = ٠٫٨٦٨٦</li>
+<li>ب) ل(ص ≥ ١٫٦٤) = ٠٫٥ − ٠٫٤٤٩٥ = ٠٫٠٥٠٥</li>
+<li>ج) ل(٠٫٤٨ ≤ ص ≤ ٢٫١) = ٠٫٤٨٢١ − ٠٫١٨٤٤ = ٠٫٢٩٧٧</li>
+</ul>
+<p class="sub-h">حاول أن تحل ٢</p>
+<p>إذا كان ص متغيرًا عشوائيًا طبيعيًا معياريًا، أوجد: ل(٠ ≤ ص ≤ ٠٫٨٢)، ل(ص ≥ ٢٫٣٢)، ل(ص ≤ ١٫٦٤)، ل(١٫٠٨ ≤ ص ≤ ٣٫١٢).</p>
+<p><b>الحل:</b> ٠٫٢٩٣٩ &nbsp;،&nbsp; ٠٫٠١٠٢ &nbsp;،&nbsp; ٠٫٩٤٩٥ &nbsp;،&nbsp; ٠٫٤٩٩١ − ٠٫٣٥٩٩ = ٠٫١٣٩٢</p>
+
+<p class="sub-h">مثال ٣: القيم السالبة</p>
+<p>إذا كان ص متغيرًا عشوائيًا طبيعيًا معياريًا، أوجد: أ) ل(ص ≤ −٠٫٥٦) &nbsp; ب) ل(ص ≥ −١٫٠٦) &nbsp; ج) ل(−١٫٢ ≤ ص ≤ ٢٫٤٨) &nbsp; د) ل(−٢٫٢ ≤ ص ≤ −٠٫٤٦)</p>
+<p><b>الحل:</b></p>
+<ul>
+<li>أ) ل(ص ≤ −٠٫٥٦) = ٠٫٥ − ٠٫٢١٢٣ = ٠٫٢٨٧٧</li>
+<li>ب) ل(ص ≥ −١٫٠٦) = ٠٫٥ + ٠٫٣٥٥٤ = ٠٫٨٥٥٤</li>
+<li>ج) ل(−١٫٢ ≤ ص ≤ ٢٫٤٨) = ٠٫٣٨٤٩ + ٠٫٤٩٣٤ = ٠٫٨٧٨٣</li>
+<li>د) ل(−٢٫٢ ≤ ص ≤ −٠٫٤٦) = ٠٫٤٨٦١ − ٠٫١٧٧٢ = ٠٫٣٠٨٩</li>
+</ul>
+
+<p class="sub-h">مثال ٤: التحويل من متغير طبيعي إلى معياري</p>
+<p>إذا كان س متغيرًا عشوائيًا طبيعيًا متوسطه μ وانحرافه المعياري σ، أوجد: أ) ل(س &gt; μ − ١٫٥σ) &nbsp; ب) ل(س &lt; μ − ٠٫٥σ) &nbsp; ج) ل(μ − ١٫٩٦σ &lt; س &lt; μ + ١٫٩٦σ)</p>
+<p><b>الحل:</b> بقسمة الطرفين على σ بعد طرح μ نحصل على ص مباشرة:</p>
+<ul>
+<li>أ) ل(ص &gt; −١٫٥) = ٠٫٥ + ٠٫٤٣٣٢ = ٠٫٩٣٣٢</li>
+<li>ب) ل(ص &lt; −٠٫٥) = ٠٫٥ − ٠٫١٩١٥ = ٠٫٣٠٨٥</li>
+<li>ج) ل(−١٫٩٦ &lt; ص &lt; ١٫٩٦) = ٢ × ٠٫٤٧٥٠ = ٠٫٩٥</li>
+</ul>
+<p class="sub-h">حاول أن تحل ٤</p>
+<p>أوجد: ل(س &lt; μ − ٢٫١σ)، ل(س &gt; μ + ٠٫٨σ)، ل(μ − ١٫٤٨σ &lt; س &lt; μ + ١٫٤٨σ).</p>
+<p><b>الحل:</b> ٠٫٠١٧٩ &nbsp;،&nbsp; ٠٫٢١١٩ &nbsp;،&nbsp; ٢ × ٠٫٤٣٠٦ = ٠٫٨٦١٢</p>
+
+<p class="sub-h">مثال ٥: إيجاد قيمة ك من مساحة معطاة</p>
+<p>إذا كان ص متغيرًا عشوائيًا طبيعيًا معياريًا، أوجد قيمة ك في كل من الحالات الآتية:</p>
+<p>أ) ل(ص ≥ ك) = ٠٫١٠٥٦ &nbsp; ب) ل(ص ≤ ك) = ٠٫١١٥١ &nbsp; ج) ل(−٠٫٤٤ ≤ ص ≤ ك) = ٠٫٥٥٨٨ &nbsp; د) ل(ك ≤ ص ≤ ٢٫١) = ٠٫٢٩٠٦</p>
+<p><b>الحل:</b></p>
+<ul>
+<li>أ) المساحة &lt; ٠٫٥ وعلامة المتباينة «أكبر من»، لذلك تقع ك في الفترة الموجبة: ل(٠ ≤ ص ≤ ك) = ٠٫٥ − ٠٫١٠٥٦ = ٠٫٣٩٤٤، ومن الجدول ك = ١٫٢٥.</li>
+<li>ب) المساحة &lt; ٠٫٥ وعلامة المتباينة «أقل من»، لذلك تقع ك في الفترة السالبة: ل(ص ≥ ك) = ل(ص ≤ −ك) بالتماثل، و ل(٠ ≤ ص ≤ ك) = ٠٫٥ − ٠٫١١٥١ = ٠٫٣٨٤٩، ومنه ك = −١٫٢.</li>
+<li>ج) أحد طرفي الفترة سالب والآخر موجب: ل(٠ ≤ ص ≤ ك) = ٠٫٥٥٨٨ − ٠٫١٧٠٠ = ٠٫٣٨٨٨، ومن الجدول ك = ١٫٢٢.</li>
+<li>د) طرفا الفترة موجبان: ل(٠ ≤ ص ≤ ك) = ٠٫٩٨٢١ − ٠٫٢٩٠٦ = ٠٫٦٩١٥، ومن الجدول ك = ٠٫٥.</li>
+</ul>
+<p class="sub-h">حاول أن تحل ٥</p>
+<p>أوجد قيمة ك إذا كان: ل(ص ≥ ك) = ٠٫١٩٨٠، ل(ص ≤ ك) = ٠٫١٩٨٠، ل(−٢٫٤ ≤ ص ≤ ك) = ٠٫٧٩٧٠، ل(ك ≤ ص ≤ ٢٫٥) = ٠٫٨٣٢٨.</p>
+<p><b>الحل:</b> ك = ٠٫٨٥ &nbsp;،&nbsp; ك = −٠٫٨٥ &nbsp;،&nbsp; ك = ٠٫٨٦ &nbsp;،&nbsp; ك = −٠٫٩٩</p>
+</section>
+<section class="body-sec">
+<h2>٧. إيجاد المتوسط أو الانحراف المعياري من مساحة معطاة</h2>
+<p class="sub-h">مثال ٦</p>
+<p>إذا كان س متغيرًا عشوائيًا طبيعيًا متوسطه μ وانحرافه المعياري σ، أوجد المطلوب في كل حالة:</p>
+<ul>
+<li>أ) ل(س ≥ ١٨٠) = ٠٫٠٠٦٢، μ = ١٦٥، احسب σ.</li>
+<li>ب) ل(س &gt; ٥٣) = ٠٫٨٦٤٣، σ = ٥، احسب μ.</li>
+<li>ج) ل(س ≤ ١٧٠) = ٠٫٠٢٢٨، σ = ٧، احسب μ.</li>
+<li>د) ل(س ≤ ك) = ٠٫٨٩٤٤، μ = ١٢٥، σ = ٨، احسب ك.</li>
+<li>هـ) ل(س &gt; ك) = ٠٫٩٤٥٢، μ = ٥٠، σ = ٥، احسب ك.</li>
+</ul>
+<p><b>الحل:</b></p>
+<ul>
+<li>أ) ل(ص ≥ ى) = ٠٫٠٠٦٢ ومنه ل(٠ ≤ ص ≤ ى) = ٠٫٤٩٣٨، إذن ى = ٢٫٥، و σ = (١٨٠ − ١٦٥) ÷ ٢٫٥ = ٦</li>
+<li>ب) ل(ص &gt; ى) = ٠٫٨٦٤٣ ومنه ى = −١٫١، إذن ٥٣ = μ − ١٫١ × ٥ = μ − ٥٫٥، و μ = ٥٨٫٥</li>
+<li>ج) ل(ص ≤ ى) = ٠٫٠٢٢٨ ومنه ى = −٢، إذن ١٧٠ = μ − ٢ × ٧، و μ = ١٥٦</li>
+<li>د) ل(ص ≤ ى) = ٠٫٨٩٤٤ ومنه ى = ١٫٢٥، إذن ك = ١٢٥ + ١٫٢٥ × ٨ = ١٣٥</li>
+<li>هـ) ل(ص &gt; ى) = ٠٫٩٤٥٢ ومنه ى = −١٫٦، إذن ك = ٥٠ − ١٫٦ × ٥ = ٤٢</li>
+</ul>
+</section>
+
+<section class="body-sec">
+<h2>٨. تمارين ٥-١</h2>
+
+<details class="qa"><summary>١. إذا كان ص متغيرًا عشوائيًا طبيعيًا معياريًا فأوجد: (أ) ل(٠ ≤ ص ≤ ١٫١٥)، ل(٠ ≤ ص ≤ ٢٫٤٢) (ب) ل(−٠٫٠٤ ≤ ص ≤ ٠)، ل(−١٫٦٣ ≤ ص ≤ ٠) (ج) ل(−٠٫٧ ≤ ص ≤ ٠٫٧)، ل(−١٫٦٥ ≤ ص ≤ ١٫٦٥) (د) ل(−٢٫٤٢ ≤ ص ≤ ١٫٦٧)، ل(−٠٫٦٤ ≤ ص ≤ ٠٫٦٤) (هـ) ل(٠٫٧٤ ≤ ص ≤ ١٫٠٢)، ل(١٫٤ ≤ ص ≤ ٢٫٢) (و) ل(−٢٫١ ≤ ص ≤ −٠٫٩٢)، ل(−١٫٥ ≤ ص ≤ −٠٫٨٤) (ز) ل(ص ≤ ١٫٤٤)، ل(ص ≤ ٢٫٠٥) (ح) ل(ص ≤ −١٫١٤)، ل(ص ≤ −٢٫٣٢) (ط) ل(ص ≤ ٠٫٦٥)، ل(ص ≤ ١٫٤٢) (ى) ل(ص ≤ −٠٫٤٥)، ل(ص ≤ −١٫٦)</summary><div class="qa-a">أ) ٠٫٣٧٤٩ &nbsp;،&nbsp; ٠٫٤٩٢٢<br>ب) ٠٫٠١٦٠ &nbsp;،&nbsp; ٠٫٤٤٨٤<br>ج) ٢ × ٠٫٢٥٨٠ = ٠٫٥١٦٠ &nbsp;،&nbsp; ٢ × ٠٫٤٥٠٥ = ٠٫٩٠١٠<br>د) ٠٫٩٥٢٥ − ٠٫٠٠٧٨ = ٠٫٩٤٤٧ &nbsp;،&nbsp; ٢ × ٠٫٢٣٨٩ = ٠٫٤٧٧٨<br>هـ) ٠٫٨٤٦١ − ٠٫٧٧٠٤ = ٠٫٠٧٥٧ &nbsp;،&nbsp; ٠٫٩٨٦١ − ٠٫٩١٩٢ = ٠٫٠٦٦٩<br>و) ٠٫١٧٨٨ − ٠٫٠١٧٩ = ٠٫١٦٠٩ &nbsp;،&nbsp; ٠٫٢٠٠٥ − ٠٫٠٦٦٨ = ٠٫١٣٣٧<br>ز) ٠٫٩٢٥١ &nbsp;،&nbsp; ٠٫٩٧٩٨<br>ح) ٠٫١٢٧١ &nbsp;،&nbsp; ٠٫٠١٠٢<br>ط) ٠٫٧٤٢٢ &nbsp;،&nbsp; ٠٫٩٢٢٢<br>ى) ٠٫٣٢٦٤ &nbsp;،&nbsp; ٠٫٠٥٤٨</div></details>
+
+<details class="qa"><summary>٢. إذا كان ص متغيرًا عشوائيًا طبيعيًا معياريًا فأوجد قيمة العدد الحقيقي ك الذي يحقق: (أ) ل(٠ ≤ ص ≤ ك) = ٠٫٣٥٥٤ (ب) ل(ك ≤ ص ≤ ٠) = ٠٫٤١٢٠ (ج) ل(−ك ≤ ص ≤ ك) = ٠٫٢٢٠٦ (د) ل(ص ≤ ك) = ٠٫٩٧٥٤ (هـ) ل(ص ≤ ك) = ٠٫١٩٧٧ (و) ل(ص ≥ ك) = ٠٫٠٩٣٤ (ز) ل(ص ≥ ك) = ٠٫٩٩٥٥ (ح) ل(ك ≤ ص ≤ ١٫١١) = ٠٫٦٦٦٠ (ط) ل(ك ≤ ص ≤ ٢٫٢٢) = ٠٫٢٤٤٦ (ى) ل(−١٫٧ ≤ ص ≤ ك) = ٠٫٣٢٦١</summary><div class="qa-a">أ) ك = ١٫٠٦<br>ب) ك = −١٫٣٥<br>ج) ل(٠ ≤ ص ≤ ك) = ٠٫١١٠٣، ك = ٠٫٢٨<br>د) ك = ١٫٩٧<br>هـ) ك = −٠٫٨٥<br>و) ل(٠ ≤ ص ≤ ك) = ٠٫٤٠٦٦، ك = ١٫٣٢<br>ز) ل(٠ ≤ ص ≤ ك) = ٠٫٤٩٥٥، ك = −٢٫٦١<br>ح) ل(٠ ≤ ص ≤ ك) = ٠٫٨٦٦٥ − ٠٫٦٦٦٠ = ٠٫٢٠٠٥، ك = −٠٫٨٤<br>ط) ل(٠ ≤ ص ≤ ك) = ٠٫٩٨٦٨ − ٠٫٢٤٤٦ = ٠٫٧٤٢٢، ك = ٠٫٦٥<br>ى) ل(٠ ≤ ص ≤ ك) = ٠٫٣٢٦١ − ٠٫٤٥٥٤ = −٠٫١٢٩٣، أي على يسار الصفر: ك = −٠٫٣٣</div></details>
+
+<details class="qa"><summary>٣. إذا كان ص متغيرًا عشوائيًا طبيعيًا معياريًا، فإذا كان ل(ص ≤ ك) = ٠٫١٧٣٦، أوجد: ل(ك ≤ ص ≤ ١٫٧)</summary><div class="qa-a">ل(ص ≤ ك) = ٠٫١٧٣٦ أي ك = −٠٫٩٤. و ل(ك ≤ ص ≤ ١٫٧) = ٠٫٩٥٥٤ − ٠٫١٧٣٦ = ٠٫٧٨١٨.</div></details>
+
+<details class="qa"><summary>٣ (تابع). أوجد قيمة ك ثم المطلوب في كل حالة: (ب) ل(ص ≥ ك) = ٠٫٠٢٠٧، أوجد ل(٠ ≤ ص ≤ ك) (ج) ل(ص ≤ ك) = ٠٫٨٩٤٤، أوجد ل(−٠٫٧ ≤ ص ≤ ك) (د) ل(٠٫٤ ≤ ص ≤ ك) = ٠٫٣١١٠، أوجد ل(ص ≤ ك) (هـ) ل(١٫٤ ≤ ص ≤ ك) = ٠٫٠٧٧٠، أوجد ل(−١٫٤ ≤ ص ≤ ك) (و) ل(ك ≤ ص ≤ ١٫٧) = ٠٫٨٥٨٦، أوجد ل(ك ≤ ص ≤ ٠٫٧٥)</summary><div class="qa-a">ب) ك = ٢٫٠٤، والمطلوب ٠٫٤٧٩٣<br>ج) ك = ١٫٢٥، والمطلوب ٠٫٨٩٤٤ − ٠٫٢٤٢٠ = ٠٫٦٥٢٤<br>د) ل(٠ ≤ ص ≤ ك) = ٠٫٦٥٥٤ + ٠٫٣١١٠ = ٠٫٩٦٦٤ فك = ١٫٨٣، والمطلوب ٠٫٩٦٦٤<br>هـ) ل(٠ ≤ ص ≤ ك) = ٠٫٩١٩٢ + ٠٫٠٧٧٠ = ٠٫٩٩٦٢ فك = ٢٫٦٧، والمطلوب ٠٫٩٩٦٢ − ٠٫٠٨٠٨ = ٠٫٩١٥٤<br>و) ل(ك ≤ ص ≤ ١٫٧) = ٠٫٨٥٨٦ أي ل(ص ≤ ك) = ٠٫٩٥٥٤ − ٠٫٨٥٨٦ = ٠٫٠٩٦٨ فك = −١٫٣٠، والمطلوب ٠٫٧٧٣٤ − ٠٫٠٩٦٨ = ٠٫٦٧٦٦</div></details>
+
+<details class="qa"><summary>٤. متغير عشوائي طبيعي متوسطه μ وانحرافه المعياري σ، فاحسب المطلوب: (أ) ل(٩٠ ≤ ص ≤ μ) = ٠٫٠٦٦٨، μ = ١٠٢ (ب) ل(μ ≤ ص ≤ ٦٢) = ٠٫٠٥٤٨، μ = ٥٠ (ج) ل(٤٨ ≤ ص ≤ μ) = ٠٫٠٢٢٨، σ = ٤ (د) ل(ص &gt; ٦٨) = ٠٫١٠٥٦، σ = ٦٫٤ (هـ) ل(٤٢ ≤ ص ≤ μ) = ٠٫٨٩٤٤، σ = ٦٫٤ (و) ل(μ − كσ ≤ ص ≤ μ + كσ) = ٠٫٤٣٨ (ز) ل(ص ≤ ك) = ٠٫٢١١٩، μ = ٤٢، σ = ٥ (ح) ل(ص ≤ ك) = ٠٫٨٤١٣، μ = ٧٢، σ = ٨ (ط) ل(ص &gt; ك) = ٠٫٩٧٧٢، μ = ٦٠، σ = ٤</summary><div class="qa-a">أ) ٠٫٥ − ٠٫٠٦٦٨ = ٠٫٤٣٣٢ = ل(٠ ≤ ص ≤ ى) فـ ى = ١٫٥، و σ = (١٠٢ − ٩٠) ÷ ١٫٥ = ٨<br>ب) ٠٫٥ − ٠٫٠٥٤٨ = ٠٫٤٤٥٢ فـ ى = ١٫٦، و σ = (٦٢ − ٥٠) ÷ ١٫٦ = ٧٫٥<br>ج) ٠٫٥ − ٠٫٠٢٢٨ = ٠٫٤٧٧٢ فـ ى = ٢، و μ = ٤٨ + ٢ × ٤ = ٥٦<br>د) ل(ص &gt; ى) = ٠٫١٠٥٦ فـ ى = ١٫٢٥، و μ = ٦٨ − ١٫٢٥ × ٦٫٤ = ٦٠<br>هـ) ل(ص ≤ ى) = ٠٫٨٩٤٤ فـ ى = ١٫٢٥، و μ = ٤٢ + ١٫٢٥ × ٦٫٤ = ٥٠<br>و) ل(٠ ≤ ص ≤ ك) = ٠٫٢١٩ فـ ك = ٠٫٥٨<br>ز) ك = ٤٢ − ٠٫٨ × ٥ = ٣٨<br>ح) ك = ٧٢ + ١ × ٨ = ٨٠<br>ط) ل(ص &gt; ى) = ٠٫٩٧٧٢ فـ ى = −٢، و ك = ٦٠ − ٢ × ٤ = ٥٢</div></details>
+
+<details class="qa"><summary>٥. (أ) μ = ١٢٠، σ = ١٠، ل(ص &lt; ك) = ٠٫٩٥٩٩ (ب) σ = ٥، ل(ص ≥ ٣٥) = ٠٫٠٢٢٨ فأوجد μ ثم ل(ص ≥ μ) و ل(ص ≤ μ) (ج) μ = ٨، σ = ٢، ل(ص ≥ ك) = ٠٫١٠٥٦ فأوجد ك ثم ل(ص ≤ ١٠) (د) أوجد ل(μ − ١٤ ≤ ص ≤ μ + ١٢) (هـ) ل(ص &gt; ك) = ٠٫٠٢٨١ ثم ل(−ك &lt; ص &lt; ١) = ٠٫٧٩١٨ (و) μ = ١٨، σ = ٢٫٥: ل(ص &lt; ١٥)، ل(١٧ &lt; ص &lt; ٢١) (ز) μ = ٢٤، σ = ٥: ل(ص ≥ ٣٢٫٥)، ل(١٤ &lt; ص &lt; ٢٩) (ح) μ = ٤٨، σ = ٥: ل(٤٣ &lt; ص &lt; ٥٩)، ثم ك إذا كان ل(ص &gt; ك) = ٠٫١٨٤١ (ط) μ = ١٧، σ = ٢: ل(١٦ ≤ ص ≤ ٢٠)، ل(ص &gt; ١٥) (ى) μ = ٣٢، تباينه ١٦: ل(ص &lt; ٢٥)، ل(٢٨ &lt; ص &lt; ٣٥) (ك) μ = ٨، σ = ٢: ل(ص ≤ ١٠)، ثم ك إذا كان ل(ص ≥ ك) = ٠٫١٠٥٦</summary><div class="qa-a">أ) ل(٠ ≤ ص ≤ ى) = ٠٫٤٥٩٩ فـ ى = ١٫٧٥، و ك = ١٢٠ + ١٧٫٥ = ١٣٧٫٥<br>ب) ل(ص ≤ ى) = ٠٫٠٢٢٨ فـ ى = −٢، و ٣٥ = μ − ١٠ فـ μ = ٤٥، ثم ل(ص ≥ μ) = ٠٫٥ و ل(ص ≤ μ) = ٠٫٥<br>ج) ك = ٨ + ١٫٢٥ × ٢ = ١٠٫٥، و ل(ص ≤ ١٠) = ٠٫٥ + ٠٫٣٤١٣ = ٠٫٨٤١٣<br>د) ل(−١٫٧٥ ≤ ص ≤ ١٫٥) = ٠٫٤٥٩٩ + ٠٫٤٣٣٢ = ٠٫٨٩٣١<br>هـ) ل(ص &gt; ك) = ٠٫٠٢٨١ فـ ك = ١٫٩١، ثم ل(−١٫٦٥ &lt; ص &lt; ١) = ٠٫٤٥٠٥ + ٠٫٣٤١٣ = ٠٫٧٩١٨<br>و) ل(ص &lt; ١٥) = ٠٫٥ − ٠٫٣٨٤٩ = ٠٫١١٥١ &nbsp;،&nbsp; ل(١٧ &lt; ص &lt; ٢١) = ٠٫٣٨٤٩ + ٠٫١٥٥٤ = ٠٫٥٤٠٣<br>ز) ل(ص ≥ ٣٢٫٥) = ٠٫٥ − ٠٫٤٥٥٤ = ٠٫٠٤٤٦ &nbsp;،&nbsp; ل(١٤ &lt; ص &lt; ٢٩) = ٠٫٤٧٧٢ + ٠٫٣٤١٣ = ٠٫٨١٨٥<br>ح) ل(٤٣ &lt; ص &lt; ٥٩) = ٠٫٤٧٧٢ + ٠٫٣٤١٣ = ٠٫٨١٨٥ &nbsp;،&nbsp; ك = ٤٨ + ٠٫٩ × ٥ = ٥٢٫٥<br>ط) ل(١٦ ≤ ص ≤ ٢٠) = ٠٫٤٣٣٢ + ٠٫١٩١٥ = ٠٫٦٢٤٧ &nbsp;،&nbsp; ل(ص &gt; ١٥) = ٠٫٥ + ٠٫٣٤١٣ = ٠٫٨٤١٣<br>ى) σ = ٤، ل(ص &lt; ٢٥) = ٠٫٥ − ٠٫٤٥٩٩ = ٠٫٠٤٠١ &nbsp;،&nbsp; ل(٢٨ &lt; ص &lt; ٣٥) = ٠٫٢٧٣٤ + ٠٫٣٤١٣ = ٠٫٦١٤٧<br>ك) ل(ص ≤ ١٠) = ٠٫٨٤١٣ &nbsp;،&nbsp; ك = ٨ + ١٫٢٥ × ٢ = ١٠٫٥</div></details>
+</section>
+<div class="src"><b>المصدر:</b> الإحصاء — الصف الثالث الثانوي، كتاب الطالب، الفصل الدراسي الأول، وزارة التربية والتعليم والتعليم الفني، طبعة ٢٠٢٦/٢٠٢٧م.
+<span>الموضوع في الكتاب: الوحدة الخامسة — الدرس ٥-١ التوزيع الطبيعي، ص ١١٦–١٣١.</span></div>
+<div class="lesson-nav">
+<a href="statistics-l12.html">→ الدرس السابق: دالة كثافة الاحتمال</a>
+<a href="statistics.html">→ قسم الإحصاء</a>
+<a href="statistics-l14.html">الدرس التالي: التطبيقات العملية للتوزيع الطبيعي ←</a>
+</div>
+</section>
+</main>
+<footer>مادة الإحصاء — الصف الثالث الثانوي</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>
