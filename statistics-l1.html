@@ -155,6 +155,8 @@ body.light-mode .ayah-inline{color:#8a6807}
 @media(max-width:600px){.shapes{grid-template-columns:1fr}}
 .tbl td.h{background:rgba(231,189,69,.12);color:var(--gold);font-weight:700;white-space:nowrap}
 .tbl td.n{text-align:center}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+.tblwrap .tbl{margin:0}
 </style>
 </head>
 <body>
@@ -207,18 +209,18 @@ body.light-mode .ayah-inline{color:#8a6807}
 
 <p>فإحدى الطرق المهمة التي تساعدنا على التعرف على درجة العلاقة ونوعها بين متغيرين هي تحديد شكل الانتشار.</p>
 <p><b>نشاط:</b> ارسم شكل الانتشار لكل من البيانات الآتية ثم اذكر نوع العلاقة التي تعبر عن تلك البيانات.</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">س (١)</td><td class="n">7</td><td class="n">8</td><td class="n">9</td><td class="n">10</td><td class="n">11</td><td class="n">12</td></tr>
 <tr><td class="h">ص</td><td class="n">13</td><td class="n">14</td><td class="n">17</td><td class="n">18</td><td class="n">21</td><td class="n">23</td></tr>
-</table>
-<table class="tbl">
+</table></div>
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">س (٢)</td><td class="n">3</td><td class="n">4</td><td class="n">7</td><td class="n">8</td><td class="n">11</td><td class="n">15</td></tr>
 <tr><td class="h">ص</td><td class="n">23</td><td class="n">22</td><td class="n">20</td><td class="n">18</td><td class="n">17</td><td class="n">16</td></tr>
-</table>
-<table class="tbl">
+</table></div>
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">س (٣)</td><td class="n">7</td><td class="n">9</td><td class="n">11</td><td class="n">13</td><td class="n">15</td><td class="n">16</td></tr>
 <tr><td class="h">ص</td><td class="n">14</td><td class="n">7</td><td class="n">20</td><td class="n">6</td><td class="n">12</td><td class="n">10</td></tr>
-</table>
+</table></div>
 
 </section>
 <section class="body-sec">
@@ -268,12 +270,12 @@ body.light-mode .ayah-inline{color:#8a6807}
 <li>Σص² = ص₁² + ص₂² + ……… + صن²</li>
 </ul>
 <p><b>مثال (١):</b> الجدول التالي يبين الدرجات التي حصل عليها عشرة طلاب في مادتي التاريخ والجغرافيا. والمطلوب حساب معامل ارتباط بيرسون بين س، ص وتحديد نوع الارتباط.</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">التاريخ (س)</td><td class="n">75</td><td class="n">80</td><td class="n">93</td><td class="n">65</td><td class="n">87</td><td class="n">71</td><td class="n">98</td><td class="n">69</td><td class="n">84</td><td class="n">78</td></tr>
 <tr><td class="h">الجغرافيا (ص)</td><td class="n">82</td><td class="n">78</td><td class="n">86</td><td class="n">72</td><td class="n">91</td><td class="n">80</td><td class="n">95</td><td class="n">73</td><td class="n">89</td><td class="n">74</td></tr>
-</table>
+</table></div>
 <p><b>الحل:</b> نكوّن الجدول الآتي:</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">س</td><td class="n">ص</td><td class="n">س²</td><td class="n">ص²</td><td class="n">س ص</td></tr>
 <tr><td class="n">75</td><td class="n">82</td><td class="n">5625</td><td class="n">6724</td><td class="n">6150</td></tr>
 <tr><td class="n">80</td><td class="n">78</td><td class="n">6400</td><td class="n">6084</td><td class="n">6240</td></tr>
@@ -286,16 +288,16 @@ body.light-mode .ayah-inline{color:#8a6807}
 <tr><td class="n">84</td><td class="n">89</td><td class="n">7056</td><td class="n">7921</td><td class="n">7476</td></tr>
 <tr><td class="n">78</td><td class="n">74</td><td class="n">6084</td><td class="n">5476</td><td class="n">5772</td></tr>
 <tr><td class="h">Σس = 800</td><td class="h">Σص = 820</td><td class="h">Σس² = 65014</td><td class="h">Σص² = 67820</td><td class="h">Σس ص = 66260</td></tr>
-</table>
+</table></div>
 <div class="fx">ر = <span class="frac"><span class="n">10 × 66260 − (800 × 820)</span><span class="d">√([10 × 65014 − (800)²] × [10 × 67820 − (820)²])</span></span>
 = <span class="frac"><span class="n">6600</span><span class="d">√(10140 × 5800)</span></span>
 = <span class="frac"><span class="n">6600</span><span class="d">7669</span></span> ≈ <b>0.8606</b></div>
 <p>وبما أن قيمة ر موجبة وقريبة من الواحد، فإن العلاقة بين درجات التاريخ ودرجات الجغرافيا <b>ارتباط طردي قوي</b>.</p>
 <p><b>حاول أن تحل (١):</b> من بيانات الجدول الآتي احسب معامل ارتباط بيرسون الخطي بين س، ص وحدد نوعه.</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">س</td><td class="n">20</td><td class="n">23</td><td class="n">24</td><td class="n">25</td><td class="n">28</td><td class="n">30</td></tr>
 <tr><td class="h">ص</td><td class="n">35</td><td class="n">31</td><td class="n">30</td><td class="n">27</td><td class="n">29</td><td class="n">28</td></tr>
-</table>
+</table></div>
 <p class="small"><b>الإجابة:</b> Σس = 150، Σص = 180، Σس ص = 4460، Σس² = 3814، Σص² = 5440، ن = 6 ← ر ≈ <b>−0.7906</b>، أي ارتباط عكسي قوي.</p>
 
 </section>
@@ -364,10 +366,10 @@ body.light-mode .ayah-inline{color:#8a6807}
 <h2>٩. معامل ارتباط سبيرمان (الرتب)</h2>
 
 <p><b>فكر وناقش:</b> قام إحصائي بدراسة العلاقة بين تقديرات مادتين دراسيتين لسبع طلاب ودوّن النتائج في الجدول التالي:</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">المادة الأولى</td><td class="n">ضعيف</td><td class="n">مقبول</td><td class="n">جيد</td><td class="n">ضعيف</td><td class="n">جيد</td><td class="n">ضعيف</td><td class="n">ممتاز</td><td class="n">جيد جدًا</td></tr>
 <tr><td class="h">المادة الثانية</td><td class="n">ضعيف</td><td class="n">مقبول</td><td class="n">جيد</td><td class="n">مقبول</td><td class="n">جيد</td><td class="n">مقبول</td><td class="n">جيد جدًا</td><td class="n">مقبول</td></tr>
-</table>
+</table></div>
 <p>فإذا أراد هذا الإحصائي أن يقف على مدى العلاقة بين هاتين المادتين وإيجاد معامل للارتباط بينهما فهل يمكنك مساعدته في ذلك؟</p>
 <p>لا نستطيع استخدام معامل ارتباط بيرسون في بند «فكر وناقش» لأنه يعتمد على البيانات الكمية (العددية) فقط، ولكن في حالة البيانات الوصفية (كما في البند السابق) فإنه يمكن استخدام معامل ارتباط آخر يعرف بمعامل ارتباط الرتب لسبيرمان، وهو يعطي مقياسًا للارتباط في كل من البيانات الكمية والوصفية التي لها صفة الترتيب كما في البند السابق، ويعتمد هذا المعامل على ترتيب قيم المتغيرات مع الأخذ في الاعتبار الترتيب التصاعدي أو التنازلي ثم نستخدم العلاقة الآتية:</p>
 <div class="fx">ر = 1 − <span class="frac"><span class="n">6 Σف²</span><span class="d">ن (ن² − ١)</span></span></div>
@@ -380,20 +382,20 @@ body.light-mode .ayah-inline{color:#8a6807}
 
 <p><b>مثال (٣):</b> أوجد معامل ارتباط الرتب لسبيرمان في بند «فكر وناقش» السابق وحدد نوعه.</p>
 <p><b>الحل:</b> في هذا المثال نرتب الظاهرتين ترتيبًا تصاعديًا منتظمًا، وذلك بأن تعطى كل طالب رتبة تقدير لمادة، وكذلك المادة الثانية للطالب نفسه كما في الجدول الآتي:</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">المادة الأولى</td><td class="n">ضعيف</td><td class="n">مقبول</td><td class="n">جيد</td><td class="n">ضعيف</td><td class="n">جيد</td><td class="n">ضعيف</td><td class="n">ممتاز</td><td class="n">جيد جدًا</td></tr>
 <tr><td class="h">الترتيب مع التكرار</td><td class="n">2</td><td class="n">4</td><td class="n">5</td><td class="n">2</td><td class="n">5</td><td class="n">2</td><td class="n">7</td><td class="n">6</td></tr>
 <tr><td class="h">الترتيب النهائي</td><td class="n">2</td><td class="n">4</td><td class="n">5</td><td class="n">2</td><td class="n">5</td><td class="n">2</td><td class="n">7</td><td class="n">6</td></tr>
-</table>
+</table></div>
 <p>نلاحظ أن الحالة (ضعيف) تكررت ٣ مرات وشغلت الأماكن ١، ٢، ٣، لذلك تكون رتبة كل منها = (١+٢+٣) ÷ ٣ = ٢ (وهو الوسط الحسابي للأعداد ١، ٢، ٣).</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">المادة الثانية</td><td class="n">ضعيف</td><td class="n">مقبول</td><td class="n">جيد</td><td class="n">مقبول</td><td class="n">جيد</td><td class="n">مقبول</td><td class="n">جيد جدًا</td><td class="n">مقبول</td></tr>
 <tr><td class="h">الترتيب مع التكرار</td><td class="n">1</td><td class="n">3</td><td class="n">6</td><td class="n">3</td><td class="n">6</td><td class="n">3</td><td class="n">7</td><td class="n">3</td></tr>
 <tr><td class="h">الترتيب النهائي</td><td class="n">1</td><td class="n">4</td><td class="n">6</td><td class="n">4</td><td class="n">6</td><td class="n">4</td><td class="n">7</td><td class="n">4</td></tr>
-</table>
+</table></div>
 <p>نلاحظ أن المستوى (مقبول) تكرر ٤ مرات وشغل الأماكن ٣، ٤، ٥، ٦، لذلك تكون رتبة كل منها = (٣+٤+٥+٦) ÷ ٤ = ٤٫٥ (وهو الوسط الحسابي للأعداد ٣، ٤، ٥، ٦).</p>
 <p>ونلخص الحل في الجدول الآتي:</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">س</td><td class="h">ص</td><td class="n">رتب س</td><td class="n">رتب ص</td><td class="n">ف</td><td class="n">ف²</td></tr>
 <tr><td class="n">ضعيف</td><td class="n">ضعيف</td><td class="n">2</td><td class="n">1.5</td><td class="n">0.5</td><td class="n">0.25</td></tr>
 <tr><td class="n">مقبول</td><td class="n">مقبول</td><td class="n">4</td><td class="n">4</td><td class="n">صفر</td><td class="n">صفر</td></tr>
@@ -403,20 +405,20 @@ body.light-mode .ayah-inline{color:#8a6807}
 <tr><td class="n">ممتاز</td><td class="n">جيد جدًا</td><td class="n">7</td><td class="n">7</td><td class="n">صفر</td><td class="n">صفر</td></tr>
 <tr><td class="n">جيد جدًا</td><td class="n">مقبول</td><td class="n">6</td><td class="n">4</td><td class="n">2</td><td class="n">4</td></tr>
 <tr><td class="h" colspan="5">Σف²</td><td class="h">21.5</td></tr>
-</table>
+</table></div>
 <div class="fx">ر = 1 − <span class="frac"><span class="n">6 × 21.5</span><span class="d">7 (49 − ١)</span></span> = 1 − <span class="frac"><span class="n">129</span><span class="d">336</span></span> ≈ <b>0.6161</b> وهو ارتباط طردي</div>
 <p><b>حاول أن تحل (٣):</b> في دراسة عن مدى العلاقة بين مستوى الطلاب في مادتي الإحصاء والرياضيات وجد أن تقديرات ستة طلاب في المادتين كالتالي:</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">تقدير الإحصاء (س)</td><td class="n">مقبول</td><td class="n">جيد جدًا</td><td class="n">جيد جدًا</td><td class="n">ممتاز</td><td class="n">جيد</td><td class="n">مقبول</td></tr>
 <tr><td class="h">تقدير الرياضيات (ص)</td><td class="n">جيد</td><td class="n">جيد</td><td class="n">جيد جدًا</td><td class="n">ممتاز</td><td class="n">جيد</td><td class="n">ضعيف</td></tr>
-</table>
+</table></div>
 <p class="small"><b>الإجابة:</b> رتب س = 5.5، 2.5، 2.5، 1، 4، 5.5 ورتب ص = 4، 4، 2، 1، 4، 6 ← Σف² = 5 ومنها ر = 1 − (6 × 5) ÷ (6 × 35) ≈ <b>٠٫٨٥٧١</b>، أي ارتباط طردي قوي.</p>
 <p><b>مثال (٤):</b> احسب معامل ارتباط الرتب لسبيرمان بين س، ص وذلك من بيانات الجدول الآتي:</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">س</td><td class="n">4</td><td class="n">7</td><td class="n">8</td><td class="n">5</td><td class="n">8</td><td class="n">12</td></tr>
 <tr><td class="h">ص</td><td class="n">7</td><td class="n">6</td><td class="n">6</td><td class="n">4</td><td class="n">6</td><td class="n">10</td></tr>
-</table>
-<table class="tbl">
+</table></div>
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">س</td><td class="h">ص</td><td class="n">رتب س</td><td class="n">رتب ص</td><td class="n">ف</td><td class="n">ف²</td></tr>
 <tr><td class="n">4</td><td class="n">7</td><td class="n">6</td><td class="n">2</td><td class="n">4</td><td class="n">16</td></tr>
 <tr><td class="n">7</td><td class="n">6</td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">0</td></tr>
@@ -425,14 +427,14 @@ body.light-mode .ayah-inline{color:#8a6807}
 <tr><td class="n">8</td><td class="n">6</td><td class="n">2.5</td><td class="n">4</td><td class="n">1.5−</td><td class="n">2.25</td></tr>
 <tr><td class="n">12</td><td class="n">10</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td></tr>
 <tr><td class="h" colspan="5">Σف²</td><td class="h">21.5</td></tr>
-</table>
+</table></div>
 <div class="fx">ر = 1 − <span class="frac"><span class="n">6 × 21.5</span><span class="d">6 (36 − ١)</span></span> = 1 − <span class="frac"><span class="n">129</span><span class="d">210</span></span> ≈ <b>0.3857</b> والارتباط طردي</div>
 <p><b>تفكير ناقد:</b> هل يختلف ف² إذا رتبنا الظاهرتين س، ص ترتيبًا تصاعديًّا؟ فسر إجابتك.</p>
 <p><b>حاول أن تحل (٤):</b> احسب معامل ارتباط الرتب لسبيرمان بين س، ص وحدد نوعه وذلك من بيانات الجدول الآتي:</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">س</td><td class="n">10</td><td class="n">7</td><td class="n">8</td><td class="n">7</td><td class="n">6</td><td class="n">4</td></tr>
 <tr><td class="h">ص</td><td class="n">5</td><td class="n">8</td><td class="n">7</td><td class="n">9</td><td class="n">9</td><td class="n">10</td></tr>
-</table>
+</table></div>
 <p class="small"><b>الإجابة:</b> رتب س: 1، 3.5، 2، 3.5، 5، 6؛ رتب ص: 6، 4، 5، 2.5، 2.5، 1 ← Σف² = 66.5، ومنها ر = 1 − (6 × 66.5) ÷ (6 × 35) = <b>−٠٫٩</b>، أي ارتباط عكسي قوي.</p>
 
 </section>

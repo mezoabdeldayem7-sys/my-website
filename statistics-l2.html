@@ -175,6 +175,8 @@ body.light-mode .ayah-inline{color:#8a6807}
 @media(max-width:600px){.shapes{grid-template-columns:1fr}}
 .tbl td.h{background:rgba(231,189,69,.12);color:var(--gold);font-weight:700;white-space:nowrap}
 .tbl td.n{text-align:center}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+.tblwrap .tbl{margin:0}
 </style>
 </head>
 <body>
@@ -275,15 +277,15 @@ body.light-mode .ayah-inline{color:#8a6807}
 <h2>٩. مثال (١) محلول</h2>
 
 <p>يبين الجدول الآتي بيانات مساحة الأرض المنزرعة (س) بالفدان، وكمية الإنتاج (ص) بالكيلوجرام في إحدى المزارع. والمطلوب: إيجاد معادلة خط الانحدار، ثم تقدير الإنتاج عندما تكون المساحة ١٠٠ فدان، ثم حساب مقدار الخطأ عند س = ١٢٠.</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">س (المساحة)</td><td class="n">50</td><td class="n">200</td><td class="n">110</td><td class="n">80</td><td class="n">120</td><td class="n">74.5</td><td class="n">88.9</td><td class="n">5.7</td><td class="n">11</td><td class="n">3.2</td></tr>
 <tr><td class="h">ص (الإنتاج)</td><td class="n">140</td><td class="n">500</td><td class="n">400</td><td class="n">300</td><td class="n">356</td><td class="n">240.5</td><td class="n">200.6</td><td class="n">33.5</td><td class="n">69.8</td><td class="n">18.7</td></tr>
-</table>
+</table></div>
 <p><b>الحل:</b> باستخدام الآلة الحاسبة (وضع الإحصاء) نحصل على:</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">ن</td><td class="h">Σس</td><td class="h">Σص</td><td class="h">Σس²</td><td class="h">Σ(س ص)</td></tr>
 <tr><td class="n">10</td><td class="n">743.3</td><td class="n">2259.1</td><td class="n">89017.19</td><td class="n">254489.18</td></tr>
-</table>
+</table></div>
 <div class="fx">ب = <span class="frac"><span class="n">10 × 254489.18 − 743.3 × 2259.1</span><span class="d">10 × 89017.19 − (743.3)²</span></span> ≈ <b>%(b)s</b></div>
 <div class="fx">أ = <span class="frac"><span class="n">2259.1 − 2.5637 × 743.3</span><span class="d">10</span></span> ≈ <b>35.3501</b></div>
 <p>إذن معادلة خط الانحدار هي:</p>
@@ -318,16 +320,16 @@ body.light-mode .ayah-inline{color:#8a6807}
 <h2>١٢. مثال (٢) محلول</h2>
 
 <p>يبين الجدول الآتي بيانات عن متوسط سعر برميل البترول (س) بالدولار، ومعدلات النمو الاقتصادي (ص) في إحدى الدول خلال ثماني سنوات. والمطلوب: رسم شكل الانتشار وتحديد نوع الارتباط، ثم إيجاد معادلة خط الانحدار، ثم التنبؤ بمعدل النمو عندما يكون سعر البرميل ١٥ دولارًا ثم ٣٥ دولارًا.</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">س</td><td class="n">36</td><td class="n">40</td><td class="n">36.2</td><td class="n">31.1</td><td class="n">29.7</td><td class="n">16.3</td><td class="n">18.7</td><td class="n">14.6</td></tr>
 <tr><td class="h">ص</td><td class="n">0.91</td><td class="n">3.5</td><td class="n">3.2</td><td class="n">2.7</td><td class="n">2.3</td><td class="n">-1</td><td class="n">-0.9</td><td class="n">-1.6</td></tr>
-</table>
+</table></div>
 <p><b>الحل:</b> نكوّن جدول الحساب الآتي:</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">س</td><td class="h">ص</td><td class="h">س²</td><td class="h">ص²</td><td class="h">س ص</td></tr>
 <tr><td class="n">36</td><td class="n">0.91</td><td class="n">1296</td><td class="n">0.8281</td><td class="n">32.76</td></tr><tr><td class="n">40</td><td class="n">3.5</td><td class="n">1600</td><td class="n">12.25</td><td class="n">140</td></tr><tr><td class="n">36.2</td><td class="n">3.2</td><td class="n">1310.44</td><td class="n">10.24</td><td class="n">115.84</td></tr><tr><td class="n">31.1</td><td class="n">2.7</td><td class="n">967.21</td><td class="n">7.29</td><td class="n">83.97</td></tr><tr><td class="n">29.7</td><td class="n">2.3</td><td class="n">882.09</td><td class="n">5.29</td><td class="n">68.31</td></tr><tr><td class="n">16.3</td><td class="n">−1</td><td class="n">265.69</td><td class="n">1</td><td class="n">−16.3</td></tr><tr><td class="n">18.7</td><td class="n">−0.9</td><td class="n">349.69</td><td class="n">0.81</td><td class="n">−16.83</td></tr><tr><td class="n">14.6</td><td class="n">−1.6</td><td class="n">213.16</td><td class="n">2.56</td><td class="n">−23.36</td></tr>
 <tr><td class="h">Σس = 222.6</td><td class="h">Σص = 9.11</td><td class="h">Σس² = 6884.28</td><td class="h">Σص² = 40.27</td><td class="h">Σ(س ص) = 384.39</td></tr>
-</table>
+</table></div>
 <p><b>أولًا:</b> من شكل الانتشار نجد أن النقاط تميل إلى خط مستقيم صاعد، أي أن الارتباط بين سعر البرميل ومعدل النمو الاقتصادي <b>ارتباط طردي</b>.</p>
 <p><b>ثانيًا:</b> نحسب قيمة الثابت ب من العلاقة:</p>
 <div class="fx">ب = <span class="frac"><span class="n">8 × 384.39 − 222.6 × 9.11</span><span class="d">8 × 6884.28 − (222.6)²</span></span> ≈ <b>%(b)s</b></div>

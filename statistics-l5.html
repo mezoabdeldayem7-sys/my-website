@@ -195,6 +195,8 @@ body.light-mode .ayah-inline{color:#8a6807}
 @media(max-width:600px){.shapes{grid-template-columns:1fr}}
 .tbl td.h{background:rgba(231,189,69,.12);color:var(--gold);font-weight:700;white-space:nowrap}
 .tbl td.n{text-align:center}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+.tblwrap .tbl{margin:0}
 </style>
 </head>
 <body>
@@ -245,10 +247,10 @@ body.light-mode .ayah-inline{color:#8a6807}
 <h2>٤. مثال (١) محلول: الربط بالزراعة</h2>
 
 <p>يوضح الجدول التكراري الآتي المساحة المزروعة بالذرة (بالهكتار) في ٦٠ مزرعة. أوجد نصف المدى الربيعي.</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">المساحة</td><td class="n">١٥−</td><td class="n">٢٠−</td><td class="n">٢٥−</td><td class="n">٣٠−</td><td class="n">٣٥−</td><td class="n">٤٠−٤٥</td></tr>
 <tr><td class="h">عدد المزارع</td><td class="n">٣</td><td class="n">٩</td><td class="n">١٥</td><td class="n">١٨</td><td class="n">١٢</td><td class="n">٣</td></tr>
-</table>
+</table></div>
 <p><b>الحل:</b> نكوّن الجدول التكراري المتجمع الصاعد: أقل من ١٥ ← صفر، أقل من ٢٠ ← ٣، أقل من ٢٥ ← ١٢، أقل من ٣٠ ← ٢٧، أقل من ٣٥ ← ٤٥، أقل من ٤٠ ← ٥٧، أقل من ٤٥ ← ٦٠.</p>
 <p><b>الربيع الأول ر١:</b> رتبته = ٦٠ ÷ ٤ = ١٥، وتقع في الفئة (٢٥−٣٠) لأن تكرارها المتجمع ٢٧، وبداية الفترة ٢٥، وطولها ٥، والتكرار المناظر ١٥، والتكرار السابق ١٢:</p>
 <div class="fx">ر١ = ٢٥ + [(١٥ − ١٢) ÷ ١٥] × ٥ = ٢٥ + ١ = <b>٢٦</b></div>
@@ -262,10 +264,10 @@ body.light-mode .ayah-inline{color:#8a6807}
 <h2>٥. حاول أن تحل (١)</h2>
 
 <p>أعمار ٢٠ معلمًا في إحدى المدارس موضحة في الجدول التكراري الآتي. أوجد نصف المدى الربيعي.</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">العمر</td><td class="n">٣٣−</td><td class="n">٣٨−</td><td class="n">٤٣−</td><td class="n">٤٨−</td><td class="n">٥٣−</td></tr>
 <tr><td class="h">عدد المعلمين</td><td class="n">٣</td><td class="n">٧</td><td class="n">٤</td><td class="n">٢</td><td class="n">٤</td></tr>
-</table>
+</table></div>
 <p><b>الحل:</b> التكرار المتجمع الصاعد: أقل من ٣٣ ← صفر، أقل من ٣٨ ← ٣، أقل من ٤٣ ← ١٠، أقل من ٤٨ ← ١٤، أقل من ٥٣ ← ١٦، أقل من ٥٨ ← ٢٠.</p>
 <div class="fx">رتبة ر١ = ٢٠ ÷ ٤ = ٥ ← ر١ = ٣٨ + [(٥ − ٣) ÷ ٧] × ٥ ≈ <b>٣٩٫٤٣</b></div>
 <div class="fx">رتبة ر٣ = ٣ × ٢٠ ÷ ٤ = ١٥ ← ر٣ = ٤٨ + [(١٥ − ١٤) ÷ ٢] × ٥ = <b>٥٠٫٥</b></div>
@@ -287,12 +289,12 @@ body.light-mode .ayah-inline{color:#8a6807}
 
 <p>فيما يلي كمية الإنتاج اليومي من الألبان باللتر لعينة من الأبقار اختيرت من مزرعة: ٣٠، ٢٧، ١٨، ٢٠، ٢٩، ٣٤، ٢٥، ٣٢، ٢٩، ٢١، ٢٨، ٣٥، ١٩. مثّل البيانات بطريقة الساق والأوراق واحسب نصف المدى الربيعي.</p>
 <p><b>الحل:</b> نرتب البيانات: ١٨، ١٩، ٢٠، ٢١، ٢٥، ٢٧، ٢٨، ٢٩، ٢٩، ٣٠، ٣٢، ٣٤، ٣٥ (ن = ١٣). والتمثيل بالساق والأوراق:</p>
-<table class="tbl">
+<div class="tblwrap"><table class="tbl">
 <tr><td class="h">الساق</td><td class="n">الأوراق</td></tr>
 <tr><td class="n">١</td><td class="n">٨ ٩</td></tr>
 <tr><td class="n">٢</td><td class="n">٠ ١ ٥ ٧ ٨ ٩ ٩</td></tr>
 <tr><td class="n">٣</td><td class="n">٠ ٢ ٤ ٥</td></tr>
-</table>
+</table></div>
 <p class="small">المفتاح: ٢|٨ = ٢٨.</p>
 <p>و ن + ١ = ١٤ لا يقبل القسمة على ٤، فنستخدم قانون التعيين:</p>
 <div class="fx">ترتيب ر١ = ١٤ ÷ ٤ = ٣٫٥ ← ر١ = ٢٠ + (٢١ − ٢٠) × ٠٫٥ = <b>٢٠٫٥</b></div>
