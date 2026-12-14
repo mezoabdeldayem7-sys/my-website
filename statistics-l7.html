@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>الاحتمال الشرطي — الإحصاء</title>
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+.ayah{display:block;margin:16px 0;padding:14px 16px 12px;border:1px solid var(--border);border-inline-start:4px solid var(--gold);background:rgba(231,189,69,.06);border-radius:14px;font-size:19px;line-height:2.3;color:var(--text);word-break:break-word;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+.ayah .ref{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.ayah-inline{color:var(--gold-2);font-weight:700;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.05em}
+body.light-mode .ayah{background:rgba(166,124,13,.07)}
+body.light-mode .ayah-inline{color:#8a6807}
+.src{margin:30px 0 6px;padding:14px 16px;border:1px dashed var(--border);border-radius:14px;background:var(--surface);font-size:13px;color:var(--muted);line-height:1.95}
+.src b{color:var(--gold)}
+.src span{display:block;margin-top:4px}
+.book-table-wrap{overflow-x:auto}
+@media(max-width:520px){.ayah{font-size:17px;padding:12px 13px;line-height:2.2}.src{font-size:12px}}
+.chapter-card.soon{opacity:.55;border-style:dashed}
+.chapter-card.soon .chapter-link{border-style:dashed}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">📊</span> الإحصاء</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero">
+<a class="back-link" href="index.html">→ رجوع للرئيسية</a>
+<span class="eyebrow">الإحصاء · الوحدة الثالثة · الدرس ٣-٢</span>
+<h1>الاحتمال <span>الشرطي</span></h1>
+<p class="meta-line">معنى أن نحسب احتمال حدث بشرط وقوع حدث آخر، وخواص الاحتمال الشرطي وملاحظاته، وقاعدة الضرب، مع أمثلة الكتاب محلولة.</p>
+</section>
+<section class="section lesson-ar">
+<p class="intro">أحيانًا تصلنا معلومة إضافية قبل الحساب: "علمًا بأن الكرة الأولى كانت بيضاء"، أو "بشرط أن يكون الشخص المختار امرأة". هذه المعلومة تضيّق فضاء العينة، فيتغيّر الاحتمال. درس الاحتمال الشرطي هو أداتنا لحساب الاحتمال في هذه الحالة.</p>
+
+<section class="body-sec">
+<h2>١. تذكير: المتنافي وغير المتنافي</h2>
+<p>سبق أن درسنا أن ل(أ) = عدد عناصر الحدث أ ÷ عدد عناصر فضاء العينة ف، وأن الأحداث المتنافية هي الأحداث التي لا يمكن وقوعها في آن واحد.</p>
+<p class="sub-h">الحدثان المتنافيان</p>
+<p>هما الحدثان اللذان لا يشتركان في أي عنصر، وتقاطعهما هو المجموعة الخالية φ. فإذا كان أ، ب حدثين متنافيين فإن:</p>
+<div class="note">أ ∩ ب = φ &nbsp;⟹&nbsp; ل(أ ∩ ب) = صفر &nbsp;،&nbsp; ل(أ ∪ ب) = ل(أ) + ل(ب)</div>
+<p class="sub-h">الحدثان غير المتنافيين</p>
+<p>هما الحدثان اللذان لا يمنع وقوع أحدهما وقوع الآخر، وتوجد بينهما عناصر مشتركة، ويكون:</p>
+<ul>
+<li>ل(أ ∪ ب) = ل(أ) + ل(ب) − ل(أ ∩ ب)</li>
+<li>ل(أ̅) = ١ − ل(أ)</li>
+<li>ل(أ − ب) = ل(أ) − ل(أ ∩ ب)</li>
+<li>ل(أ ∩ ب̅) = ل(أ − ب) = ل(أ) − ل(أ ∩ ب)</li>
+<li>ل(أ̅ ∩ ب) = ل(ب − أ) = ل(ب) − ل(أ ∩ ب)</li>
+</ul>
+</section>
+
+<section class="body-sec">
+<h2>٢. تعريف الاحتمال الشرطي</h2>
+<p>إذا كان أ، ب حدثين في فضاء عينة ف، فإن احتمال وقوع الحدث أ بشرط وقوع الحدث ب (أي بمعرفة أن ب قد وقع) يُقرأ "احتمال أ بشرط ب" ويُرمز له بـ ل(أ | ب)، ويتحدد بالعلاقة:</p>
+<div class="note">ل(أ | ب) = ل(أ ∩ ب) ÷ ل(ب) &nbsp;&nbsp;حيث ل(ب) &gt; صفر</div>
+<p class="sub-h">مثال تمهيدي</p>
+<p>في تجربة إلقاء قطعة نقود معدنية مرة واحدة وحجر نرد مرة واحدة، إذا كان أ هو الحدث {١، ٢، ٣} (ظهور عدد أقل من ٤)، وكان ب هو الحدث {٢، ٤، ٦} (ظهور عدد زوجي)، فما احتمال وقوع الحدث أ بشرط وقوع ب؟</p>
+<ul>
+<li>ل(أ) = ٣/٦ = ١/٢</li>
+<li>ل(ب) = ٣/٦ = ١/٢</li>
+<li>ل(أ ∩ ب) = ل({٢}) = ١/٦</li>
+<li>إذن ل(أ | ب) = (١/٦) ÷ (١/٢) = ١/٣</li>
+</ul>
+<div class="note">لاحظ أن الشرط المعطى يختزل فضاء العينة إلى المجموعة ب = {٢، ٤، ٦}، ويصبح الحدث الموافق لظهور رقم زوجي هو أ ∩ ب = {٢}. ولهذا تختلف احتمالات بعض الأحداث باختلاف فضاء العينة.</div>
+</section>
+
+<section class="body-sec">
+<h2>٣. خواص الاحتمال الشرطي</h2>
+<p>الاحتمال الشرطي يتمتع بنفس خواص الاحتمال غير الشرطي، أي أن:</p>
+<ul>
+<li>صفر ≤ ل(أ | ب) ≤ ١</li>
+<li>ل(ف | ب) = ل(ف ∩ ب) ÷ ل(ب) = ل(ب) ÷ ل(ب) = ١</li>
+<li>إذا كان أ ∩ ب = φ فإن ل((أ ∪ ب) | ج) = ل(أ | ج) + ل(ب | ج)</li>
+</ul>
+</section>
+
+<section class="body-sec">
+<h2>٤. ملاحظات مهمة</h2>
+<ul>
+<li>ل(أ | ب) ≠ ل(ب | أ) في العموم، فاحتمال أن تكون امرأة بشرط أنها تلبس نظارة ليس كاحتمال أن تلبس نظارة بشرط أنها امرأة.</li>
+<li>ل(أ̅ | ب) = ١ − ل(أ | ب)</li>
+<li>ل(أ ∩ ب) = ل(أ | ب) × ل(ب) &nbsp;بشرط ل(ب) &gt; صفر</li>
+<li>ل(أ ∩ ب) = ل(ب | أ) × ل(أ) &nbsp;بشرط ل(أ) &gt; صفر</li>
+</ul>
+<div class="note">الملاحظة الثالثة والرابعة هما قاعدة الضرب: احتمال وقوع الحدثين معًا = احتمال أحدهما × احتمال الآخر بشرط وقوع الأول. ومنها نستخرج ل(أ | ب) عندما يكون ل(أ ∩ ب) معلومًا.</div>
+</section>
+<section class="body-sec">
+<h2>٥. أمثلة محلولة من الكتاب</h2>
+
+<p class="sub-h">مثال ١٤: النرد</p>
+<p>أُلقي حجر نرد منتظم مرة واحدة، احسب احتمال ظهور العدد ٢ علمًا بأن العدد الظاهر زوجي؟</p>
+<p><b>الحل:</b> فضاء العينة ف = {١، ٢، ٣، ٤، ٥، ٦}، والحدث أ = {٢}، والحدث ب = {٢، ٤، ٦}.</p>
+<ul>
+<li>ل(ب) = ٣/٦ = ١/٢</li>
+<li>ل(أ ∩ ب) = ل({٢}) = ١/٦</li>
+<li>ل(أ | ب) = (١/٦) ÷ (١/٢) = ١/٣</li>
+</ul>
+<p>أي أن احتمال ظهور العدد ٢ علمًا بأن العدد الظاهر زوجي هو ١/٣، وهو أكبر من احتماله قبل المعرفة (١/٦) لأن المعلومة الجديدة ضيّقت الاحتمالات إلى ثلاثة أعداد فقط.</p>
+
+<p class="sub-h">مثال ١٥</p>
+<p>إذا كان أ، ب حدثين من فضاء عينة، حيث ل(أ) = ٠٫٤٥، ل(ب) = ٠٫٦، ل(ب | أ) = ٠٫٨، أوجد: ل(أ ∩ ب)، ل(أ ∪ ب)، ل(أ | ب)، ل(ب̅ | أ).</p>
+<p><b>الحل:</b></p>
+<ul>
+<li>ل(أ ∩ ب) = ل(ب | أ) × ل(أ) = ٠٫٨ × ٠٫٤٥ = ٠٫٣٦</li>
+<li>ل(أ ∪ ب) = ل(أ) + ل(ب) − ل(أ ∩ ب) = ٠٫٤٥ + ٠٫٦ − ٠٫٣٦ = ٠٫٦٩</li>
+<li>ل(أ | ب) = ل(أ ∩ ب) ÷ ل(ب) = ٠٫٣٦ ÷ ٠٫٦ = ٠٫٦</li>
+<li>ل(ب̅ | أ) = ل(أ − ب) ÷ ل(أ) = (ل(أ) − ل(أ ∩ ب)) ÷ ل(أ) = (٠٫٤٥ − ٠٫٣٦) ÷ ٠٫٤٥ = ٠٫٢</li>
+</ul>
+<p>ولاحظ أن ل(أ | ب) = ٠٫٦ وهي لا تساوي ل(ب | أ) = ٠٫٨، وهو ما يؤكد أن ترتيب الشرط مهم.</p>
+
+<p class="sub-h">مثال ١٦: الجداول التوافقية</p>
+<p>من بيانات الجدول التالي، أوجد احتمال أن تكون امرأة اختيرت عشوائيًا علمًا بأنها تلبس نظارة؟</p>
+<div class="book-table-wrap">
+<table class="book-table">
+<tr><th>الحالة</th><th>يلبس نظارة</th><th>لا يلبس نظارة</th></tr>
+<tr><td><b>رجل</b></td><td>٨٠٠</td><td>٦٠٠</td></tr>
+<tr><td><b>امرأة</b></td><td>٤٠٠</td><td>٢٠٠</td></tr>
+</table>
+</div>
+<p><b>الحل:</b> ن(ف) = عدد الأشخاص موضوع الدراسة = ٢٠٠٠. الحدث أ: أن الشخص المختار امرأة، والحدث ب: أن الشخص المختار يلبس نظارة.</p>
+<ul>
+<li>ل(أ ∩ ب) = ٤٠٠/٢٠٠٠ = ١/٥</li>
+<li>ل(ب) = ١٢٠٠/٢٠٠٠ = ٣/٥</li>
+<li>ل(أ | ب) = (١/٥) ÷ (٣/٥) = ١/٣</li>
+</ul>
+<p>أي أن احتمال أن تكون امرأة اختيرت عشوائيًا علمًا بأنها تلبس نظارة هو ١/٣.</p>
+
+<p class="sub-h">مثال ١٧: الشجرة البيانية</p>
+<p>حقيبة بها ١٠ كرات بيضاء، ١٥ كرة حمراء، سحبت عشوائيًا كرتان على التوالي دون إحلال (إرجاع). ما احتمال أن تكون الكرتان بيضاوين؟</p>
+<p><b>الحل:</b> السحب هنا يتم على التوالي، والسحبة الثانية مشروطة بحدوث السحبة الأولى، ويمكن تمثيل المثال بمخطط الشجرة:</p>
+<ul>
+<li>احتمال أن تكون الكرة الأولى بيضاء = ١٠/٢٥</li>
+<li>احتمال أن تكون الكرة الثانية بيضاء بشرط أن الأولى بيضاء = ٩/٢٤ (لأن عدد الكرات نقص واحدًا وكذلك عدد البيضاء)</li>
+<li>إذن ل(الكرتان بيضاوان) = ١٠/٢٥ × ٩/٢٤ = ٩٠/٦٠٠ = ٣/٢٠</li>
+</ul>
+<div class="note">في السحب بدون إحلال تتغير أعداد الكرات بعد كل سحبة، ولهذا نضرب في احتمال السحبة الثانية بشرط الأولى، لا في احتمالها الأصلي.</div>
+</section>
+<section class="body-sec">
+<h2>أسئلة الكتاب</h2>
+<details class="qa"><summary>١٢. فصل دراسي به ٤٥ طالبًا منهم ٢٧ يدرسون اللغة الفرنسية، ١٥ يدرسون اللغة الألمانية، ٩ يدرسون اللغتين معًا. اختير طالب من هذا الفصل عشوائيًا، احسب احتمال أن: يدرس مادة واحدة على الأقل، يكون دارسًا اللغة الفرنسية إذا كان دارسًا اللغة الألمانية، يكون دارسًا اللغة الألمانية إذا كان دارسًا اللغة الفرنسية.</summary><div class="qa-a">يدرس مادة واحدة على الأقل = ٢٧ + ١٥ − ٩ = ٣٣ → ٣٣/٤٥ = ١١/١٥.<br>الفرنسية بشرط الألمانية = ٩/١٥ = ٣/٥.<br>الألمانية بشرط الفرنسية = ٩/٢٧ = ١/٣.</div></details>
+<details class="qa"><summary>١٣. أُلقي حجرا نرد متماثلان مرة واحدة، أوجد احتمال كل من الأحداث: ظهور العدد ٢ على الوجهين معًا علمًا بأن العدد نفسه ظهر على كل منهما، ظهور العدد ٥ على الوجهين معًا علمًا بأن العددين الظاهرين كل منهما يزيد عن ٤، عدم ظهور العدد ٣ على أي من الوجهين معًا علمًا بأن العددين الظاهرين فرديان.</summary><div class="qa-a">فضاء العينة ٣٦ زوجًا. الأزواج المتساوية ٦ ومنها (٢، ٢) واحد → ١/٦. الأزواج التي كل عدد فيها أكبر من ٤ هي {٥، ٦} × {٥، ٦} أي ٤ أزواج ومنها (٥، ٥) → ١/٤. الأزواج الفردية {١، ٣، ٥} × {١، ٣، ٥} أي ٩، والتي لا يظهر فيها ٣ هي {١، ٥} × {١، ٥} أي ٤ → ٤/٩.</div></details>
+<details class="qa"><summary>١٤. لعبة الدوارة: رُقّمت قطاعات دائرية متساوية من ١ إلى ٨، ما احتمال أن يستقر المؤشر عند العدد ٥ إذا عُلم أنه استقر عند عدد فردي؟</summary><div class="qa-a">الأعداد الفردية من ١ إلى ٨ هي {١، ٣، ٥، ٧} أي ٤ أعداد، ومنها العدد ٥ فقط، فالاحتمال = ١/٤.</div></details>
+<details class="qa"><summary>١٥. يبين الجدول التالي أعداد الفرق الرياضية المشاركة في الألعاب المختلفة: كرة اليد ٤، كرة القدم ١٠، الكرة الطائرة ٦، كرة السلة ٧، كرة الهوكي ٣ (المجموع ٣٠). إذا اختيرت إحدى هذه الألعاب عشوائيًا فما احتمال أن تكون من ألعاب: كرة الهوكي علمًا بأنها ليست من ألعاب الكرة الطائرة، كرة السلة علمًا بأنها ليست من ألعاب كرة القدم وليست من ألعاب كرة اليد.</summary><div class="qa-a">كرة الهوكي بشرط ليست الطائرة = ٣ ÷ (٣٠ − ٦) = ٣/٢٤ = ١/٨.<br>كرة السلة بشرط ليست القدم ولا اليد = ٧ ÷ (٣٠ − ١٠ − ٤) = ٧/١٦.</div></details>
+<details class="qa"><summary>١٦. اختيرت عينة عشوائية مكونة من ٣٠ طالبًا و٢٠ طالبة للمشاركة في الإجابة عن الاقتصاد واستهلاك الطاقة فكانت إجاباتهم: الطلاب (نعم ٢٠، لا ٦، غير متأكد ٤)، الطالبات (نعم ١٥، لا ٣، غير متأكد ٢). فإذا اختير أحد أفراد العينة عشوائيًا، فما احتمال أن يكون الشخص المختار "طالبة" إجابتها نعم؟</summary><div class="qa-a">عدد من أجاب "نعم" = ٢٠ + ١٥ = ٣٥، ومنهم ١٥ طالبة، فالاحتمال = ١٥/٣٥ = ٣/٧.</div></details>
+<details class="qa"><summary>١٧. صندوق يحتوي على ٥ كرات بيضاء، ٧ كرات سوداء، سُحبت كرتان منه على التوالي دون إحلال (دون إرجاع)، أوجد احتمال: أن تكون الكرة الثانية بيضاء إذا كانت الكرة الأولى بيضاء، أن تكون الكرة الأولى بيضاء والثانية بيضاء، أن تكون الكرة الثانية سوداء والأولى بيضاء.</summary><div class="qa-a">بعد سحب كرة بيضاء يبقى ١١ كرة فيها ٤ بيضاء → ٤/١١.<br>الكرتان بيضاوان = ٥/١٢ × ٤/١١ = ٢٠/١٣٢ = ٥/٣٣.<br>الأولى بيضاء والثانية سوداء = ٥/١٢ × ٧/١١ = ٣٥/١٣٢.</div></details>
+<details class="qa"><summary>١٨. يتنافس كريم وزياد في الترشح لرئاسة اتحاد طلاب المدرسة ضمن ثلاثة صفوف دراسية، والجدول التالي يمثل الأصوات التي حصل عليها كل منهم: كريم (الصف الأول ١٩٦، الثاني ١٧٤، الثالث ١٣٠، المجموع ٥٠٠)، زياد (٢٤٠، ١٦٥، ١٣٥، المجموع ٥٤٠). فإذا اختير طالب من طلاب المدرسة عشوائيًا فما احتمال أن يكون الطالب: انتخب المرشح "كريم" علمًا بأنه من طلاب الصف الثالث، انتخب المرشح "زياد" علمًا بأنه من طلاب الصف الثاني.</summary><div class="qa-a">كريم بشرط الصف الثالث = ١٣٠ ÷ (١٣٠ + ١٣٥) = ١٣٠/٢٦٥.<br>زياد بشرط الصف الثاني = ١٦٥ ÷ (١٧٤ + ١٦٥) = ١٦٥/٣٣٩.</div></details>
+<details class="qa"><summary>١٩. أُعلن عن وظيفة تقدم لها ١٠٠ شخص رُتّبت بياناتهم كالآتي: المؤهلون (ذكور: متزوج ٤٠، أعزب ١٠ — إناث: متزوج ١٠، أعزب ١٠)، غير المؤهلين (ذكور: متزوج ٣، أعزب ١٢ — إناث: متزوج ١٠، أعزب ٥). احسب احتمال أن يكون الموظف المختار: متزوجًا بشرط أن يكون مؤهلًا، مؤهلًا بشرط أن يكون متزوجًا، غير مؤهل بشرط أن يكون متزوجًا.</summary><div class="qa-a">المؤهلون ٧٠ ومنهم متزوجون ٥٠ → ٥٠/٧٠ = ٥/٧.<br>المتزوجون ٤٠ + ١٠ + ٣ + ١٠ = ٦٣، ومنهم مؤهلون ٥٠ → ٥٠/٦٣.<br>غير المؤهلين من المتزوجين = ٣ + ١٠ = ١٣ → ١٣/٦٣.</div></details>
+<details class="qa"><summary>٢٠. في اختبار آخر العام وُجد أن ٣٠٪ من الطلبة رسبوا في الكيمياء، ٢٠٪ رسبوا في الفيزياء، ١٥٪ رسبوا في الكيمياء والفيزياء. اختير أحد الطلبة عشوائيًا: إذا كان الطالب المختار راسبًا في الكيمياء، فما احتمال رسوبه في الفيزياء؟ إذا كان راسبًا في الفيزياء، فما احتمال رسوبه في الكيمياء؟ أوجد احتمال رسوبه في الكيمياء بشرط عدم رسوبه في الفيزياء؟ أوجد احتمال نجاحه في الفيزياء بشرط نجاحه في الكيمياء؟</summary><div class="qa-a">الكيمياء ٠٫٣٠، الفيزياء ٠٫٢٠، الاثنان ٠٫١٥.<br>الفيزياء بشرط الكيمياء = ٠٫١٥/٠٫٣٠ = ١/٢.<br>الكيمياء بشرط الفيزياء = ٠٫١٥/٠٫٢٠ = ٣/٤.<br>الكيمياء بشرط عدم الرسوب في الفيزياء = (٠٫٣٠ − ٠٫١٥)/(١ − ٠٫٢٠) = ٠٫١٥/٠٫٨٠ = ٣/١٦.<br>نجاح الفيزياء بشرط نجاح الكيمياء: نجاح الاثنين = ١ − ٠٫٣٠ − ٠٫٢٠ + ٠٫١٥ = ٠٫٦٥، ونجاح الكيمياء = ٠٫٧٠ → ٠٫٦٥/٠٫٧٠ = ١٣/١٤.</div></details>
+<details class="qa"><summary>٢١. نشاط (استخدام شكل فن): أ، ب حدثان في فضاء العينة حيث ل(أ) = ٠٫٧، ل(ب) = ٠٫٤، ل(أ ∩ ب) = ٠٫٢. أوجد: أولًا وقوع الحدث أ بشرط عدم وقوع الحدث ب، ثانيًا وقوع الحدث ب بشرط عدم وقوع الحدث أ.</summary><div class="qa-a">ل(أ | ب̅) = (ل(أ) − ل(أ ∩ ب)) ÷ (١ − ل(ب)) = (٠٫٧ − ٠٫٢) ÷ ٠٫٦ = ٥/٦.<br>ل(ب | أ̅) = (ل(ب) − ل(أ ∩ ب)) ÷ (١ − ل(أ)) = (٠٫٤ − ٠٫٢) ÷ ٠٫٣ = ٢/٣.</div></details>
+</section>
+<div class="src"><b>المصدر:</b> الإحصاء — الصف الثالث الثانوي، كتاب الطالب، الفصل الدراسي الأول، وزارة التربية والتعليم والتعليم الفني، طبعة ٢٠٢٦/٢٠٢٧م.
+<span>الموضوع في الكتاب: الوحدة الثالثة — الدرس ٣-٢ الاحتمال الشرطي، ص ٦٨–٧٦.</span></div>
+<div class="lesson-nav">
+<a href="statistics-l6.html">→ الدرس السابق: حساب الاحتمال</a>
+<a href="statistics-l8.html">الدرس التالي: الأحداث المستقلة ←</a>
+</div>
+</section>
+</main>
+<footer>مادة الإحصاء — الصف الثالث الثانوي</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>
