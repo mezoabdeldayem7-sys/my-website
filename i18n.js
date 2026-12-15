@@ -1923,7 +1923,7 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
   "الشكل المقابل يمثل جزء من دائرة كهربية، إذا كانت المقاومة المكافئة بين النقطتين": "The figure opposite shows part of a circuit. If the equivalent resistance between the two points",
   "هي": "is",
   "وكانت المقاومة المكافئة بين النقطتين": "and the equivalent resistance between the two points",
-  "38 سؤال اختيار من متعدد و 22 سؤال مقالي من الورقة الثانية": "38 multiple-choice questions and 22 essay questions from the second paper",
+  "740 سؤال اختيار من متعدد و 22 سؤال مقالي من 18 ورقة امتحان رسمية": "740 multiple-choice questions and 22 essay questions from 18 official exam papers",
   "، فإن النسبة": ", then the ratio",
   "تساوي ......": "equals ......",
   "يوضح الشكل عدة مقاومات متصلة معاً، إذا كانت المقاومة المكافئة لها": "The figure shows several resistances connected together. If their equivalent resistance is",
