@@ -3543,6 +3543,7 @@ const LET = ["أ","ب","ج","د"];
 let score = 0, answered = 0;
 
 document.querySelectorAll('[data-type="mcq"]').forEach(card => {
+  if (!card.querySelector('.check')) return;
   const n = card.dataset.n;
   const opts = card.querySelectorAll('.opt');
   const verdict = card.querySelector('.verdict');
