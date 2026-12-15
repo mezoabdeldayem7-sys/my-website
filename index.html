@@ -167,6 +167,57 @@ body.light-mode .welcome-backdrop{background:rgba(23,32,51,.32)}
 @media(max-width:650px){.welcome-card{padding:20px 16px 16px;border-radius:20px}.welcome-card h2{font-size:20px}.welcome-list li{font-size:13.5px}.welcome-btn{padding:12px 16px;font-size:15px}}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
+<style media="print">
+/* ===== طباعة الصفحة الرئيسية: ورق أبيض من غير هيدر ولا بوكس ترحيب ===== */
+@media print{
+html,body{background:#fff !important;color:#111827 !important}
+:root{--bg:#fff;--panel:#fff;--panel2:#fff;--text:#111827;--muted:#4a5568;--gold:#8a6416;--gold2:#8a6416;--border:rgba(0,0,0,.18);--shadow:none}
+header,.welcome-modal,body .theme-button,#themeQuickBtn,.menu-btn,.ad-slot,.track-filter,.hero-art{display:none !important}
+body.welcome-open{overflow:visible !important}
+.container{width:100% !important}
+.hero{padding:0 0 6mm !important}
+.hero:before,.hero:after{display:none !important}
+.hero-grid{grid-template-columns:1fr !important;gap:0 !important}
+.hero h1{font-size:23pt !important;margin:3mm 0 3mm !important;line-height:1.35 !important}
+.hero p{font-size:11pt !important;max-width:none !important;margin:0 0 4mm !important}
+.eyebrow{font-size:9pt !important;padding:2mm 3mm !important;background:#fbf6e6 !important;border:1px solid #d9c48b !important;color:#8a6416 !important}
+.actions{gap:3mm !important}
+.btn{font-size:10pt !important;padding:2.5mm 4mm !important;box-shadow:none !important}
+.btn-primary{background:#fbf6e6 !important;border:1px solid #b99a4e !important;color:#111827 !important}
+.btn-secondary{background:#fff !important;border:1px solid #cfd6e0 !important;color:#111827 !important}
+.section{padding:6mm 0 !important}
+.section-alt{background:none !important}
+.section-head{margin-bottom:5mm !important}
+.section-head h2{font-size:17pt !important;margin:0 0 2mm !important}
+.section-head p,.section-head .eyebrow{font-size:10pt !important}
+.cards,.subject-cards{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:5mm !important}
+.card,.subject-card{min-height:0 !important;padding:4mm !important;background:#fff !important;border:1px solid #cfd6e0 !important;border-radius:3mm !important;box-shadow:none !important}
+.card:hover{transform:none !important}
+.card h3{font-size:13pt !important;margin:0 0 1.5mm !important;color:#8a6416 !important}
+.card p{font-size:10pt !important;min-height:0 !important;color:#374151 !important}
+.card-icon{width:11mm !important;height:11mm !important;font-size:14pt !important;border-radius:2.5mm !important;background:#fbf6e6 !important;border:1px solid #e3d3a6 !important;margin-bottom:2mm !important}
+.card .card-link{font-size:9.5pt !important;margin-top:2mm !important;color:#8a6416 !important}
+.ar-branches{margin-top:2mm !important}
+.ar-branches li{font-size:8.5pt !important;padding:1mm 2.5mm !important;border:1px solid #e3d3a6 !important;background:#fbf6e6 !important;color:#111827 !important}
+.tag-adabi{background:#8a6416 !important;color:#fff !important}
+.soon-pill{font-size:8.5pt !important;background:#f1f3f6 !important;border:1px solid #cfd6e0 !important;color:#4a5568 !important}
+.about-box{background:#fff !important;border:1px solid #cfd6e0 !important;border-radius:3mm !important;padding:5mm !important;gap:6mm !important}
+.about-copy h2{font-size:15pt !important}
+.about-copy p{font-size:10pt !important;line-height:1.8 !important}
+.profile-image,.profile-placeholder{width:35mm !important;height:35mm !important}
+.feature-strip{grid-template-columns:repeat(3,1fr) !important;gap:3mm !important;margin-top:4mm !important}
+.feature{background:#fff !important;border:1px solid #cfd6e0 !important;padding:3mm !important}
+.feature b{font-size:11pt !important}
+.feature span{font-size:9pt !important}
+.callout{background:#fbf6e6 !important;border:1px solid #e3d3a6 !important;border-radius:3mm !important;padding:5mm !important}
+.callout h3{font-size:14pt !important}
+.callout p{font-size:10pt !important;color:#374151 !important}
+.card,.subject-card,.about-box,.callout,.feature,.section-head{break-inside:avoid;page-break-inside:avoid}
+footer{border-top:1px solid #cfd6e0 !important;color:#4a5568 !important;font-size:9pt !important;padding:4mm 0 !important}
+a{color:#111827 !important;text-decoration:none !important}
+img{max-width:100% !important}
+}
+</style>
 </head>
 <body>
 <div class="welcome-modal" id="welcomeModal" hidden>
