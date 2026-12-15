@@ -896,35 +896,30 @@
 
   /* ---------------- منع تكرار المشاهدة لنفس الصفحة ---------------- */
 
-  /* مدة عدم تكرار حساب المشاهدة لنفس الصفحة، بالدقايق. غيّر الرقم ده بس لو مطلوب وقت تاني. */
-  var PAGE_VIEW_WINDOW_MINUTES = 30;
-  var PAGE_VIEW_WINDOW_MS = PAGE_VIEW_WINDOW_MINUTES * 60 * 1000;
-  var PAGE_VIEW_STORE_KEY = "pvwin_events:";
+  /* مشاهدة واحدة لكل visitor_id وصفحة في يوم القاهرة الحالي. */
+  var PAGE_VIEW_STORE_KEY = "pvwin_events_cairo_day:";
 
   function pvCairoDay() {
     try {
-      return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date());
     } catch (e) { return ""; }
   }
 
-  /* شفنا نفس الصفحة من نفس المتصفح خلال آخر ٣٠ دقيقة؟ */
-  function pageviewSeenRecently() {
+  function pageviewSeenToday() {
     try {
-      var raw = localStorage.getItem(PAGE_VIEW_STORE_KEY + pageKey());
-      if (!raw) return false;
-      var parts = String(raw).split("|");
-      if (parts[0] !== pvCairoDay()) return false;
-      var last = Number(parts[1]);
-      if (!isFinite(last)) return false;
-      return (Date.now() - last) < PAGE_VIEW_WINDOW_MS;
+      var key = PAGE_VIEW_STORE_KEY + visitorId() + ":" + pageKey();
+      return localStorage.getItem(key) === pvCairoDay();
     } catch (e) {
-      return false; /* المتصفح مانع التخزين (وضع خاص): نرسل عادي */
+      return false; /* المتصفح مانع التخزين: نرسل عادي */
     }
   }
 
-  function markPageviewSeen() {
+  function markPageviewSeenToday() {
     try {
-      localStorage.setItem(PAGE_VIEW_STORE_KEY + pageKey(), pvCairoDay() + "|" + String(Date.now()));
+      var key = PAGE_VIEW_STORE_KEY + visitorId() + ":" + pageKey();
+      localStorage.setItem(key, pvCairoDay());
     } catch (e) {}
   }
 
@@ -935,10 +930,10 @@
     if (isAdminPage()) return;
     if (!window.fetch) return;
 
-    /* المشاهدة الواحدة بتتحسب مرة كل ٣٠ دقيقة لنفس الصفحة من نفس المتصفح */
+    /* مشاهدة واحدة لكل صفحة وزائر في يوم القاهرة الحالي */
     if (type === "pageview") {
-      if (pageviewSeenRecently()) return;
-      markPageviewSeen();
+      if (pageviewSeenToday()) return;
+      markPageviewSeenToday();
     }
 
     queue.push({
