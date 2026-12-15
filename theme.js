@@ -7,6 +7,21 @@
 (function () {
     "use strict";
 
+    // ==========================================
+    // ستايل الطباعة الموحد (print-watermark.css)
+    // الصفحات القديمة اللي مش حاطة اللينك في الـ head بتاخده من هنا
+    // ==========================================
+    function loadPrintStyles() {
+        if (document.querySelector('link[href*="print-watermark.css"]')) return;
+
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "print-watermark.css";
+        (document.head || document.documentElement).appendChild(link);
+    }
+
+    loadPrintStyles();
+
     // استرجاع المظهر المحفوظ
     const savedTheme = localStorage.getItem("theme") || "dark";
 

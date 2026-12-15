@@ -68,3 +68,28 @@
     z-index: -2;
   }
 }
+
+/* ---- Print logo (top-left of every printed page) ----
+   A fixed element is repeated by Chrome on every printed page. The
+   page keeps a free strip on the left (body padding-left) so the logo
+   never sits on top of the text, on the first page or any later one. */
+@page {
+  margin: 12mm 10mm 12mm 10mm;
+}
+
+@media print {
+  html::before {
+    content: url("favicon.svg");
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 15mm;
+    height: 15mm;
+    z-index: 9999;
+    pointer-events: none;
+  }
+
+  html body {
+    padding-left: 19mm !important;
+  }
+}
