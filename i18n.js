@@ -1,7 +1,7 @@
 /* جزء ١: الواجهة المشتركة والصفحة الرئيسية */
 window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
   /* القائمة والتذييل */
-  "موقعي": "My Site",
+  "مذكرة": "Mudhakkira",
   "⌂ الرئيسية": "⌂ Home",
   "الرئيسية": "Home",
   "الأقسام التعليمية": "Subjects",
@@ -684,7 +684,7 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
   "صورة صاحب الموقع": "Photo of the site owner",
 
   /* الصفحة الرئيسية */
-  "موقعي 🚀 | منصة مذاكرة": "My Site 🚀 | Study platform",
+  "مذكرة 🚀 | منصة مذاكرة": "Mudhakkira 🚀 | Study platform",
   "موادك الدراسية في مكان واحد، مع شرح مبسّط وتدريبات وأدوات تساعدك تفهم وتطبّق خطوة بخطوة.": "Your school subjects in one place, with clear explanations, practice and tools that help you understand and apply them step by step.",
   "اختار المادة اللي عايز تذاكرها، وهتلاقي محتواها متجمع في مكان واحد.": "Pick the subject you want to study and you will find its content gathered in one place.",
   "تيسير تفسير النسفي — جزء الذاريات: الموضوعات، وأوجه الإعراب، والقراءات، والصور البلاغية، والتدريبات.": "Taysir Tafsir al-Nasafi, Juz' al-Dhariyat: themes, grammar points, recitations, rhetorical features and exercises.",
@@ -4507,7 +4507,7 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
 
 /* جزء ٢٦: المصحف */
 window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
-  "🚀 موقعي": "🚀 My Site",
+  "🚀 مذكرة": "🚀 Mudhakkira",
   "📖 المصحف الشريف": "📖 The Noble Mushaf",
   "القرآن": "The Holy",
   "الكريم": "Quran",
