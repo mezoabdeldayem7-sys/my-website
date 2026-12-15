@@ -33,29 +33,20 @@ function isOwnerBrowser() {
   }
 }
 
-/* مدة عدم تكرار حساب المشاهدة لنفس الصفحة، بالدقايق. غيّر الرقم ده بس لو مطلوب وقت تاني. */
-const PAGE_VIEW_WINDOW_MINUTES = 30;
-const PAGE_VIEW_WINDOW_MS = PAGE_VIEW_WINDOW_MINUTES * 60 * 1000;
-const PAGE_VIEW_STORE_KEY = "pvwin_daily:";
+/* مشاهدة واحدة لكل صفحة في يوم القاهرة الحالي. */
+const PAGE_VIEW_STORE_KEY = "pvwin_daily_cairo_day:";
 
-/* المشاهدة بتتحسب مرة واحدة لنفس الصفحة من نفس المتصفح كل ٣٠ دقيقة */
-function pageviewSeenRecently() {
+function pageviewSeenToday() {
   try {
-    const raw = localStorage.getItem(PAGE_VIEW_STORE_KEY + location.pathname);
-    if (!raw) return false;
-    const [day, ts] = String(raw).split("|");
-    if (day !== cairoToday()) return false; /* يوم جديد = مشاهدة جديدة */
-    const last = Number(ts);
-    if (!isFinite(last)) return false;
-    return (Date.now() - last) < PAGE_VIEW_WINDOW_MS;
+    return localStorage.getItem(PAGE_VIEW_STORE_KEY + location.pathname) === cairoToday();
   } catch (e) {
     return false; /* المتصفح مانع التخزين (وضع خاص): نرسل عادي */
   }
 }
 
-function markPageviewSeen() {
+function markPageviewSeenToday() {
   try {
-    localStorage.setItem(PAGE_VIEW_STORE_KEY + location.pathname, cairoToday() + "|" + String(Date.now()));
+    localStorage.setItem(PAGE_VIEW_STORE_KEY + location.pathname, cairoToday());
   } catch (e) {}
 }
 
@@ -74,9 +65,9 @@ function isNewVisitorToday() {
 async function recordVisit() {
   // متصفح المالك أو الفحص: مفيش زيارة ولا مشاهدة ولا زائر
   if (isOwnerBrowser()) return;
-  // نفس الصفحة من نفس المتصفح خلال آخر ٣٠ دقيقة: مفيش أي إرسال خالص
-  if (pageviewSeenRecently()) return;
-  markPageviewSeen();
+  // نفس الصفحة اتسجلت النهاردة بتوقيت القاهرة: مفيش إرسال مكرر
+  if (pageviewSeenToday()) return;
+  markPageviewSeenToday();
   // العدّاد القديم (الإجمالي) زي ما هو
   try {
     await callRpc("record_site_visit", {});
