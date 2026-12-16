@@ -637,6 +637,13 @@ body.light-mode .mag-equipment-item{background:#fff;color:#263449;border-color:#
         <div class="mag-tip"><strong>طريقة الاستخدام</strong><p>اختر تجربة، حرّك المؤشرات، ثم راقب الرسم والقراءات. يمكنك إظهار البوصلة أو إخفاؤها في التجارب المناسبة.</p></div>
       </aside>
       <main class="mag-main">
+        <section class="mag-presets" id="magPresets" aria-label="تجارب جاهزة">
+          <span class="lbl">تجربة جاهزة</span>
+          <button type="button" class="mag-preset" data-magpreset="coil">ملف دائري ٢ أمبير</button>
+          <button type="button" class="mag-preset" data-magpreset="wire">سلك مستقيم + بوصلة</button>
+          <button type="button" class="mag-preset" data-magpreset="flux">الفيض والمساحة</button>
+          <button type="button" class="mag-preset" data-magpreset="solenoid">ملف لولبي ٥٠٠ لفة</button>
+        </section>
         <section class="mag-stage-card">
           <div class="mag-stage-head"><strong id="magStageTitle">المجال المغناطيسي لمغناطيس قضيب</strong><span id="magStageState">جاهز</span></div>
           <canvas id="magCanvas" aria-label="محاكاة المجال المغناطيسي"></canvas>
@@ -786,6 +793,30 @@ body.light-mode .mag-tip{color:#58677b}body.light-mode .mag-tab{color:#263449;bo
 .mag-placed-items{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
 .mag-placed-chip{position:absolute;min-width:78px;padding:7px 9px;border-radius:8px;background:linear-gradient(145deg,#344c65,#142235);border:1px solid #9eb4ca;color:#f4f7fb;font-size:11px;text-align:center;box-shadow:0 8px 12px #0008;transform:translateZ(55px) rotateX(-90deg);pointer-events:auto;cursor:grab;user-select:none}
 .mag-placed-chip button{border:0;background:transparent;color:#ffb4b4;font-size:13px;padding:0 3px}
+/* ---- تجارب جاهزة + أجهزة بشكل حقيقي + تدوير ---- */
+.mag-presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:#0f1826;border:1px solid #26354a;border-radius:14px;margin:0 0 12px}
+.mag-presets .lbl{font-size:12.5px;color:#9fb0c6}
+.mag-preset{background:#17233a;border:1px solid #35507a;color:#dbe6f5;border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;cursor:pointer;min-height:42px}
+.mag-preset:hover{border-color:#eac46e;color:#eac46e}
+.mag-preset.active{background:#eac46e;color:#101825;border-color:#eac46e;font-weight:700}
+body.light-mode .mag-presets{background:#fff;border-color:#d3dce8}
+body.light-mode .mag-presets .lbl{color:#5c6d81}
+body.light-mode .mag-preset{background:#eef3f9;border-color:#cbd5e2;color:#263449}
+.mag-placed-chip{min-width:88px;padding:7px 8px 5px;border-radius:12px;background:linear-gradient(160deg,#3d567a,#152233);border:1px solid #9eb4ca;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 10px 16px #0009;touch-action:none}
+.mag-chip-art{width:36px;height:36px;display:grid;place-items:center;transform-origin:50% 50%}
+.mag-chip-art svg{width:36px;height:36px;filter:drop-shadow(0 2px 3px #0009)}
+.mag-chip-name{font-size:10.5px;color:#eef4fb;white-space:nowrap}
+.mag-chip-del{position:absolute;top:-9px;left:-9px;width:21px;height:21px;border-radius:50%;background:#8d3a44;color:#fff;border:1px solid #ffb4b4;font-size:13px;line-height:1;display:grid;place-items:center;padding:0;cursor:pointer}
+.mag-chip-rot{position:absolute;top:-10px;right:-9px;width:23px;height:23px;border-radius:50%;background:#152236;color:#eac46e;border:1.5px solid #eac46e;font-size:12px;line-height:1;display:grid;place-items:center;padding:0;cursor:grab;touch-action:none}
+.mag-chip-rot:active{cursor:grabbing}
+@media(max-width:600px){
+ .mag-preset{flex:1 1 46%;text-align:center;font-size:12.5px}
+ .mag-placed-chip{min-width:76px;padding:6px 6px 4px}
+ .mag-chip-art,.mag-chip-art svg{width:30px;height:30px}
+ .mag-chip-name{font-size:9.5px}
+ .mag-chip-rot{width:26px;height:26px}
+ .mag-chip-del{width:24px;height:24px}
+}
 .mag-bench-hint{position:absolute;bottom:10px;right:12px;left:12px;text-align:center;color:#aebed0;font-size:11px;pointer-events:none;text-shadow:0 1px 3px #000}
 .mag-3d-footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted,#aab7c9);font-size:11px;margin-top:10px}
 .mag-bench-viewport.is-2d .mag-bench-scene{transform:rotateX(0deg) rotateZ(0deg) scale(.9)}
@@ -2097,38 +2128,89 @@ function magResize(){const r=magCanvas.getBoundingClientRect(),d=Math.max(1,wind
 function magLine(x1,y1,x2,y2,color="#eac46e",width=1.5){magCtx.beginPath();magCtx.moveTo(x1,y1);magCtx.lineTo(x2,y2);magCtx.strokeStyle=color;magCtx.lineWidth=width;magCtx.stroke()}
 function magArrow(x,y,a,color="#eac46e"){magCtx.save();magCtx.translate(x,y);magCtx.rotate(a);magCtx.beginPath();magCtx.moveTo(-6,-4);magCtx.lineTo(0,0);magCtx.lineTo(-6,4);magCtx.strokeStyle=color;magCtx.lineWidth=2;magCtx.stroke();magCtx.restore()}
 function magText(t,x,y,color="#e8edf5",size=14){magCtx.fillStyle=color;magCtx.font=`${size}px Arial`;magCtx.textAlign="center";magCtx.fillText(t,x,y)}
+function magRoundRect(x,y,w,h,r){const c=magCtx;c.beginPath();if(c.roundRect){c.roundRect(x,y,w,h,r);return}c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function magGlow(x,y,radius,color,alpha){const c=magCtx;const g=c.createRadialGradient(x,y,0,x,y,radius);g.addColorStop(0,color);g.addColorStop(1,"rgba(0,0,0,0)");c.save();c.globalAlpha=alpha;c.fillStyle=g;c.beginPath();c.arc(x,y,radius,0,Math.PI*2);c.fill();c.restore()}
+function magCurve(pts,color,width,dash){const c=magCtx;c.beginPath();c.moveTo(pts[0].x,pts[0].y);for(let i=1;i<pts.length-1;i++){const mx=(pts[i].x+pts[i+1].x)/2,my=(pts[i].y+pts[i+1].y)/2;c.quadraticCurveTo(pts[i].x,pts[i].y,mx,my)}const l=pts[pts.length-1];c.lineTo(l.x,l.y);c.strokeStyle=color;c.lineWidth=width||1.6;if(dash)c.setLineDash(dash);c.stroke();c.setLineDash([])}
 function magDraw(){
  if(!magCanvas.width)return;
- const w=magCanvas.clientWidth,h=magCanvas.clientHeight,cx=w/2,cy=h/2,v=magValues;
- magCtx.clearRect(0,0,w,h);magCtx.fillStyle="#0a1422";magCtx.fillRect(0,0,w,h);
+ const w=magCanvas.clientWidth,h=magCanvas.clientHeight,cx=w/2,cy=h/2,v=magValues,c=magCtx;
+ c.clearRect(0,0,w,h);c.fillStyle="#0a1422";c.fillRect(0,0,w,h);
  for(let x=20;x<w;x+=30)magLine(x,0,x,h,"rgba(120,150,180,.08)",1);
  for(let y=20;y<h;y+=30)magLine(0,y,w,y,"rgba(120,150,180,.08)",1);
+ const B=magResult().B;
+ const strength=Math.max(0,Math.min(1,(Math.log10(Math.max(B,1e-9))+9)/6));
  if(magMode==="circular"){
-  const rad=Math.min(105,w*.24),loops=Math.max(8,Math.min(24,v.N));
-  magCtx.strokeStyle="#d9b56a";magCtx.lineWidth=3;magCtx.beginPath();magCtx.arc(cx,cy,rad,0,Math.PI*2);magCtx.stroke();
-  for(let i=0;i<loops;i++){const a=2*Math.PI*i/loops,x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a);magCtx.beginPath();magCtx.arc(x,y,3,0,Math.PI*2);magCtx.fillStyle="#e9c36d";magCtx.fill()}
-  for(let r=18;r<Math.min(w,h)*.42;r+=22){magCtx.beginPath();magCtx.arc(cx,cy,r,0,Math.PI*2);magCtx.strokeStyle="rgba(234,196,110,.30)";magCtx.stroke()}
-  magText("مركز الملف",cx,cy-12,"#eac46e",13);magText("N = "+v.N+" لفة",cx,cy+rad+28);
-  magText("I = "+v.I.toFixed(1)+" A",cx,cy+rad+48,"#b9c7d8",12);
+  const rad=Math.min(104,Math.min(w,h)*.28);
+  magGlow(cx,cy,rad*1.7,"rgba(234,196,110,.5)",.22+.5*strength);
+  c.beginPath();c.arc(cx,cy,rad,0,Math.PI*2);c.strokeStyle="rgba(214,173,91,.22)";c.lineWidth=13;c.stroke();
+  const turns=Math.max(6,Math.min(18,Math.round(v.N/12)));
+  for(let i=0;i<turns;i++){
+   const a=2*Math.PI*i/turns;
+   c.beginPath();c.arc(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad,5.4,0,Math.PI*2);
+   c.fillStyle="#d8b06a";c.fill();c.strokeStyle="#8c6a2f";c.lineWidth=1;c.stroke();
+  }
+  for(let i=0;i<8;i++){
+   const a=2*Math.PI*i/8+magPhase*.02;
+   magArrow(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad,a+Math.PI/2,"#8fd0ff");
+  }
+  c.beginPath();c.arc(cx,cy,11,0,Math.PI*2);c.fillStyle="#eac46e";c.fill();
+  c.beginPath();c.arc(cx,cy,4.4,0,Math.PI*2);c.fillStyle="#0a1422";c.fill();
+  magText("B",cx+24,cy-14,"#eac46e",14);
+  magText("N = "+v.N+" لفة",cx,Math.min(h-26,cy+rad+30));
+  magText("I = "+v.I.toFixed(1)+" A",cx,Math.min(h-8,cy+rad+50),"#b9c7d8",12);
  }else if(magMode==="wire"){
-  const r=Math.min(75,w*.17);
-  for(let i=0;i<7;i++){const rr=r+i*24;magCtx.beginPath();magCtx.arc(cx,cy,rr,0,Math.PI*2);magCtx.strokeStyle=`rgba(234,196,110,${.75-i*.07})`;magCtx.lineWidth=1.5;magCtx.stroke();magArrow(cx+rr,cy,Math.PI/2)}
-  magCtx.beginPath();magCtx.arc(cx,cy,14,0,Math.PI*2);magCtx.fillStyle="#e8edf5";magCtx.fill();
-  magText("•",cx,cy+6,"#d94d4d",25);magText("السلك",cx,cy+35);
-  magText("I = "+v.I.toFixed(1)+" A",cx,cy+r+185,"#eac46e",13);
+  const r=Math.min(64,Math.min(w,h)*.17);
+  for(let i=0;i<6;i++){
+   const rr=r+i*24;
+   c.beginPath();c.arc(cx,cy,rr,0,Math.PI*2);
+   c.strokeStyle="rgba(234,196,110,"+(0.8-i*0.1)+")";c.lineWidth=1.6;c.stroke();
+   for(let k=0;k<4;k++){
+    const a=2*Math.PI*k/4+magPhase*.03+i*.3;
+    magArrow(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,a+Math.PI/2,"rgba(234,196,110,.85)");
+   }
+  }
+  c.beginPath();c.arc(cx,cy,15,0,Math.PI*2);c.fillStyle="#cfd9e6";c.fill();c.strokeStyle="#7d8fa4";c.lineWidth=2;c.stroke();
+  c.beginPath();c.arc(cx,cy,6,0,Math.PI*2);c.fillStyle="#d94d4d";c.fill();
+  magText("السلك (التيار خارج الصفحة)",cx,cy-26,"#d9b0b0",12);
+  const dd=Math.min(w*.34,70+(v.d/0.2)*(w*.26));
+  const px=cx+dd;
+  c.setLineDash([6,4]);c.beginPath();c.moveTo(cx+15,cy);c.lineTo(px-8,cy);c.strokeStyle="#8fa4bb";c.lineWidth=1.4;c.stroke();c.setLineDash([]);
+  c.beginPath();c.arc(px,cy,6,0,Math.PI*2);c.fillStyle="#59b0e6";c.fill();
+  magText("d = "+v.d.toFixed(3)+" m",(cx+15+px)/2,cy-12,"#9fb0c4",12);
+  magText("I = "+v.I.toFixed(1)+" A",cx,Math.min(h-10,cy+r+150),"#eac46e",13);
  }else if(magMode==="flux"){
-  const rw=Math.min(240,w*.58),rh=120,x=cx-rw/2,y=cy-rh/2;
-  magCtx.strokeStyle="#d9b56a";magCtx.lineWidth=3;magCtx.strokeRect(x,y,rw,rh);
-  for(let i=-3;i<=3;i++){const xx=cx+i*22;magLine(xx,cy-rh/2-70,xx,cy+rh/2+70,"rgba(234,196,110,.65)",1.5);magArrow(xx,cy-rh/2-25,Math.PI/2)}
-  magText("سطح مساحته A",cx,cy+rh/2+100,"#eac46e",14);
-  magText("فيض مغناطيسي Φ",cx,cy-8,"#edf2fa",14);
+  const rw=Math.min(250,w*.5),rh=Math.min(120,h*.26);
+  c.save();c.translate(cx,cy);c.transform(1,0,-0.3,0.55,0,0);
+  magRoundRect(-rw/2,-rh/2,rw,rh,10);
+  c.fillStyle="rgba(89,176,230,.16)";c.fill();c.strokeStyle="#59b0e6";c.lineWidth=2.4;c.stroke();
+  c.restore();
+  const lines=5;
+  for(let i=0;i<lines;i++){
+   const xx=cx+(i-(lines-1)/2)*(rw/lines);
+   magCurve([{x:xx-14,y:cy-rh*1.05},{x:xx,y:cy-rh*.45},{x:xx,y:cy+rh*.45},{x:xx+14,y:cy+rh*1.05}],"rgba(234,196,110,.7)",1.8);
+   magArrow(xx,cy-rh*.42,Math.PI/2,"#eac46e");
+  }
+  magText("سطح مساحته A",cx,Math.min(h-12,cy+rh*1.2),"#eac46e",13);
+  magText("Φ = "+v.phi.toFixed(1)+" mWb",cx,Math.max(18,cy-rh*1.15),"#edf2fa",13);
  }else{
-  const len=Math.min(330,w*.72),left=cx-len/2;
-  for(let i=0;i<18;i++){const x=left+i*len/17;magCtx.beginPath();magCtx.ellipse(x,cy,7,62,0,0,Math.PI*2);magCtx.strokeStyle="#d9b56a";magCtx.lineWidth=2;magCtx.stroke()}
-  magCtx.fillStyle="rgba(145,165,190,.23)";magCtx.fillRect(left,cy-10,len,20);
-  for(let y=-3;y<=3;y++){magLine(left+8,cy+y*8,left+len-8,cy+y*8,"rgba(234,196,110,.8)",1.2);magArrow(left+len*.75,cy+y*8,0)}
-  magText("N",left-17,cy+5,"#e77979",17);magText("S",left+len+17,cy+5,"#79afe7",17);
-  magText("طول الملف L = "+v.L.toFixed(2)+" m",cx,cy+105,"#eac46e",13);
+  const len=Math.min(330,w*.66),left=cx-len/2,cyS=cy;
+  const turns=14;
+  for(let i=0;i<=turns;i++){
+   const x=left+i*len/turns;
+   c.beginPath();c.ellipse(x,cyS,6,Math.min(58,h*.2),0,0,Math.PI*2);
+   c.strokeStyle="#d9b56a";c.lineWidth=2.2;c.stroke();
+  }
+  for(let k=-2;k<=2;k++){
+   const yy=cyS+k*12;
+   c.beginPath();c.moveTo(left+8,yy);c.lineTo(left+len-8,yy);
+   c.strokeStyle="rgba(234,196,110,.85)";c.lineWidth=1.6;c.stroke();
+   magArrow(left+len*.72,yy,0,"#eac46e");
+  }
+  const rise=Math.min(h*.3,110);
+  magCurve([{x:left+len-8,y:cyS-rise*.4},{x:cx+len*.3,y:cyS-rise},{x:cx,y:cyS-rise*1.15},{x:cx-len*.3,y:cyS-rise},{x:left+8,y:cyS-rise*.4}],"rgba(234,196,110,.32)",1.6,[7,6]);
+  magCurve([{x:left+len-8,y:cyS+rise*.4},{x:cx+len*.3,y:cyS+rise},{x:cx,y:cyS+rise*1.15},{x:cx-len*.3,y:cyS+rise},{x:left+8,y:cyS+rise*.4}],"rgba(234,196,110,.32)",1.6,[7,6]);
+  magText("N",left-18,cyS+5,"#e77979",17);magText("S",left+len+18,cyS+5,"#79afe7",17);
+  magText("طول الملف L = "+v.L.toFixed(2)+" m",cx,Math.min(h-10,cyS+rise+34),"#eac46e",13);
  }
  magUpdateReadings();
 }
@@ -2162,20 +2244,60 @@ magBuildControls();
  const hint=document.getElementById("magBenchHint");
  if(!viewport||!scene||!placed)return;
  const names={supply:"مصدر تيار",coil:"ملف دائري",solenoid:"ملف لولبي",wire:"سلك مستقيم",magnet:"مغناطيس",compass:"بوصلة",ammeter:"أميتر",tesla:"مقياس تسلا",rheostat:"مقاومة متغيرة",switch:"مفتاح"};
- const icons={supply:"🔋",coil:"🌀",solenoid:"〰️",wire:"〽️",magnet:"🧲",compass:"🧭",ammeter:"Ⓐ",tesla:"⊙",rheostat:"🎚️",switch:"⏻"};
+ const icons={
+  supply:'<svg viewBox="0 0 40 40"><rect x="4" y="12" width="32" height="20" rx="4" fill="#2b3d52" stroke="#8fa4bb" stroke-width="1.4"/><rect x="9" y="17" width="14" height="7" rx="2" fill="#071b17" stroke="#3fae83"/><circle cx="30" cy="18" r="2.4" fill="#eac46e"/><circle cx="30" cy="26" r="2.4" fill="#9fb0c4"/><rect x="6" y="8" width="6" height="5" rx="1" fill="#9fb0c4"/><rect x="28" y="8" width="6" height="5" rx="1" fill="#9fb0c4"/></svg>',
+  coil:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12" fill="none" stroke="#d8ab63" stroke-width="3.6"/><circle cx="20" cy="20" r="7" fill="none" stroke="#a9813e" stroke-width="2" opacity=".85"/><path d="M8 20 H2 M32 20 H38" stroke="#c9d4e3" stroke-width="2" stroke-linecap="round"/></svg>',
+  solenoid:'<svg viewBox="0 0 40 40"><path d="M9 27 C9 13 17 13 17 27 C17 13 25 13 25 27 C25 13 33 13 33 27" fill="none" stroke="#d8ab63" stroke-width="3" stroke-linecap="round"/><path d="M9 27 H3 M33 27 H37" stroke="#c9d4e3" stroke-width="2" stroke-linecap="round"/></svg>',
+  wire:'<svg viewBox="0 0 40 40"><path d="M20 4 V36" stroke="#c9d4e3" stroke-width="4" stroke-linecap="round"/><path d="M20 17 V10 M16 14 L20 10 L24 14" stroke="#59b0e6" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="20" cy="31" r="2.6" fill="#eac46e"/></svg>',
+  magnet:'<svg viewBox="0 0 40 40"><rect x="5" y="14" width="30" height="13" rx="3" fill="#cf5353"/><rect x="24" y="14" width="11" height="13" rx="3" fill="#5a7fd7"/><text x="12" y="24" font-size="9" fill="#fff" text-anchor="middle" font-family="Arial">N</text><text x="29.5" y="24" font-size="9" fill="#fff" text-anchor="middle" font-family="Arial">S</text></svg>',
+  compass:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="#eef3fb" stroke="#8fa4bb" stroke-width="2"/><path d="M20 9 L23.5 20 L20 20 Z" fill="#d75a5a"/><path d="M20 31 L16.5 20 L20 20 Z" fill="#5a7fd7"/><circle cx="20" cy="20" r="2" fill="#152236"/></svg>',
+  ammeter:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="#eef3fb" stroke="#34445b" stroke-width="2"/><path d="M11 24 A11 11 0 0 1 29 24" fill="none" stroke="#8fa3bd" stroke-width="1.3"/><path d="M20 22 L24 11" stroke="#d94b4b" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="22" r="1.8" fill="#152236"/><text x="20" y="31" font-size="7.5" text-anchor="middle" fill="#152236" font-family="Arial">A</text></svg>',
+  tesla:'<svg viewBox="0 0 40 40"><rect x="5" y="11" width="30" height="21" rx="3" fill="#1b2734" stroke="#8fa4bb" stroke-width="1.4"/><rect x="9" y="15" width="22" height="9" rx="2" fill="#071b17" stroke="#3fae83"/><text x="20" y="22.5" font-size="6.5" fill="#54f0ae" text-anchor="middle" font-family="Arial">mT</text><circle cx="15" cy="28" r="1.7" fill="#eac46e"/><circle cx="21" cy="28" r="1.7" fill="#9fb0c4"/><circle cx="27" cy="28" r="1.7" fill="#9fb0c4"/></svg>',
+  rheostat:'<svg viewBox="0 0 40 40"><rect x="7" y="18" width="26" height="9" rx="2" fill="#c9d4e3" stroke="#7d8fa4" stroke-width="1.3"/><path d="M20 8 V18 M16 12 L20 8 L24 12" stroke="#d75a5a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M7 27 H3 M33 27 H37" stroke="#c9d4e3" stroke-width="2" stroke-linecap="round"/></svg>',
+  switch:'<svg viewBox="0 0 40 40"><circle cx="11" cy="26" r="3.2" fill="#eac46e"/><circle cx="29" cy="26" r="3.2" fill="#eac46e"/><path d="M11 26 L27 15" stroke="#43e69b" stroke-width="3" stroke-linecap="round"/><path d="M5 26 H8 M32 26 H35" stroke="#c9d4e3" stroke-width="2" stroke-linecap="round"/></svg>'
+ };
  let items=[],rotX=53,rotZ=-8,dragging=false,lastX=0,lastY=0;
  function updateScene(){scene.style.transform=`rotateX(${rotX}deg) rotateZ(${rotZ}deg) scale(${(viewport.classList.contains("is-2d") ? 0.9 : 0.88)})`;}
  function add(type,x=.5,y=.5){
   const id=Date.now()+Math.random();
-  items.push({id,type,x,y});
+  items.push({id,type,x,y,rot:0});
   render();
  }
  function render(){
   placed.innerHTML="";
   items.forEach((it)=>{
-   const el=document.createElement("div");el.className="mag-placed-chip";el.style.left=(it.x*100)+"%";el.style.top=(it.y*100)+"%";el.innerHTML=`${icons[it.type]} ${names[it.type]} <button type="button" aria-label="حذف">×</button>`;
-   el.querySelector("button").addEventListener("click",()=>{items=items.filter(x=>x.id!==it.id);render()});
-   el.addEventListener("pointerdown",e=>{if(e.target.tagName==="BUTTON")return;e.stopPropagation();el.setPointerCapture(e.pointerId);const rect=viewport.getBoundingClientRect();const move=ev=>{it.x=Math.max(.04,Math.min(.94,(ev.clientX-rect.left)/rect.width));it.y=Math.max(.08,Math.min(.88,(ev.clientY-rect.top)/rect.height));el.style.left=it.x*100+"%";el.style.top=it.y*100+"%"};const end=()=>{el.removeEventListener("pointermove",move);el.removeEventListener("pointerup",end)};el.addEventListener("pointermove",move);el.addEventListener("pointerup",end)});
+   const el=document.createElement("div");el.className="mag-placed-chip";el.style.left=(it.x*100)+"%";el.style.top=(it.y*100)+"%";
+   el.innerHTML=`<div class="mag-chip-art" style="transform:rotate(${it.rot||0}deg)">${icons[it.type]}</div><span class="mag-chip-name">${names[it.type]}</span><button type="button" class="mag-chip-rot" title="اسحب للتدوير أو اضغط مرة لتدوير ٩٠°" aria-label="تدوير">⟳</button><button type="button" class="mag-chip-del" aria-label="حذف">×</button>`;
+   const art=el.querySelector(".mag-chip-art");
+   el.querySelector(".mag-chip-del").addEventListener("click",ev=>{ev.stopPropagation();items=items.filter(x=>x.id!==it.id);render()});
+   const rotBtn=el.querySelector(".mag-chip-rot");
+   rotBtn.addEventListener("pointerdown",ev=>{
+    ev.stopPropagation();ev.preventDefault();
+    const box=el.getBoundingClientRect();
+    const ccx=box.left+box.width/2,ccy=box.top+box.height/2;
+    const a0=Math.atan2(ev.clientY-ccy,ev.clientX-ccx)*180/Math.PI,r0=it.rot||0;
+    let moved=false;
+    try{rotBtn.setPointerCapture(ev.pointerId)}catch(err){}
+    const mv=e2=>{
+     moved=true;
+     const a=Math.atan2(e2.clientY-ccy,e2.clientX-ccx)*180/Math.PI;
+     it.rot=r0+(a-a0);
+     art.style.transform=`rotate(${it.rot}deg)`;
+    };
+    const end=()=>{
+     rotBtn.removeEventListener("pointermove",mv);
+     rotBtn.removeEventListener("pointerup",end);
+     rotBtn.removeEventListener("pointercancel",end);
+     if(!moved)it.rot=(it.rot||0)+90;
+     else it.rot=Math.round(it.rot/5)*5;
+     art.style.transform=`rotate(${it.rot}deg)`;
+     status.textContent=`زاوية ${names[it.type]}: ${Math.round(((it.rot%360)+360)%360)}°`;
+    };
+    rotBtn.addEventListener("pointermove",mv);
+    rotBtn.addEventListener("pointerup",end);
+    rotBtn.addEventListener("pointercancel",end);
+   });
+   el.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;e.stopPropagation();el.setPointerCapture(e.pointerId);const rect=viewport.getBoundingClientRect();const move=ev=>{it.x=Math.max(.04,Math.min(.94,(ev.clientX-rect.left)/rect.width));it.y=Math.max(.08,Math.min(.88,(ev.clientY-rect.top)/rect.height));el.style.left=it.x*100+"%";el.style.top=it.y*100+"%"};const end=()=>{el.removeEventListener("pointermove",move);el.removeEventListener("pointerup",end)};el.addEventListener("pointermove",move);el.addEventListener("pointerup",end)});
    placed.appendChild(el);
   });
   status.textContent=items.length?`على المنضدة ${items.length} أداة — الأدوات للترتيب البصري`:"لا توجد أدوات مضافة بعد";
@@ -2188,6 +2310,11 @@ magBuildControls();
  viewport.addEventListener("dragover",e=>{e.preventDefault();viewport.classList.add("drag-over")});
  viewport.addEventListener("dragleave",()=>viewport.classList.remove("drag-over"));
  viewport.addEventListener("drop",e=>{e.preventDefault();viewport.classList.remove("drag-over");const type=e.dataTransfer.getData("text/plain");if(!names[type])return;const r=viewport.getBoundingClientRect();add(type,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)});
+ window.magBench={
+  add:(type,x,y)=>{if(!names[type])return;add(type,x??.5,y??.5)},
+  clear:()=>{items=[];render()},
+  count:()=>items.length
+ };
  document.getElementById("magClearBench").addEventListener("click",()=>{items=[];render()});
  document.getElementById("magView3d").addEventListener("click",()=>{viewport.classList.remove("is-2d");document.getElementById("magView3d").classList.add("active");document.getElementById("magView2d").classList.remove("active");updateScene()});
  document.getElementById("magView2d").addEventListener("click",()=>{viewport.classList.add("is-2d");document.getElementById("magView2d").classList.add("active");document.getElementById("magView3d").classList.remove("active");updateScene()});
@@ -2361,6 +2488,36 @@ magBuildControls();
    addDevice(key, Math.max(70,Math.min(W-70, 90+(k%4)*120)), Math.max(90,Math.min(H-70, 100+Math.floor(k/4)*110)));
   });
  });
+})();
+</script>
+<script>
+(function initMagPresets(){
+ const bar=document.getElementById("magPresets");
+ if(!bar)return;
+ const presets={
+  coil:{mode:"circular",vals:{N:120,I:2,r:0.08},bench:[["coil",.30,.44],["supply",.70,.32],["ammeter",.70,.64]],msg:"ملف دائري ١٢٠ لفة بتيار ٢ أمبير. كثافة الفيض عند المركز في القراءات — جرّب تزوّد التيار أو تصغّر نصف القطر."},
+  wire:{mode:"wire",vals:{I:5,d:0.02},bench:[["wire",.28,.48],["compass",.58,.42],["supply",.74,.68]],msg:"سلك مستقيم بتيار ٥ أمبير. البوصلة بتشير في اتجاه المجال — قرّبها أو بعّدها وشوف القراءة."},
+  flux:{mode:"flux",vals:{phi:2,A:20},bench:[["magnet",.30,.44],["tesla",.68,.52]],msg:"فيض ٢ ملي ويبر على مساحة ٢٠ سم². غيّر المساحة أو الفيض وشوف كثافة الفيض بتتغير إزاي."},
+  solenoid:{mode:"solenoid",vals:{N:500,I:2,L:0.25},bench:[["solenoid",.30,.48],["supply",.68,.34],["ammeter",.68,.66]],msg:"ملف لولبي ٥٠٠ لفة بتيار ٢ أمبير. المجال جوّاه منتظم — غيّر الطول أو عدد اللفات وقارن."}
+ };
+ function apply(key){
+  const p=presets[key];if(!p)return;
+  magChoose(p.mode);
+  magValues=Object.assign({},p.vals);
+  magBuildControls();
+  magDraw();
+  if(window.magBench){
+   window.magBench.clear();
+   p.bench.forEach(function(b){window.magBench.add(b[0],b[1],b[2])});
+  }
+  bar.querySelectorAll(".mag-preset").forEach(function(b){b.classList.toggle("active",b.dataset.magpreset===key)});
+  magRun();
+  const st=document.getElementById("magStageState");if(st)st.textContent="المحاكاة تعمل";
+  const note=document.getElementById("magNote");if(note)note.textContent=p.msg;
+  const hint=document.getElementById("magBenchHint");if(hint)hint.style.display="none";
+ }
+ bar.addEventListener("click",function(e){const b=e.target.closest("[data-magpreset]");if(!b)return;apply(b.dataset.magpreset)});
+ window.magApplyPreset=apply;
 })();
 </script>
 </body>
