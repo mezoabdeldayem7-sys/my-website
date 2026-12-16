@@ -392,6 +392,14 @@ body.light-mode .mag-equipment-item{background:#fff;color:#263449;border-color:#
 <header>
  <h2>⚡ المعمل الافتراضي للكهرباء</h2>
  <p>كوّن دائرتك الكهربائية، وصّل الأجهزة، وشغّل المحاكاة</p>
+<div class="presets" id="elPresets">
+ <span class="lbl">تجربة جاهزة:</span>
+ <button type="button" class="preset" data-preset="simple">دائرة بسيطة</button>
+ <button type="button" class="preset" data-preset="ohm">قانون أوم</button>
+ <button type="button" class="preset" data-preset="series">توصيل على التوالي</button>
+ <button type="button" class="preset" data-preset="parallel">توصيل على التوازي</button>
+</div>
+<div class="steps"><span><b>١</b> اختر تجربة جاهزة أو أضف أداة من لوحة الأدوات</span><span>·</span><span><b>٢</b> اضغط طرف جهاز ثم طرف جهاز آخر ليوصلهما سلك</span><span>·</span><span><b>٣</b> اضغط «تشغيل التحليل»</span></div>
 </header>
 
 <div class="app">
@@ -415,8 +423,8 @@ body.light-mode .mag-equipment-item{background:#fff;color:#263449;border-color:#
    <svg class="wire-layer" id="wireLayer"></svg>
   </div>
 
-  <section class="wire-panel">
-   <h3>🧵 التحكم في الأسلاك</h3>
+  <details class="wire-panel">
+   <summary>🧵 إعدادات السلك (اختياري)</summary>
    <div class="wire-controls">
     <label for="wireStyle">شكل السلك:</label>
     <select id="wireStyle">
@@ -445,7 +453,7 @@ body.light-mode .mag-equipment-item{background:#fff;color:#263449;border-color:#
    <p class="wire-help" id="wireHelp">
     حدد أي سلك من الطاولة لتغيير شكله ولونه وسمكه. اختر «مسار يدوي»، ثم اضغط على أماكن الطاولة لإضافة نقاط يمر بها السلك. يمكنك سحب النقاط البيضاء لتحريكها.
    </p>
-  </section>
+  </details>
 
   <div class="settings" id="settings">
    <h3 id="settingsTitle">إعدادات الجهاز</h3>
@@ -780,6 +788,25 @@ body.light-mode .mag-equipment-item{color:#263449;border-color:#cbd5e2;backgroun
 @media(max-width:850px){.mag-bench-layout{grid-template-columns:1fr}.mag-equipment-list{grid-template-columns:repeat(2,minmax(0,1fr))}.mag-bench-viewport{height:320px}}
 @media(max-width:500px){.mag-equipment-list{grid-template-columns:1fr 1fr}.mag-bench-viewport{height:270px}.mag-3d-head{align-items:flex-start}}
 
+
+/* ---- تحسينات معمل الكهرباء: تجارب جاهزة + سهولة الاستخدام ---- */
+#electricityWorkspace .presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:#0f1826;border:1px solid #26354a;border-radius:14px;margin:10px 0 8px}
+#electricityWorkspace .presets .lbl{font-size:12.5px;color:#9fb0c6}
+#electricityWorkspace .preset{background:#17233a;border:1px solid #35507a;color:#dbe6f5;border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;cursor:pointer;min-height:42px}
+#electricityWorkspace .preset:hover{border-color:#eac46e;color:#eac46e}
+#electricityWorkspace .preset.active{background:#eac46e;color:#101825;border-color:#eac46e;font-weight:700}
+#electricityWorkspace .steps{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#9fb0c6;margin:0 0 8px;line-height:1.9}
+#electricityWorkspace .steps b{color:#eac46e}
+#electricityWorkspace .wire-panel summary{cursor:pointer;color:#eac46e;font-weight:700;padding:6px 0;font-size:14px}
+#electricityWorkspace .wire-panel summary::-webkit-details-marker{display:none}
+#electricityWorkspace .wire-panel[open]{padding-bottom:10px}
+@media(max-width:750px){
+ #electricityWorkspace .toolbar{flex-wrap:wrap;gap:6px}
+ #electricityWorkspace .toolbar button{flex:1 1 46%;min-height:44px;font-size:13px}
+ #electricityWorkspace .tools{grid-template-columns:repeat(4,minmax(64px,1fr));gap:7px}
+ #electricityWorkspace .preset{flex:1 1 46%;text-align:center}
+ #electricityWorkspace .readings{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 
 
@@ -1111,17 +1138,18 @@ function getSymbol(d){
  }
 
  if(d.type==="switch"){
-  const color=d.closed?"#43e69b":"#ff6262";
-  const arm=d.closed?"M28 35 L82 35":"M28 35 L72 8";
-  return svg(`<path d="M2 35 H28 M82 35 H108" stroke="${white}" stroke-width="4" fill="none"/><circle cx="28" cy="35" r="6" fill="${gold}" stroke="#fff" stroke-width="1.5"/><circle cx="82" cy="35" r="6" fill="${gold}" stroke="#fff" stroke-width="1.5"/><path d="${arm}" stroke="${color}" stroke-width="6" stroke-linecap="round" fill="none"/><text x="55" y="61" text-anchor="middle" font-size="10" fill="${color}">${d.closed?"مغلق":"مفتوح"}</text>`);
+  const color=d.closed?"#43e69b":"#ff7a7a";
+  const arm=d.closed?"M30 36 L80 36":"M30 36 L74 14";
+  return svg(`<path d="M2 36 H30 M80 36 H108" stroke="${white}" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="26" y="44" width="58" height="8" rx="3" fill="#2b3a52" stroke="${gold}" stroke-width="1.5"/><circle cx="30" cy="36" r="6" fill="${gold}" stroke="#101825" stroke-width="2"/><circle cx="80" cy="36" r="6" fill="${gold}" stroke="#101825" stroke-width="2"/><path d="${arm}" stroke="${color}" stroke-width="5" stroke-linecap="round" fill="none"/><text x="55" y="24" text-anchor="middle" font-size="10" fill="${color}">${d.closed?"مغلق":"مفتوح"}</text>`);
  }
 
- if(d.type==="battery")return svg(`<path d="M2 32 H39 M39 12 V52 M55 22 V42 M55 32 H108" stroke="${white}" stroke-width="4" fill="none"/><text x="25" y="10" fill="#ff7777" font-size="12">+</text><text x="59" y="17" fill="#65b9ff" font-size="12">−</text>`);
+ if(d.type==="battery")return svg(`<path d="M2 32 H30 M80 32 H108" stroke="${white}" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="30" y="15" width="50" height="34" rx="6" fill="#243247" stroke="${gold}" stroke-width="2.5"/><rect x="30" y="15" width="12" height="34" rx="5" fill="${gold}" opacity=".9"/><rect x="68" y="15" width="12" height="34" rx="5" fill="#55647c"/><text x="20" y="20" fill="#ff8a8a" font-size="14" font-weight="bold">+</text><text x="88" y="20" fill="#7cc3ff" font-size="14" font-weight="bold">−</text><text x="55" y="38" text-anchor="middle" fill="#eaf1fa" font-size="11">${format(d.value||0)} V</text>`);
 
  if(d.type==="lamp"){
-  const glow=d.lit?"#ffe77a":"#526174";
+  const glow=d.lit?"#ffe77a":"#3b4a60";
   const light=d.lit?"#fff2a8":"#9aa8ba";
-  return svg(`<circle cx="55" cy="28" r="20" fill="${glow}" stroke="${light}" stroke-width="3"/><path d="M45 28 L65 28 M55 18 V38 M47 48 V55 H63 V48" stroke="#eee" stroke-width="3" fill="none"/>`);
+  const rays=d.lit?`<path d="M20 14 L26 20 M90 14 L84 20 M18 34 H26 M84 34 H92" stroke="#ffe77a" stroke-width="2.5" stroke-linecap="round"/>`:"";
+  return svg(`<path d="M2 32 H37 M73 32 H108" stroke="${white}" stroke-width="3" fill="none" stroke-linecap="round"/>${rays}<circle cx="55" cy="26" r="18" fill="${glow}" stroke="${light}" stroke-width="2.5"/><path d="M46 26 L50 20 L55 30 L60 20 L64 26" stroke="${d.lit?"#ff9d2e":"#c9d4e3"}" stroke-width="2" fill="none"/><rect x="47" y="44" width="16" height="5" fill="#9aa8ba" rx="1.5"/><rect x="48" y="49" width="14" height="4" fill="#7c8a9c" rx="1.5"/><rect x="49" y="53" width="12" height="4" fill="#5f6d80" rx="1.5"/>`);
  }
 
  if(d.type==="galvanometer"){
@@ -1131,7 +1159,10 @@ function getSymbol(d){
  if(d.type==="ohmmeter")return svg(`<circle cx="55" cy="29" r="25" fill="#edf2fa" stroke="#34445b" stroke-width="3"/><text x="55" y="37" text-anchor="middle" fill="#152236" font-size="22" font-weight="bold">Ω</text>`);
  if(d.type==="ammeter"||d.type==="voltmeter"){
   const letter=d.type==="ammeter"?"A":"V";
-  return svg(`<circle cx="55" cy="29" r="25" fill="#edf2fa" stroke="#34445b" stroke-width="3"/><text x="55" y="37" text-anchor="middle" fill="#152236" font-size="24" font-weight="bold">${letter}</text>`);
+  const val=d.type==="voltmeter"?(d.measuredV||0):(d.measuredI||0);
+  const max=d.type==="voltmeter"?20:5;
+  const ang=Math.max(-52,Math.min(52,(Math.abs(val)/max)*52));
+  return svg(`<path d="M2 32 H30 M80 32 H108" stroke="${white}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="55" cy="30" r="25" fill="#eef3fb" stroke="#34445b" stroke-width="3"/><path d="M34 40 A25 25 0 0 1 76 40" fill="none" stroke="#8fa3bd" stroke-width="1.5"/><path d="M55 30 L55 11" stroke="#d94b4b" stroke-width="2.5" stroke-linecap="round" transform="rotate(${ang} 55 30)"/><circle cx="55" cy="30" r="3" fill="#152236"/><text x="55" y="52" text-anchor="middle" fill="#152236" font-size="13" font-weight="bold">${letter}</text>`);
  }
 
  if(d.type==="capacitor")return svg(`<path d="M2 32 H48 M48 12 V52 M62 12 V52 M62 32 H108" stroke="${gold}" stroke-width="4" fill="none"/>`);
@@ -1188,6 +1219,7 @@ function createTool(type){
      const x=Math.max(55,Math.min(lab.clientWidth-55,ev.clientX-rect.left));
      const y=Math.max(60,Math.min(lab.clientHeight-60,ev.clientY-rect.top));
      addDevice(type,x,y);
+     el.dataset.justDragged="1";
     }
    }
    cleanup();
@@ -2146,5 +2178,74 @@ magBuildControls();
 <script type="module" src="visitor-tracker.js"></script>
     <script src="progress.js"></script>
     <script src="site-analytics.js" defer></script>
+
+<script>
+/* ===== معمل الكهرباء: تجارب جاهزة بضغطة واحدة + إضافة أداة باللمس ===== */
+(function(){
+ const box=document.getElementById("elPresets");
+ if(!box||typeof addDevice!=="function")return;
+
+ function link(a,as,b,bs){
+  const dup=wires.some(w=>(w.a.id===a&&w.a.side===as&&w.b.id===b&&w.b.side===bs)||(w.a.id===b&&w.a.side===bs&&w.b.id===a&&w.b.side===as));
+  if(!dup) wires.push({a:{id:a,side:as},b:{id:b,side:bs},style:"auto",color:"#eac46e",width:4,points:[]});
+ }
+ function place(type,x,y){ addDevice(type,x,y); return devices[devices.length-1].id; }
+ function mark(name){
+  box.querySelectorAll(".preset").forEach(b=>b.classList.toggle("active",b.dataset.preset===name));
+ }
+ function closeSwitch(id){
+  const d=devices.find(x=>x.id===id);
+  if(d){ d.closed=true; renderDevice(d); }
+ }
+
+ window.buildElPreset=function(name){
+  resetLab(); mark(name);
+  const W=lab.clientWidth||760, H=lab.clientHeight||420;
+  const y=Math.round(H*0.45);
+  const L=Math.round(W*0.22), M=Math.round(W*0.5), R=Math.round(W*0.78);
+  let msg="";
+  if(name==="simple"){
+   const b=place("battery",L,y+60), sw=place("switch",M,y-70), l=place("lamp",R,y+60);
+   link(b,"a",sw,"a"); link(sw,"b",l,"a"); link(l,"b",b,"b");
+   closeSwitch(sw);
+   msg="دائرة بسيطة مغلقة: بطارية ← مفتاح ← مصباح. شغّل التحليل لترى التيار والمقاومة، واضغط المفتاح لفتح الدائرة ومقارنة النتيجة.";
+  }else if(name==="ohm"){
+   const b=place("battery",L,y+80), r=place("resistor",M,y-80), a=place("ammeter",R,y+80), v=place("voltmeter",M,y+70);
+   link(b,"a",r,"a"); link(r,"b",a,"a"); link(a,"b",b,"b"); link(v,"a",r,"a"); link(v,"b",r,"b");
+   msg="قانون أوم: الأميتر في التوالي مع المقاومة، والفولتميتر في التوازي معها. غيّر قيمة المقاومة من إعدادات الجهاز وشغّل التحليل، ثم احسب V ÷ I وقارنه بـ R.";
+  }else if(name==="series"){
+   const b=place("battery",L,y+90), r1=place("resistor",M-110,y-70), r2=place("resistor",M+110,y-70), a=place("ammeter",R,y+90);
+   link(b,"a",r1,"a"); link(r1,"b",r2,"a"); link(r2,"b",a,"a"); link(a,"b",b,"b");
+   msg="توصيل على التوالي: مقاومتان متتاليتان في مسار واحد. لاحظ أن شدة التيار واحدة في كل نقطة، وأن المقاومة المكافئة = R₁ + R₂.";
+  }else if(name==="parallel"){
+   const b=place("battery",L,y+90), r1=place("resistor",M-90,y-70), r2=place("resistor",M+90,y-70), a=place("ammeter",R,y+90);
+   link(b,"a",r1,"a"); link(b,"a",r2,"a"); link(r1,"b",a,"a"); link(r2,"b",a,"a"); link(a,"b",b,"b");
+   msg="توصيل على التوازي: مقاومتان بين نفس النقطتين. لاحظ أن فرق الجهد واحد على المقاومتين، وأن المقاومة المكافئة أصغر من أصغر مقاومة.";
+  }
+  drawWires();
+  if(typeof updateWirePanel==="function")updateWirePanel();
+  analyze();
+  setStatus(msg);
+ };
+
+ box.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-preset]");
+  if(btn) window.buildElPreset(btn.dataset.preset);
+ });
+
+ /* إضافة أداة بالضغط (بدون سحب) — أسهل على الموبايل */
+ document.querySelectorAll("#tools .tool").forEach(el=>{
+  el.addEventListener("click",()=>{
+   if(el.dataset.justDragged==="1"){delete el.dataset.justDragged;return;}
+   const type=el.dataset.type||(el.querySelector("span")?.textContent||"");
+   const key=Object.keys(definitions).find(k=>definitions[k].name===type);
+   if(!key)return;
+   const W=lab.clientWidth||760,H=lab.clientHeight||420;
+   const k=devices.length;
+   addDevice(key, Math.max(70,Math.min(W-70, 90+(k%4)*120)), Math.max(90,Math.min(H-70, 100+Math.floor(k/4)*110)));
+  });
+ });
+})();
+</script>
 </body>
 </html>
