@@ -2342,7 +2342,7 @@ magBuildControls();
  viewport.addEventListener("dragleave",()=>viewport.classList.remove("drag-over"));
  viewport.addEventListener("drop",e=>{e.preventDefault();viewport.classList.remove("drag-over");const type=e.dataTransfer.getData("text/plain");if(!names[type])return;const r=viewport.getBoundingClientRect();add(type,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)});
  window.magBench={
-  add:(type,x,y)=>{if(!names[type])return;add(type,x??.5,y??.5)},
+  add:(type,x,y)=>{if(!names[type])return;add(type,x,y)},
   clear:()=>{items=[];render()},
   count:()=>items.length
  };
