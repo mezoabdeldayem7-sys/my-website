@@ -176,7 +176,7 @@ function mountCrud(cfg) {
       if (cfg.afterLoad) cfg.afterLoad(rows, p);
     } catch (e) {
       $(`${p}-list`).innerHTML = `<div class="empty">مش قادر أقرا البيانات.</div>`;
-      $(`${p}-count`).textContent = "خطأ";
+      $(`${p}-count`).textContent = "لسه";
       note(`${p}-msg`, describe(e), "error");
     }
   }
@@ -398,7 +398,7 @@ function mountContent(container) {
       render();
     } catch (e) {
       $(`${p}-list`).innerHTML = `<div class="empty">مش قادر أقرا المحتوى.</div>`;
-      $(`${p}-count`).textContent = "خطأ";
+      $(`${p}-count`).textContent = "لسه";
       note(`${p}-msg`, describe(e), "error");
     }
   }
