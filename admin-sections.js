@@ -35,6 +35,7 @@ function clearNote(hostId) { note(hostId, ""); }
 function describe(error) {
   const msg = (error && (error.message || error.error_description || error.details)) || "";
   if (/relation .* does not exist|could not find|schema cache|does not exist/i.test(msg)) return SQL_HINT;
+  if (/permission denied for table/i.test(msg)) return "الجداول موجودة بس صلاحياتها ناقصة (GRANT). شغّل أوامر الـ grant اللي في آخر ملف admin-panel.sql في Supabase، وبعدها اضغط «تحديث».";
   if (/permission denied|row-level security|violates row-level/i.test(msg)) return "قاعدة البيانات رفضت العملية (صلاحيات RLS). تأكد إن ملف admin-panel.sql اتنفّذ كامل.";
   if (/غير مصرح/.test(msg)) return "الجلسة مش مصرّح لها. اعمل تسجيل خروج ودخول تاني.";
   if (/failed to fetch|network/i.test(msg)) return "تعذر الاتصال بـ Supabase. جرّب تاني.";
