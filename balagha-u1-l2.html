@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>المجاز المرسل — البلاغة</title>
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+.ayah{display:block;margin:16px 0;padding:14px 16px 12px;border:1px solid var(--border);border-inline-start:4px solid var(--gold);background:rgba(231,189,69,.06);border-radius:14px;font-size:19px;line-height:2.3;color:var(--text);word-break:break-word;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+.ayah .ref{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.ayah-inline{color:var(--gold-2);font-weight:700;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.05em}
+body.light-mode .ayah{background:rgba(166,124,13,.07)}
+body.light-mode .ayah-inline{color:#8a6807}
+.src{margin:30px 0 6px;padding:14px 16px;border:1px dashed var(--border);border-radius:14px;background:var(--surface);font-size:13px;color:var(--muted);line-height:1.95}
+.src b{color:var(--gold)}
+.src span{display:block;margin-top:4px}
+.book-table-wrap{overflow-x:auto}
+@media(max-width:520px){.ayah{font-size:17px;padding:12px 13px;line-height:2.2}.src{font-size:12px}}
+.chapter-card.soon{opacity:.55;border-style:dashed}
+.chapter-card.soon .chapter-link{border-style:dashed}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="المجاز المرسل — البلاغة">
+<meta property="og:description" content="شرح درس المجاز المرسل: الجزئية والكلية والسببية والمسببية واعتبار ما كان وما سيكون والحالية والمحلية، مع الشواهد والقيمة البلاغية.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/balagha-u1-l2.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مذكرة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="المجاز المرسل — البلاغة">
+<meta name="twitter:description" content="شرح درس المجاز المرسل: الجزئية والكلية والسببية والمسببية واعتبار ما كان وما سيكون والحالية والمحلية، مع الشواهد والقيمة البلاغية.">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+</head><body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">📖</span> البلاغة</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a> <a class="home-link" href="arabic.html">اللغة العربية</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero">
+<a class="back-link" href="balagha.html">→ رجوع لقسم البلاغة</a>
+<span class="eyebrow">البلاغة · الوحدة الأولى: المجاز اللغوي · الدرس الثاني</span>
+<h1>المجاز المرسل</h1>
+<p class="meta-line">معنى إرسال العلاقة، وأشهر علاقات المجاز المرسل الثماني بشواهدها، وطريقة تحديد العلاقة، والقيمة البلاغية للمجاز المرسل.</p>
+</section>
+<section class="section lesson-ar" data-lesson-lang="ar">
+<p class="intro">عرفنا في الدرس الأول أن المجاز اللغوي قسمان: مرسل، واستعارة. وهذا الدرس يفصّل القسم الأول: يبيّن لماذا سُمّي «مرسلًا»، ثم يعرض أشهر علاقاته الثماني، كل علاقة بتعريفها وشاهدها وما فيها من قيمة بلاغية، ثم يعلّمك كيف تحدد العلاقة بنفسك في أي نص.</p>
+<section class="body-sec">
+<h2>١. لماذا سُمّي «المجاز المرسل»؟</h2>
+<p>معنى إرسال العلاقة: أن العلاقة في المجاز المرسل مطلقة عن التقييد بعلاقة (المشابهة) التي قُيّدت بها الاستعارة، فخرجت عنها؛ فالمجاز المرسل علاقاته كثيرة، وليست المشابهة واحدة منها.</p>
+<p>فإذا كانت العلاقة بين المعنى الأصلي والمعنى المقصود هي المشابهة، كان المجاز استعارة؛ وإذا كانت علاقة أخرى غير المشابهة، كان المجاز مرسلًا.</p>
+<div class="note">العلاقات: جمع علاقة، وهي المناسبة والارتباط بين المعنى الأصيل والمعنى المقصود. وهذه العلاقة هي أحد الأمور التي تسوّغ للمتكلم استعمال اللفظ في غير ما وُضع له.</div>
+<p>والعلاقات في المجاز المرسل كثيرة، لكننا سنكتفي هنا بإيراد أشهرها.</p>
+</section>
+<section class="body-sec">
+<h2>٢. أشهر علاقات المجاز المرسل</h2>
+<p class="sub-h">أولًا: الجزئية</p>
+<p>وهي إطلاق الجزء على الكل، أو تسمية الشيء باسم جزئه.</p>
+<p>ومن أمثلته التعبير بلفظ «الرقبة» عن العبد المملوك، قال تعالى: ﴿وَمَن قَتَلَ مُؤْمِنًا خَطَأً فَتَحْرِيرُ رَقَبَةٍ مُّؤْمِنَةٍ﴾ [النساء: ٩٢]، ففي لفظ «رقبة» مجازٌ علاقته الجزئية، حيث أُطلقت (الرقبة) وأُريد (العبد).</p>
+<p>والتعبير بالرقبة أنسب؛ لأن العبودية قيد يشبه القيد الحي الذي يكون في رقبة الحيوان، ولأن الإمساك برقبة الإنسان يدلّ على تمام السيطرة عليه، والرقبة كذلك مقتل الإنسان غالبًا.</p>
+<p>ومن ذلك قوله تعالى: ﴿بَلَى مَنْ أَسْلَمَ وَجْهَهُ لِلَّهِ وَهُوَ مُحْسِنٌ﴾ [البقرة: ١١٢]، ففي قوله سبحانه (وجهه) مجازٌ علاقته الجزئية، حيث أُطلق الجزء (وجهه) وأُريد الكل (الأعضاء كلها)، فالمعنى: أسلم نفسه إسلامًا كاملًا بروحه وقلبه وجسده.</p>
+<p>وفي ذكر الوجه إشارة إلى أهميته؛ إذ هو مجمع السمع والبصر واللسان والأنف الذي يدلّ على الأنفة والعزّة، وإسلامه لله يدلّ على الخضوع الكامل له؛ فإذا أسلم العبد وجهه لله، فلن يسمع أو يرى أو ينطق إلا بما يرضي الله، ولن تكون وجهته لغير الله.</p>
+<p>ومن شواهد هذه العلاقة في الحديث النبوي قوله: «كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ»؛ فقد سمّى (الجملتين) (كلمتين)، فهما جملتان، كل جملة تتكوّن من ثلاث كلمات (سبحان الله وبحمده)، (سبحان الله العظيم)، لكن المصطفى قال: إنهما كلمتان؛ دلالة على خفتهما ويُسرها، حيث صارت كل جملة فيها كالكلمة الواحدة.</p>
+<p>ومن الشواهد السائرة لعلاقة الجزئية قول مالك بن فهم الأزدي:</p>
+<div class="note">أُعَلِّمُهُ الرِّمَايَةَ كُلَّ يَوْمٍ *** فَلَمَّا اشْتَدَّ سَاعِدُهُ رَمَانِي</div>
+<div class="note">وَكَمْ عَلَّمْتُهُ نَظْمَ الْقَوَافِي *** فَلَمَّا قَالَ قَافِيَةً هَجَانِي</div>
+<p>حيث أُطلق (القوافي) على الشعر، وأُطلق (القافية) على القصيدة، يقول: كم علمته نظم الشعر، فلمّا قال قصيدة هجاني، و(القوافي) بعض الشعر، والقافية أيضًا جزء من القصيدة، لكن الشاعر أطلق الجزء وأراد الكل، فهو مجاز مرسل علاقته الجزئية، وتسمية الشعر بالقوافي؛ لأنها هي التي تميّز الشعر من الكلام المنثور.</p>
+<p>وفي المجاز إشارة إلى أن هذا المتعلم لم يصر على إتقان تعلُّم الشعر؛ بل بمجرد ما تعلّم نظم بعض القوافي جعلها في هجاء من علّمه إياها، وتلك شيم أهل الغدر واللؤم.</p>
+<p class="sub-h">شرط الجزء الذي يُعبَّر به عن الكل</p>
+<p>لعلك لحظت من خلال الشواهد السابقة أنه ليس كل جزء صالحًا للتعبير به عن كله، بل لا بدّ من ملاحظة أمور في هذا الجزء المذكور، منها:</p>
+<p>1. أن يكون الجزء المذكور أساسيًّا لا يتحقق الكل إلا به؛ كإطلاق الرقبة على العبد.</p>
+<p>2. أن يكون للجزء المذكور مزيد صلة بسياق الحديث، فالرقبة مثلًا تُطلق على الإنسان في سياق التحرير؛ لأنها مع كونها أهم جزء فيه، فهي ذات صلة خاصة بالنسبة للمقصود؛ لأن معاني السيادة والعبودية تظهر أوضح ما يكون الظهور في الأعناق، فال‍يد وإن كانت من الأجزاء الشريفة في الإنسان، لا تصلح أن تكون مكان الرقبة في هذا السياق.</p>
+<p class="sub-h">ثانيًا: الكلية</p>
+<p>وهي إطلاق الكل وإرادة الجزء، وهي عكس علاقة الجزئية.</p>
+<p>ومن أشهر شواهدها قوله تعالى: ﴿وَإِنِّي كُلَّمَا دَعَوْتُهُمْ لِتَغْفِرَ لَهُمْ جَعَلُوا أَصَابِعَهُمْ فِي آذَانِهِمْ﴾ [نوح: ٧].</p>
+<p>والشاهد في قوله سبحانه (جعلوا أصابعهم) حيث أُطلق الكل (أصابعهم) وأُريد الجزء وهي (أناملهم)؛ لاستحالة دخول الأصابع بتمامها.</p>
+<p>لكن التعبير بالأصابع يُشعر باجتهادهم ومبالغتهم في سدّ كل منافذ الاستماع، فهؤلاء كرهوا سماع الهدى، حتى إنهم من شدة كراهتهم سماعه يحاولون أن يجعلوا أصابعهم كلها في آذانهم.</p>
+<p>ومما علاقته الكلية أيضًا قول السَّمَوْأَل:</p>
+<div class="note">تَسِيلُ عَلَى حَدِّ الظُّبَاتِ نُفُوسُنَا *** وَلَيْسَتْ عَلَى غَيْرِ الظُّبَاتِ تَسِيلُ</div>
+<p>ففي قوله: «نفوسنا» مجازٌ مرسلٌ علاقته الكلية، حيث أُطلق الكل «نفوسنا» وأُريد الجزء، وهي «الدماء»؛ لأن الدماء جزء من النفوس، والدماء هي التي تسيل على حدّ السيف، وإذا سالت تتبعها النفس غالبًا، والنفس الحرّة تفضّل الموت على الذلّ والعبودية.</p>
+<p>والمجاز جعل النفوس تسيل على حدّ السيوف، ولو قال: «دماؤنا» لضاع المعنى؛ لأن الدماء قد تسيل بالجروح ثم لا تذهب النفوس، ومن يدخل المعركة فيُجرح، ومن يدخلها فتسيل نفسه دفاعًا عن الحق الذي يؤمن به.</p>
+<p class="sub-h">ثالثًا: السببية</p>
+<p>وهي أن يعبَّر بالسبب عن المسبَّب، أو أن يكون اللفظ المذكور سببًا في المعنى المراد.</p>
+<p>هذه العلاقة كثيرة في استعمال العرب، فمن ذلك قولهم: (رعينا الغيث)، والمراد رعينا النبات الذي تسبّب في خروجه الغيث، فالغيث سبب النبات، فهو مجاز مرسل علاقته السببية، والقرينة «رعينا»، فالغيث لا يُرعى، وقد أظهر المجاز أهمية الغيث وفرحهم به، وأثره في نفوسهم حتى كأنه هو المراد لا النبات.</p>
+<p>ومن شواهد هذه العلاقة قوله تعالى: ﴿فَمَنِ اعْتَدَى عَلَيْكُمْ فَاعْتَدُوا عَلَيْهِ بِمِثْلِ مَا اعْتَدَى عَلَيْكُمْ﴾ [البقرة: ١٩٤].</p>
+<p>والشاهد في قوله تعالى: (فاعتدوا) حيث عبّرت الآية بالاعتداء عن الجزاء والعقوبة، والمعنى: فمن اعتدى عليكم فعاقبوه أو جازوه بمثل ما اعتدى عليكم، وفي التعبير عن العقاب بسببه «الاعتداء» بيان قوة الملازمة بين السبب وجزائه، وفيه دلالة على أن اعتداء العدو عليكم ليس له إلا العقاب الذي يكافئ عدوانه، ويكون من جنسه؛ للأمة على القوة والعزّة، ومع ذلك تُختم الآية بقوله سبحانه: (واتقوا الله) تحويطًا من مجاوزة الحدّ في ردّ الاعتداء.</p>
+<p>ومما علاقته السببية قوله تعالى: ﴿وَجَزَاءُ سَيِّئَةٍ سَيِّئَةٌ مِثْلُهَا﴾ [الشورى: ٤٠]، فالمراد بالسيئة الثانية الجزاء والقصاص الذي يتسبّب عن السيئة الأولى، فذُكر لفظ (سيئة) وهي السبب وأُريد الجزاء والقصاص، وهو المسبَّب على سبيل المجاز المرسل، وسُمّيت العقوبة (سيئة)؛ ترغيبًا في العفو والصفع، كما رغّب سبحانه في العفو باشتراط المثلية التي يصعب تحقيقها، وبذكر العفو بعدها: ﴿فَمَنْ عَفَا وَأَصْلَحَ فَأَجْرُهُ عَلَى اللَّهِ﴾.</p>
+<p>ومنه قول عمرو بن كلثوم في معلّقته:</p>
+<div class="note">أَلَا لَا يَجْهَلْنَ أَحَدٌ عَلَيْنَا *** فَنَجْهَلَ فَوْقَ جَهْلِ الْجَاهِلِينَا</div>
+<p>الجهل هو السفه والطيش، والمقصود به في الشطر الأول: العُدوان، لكن التعبير بلفظ «الجهل» يدلّ على قوتهم، وأنه لا يفكر في العدوان عليهم إلا جاهل فقد رشده.</p>
+<p>أما قوله: «فنجهل» فهو مجاز مرسل علاقة السببية، حيث أُطلق السبب «نجهل» وأُريد المسبَّب «العقاب ورد الاعتداء»، والمعنى: فنعاقبه بأشدّ من اعتدائه، فالمجاز يُشير إلى أن العقاب من جنس الاعتداء، بل يزيده ويفوقه.</p>
+<p>ولعلك تلحظ أن المجاز في الآيتين أدق وأعظم وأحكم، فقد جاء البيت في سياق الحمق والتباهي بالبغي والظلم، «فنجهل فوق جهل الجاهلينا»، أما الروح التي تُرى في مجاز القرآن فهي روح العدل؛ لأنه الجزاء بالمثل، ومع أن الجزاء حقٌّ للمعتدى عليه، فإنه لا يزال يأخذ صورة الاعتداء والسيئة، وفي هذا تنفيرٌ من الردّ وهتيئة للنفوس للعفو: (فمن عفا وأصلح فأجره على الله).</p>
+<p>ومن شواهد علاقة السببية في بيان النبوّة قوله: «مَنْ أَرَادَ أَهْلَ الْمَدِينَةِ بِسُوءٍ أَذَابَهُ اللَّهُ كَمَا يَذُوبُ الْمِلْحُ فِي الْمَاءِ». فاستحقاق العذاب لا يكون إلا بوقوع الإساءة، لكن التعبير النبوي جعل العذاب يقع بمجرد إرادة السوء، فهو من إطلاق السبب «أراد» وإرادة المسبَّب «إيقاع السوء» على سبيل المجاز المرسل لعلاقة السببية.</p>
+<p>وفي المجاز ترهيبٌ وتحويط لا تراه في الحقيقة، فإذا كانت هذه عقوبة من أراد أهل المدينة بسوء، فكيف بأن فعل؟! لا ريب أن الهلاك يكون ماحقًا لا يُبقي ولا يذر.</p>
+<p class="sub-h">رابعًا: المسببية</p>
+<p>وهي أن يذكر المسبَّب ويُراد السبب، أو أن يكون اللفظ الذي وقع فيه المجاز مسبَّبًا عن المعنى المراد.</p>
+<p>ومن شواهد هذه العلاقة قوله تعالى: ﴿هُوَ الَّذِي يُرِيكُمْ آيَاتِهِ وَيُنَزِّلُ لَكُم مِّنَ السَّمَاءِ رِزْقًا﴾ [غافر: ١٣]، والمجاز في قوله سبحانه (رزقًا) إذ عُبِّر به وهو مسبَّب عن «الماء»، فالمراد بالماء الذي ينزل من السماء، عبّر عنه بالمسبب.</p>
+<p class="sub-h">خامسًا: اعتبار ما كان</p>
+<p>وهي ذكر الشيء باسم ما كان عليه.</p>
+<p class="sub-h">سادسًا: اعتبار ما سيكون</p>
+<p>وهي ذكر الشيء باسم ما يؤول إليه.</p>
+<p>ومن أمثلته في الحديث النبوي: حين كان النبي هو والصديق ومعهما عمر وعثمان على جبل أُحُد، فرجف الجبل، فقال له النبي: «اثْبُتْ أُحُدُ؛ فَإِنَّمَا عَلَيْكَ نَبِيٌّ، أَوْ صِدِّيقٌ، أَوْ شَهِيدَانِ».</p>
+<p>فالنبي يأمر أُحُد بأن يثبت؛ لأن عليه رجالًا عظامًا، لكنك تلحظ أن النبي سمّى عمر وعثمان «شهيدان» وهو مجاز مرسل باعتبار ما سيكون؛ لأن الشهادة لم تكن وقعت زمن حديث النبي. ويحمل المجاز دلالة قوية على عظيم قدر عمر وعثمان؛ حيث أثبت لهما النبي رتبة الشهادة.</p>
+<p class="sub-h">سابعًا: الحالية</p>
+<p>وهي ذكر الحال وإرادة المحل الذي ينزل فيه.</p>
+<p>ومنه قوله تعالى: ﴿وَأَمَّا الَّذِينَ ابْيَضَّتْ وُجُوهُهُمْ فَفِي رَحْمَةِ اللَّهِ هُمْ فِيهَا خَالِدُونَ﴾ [آل عمران: ١٠٧]، والمجاز في قوله سبحانه: (رحمة الله) حيث ذُكر (الحال) وهو الرحمة، وأُريد الجنّة، وهي (المحل)، أي: المكان الذي حلّت فيه الرحمة.</p>
+<p>والتعبير عن الجنّة بالرحمة يدلّ على غاية النعيم والتكريم بما يليق برحمته سبحانه، ويشعر كذلك بفضل الله ونعمته، وأنه لولا رحمة الله ما كانوا في الجنّة.</p>
+<p>وهذا الحرف «في» يفيد كل جانٍّ أن الذين ابيضّت وجوههم محاطون برحمة الله من كل جانب، وأنهم حالّون فيها لا يبرحونها، وأي نعيم أعلى وأحلى من أن يتقلّب العبد في رحمة الله؟ والجنّة كلها وما فيها من آثار رحمته، وهي لا تُنال إلا برحمته.</p>
+<p>وفي التعبير بالمجاز إخراج للرحمة في صورة محسوسة، صورة دار يتِمُّ الدخول فيها، وهو تصوير يوقظ النفس ويلفت الذهن.</p>
+<p class="sub-h">ثامنًا: المحلية</p>
+<p>وهي ذكر المحل وإرادة الحال فيه.</p>
+<p>ومنه قوله تعالى: ﴿إِنَّ الْأَبْرَارَ لَفِي نَعِيمٍ﴾ [الانفطار: ١٣]، فالمراد بالنَّعيم مكانه وهو الجنّة؛ لأن النعيم لا يحلّ فيه الإنسان؛ إذ هو معنًى من المعاني، فالمعنى: إن الأبرار لفي جنّة يحلّ فيها النعيم، فأُطلق الحال، وأُريد المحل على سبيل المجاز المرسل.</p>
+</section>
+<section class="body-sec">
+<h2>٣. كيف تحدّد العلاقة؟</h2>
+<p>والآن أدلّك على طريق سهل لتحديد علاقة المجاز المرسل في الكلام، فالأمر بفضل الله يسير: تتأمل اللفظ المذكور في الكلام؛ لتدرك علاقته بالمعنى الأصلي الذي وُضع له، فإذا كان اللفظ المذكور سببًا في المعنى الأصلي، فالعلاقة إذًا هي السببية، وإذا كان اللفظ المذكور هو الكل والمراد الجزء فالعلاقة إذًا هي الكلية، وهكذا في سائر علاقات المجاز المرسل.</p>
+</section>
+<section class="body-sec">
+<h2>٤. القيمة البلاغية للمجاز المرسل</h2>
+<p>تتمثل في أمور نذكر منها إجمالًا:</p>
+<ul>
+<li>الإيجاز.</li>
+<li>التأكيد.</li>
+<li>المبالغة.</li>
+<li>الخيال الذي يحقق الجمال ويوقظ النفس.</li>
+</ul>
+</section>
+<section class="body-sec">
+<h2>٥. إثراءات وتنبيهات</h2>
+<div class="note">كل مجاز لغوي لا بدّ فيه من شرطين أساسين: وجود علاقة بين المعنى الحقيقي والمعنى المجازي، وقرينة تمنع من إرادة المعنى الحقيقي. ولتتحقق بلاغته لا بدّ مع الشرطين من وجود سرّ أو داعٍ بلاغي يقتضي العدول إلى المجاز.</div>
+<div class="note">علاقات المجاز المرسل كثيرة، لكننا اكتفينا بذكر أشهرها، وهي تدلّ على غيرها.</div>
+<div class="note">الجزء المذكور في علاقة الجزئية لا بدّ أن يكون أصلح الأجزاء للتعبير به عن الكل، وذلك بأن يكون الجزء المذكور مهمًّا وأساسيًّا في الكل، أو بأن تكون له مزيد اختصاص بالسياق والمعنى المراد من الكلام.</div>
+<div class="book-table-wrap"><table class="book-table"><tr><th>العلاقة</th><th>تعريفها</th></tr><tr><td>الجزئية</td><td>إطلاق الجزء وإرادة الكل</td></tr><tr><td>الكلية</td><td>إطلاق الكل وإرادة الجزء</td></tr><tr><td>السببية</td><td>إطلاق السبب وإرادة المسبَّب</td></tr><tr><td>المسببية</td><td>إطلاق المسبَّب وإرادة السبب</td></tr><tr><td>اعتبار ما كان</td><td>ذكر الشيء باسم ما كان عليه</td></tr><tr><td>اعتبار ما سيكون</td><td>ذكر الشيء باسم ما يؤول إليه</td></tr><tr><td>الحالية</td><td>إطلاق لفظ الحال وإرادة المحل</td></tr><tr><td>المحلية</td><td>إطلاق لفظ المحل وإرادة الحال فيه</td></tr></table></div>
+</section>
+<section class="body-sec">
+<h2>٦. خلاصة الدرس</h2>
+<ul>
+<li>سُمّي المجاز مرسلًا لأن علاقته مطلقة عن التقييد بالمشابهة، فعلاقاته كثيرة.</li>
+<li>أشهر علاقاته: الجزئية، الكلية، السببية، المسببية، اعتبار ما كان، اعتبار ما سيكون، الحالية، المحلية.</li>
+<li>الطريق إلى تحديد العلاقة: تأمّل اللفظ المذكور وعلاقته بالمعنى الأصلي.</li>
+<li>قيمته البلاغية: الإيجاز، والتأكيد، والمبالغة، والخيال الذي يحقق الجمال ويوقظ النفس.</li>
+</ul>
+</section>
+<div class="src"><b>المصدر:</b> منهج البلاغة للصف الثالث الثانوي الأزهري — الوحدة الأولى: المجاز اللغوي، الدرس الثاني.<span>الدرس مبني على أقسامه في المنهج: معنى إرسال العلاقة، ثم علاقات المجاز المرسل الثماني، ثم طريقة تحديد العلاقة، ثم القيمة البلاغية.</span></div>
+<div class="lesson-nav"><a href="balagha.html">→ قسم البلاغة</a><a href="balagha-u1-l2-summary.html">المختصر ←</a><a href="balagha-u1-l2-questions.html">الأسئلة ←</a><a href="balagha-u1-l1.html">→ الدرس السابق</a></div>
+</section>
+</main>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>
