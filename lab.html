@@ -821,6 +821,8 @@ body.light-mode .mag-preset{background:#eef3f9;border-color:#cbd5e2;color:#26344
 .mag-chip-rot{position:absolute;top:-10px;right:-9px;width:23px;height:23px;border-radius:50%;background:#152236;color:#eac46e;border:1.5px solid #eac46e;font-size:12px;line-height:1;display:grid;place-items:center;padding:0;cursor:grab;touch-action:none}
 .mag-chip-rot:active{cursor:grabbing}
 @media(max-width:600px){
+ .mag-3d-apparatus{display:none}
+ .mag-bench-viewport{height:300px}
  .mag-preset{flex:1 1 46%;text-align:center;font-size:12.5px}
  .mag-placed-chip{min-width:76px;padding:6px 6px 4px}
  .mag-chip-art,.mag-chip-art svg{width:30px;height:30px}
@@ -2279,9 +2281,17 @@ magBuildControls();
  };
  let items=[],rotX=53,rotZ=-8,dragging=false,lastX=0,lastY=0;
  function updateScene(){scene.style.transform=`rotateX(${rotX}deg) rotateZ(${rotZ}deg) scale(${(viewport.classList.contains("is-2d") ? 0.9 : 0.88)})`;}
- function add(type,x=.5,y=.5){
+ function slotFor(index){
+  const mobile=viewport.clientWidth<560;
+  const slots=mobile
+   ?[[.27,.2],[.73,.2],[.27,.5],[.73,.5],[.27,.8],[.73,.8]]
+   :[[.16,.26],[.5,.2],[.84,.26],[.16,.74],[.5,.8],[.84,.74]];
+  return slots[index%slots.length];
+ }
+ function add(type,x,y){
   const id=Date.now()+Math.random();
-  items.push({id,type,x,y,rot:0});
+  const slot=slotFor(items.length);
+  items.push({id,type,x:(x??slot[0]),y:(y??slot[1]),rot:0});
   render();
  }
  function render(){
@@ -2343,6 +2353,12 @@ magBuildControls();
  viewport.addEventListener("pointermove",e=>{if(!dragging)return;rotZ+=(e.clientX-lastX)*.45;rotX=Math.max(15,Math.min(78,rotX-(e.clientY-lastY)*.35));lastX=e.clientX;lastY=e.clientY;updateScene()});
  viewport.addEventListener("pointerup",()=>dragging=false);
  viewport.addEventListener("pointercancel",()=>dragging=false);
+ if(viewport.clientWidth<560){
+  viewport.classList.add("is-2d");
+  const b2=document.getElementById("magView2d"),b3=document.getElementById("magView3d");
+  if(b2&&b3){b2.classList.add("active");b3.classList.remove("active");}
+  updateScene();
+ }
  const oldDraw=window.magDraw;
  if(typeof oldDraw==="function"){
   window.magDraw=function(){oldDraw();const res=magResult();document.getElementById("mag3dMeterValue").textContent=(res.B*1000).toPrecision(3)+" mT";document.getElementById("mag3dSupplyValue").textContent=(magValues.I??0).toFixed(1)+" A";};
@@ -2516,10 +2532,10 @@ magBuildControls();
  const bar=document.getElementById("magPresets");
  if(!bar)return;
  const presets={
-  coil:{mode:"circular",vals:{N:120,I:2,r:0.08},bench:[["coil",.17,.78],["supply",.17,.22],["ammeter",.84,.78]],msg:"ملف دائري ١٢٠ لفة بتيار ٢ أمبير. كثافة الفيض عند المركز في القراءات — جرّب تزوّد التيار أو تصغّر نصف القطر."},
-  wire:{mode:"wire",vals:{I:5,d:0.02},bench:[["wire",.17,.22],["compass",.84,.22],["supply",.5,.86]],msg:"سلك مستقيم بتيار ٥ أمبير. البوصلة بتشير في اتجاه المجال — قرّبها أو بعّدها وشوف القراءة."},
-  flux:{mode:"flux",vals:{phi:2,A:20},bench:[["magnet",.17,.78],["tesla",.84,.78]],msg:"فيض ٢ ملي ويبر على مساحة ٢٠ سم². غيّر المساحة أو الفيض وشوف كثافة الفيض بتتغير إزاي."},
-  solenoid:{mode:"solenoid",vals:{N:500,I:2,L:0.25},bench:[["solenoid",.17,.22],["supply",.5,.86],["ammeter",.84,.22]],msg:"ملف لولبي ٥٠٠ لفة بتيار ٢ أمبير. المجال جوّاه منتظم — غيّر الطول أو عدد اللفات وقارن."}
+  coil:{mode:"circular",vals:{N:120,I:2,r:0.08},bench:["coil","supply","ammeter"],msg:"ملف دائري ١٢٠ لفة بتيار ٢ أمبير. كثافة الفيض عند المركز في القراءات — جرّب تزوّد التيار أو تصغّر نصف القطر."},
+  wire:{mode:"wire",vals:{I:5,d:0.02},bench:["wire","compass","supply"],msg:"سلك مستقيم بتيار ٥ أمبير. البوصلة بتشير في اتجاه المجال — قرّبها أو بعّدها وشوف القراءة."},
+  flux:{mode:"flux",vals:{phi:2,A:20},bench:["magnet","tesla"],msg:"فيض ٢ ملي ويبر على مساحة ٢٠ سم². غيّر المساحة أو الفيض وشوف كثافة الفيض بتتغير إزاي."},
+  solenoid:{mode:"solenoid",vals:{N:500,I:2,L:0.25},bench:["solenoid","supply","ammeter"],msg:"ملف لولبي ٥٠٠ لفة بتيار ٢ أمبير. المجال جوّاه منتظم — غيّر الطول أو عدد اللفات وقارن."}
  };
  function apply(key){
   const p=presets[key];if(!p)return;
@@ -2529,7 +2545,7 @@ magBuildControls();
   magDraw();
   if(window.magBench){
    window.magBench.clear();
-   p.bench.forEach(function(b){window.magBench.add(b[0],b[1],b[2])});
+   p.bench.forEach(function(t){window.magBench.add(t)});
   }
   bar.querySelectorAll(".mag-preset").forEach(function(b){b.classList.toggle("active",b.dataset.magpreset===key)});
   magRun();
