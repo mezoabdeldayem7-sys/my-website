@@ -37,9 +37,16 @@ button.active{background:#176b50;border-color:#55dba6}
 .lab{min-height:480px;height:65vh;max-height:750px;position:relative;overflow:hidden;border:1px solid #34445a;border-radius:15px;background-color:#111a27;background-image:linear-gradient(#24324755 1px,transparent 1px),linear-gradient(90deg,#24324755 1px,transparent 1px);background-size:25px 25px;touch-action:pan-y}
 .lab-title{position:absolute;top:12px;right:14px;color:#8293aa;font-size:12px;pointer-events:none}
 
-.device{position:absolute;width:116px;height:120px;transform:translate(-50%,-50%);cursor:grab;touch-action:none;user-select:none;z-index:3}
+.device{position:absolute;width:116px;min-height:120px;transform:translate(-50%,-50%);cursor:grab;touch-action:none;user-select:none;z-index:3;display:flex;flex-direction:column;align-items:stretch}
 .device:active{cursor:grabbing}
 .device.selected{z-index:5}
+.device-rotor{position:relative;width:100%;height:67px;flex:0 0 auto;transform-origin:50% 50%}
+.device-rot{position:absolute;left:50%;top:-27px;transform:translateX(-50%);width:27px;height:27px;padding:0;border-radius:50%;border:2px solid #eac46e;background:#152236;color:#eac46e;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:grab;z-index:9;opacity:.6;touch-action:none}
+.device.selected .device-rot{opacity:1;box-shadow:0 0 10px #eac46e88}
+.device-rot:active{cursor:grabbing}
+.rot-badge{position:absolute;left:50%;top:-27px;transform:translateX(-50%);font-size:11px;color:#0b111b;background:#eac46e;border-radius:8px;padding:2px 7px;pointer-events:none;display:none;direction:ltr;font-weight:bold}
+.device.rotating .rot-badge{display:block}
+.device.rotating .device-rot{display:none}
 .device-name{text-align:center;color:#e5eaf2;font-size:12px;margin-top:-2px;white-space:nowrap}
 .symbol{height:67px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 3px 4px #0008)}
 .symbol svg{width:112px;height:65px;overflow:visible}
@@ -48,7 +55,7 @@ button.active{background:#176b50;border-color:#55dba6}
 .device.is-meter .meter-screen{display:block}
 .device.is-ohmmeter .meter-screen{border-color:#d7a94d;color:#f3cf78}
 
-.terminal{position:absolute;width:17px;height:17px;border-radius:50%;border:3px solid #fff;background:#d7a94d;top:43px;cursor:crosshair;z-index:8;box-shadow:0 0 7px #000}
+.terminal{position:absolute;width:17px;height:17px;border-radius:50%;border:3px solid #fff;background:#d7a94d;top:50%;margin-top:-8.5px;cursor:crosshair;z-index:8;box-shadow:0 0 7px #000}
 .terminal.a{left:-2px}
 .terminal.b{right:-2px}
 .terminal.waiting{background:#44e99a;box-shadow:0 0 12px #44e99a}
@@ -57,6 +64,8 @@ button.active{background:#176b50;border-color:#55dba6}
 .wire{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .wire-hit{stroke:transparent;stroke-width:20;fill:none;pointer-events:stroke;cursor:pointer}
 .wire.selected{filter:drop-shadow(0 0 4px #fff)}
+.wire-shadow{fill:none;stroke:#05090f;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:.55}
+.wire-shine{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:.25}
 .waypoint{fill:#fff;stroke:#eac46e;stroke-width:3;cursor:move;pointer-events:all}
 .waypoint:hover{fill:#54f0ae}
 .endpoint-dot{fill:#eac46e;stroke:#fff;stroke-width:2;pointer-events:none}
@@ -164,6 +173,7 @@ body.light-mode .mech-status{background:#f2f6fa;color:#46566b;border-color:#cbd5
  .tools{grid-template-columns:repeat(3,1fr)}
  .toolbar button{font-size:11px;padding:8px}
  .device{width:100px}
+ .device-rot{width:32px;height:32px;top:-31px;font-size:17px}
  .symbol svg{width:100px}
  .wire-controls{gap:7px}
  .wire-controls label{font-size:12px}
@@ -1244,7 +1254,8 @@ function addDevice(type,x,y){
   y:y??Math.min(110+devices.length*20,lab.clientHeight-75),
   value:definitions[type].value??0,
   fullScale:definitions[type].fullScale??0.001,
-  closed:false,lit:false,measuredI:0,measuredV:0,measuredR:NaN,hasReading:false
+  closed:false,lit:false,measuredI:0,measuredV:0,measuredR:NaN,hasReading:false,
+  rot:0
  };
  devices.push(d);
  renderDevice(d);
@@ -1263,13 +1274,55 @@ function renderDevice(d){
  el.style.left=d.x+"px";
  el.style.top=d.y+"px";
  el.innerHTML=`
-  <div class="symbol">${getSymbol(d)}</div>
+  <div class="device-rotor" style="transform:rotate(${d.rot||0}deg)">
+   <div class="symbol">${getSymbol(d)}</div>
+   <div class="terminal a" data-device="${d.id}" data-terminal="a"></div>
+   <div class="terminal b" data-device="${d.id}" data-terminal="b"></div>
+  </div>
   <div class="device-name">${definitions[d.type].name}</div>
   <div class="meter-screen">${meterText(d)}</div>
-  <div class="terminal a" data-device="${d.id}" data-terminal="a"></div>
-  <div class="terminal b" data-device="${d.id}" data-terminal="b"></div>
+  <button class="device-rot" type="button" title="اسحب للتدوير — أو اضغط مرة لتدوير ٩٠°" aria-label="تدوير الجهاز">⟳</button>
+  <div class="rot-badge">${Math.round(d.rot||0)}°</div>
  `;
  lab.appendChild(el);
+
+ const knob=el.querySelector(".device-rot");
+ knob.addEventListener("pointerdown",e=>{
+  if(e.button!==0)return;
+  e.preventDefault();e.stopPropagation();
+  selectDevice(d.id);
+  const rect=lab.getBoundingClientRect();
+  const cx=rect.left+d.x,cy=rect.top+d.y;
+  const startAngle=Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI;
+  const startRot=d.rot||0;
+  let moved=false;
+  el.classList.add("rotating");
+  try{knob.setPointerCapture(e.pointerId)}catch(error){}
+  const move=ev=>{
+   moved=true;
+   const ang=Math.atan2(ev.clientY-cy,ev.clientX-cx)*180/Math.PI;
+   let deg=startRot+(ang-startAngle);
+   if(ev.shiftKey)deg=Math.round(deg/15)*15;
+   setDeviceRot(d,deg);
+  };
+  const end=()=>{
+   knob.removeEventListener("pointermove",move);
+   knob.removeEventListener("pointerup",end);
+   knob.removeEventListener("pointercancel",end);
+   el.classList.remove("rotating");
+   if(!moved){
+    setDeviceRot(d,(d.rot||0)+90);
+    setStatus("تم تدوير "+definitions[d.type].name+" ٩٠ درجة.");
+   }else{
+    setDeviceRot(d,Math.round((d.rot||0)/5)*5);
+    setStatus("زاوية "+definitions[d.type].name+": "+Math.round(d.rot||0)+"°.");
+   }
+   analyze();
+  };
+  knob.addEventListener("pointermove",move);
+  knob.addEventListener("pointerup",end);
+  knob.addEventListener("pointercancel",end);
+ });
 
  el.querySelectorAll(".terminal").forEach(t=>{
   t.addEventListener("pointerdown",e=>e.stopPropagation());
@@ -1351,7 +1404,46 @@ function connectTerminal(id,side,element){
 function terminalPosition(point){
  const d=devices.find(x=>x.id===point.id);
  if(!d)return{x:0,y:0};
+ const node=document.querySelector(`#device-${d.id} .terminal.${point.side}`);
+ if(node){
+  const r=node.getBoundingClientRect(),labRect=lab.getBoundingClientRect();
+  return{x:r.left+r.width/2-labRect.left,y:r.top+r.height/2-labRect.top};
+ }
  return{x:d.x+(point.side==="a"?-52:52),y:d.y+2};
+}
+
+function setDeviceRot(d,deg){
+ const value=((Math.round(deg*10)/10)%360+360)%360;
+ d.rot=value;
+ const rotor=document.querySelector(`#device-${d.id} .device-rotor`);
+ if(rotor)rotor.style.transform=`rotate(${value}deg)`;
+ const badge=document.querySelector(`#device-${d.id} .rot-badge`);
+ if(badge)badge.textContent=Math.round(value)+"°";
+ if(selected&&selected.id===d.id){
+  const range=document.getElementById("deviceRotRange");
+  const out=document.getElementById("deviceRotValue");
+  if(range)range.value=Math.round(value);
+  if(out)out.textContent=Math.round(value)+"°";
+ }
+ drawWires();
+}
+
+function roundedPath(points,radius=16){
+ if(!points.length)return"";
+ if(points.length<3)return`M ${points[0].x} ${points[0].y} L ${points[points.length-1].x} ${points[points.length-1].y}`;
+ let d=`M ${points[0].x} ${points[0].y}`;
+ for(let i=1;i<points.length-1;i++){
+  const p0=points[i-1],p1=points[i],p2=points[i+1];
+  const v1={x:p0.x-p1.x,y:p0.y-p1.y},v2={x:p2.x-p1.x,y:p2.y-p1.y};
+  const l1=Math.hypot(v1.x,v1.y)||1,l2=Math.hypot(v2.x,v2.y)||1;
+  const r=Math.min(radius,l1/2,l2/2);
+  const s={x:p1.x+v1.x/l1*r,y:p1.y+v1.y/l1*r};
+  const e={x:p1.x+v2.x/l2*r,y:p1.y+v2.y/l2*r};
+  d+=` L ${s.x.toFixed(2)} ${s.y.toFixed(2)} Q ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} ${e.x.toFixed(2)} ${e.y.toFixed(2)}`;
+ }
+ const last=points[points.length-1];
+ d+=` L ${last.x.toFixed(2)} ${last.y.toFixed(2)}`;
+ return d;
 }
 
 function getWirePath(w){
@@ -1363,13 +1455,13 @@ function getWirePath(w){
 
  if(style==="curve"){
   const dx=b.x-a.x,dy=b.y-a.y;
-  const bend=Math.max(35,Math.min(100,Math.abs(dx)*.25+Math.abs(dy)*.15));
-  const sign=dx>=0?1:-1;
-  return `M ${a.x} ${a.y} C ${a.x+dx*.35} ${a.y-sign*bend}, ${b.x-dx*.35} ${b.y-sign*bend}, ${b.x} ${b.y}`;
+  const bend=Math.max(30,Math.min(120,Math.abs(dx)*.3+Math.abs(dy)*.2));
+  const sign=dy>=0?1:-1;
+  return `M ${a.x} ${a.y} C ${a.x+dx*.45} ${a.y+sign*bend}, ${b.x-dx*.45} ${b.y-sign*bend}, ${b.x} ${b.y}`;
  }
 
  if(style==="custom"&&pts.length){
-  return `M ${a.x} ${a.y} `+pts.map(p=>`L ${p.x} ${p.y}`).join(" ")+` L ${b.x} ${b.y}`;
+  return roundedPath([a,...pts,b],14);
  }
 
  if(style==="auto"){
@@ -1377,24 +1469,13 @@ function getWirePath(w){
   const dy=Math.abs(b.y-a.y);
   if(dx>dy){
    const mid=(a.x+b.x)/2;
-   return `M ${a.x} ${a.y} L ${mid} ${a.y} L ${mid} ${b.y} L ${b.x} ${b.y}`;
+   return roundedPath([a,{x:mid,y:a.y},{x:mid,y:b.y},b],18);
   }
   const mid=(a.y+b.y)/2;
-  return `M ${a.x} ${a.y} L ${a.x} ${mid} L ${b.x} ${mid} L ${b.x} ${b.y}`;
+  return roundedPath([a,{x:a.x,y:mid},{x:b.x,y:mid},b],18);
  }
 
- const points=[a,...pts,b];
- let path=`M ${points[0].x} ${points[0].y}`;
- for(let i=1;i<points.length;i++){
-  const prev=points[i-1],cur=points[i];
-  if(i===1||i===points.length-1){
-   const midX=(prev.x+cur.x)/2;
-   path+=` L ${midX} ${prev.y} L ${midX} ${cur.y} L ${cur.x} ${cur.y}`;
-  }else{
-   path+=` L ${cur.x} ${cur.y}`;
-  }
- }
- return path;
+ return roundedPath([a,...pts,b],14);
 }
 
 function svgElement(name,attrs){
@@ -1413,13 +1494,20 @@ function drawWires(){
   hit.addEventListener("click",e=>selectWire(i,e));
   wireLayer.appendChild(hit);
 
+  const core=w.width||4;
+  wireLayer.appendChild(svgElement("path",{
+   d:pathData,class:"wire-shadow","stroke-width":core+5
+  }));
   const path=svgElement("path",{
    d:pathData,
    class:"wire"+(selectedWire===i?" selected":""),
    stroke:w.color||"#eac46e",
-   "stroke-width":w.width||4
+   "stroke-width":core
   });
   wireLayer.appendChild(path);
+  wireLayer.appendChild(svgElement("path",{
+   d:pathData,class:"wire-shine","stroke-width":Math.max(1,core*.28)
+  }));
 
   if(selectedWire===i){
    const a=terminalPosition(w.a),b=terminalPosition(w.b);
@@ -1569,6 +1657,21 @@ function showSettings(d){
  }else{
   settingsBody.innerHTML=`<p class="hint">هذا الجهاز لا يحتاج إلى قيمة قابلة للتعديل حاليًا.</p>`;
  }
+
+ const rotRow=document.createElement("div");
+ rotRow.className="setting-row";
+ rotRow.innerHTML=`<label>دوران الجهاز</label><input type="range" id="deviceRotRange" min="0" max="360" step="1" value="${Math.round(d.rot||0)}"><span id="deviceRotValue" style="min-width:42px;text-align:center;color:#eac46e;font-weight:bold;direction:ltr">${Math.round(d.rot||0)}°</span><button type="button" id="deviceRotReset">↺ صفر</button>`;
+ settingsBody.appendChild(rotRow);
+ const rotRange=document.getElementById("deviceRotRange");
+ rotRange.addEventListener("input",()=>{
+  setDeviceRot(d,Number(rotRange.value));
+ });
+ rotRange.addEventListener("change",()=>{analyze()});
+ document.getElementById("deviceRotReset").onclick=()=>{
+  setDeviceRot(d,0);
+  analyze();
+  setStatus("تمت إعادة الجهاز لوضعه الأصلي.");
+ };
 }
 
 function deleteSelected(){
