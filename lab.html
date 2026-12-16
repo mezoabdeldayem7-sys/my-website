@@ -2229,7 +2229,7 @@ function magDraw(){
   const rise=Math.min(h*.3,110);
   magCurve([{x:left+len-8,y:cyS-rise*.4},{x:cx+len*.3,y:cyS-rise},{x:cx,y:cyS-rise*1.15},{x:cx-len*.3,y:cyS-rise},{x:left+8,y:cyS-rise*.4}],"rgba(234,196,110,.32)",1.6,[7,6]);
   magCurve([{x:left+len-8,y:cyS+rise*.4},{x:cx+len*.3,y:cyS+rise},{x:cx,y:cyS+rise*1.15},{x:cx-len*.3,y:cyS+rise},{x:left+8,y:cyS+rise*.4}],"rgba(234,196,110,.32)",1.6,[7,6]);
-  magText("N",left-18,cyS+5,"#e77979",17);magText("S",left+len+18,cyS+5,"#79afe7",17);
+  magText("N",left-28,cyS+5,"#e77979",17);magText("S",left+len+28,cyS+5,"#79afe7",17);
   magText("طول الملف L = "+v.L.toFixed(2)+" m",cx,Math.min(h-10,cyS+rise+34),"#eac46e",13);
  }
  magUpdateReadings();

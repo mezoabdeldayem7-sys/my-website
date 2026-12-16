@@ -55,6 +55,15 @@ select{width:100%;background:var(--panel2);color:var(--text);border:1px solid va
 body.light-mode .tabs button.active{color:#08301f}
 .hint{font-size:12px;color:var(--muted);margin-top:8px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:16px 10px 26px}
+
+.presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:0 0 10px}
+.presets .lbl{font-size:12.5px;color:var(--muted)}
+.presets button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;cursor:pointer;min-height:42px}
+.presets button:hover{border-color:var(--gold)}
+.presets button.active{background:var(--gold);color:#101825;border-color:var(--gold);font-weight:700}
+.preset-msg{font-size:13px;color:var(--muted);margin:0 0 12px;min-height:20px;line-height:1.8}
+.stage-note{font-size:11.5px;color:var(--muted);margin:6px 2px 0;line-height:1.7}
+@media(max-width:620px){.presets button{flex:1 1 46%;text-align:center;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -70,8 +79,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:16px 10px 26p
 <h1 data-ar="معمل الفيزياء الحديثة" data-en="Modern Physics Lab">معمل الفيزياء الحديثة</h1>
 <p class="lead" data-ar="التأثير الكهروضوئي: غيّر طول موجة الضوء والمعدن، وشوف الفوتون بيقدر يحرّر إلكترون ولا لأ، وسرعة الإلكترون وجهد الإيقاف." data-en="The photoelectric effect: change the light wavelength and the metal, and see whether a photon can free an electron, the electron's speed and the stopping voltage.">التأثير الكهروضوئي: غيّر طول موجة الضوء والمعدن، وشوف الفوتون بيقدر يحرّر إلكترون ولا لأ، وسرعة الإلكترون وجهد الإيقاف.</p>
 
+<section class="presets" id="presets" aria-label="تجارب جاهزة">
+  <span class="lbl">تجربة جاهزة</span>
+  <button type="button" data-preset="caesium">سيزيوم + ضوء أخضر</button>
+  <button type="button" data-preset="zinc">زنك + ضوء أخضر</button>
+  <button type="button" data-preset="stop">جهد الإيقاف</button>
+  <button type="button" data-preset="intensity">تأثير الشدة</button>
+</section>
+<p class="preset-msg" id="presetMsg"></p>
+
 <div class="grid">
-  <div class="stage"><canvas id="cv" aria-label="photoelectric effect"></canvas></div>
+  <div><div class="stage"><canvas id="cv" aria-label="photoelectric effect"></canvas></div><p class="stage-note">اسحب المقبض ⟳ اللي جانب المصباح أو الصفيحة المعدنية لتلفّهم؛ اللف بيغيّر اتجاه الضوء وشكل التجربة، أما الانبعاث فيتحدد بطول الموجة والمعدن.</p></div>
   <aside class="panel">
     <div class="ctl"><label><span data-ar="المعدن (دالة الشغل)" data-en="Metal (work function)">المعدن (دالة الشغل)</span></label>
       <select id="metal">
@@ -120,35 +138,34 @@ function fit(cv,aspect,minH){
 }
 function pal(){
   var light=document.body.classList.contains('light-mode');
-  return light?{bg:'#ffffff',grid:'#e3ebf4',axis:'#8fa2b8',text:'#1b2736',muted:'#5c6d81',gold:'#a8791f',accent:'#2a7fb8',ok:'#1f9d6f',bad:'#c94a58',fill:'rgba(42,127,184,.14)'}
-              :{bg:'#101825',grid:'#1d2a3c',axis:'#5d7290',text:'#e8edf5',muted:'#a7b5c8',gold:'#eac46e',accent:'#59b0e6',ok:'#55dba6',bad:'#e2707a',fill:'rgba(89,176,230,.16)'};
+  return light?{bg:'#ffffff',grid:'#e6edf5',axis:'#8fa2b8',text:'#1b2736',muted:'#5c6d81',gold:'#a8791f',accent:'#2a7fb8',ok:'#1f9d6f',bad:'#c94a58',glass:'rgba(42,127,184,.07)',metal:'#b9c6d4',wire:'#7c8fa6'}
+              :{bg:'#101825',grid:'#1b2739',axis:'#5d7290',text:'#e8edf5',muted:'#a7b5c8',gold:'#eac46e',accent:'#59b0e6',ok:'#55dba6',bad:'#e2707a',glass:'rgba(89,176,230,.08)',metal:'#9fb0c4',wire:'#6d829b'};
 }
 function nf(x,d){ if(!isFinite(x))return '∞'; var a=Math.abs(x); if(a>=1e5||(a>0&&a<1e-3))return x.toExponential(2); return x.toFixed(d===undefined?2:d); }
-function bindRange(id,fn){var el=document.getElementById(id);var out=document.getElementById(id+'V');
-  function upd(){if(out)out.textContent=el.dataset.fmt?window[el.dataset.fmt](parseFloat(el.value)):el.value;fn(parseFloat(el.value));}
-  el.addEventListener('input',upd);upd();return el;}
-function drawArrow(ctx,x1,y1,x2,y2,color,w){
-  var a=Math.atan2(y2-y1,x2-x1),L=7+(w||2)*1.6;
-  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=w||2;
-  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
-  ctx.beginPath();ctx.moveTo(x2,y2);
-  ctx.lineTo(x2-L*Math.cos(a-0.4),y2-L*Math.sin(a-0.4));
-  ctx.lineTo(x2-L*Math.cos(a+0.4),y2-L*Math.sin(a+0.4));
-  ctx.closePath();ctx.fill();
+function wlColor(nm){
+  if(nm<420)return '#7c5cff';
+  if(nm<470)return '#4b7bff';
+  if(nm<510)return '#2fb4ff';
+  if(nm<560)return '#35d68a';
+  if(nm<590)return '#c8dd3f';
+  if(nm<620)return '#f5c33b';
+  if(nm<680)return '#f08238';
+  return '#e0503f';
 }
-
 (function(){
-  var cv=document.getElementById('cv'), dim=null;
-  var st={lam:400,phi:2.10,inten:60};
-  var h=6.626e-34, c=3e8, e=1.602e-19, me=9.109e-31;
+  var cv=document.getElementById('cv'),dim=null;
+  var st={lam:400,phi:2.10,inten:60,lampAng:0,plateAng:0};
+  var H_PL=6.626e-34,C_L=3e8,E_C=1.602e-19,M_E=9.109e-31;
+  var knobs={lamp:null,plate:null},drag=null;
+
   function measure(){dim=fit(cv,0.62,265);draw();}
   function calc(){
     var lam=st.lam*1e-9;
-    var f=c/lam;
-    var E=h*f/e;             // eV
+    var f=C_L/lam;
+    var E=H_PL*f/E_C;
     var K=E-st.phi;
     var emit=K>0;
-    var v=emit?Math.sqrt(2*K*e/me):0;
+    var v=emit?Math.sqrt(2*K*E_C/M_E):0;
     return {f:f,E:E,K:Math.max(0,K),emit:emit,v:v,V0:Math.max(0,K),l0:1240/st.phi};
   }
   function readouts(){
@@ -162,52 +179,213 @@ function drawArrow(ctx,x1,y1,x2,y2,color,w){
     document.getElementById('rL0').textContent=nf(k.l0,0)+' nm';
     document.getElementById('rS').textContent=k.emit?'انبعاث إلكترونات':'مفيش انبعاث';
   }
-  var electrons=[];
+  function rr(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    if(ctx.roundRect){ctx.roundRect(x,y,w,h,r);return;}
+    ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+  }
+  function wirePath(ctx,pts,color,width){
+    ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+    for(var i=1;i<pts.length-1;i++){
+      var mx=(pts[i].x+pts[i+1].x)/2,my=(pts[i].y+pts[i+1].y)/2;
+      ctx.quadraticCurveTo(pts[i].x,pts[i].y,mx,my);
+    }
+    var l=pts[pts.length-1];ctx.lineTo(l.x,l.y);
+    ctx.strokeStyle=color;ctx.lineWidth=width||3;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();
+  }
+  function dial(ctx,x,y,r,letter,frac,color,P){
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=P.bg==='#ffffff'?'#eef3fb':'#0d1826';ctx.fill();
+    ctx.strokeStyle=P.axis;ctx.lineWidth=2;ctx.stroke();
+    ctx.beginPath();ctx.arc(x,y,r*0.72,Math.PI*1.15,Math.PI*1.85);ctx.strokeStyle=P.grid;ctx.lineWidth=1.6;ctx.stroke();
+    var a=Math.PI*1.15+Math.PI*0.7*Math.max(0,Math.min(1,frac));
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a)*r*0.7,y+Math.sin(a)*r*0.7);
+    ctx.strokeStyle=color;ctx.lineWidth=2.2;ctx.lineCap='round';ctx.stroke();
+    ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);ctx.fillStyle=P.text;ctx.fill();
+    ctx.fillStyle=P.text;ctx.font='bold 10px Arial';ctx.textAlign='center';ctx.fillText(letter,x,y+r*0.62);
+  }
+  function knob(ctx,x,y,r,active){
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=active?'#eac46e':'#152236';ctx.fill();
+    ctx.strokeStyle='#eac46e';ctx.lineWidth=1.6;ctx.stroke();
+    ctx.fillStyle=active?'#101825':'#eac46e';ctx.font='bold '+(r+3)+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('⟳',x,y+0.5);
+    ctx.textBaseline='alphabetic';
+  }
   function draw(){
     if(!dim)return;
-    var ctx=dim.ctx,W=dim.w,H=dim.h,P=pal(),k=calc();
-    ctx.clearRect(0,0,W,H); ctx.fillStyle=P.bg; ctx.fillRect(0,0,W,H); ctx.direction='ltr';
-    // lamp
-    var lx=W*0.14, ly=H*0.30;
-    ctx.fillStyle=P.gold; ctx.beginPath(); ctx.arc(lx,ly,13,0,7); ctx.fill();
-    ctx.fillStyle=P.muted; ctx.font='11px Arial'; ctx.textAlign='center'; ctx.fillText('λ='+st.lam+'nm',lx,ly-22);
-    // plate
-    var px=W*0.66, pw=14, ph=H*0.46, py=H*0.20;
-    ctx.fillStyle=P.axis; ctx.fillRect(px,py,pw,ph);
-    ctx.fillStyle=P.muted; ctx.fillText('metal',px+pw/2,py-8);
-    // beam
-    ctx.strokeStyle=k.emit?P.accent:P.muted; ctx.lineWidth=1.5;
-    for(var i=0;i<4;i++){
-      var yy=py+ph*(0.2+0.2*i);
-      ctx.beginPath(); ctx.moveTo(lx+16,ly); ctx.lineTo(px,yy); ctx.stroke();
+    var ctx=dim.ctx,W=dim.w,H=dim.h,P=pal(),k=calc(),now=performance.now()/1000;
+    ctx.clearRect(0,0,W,H);ctx.fillStyle=P.bg;ctx.fillRect(0,0,W,H);ctx.direction='ltr';
+    for(var gx=0;gx<W;gx+=28){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.strokeStyle=P.grid;ctx.globalAlpha=.35;ctx.lineWidth=1;ctx.stroke();}
+    for(var gy=0;gy<H;gy+=28){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.strokeStyle=P.grid;ctx.globalAlpha=.35;ctx.lineWidth=1;ctx.stroke();}
+    ctx.globalAlpha=1;
+
+    var tube={x:W*.34,y:H*.05,w:W*.44,h:H*.48};
+    var catX=tube.x+tube.w*.24,catTop=tube.y+tube.h*.26,catBot=tube.y+tube.h*.74,catCy=(catTop+catBot)/2;
+    var anX=tube.x+tube.w*.76,anR=tube.h*.16,anCy=catCy;
+    var lamp={x:W*.11,y:tube.y+tube.h*.40};
+    var rowY=H*.665;
+    var amm={x:W*.30,y:rowY,r:16},sup={x:W*.52,y:rowY,w:80,h:36},vol={x:W*.75,y:rowY,r:16};
+    var barsX=W*.30,barsY=H*.755,barsW=W*.60,barsH=10,gap=15;
+
+    /* --- wires --- */
+    wirePath(ctx,[{x:catX,y:catBot},{x:catX,y:rowY-26},{x:amm.x-amm.r,y:rowY-26},{x:amm.x-amm.r,y:rowY}],P.wire,3);
+    wirePath(ctx,[{x:amm.x+amm.r,y:rowY},{x:sup.x-sup.w/2,y:rowY}],P.wire,3);
+    wirePath(ctx,[{x:sup.x+sup.w/2,y:rowY},{x:vol.x-vol.r,y:rowY}],P.wire,3);
+    wirePath(ctx,[{x:vol.x+vol.r,y:rowY},{x:anX,y:rowY-26},{x:anX,y:tube.y+tube.h-6}],P.wire,3);
+
+    /* --- vacuum tube --- */
+    rr(ctx,tube.x,tube.y,tube.w,tube.h,18);
+    ctx.fillStyle=P.glass;ctx.fill();
+    ctx.strokeStyle=P.accent;ctx.lineWidth=2.2;ctx.stroke();
+    ctx.save();ctx.globalAlpha=.5;rr(ctx,tube.x+6,tube.y+6,tube.w-12,tube.h*.35,14);ctx.fillStyle=P.bg==='#ffffff'?'#ffffff':'#ffffff12';ctx.fill();ctx.restore();
+    ctx.fillStyle=P.muted;ctx.font='10px Arial';ctx.textAlign='left';ctx.fillText('أنبوب مفرغ',tube.x+10,tube.y+16);
+
+    /* --- cathode plate (rotatable) --- */
+    var pAng=st.plateAng*Math.PI/180;
+    ctx.save();ctx.translate(catX,catCy);ctx.rotate(pAng);
+    rr(ctx,-5,-(catBot-catTop)/2,10,catBot-catTop,4);
+    ctx.fillStyle=P.metal;ctx.fill();ctx.strokeStyle=P.axis;ctx.lineWidth=1.6;ctx.stroke();
+    ctx.fillStyle=P.bg==='#ffffff'?'#dfe7f1':'#33445a';
+    for(var ty=-(catBot-catTop)/2+8;ty<(catBot-catTop)/2-6;ty+=9){ctx.fillRect(-4,ty,8,2.5);}
+    ctx.restore();
+    ctx.fillStyle=P.muted;ctx.font='10px Arial';ctx.textAlign='center';ctx.fillText('صفيحة معدنية',catX,catBot+14);
+
+    /* --- anode ring --- */
+    ctx.beginPath();ctx.arc(anX,anCy,anR,0,Math.PI*2);ctx.strokeStyle=P.gold;ctx.lineWidth=3.4;ctx.stroke();
+    ctx.beginPath();ctx.arc(anX,anCy,anR*.62,0,Math.PI*2);ctx.strokeStyle=P.gold;ctx.globalAlpha=.35;ctx.lineWidth=1.4;ctx.stroke();ctx.globalAlpha=1;
+    ctx.fillStyle=P.muted;ctx.font='10px Arial';ctx.textAlign='center';ctx.fillText('المصعد',anX,anCy+anR+15);
+
+    /* --- light beam --- */
+    var beam=wlColor(st.lam),ang=st.lampAng*Math.PI/180;
+    var sx=lamp.x+24*Math.cos(ang),sy=lamp.y+24*Math.sin(ang);
+    var ex=catX,ey=catCy;
+    if(Math.abs(Math.cos(ang))>0.15){
+      var th=(catX-sx)/Math.cos(ang);
+      ey=sy+th*Math.sin(ang);
+      ey=Math.max(catTop,Math.min(catBot,ey));
+    }else{ex=sx+Math.cos(ang)*W*.28;ey=sy+Math.sin(ang)*W*.28;}
+    var nx=-Math.sin(ang),ny=Math.cos(ang);
+    ctx.save();ctx.globalAlpha=k.emit?.95:.75;
+    for(var i=0;i<3;i++){
+      var off=(i-1)*7;
+      ctx.beginPath();
+      for(var s2=0;s2<=1.0001;s2+=0.04){
+        var wob=Math.sin(s2*24-now*7)*2.8;
+        var px=sx+(ex-sx)*s2+nx*(off+wob),py=sy+(ey-sy)*s2+ny*(off+wob);
+        if(s2===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+      }
+      ctx.strokeStyle=beam;ctx.lineWidth=2.2;ctx.lineCap='round';ctx.stroke();
     }
-    // electrons
+    ctx.restore();
+
+    /* --- electrons --- */
     if(k.emit){
-      var rate=st.inten/100;
-      for(var j=0;j<3;j++){
-        var t=(performance.now()/1000*(0.4+rate)+j*0.33)%1;
-        var ex=px - t*W*0.36, ey=py+ph*0.5 + Math.sin((t+j)*9)*ph*0.22;
-        ctx.fillStyle=P.ok; ctx.beginPath(); ctx.arc(ex,ey,3.6,0,7); ctx.fill();
+      var n=3;
+      for(var j=0;j<n;j++){
+        var t=((now*(0.28+st.inten/260)+j/n)%1);
+        var s0y=catTop+(catBot-catTop)*((j+.5)/n);
+        var c1x=(catX+anX)/2,c1y=s0y-anR*.85;
+        var px2=(1-t)*(1-t)*catX+2*(1-t)*t*c1x+t*t*anX;
+        var py2=(1-t)*(1-t)*s0y+2*(1-t)*t*c1y+t*t*anCy;
+        ctx.beginPath();ctx.arc(px2,py2,7,0,Math.PI*2);ctx.fillStyle='rgba(85,219,166,.16)';ctx.fill();
+        ctx.beginPath();ctx.arc(px2,py2,3.2,0,Math.PI*2);ctx.fillStyle=P.ok;ctx.fill();
       }
     }
-    // energy bars
-    var bx=W*0.22, by=H*0.66, bw=W*0.60, bh=13, gp=9;
-    var scale=Math.max(3.2, k.E+0.3);
-    function bar(y,val,color,lab,valTxt){
-      ctx.fillStyle=P.grid; ctx.fillRect(bx,y,bw,bh);
-      ctx.fillStyle=color; ctx.fillRect(bx,y,bw*Math.min(1,val/scale),bh);
-      ctx.fillStyle=P.text; ctx.font='11px Arial'; ctx.textAlign='right';
-      ctx.fillText(lab,bx-7,y+bh-2);
-      ctx.textAlign='left'; ctx.fillStyle=P.muted; ctx.font='10px Arial';
-      ctx.fillText(valTxt,bx+bw*Math.min(1,val/scale)+5,y+bh-2);
+
+    /* --- lamp --- */
+    ctx.save();ctx.translate(lamp.x,lamp.y);ctx.rotate(ang);
+    ctx.beginPath();ctx.arc(0,0,15,0,Math.PI*2);ctx.fillStyle=beam;ctx.globalAlpha=.25;ctx.fill();ctx.globalAlpha=1;
+    rr(ctx,-20,-13,34,26,6);ctx.fillStyle=P.bg==='#ffffff'?'#3d4d61':'#2b3d52';ctx.fill();
+    ctx.strokeStyle=P.axis;ctx.lineWidth=1.8;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(14,-11);ctx.lineTo(25,-16);ctx.lineTo(25,16);ctx.lineTo(14,11);ctx.closePath();
+    ctx.fillStyle=P.bg==='#ffffff'?'#55687f':'#42566e';ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.arc(0,0,7,0,Math.PI*2);ctx.fillStyle=beam;ctx.fill();
+    ctx.restore();
+    ctx.fillStyle=P.muted;ctx.font='11px Arial';ctx.textAlign='center';ctx.fillText('λ = '+st.lam+' nm',lamp.x,lamp.y-30);
+
+    /* --- meters & supply --- */
+    dial(ctx,amm.x,amm.y,amm.r,'A',k.emit?st.inten/100:0,P.ok,P);
+    dial(ctx,vol.x,vol.y,vol.r,'V',k.V0/6,P.accent,P);
+    rr(ctx,sup.x-sup.w/2,sup.y-sup.h/2,sup.w,sup.h,7);ctx.fillStyle=P.bg==='#ffffff'?'#e8eef6':'#1b2a3d';ctx.fill();
+    ctx.strokeStyle=P.axis;ctx.lineWidth=1.8;ctx.stroke();
+    ctx.fillStyle=P.text;ctx.font='bold 10px Arial';ctx.textAlign='center';ctx.fillText('DC',sup.x-16,sup.y+4);
+    ctx.beginPath();ctx.arc(sup.x+16,sup.y,9,0,Math.PI*2);ctx.fillStyle=P.bg==='#ffffff'?'#cfd9e5':'#2f4256';ctx.fill();ctx.strokeStyle=P.gold;ctx.lineWidth=1.4;ctx.stroke();
+    ctx.fillStyle=P.muted;ctx.font='9.5px Arial';ctx.textAlign='center';
+    ctx.fillText('أميتر',amm.x,amm.y+amm.r+14);ctx.fillText('فولتميتر',vol.x,vol.y+vol.r+14);
+
+    /* --- energy bars --- */
+    var scale=Math.max(3.4,k.E+.3);
+    function bar(y,val,color,lab,txt){
+      rr(ctx,barsX,y,barsW,barsH,barsH/2);ctx.fillStyle=P.bg==='#ffffff'?'#eef2f8':'#16202f';ctx.fill();
+      var wpx=Math.max(4,barsW*Math.min(1,val/scale));
+      rr(ctx,barsX,y,wpx,barsH,barsH/2);ctx.fillStyle=color;ctx.fill();
+      ctx.fillStyle=P.text;ctx.font='bold 10.5px Arial';ctx.textAlign='right';ctx.fillText(lab,barsX-8,y+barsH-1);
+      ctx.fillStyle=P.muted;ctx.font='10px Arial';ctx.textAlign='left';ctx.fillText(txt,barsX+wpx+6,y+barsH-1);
     }
-    bar(by,k.E,P.accent,'E',nf(k.E,2)+' eV');
-    bar(by+bh+gp,st.phi,P.bad,'φ',st.phi.toFixed(2)+' eV');
-    bar(by+2*(bh+gp),k.K,P.ok,'K',nf(k.K,2)+' eV');
+    bar(barsY,k.E,P.accent,'E',nf(k.E,2)+' eV');
+    bar(barsY+barsH+gap,st.phi,P.bad,'φ',st.phi.toFixed(2)+' eV');
+    bar(barsY+2*(barsH+gap),k.K,P.ok,'K',nf(k.K,2)+' eV');
+
+    /* --- rotation knobs --- */
+    var kl={x:lamp.x-4,y:lamp.y-46,r:10,cx:lamp.x,cy:lamp.y};
+    var kp={x:catX,y:catTop-22,r:10,cx:catX,cy:catCy};
+    knobs.lamp=kl;knobs.plate=kp;
+    knob(ctx,kl.x,kl.y,kl.r,drag&&drag.target==='lamp');
+    knob(ctx,kp.x,kp.y,kp.r,drag&&drag.target==='plate');
   }
+
+  function angleTo(cx,cy,x,y){return Math.atan2(y-cy,x-cx)*180/Math.PI;}
+  cv.addEventListener('pointerdown',function(ev){
+    var r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;
+    var hit=null;
+    if(knobs.lamp&&Math.hypot(x-knobs.lamp.x,y-knobs.lamp.y)<knobs.lamp.r+8)hit='lamp';
+    if(knobs.plate&&Math.hypot(x-knobs.plate.x,y-knobs.plate.y)<knobs.plate.r+8)hit='plate';
+    if(!hit)return;
+    drag={target:hit,start:hit==='lamp'?st.lampAng:st.plateAng,a0:angleTo(knobs[hit].cx,knobs[hit].cy,x,y)};
+    try{cv.setPointerCapture(ev.pointerId)}catch(err){}
+    ev.preventDefault();draw();
+  });
+  cv.addEventListener('pointermove',function(ev){
+    if(!drag)return;
+    var r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;
+    var a=angleTo(knobs[drag.target].cx,knobs[drag.target].cy,x,y);
+    var val=drag.start+(a-drag.a0);
+    if(drag.target==='lamp')st.lampAng=Math.max(-70,Math.min(70,val));
+    else st.plateAng=Math.max(-55,Math.min(55,val));
+    draw();
+  });
+  function endDrag(){if(drag){drag=null;draw();}}
+  cv.addEventListener('pointerup',endDrag);
+  cv.addEventListener('pointercancel',endDrag);
+  cv.addEventListener('pointerleave',endDrag);
+
   document.getElementById('metal').addEventListener('change',function(ev){st.phi=parseFloat(ev.target.value);readouts();draw();});
   document.getElementById('lam').addEventListener('input',function(ev){st.lam=parseFloat(ev.target.value);readouts();draw();});
   document.getElementById('int').addEventListener('input',function(ev){st.inten=parseFloat(ev.target.value);readouts();draw();});
+
+  var presets={
+    caesium:{phi:'2.10',lam:520,inten:60,msg:'سيزيوم بضوء أخضر ٥٢٠ نانومتر: طاقة الفوتون ٢.٣٨ eV أكبر من دالة الشغل ٢.١٠ eV، فالإلكترونات بتطلع.'},
+    zinc:{phi:'4.30',lam:520,inten:60,msg:'زنك بضوء أخضر: طاقة الفوتون أقل من دالة الشغل، فمفيش انبعاث — وزوّد الشدة زي ما تحب، مش هتفرق.'},
+    stop:{phi:'2.10',lam:300,inten:60,msg:'جهد الإيقاف: عند ٣٠٠ نانومتر أقصى طاقة حركة بتطلع من الفرق E − φ، وجهد الإيقاف V₀ بيساويها عدديًا بالفولت.'},
+    intensity:{phi:'2.10',lam:450,inten:100,msg:'تأثير الشدة: الشدة بتزوّد عدد الإلكترونات (قراءة الأميتر) لكن أقصى طاقة حركة ثابتة — لأن طاقة الفوتون بتتحدد بالطول الموجي.'}
+  };
+  function applyPreset(key){
+    var p=presets[key];if(!p)return;
+    document.getElementById('metal').value=p.phi;
+    st.phi=parseFloat(p.phi);
+    st.lam=p.lam;st.inten=p.inten;
+    document.getElementById('lam').value=p.lam;
+    document.getElementById('int').value=p.inten;
+    document.querySelectorAll('#presets button').forEach(function(b){b.classList.toggle('active',b.dataset.preset===key)});
+    document.getElementById('presetMsg').textContent=p.msg;
+    readouts();draw();
+  }
+  document.getElementById('presets').addEventListener('click',function(e){
+    var b=e.target.closest('[data-preset]');if(!b)return;applyPreset(b.dataset.preset);
+  });
+  window.modernPreset=applyPreset;
+
   setInterval(draw,90);
   window.addEventListener('resize',measure);
   measure(); readouts();
