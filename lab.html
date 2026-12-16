@@ -2317,7 +2317,7 @@ magBuildControls();
   resetLab(); mark(name);
   const W=lab.clientWidth||760, H=lab.clientHeight||420;
   const y=Math.round(H*0.45);
-  const L=Math.round(W*0.22), M=Math.round(W*0.5), R=Math.round(W*0.78);
+  const L=Math.max(82,Math.round(W*0.22)), M=Math.round(W*0.5), R=Math.min(W-82,Math.round(W*0.78));
   let msg="";
   if(name==="simple"){
    const b=place("battery",L,y+60), sw=place("switch",M,y-70), l=place("lamp",R,y+60);
