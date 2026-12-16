@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>الدفع · الديناميكا</title>
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+</style>
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الدفع · الديناميكا">
+<meta property="og:description" content="شرح الدرس الثالث من الوحدة الثانية">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/math-dynamics-u2-l3.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مذكرة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الدفع · الديناميكا">
+<meta name="twitter:description" content="شرح الدرس الثالث من الوحدة الثانية">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">📐</span> الرياضيات</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero"><a class="back-link" href="math-dynamics-u2.html">→ رجوع لدروس الوحدة الثانية</a><span class="eyebrow">الديناميكا · الوحدة الثانية · الدرس الثالث</span><h1>الدفع</h1><p class="meta-line">الدفع = ق ن، ويساوي التغير في كمية الحركة.</p></section><section class="section lesson-ar" data-lesson-lang="ar"><p class="intro">الدفع هو حاصل ضرب القوة في زمن تأثيرها، ووحدته نيوتن.ث. وأهميته إنه بيساوي التغير في كمية الحركة، فبنحسب بيه السرعة قبل وبعد القوة من غير ما نعرف تفاصيل الحركة في اللحظة نفسها.</p><section class="body-sec"><h2>١. مفهوم الدفع</h2><p>لوحظ أن: قذف كرة في اتجاه حائط رأسي، وتصادم السيارات على الطرق السريعة، وتصادم عجلات الطائرات بأرض المطار أثناء الهبوط، كلها حالات تكون فيها دراسة حركة الأجسام عملية شاقة للغاية نتيجة تشابك العوامل المؤثرة عليها ولصغر الفترات الزمنية المتناهية.</p><p>ولهذا ندرس في هذا الدرس بعض المعلومات الخاصة بذلك لربط حالة الجسم قبل وبعد حدوث التغير في متجه سرعته.</p><p><b>الدفع:</b> إذا أثرت قوة ق ثابتة المقدار على جسم خلال فترة زمنية ن، فإن دفع هذه القوة، ونرمز له بالرمز حـ، يُعرف بأنه حاصل ضرب متجه القوة في زمن تأثيرها، أي أن:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">حـ = ق ن</p><p>ويتضح من هذا التعريف أن الدفع كمية متجهة لها نفس اتجاه القوة. ويمكن كتابة العلاقة بين القياس الجبري للدفع والقياس الجبري للقوة كما يلي:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">د = ق ن</p></section><section class="body-sec"><h2>٢. وحدات قياس مقدار الدفع</h2><p>من تعريف الدفع نجد أن: وحدة قياس مقدار الدفع = وحدة قياس مقدار القوة × وحدة قياس الزمن.</p><p>ففي النظام الدولي للوحدات يقاس مقدار الدفع بوحدة نيوتن.ث، ويمكن أيضًا أن يقاس بحاصل ضرب أي وحدة قوة في أي وحدة زمن.</p><p>كما يمكن التعبير عن وحدات قياس مقدار الدفع بطريقة أخرى بملاحظة أن: كجم.م/ث، جم.سم/ث، ...</p><p>لذلك نجد أن: إذا كانت الكتلة بالكيلوجرام والسرعة بالمتر/ثانية فإن وحدة مقدار الدفع تكون كجم.م/ث وهي نفس الوحدة نيوتن.ث. وعندما تكون الكتلة بالجرام والسرعة سم/ث فإن وحدة مقدار الدفع تكون جم.سم/ث وهي نفس الوحدة داين.ث.</p></section><section class="body-sec"><h2>٣. الدفع وكمية الحركة</h2><p>بما أن دفع قوة ثابتة المقدار ق على جسم لفترة زمنية ن يساوي ق ن، ومن القانون الثاني لنيوتن نجد أن:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">الدفع = ك ج ن   ∴   الدفع = ك (ع₂ − ع₁)</p><p>حيث ع₁، ع₂ هما القياسان الجبريان لمتجهي السرعة الابتدائية والسرعة بعد زمن ن على الترتيب، أي أن <b>الدفع يساوي التغير في كمية الحركة</b>.</p><p>أما إذا كانت القوة متغيرة فإن الدفع يُعطى بالتكامل:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">الدفع = ∫ ق دن = ∫ ك ج دن = ∫ ك (دع ÷ دن) دن</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">= ∫ ك دع = ك ع₂ − ك ع₁ = Δ (ك ع)</p><p>وعلى وجه العموم: الدفع يساوي التغير في كمية الحركة. وبيانيًّا: <b>الدفع يساوي مساحة المنطقة المحصورة بين منحنى القوة-الزمن ومحور الزمن</b>، سواء كانت القوة ثابتة المقدار أو متغيرة المقدار.</p></section><section class="body-sec"><h2>٤. القوى الدفعية</h2><p>القوى الدفعية هي قوة كبيرة جدًّا تؤثر لفترة زمنية صغيرة للغاية وتحدث تغيرًا هائلًا في كمية حركة الجسم دون أن تحدث تغيرًا يُذكر في موضعه، والحركة الناتجة عند تأثير هذه القوى تسمى حركة دفعية.</p><p>كمثال على ذلك: كرة البيسبول عندما تُضرب، فإن زمن التلامس بين المضرب والكرة صغير للغاية، مع أن متوسط القوة المؤثرة على الكرة كبير جدًّا، ويكون الدفع كبيرًا بما يكفي ليغير كمية حركة الكرة دون تغير يُذكر في موضع الكرة.</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">عند تأثير قوة دفعية على جسم:   ك ع₂ − ك ع₁ = ق ن</p><p>حيث ن فترة زمنية صغيرة للغاية.</p></section><section class="body-sec"><h2>٥. أمثلة محسوبة</h2><p><b>مثال:</b> أثرت قوة مقدارها ٢٥ ث كجم على جسم لفترة زمنية قدرها ⅛ ثانية. أوجد دفع القوة على الجسم بوحدة نيوتن.ث.</p><p><b>الحل:</b></p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">الدفع = ق ن = ٢٥ × ٩.٨ × ⅛ = ٢٤٥ ÷ ٨ = ٣٠.٦٢٥ نيوتن.ث</p><p><b>مثال:</b> الشكل يمثل منحنى القوة-الزمن حيث ق = ١ + (ن − ٢)². أوجد: (أ) دفع القوة خلال الثواني الثلاث الأولى. (ب) دفع القوة في الثانية الخامسة.</p><p><b>الحل:</b> حيث مقدار القوة ق بالنيوتن، والزمن ن بالثانية:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">ق = ١ + (ن − ٢)² = ن² − ٤ن + ٥</p><p>(أ) الدفع خلال الثواني الثلاث الأولى:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">= ∫ من ٠ إلى ٣ (ن² − ٤ن + ٥) دن = [ن³/٣ − ٢ن² + ٥ن] من ٠ إلى ٣</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">= ٩ − ١٨ + ١٥ = ٦ نيوتن.ث</p><p>(ب) الدفع خلال الثانية الخامسة:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">= ∫ من ٤ إلى ٥ (ن² − ٤ن + ٥) دن = [ن³/٣ − ٢ن² + ٥ن] من ٤ إلى ٥</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">= (١٢٥/٣ − ٥٠ + ٢٥) − (٦٤/٣ − ٣٢ + ٢٠) = ٥٠/٣ − ٢٨/٣ = ٢٢/٣ نيوتن.ث</p><p><b>مثال:</b> جسم ساكن كتلته ٤ كجم موضوع على مستوى أفقي أملس، أثرت عليه قوة أفقية مقدارها ٥ نيوتن لمدة ٨ ثانية. أوجد مقدار الدفع على الجسم ومقدار سرعة الجسم بعد ٨ ثانية.</p><p><b>الحل:</b></p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">الدفع = ق ن = ٥ × ٨ = ٤٠ نيوتن.ث</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">الدفع = التغير في كمية الحركة = ك (ع₂ − ع₁)</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">∴   ٤٠ = ٤ (ع − ٠)   ∴   ع = ١٠ م/ث</p><p><b>مثال:</b> جسم كتلته ٢ كجم يتحرك بسرعة ٣ م/ث في اتجاه محور س الموجب، أثرت عليه قوة ١٠ نيوتن في نفس اتجاه الحركة لمدة ٢ ثانية. أوجد سرعته النهائية.</p><p><b>الحل:</b></p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">الدفع = ١٠ × ٢ = ٢٠ نيوتن.ث = ك (ع₂ − ع₁) = ٢ (ع₂ − ٣)</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">∴   ٢٠ = ٢ع₂ − ٦   ∴   ٢ع₂ = ٢٦   ∴   ع₂ = ١٣ م/ث</p><p><b>مثال:</b> قوة متغيرة ق = ٦ن + ٢ نيوتن أثرت على جسم كتلته ٣ كجم ساكن، لمدة ٤ ثوان. أوجد مقدار سرعته بعد هذه الفترة.</p><p><b>الحل:</b> الدفع = التكامل:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">الدفع = ∫ من ٠ إلى ٤ (٦ن + ٢) دن = [٣ن² + ٢ن] من ٠ إلى ٤ = ٤٨ + ٨ = ٥٦ نيوتن.ث</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">∴   ٥٦ = ك (ع₂ − ع₁) = ٣ (ع₂ − ٠)   ∴   ع₂ = ٥٦ ÷ ٣ ≈ ١٨.٦٧ م/ث</p></section><section class="body-sec"><h2>٦. أسئلة على الدرس</h2><details class="qa"><summary>١) عرّف الدفع.</summary><div class="qa-a"><b>الإجابة:</b> دفع قوة ثابتة المقدار هو حاصل ضرب متجه القوة في زمن تأثيرها، وهو كمية متجهة في اتجاه القوة.</div></details><details class="qa"><summary>٢) ما وحدة قياس مقدار الدفع؟</summary><div class="qa-a"><b>الإجابة:</b> نيوتن.ث، وهي نفسها كجم.م/ث.</div></details><details class="qa"><summary>٣) أثرت قوة ١٢١٠ داين على جسم لمدة ١٠⁻³ ثانية. أوجد الدفع بوحدة نيوتن.ث.</summary><div class="qa-a"><b>الإجابة:</b> ١٢١٠ داين = ٠.٠١٢١ نيوتن ∴ الدفع = ١.٢١ × ١٠⁻⁵ نيوتن.ث.</div></details><details class="qa"><summary>٤) ما العلاقة بين الدفع والتغير في كمية الحركة؟</summary><div class="qa-a"><b>الإجابة:</b> الدفع يساوي التغير في كمية الحركة: ك ع₂ − ك ع₁.</div></details><details class="qa"><summary>٥) جسم كتلته ٥ كجم زادت سرعته من ٢ م/ث إلى ٨ م/ث. أوجد الدفع.</summary><div class="qa-a"><b>الإجابة:</b> الدفع = ٥(٨ − ٢) = ٣٠ نيوتن.ث.</div></details><details class="qa"><summary>٦) ماذا تمثل المساحة تحت منحنى القوة-الزمن؟</summary><div class="qa-a"><b>الإجابة:</b> الدفع.</div></details><details class="qa"><summary>٧) ما المقصود بالقوى الدفعية؟</summary><div class="qa-a"><b>الإجابة:</b> قوة كبيرة جدًّا تؤثر لفترة زمنية صغيرة للغاية فتغير كمية حركة الجسم دون تغير يُذكر في موضعه.</div></details></section><div class="lesson-nav"></div></section>
+</main>
+<footer>منهج الرياضيات للصف الثالث الثانوي</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>
