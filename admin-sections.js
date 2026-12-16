@@ -508,7 +508,7 @@ function mountTeachers(container) {
 
   const rowBadge = status => `<span class="${status === "published" ? "badge visible" : "badge hidden-badge"}">${esc(VSTATUS[status] || "مخفي")}</span>`;
 
-  mountCrud({
+  const tchCrud = mountCrud({
     container: $("tt-teachers-host"), prefix: "tch", table: "teachers", title: "المدرسون", logName: "مدرس",
     subtitle: "الاسم، المادة، التليفون، المنطقة، السنتر، وحالة الظهور.",
     orderBy: [["sort_order", true], ["created_at", true]],
@@ -539,7 +539,7 @@ function mountTeachers(container) {
     </div>`
   });
 
-  mountCrud({
+  const ctrCrud = mountCrud({
     container: $("tt-centers-host"), prefix: "ctr", table: "centers", title: "السناتر", logName: "سنتر",
     subtitle: "اسم السنتر، المنطقة، العنوان، التليفون، واللوكيشن.",
     orderBy: [["sort_order", true], ["created_at", true]],
@@ -572,7 +572,9 @@ function mountTeachers(container) {
     container.querySelectorAll("[data-ttab]").forEach(b => b.classList.toggle("active", b === btn));
     $("tt-teachers-host").style.display = btn.dataset.ttab === "teachers" ? "" : "none";
     $("tt-centers-host").style.display = btn.dataset.ttab === "centers" ? "" : "none";
+    if (btn.dataset.ttab === "centers") ctrCrud.load(); else tchCrud.load();
   }));
+  return { load: function () { tchCrud.load(); ctrCrud.load(); } };
 }
 
 /* =================  الاختبارات والأسئلة  ================= */
@@ -660,8 +662,8 @@ function mountQuizzes(container) {
         <div class="ad-head"><span class="pill">${num(i + 1)}</span>
           <span class="pill">${q.type === "essay" ? "مقالي" : "اختيار من متعدد"}</span>
           <span class="pill">${num(q.points)} درجة</span></div>
-        <p style="margin:8px 0 0;font-size:13.5px;white-space:pre-wrap">${esc(q.prompt)}</p>
-        ${opts.length ? `<div class="smallmuted" style="margin-top:6px">${opts.map((o, oi) => `${oi === q.correct_index ? "✔ " : "• "}${esc(o)}`).join("<br>")}</div>` : ""}
+        <p style="margin:8px 0 0;font-size:13.5px;white-space:pre-wrap;unicode-bidi:plaintext">${esc(q.prompt)}</p>
+        ${opts.length ? `<div class="smallmuted" style="margin-top:6px;unicode-bidi:plaintext">${opts.map((o, oi) => `${oi === q.correct_index ? "✔ " : "• "}${esc(o)}`).join("<br>")}</div>` : ""}
         <div class="ad-actions"><button class="btn small secondary" data-act="qedit" data-id="${q.id}" type="button">تعديل</button>
           <button class="btn small danger" data-act="qdel" data-id="${q.id}" type="button">حذف</button></div>
       </div>`;
@@ -827,6 +829,7 @@ function mountQuizzes(container) {
 
   syncQType();
   load();
+  return { load: load };
 }
 
 /* =================  إعدادات الموقع  ================= */
@@ -893,6 +896,7 @@ function mountSettings(container) {
     finally { btn.disabled = false; }
   });
   load();
+  return { load: load };
 }
 
 /* =================  الصلاحيات والأمان  ================= */
@@ -1005,6 +1009,7 @@ function mountSecurity(container) {
     } catch (e) { note(`${p}-passMsg`, describe(e), "error"); }
   });
   load();
+  return { load: load };
 }
 
 /* =================  المستخدمون  ================= */
@@ -1043,6 +1048,7 @@ function mountUsers(container) {
     if (btn) btn.click();
   });
   load();
+  return { load: load };
 }
 
 /* =================  تحسين الرئيسية  ================= */
@@ -1115,11 +1121,34 @@ async function boot() {
       ["section-security", mountSecurity],
       ["section-users", mountUsers]
     ];
+    const loaders = {};
     targets.forEach(([id, fn]) => {
       const el = $(id);
       if (!el) return;
-      try { fn(el); } catch (e) { el.innerHTML = `<div class="notice error">تعذر بناء القسم: ${esc(e.message || e)}</div>`; }
+      try {
+        const api = fn(el);
+        if (api && typeof api.load === "function") loaders[id] = api.load;
+      } catch (e) { el.innerHTML = `<div class="notice error">تعذر بناء القسم: ${esc(e.message || e)}</div>`; }
     });
+    /* كل قسم بيحدّث بياناته أول ما يتفتح (وبيصلّح أي تحميل اتعلّق وقت فتح الصفحة) */
+    Object.keys(loaders).forEach(function (id) {
+      const el = $(id);
+      if (!el) return;
+      let last = 0;
+      new MutationObserver(function () {
+        if (el.classList.contains("hidden")) return;
+        const now = Date.now();
+        if (now - last < 2000) return;
+        last = now;
+        try { loaders[id](); } catch (e) {}
+      }).observe(el, { attributes: true, attributeFilter: ["class"] });
+    });
+    setTimeout(function () {
+      Object.keys(loaders).forEach(function (id) {
+        const el = $(id);
+        if (el && /جارٍ التحميل/.test(el.textContent)) { try { loaders[id](); } catch (e) {} }
+      });
+    }, 9000);
     enhanceOverview();
   } catch (e) { /* لسه مش داخل */ }
 }
