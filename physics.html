@@ -650,6 +650,7 @@
     // زر المظهر يستخدم دالة theme.js إن كانت متاحة، وإلا يبدّل الوضع محليًا.
     (function () {
       const button = document.getElementById("themeButton");
+      if (!button) return; /* الصفحة بتستخدم زر المظهر الموحد من theme.js */
 
       button.addEventListener("click", function () {
         if (typeof window.toggleTheme === "function") {
