@@ -888,6 +888,9 @@
      وجوده معناه: متصفح المالك أو متصفح الفحص، فمفيش أي مشاهدة أو حدث بيتسجل منه. */
   function isOwnerBrowser() {
     try {
+      /* ?nolog=1 في اللينك أو العلم المحفوظ: متصفح فحص/مالك */
+      if (/[?&]nolog=[01](?:&|$)/.test(location.search || "")) return true;
+      if (localStorage.getItem("mezo_nolog") === "1") return true;
       return localStorage.getItem("mezo_owner") === "1";
     } catch (e) {
       return false; /* المتصفح مانع التخزين: نكمل عادي */
@@ -956,6 +959,7 @@
   }
 
   function send(batch) {
+    if (isOwnerBrowser()) return;
     try {
       fetch(CFG.rpc, {
         method: "POST",

@@ -108,7 +108,18 @@
 
   /* مالك الموقع بيسجل دخوله في admin.html، وساعتها بيتحط المفتاح mezo_owner على نفس الـorigin.
      وجوده معناه: متصفح المالك أو متصفح الفحص، فمفيش أي مشاهدة أو حدث بيتسجل منه. */
+  /* متصفح متعلّم بـ?nolog=1: مفيش أي حدث (نفس منطق visitor-tracker.js) */
+  function isNologBrowser() {
+    try {
+      if (/[?&]nolog=[01](?:&|$)/.test(location.search || "")) return true;
+      return localStorage.getItem("mezo_nolog") === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
   function isOwnerBrowser() {
+    if (isNologBrowser()) return true;
     try {
       return localStorage.getItem("mezo_owner") === "1";
     } catch (e) {
@@ -178,6 +189,8 @@
   }
 
   function send(batch) {
+    /* حماية إضافية: أي حدث متأخر من متصفح متعلّم ميتنفذش */
+    if (isOwnerBrowser()) return;
     try {
       fetch(CFG.rpc, {
         method: "POST",
