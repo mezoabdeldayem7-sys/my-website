@@ -1,0 +1,1129 @@
+/* أقسام لوحة الأدمن: المواد والدروس، المدرسون والسناتر، الاختبارات، الإعدادات، الصلاحيات، المستخدمون.
+   بتحتاج ملف admin-panel.sql يكون اتنفّذ في Supabase الأول. */
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SB_URL = "https://zfxxvxoysxfmpyywtwpv.supabase.co";
+const SB_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
+const sb = createClient(SB_URL, SB_KEY);
+const $ = id => document.getElementById(id);
+
+const SQL_HINT = "القسم ده محتاج جداول جديدة في Supabase. شغّل ملف admin-panel.sql في SQL Editor > New query > Run، وبعدها اضغط «تحديث».";
+const TRACKS = { sci: "علمي", lit: "أدبي", both: "الكل" };
+const CSTATUS = { published: "منشور", soon: "قريباً", draft: "مسودة" };
+const VSTATUS = { published: "ظاهر", hidden: "مخفي" };
+const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = n => Number(n || 0).toLocaleString("ar-EG");
+const state = { user: null, ready: false };
+
+function toast(text, type) {
+  const host = $("toastHost");
+  if (!host) return;
+  const div = document.createElement("div");
+  div.className = "toast " + (type || "success");
+  div.textContent = text;
+  host.appendChild(div);
+  setTimeout(() => { div.classList.add("out"); setTimeout(() => div.remove(), 350); }, 2600);
+}
+function note(hostId, text, type) {
+  const host = $(hostId);
+  if (!host) return;
+  host.innerHTML = text ? `<div class="notice ${type || ""}">${text}</div>` : "";
+}
+function clearNote(hostId) { note(hostId, ""); }
+
+function describe(error) {
+  const msg = (error && (error.message || error.error_description || error.details)) || "";
+  if (/relation .* does not exist|could not find|schema cache|does not exist/i.test(msg)) return SQL_HINT;
+  if (/permission denied|row-level security|violates row-level/i.test(msg)) return "قاعدة البيانات رفضت العملية (صلاحيات RLS). تأكد إن ملف admin-panel.sql اتنفّذ كامل.";
+  if (/غير مصرح/.test(msg)) return "الجلسة مش مصرّح لها. اعمل تسجيل خروج ودخول تاني.";
+  if (/failed to fetch|network/i.test(msg)) return "تعذر الاتصال بـ Supabase. جرّب تاني.";
+  return msg || "حصل خطأ غير متوقع.";
+}
+async function logAction(action, target, details) {
+  try {
+    await sb.from("admin_log").insert({
+      admin_email: (state.user && state.user.email) || null,
+      action, target: target || null, details: details || null
+    });
+  } catch (e) { /* السجل مش حرج */ }
+}
+
+/* ---------- حقول الفورم ---------- */
+function fieldHtml(prefix, f, val) {
+  const v = val == null ? (f.def == null ? "" : f.def) : val;
+  const req = f.req ? " required" : "";
+  const id = `f-${prefix}-${f.key}`;
+  let input;
+  if (f.type === "textarea") {
+    input = `<textarea id="${id}"${req}>${esc(v)}</textarea>`;
+  } else if (f.type === "select") {
+    input = `<select id="${id}"${req}>` + (f.opts || []).map(o =>
+      `<option value="${esc(o.v)}"${String(o.v) === String(v) ? " selected" : ""}>${esc(o.t)}</option>`).join("") + `</select>`;
+  } else if (f.type === "bool") {
+    input = `<select id="${id}"><option value="true"${v === true || v === "true" ? " selected" : ""}>مفعّل</option><option value="false"${v === false || v === "false" ? " selected" : ""}>متوقف</option></select>`;
+  } else if (f.type === "number") {
+    input = `<input id="${id}" type="number" value="${esc(v)}"${req}>`;
+  } else {
+    input = `<input id="${id}" type="${f.type === "url" ? "url" : "text"}" value="${esc(v)}"${req}${f.ph ? ` placeholder="${esc(f.ph)}"` : ""}>`;
+  }
+  return `<div class="${f.full ? "full" : ""}"><label for="${id}">${esc(f.label)}${f.req ? " *" : ""}</label>${input}${f.hint ? `<div class="smallmuted">${esc(f.hint)}</div>` : ""}</div>`;
+}
+function readForm(prefix, fields) {
+  const out = {};
+  fields.forEach(f => {
+    const el = $(`f-${prefix}-${f.key}`);
+    if (!el) return;
+    let v = el.value;
+    if (f.type === "number") v = v === "" ? (f.def == null ? 0 : f.def) : Number(v);
+    else if (f.type === "bool") v = v === "true";
+    else if (typeof v === "string") v = v.trim();
+    if (v === "" && !f.req) v = null;
+    out[f.key] = v;
+  });
+  return out;
+}
+
+/* ---------- محرّك بسيط للإضافة والتعديل والحذف ---------- */
+function mountCrud(cfg) {
+  const p = cfg.prefix;
+  const shell = document.createElement("section");
+  shell.className = "card";
+  shell.style.marginTop = cfg.top ? "16px" : "0";
+  shell.innerHTML = `
+    <div class="toolbar">
+      <div><h2 style="margin:0">${esc(cfg.title)}</h2><div class="smallmuted">${cfg.subtitle || ""}</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="${p}-add" type="button">+ إضافة</button>
+        <button class="btn secondary" id="${p}-refresh" type="button">تحديث</button>
+      </div>
+    </div>
+    <div id="${p}-msg"></div>
+    <div class="list-toolbar" id="${p}-filters"></div>
+    <div class="result-row"><span class="result-count" id="${p}-count">جارٍ التحميل…</span><span class="smallmuted" id="${p}-hint"></span></div>
+    <div id="${p}-list" class="list"><div class="empty">جارٍ التحميل…</div></div>`;
+  cfg.container.appendChild(shell);
+
+  const formCard = document.createElement("section");
+  formCard.className = "card";
+  formCard.style.marginTop = "16px";
+  formCard.style.display = "none";
+  formCard.innerHTML = `
+    <div class="toolbar"><div><h2 style="margin:0" id="${p}-form-title">إضافة</h2>
+      <div class="smallmuted">الحقول المعلّمة بـ * مطلوبة.</div></div></div>
+    <form id="${p}-form">
+      <div class="grid">${cfg.fields.map(f => fieldHtml(p, f)).join("")}</div>
+      <div class="actions">
+        <button class="btn" type="submit" id="${p}-save">حفظ</button>
+        <button class="btn secondary" type="button" id="${p}-cancel">إلغاء</button>
+      </div>
+      <div id="${p}-form-msg"></div>
+    </form>`;
+  cfg.container.appendChild(formCard);
+
+  const rows = [];
+  let editing = null;
+
+  const filterHost = $(`${p}-filters`);
+  const filterState = {};
+  if (cfg.filters && cfg.filters.length) {
+    filterHost.innerHTML = cfg.filters.map(f => f.type === "search"
+      ? `<input id="${p}-search" type="search" placeholder="${esc(f.ph || "بحث…")}">`
+      : `<select id="${p}-filter-${f.key}"><option value="all">${esc(f.label)}</option>` +
+        f.opts.map(o => `<option value="${esc(o.v)}">${esc(o.t)}</option>`).join("") + `</select>`).join("");
+    const s = $(`${p}-search`);
+    if (s) s.addEventListener("input", () => { filterState.q = s.value.trim(); render(); });
+    (cfg.filters || []).filter(f => f.type !== "search").forEach(f => {
+      const el = $(`${p}-filter-${f.key}`);
+      if (el) el.addEventListener("change", () => { filterState[f.key] = el.value; render(); });
+    });
+  } else { filterHost.style.display = "none"; }
+
+  function visible() {
+    return rows.filter(item => {
+      if (filterState.q) {
+        const hay = (cfg.searchText ? cfg.searchText(item) : String(item.title || item.name || "")).toLowerCase();
+        if (!hay.includes(filterState.q.toLowerCase())) return false;
+      }
+      for (const f of (cfg.filters || [])) {
+        if (f.type === "search" || !f.key) continue;
+        const v = filterState[f.key];
+        if (v && v !== "all" && String(item[f.key] == null ? "" : item[f.key]) !== v) return false;
+      }
+      return true;
+    });
+  }
+  function render() {
+    const list = $(`${p}-list`);
+    const items = visible();
+    $(`${p}-count`).textContent = items.length ? `${num(items.length)} من ${num(rows.length)}` : "مفيش نتائج";
+    if (!items.length) {
+      list.innerHTML = `<div class="empty">${rows.length ? "مفيش نتائج مطابقة للفلتر." : (cfg.emptyText || "مفيش بيانات لسه. اضغط «إضافة» تبدأ.")}</div>`;
+      return;
+    }
+    list.innerHTML = items.map(item => cfg.rowHtml(item)).join("");
+  }
+  async function load() {
+    clearNote(`${p}-msg`);
+    try {
+      let q = sb.from(cfg.table).select("*");
+      (cfg.orderBy || ["sort_order", "created_at"]).forEach(([col, asc]) => { q = q.order(col, { ascending: asc }); });
+      const { data, error } = await q;
+      if (error) throw error;
+      rows.length = 0;
+      (data || []).forEach(r => rows.push(r));
+      render();
+      if (cfg.afterLoad) cfg.afterLoad(rows, p);
+    } catch (e) {
+      $(`${p}-list`).innerHTML = `<div class="empty">مش قادر أقرا البيانات.</div>`;
+      $(`${p}-count`).textContent = "خطأ";
+      note(`${p}-msg`, describe(e), "error");
+    }
+  }
+  function openForm(item) {
+    editing = item || null;
+    $(`${p}-form-title`).textContent = item ? "تعديل" : "إضافة";
+    cfg.fields.forEach(f => {
+      const el = $(`f-${p}-${f.key}`);
+      if (!el) return;
+      const v = item ? item[f.key] : (f.def == null ? "" : f.def);
+      el.value = v == null ? "" : (f.type === "bool" ? String(v) : v);
+    });
+    formCard.style.display = "";
+    formCard.scrollIntoView({ behavior: "smooth", block: "center" });
+    clearNote(`${p}-form-msg`);
+  }
+  function closeForm() { formCard.style.display = "none"; editing = null; clearNote(`${p}-form-msg`); }
+
+  $(`${p}-add`).addEventListener("click", () => openForm(null));
+  $(`${p}-cancel`).addEventListener("click", closeForm);
+  $(`${p}-refresh`).addEventListener("click", load);
+  $(`${p}-list`).addEventListener("click", async ev => {
+    const btn = ev.target.closest("button[data-act]");
+    if (!btn) return;
+    const item = rows.find(r => String(r.id) === btn.dataset.id);
+    if (!item) return;
+    if (btn.dataset.act === "edit") { openForm(item); return; }
+    if (btn.dataset.act === "del") {
+      if (!confirm(`متأكد إنك عايز تحذف «${item.title || item.name || ""}»؟`)) return;
+      btn.disabled = true;
+      try {
+        const { error } = await sb.from(cfg.table).delete().eq("id", item.id);
+        if (error) throw error;
+        toast("اتحذف");
+        logAction(`حذف ${cfg.logName || cfg.table}`, item.title || item.name, { id: item.id });
+        await load();
+        if (cfg.afterChange) cfg.afterChange();
+      } catch (e) { btn.disabled = false; note(`${p}-msg`, describe(e), "error"); }
+    }
+  });
+  $(`${p}-form`).addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const btn = $(`${p}-save`);
+    btn.disabled = true;
+    try {
+      let payload = readForm(p, cfg.fields);
+      if (cfg.beforeSave) payload = cfg.beforeSave(payload, editing);
+      payload.updated_at = new Date().toISOString();
+      if (editing) {
+        const { error } = await sb.from(cfg.table).update(payload).eq("id", editing.id);
+        if (error) throw error;
+      } else {
+        const { error } = await sb.from(cfg.table).insert(payload);
+        if (error) throw error;
+      }
+      toast(editing ? "اتحفظ التعديل" : "اتضاف");
+      logAction(editing ? `تعديل ${cfg.logName || cfg.table}` : `إضافة ${cfg.logName || cfg.table}`, payload.title || payload.name || "", payload);
+      closeForm();
+      await load();
+      if (cfg.afterChange) cfg.afterChange();
+    } catch (e) {
+      note(`${p}-form-msg`, describe(e), "error");
+    } finally { btn.disabled = false; }
+  });
+
+  return { load, rows, openForm, render, prefix: p };
+}
+
+/* =================  المواد والدروس  ================= */
+function mountContent(container) {
+  const p = "ct";
+  container.innerHTML = `
+    <div class="stats-grid">
+      <article class="stat-card"><span>المواد</span><strong id="${p}-cSubjects">—</strong><small>عدد المواد المسجلة</small></article>
+      <article class="stat-card"><span>الفصول</span><strong id="${p}-cChapters">—</strong><small>كل الفصول على كل المواد</small></article>
+      <article class="stat-card"><span>الدروس</span><strong id="${p}-cLessons">—</strong><small>كل الدروس</small></article>
+    </div>
+    <section class="card">
+      <div class="toolbar">
+        <div><h2 style="margin:0">شجرة المحتوى</h2><div class="smallmuted">مادة ← فصل ← درس، وكل درس له صفحة شرح وصفحة مختصر وحالة ظهور.</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="${p}-add" type="button">+ إضافة</button>
+          <button class="btn secondary" id="${p}-refresh" type="button">تحديث</button>
+        </div>
+      </div>
+      <div id="${p}-msg"></div>
+      <div class="list-toolbar">
+        <input id="${p}-search" type="search" placeholder="ابحث بالاسم أو رابط الصفحة…">
+        <select id="${p}-kind"><option value="all">كل الأنواع</option><option value="subject">مواد</option><option value="chapter">فصول</option><option value="lesson">دروس</option></select>
+        <select id="${p}-status"><option value="all">كل الحالات</option><option value="published">منشور</option><option value="soon">قريباً</option><option value="draft">مسودة</option></select>
+        <button class="btn secondary" id="${p}-reset" type="button">مسح الفلتر</button>
+      </div>
+      <div class="result-row"><span class="result-count" id="${p}-count">جارٍ التحميل…</span><span class="smallmuted">الترتيب: مادة، بعدها فصولها، بعدها دروس كل فصل.</span></div>
+      <div id="${p}-list" class="list"><div class="empty">جارٍ التحميل…</div></div>
+    </section>
+    <section class="card" id="${p}-form-card" style="margin-top:16px;display:none">
+      <div class="toolbar"><div><h2 style="margin:0" id="${p}-form-title">إضافة عنصر</h2><div class="smallmuted">اختار النوع الأول، وبعدها اختار العنصر الأب.</div></div></div>
+      <form id="${p}-form">
+        <div class="grid">
+          <div><label for="f-${p}-kind">النوع *</label>
+            <select id="f-${p}-kind" required><option value="subject">مادة</option><option value="chapter">فصل</option><option value="lesson">درس</option></select></div>
+          <div><label for="f-${p}-parent">تابع لـ</label><select id="f-${p}-parent"><option value="">بدون (مادة رئيسية)</option></select></div>
+          <div class="full"><label for="f-${p}-title">الاسم *</label><input id="f-${p}-title" required></div>
+          <div><label for="f-${p}-page_url">رابط صفحة الشرح</label><input id="f-${p}-page_url" type="text" placeholder="physics.html"></div>
+          <div><label for="f-${p}-summary_url">رابط صفحة المختصر</label><input id="f-${p}-summary_url" type="text" placeholder="lesson1-summary.html"></div>
+          <div><label for="f-${p}-track">المسار</label><select id="f-${p}-track"><option value="both">الكل</option><option value="sci">علمي</option><option value="lit">أدبي</option></select></div>
+          <div><label for="f-${p}-status">الحالة</label><select id="f-${p}-status"><option value="draft">مسودة</option><option value="published">منشور</option><option value="soon">قريباً</option></select></div>
+          <div><label for="f-${p}-sort_order">الترتيب</label><input id="f-${p}-sort_order" type="number" value="0"></div>
+          <div class="full"><label for="f-${p}-notes">ملاحظات</label><textarea id="f-${p}-notes" placeholder="ملاحظات داخلية مش بتظهر للزوار"></textarea></div>
+        </div>
+        <div class="actions"><button class="btn" type="submit" id="${p}-save">حفظ</button><button class="btn secondary" type="button" id="${p}-cancel">إلغاء</button></div>
+        <div id="${p}-form-msg"></div>
+      </form>
+    </section>`;
+
+  let rows = [];
+  let editing = null;
+  const F = ["kind", "parent_id", "title", "page_url", "summary_url", "track", "status", "sort_order", "notes"];
+
+  const byId = id => rows.find(r => String(r.id) === String(id));
+  const childrenOf = id => rows.filter(r => String(r.parent_id || "") === String(id || ""));
+  const countIn = (subjectId) => {
+    const chs = childrenOf(subjectId);
+    let lessons = 0;
+    chs.forEach(c => { lessons += childrenOf(c.id).length; });
+    return { chapters: chs.length, lessons };
+  };
+
+  function badge(status, map) {
+    const cls = status === "published" ? "badge visible" : (status === "soon" ? "pill" : "badge hidden-badge");
+    return `<span class="${cls}">${esc(map[status] || status || "—")}</span>`;
+  }
+  function rowHtml(item, depth) {
+    const kids = item.kind === "subject" ? countIn(item.id) : null;
+    const pad = depth === 0 ? "0" : (depth === 1 ? "22px" : "44px");
+    const icon = item.kind === "subject" ? "▤" : (item.kind === "chapter" ? "▸" : "·");
+    const addNext = item.kind === "subject" ? `<button class="btn small secondary" data-act="add-child" data-id="${item.id}" type="button">+ فصل</button>`
+      : (item.kind === "chapter" ? `<button class="btn small secondary" data-act="add-child" data-id="${item.id}" type="button">+ درس</button>` : "");
+    return `<div style="background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-inline-start:${pad}">
+      <div class="ad-head">
+        <span style="color:var(--gold)">${icon}</span>
+        <h3 style="margin:0;font-size:14.5px">${esc(item.title)}</h3>
+        ${badge(item.status, CSTATUS)}
+        ${item.kind === "subject" ? `<span class="pill">${esc(TRACKS[item.track] || "الكل")}</span>` : ""}
+        ${kids ? `<span class="pill">${num(kids.chapters)} فصل · ${num(kids.lessons)} درس</span>` : ""}
+        <span class="pill">${item.kind === "subject" ? "مادة" : item.kind === "chapter" ? "فصل" : "درس"}</span>
+      </div>
+      ${item.page_url || item.summary_url ? `<div class="smallmuted" style="margin-top:6px;direction:ltr;text-align:right">${esc(item.page_url || "")}${item.summary_url ? " · " + esc(item.summary_url) : ""}</div>` : ""}
+      <div class="ad-actions">
+        ${addNext}
+        <button class="btn small secondary" data-act="edit" data-id="${item.id}" type="button">تعديل</button>
+        <button class="btn small danger" data-act="del" data-id="${item.id}" type="button">حذف</button>
+      </div>
+    </div>`;
+  }
+
+  function render() {
+    const q = ($(`${p}-search`).value || "").trim().toLowerCase();
+    const kind = $(`${p}-kind`).value;
+    const status = $(`${p}-status`).value;
+    const match = item => {
+      if (kind !== "all" && item.kind !== kind) return false;
+      if (status !== "all" && item.status !== status) return false;
+      if (q) {
+        const hay = `${item.title || ""} ${item.page_url || ""} ${item.summary_url || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    };
+    const list = $(`${p}-list`);
+    const subjects = rows.filter(r => r.kind === "subject").sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+    const filtering = q || kind !== "all" || status !== "all";
+    let html = "";
+    if (filtering) {
+      const flat = rows.filter(match);
+      html = flat.length ? flat.map(r => rowHtml(r, r.kind === "subject" ? 0 : (r.kind === "chapter" ? 1 : 2))).join("")
+        : `<div class="empty">مفيش نتائج مطابقة للفلتر.</div>`;
+      $(`${p}-count`).textContent = `${num(flat.length)} من ${num(rows.length)}`;
+    } else if (!rows.length) {
+      html = `<div class="empty">مفيش محتوى مسجّل لسه. اضغط «+ إضافة» وابدأ بمادة.</div>`;
+      $(`${p}-count`).textContent = "مفيش بيانات";
+    } else {
+      subjects.forEach(s => {
+        html += rowHtml(s, 0);
+        const chs = childrenOf(s.id).sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+        chs.forEach(c => {
+          html += rowHtml(c, 1);
+          childrenOf(c.id).sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0)).forEach(l => { html += rowHtml(l, 2); });
+        });
+      });
+      const orphans = rows.filter(r => r.kind !== "subject" && !byId(r.parent_id));
+      orphans.forEach(o => { html += rowHtml(o, 1); });
+      $(`${p}-count`).textContent = `${num(rows.length)} عنصر`;
+    }
+    list.innerHTML = html;
+    const c = { subject: 0, chapter: 0, lesson: 0 };
+    rows.forEach(r => { if (c[r.kind] != null) c[r.kind]++; });
+    $(`${p}-cSubjects`).textContent = num(c.subject);
+    $(`${p}-cChapters`).textContent = num(c.chapter);
+    $(`${p}-cLessons`).textContent = num(c.lesson);
+  }
+
+  function fillParents(kind, selected) {
+    const sel = $(`f-${p}-parent`);
+    const opts = kind === "chapter" ? rows.filter(r => r.kind === "subject")
+      : (kind === "lesson" ? rows.filter(r => r.kind === "chapter") : []);
+    sel.innerHTML = `<option value="">${kind === "subject" ? "بدون (مادة رئيسية)" : (kind === "chapter" ? "اختار المادة" : "اختار الفصل")}</option>` +
+      opts.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0)).map(o =>
+        `<option value="${o.id}"${String(o.id) === String(selected || "") ? " selected" : ""}>${esc(o.title)}${o.kind === "chapter" ? " — " + esc((byId(o.parent_id) || {}).title || "") : ""}</option>`).join("");
+    sel.disabled = kind === "subject";
+  }
+
+  async function load() {
+    note(`${p}-msg`, "");
+    try {
+      const { data, error } = await sb.from("content_items").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: true });
+      if (error) throw error;
+      rows = data || [];
+      render();
+    } catch (e) {
+      $(`${p}-list`).innerHTML = `<div class="empty">مش قادر أقرا المحتوى.</div>`;
+      $(`${p}-count`).textContent = "خطأ";
+      note(`${p}-msg`, describe(e), "error");
+    }
+  }
+
+  function openForm(item, presetKind, presetParent) {
+    editing = item || null;
+    const kind = item ? item.kind : (presetKind || "subject");
+    $(`${p}-form-title`).textContent = item ? "تعديل عنصر" : "إضافة عنصر";
+    $(`f-${p}-kind`).value = kind;
+    fillParents(kind, item ? item.parent_id : presetParent);
+    $(`f-${p}-title`).value = item ? item.title || "" : "";
+    $(`f-${p}-page_url`).value = item ? item.page_url || "" : "";
+    $(`f-${p}-summary_url`).value = item ? item.summary_url || "" : "";
+    $(`f-${p}-track`).value = (item && item.track) || "both";
+    $(`f-${p}-status`).value = (item && item.status) || "draft";
+    $(`f-${p}-sort_order`).value = item ? (item.sort_order || 0) : 0;
+    $(`f-${p}-notes`).value = item ? item.notes || "" : "";
+    $(`${p}-form-card`).style.display = "";
+    $(`${p}-form-card`).scrollIntoView({ behavior: "smooth", block: "center" });
+    note(`${p}-form-msg`, "");
+  }
+  function closeForm() { $(`${p}-form-card`).style.display = "none"; editing = null; note(`${p}-form-msg`, ""); }
+
+  $(`f-${p}-kind`).addEventListener("change", () => fillParents($(`f-${p}-kind`).value, ""));
+  $(`${p}-add`).addEventListener("click", () => openForm(null));
+  $(`${p}-cancel`).addEventListener("click", closeForm);
+  $(`${p}-refresh`).addEventListener("click", load);
+  [`${p}-search`, `${p}-kind`, `${p}-status`].forEach(id => $(id).addEventListener("input", render));
+  [`${p}-kind`, `${p}-status`].forEach(id => $(id).addEventListener("change", render));
+  $(`${p}-reset`).addEventListener("click", () => {
+    $(`${p}-search`).value = ""; $(`${p}-kind`).value = "all"; $(`${p}-status`).value = "all"; render();
+  });
+  $(`${p}-list`).addEventListener("click", async ev => {
+    const btn = ev.target.closest("button[data-act]");
+    if (!btn) return;
+    const item = byId(btn.dataset.id);
+    if (!item) return;
+    const act = btn.dataset.act;
+    if (act === "edit") return openForm(item);
+    if (act === "add-child") return openForm(null, item.kind === "subject" ? "chapter" : "lesson", item.id);
+    if (act === "del") {
+      const kids = item.kind === "subject" ? countIn(item.id) : { chapters: 0, lessons: childrenOf(item.id).length };
+      const warn = (kids.chapters || kids.lessons) ? `\nهيتحذف معاه ${kids.chapters} فصل و${kids.lessons} درس.` : "";
+      if (!confirm(`متأكد إنك عايز تحذف «${item.title}»؟${warn}`)) return;
+      btn.disabled = true;
+      try {
+        const { error } = await sb.from("content_items").delete().eq("id", item.id);
+        if (error) throw error;
+        toast("اتحذف");
+        logAction("حذف عنصر محتوى", item.title, { id: item.id, kind: item.kind });
+        await load();
+      } catch (e) { btn.disabled = false; note(`${p}-msg`, describe(e), "error"); }
+    }
+  });
+  $(`${p}-form`).addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const btn = $(`${p}-save`);
+    btn.disabled = true;
+    const kind = $(`f-${p}-kind`).value;
+    const payload = {
+      kind,
+      parent_id: kind === "subject" ? null : ($(`f-${p}-parent`).value || null),
+      title: $(`f-${p}-title`).value.trim(),
+      page_url: $(`f-${p}-page_url`).value.trim() || null,
+      summary_url: $(`f-${p}-summary_url`).value.trim() || null,
+      track: $(`f-${p}-track`).value,
+      status: $(`f-${p}-status`).value,
+      sort_order: Number($(`f-${p}-sort_order`).value || 0),
+      notes: $(`f-${p}-notes`).value.trim() || null,
+      updated_at: new Date().toISOString()
+    };
+    if (kind !== "subject" && !payload.parent_id) {
+      note(`${p}-form-msg`, kind === "chapter" ? "اختار المادة اللي الفصل تابع لها." : "اختار الفصل اللي الدرس تابع له.", "error");
+      btn.disabled = false; return;
+    }
+    try {
+      if (editing) {
+        const { error } = await sb.from("content_items").update(payload).eq("id", editing.id);
+        if (error) throw error;
+      } else {
+        const { error } = await sb.from("content_items").insert(payload);
+        if (error) throw error;
+      }
+      toast(editing ? "اتحفظ التعديل" : "اتضاف");
+      logAction(editing ? "تعديل عنصر محتوى" : "إضافة عنصر محتوى", payload.title, payload);
+      closeForm();
+      await load();
+    } catch (e) { note(`${p}-form-msg`, describe(e), "error"); }
+    finally { btn.disabled = false; }
+  });
+
+  load();
+  return { load };
+}
+
+/* =================  المدرسون والسناتر  ================= */
+function mountTeachers(container) {
+  container.innerHTML = `
+    <section class="card">
+      <div class="toolbar"><div><h2 style="margin:0">المدرسون والسناتر</h2><div class="smallmuted">بيانات المدرسين والسناتر هنا هي اللي هتظهر في دليل الموقع لما نوصّله.</div></div></div>
+      <div class="tabs"><button class="tab active" data-ttab="teachers" type="button">المدرسون</button><button class="tab" data-ttab="centers" type="button">السناتر</button></div>
+      <div class="notice">«ظاهر» معناها إن المدرس أو السنتر متاح للنشر، و«مخفي» إنه مسودة عندك.</div>
+    </section>
+    <div id="tt-teachers-host"></div>
+    <div id="tt-centers-host" style="display:none"></div>`;
+
+  const rowBadge = status => `<span class="${status === "published" ? "badge visible" : "badge hidden-badge"}">${esc(VSTATUS[status] || "مخفي")}</span>`;
+
+  mountCrud({
+    container: $("tt-teachers-host"), prefix: "tch", table: "teachers", title: "المدرسون", logName: "مدرس",
+    subtitle: "الاسم، المادة، التليفون، المنطقة، السنتر، وحالة الظهور.",
+    orderBy: [["sort_order", true], ["created_at", true]],
+    filters: [
+      { type: "search", ph: "ابحث بالاسم أو المادة أو التليفون…" },
+      { key: "status", label: "كل الحالات", opts: [{ v: "published", t: "ظاهر" }, { v: "hidden", t: "مخفي" }] }
+    ],
+    searchText: it => `${it.name || ""} ${it.subject || ""} ${it.phone || ""} ${it.area || ""}`,
+    emptyText: "مفيش مدرسين مسجّلين لسه.",
+    fields: [
+      { key: "name", label: "اسم المدرس", req: true },
+      { key: "subject", label: "المادة" },
+      { key: "phone", label: "التليفون", ph: "01xxxxxxxxx" },
+      { key: "whatsapp", label: "واتساب", ph: "01xxxxxxxxx" },
+      { key: "area", label: "المنطقة" },
+      { key: "center_name", label: "السنتر" },
+      { key: "image_url", label: "رابط الصورة", ph: "https://…" },
+      { key: "status", label: "الحالة", type: "select", opts: [{ v: "hidden", t: "مخفي" }, { v: "published", t: "ظاهر" }], def: "hidden" },
+      { key: "sort_order", label: "الترتيب", type: "number", def: 0 },
+      { key: "bio", label: "نبذة", type: "textarea", full: true }
+    ],
+    rowHtml: it => `<div style="background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px">
+      <div class="ad-head"><h3 style="margin:0;font-size:15px">${esc(it.name)}</h3>${rowBadge(it.status)}
+        ${it.subject ? `<span class="pill">${esc(it.subject)}</span>` : ""}${it.area ? `<span class="pill">${esc(it.area)}</span>` : ""}</div>
+      <div class="smallmuted" style="margin-top:6px">${it.phone ? "ت: " + esc(it.phone) : ""}${it.center_name ? " · " + esc(it.center_name) : ""}</div>
+      <div class="ad-actions"><button class="btn small secondary" data-act="edit" data-id="${it.id}" type="button">تعديل</button>
+        <button class="btn small danger" data-act="del" data-id="${it.id}" type="button">حذف</button></div>
+    </div>`
+  });
+
+  mountCrud({
+    container: $("tt-centers-host"), prefix: "ctr", table: "centers", title: "السناتر", logName: "سنتر",
+    subtitle: "اسم السنتر، المنطقة، العنوان، التليفون، واللوكيشن.",
+    orderBy: [["sort_order", true], ["created_at", true]],
+    filters: [
+      { type: "search", ph: "ابحث بالاسم أو المنطقة…" },
+      { key: "status", label: "كل الحالات", opts: [{ v: "published", t: "ظاهر" }, { v: "hidden", t: "مخفي" }] }
+    ],
+    searchText: it => `${it.name || ""} ${it.area || ""} ${it.address || ""}`,
+    emptyText: "مفيش سناتر مسجّلة لسه.",
+    fields: [
+      { key: "name", label: "اسم السنتر", req: true },
+      { key: "area", label: "المنطقة" },
+      { key: "phone", label: "التليفون", ph: "01xxxxxxxxx" },
+      { key: "map_url", label: "رابط اللوكيشن", ph: "https://maps…" },
+      { key: "address", label: "العنوان", full: true },
+      { key: "status", label: "الحالة", type: "select", opts: [{ v: "hidden", t: "مخفي" }, { v: "published", t: "ظاهر" }], def: "hidden" },
+      { key: "sort_order", label: "الترتيب", type: "number", def: 0 },
+      { key: "notes", label: "ملاحظات", type: "textarea", full: true }
+    ],
+    rowHtml: it => `<div style="background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px">
+      <div class="ad-head"><h3 style="margin:0;font-size:15px">${esc(it.name)}</h3>${rowBadge(it.status)}
+        ${it.area ? `<span class="pill">${esc(it.area)}</span>` : ""}</div>
+      <div class="smallmuted" style="margin-top:6px">${it.address ? esc(it.address) : ""}${it.phone ? " · ت: " + esc(it.phone) : ""}</div>
+      <div class="ad-actions"><button class="btn small secondary" data-act="edit" data-id="${it.id}" type="button">تعديل</button>
+        <button class="btn small danger" data-act="del" data-id="${it.id}" type="button">حذف</button></div>
+    </div>`
+  });
+
+  container.querySelectorAll("[data-ttab]").forEach(btn => btn.addEventListener("click", () => {
+    container.querySelectorAll("[data-ttab]").forEach(b => b.classList.toggle("active", b === btn));
+    $("tt-teachers-host").style.display = btn.dataset.ttab === "teachers" ? "" : "none";
+    $("tt-centers-host").style.display = btn.dataset.ttab === "centers" ? "" : "none";
+  }));
+}
+
+/* =================  الاختبارات والأسئلة  ================= */
+function mountQuizzes(container) {
+  const p = "qz";
+  container.innerHTML = `
+    <div class="stats-grid">
+      <article class="stat-card"><span>الاختبارات</span><strong id="${p}-cSets">—</strong><small>كل بنوك الأسئلة</small></article>
+      <article class="stat-card"><span>الأسئلة</span><strong id="${p}-cQuestions">—</strong><small>كل الأسئلة المسجلة</small></article>
+      <article class="stat-card"><span>الاختبار المفتوح</span><strong id="${p}-cCurrent" style="font-size:16px">—</strong><small>اللي بتضيف عليه أسئلة دلوقتي</small></article>
+    </div>
+    <section class="card">
+      <div class="toolbar"><div><h2 style="margin:0">بنوك الأسئلة والاختبارات</h2><div class="smallmuted">اعمل اختبار، وبعدها اختاره تحت عشان تضيف له أسئلته.</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="${p}-addSet" type="button">+ اختبار جديد</button><button class="btn secondary" id="${p}-refresh" type="button">تحديث</button></div></div>
+      <div id="${p}-msg"></div>
+      <div id="${p}-sets" class="list"><div class="empty">جارٍ التحميل…</div></div>
+    </section>
+    <section class="card" id="${p}-setFormCard" style="margin-top:16px;display:none">
+      <div class="toolbar"><h2 style="margin:0" id="${p}-setFormTitle">اختبار جديد</h2></div>
+      <form id="${p}-setForm"><div class="grid">
+        <div class="full"><label for="f-${p}-title">اسم الاختبار *</label><input id="f-${p}-title" required></div>
+        <div><label for="f-${p}-subject">المادة</label><input id="f-${p}-subject"></div>
+        <div><label for="f-${p}-chapter">الفصل</label><input id="f-${p}-chapter"></div>
+        <div><label for="f-${p}-status">الحالة</label><select id="f-${p}-status"><option value="draft">مسودة</option><option value="published">منشور</option></select></div>
+        <div><label for="f-${p}-sort_order">الترتيب</label><input id="f-${p}-sort_order" type="number" value="0"></div>
+        <div class="full"><label for="f-${p}-description">وصف</label><textarea id="f-${p}-description"></textarea></div>
+      </div>
+      <div class="actions"><button class="btn" type="submit">حفظ الاختبار</button><button class="btn secondary" type="button" id="${p}-setCancel">إلغاء</button></div>
+      <div id="${p}-setMsg"></div></form>
+    </section>
+    <section class="card" id="${p}-qCard" style="margin-top:16px;display:none">
+      <div class="toolbar"><div><h2 style="margin:0" id="${p}-qTitle">أسئلة الاختبار</h2><div class="smallmuted">اختيار من متعدد أو سؤال مقالي، مع الإجابة الصحيحة والدرجة.</div></div>
+        <button class="btn" id="${p}-addQ" type="button">+ سؤال</button></div>
+      <div id="${p}-qMsg"></div>
+      <div id="${p}-qList" class="list"></div>
+      <form id="${p}-qForm" style="display:none;margin-top:16px">
+        <div class="grid">
+          <div><label for="f-${p}-qtype">نوع السؤال</label><select id="f-${p}-qtype"><option value="mcq">اختيار من متعدد</option><option value="essay">مقالي</option></select></div>
+          <div><label for="f-${p}-qpoints">الدرجة</label><input id="f-${p}-qpoints" type="number" step="0.25" value="1"></div>
+          <div class="full"><label for="f-${p}-qprompt">نص السؤال *</label><textarea id="f-${p}-qprompt" required></textarea></div>
+          <div class="full" id="${p}-optsWrap"><label>الاختيارات (علّم الصح على الإجابة الصحيحة)</label>
+            <div class="grid">${[0, 1, 2, 3].map(i => `<div><div style="display:flex;gap:8px;align-items:center"><input type="radio" name="${p}-correct" value="${i}" style="width:18px;flex:0 0 auto" id="f-${p}-correct${i}"><input id="f-${p}-opt${i}" placeholder="اختيار ${i + 1}"></div></div>`).join("")}</div>
+          </div>
+          <div class="full" id="${p}-answerWrap" style="display:none"><label for="f-${p}-qanswer">الإجابة النموذجية</label><textarea id="f-${p}-qanswer"></textarea></div>
+          <div class="full"><label for="f-${p}-qexp">التفسير (يظهر للطالب بعد الحل)</label><textarea id="f-${p}-qexp"></textarea></div>
+        </div>
+        <div class="actions"><button class="btn" type="submit">حفظ السؤال</button><button class="btn secondary" type="button" id="${p}-qCancel">إلغاء</button></div>
+        <div id="${p}-qFormMsg"></div>
+      </form>
+    </section>`;
+
+  let sets = [], questions = [], currentSet = null, editingQ = null;
+  const activeSet = () => sets.find(s => String(s.id) === String(currentSet));
+
+  function renderSets() {
+    const host = $(`${p}-sets`);
+    $(`${p}-cSets`).textContent = num(sets.length);
+    const cur = activeSet();
+    $(`${p}-cCurrent`).textContent = cur ? cur.title : "—";
+    if (!sets.length) { host.innerHTML = `<div class="empty">مفيش اختبارات لسه. اضغط «+ اختبار جديد».</div>`; return; }
+    host.innerHTML = sets.map(s => {
+      const count = questions.filter(q => String(q.set_id) === String(s.id)).length;
+      const active = String(s.id) === String(currentSet);
+      return `<div style="background:var(--card2);border:1px solid ${active ? "var(--gold)" : "var(--line)"};border-radius:14px;padding:13px">
+        <div class="ad-head"><h3 style="margin:0;font-size:15px">${esc(s.title)}</h3>
+          <span class="${s.status === "published" ? "badge visible" : "badge hidden-badge"}">${s.status === "published" ? "منشور" : "مسودة"}</span>
+          ${s.subject ? `<span class="pill">${esc(s.subject)}</span>` : ""}${s.chapter ? `<span class="pill">${esc(s.chapter)}</span>` : ""}
+          <span class="pill">${num(count)} سؤال</span>${active ? `<span class="pill on">مفتوح</span>` : ""}</div>
+        <div class="ad-actions">
+          <button class="btn small" data-act="open" data-id="${s.id}" type="button">إدارة الأسئلة</button>
+          <button class="btn small secondary" data-act="edit" data-id="${s.id}" type="button">تعديل</button>
+          <button class="btn small danger" data-act="del" data-id="${s.id}" type="button">حذف</button>
+        </div></div>`;
+    }).join("");
+  }
+
+  function renderQuestions() {
+    const host = $(`${p}-qList`);
+    $(`${p}-cQuestions`).textContent = num(questions.length);
+    const list = questions.filter(q => String(q.set_id) === String(currentSet));
+    if (!list.length) { host.innerHTML = `<div class="empty">الاختبار ده لسه مفيش فيه أسئلة.</div>`; return; }
+    host.innerHTML = list.map((q, i) => {
+      const opts = Array.isArray(q.options) ? q.options : [];
+      return `<div style="background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px">
+        <div class="ad-head"><span class="pill">${num(i + 1)}</span>
+          <span class="pill">${q.type === "essay" ? "مقالي" : "اختيار من متعدد"}</span>
+          <span class="pill">${num(q.points)} درجة</span></div>
+        <p style="margin:8px 0 0;font-size:13.5px;white-space:pre-wrap">${esc(q.prompt)}</p>
+        ${opts.length ? `<div class="smallmuted" style="margin-top:6px">${opts.map((o, oi) => `${oi === q.correct_index ? "✔ " : "• "}${esc(o)}`).join("<br>")}</div>` : ""}
+        <div class="ad-actions"><button class="btn small secondary" data-act="qedit" data-id="${q.id}" type="button">تعديل</button>
+          <button class="btn small danger" data-act="qdel" data-id="${q.id}" type="button">حذف</button></div>
+      </div>`;
+    }).join("");
+  }
+
+  async function load() {
+    try {
+      const [s1, s2] = await Promise.all([
+        sb.from("quiz_sets").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: true }),
+        sb.from("questions").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: true })
+      ]);
+      if (s1.error) throw s1.error;
+      if (s2.error) throw s2.error;
+      sets = s1.data || [];
+      questions = s2.data || [];
+      if (currentSet && !activeSet()) currentSet = null;
+      renderSets();
+      if (currentSet) { $(`${p}-qCard`).style.display = ""; $(`${p}-qTitle`).textContent = "أسئلة: " + (activeSet() || {}).title; renderQuestions(); }
+      else { $(`${p}-qCard`).style.display = "none"; $(`${p}-cQuestions`).textContent = num(questions.length); }
+    } catch (e) {
+      $(`${p}-sets`).innerHTML = `<div class="empty">مش قادر أقرا الاختبارات.</div>`;
+      note(`${p}-msg`, describe(e), "error");
+    }
+  }
+
+  $(`${p}-addSet`).addEventListener("click", () => {
+    $(`${p}-setFormTitle`).textContent = "اختبار جديد";
+    $(`${p}-setForm`).dataset.id = "";
+    [`title`, `subject`, `chapter`, `description`].forEach(k => { $(`f-${p}-${k}`).value = ""; });
+    $(`f-${p}-status`).value = "draft"; $(`f-${p}-sort_order`).value = 0;
+    $(`${p}-setFormCard`).style.display = "";
+    $(`${p}-setFormCard`).scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  $(`${p}-setCancel`).addEventListener("click", () => { $(`${p}-setFormCard`).style.display = "none"; });
+  $(`${p}-refresh`).addEventListener("click", load);
+  $(`${p}-setForm`).addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const id = $(`${p}-setForm`).dataset.id;
+    const payload = {
+      title: $(`f-${p}-title`).value.trim(), subject: $(`f-${p}-subject`).value.trim() || null,
+      chapter: $(`f-${p}-chapter`).value.trim() || null, description: $(`f-${p}-description`).value.trim() || null,
+      status: $(`f-${p}-status`).value, sort_order: Number($(`f-${p}-sort_order`).value || 0),
+      updated_at: new Date().toISOString()
+    };
+    try {
+      const res = id ? await sb.from("quiz_sets").update(payload).eq("id", id) : await sb.from("quiz_sets").insert(payload);
+      if (res.error) throw res.error;
+      toast(id ? "اتحفظ التعديل" : "اتضاف الاختبار");
+      logAction(id ? "تعديل اختبار" : "إضافة اختبار", payload.title, payload);
+      $(`${p}-setFormCard`).style.display = "none";
+      await load();
+    } catch (e) { note(`${p}-setMsg`, describe(e), "error"); }
+  });
+  $(`${p}-sets`).addEventListener("click", async ev => {
+    const btn = ev.target.closest("button[data-act]");
+    if (!btn) return;
+    const s = sets.find(x => String(x.id) === btn.dataset.id);
+    if (!s) return;
+    if (btn.dataset.act === "open") {
+      currentSet = s.id;
+      renderSets();
+      $(`${p}-qCard`).style.display = "";
+      $(`${p}-qTitle`).textContent = "أسئلة: " + s.title;
+      renderQuestions();
+      $(`${p}-qCard`).scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (btn.dataset.act === "edit") {
+      $(`${p}-setFormTitle`).textContent = "تعديل اختبار";
+      $(`${p}-setForm`).dataset.id = s.id;
+      $(`f-${p}-title`).value = s.title || ""; $(`f-${p}-subject`).value = s.subject || "";
+      $(`f-${p}-chapter`).value = s.chapter || ""; $(`f-${p}-description`).value = s.description || "";
+      $(`f-${p}-status`).value = s.status || "draft"; $(`f-${p}-sort_order`).value = s.sort_order || 0;
+      $(`${p}-setFormCard`).style.display = "";
+      $(`${p}-setFormCard`).scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (btn.dataset.act === "del") {
+      if (!confirm(`هتحذف اختبار «${s.title}» وكل أسئلته. متأكد؟`)) return;
+      btn.disabled = true;
+      try {
+        const { error } = await sb.from("quiz_sets").delete().eq("id", s.id);
+        if (error) throw error;
+        toast("اتحذف"); logAction("حذف اختبار", s.title, { id: s.id });
+        if (String(currentSet) === String(s.id)) currentSet = null;
+        await load();
+      } catch (e) { btn.disabled = false; note(`${p}-msg`, describe(e), "error"); }
+    }
+  });
+
+  function syncQType() {
+    const essay = $(`f-${p}-qtype`).value === "essay";
+    $(`${p}-optsWrap`).style.display = essay ? "none" : "";
+    $(`${p}-answerWrap`).style.display = essay ? "" : "none";
+  }
+  $(`f-${p}-qtype`).addEventListener("change", syncQType);
+  $(`${p}-addQ`).addEventListener("click", () => {
+    editingQ = null;
+    $(`f-${p}-qtype`).value = "mcq"; syncQType();
+    $(`f-${p}-qprompt`).value = ""; $(`f-${p}-qanswer`).value = ""; $(`f-${p}-qexp`).value = "";
+    $(`f-${p}-qpoints`).value = 1;
+    [0, 1, 2, 3].forEach(i => { $(`f-${p}-opt${i}`).value = ""; $(`f-${p}-correct${i}`).checked = i === 0; });
+    $(`${p}-qForm`).style.display = "";
+    $(`${p}-qForm`).scrollIntoView({ behavior: "smooth", block: "center" });
+    note(`${p}-qFormMsg`, "");
+  });
+  $(`${p}-qCancel`).addEventListener("click", () => { $(`${p}-qForm`).style.display = "none"; editingQ = null; });
+  $(`${p}-qList`).addEventListener("click", async ev => {
+    const btn = ev.target.closest("button[data-act]");
+    if (!btn) return;
+    const q = questions.find(x => String(x.id) === btn.dataset.id);
+    if (!q) return;
+    if (btn.dataset.act === "qedit") {
+      editingQ = q;
+      $(`f-${p}-qtype`).value = q.type || "mcq"; syncQType();
+      $(`f-${p}-qprompt`).value = q.prompt || "";
+      const opts = Array.isArray(q.options) ? q.options : [];
+      [0, 1, 2, 3].forEach(i => { $(`f-${p}-opt${i}`).value = opts[i] || ""; $(`f-${p}-correct${i}`).checked = Number(q.correct_index) === i; });
+      $(`f-${p}-qanswer`).value = q.answer_text || ""; $(`f-${p}-qexp`).value = q.explanation || "";
+      $(`f-${p}-qpoints`).value = q.points == null ? 1 : q.points;
+      $(`${p}-qForm`).style.display = "";
+      $(`${p}-qForm`).scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (btn.dataset.act === "qdel") {
+      if (!confirm("هتحذف السؤال ده؟")) return;
+      btn.disabled = true;
+      try {
+        const { error } = await sb.from("questions").delete().eq("id", q.id);
+        if (error) throw error;
+        toast("اتحذف"); logAction("حذف سؤال", (q.prompt || "").slice(0, 60), { id: q.id });
+        await load();
+      } catch (e) { btn.disabled = false; note(`${p}-qMsg`, describe(e), "error"); }
+    }
+  });
+  $(`${p}-qForm`).addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const type = $(`f-${p}-qtype`).value;
+    const opts = [0, 1, 2, 3].map(i => $(`f-${p}-opt${i}`).value.trim()).filter(Boolean);
+    const correct = Number((document.querySelector(`input[name="${p}-correct"]:checked`) || {}).value || 0);
+    if (type === "mcq" && opts.length < 2) { note(`${p}-qFormMsg`, "اكتب اختيارين على الأقل.", "error"); return; }
+    const payload = {
+      set_id: currentSet, type,
+      prompt: $(`f-${p}-qprompt`).value.trim(),
+      options: type === "mcq" ? opts : null,
+      correct_index: type === "mcq" ? correct : null,
+      answer_text: type === "essay" ? ($(`f-${p}-qanswer`).value.trim() || null) : null,
+      explanation: $(`f-${p}-qexp`).value.trim() || null,
+      points: Number($(`f-${p}-qpoints`).value || 1),
+      sort_order: editingQ ? (editingQ.sort_order || 0) : questions.filter(q => String(q.set_id) === String(currentSet)).length,
+      updated_at: new Date().toISOString()
+    };
+    try {
+      const res = editingQ ? await sb.from("questions").update(payload).eq("id", editingQ.id) : await sb.from("questions").insert(payload);
+      if (res.error) throw res.error;
+      toast(editingQ ? "اتحفظ السؤال" : "اتضاف السؤال");
+      logAction(editingQ ? "تعديل سؤال" : "إضافة سؤال", payload.prompt.slice(0, 60), { set: currentSet });
+      $(`${p}-qForm`).style.display = "none"; editingQ = null;
+      await load();
+    } catch (e) { note(`${p}-qFormMsg`, describe(e), "error"); }
+  });
+
+  syncQType();
+  load();
+}
+
+/* =================  إعدادات الموقع  ================= */
+function mountSettings(container) {
+  const p = "st";
+  const existing = Array.from(container.children);
+  container.innerHTML = "";
+  const formCard = document.createElement("section");
+  formCard.className = "card";
+  formCard.innerHTML = `
+    <div class="toolbar"><div><h2 style="margin:0">إعدادات عامة</h2><div class="smallmuted">بتتحفظ في جدول site_settings في Supabase.</div></div>
+      <button class="btn secondary" id="${p}-reload" type="button">إعادة التحميل</button></div>
+    <div id="${p}-msg"></div>
+    <form id="${p}-form"><div class="grid">
+      <div><label for="f-${p}-site_name">اسم المنصة</label><input id="f-${p}-site_name" placeholder="مذكرة"></div>
+      <div><label for="f-${p}-tagline">الوصف المختصر</label><input id="f-${p}-tagline" placeholder="منصة المذاكرة للمرحلة الثانوية"></div>
+      <div><label for="f-${p}-default_theme">الوضع الافتراضي</label><select id="f-${p}-default_theme"><option value="light">فاتح</option><option value="dark">غامق</option></select></div>
+      <div><label for="f-${p}-default_lang">اللغة الافتراضية</label><select id="f-${p}-default_lang"><option value="ar">عربي</option><option value="en">English</option></select></div>
+      <div><label for="f-${p}-ads_enabled">الإعلانات</label><select id="f-${p}-ads_enabled"><option value="true">شغالة</option><option value="false">متوقفة</option></select></div>
+      <div><label for="f-${p}-maintenance_mode">وضع الصيانة</label><select id="f-${p}-maintenance_mode"><option value="false">الموقع شغال</option><option value="true">الموقع تحت الصيانة</option></select></div>
+      <div class="full"><label for="f-${p}-contact_whatsapp">رقم التواصل (واتساب)</label><input id="f-${p}-contact_whatsapp" placeholder="2010xxxxxxxx"></div>
+      <div class="full"><label for="f-${p}-welcome_message">رسالة الترحيب للزائر الجديد</label><textarea id="f-${p}-welcome_message" placeholder="الرسالة اللي بتظهر أول مرة الزائر يفتح الموقع"></textarea></div>
+    </div>
+    <div class="actions"><button class="btn" type="submit" id="${p}-save">حفظ الإعدادات</button></div>
+    <div id="${p}-formMsg"></div></form>
+    <p class="smallmuted" style="margin-top:12px">الاسم والرسالة واللغة والوضع والإعلانات بتتحفظ هنا، وتطبيقها على صفحات الموقع بيتم في خطوة الربط الجاية (الصفحات الحالية لسه ثابتة).</p>`;
+  container.appendChild(formCard);
+  existing.filter(n => !n.querySelector(".future-tag") && !n.classList.contains("future-card")).forEach(n => container.appendChild(n));
+
+  const F = ["site_name", "tagline", "welcome_message", "default_theme", "default_lang", "ads_enabled", "contact_whatsapp", "maintenance_mode"];
+  async function load() {
+    note(`${p}-msg`, "");
+    try {
+      const { data, error } = await sb.from("site_settings").select("*").eq("id", 1).maybeSingle();
+      if (error) throw error;
+      const d = data || {};
+      F.forEach(k => { const el = $(`f-${p}-${k}`); if (el) el.value = d[k] == null ? "" : (typeof d[k] === "boolean" ? String(d[k]) : d[k]); });
+      if (!data) note(`${p}-msg`, "مفيش صف إعدادات في القاعدة. شغّل ملف admin-panel.sql عشان يتعمل الصف الافتراضي.", "error");
+    } catch (e) { note(`${p}-msg`, describe(e), "error"); }
+  }
+  $(`${p}-reload`).addEventListener("click", load);
+  $(`${p}-form`).addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const btn = $(`${p}-save`); btn.disabled = true;
+    const payload = {
+      id: 1,
+      site_name: $(`f-${p}-site_name`).value.trim() || null,
+      tagline: $(`f-${p}-tagline`).value.trim() || null,
+      welcome_message: $(`f-${p}-welcome_message`).value.trim() || null,
+      default_theme: $(`f-${p}-default_theme`).value,
+      default_lang: $(`f-${p}-default_lang`).value,
+      ads_enabled: $(`f-${p}-ads_enabled`).value === "true",
+      contact_whatsapp: $(`f-${p}-contact_whatsapp`).value.trim() || null,
+      maintenance_mode: $(`f-${p}-maintenance_mode`).value === "true",
+      updated_at: new Date().toISOString()
+    };
+    try {
+      const { error } = await sb.from("site_settings").upsert(payload, { onConflict: "id" });
+      if (error) throw error;
+      toast("اتحفظت الإعدادات");
+      logAction("تعديل إعدادات الموقع", payload.site_name, { ads: payload.ads_enabled, maintenance: payload.maintenance_mode });
+      note(`${p}-msg`, "تم الحفظ.", "success");
+    } catch (e) { note(`${p}-formMsg`, describe(e), "error"); }
+    finally { btn.disabled = false; }
+  });
+  load();
+}
+
+/* =================  الصلاحيات والأمان  ================= */
+function mountSecurity(container) {
+  const p = "sc";
+  container.innerHTML = `
+    <div class="stats-grid">
+      <article class="stat-card"><span>حسابات الأدمن</span><strong id="${p}-cAdmins">—</strong><small>اللي يقدروا يدخلوا اللوحة</small></article>
+      <article class="stat-card"><span>حسابك</span><strong id="${p}-cMe" style="font-size:15px">—</strong><small>الإيميل المسجّل بيه دلوقتي</small></article>
+      <article class="stat-card"><span>آخر عملية مسجّلة</span><strong id="${p}-cLast" style="font-size:14px">—</strong><small>من سجل العمليات</small></article>
+    </div>
+    <section class="card">
+      <div class="toolbar"><div><h2 style="margin:0">حسابات الإدارة</h2><div class="smallmuted">أي حساب هنا يقدروا يفتحوا اللوحة. الحساب نفسه بيتعمل من Authentication في Supabase.</div></div>
+        <button class="btn secondary" id="${p}-reload" type="button">تحديث</button></div>
+      <div id="${p}-msg"></div>
+      <div class="vtable-box" style="max-height:none"><table class="vtable"><thead><tr><th>الإيميل</th><th>اتضاف</th><th>إجراء</th></tr></thead><tbody id="${p}-rows"></tbody></table></div>
+      <form id="${p}-addForm" style="margin-top:16px"><div class="grid">
+        <div class="full"><label for="f-${p}-email">إضافة أدمن بإيميله</label><input id="f-${p}-email" type="email" placeholder="name@example.com" required>
+          <div class="smallmuted">لازم يكون له حساب مسجّل في Authentication الأول.</div></div>
+      </div><div class="actions"><button class="btn" type="submit">إضافة</button></div>
+      <div id="${p}-addMsg"></div></form>
+    </section>
+    <section class="card" style="margin-top:16px">
+      <h2>تغيير كلمة المرور</h2>
+      <p class="smallmuted">بتتغير لحسابك انت اللي مسجّل بيه دلوقتي.</p>
+      <form id="${p}-passForm"><div class="grid">
+        <div><label for="f-${p}-pass1">كلمة المرور الجديدة</label><input id="f-${p}-pass1" type="password" minlength="8" required autocomplete="new-password"></div>
+        <div><label for="f-${p}-pass2">تأكيد كلمة المرور</label><input id="f-${p}-pass2" type="password" minlength="8" required autocomplete="new-password"></div>
+      </div><div class="actions"><button class="btn" type="submit">تغيير كلمة المرور</button></div>
+      <div id="${p}-passMsg"></div></form>
+    </section>
+    <section class="card" style="margin-top:16px">
+      <div class="toolbar"><div><h2 style="margin:0">سجل العمليات</h2><div class="smallmuted">آخر ٣٠ عملية من اللوحة.</div></div></div>
+      <div id="${p}-logMsg"></div>
+      <div class="vtable-box"><table class="vtable"><thead><tr><th>الوقت</th><th>الإيميل</th><th>العملية</th><th>التفاصيل</th></tr></thead><tbody id="${p}-logRows"></tbody></table></div>
+    </section>`;
+
+  let admins = [];
+  const me = () => (state.user && state.user.email) || "—";
+
+  async function load() {
+    note(`${p}-msg`, "");
+    $(`${p}-cMe`).textContent = me();
+    try {
+      const { data, error } = await sb.rpc("admin_list_admins");
+      if (error) throw error;
+      admins = data || [];
+      $(`${p}-cAdmins`).textContent = num(admins.length);
+      $(`${p}-rows`).innerHTML = admins.map(a => `<tr>
+        <td>${esc(a.email || "—")}</td>
+        <td>${a.created_at ? new Date(a.created_at).toLocaleDateString("ar-EG") : "—"}</td>
+        <td>${String(a.user_id) === String(state.user && state.user.id)
+          ? `<span class="pill on">انت</span>`
+          : `<button class="btn small danger" data-del="${a.user_id}" data-email="${esc(a.email || "")}" type="button">إزالة</button>`}</td>
+      </tr>`).join("") || `<tr><td colspan="3">مفيش حسابات.</td></tr>`;
+    } catch (e) {
+      $(`${p}-rows`).innerHTML = `<tr><td colspan="3">مش قادر أقرا حسابات الأدمن.</td></tr>`;
+      note(`${p}-msg`, describe(e), "error");
+    }
+    try {
+      const { data, error } = await sb.from("admin_log").select("*").order("created_at", { ascending: false }).limit(30);
+      if (error) throw error;
+      const rows = data || [];
+      $(`${p}-cLast`).textContent = rows[0] ? rows[0].action : "—";
+      $(`${p}-logRows`).innerHTML = rows.map(r => `<tr>
+        <td>${new Date(r.created_at).toLocaleString("ar-EG")}</td>
+        <td>${esc(r.admin_email || "—")}</td>
+        <td>${esc(r.action)}</td>
+        <td>${esc(r.target || "")}</td>
+      </tr>`).join("") || `<tr><td colspan="4">السجل فاضي.</td></tr>`;
+    } catch (e) { note(`${p}-logMsg`, describe(e), "error"); }
+  }
+
+  $(`${p}-reload`).addEventListener("click", load);
+  $(`${p}-rows`).addEventListener("click", async ev => {
+    const btn = ev.target.closest("button[data-del]");
+    if (!btn) return;
+    if (!confirm(`هتشيل صلاحية الأدمن من ${btn.dataset.email}؟ الحساب نفسه مش هيتحذف من Authentication.`)) return;
+    btn.disabled = true;
+    try {
+      const { error } = await sb.rpc("admin_remove", { p_user_id: btn.dataset.del });
+      if (error) throw error;
+      toast("اتشالت الصلاحية"); logAction("إزالة أدمن", btn.dataset.email, { user_id: btn.dataset.del });
+      await load();
+    } catch (e) { btn.disabled = false; note(`${p}-msg`, describe(e), "error"); }
+  });
+  $(`${p}-addForm`).addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const email = $(`f-${p}-email`).value.trim();
+    try {
+      const { error } = await sb.rpc("admin_add_by_email", { p_email: email });
+      if (error) throw error;
+      toast("اتضاف أدمن"); logAction("إضافة أدمن", email, null);
+      $(`f-${p}-email`).value = "";
+      note(`${p}-addMsg`, "تمت الإضافة.", "success");
+      await load();
+    } catch (e) { note(`${p}-addMsg`, describe(e), "error"); }
+  });
+  $(`${p}-passForm`).addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const p1 = $(`f-${p}-pass1`).value, p2 = $(`f-${p}-pass2`).value;
+    if (p1 !== p2) { note(`${p}-passMsg`, "كلمتين المرور مش زي بعض.", "error"); return; }
+    try {
+      const { error } = await sb.auth.updateUser({ password: p1 });
+      if (error) throw error;
+      $(`f-${p}-pass1`).value = ""; $(`f-${p}-pass2`).value = "";
+      note(`${p}-passMsg`, "اتغيرت كلمة المرور.", "success");
+      toast("اتغيرت كلمة المرور");
+      logAction("تغيير كلمة المرور", me(), null);
+    } catch (e) { note(`${p}-passMsg`, describe(e), "error"); }
+  });
+  load();
+}
+
+/* =================  المستخدمون  ================= */
+function mountUsers(container) {
+  const p = "us";
+  container.innerHTML = `
+    <div class="stats-grid">
+      <article class="stat-card"><span>حسابات الطلاب</span><strong>0</strong><small>الموقع مالوش حسابات طلاب لحد الآن</small></article>
+      <article class="stat-card"><span>حسابات الإدارة</span><strong id="${p}-cAdmins">—</strong><small>اللي يقدروا يدخلوا اللوحة</small></article>
+      <article class="stat-card"><span>إجمالي الزيارات</span><strong id="${p}-cVisits">—</strong><small>من عداد الزيارات</small></article>
+    </div>
+    <section class="card">
+      <h2>حسابات المستخدمين</h2>
+      <div class="notice">الموقع بيحفظ تقدّم الطالب في متصفحه (localStorage) من غير حسابات، فمفيش قايمة طلاب تتدار من هنا. اللي موجود دلوقتي هو حسابات الإدارة بس.</div>
+      <div class="vtable-box" style="max-height:none"><table class="vtable"><thead><tr><th>الإيميل</th><th>النوع</th><th>اتضاف</th></tr></thead><tbody id="${p}-rows"><tr><td colspan="3">جارٍ التحميل…</td></tr></tbody></table></div>
+      <div class="actions"><button class="btn secondary" id="${p}-goSecurity" type="button">إدارة حسابات الأدمن</button></div>
+      <p class="smallmuted" style="margin-top:12px">لو عايز حسابات طلاب حقيقية (تسجيل، متابعة تقدّم من أي جهاز، نتائج الاختبارات) ده بيحتاج جدول مستخدمين وصلاحيات، وقرار منك قبل ما نبنيه.</p>
+    </section>`;
+
+  async function load() {
+    try {
+      const { data, error } = await sb.rpc("admin_list_admins");
+      if (error) throw error;
+      const rows = data || [];
+      $(`${p}-cAdmins`).textContent = num(rows.length);
+      $(`${p}-rows`).innerHTML = rows.map(a => `<tr><td>${esc(a.email || "—")}</td><td><span class="pill">أدمن</span></td>
+        <td>${a.created_at ? new Date(a.created_at).toLocaleDateString("ar-EG") : "—"}</td></tr>`).join("") || `<tr><td colspan="3">مفيش حسابات.</td></tr>`;
+    } catch (e) { $(`${p}-rows`).innerHTML = `<tr><td colspan="3">مش قادر أقرا الحسابات.</td></tr>`; }
+    try {
+      const { data } = await sb.from("site_stats").select("total_visits").eq("id", 1).maybeSingle();
+      $(`${p}-cVisits`).textContent = data ? num(data.total_visits) : "—";
+    } catch (e) { $(`${p}-cVisits`).textContent = "—"; }
+  }
+  $(`${p}-goSecurity`).addEventListener("click", () => {
+    const btn = document.querySelector('.nav-item[data-section="security"]');
+    if (btn) btn.click();
+  });
+  load();
+}
+
+/* =================  تحسين الرئيسية  ================= */
+async function enhanceOverview() {
+  const sec = $("section-overview");
+  if (!sec || sec.dataset.enhanced) return;
+  sec.dataset.enhanced = "1";
+
+  const card = document.createElement("section");
+  card.className = "card";
+  card.style.marginTop = "14px";
+  card.innerHTML = `
+    <div class="toolbar"><div><h2 style="margin:0">ملخص المحتوى والمستخدمين</h2><div class="smallmuted">أرقام من أقسام المواد والدروس والمدرسين والاختبارات.</div></div>
+      <button class="btn secondary" id="ov-refresh" type="button">تحديث</button></div>
+    <div id="ov-msg"></div>
+    <div class="stats-grid" style="margin:0">
+      <article class="stat-card"><span>المواد</span><strong id="ov-subjects">—</strong><small>مسجّلة في قسم المواد</small></article>
+      <article class="stat-card"><span>الدروس</span><strong id="ov-lessons">—</strong><small>شرح + مختصر</small></article>
+      <article class="stat-card"><span>المدرسون</span><strong id="ov-teachers">—</strong><small>في دليل المدرسين</small></article>
+      <article class="stat-card"><span>الأسئلة</span><strong id="ov-questions">—</strong><small>في بنوك الأسئلة</small></article>
+    </div>`;
+  const notice = sec.querySelector(".notice");
+  if (notice) sec.insertBefore(card, notice); else sec.appendChild(card);
+
+  const quick = sec.querySelector('.quick-link[data-go="reports"] small');
+  if (quick) quick.textContent = "الزوار والصفحات والإعلانات";
+  const quickContent = sec.querySelector('.quick-link[data-go="content"] small');
+  if (quickContent) quickContent.textContent = "المواد والفصول والدروس";
+  const quickSettings = sec.querySelector('.quick-link[data-go="settings"] small');
+  if (quickSettings) quickSettings.textContent = "الإعدادات وإحصائيات الزوار";
+  if (notice) notice.textContent = "الإعلانات والإحصائيات والمحتوى والمدرسون والاختبارات والإعدادات كلهم متوصلين بقاعدة البيانات. اللي لسه محتاج خطوة هو ربط بيانات المحتوى والمدرسين بصفحات الموقع نفسه.";
+
+  async function load() {
+    note("ov-msg", "");
+    try {
+      const [c, t, q] = await Promise.all([
+        sb.from("content_items").select("kind"),
+        sb.from("teachers").select("id"),
+        sb.from("questions").select("id")
+      ]);
+      const kinds = (c.data || []).reduce((a, r) => { a[r.kind] = (a[r.kind] || 0) + 1; return a; }, {});
+      $("ov-subjects").textContent = num(kinds.subject || 0);
+      $("ov-lessons").textContent = num(kinds.lesson || 0);
+      $("ov-teachers").textContent = t.error ? "—" : num((t.data || []).length);
+      $("ov-questions").textContent = q.error ? "—" : num((q.data || []).length);
+      if (c.error) note("ov-msg", describe(c.error), "error");
+    } catch (e) { note("ov-msg", describe(e), "error"); }
+  }
+  $("ov-refresh").addEventListener("click", load);
+  load();
+}
+
+/* =================  التشغيل  ================= */
+let booted = false;
+async function boot() {
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session || !session.user) return;
+    const { data, error } = await sb.from("admin_users").select("user_id").eq("user_id", session.user.id).maybeSingle();
+    if (error || !data) return;
+    state.user = session.user;
+    if (booted) return;
+    booted = true;
+    state.ready = true;
+    const targets = [
+      ["section-content", mountContent],
+      ["section-teachers", mountTeachers],
+      ["section-quizzes", mountQuizzes],
+      ["section-settings", mountSettings],
+      ["section-security", mountSecurity],
+      ["section-users", mountUsers]
+    ];
+    targets.forEach(([id, fn]) => {
+      const el = $(id);
+      if (!el) return;
+      try { fn(el); } catch (e) { el.innerHTML = `<div class="notice error">تعذر بناء القسم: ${esc(e.message || e)}</div>`; }
+    });
+    enhanceOverview();
+  } catch (e) { /* لسه مش داخل */ }
+}
+
+boot();
+sb.auth.onAuthStateChange(ev => {
+  if (ev === "SIGNED_IN" || ev === "TOKEN_REFRESHED") setTimeout(boot, 0);
+  if (ev === "SIGNED_OUT") setTimeout(() => location.reload(), 50);
+});
