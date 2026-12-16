@@ -340,6 +340,28 @@
         (document.head || document.documentElement).appendChild(script);
     }
 
+    // ==========================================
+    // شريط راحة القراءة (تكبير الخط + وضع ليلي/نهاري)
+    // ملف مستقل: أي خطأ أو غياب للملف لا يؤثر على الصفحة
+    // ==========================================
+    function loadReadingBar() {
+        if (window.SiteReading) return;
+
+        if (document.querySelector('script[data-site-reading]')) return;
+
+        const script = document.createElement("script");
+
+        script.src = "reading.js";
+        script.async = false;
+        script.setAttribute("data-site-reading", "1");
+
+        script.onerror = function () {
+            // لا شيء: الصفحة تعمل عادي بدون شريط القراءة
+        };
+
+        (document.head || document.documentElement).appendChild(script);
+    }
+
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", initializeTheme);
     } else {
@@ -347,5 +369,6 @@
     }
 
     loadAdsEngine();
+    loadReadingBar();
 
 })();
