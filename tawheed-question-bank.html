@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>بنك أسئلة التوحيد — الصف الثالث الثانوي الأزهري</title>
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+.ayah{display:block;margin:16px 0;padding:14px 16px 12px;border:1px solid var(--border);border-inline-start:4px solid var(--gold);background:rgba(231,189,69,.06);border-radius:14px;font-size:19px;line-height:2.3;color:var(--text);word-break:break-word;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+.ayah .ref{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.ayah-inline{color:var(--gold-2);font-weight:700;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.05em}
+body.light-mode .ayah{background:rgba(166,124,13,.07)}
+body.light-mode .ayah-inline{color:#8a6807}
+.src{margin:30px 0 6px;padding:14px 16px;border:1px dashed var(--border);border-radius:14px;background:var(--surface);font-size:13px;color:var(--muted);line-height:1.95}
+.src b{color:var(--gold)}
+.src span{display:block;margin-top:4px}
+.book-table-wrap{overflow-x:auto}
+@media(max-width:520px){.ayah{font-size:17px;padding:12px 13px;line-height:2.2}.src{font-size:12px}}
+.chapter-card.soon{opacity:.55;border-style:dashed}
+.chapter-card.soon .chapter-link{border-style:dashed}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الموضوع الأول: الملائكة — التوحيد">
+<meta property="og:description" content="الملائكة — مادة التوحيد (السمعيات) للصف الثالث الثانوي الأزهري.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/tawheed-l1.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مذكرة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الموضوع الأول: الملائكة — التوحيد">
+<meta name="twitter:description" content="الملائكة — مادة التوحيد (السمعيات) للصف الثالث الثانوي الأزهري.">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<style>.toc{columns:2;column-gap:26px;list-style:none;padding:0;margin:14px 0}.toc li{margin:7px 0;font-size:15px}.toc a{color:var(--gold)}@media(max-width:600px){.toc{columns:1}}</style>
+</head><body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">✨</span> التوحيد</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+</header>
+
+<body>
+<main class="wrap">
+<section class="lesson-hero">
+<a class="back-link" href="tawheed.html">→ رجوع لقسم التوحيد</a>
+<span class="eyebrow">بنك الأسئلة · التوحيد</span>
+<h1>بنك أسئلة <span>التوحيد</span></h1>
+<p class="meta-line">٨٤ سؤالًا منقولة بنصها من أسئلة آخر كل موضوع في كتاب المعهد، ومع كل سؤال إجابته وصفحات الكتاب اللي جه منها. اضغط على السؤال تفتح الإجابة.</p>
+</section>
+<section class="section lesson-ar">
+<h2>المحتويات</h2>
+<ul class="toc"><li><a href="#s1">الموضوع الأول: الملائكة</a></li><li><a href="#s2">الموضوع الثاني: الجن والشياطين</a></li><li><a href="#s3">الموضوع الثالث: الموت وأجل المقتول</a></li><li><a href="#s4">الموضوع الرابع: الروح</a></li><li><a href="#s5">الموضوع الخامس: سؤال القبر ونعيمه وعذابه</a></li><li><a href="#s6">الموضوع السادس: البعث والحساب</a></li><li><a href="#s7">الموضوع السابع: الشفاعة</a></li><li><a href="#s8">الموضوع الثامن: الحسنات والسيئات</a></li><li><a href="#s9">الموضوع التاسع: التوبة</a></li><li><a href="#s10">الموضوع العاشر: الوزن والميزان</a></li><li><a href="#s11">الموضوع الحادي عشر: الصراط والحوض</a></li><li><a href="#s12">الموضوع الثاني عشر: الجنة والنار</a></li><li><a href="#s13">الموضوع الثالث عشر: الكليات الخمس</a></li><li><a href="#s14">الموضوع الرابع عشر: الإمامة</a></li><li><a href="#s15">الموضوع الخامس عشر: الأمر بالمعروف والنهي عن المنكر</a></li><li><a href="#s16">الموضوع السادس عشر: اليوم الآخر</a></li><li><a href="#s17">الموضوع السابع عشر: الذنوب كبائر وصغائر</a></li><li><a href="#s18">الموضوع الثامن عشر: حكم مرتكب الكبيرة</a></li><li><a href="#s19">الموضوع التاسع عشر: صحائف الأعمال</a></li><li><a href="#s20">الموضوع العشرون: المعلوم من الدين بالضرورة</a></li><li><a href="#s21">الموضوع الحادي والعشرون: العرش والكرسي والقلم واللوح المحفوظ</a></li></ul>
+</section>
+<section class="section lesson-ar" id="s1">
+<h2>الموضوع الأول: الملائكة</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ١٢–١٨ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما المقصود بالملائكة لغةً واصطلاحًا؟ وما حكم الإيمان بهم؟</summary><div class="qa-a"><b>الإجابة:</b> لغةً: جمعُ مَلَك، وأصلُه من الأَلُوكة بمعنى الرسالة. واصطلاحًا: أجسامٌ لطيفةٌ نورانيةٌ قادرةٌ على التشكُّل، شأنُها الطاعة. وحكمُ الإيمان بهم الوجوب، ومن أنكرهم كافر.</div></details><details class="qa"><summary>٢. الملائكة معصومون، فما دليل ذلك؟ وما الفرق بين عصمتهم وعصمة الأنبياء؟</summary><div class="qa-a"><b>الإجابة:</b> الدليل قوله تعالى: ﴿يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ قُوٓا۟ أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًۭا وَقُودُهَا ٱلنَّاسُ وَٱلْحِجَارَةُ عَلَيْهَا مَلَٰٓئِكَةٌ غِلَاظٌۭ شِدَادٌۭ لَّا يَعْصُونَ ٱللَّهَ مَآ أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ﴾ وقوله: ﴿لَا يَسْبِقُونَهُۥ بِٱلْقَوْلِ وَهُم بِأَمْرِهِۦ يَعْمَلُونَ﴾. والفرق: الملائكة لا نُزوع لهم إلى المعصية لعدم الشهوة في تركيبهم، والأنبياء لهم قابليةُ المعصية بفطرتهم لكن الله يحفظهم منها.</div></details><details class="qa"><summary>٣. ما أصناف الملائكة؟ مع الدليل.</summary><div class="qa-a"><b>الإجابة:</b> الحفظة (الرعد: ١١)، والكتبة (ق: ١٨)، وحملة العرش (الحاقة: ١٧)، وخزنة الجنة (الزمر: ٧٣)، وخزنة جهنم (المدثر: ٣٠)، وملائكة الموت (السجدة: ١١).</div></details><details class="qa"><summary>٤. ما حكم من وصف الملائكة بالذكورة أو الأنوثة؟</summary><div class="qa-a"><b>الإجابة:</b> من وصفهم بالذكورة فهو فاسق، ومن وصفهم بالأنوثة فهو كافر؛ لتكذيبه قولَ الله تعالى في سورتي الزخرف والنجم.</div></details>
+</section><section class="section lesson-ar" id="s2">
+<h2>الموضوع الثاني: الجن والشياطين</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ٢١–٢٤ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما الدليل على وجود الجن؟ وما المقصود بالشياطين؟ وما مهمتهم؟</summary><div class="qa-a"><b>الإجابة:</b> الدليل سورة الجن، وقوله تعالى: ﴿وَإِذْ صَرَفْنَآ إِلَيْكَ نَفَرًۭا مِّنَ ٱلْجِنِّ يَسْتَمِعُونَ ٱلْقُرْءَانَ فَلَمَّا حَضَرُوهُ قَالُوٓا۟ أَنصِتُوا۟ ۖ فَلَمَّا قُضِىَ وَلَّوْا۟ إِلَىٰ قَوْمِهِم مُّنذِرِينَ﴾، وقوله: ﴿يَٰمَعْشَرَ ٱلْجِنِّ وَٱلْإِنسِ أَلَمْ يَأْتِكُمْ رُسُلٌۭ مِّنكُمْ يَقُصُّونَ عَلَيْكُمْ ءَايَٰتِى وَيُنذِرُونَكُمْ لِقَآءَ يَوْمِكُمْ هَٰذَا ۚ قَالُوا۟ شَهِدْنَا عَلَىٰٓ أَنفُسِنَا ۖ وَغَرَّتْهُمُ ٱلْحَيَوٰةُ ٱلدُّنْيَا وَشَهِدُوا۟ عَلَىٰٓ أَنفُسِهِمْ أَنَّهُمْ كَانُوا۟ كَٰفِرِينَ﴾. والشياطينُ عُصاةُ الجن وجنودُ إبليس، ومهمتهم تزيينُ الشر وإبعادُ الإنس والجن عن الجادَّة.</div></details><details class="qa"><summary>٢. اختلف العلماء في حقيقة الجن والشياطين، اذكر القولين مع التوجيه.</summary><div class="qa-a"><b>الإجابة:</b> الأول: حقيقتهما متغايرة (جنٌّ هوائيٌّ، وشياطينُ ناريةٌ كلُّهم كافر). الثاني: حقيقتهما واحدةٌ وهي أجسامٌ ناريةٌ عاقلة، والجنُّ يشمل المطيع والعاصي، والشيطانُ اسمٌ للعاصي المتمرِّد.</div></details><details class="qa"><summary>٣. ما رأي الحسن البصري في خلق الجن؟</summary><div class="qa-a"><b>الإجابة:</b> أن الجنَّ تناسَلوا من إبليس كما تناسَل الإنسُ من آدم، ومنهم المؤمن والكافر، وهو الراجح.</div></details><details class="qa"><summary>٤. من الذين أنكروا وجود الجن؟ وبم ترد عليهم؟</summary><div class="qa-a"><b>الإجابة:</b> أنكره جماعةٌ من المتكلمين وقالوا: المقصود الكفرةُ من الإنس. والرد: أن القرآن صريحٌ في وجودهم وتكليفهم كالإنس.</div></details>
+</section><section class="section lesson-ar" id="s3">
+<h2>الموضوع الثالث: الموت وأجل المقتول</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ٢٧–٣٢، ٣٥–٣٧ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما حكم الإيمان بالموت؟ وكيف نؤمن به؟</summary><div class="qa-a"><b>الإجابة:</b> واجب، ويكون على وجهين: الإيمان بأن كل الخلق إلى فناء ولا يبقى إلا الله، والإيمان بأن الموت هو انتهاء الأجل الذي قدَّره الله.</div></details><details class="qa"><summary>٢. عن طريق مَن يكون الموت؟ وضح مع الدليل.</summary><div class="qa-a"><b>الإجابة:</b> عن طريق الملائكة التي تتولى إخراج الروح من الجسد؛ لقوله تعالى: ﴿قُلْ يَتَوَفَّىٰكُم مَّلَكُ ٱلْمَوْتِ ٱلَّذِى وُكِّلَ بِكُمْ ثُمَّ إِلَىٰ رَبِّكُمْ تُرْجَعُونَ﴾.</div></details><details class="qa"><summary>٣. ما مذهب أهل السنة في أجل المقتول؟ وأيُّ رأيٍ من المعتزلة يوافقه في الظاهر؟</summary><div class="qa-a"><b>الإجابة:</b> أن للإنسان أجلًا واحدًا لا يتقدم ولا يتأخر، والمقتول مات بأجله. ويوافقه في الظاهر رأيُ أبي الهذيل العَلَّاف.</div></details><details class="qa"><summary>٤. كم عدد النفخات؟ وما اسم الملك الذي ينفخ؟ وما اسم كل نفخة؟</summary><div class="qa-a"><b>الإجابة:</b> نفختان، ينفخ فيهما إسرافيل عليه السلام؛ الأولى نفخة الفناء، والثانية نفخة البعث، وبينهما أربعون عامًا.</div></details>
+</section><section class="section lesson-ar" id="s4">
+<h2>الموضوع الرابع: الروح</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ٤٠–٤٢ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما آراء العلماء في حكم البحث في الروح؟</summary><div class="qa-a"><b>الإجابة:</b> قيل مكروه، وقيل محرَّم وهو قول الإمام الجُنيد، وقيل غير ممنوع وهو قول الكثير من العلماء.</div></details><details class="qa"><summary>٢. ما المقصود بالروح عند أهل السنة؟ وعند بعض المالكية؟ وعند بعض الصوفية؟</summary><div class="qa-a"><b>الإجابة:</b> عند أهل السنة: جسمٌ لطيفٌ مشتبكٌ بالبدن كاشتباك الماء بالعود الأخضر. وعند بعض المالكية: جسمٌ له صورةٌ وأعضاءٌ كالبدن. وعند بعض الصوفية والمعتزلة: جوهرٌ مجرَّدٌ يتعلق بالبدن تعلُّقَ تدبير.</div></details><details class="qa"><summary>٣. مَن الذي ذهب إلى أن لكل فردٍ روحين؟ وبم رُدَّ عليه؟</summary><div class="qa-a"><b>الإجابة:</b> العزُّ بن عبد السلام، وردَّ عليه بأن الآية لا تنص على وجود روحين، وإنما هي روحٌ واحدة، وشُبِّه النومُ بالموت لعدم التمييز.</div></details><details class="qa"><summary>٤. لماذا ذهب أكثر أهل السنة إلى أن الأسلم عدم البحث في الروح؟</summary><div class="qa-a"><b>الإجابة:</b> حتى لا تزلَّ العقول، فتُثبت أمورًا منتفية أو تنفي أمورًا ثابتة.</div></details>
+</section><section class="section lesson-ar" id="s5">
+<h2>الموضوع الخامس: سؤال القبر ونعيمه وعذابه</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ٤٤–٥٠ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما المقصود بالقبر؟ وما الأدلة على سؤال القبر؟</summary><div class="qa-a"><b>الإجابة:</b> القبرُ كلُّ مكانٍ يضم جسد الميت. والأدلة: أحاديثُ الصحيحين في سؤال الملكين، وقوله تعالى: ﴿يُثَبِّتُ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ بِٱلْقَوْلِ ٱلثَّابِتِ فِى ٱلْحَيَوٰةِ ٱلدُّنْيَا وَفِى ٱلْءَاخِرَةِ ۖ وَيُضِلُّ ٱللَّهُ ٱلظَّٰلِمِينَ ۚ وَيَفْعَلُ ٱللَّهُ مَا يَشَآءُ﴾.</div></details><details class="qa"><summary>٢. ما وجه الدلالة في قوله تعالى عن آل فرعون: ﴿ٱلنَّارُ يُعْرَضُونَ عَلَيْهَا غُدُوًّۭا وَعَشِيًّۭا ۖ وَيَوْمَ تَقُومُ ٱلسَّاعَةُ أَدْخِلُوٓا۟ ءَالَ فِرْعَوْنَ أَشَدَّ ٱلْعَذَابِ﴾ على عذاب القبر؟</summary><div class="qa-a"><b>الإجابة:</b> أن العرض على النار غدوًّا وعشيًّا قبل يوم القيامة، والعطفُ يقتضي المغايرة بينه وبين العذاب الأشد يوم القيامة، فيكون في البرزخ.</div></details><details class="qa"><summary>٣. هل يُعذَّب البدن أم الروح؟</summary><div class="qa-a"><b>الإجابة:</b> البدن والروح جميعًا باتفاق أهل الحق، وخالف ابن جرير الطبري فقال: البدن فقط.</div></details><details class="qa"><summary>٤. ما الجواب عن شبهة من قال: «نرى الميت جثةً هامدة ولا نرى عليه أثر عذاب»؟</summary><div class="qa-a"><b>الإجابة:</b> أن ذلك من الممكنات لا المستحيلات، وقد أخبر به الوحي وأجمع عليه السلف، وفي حياتنا ما يُقرِّبه؛ فالنائم بجوارنا قد يتألم ولا نشعر به.</div></details>
+</section><section class="section lesson-ar" id="s6">
+<h2>الموضوع السادس: البعث والحساب</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ٥٢–٥٩ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما المقصود بالبعث؟ وهل هو أمرٌ ممكن؟ وضِّح بالدليل.</summary><div class="qa-a"><b>الإجابة:</b> إحياءُ الله الموتى وإخراجُهم من قبورهم. وهو ممكن؛ لأن القادر على البدء قادرٌ على الإعادة، ودليله: ﴿قُلْ يُحْيِيهَا ٱلَّذِىٓ أَنشَأَهَآ أَوَّلَ مَرَّةٍۢ ۖ وَهُوَ بِكُلِّ خَلْقٍ عَلِيمٌ﴾.</div></details><details class="qa"><summary>٢. ما المقصود بالحشر؟ وما أنواعه إجمالًا؟</summary><div class="qa-a"><b>الإجابة:</b> سوقُ الناس إلى الموقف للحساب. وأنواعه أربعة: إخراجُ اليهود من جزيرة العرب، والنارُ التي تخرج من عدن، وحشرُ الناس إلى الموقف، وصرفُهم إلى الجنة أو النار.</div></details><details class="qa"><summary>٣. ما معنى الحساب؟ وما أقسام الناس تجاهه؟</summary><div class="qa-a"><b>الإجابة:</b> توقيفُ الله الناسَ على أعمالهم بعد أخذ كتبهم. والناسُ ثلاثة: طائفةٌ تدخل الجنة بغير حساب، وطائفةٌ تدخل النار بغير حساب، وطائفةٌ تُوقَف للحساب.</div></details><details class="qa"><summary>٤. ما حكم من أنكر الحساب؟</summary><div class="qa-a"><b>الإجابة:</b> كافر؛ لأنه ثابتٌ بالكتاب والسنة والإجماع.</div></details>
+</section><section class="section lesson-ar" id="s7">
+<h2>الموضوع السابع: الشفاعة</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ٦٦–٧٠ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما المقصود بالشفاعة لغةً واصطلاحًا؟ وما أنواعها؟</summary><div class="qa-a"><b>الإجابة:</b> لغةً: الوسيلة والطلب. واصطلاحًا: سؤالُ الخير من الغير للغير. وأنواعها: العظمى، وإدخالُ فريقٍ الجنة بغير حساب، ورفعُ الدرجات، وشفاعةُ مرتكب الكبيرة.</div></details><details class="qa"><summary>٢. ما حكم شفاعة مرتكب الكبيرة؟ ومن أنكرها؟</summary><div class="qa-a"><b>الإجابة:</b> أثبتها أهلُ السنة، وأنكرها المعتزلةُ والخوارج؛ لقولهم بوجوب تعذيب أهل الكبائر وتخليدهم في النار.</div></details><details class="qa"><summary>٣. كيف يُجاب عن قوله تعالى: ﴿فَمَا تَنفَعُهُمْ شَفَٰعَةُ ٱلشَّٰفِعِينَ﴾؟</summary><div class="qa-a"><b>الإجابة:</b> أن المقصود بهم الكفار؛ بدليل اعترافهم في الآخرة بأنه ليس لهم شافع.</div></details><details class="qa"><summary>٤. هل الشفاعة خاصة بالأنبياء؟</summary><div class="qa-a"><b>الإجابة:</b> لا؛ بل يشفع الأولياءُ والصالحون والعلماء والشهداء والملائكة، وكلٌّ على قدر درجته، وقد تشفع الأعمالُ الصالحة كالصيام والقرآن.</div></details>
+</section><section class="section lesson-ar" id="s8">
+<h2>الموضوع الثامن: الحسنات والسيئات</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ٧٣–٧٤ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما المقصود بالحسنة والسيئة؟ ولماذا سُمِّيت كلٌّ منهما بهذا الاسم؟</summary><div class="qa-a"><b>الإجابة:</b> الحسنةُ ما يُمدح فاعلها شرعًا، وسُمِّيت لحُسن وجه فاعلها يوم القيامة. والسيئةُ ما يُذمُّ فاعلها شرعًا، وسُمِّيت لأن فاعلها يُساء عند المقابلة بها.</div></details><details class="qa"><summary>٢. ما أقلُّ مراتب تضعيف الحسنات؟ وما دليله؟</summary><div class="qa-a"><b>الإجابة:</b> عشرُ حسنات، ودليله: ﴿مَن جَآءَ بِٱلْحَسَنَةِ فَلَهُۥ عَشْرُ أَمْثَالِهَا ۖ وَمَن جَآءَ بِٱلسَّيِّئَةِ فَلَا يُجْزَىٰٓ إِلَّا مِثْلَهَا وَهُمْ لَا يُظْلَمُونَ﴾.</div></details><details class="qa"><summary>٣. ما الذي يخرج بقيد «المقبولة» في تعريف الحسنة؟</summary><div class="qa-a"><b>الإجابة:</b> الحسنةُ المردودةُ بنحو رياء، فلا ثوابَ فيها أصلًا.</div></details><details class="qa"><summary>٤. هل تُضاعف السيئة؟</summary><div class="qa-a"><b>الإجابة:</b> لا؛ بل تُحسب سيئةً واحدة، قال تعالى: ﴿مَن جَآءَ بِٱلْحَسَنَةِ فَلَهُۥ عَشْرُ أَمْثَالِهَا ۖ وَمَن جَآءَ بِٱلسَّيِّئَةِ فَلَا يُجْزَىٰٓ إِلَّا مِثْلَهَا وَهُمْ لَا يُظْلَمُونَ﴾.</div></details>
+</section><section class="section lesson-ar" id="s9">
+<h2>الموضوع التاسع: التوبة</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ٧٥–٧٩ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما المقصود بالتوبة لغةً واصطلاحًا؟ وما أركانها؟</summary><div class="qa-a"><b>الإجابة:</b> لغةً: مطلقُ الرجوع. واصطلاحًا: ما استجمع ثلاثة أركان: الإقلاع، والندم، والعزم على ألا يعود، ورابعٌ إن تعلقت بآدمي وهو ردُّ المظلمة.</div></details><details class="qa"><summary>٢. ما شروط التوبة؟</summary><div class="qa-a"><b>الإجابة:</b> خمسةٌ لحقوق الله: الإقلاع، والندم، والعزم على عدم العودة، ووقوعها قبل الغَرْغَرَة، وقبل طلوع الشمس من مغربها. وسادسٌ لحقوق الآدميين: ردُّ المظالم.</div></details><details class="qa"><summary>٣. ما رأي أهل السنة فيمن عاد إلى الذنب بعد التوبة؟</summary><div class="qa-a"><b>الإجابة:</b> أن العودَ لا ينقض التوبة ما دام عازمًا عند التوبة على عدم العود، وعليه تجديدُ التوبة، ولا يضرُّ إلا الإصرار.</div></details><details class="qa"><summary>٤. هل يجب على الله قبولُ التوبة؟</summary><div class="qa-a"><b>الإجابة:</b> لا؛ بل يتفضل بقبولها، وهو مذهب أهل السنة، وقال المعتزلة بالوجوب، وتوقف إمام الحرمين والباقلاني.</div></details>
+</section><section class="section lesson-ar" id="s10">
+<h2>الموضوع العاشر: الوزن والميزان</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ٩٣–٩٥ · ٤ أسئلة</p>
+<details class="qa"><summary>١. من الذي يُوزن عمله يوم القيامة؟</summary><div class="qa-a"><b>الإجابة:</b> من يُعطى كتابه استعدادًا للحساب، وأما من أُعفوا من الحساب فلا يُعطون صحفًا ولا تُوزن لهم أعمال.</div></details><details class="qa"><summary>٢. ما رأي المعتزلة في الميزان؟ وما ردُّ أهل السنة؟</summary><div class="qa-a"><b>الإجابة:</b> قالوا: هو رمزٌ للعدالة المطلقة وليس حقيقيًا. والرد: أن حمل النصوص على ظاهرها أولى، والحقيقةُ ممكنة.</div></details><details class="qa"><summary>٣. ما دليل الوزن والميزان؟ وما حكم منكره؟</summary><div class="qa-a"><b>الإجابة:</b> الدليل: ﴿وَٱلْوَزْنُ يَوْمَئِذٍ ٱلْحَقُّ ۚ فَمَن ثَقُلَتْ مَوَٰزِينُهُۥ فَأُو۟لَٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ﴾ و﴿وَنَضَعُ ٱلْمَوَٰزِينَ ٱلْقِسْطَ لِيَوْمِ ٱلْقِيَٰمَةِ فَلَا تُظْلَمُ نَفْسٌۭ شَيْـًۭٔا ۖ وَإِن كَانَ مِثْقَالَ حَبَّةٍۢ مِّنْ خَرْدَلٍ أَتَيْنَا بِهَا ۗ وَكَفَىٰ بِنَا حَٰسِبِينَ﴾، ومنكره كافر.</div></details><details class="qa"><summary>٤. ما الحكمة من الوزن؟</summary><div class="qa-a"><b>الإجابة:</b> إظهارُ العدالة الإلهية المطلقة، وطمأنةُ المؤمنين، وإنذارُ المجرمين، وإقامةُ الحجة على المخالفين.</div></details>
+</section><section class="section lesson-ar" id="s11">
+<h2>الموضوع الحادي عشر: الصراط والحوض</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ٩٦–١٠١ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما المقصود بالصراط؟ وما دليل ثبوته؟</summary><div class="qa-a"><b>الإجابة:</b> جسرٌ ممدودٌ على متن جهنم ترده الخلائق. ودليله قوله تعالى: ﴿ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ﴾، والأحاديثُ الصحيحة في وصفه.</div></details><details class="qa"><summary>٢. لماذا لم يعترف المعتزلة بالصراط على حقيقته؟</summary><div class="qa-a"><b>الإجابة:</b> لتوهُّم تعارض الأوصاف في الضيق والسعة، فصرفوا النصوص عن ظاهرها.</div></details><details class="qa"><summary>٣. ما تعريف الحوض؟ ومن يشرب منه؟</summary><div class="qa-a"><b>الإجابة:</b> جسمٌ مخصوصٌ كبيرٌ متسع الجوانب على الأرض المبدَّلة. ويشرب منه المؤمنون الصالحون، ويُطرد عنه الكفار والمرتدون، ويُمنع عصاةُ المؤمنين أولًا ثم يُباح لهم.</div></details><details class="qa"><summary>٤. ما الأقوال في مكان الحوض؟</summary><div class="qa-a"><b>الإجابة:</b> قيل قبل الصراط، وقيل بعده قبل الجنة، وقيل حوضان أحدهما قبل الصراط والآخر بعده.</div></details>
+</section><section class="section lesson-ar" id="s12">
+<h2>الموضوع الثاني عشر: الجنة والنار</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ١٠٦–١٠٩ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما تعريف الجنة والنار لغةً واصطلاحًا؟</summary><div class="qa-a"><b>الإجابة:</b> الجنةُ لغةً البستان، واصطلاحًا دارُ الثواب المعدَّة للمؤمنين. والنارُ لغةً جسمٌ لطيفٌ مُحرِق، واصطلاحًا دارُ العذاب المعدَّة للعصاة.</div></details><details class="qa"><summary>٢. ما دليل وجود الجنة والنار الآن؟</summary><div class="qa-a"><b>الإجابة:</b> آياتُ إعداد الجنة والنار وكونهما دارَ ثوابٍ وعقاب، كقوله تعالى: ﴿تِلْكَ ٱلْجَنَّةُ ٱلَّتِى نُورِثُ مِنْ عِبَادِنَا مَن كَانَ تَقِيًّۭا﴾ وقوله: ﴿إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ كَانَتْ لَهُمْ جَنَّٰتُ ٱلْفِرْدَوْسِ نُزُلًا﴾.</div></details><details class="qa"><summary>٣. ما رأي المعتزلة والجهمية والفلاسفة؟</summary><div class="qa-a"><b>الإجابة:</b> الفلاسفةُ أنكروا وجودهما، والمعتزلةُ قالوا بعدم وجودهما الآن، والجهميةُ قالوا بفنائهما بعد النعيم والعذاب.</div></details><details class="qa"><summary>٤. من يخلد في النار ومن لا يخلد؟</summary><div class="qa-a"><b>الإجابة:</b> يخلد فيها الكافرون، وأما عصاةُ المؤمنين فيخرجون منها ويدخلون الجنة فيخلدون فيها.</div></details>
+</section><section class="section lesson-ar" id="s13">
+<h2>الموضوع الثالث عشر: الكليات الخمس</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ١١٤ · ٣ أسئلة</p>
+<details class="qa"><summary>١. ما المقصود بالكليات؟ ولماذا سُمِّيت بهذا الاسم؟</summary><div class="qa-a"><b>الإجابة:</b> هي الأمور التي أوجب الشارعُ المحافظة عليها، وسُمِّيت كلياتٍ لتفرُّع أحكامٍ كثيرةٍ عليها، ولأنها وجبت في كل ملة.</div></details><details class="qa"><summary>٢. اذكر الكليات مع ما شُرِع لحفظ كلٍّ منها.</summary><div class="qa-a"><b>الإجابة:</b> الدين (شُرِع له القتال)، والنفس (القصاص)، والمال (حدُّ السرقة)، والنسب (حدُّ الزنا)، والعقل (حدُّ الخمر والدِّيَة)، والعِرض (حدُّ القذف).</div></details><details class="qa"><summary>٣. ما المراد بالعقل؟ ولماذا كان حفظه ضروريًّا؟</summary><div class="qa-a"><b>الإجابة:</b> العقلُ مناطُ التكليف؛ فلا تكليفَ بدونه، ولذلك شُرِع لحفظه حدُّ شرب الخمر والدِّيَةُ لمن أذهبه بجناية.</div></details>
+</section><section class="section lesson-ar" id="s14">
+<h2>الموضوع الرابع عشر: الإمامة</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ١١٦–١١٨ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما المقصود بالإمامة؟ وهل هي من أركان الإيمان؟</summary><div class="qa-a"><b>الإجابة:</b> رئاسةٌ عامةٌ في الدين والدنيا، وليست من أركان الإيمان كما تزعم الشيعة، بل من المصالح العامة.</div></details><details class="qa"><summary>٢. ما حكم تنصيب إمامٍ عدل؟ وبم يثبت الوجوب؟</summary><div class="qa-a"><b>الإجابة:</b> واجبٌ على الأمة عند عدم النص أو الاستخلاف، والوجوبُ بالشرع لا بالعقل خلافًا للمعتزلة.</div></details><details class="qa"><summary>٣. اذكر شروط الإمام.</summary><div class="qa-a"><b>الإجابة:</b> الإسلام، والبلوغ، والعقل، والحرية، وعدم الفسق.</div></details><details class="qa"><summary>٤. إلى أي حدٍّ تجب طاعة الإمام؟ وما الذي يوجب خلعه؟</summary><div class="qa-a"><b>الإجابة:</b> تجب في حدود الشرع، فلا طاعة في محرمٍ أو مكروه. ويوجب خلعَه: كفرُه، أو أمرُه بكفر، أو ما يوجب اختلالَ أحوال المسلمين.</div></details>
+</section><section class="section lesson-ar" id="s15">
+<h2>الموضوع الخامس عشر: الأمر بالمعروف والنهي عن المنكر</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ١٢١–١٢٤ · ٥ أسئلة</p>
+<details class="qa"><summary>١. ما المقصود بالمعروف والمنكر؟ وما دليل وجوبهما؟</summary><div class="qa-a"><b>الإجابة:</b> المعروفُ ما عرَّف الشرع خيره وطلبه ندبًا أو وجوبًا، والمنكرُ ما أنكره الشرع ونهى عنه كراهةً أو تحريمًا. ودليله: ﴿وَلْتَكُن مِّنكُمْ أُمَّةٌۭ يَدْعُونَ إِلَى ٱلْخَيْرِ وَيَأْمُرُونَ بِٱلْمَعْرُوفِ وَيَنْهَوْنَ عَنِ ٱلْمُنكَرِ ۚ وَأُو۟لَٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ﴾، والسنة، والإجماع.</div></details><details class="qa"><summary>٢. ما مراتب الإنكار؟</summary><div class="qa-a"><b>الإجابة:</b> ثلاثٌ: باليد، ثم باللسان، ثم بالقلب، وهو أضعف الإيمان.</div></details><details class="qa"><summary>٣. ما شروط الأمر بالمعروف والنهي عن المنكر؟</summary><div class="qa-a"><b>الإجابة:</b> أن يكون عالمًا بما يأمر وينهى، وأن يأمن أن يؤدي إنكارُه إلى منكرٍ أكبر، وأن يغلب على ظنه التأثير.</div></details><details class="qa"><summary>٤. ما الفرق بين الغيبة والبهتان؟ ومتى تُباح الغيبة؟</summary><div class="qa-a"><b>الإجابة:</b> الغيبةُ ذكره بما يكره وهو فيه، والبهتانُ ذكره بما ليس فيه. وتُباح الغيبةُ للمصلحة كالتظلم والاستعانة على تغيير المنكر والتعريف.</div></details><details class="qa"><summary>٥. ما الحسد؟ وما الفرق بينه وبين الغِبطة؟</summary><div class="qa-a"><b>الإجابة:</b> الحسدُ تمنِّي زوال النعمة عن الغير، والغِبطةُ تمنِّي مثلها له، وهي جائزة.</div></details>
+</section><section class="section lesson-ar" id="s16">
+<h2>الموضوع السادس عشر: اليوم الآخر</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ٦٢–٦٥ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما المقصود باليوم الآخر؟ ولماذا سُمِّي بهذا الاسم؟</summary><div class="qa-a"><b>الإجابة:</b> هو يوم القيامة، وسُمِّي باليوم الآخر لأنه متصلٌ بآخر أيام الدنيا وإن كان ليس منها.</div></details><details class="qa"><summary>٢. كيف نجمع بين القول بأنه كألف سنة وبأنه كخمسين ألف سنة؟</summary><div class="qa-a"><b>الإجابة:</b> المقصود طولُ المدة والعددُ لا مفهوم له، أو أنه يختلف باختلاف أحوال الناس؛ فيراه الكفار خمسين ألفًا والمؤمن أخفَّ من صلاة.</div></details><details class="qa"><summary>٣. ما حكم الإيمان باليوم الآخر؟ وما دليله؟</summary><div class="qa-a"><b>الإجابة:</b> واجبٌ وهو ركنٌ من أركان الإيمان، ومنكره كافر، ودليله: ﴿يَٰٓأَيُّهَا ٱلنَّاسُ ٱتَّقُوا۟ رَبَّكُمْ وَٱخْشَوْا۟ يَوْمًۭا لَّا يَجْزِى وَالِدٌ عَن وَلَدِهِۦ وَلَا مَوْلُودٌ هُوَ جَازٍ عَن وَالِدِهِۦ شَيْـًٔا ۚ إِنَّ وَعْدَ ٱللَّهِ حَقٌّۭ ۖ فَلَا تَغُرَّنَّكُمُ ٱلْحَيَوٰةُ ٱلدُّنْيَا وَلَا يَغُرَّنَّكُم بِٱللَّهِ ٱلْغَرُورُ﴾.</div></details><details class="qa"><summary>٤. اذكر علامات الساعة الصغرى والكبرى إجمالًا.</summary><div class="qa-a"><b>الإجابة:</b> الصغرى: المبعث، وظهور المعاصي، وتطاول الحفاة العراة. والكبرى: الدخان، والدجال، والدابة، وطلوع الشمس من مغربها، ونزول عيسى، ويأجوج ومأجوج، وثلاثة خسوف، ونارٌ من اليمن.</div></details>
+</section><section class="section lesson-ar" id="s17">
+<h2>الموضوع السابع عشر: الذنوب كبائر وصغائر</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ٨٣–٨٥ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما تعريف الكبيرة والصغيرة؟</summary><div class="qa-a"><b>الإجابة:</b> الكبيرةُ ما وُضع لها حدٌّ في الدنيا أو توُعِّد صاحبها بالعذاب أو وُصف فاعلها بالفسق أو باللعنة. والصغيرةُ ما ليس فيها حدٌّ ولا توعُّد بعذاب.</div></details><details class="qa"><summary>٢. ما رأي المرجئة والخوارج والصوفية في الذنوب؟</summary><div class="qa-a"><b>الإجابة:</b> المرجئة: كلها صغائر لا تضرُّ. والخوارج: كلها كبائر وكلُّ كبيرةٍ كفر. والصوفية: كلها كبائر لكن لا يُكفَّر مرتكبها.</div></details><details class="qa"><summary>٣. ما مكفِّرات الذنوب؟ وما دليل تكفير الصغائر باجتناب الكبائر؟</summary><div class="qa-a"><b>الإجابة:</b> من المكفِّرات: الوضوء والعمرة وصلة الرحم والصدقة؛ ودليل تكفير الصغائر باجتناب الكبائر: ﴿إِن تَجْتَنِبُوا۟ كَبَآئِرَ مَا تُنْهَوْنَ عَنْهُ نُكَفِّرْ عَنكُمْ سَيِّـَٔاتِكُمْ وَنُدْخِلْكُم مُّدْخَلًۭا كَرِيمًۭا﴾.</div></details><details class="qa"><summary>٤. ما الذي لا بدَّ منه في الذنوب المتعلقة بحقوق الناس؟</summary><div class="qa-a"><b>الإجابة:</b> ردُّ المظالم إلى أهلها، ومن عزم على ردِّها ولم يستطع ثم مات صادقَ النية أرضى اللهُ عنه أصحابَها.</div></details>
+</section><section class="section lesson-ar" id="s18">
+<h2>الموضوع الثامن عشر: حكم مرتكب الكبيرة</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ٨٦–٨٨ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما مذهب أهل السنة في مرتكب الكبيرة الذي مات قبل التوبة؟</summary><div class="qa-a"><b>الإجابة:</b> أمره مفوَّضٌ إلى الله؛ إن شاء غفر له وإن شاء أدخله النار دون خلودٍ فيها، ودليله عموم ﴿إِنَّ ٱللَّهَ لَا يَغْفِرُ أَن يُشْرَكَ بِهِۦ وَيَغْفِرُ مَا دُونَ ذَٰلِكَ لِمَن يَشَآءُ ۚ وَمَن يُشْرِكْ بِٱللَّهِ فَقَدْ ضَلَّ ضَلَٰلًۢا بَعِيدًا﴾.</div></details><details class="qa"><summary>٢. ما مذهب المعتزلة والخوارج؟ وأين اتفقوا وافترقوا؟</summary><div class="qa-a"><b>الإجابة:</b> اتفقوا على التخليد في النار، وافترقوا في التكفير؛ فالخوارج يَكفِّرون، والمعتزلة يسمُّونه فاسقًا في منزلةٍ بين المنزلتين.</div></details><details class="qa"><summary>٣. بمَ رُدَّ على القول بالتخليد وبالتكفير؟</summary><div class="qa-a"><b>الإجابة:</b> بالتخليد: ﴿إِنَّ ٱللَّهَ لَا يَغْفِرُ أَن يُشْرَكَ بِهِۦ وَيَغْفِرُ مَا دُونَ ذَٰلِكَ لِمَن يَشَآءُ ۚ وَمَن يُشْرِكْ بِٱللَّهِ فَقَدْ ضَلَّ ضَلَٰلًۢا بَعِيدًا﴾ وخبر «من قال لا إله إلا الله دخل الجنة». وبالتكفير: أن الله خاطب العصاة بوصف الإيمان في ﴿وَإِن طَآئِفَتَانِ مِنَ ٱلْمُؤْمِنِينَ ٱقْتَتَلُوا۟ فَأَصْلِحُوا۟ بَيْنَهُمَا ۖ فَإِنۢ بَغَتْ إِحْدَىٰهُمَا عَلَى ٱلْأُخْرَىٰ فَقَٰتِلُوا۟ ٱلَّتِى تَبْغِى حَتَّىٰ تَفِىٓءَ إِلَىٰٓ أَمْرِ ٱللَّهِ ۚ فَإِن فَآءَتْ فَأَصْلِحُوا۟ بَيْنَهُمَا بِٱلْعَدْلِ وَأَقْسِطُوٓا۟ ۖ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُقْسِطِينَ﴾.</div></details><details class="qa"><summary>٤. ما الفرق بين الوعد والوعيد؟ وما مذهب الأشاعرة والماتريدية في الخلف فيهما؟</summary><div class="qa-a"><b>الإجابة:</b> الوعدُ ما وُعد به المتقون، والوعيدُ ما توُعِّد به العصاة. والوعدُ لا يتخلَّف عند الفريقين، واختلفوا في الوعيد: الأشاعرة يجيزون الخلف، والماتريدية يمنعونه، والتحقيق أنه لا خلاف.</div></details>
+</section><section class="section lesson-ar" id="s19">
+<h2>الموضوع التاسع عشر: صحائف الأعمال</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ٩٠–٩٢ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما المراد بصحف الأعمال؟</summary><div class="qa-a"><b>الإجابة:</b> هي التي سطَّرت فيها الملائكةُ كلَّ ما يفعله المرء في الدنيا.</div></details><details class="qa"><summary>٢. كيف يأخذ المؤمن والكافر كتابيهما؟</summary><div class="qa-a"><b>الإجابة:</b> المؤمنُ بيمينه إكرامًا له، والكافرُ بشماله من وراء ظهره.</div></details><details class="qa"><summary>٣. بمَ يأخذ المؤمن العاصي كتابه؟</summary><div class="qa-a"><b>الإجابة:</b> الراجحُ والمشهور أنه يأخذه بيمينه؛ لأنه مؤمن، وجزم بذلك الماوردي.</div></details><details class="qa"><summary>٤. ما حكم من أنكر صحائف الأعمال؟</summary><div class="qa-a"><b>الإجابة:</b> كافر؛ لأنها ثابتة بالكتاب والسنة والإجماع.</div></details>
+</section><section class="section lesson-ar" id="s20">
+<h2>الموضوع العشرون: المعلوم من الدين بالضرورة</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ١١٥ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما المقصود بالمعلوم من الدين بالضرورة؟</summary><div class="qa-a"><b>الإجابة:</b> ما يعلمه خواصُّ المسلمين وعوامُّهم، كوجوب الصلاة وحرمة الزنا.</div></details><details class="qa"><summary>٢. ما حكم من أنكر المعلوم من الدين بالضرورة؟ ولماذا؟</summary><div class="qa-a"><b>الإجابة:</b> كافر؛ لأن جحده مستلزمٌ لتكذيب النبي ﷺ، وذلك بعد إقامة الحجة عليه.</div></details><details class="qa"><summary>٣. هل يُكفَّر كلُّ من أنكر شيئًا مجمعًا عليه؟</summary><div class="qa-a"><b>الإجابة:</b> قيل نعم، والراجحُ لا يُكفَّر إلا إذا كان معلومًا من الدين بالضرورة.</div></details><details class="qa"><summary>٤. هل يشمل اعتقادُ الإباحة المحرَّماتِ التي حُرِّمت لعارض؟</summary><div class="qa-a"><b>الإجابة:</b> نعم عند الجمهور، كصوم يوم العيد فإن تحريمه لعارض، وخالف في ذلك البعض.</div></details>
+</section><section class="section lesson-ar" id="s21">
+<h2>الموضوع الحادي والعشرون: العرش والكرسي والقلم واللوح المحفوظ</h2>
+<p class="meta-line"><b>المصدر:</b> تيسير شرح جوهرة التوحيد — الجزء الثالث (السمعيات)، لجنة إعداد وتطوير المناهج بالأزهر الشريف، ط. ١٤٤٨هـ / ٢٠٢٦–٢٠٢٧م — ص ١٠٤–١٠٥ · ٤ أسئلة</p>
+<details class="qa"><summary>١. ما العرش وما الكرسي؟</summary><div class="qa-a"><b>الإجابة:</b> العرشُ جسمٌ عظيمٌ نورانيٌّ علويٌّ فوق العالم تحمله الملائكة، والكرسيُّ جسمٌ عظيمٌ نورانيٌّ تحت العرش فوق السماء السابعة.</div></details><details class="qa"><summary>٢. ما اللوح المحفوظ؟ وما دليله؟</summary><div class="qa-a"><b>الإجابة:</b> جسمٌ كتب فيه القلم بإذن الله ما كان وما يكون إلى يوم القيامة، ودليله: ﴿فِى لَوْحٍۢ مَّحْفُوظٍۭ﴾ و﴿إِنَّا نَحْنُ نُحْىِ ٱلْمَوْتَىٰ وَنَكْتُبُ مَا قَدَّمُوا۟ وَءَاثَٰرَهُمْ ۚ وَكُلَّ شَىْءٍ أَحْصَيْنَٰهُ فِىٓ إِمَامٍۢ مُّبِينٍۢ﴾.</div></details><details class="qa"><summary>٣. هل خلق الله هذه الأمور لحاجةٍ إليه؟</summary><div class="qa-a"><b>الإجابة:</b> لا؛ بل خلقها لحِكَمٍ تقصُر عقولنا عن إدراكها؛ فلم يُخلق العرشُ للارتقاء ولا الكرسيُّ للجلوس ولا القلمُ لاستحضار ما غاب عن علمه.</div></details><details class="qa"><summary>٤. من الكاتبون؟ وما عملهم؟</summary><div class="qa-a"><b>الإجابة:</b> هم الملائكة الكَتَبة؛ منهم من يكتب أفعال العباد، ومنهم من يكتب من اللوح المحفوظ في صحف الملائكة لتنفيذها.</div></details>
+</section>
+</main>
+
+<footer>مادة التوحيد — الصف الثالث الثانوي الأزهري</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>
