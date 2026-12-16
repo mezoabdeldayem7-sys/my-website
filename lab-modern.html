@@ -288,8 +288,9 @@ function wlColor(nm){
         var c1x=(catX+anX)/2,c1y=s0y-anR*.85;
         var px2=(1-t)*(1-t)*catX+2*(1-t)*t*c1x+t*t*anX;
         var py2=(1-t)*(1-t)*s0y+2*(1-t)*t*c1y+t*t*anCy;
-        ctx.beginPath();ctx.arc(px2,py2,7,0,Math.PI*2);ctx.fillStyle='rgba(85,219,166,.16)';ctx.fill();
-        ctx.beginPath();ctx.arc(px2,py2,3.2,0,Math.PI*2);ctx.fillStyle=P.ok;ctx.fill();
+        ctx.beginPath();ctx.arc(px2,py2,9,0,Math.PI*2);ctx.fillStyle='rgba(85,219,166,.2)';ctx.fill();
+        ctx.beginPath();ctx.arc(px2,py2,4.2,0,Math.PI*2);ctx.fillStyle=P.ok;ctx.fill();
+        ctx.strokeStyle=P.ok;ctx.lineWidth=1.4;ctx.stroke();
       }
     }
 
@@ -302,11 +303,11 @@ function wlColor(nm){
     ctx.fillStyle=P.bg==='#ffffff'?'#55687f':'#42566e';ctx.fill();ctx.stroke();
     ctx.beginPath();ctx.arc(0,0,7,0,Math.PI*2);ctx.fillStyle=beam;ctx.fill();
     ctx.restore();
-    ctx.fillStyle=P.muted;ctx.font='11px Arial';ctx.textAlign='center';ctx.fillText('λ = '+st.lam+' nm',lamp.x,lamp.y-30);
+    ctx.fillStyle=P.muted;ctx.font='11px Arial';ctx.textAlign='center';ctx.fillText('λ = '+st.lam+' nm',lamp.x,lamp.y+40);
 
     /* --- meters & supply --- */
     dial(ctx,amm.x,amm.y,amm.r,'A',k.emit?st.inten/100:0,P.ok,P);
-    dial(ctx,vol.x,vol.y,vol.r,'V',k.V0/6,P.accent,P);
+    dial(ctx,vol.x,vol.y,vol.r,'V',k.V0/5,P.accent,P);
     rr(ctx,sup.x-sup.w/2,sup.y-sup.h/2,sup.w,sup.h,7);ctx.fillStyle=P.bg==='#ffffff'?'#e8eef6':'#1b2a3d';ctx.fill();
     ctx.strokeStyle=P.axis;ctx.lineWidth=1.8;ctx.stroke();
     ctx.fillStyle=P.text;ctx.font='bold 10px Arial';ctx.textAlign='center';ctx.fillText('DC',sup.x-16,sup.y+4);
@@ -365,7 +366,7 @@ function wlColor(nm){
   document.getElementById('int').addEventListener('input',function(ev){st.inten=parseFloat(ev.target.value);readouts();draw();});
 
   var presets={
-    caesium:{phi:'2.10',lam:520,inten:60,msg:'سيزيوم بضوء أخضر ٥٢٠ نانومتر: طاقة الفوتون ٢.٣٨ eV أكبر من دالة الشغل ٢.١٠ eV، فالإلكترونات بتطلع.'},
+    caesium:{phi:'2.10',lam:520,inten:60,msg:'سيزيوم بضوء أخضر ٥٢٠ نانومتر: طاقة الفوتون ٢.٣٩ eV أكبر من دالة الشغل ٢.١٠ eV، فالإلكترونات بتطلع.'},
     zinc:{phi:'4.30',lam:520,inten:60,msg:'زنك بضوء أخضر: طاقة الفوتون أقل من دالة الشغل، فمفيش انبعاث — وزوّد الشدة زي ما تحب، مش هتفرق.'},
     stop:{phi:'2.10',lam:300,inten:60,msg:'جهد الإيقاف: عند ٣٠٠ نانومتر أقصى طاقة حركة بتطلع من الفرق E − φ، وجهد الإيقاف V₀ بيساويها عدديًا بالفولت.'},
     intensity:{phi:'2.10',lam:450,inten:100,msg:'تأثير الشدة: الشدة بتزوّد عدد الإلكترونات (قراءة الأميتر) لكن أقصى طاقة حركة ثابتة — لأن طاقة الفوتون بتتحدد بالطول الموجي.'}
