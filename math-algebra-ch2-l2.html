@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>نظرية ديموافر · الجبر</title>
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+</style>
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="نظرية ديموافر · الجبر">
+<meta property="og:description" content="شرح الدرس الثاني من الوحدة الثانية: نظرية ديموافر">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/math-algebra-ch2-l2.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مذكرة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="نظرية ديموافر · الجبر">
+<meta name="twitter:description" content="شرح الدرس الثاني من الوحدة الثانية: نظرية ديموافر">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">📐</span> الرياضيات</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero"><a class="back-link" href="math-algebra-ch2.html">→ رجوع لدروس الوحدة الثانية</a><span class="eyebrow">الوحدة الثانية: الأعداد المركبة · الدرس الثاني</span><h1>نظرية ديموافر</h1><p class="meta-line">الأس بيطلع على المقياس، وبيضرب في السعة. ومنها جذور أي معادلة.</p></section><section class="section lesson-ar" data-lesson-lang="ar"><p class="intro">نظرية ديموافر هي المفتاح اللي بيحوّل رفع عدد مركب لقوة كبيرة من ضرب طويل لحساب في سطر واحد. وفي الدرس ده كمان الجذور النونية: كل معادلة عⁿ = أ ليها ن جذر، كلهم على دايرة واحدة وبيكوّنوا مضلع منتظم.</p><section class="body-sec"><h2>١. نظرية ديموافر للأس الصحيح الموجب</h2><p>في الدرس اللي فات عرفنا إن الضرب في الصورة المثلثية بيضرب المقاييس ويجمع السعات. طيب لو ضربنا العدد في نفسه ن مرة؟ المقياس هيتضرب في نفسه ن مرة، والسعة هتتجمع ن مرة. النتيجة دي اسمها نظرية ديموافر:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">(جتا θ + ت جا θ)ⁿ = جتا نθ + ت جا نθ  ،  حيث ن عدد صحيح موجب</p><p>وبشكل أعم لأي عدد مركب ع = ل(جتا θ + ت جا θ):</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">عⁿ = لⁿ (جتا نθ + ت جا نθ)</p><div class="note">جوهر النظرية: <b>الأس بيطلع بره على المقياس، وبيضرب في السعة جوّه.</b> وده اللي بيخلي رفع الأعداد المركبة لقوى كبيرة عملية سهلة.</div></section><section class="body-sec"><h2>٢. مثال ١: استنتاج متطابقات جتا وجا</h2><p>عبر عن جتا ٣θ بدلالة قوى جتا θ.</p><p>من ناحية، ديموافر بتقول: (جتا θ + ت جا θ)³ = جتا ٣θ + ت جا ٣θ.</p><p>ومن ناحية تانية، نفك المفكوك بنظرية ذات الحدين:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">(جتا θ + ت جا θ)³ = جتا³θ + ٣جتا²θ(ت جا θ) + ٣جتا θ(ت جا θ)² + (ت جا θ)³</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">= جتا³θ + ٣ت جتا²θ جا θ − ٣جتا θ جا²θ − ت جا³θ</p><p>بمساواة الجزء الحقيقي في الطرفين:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">جتا ٣θ = جتا³θ − ٣جتا θ جا²θ = جتا³θ − ٣جتا θ(١ − جتا²θ)</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">= ٤جتا³θ − ٣جتا θ</p><div class="note">وبمساواة الجزء التخيلي تطلع متطابقة جا ٣θ = ٣جا θ − ٤جا³θ. الطريقة دي بتستخدم في استنتاج متطابقات الزوايا المضاعفة والثلاثية.</div></section><section class="body-sec"><h2>٣. نظرية ديموافر للأس النسبي الموجب</h2><p>لو الأس كسر موجب ١/ن، الجذر بيطلع بأكثر من قيمة:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">(جتا θ + ت جا θ)<sup>١/ن</sup> = جتا ((θ + ٢رπ) ÷ ن) + ت جا ((θ + ٢رπ) ÷ ن)</p><p>حيث ر = ٠، ١، ٢، …، ن − ١. السبب إن السعة غير منتهية القيمة: أي إضافة ٢π بتديك نفس العدد، لكنها بعد القسمة على ن بتديك زاوية مختلفة.</p><div class="note">عشان كده معادلة من الدرجة ن في الأعداد المركبة ليها ن جذر بالظبط، وكلهم على دائرة واحدة.</div></section><section class="body-sec"><h2>٤. مثال ٢: جذور معادلة من الدرجة الرابعة</h2><p>أوجد بالصورة المثلثية والأسية الجذور الأربعة للمعادلة ع⁴ = ٨ − ٨√٣ ت.</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">ل = √(٨² + (٨√٣)²) = √(٦٤ + ١٩٢) = ١٦  ،  ظا θ = −٨√٣ ÷ ٨ = −√٣</p><p>العدد في الربع الرابع، إذن θ = −π/٣:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">ع⁴ = ١٦(جتا (−π/٣) + ت جا (−π/٣))</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">ع = ٢(جتا ((−π/٣ + ٢رπ) ÷ ٤) + ت جا ((−π/٣ + ٢رπ) ÷ ٤))</p><p>وبالتعويض بـ ر = ٠، ١، ٢، ٣:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">ر = ٠ : ع = ٢(جتا (−π/١٢) + ت جا (−π/١٢))</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">ر = ١ : ع = ٢(جتا (٥π/١٢) + ت جا (٥π/١٢))</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">ر = ٢ : ع = ٢(جتا (١١π/١٢) + ت جا (١١π/١٢))</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">ر = ٣ : ع = ٢(جتا (١٧π/١٢) + ت جا (١٧π/١٢))</p><div class="note">لاحظ إن الجذور الأربعة كلهم مقياسهم ٢، والزوايا بينهم متساوية (٢π ÷ ٤ = π/٢). وده معناه إنهم رؤوس مربع على دائرة نصف قطرها ٢.</div></section><section class="body-sec"><h2>٥. الجذور النونية للعدد المركب</h2><p>المعادلة عⁿ = أ، حيث أ عدد مركب، ليها ن جذر. وكلهم على دائرة مركزها نقطة الأصل ونصف قطرها |أ|<sup>١/ن</sup>، وبيقسموا الدائرة لـ ن أقواس متساوية، يعني بيكوّنوا مضلعًا منتظمًا عدد أضلاعه ن.</p><p><b>مثال ٣:</b> أوجد جذور المعادلة ع³ = ١ ومثّلهم على مستوى أرجاند.</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">١ = جتا ٠ + ت جا ٠  ،  إذن ع = جتا (٢رπ ÷ ٣) + ت جا (٢رπ ÷ ٣)</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">ر = ٠ : ع = جتا ٠ + ت جا ٠ = ١</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">ر = ١ : ع = جتا (٢π/٣) + ت جا (٢π/٣) = −١/٢ + (√٣/٢)ت</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">ر = ٢ : ع = جتا (٤π/٣) + ت جا (٤π/٣) = −١/٢ − (√٣/٢)ت</p><p>الجذور التلاتة مقياسهم ١، والزوايا بينهم ١٢٠°، فهم رؤوس مثلث متساوي الأضلاع مرسوم جوّه دايرة الوحدة.</p><p><b>مثال ٤:</b> أوجد الجذور التربيعية للعدد ٣ + ٤ت.</p><p>نفرض أن (س + ص ت)² = ٣ + ٤ت، وبفك الطرف الأيسر ومساواة الجزأين:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">س² − ص² = ٣  … (١)  ،  ٢س ص = ٤  … (٢)</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">وبجمع مربعي المعادلتين: (س² + ص²)² = ٩ + ١٦ = ٢٥  ∴  س² + ص² = ٥  … (٣)</p><p>من (١) و (٣): س² = ٤ و ص² = ١. ومن (٢) الإشارتان متشابهتان، إذن الجذران:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">٢ + ت  ،  −٢ − ت</p><div class="note">طريقة «الفرض والمساواة» دي هي الطريقة العامة لإيجاد الجذر التربيعي لعدد مركب بالصورة الجبرية.</div></section><section class="body-sec"><h2>٦. مثال ٥: حل معادلة تربيعية في ك</h2><p>أوجد في ك مجموعة حل المعادلة س² − ٢س + ٥ = ٠.</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">س = (٢ ± √(٤ − ٢٠)) ÷ ٢ = (٢ ± √(−١٦)) ÷ ٢ = (٢ ± ٤ت) ÷ ٢</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">س = ١ + ٢ت  أو  س = ١ − ٢ت</p><p>والجذران مترافقان، ومجموعهما ٢ (معامل س بإشارة مخالفة) وحاصل ضربهما ٥ (الحد المطلق).</p><div class="note">أي معادلة تربيعية في ك ليها حل دائمًا، ولو المميز سالب الحل بيكون عددين مركبين مترافقين.</div></section><section class="body-sec"><h2>٧. أسئلة على الدرس</h2><details class="qa"><summary>١) استخدم نظرية ديموافر لإيجاد (١ + ت)⁸.</summary><div class="qa-a"><b>الإجابة:</b> ١ + ت = √٢(جتا π/٤ + ت جا π/٤)، إذن (١+ت)⁸ = (√٢)⁸(جتا ٢π + ت جا ٢π) = ١٦.</div></details><details class="qa"><summary>٢) عبر عن جا ٣θ بدلالة جا θ.</summary><div class="qa-a"><b>الإجابة:</b> من الجزء التخيلي في مفكوك (جتا θ + ت جا θ)³: جا ٣θ = ٣جا θ − ٤جا³θ.</div></details><details class="qa"><summary>٣) أوجد الجذور التكعيبية للعدد ٨.</summary><div class="qa-a"><b>الإجابة:</b> ٨ = ٨(جتا ٠ + ت جا ٠)، والجذور: ٢، ٢(جتا ٢π/٣ + ت جا ٢π/٣) = −١ + √٣ ت، و ٢(جتا ٤π/٣ + ت جا ٤π/٣) = −١ − √٣ ت.</div></details><details class="qa"><summary>٤) أوجد الجذرين التربيعيين للعدد ٥ − ١٢ت.</summary><div class="qa-a"><b>الإجابة:</b> س² − ص² = ٥ و ٢س ص = −١٢ و س² + ص² = ١٣، إذن س² = ٩ و ص² = ٤، والإشارتان مختلفتان: الجذران ٣ − ٢ت و −٣ + ٢ت.</div></details><details class="qa"><summary>٥) حل في ك: س² + ٤س + ١٣ = ٠.</summary><div class="qa-a"><b>الإجابة:</b> س = (−٤ ± √(١٦ − ٥٢)) ÷ ٢ = (−٤ ± ٦ت) ÷ ٢ = −٢ ± ٣ت.</div></details><details class="qa"><summary>٦) أوجد الجذور الرابعة للعدد ١٦.</summary><div class="qa-a"><b>الإجابة:</b> ١٦ = ١٦(جتا ٠ + ت جا ٠)، والجذور مقياسها ٢ وزواياها ٠، π/٢، π، ٣π/٢: ٢، ٢ت، −٢، −٢ت.</div></details></section><div class="lesson-nav"><a href="math-algebra-ch2-l1.html">→ الدرس السابق: الصورة المثلثية</a><a href="math-algebra-ch2-l3.html">الدرس التالي: الجذور التكعيبية للواحد الصحيح ←</a></div></section>
+</main>
+<footer>منهج الرياضيات للصف الثالث الثانوي</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>
