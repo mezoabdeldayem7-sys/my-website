@@ -23,9 +23,58 @@ function cairoToday() {
   }).format(new Date());
 }
 
+/* ==========================================================
+   ?nolog=1 : المتصفح ده مش زائر (متصفح الفحص أو متصفح المالك)
+   ?nolog=0 : إلغاء التعليم والرجوع للعدّ العادي
+   التعليم بيتحفظ في المتصفح، والباراميتر بيتشال من العنوان
+   ========================================================== */
+const NOLOG_KEY = "mezo_nolog";
+
+function nologParam() {
+  try {
+    const m = /[?&]nolog=([01])(?:&|$)/.exec(location.search || "");
+    return m ? m[1] : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function isNologBrowser() {
+  try {
+    return localStorage.getItem(NOLOG_KEY) === "1";
+  } catch (e) {
+    return false;
+  }
+}
+
+/* يطبّق الباراميتر لو موجود: يثبّت/يلغي العلم ويشيل الباراميتر من العنوان */
+function applyNologParam() {
+  const flag = nologParam();
+  if (flag === null) return;
+  try {
+    if (flag === "0") localStorage.removeItem(NOLOG_KEY);
+    else localStorage.setItem(NOLOG_KEY, "1");
+  } catch (e) {}
+  try {
+    const params = new URLSearchParams(location.search);
+    params.delete("nolog");
+    const q = params.toString();
+    const clean = location.pathname + (q ? "?" + q : "") + (location.hash || "");
+    history.replaceState(null, "", clean);
+  } catch (e) {}
+}
+
+/* الباراميتر بيتقري قبل ما يتشال من العنوان */
+const INITIAL_NOLOG = nologParam();
+
+applyNologParam();
+
 /* متصفح المالك أو متصفح الفحص: مفيش أي تسجيل خالص.
-   المفتاح بيتحط لما حد يسجل دخول ناجح في admin.html على نفس الـorigin. */
+   المفتاح بيتحط لما حد يسجل دخول ناجح في admin.html على نفس الـorigin.
+   وكمان لو المتصفح متعلّم بـ?nolog=1 (أو الباراميتر موجود في اللينك الحالي). */
 function isOwnerBrowser() {
+  if (INITIAL_NOLOG !== null) return true; /* الصفحة اللي فيها الباراميتر نفسه متتعدش */
+  if (isNologBrowser()) return true;
   try {
     return localStorage.getItem("mezo_owner") === "1";
   } catch (e) {
