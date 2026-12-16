@@ -1324,6 +1324,8 @@ function renderDevice(d){
   knob.addEventListener("pointercancel",end);
  });
 
+ uprightText(el.querySelector(".device-rotor"),d.rot||0);
+
  el.querySelectorAll(".terminal").forEach(t=>{
   t.addEventListener("pointerdown",e=>e.stopPropagation());
   t.addEventListener("click",e=>{
@@ -1406,8 +1408,12 @@ function terminalPosition(point){
  if(!d)return{x:0,y:0};
  const node=document.querySelector(`#device-${d.id} .terminal.${point.side}`);
  if(node){
-  const r=node.getBoundingClientRect(),labRect=lab.getBoundingClientRect();
-  return{x:r.left+r.width/2-labRect.left,y:r.top+r.height/2-labRect.top};
+  const r=node.getBoundingClientRect(),svgRect=wireLayer.getBoundingClientRect();
+  const sx=lab.clientWidth/(svgRect.width||1),sy=lab.clientHeight/(svgRect.height||1);
+  return{
+   x:(r.left+r.width/2-svgRect.left)*sx,
+   y:(r.top+r.height/2-svgRect.top)*sy
+  };
  }
  return{x:d.x+(point.side==="a"?-52:52),y:d.y+2};
 }
@@ -1419,6 +1425,7 @@ function setDeviceRot(d,deg){
  if(rotor)rotor.style.transform=`rotate(${value}deg)`;
  const badge=document.querySelector(`#device-${d.id} .rot-badge`);
  if(badge)badge.textContent=Math.round(value)+"°";
+ if(rotor)uprightText(rotor,value);
  if(selected&&selected.id===d.id){
   const range=document.getElementById("deviceRotRange");
   const out=document.getElementById("deviceRotValue");
@@ -1426,6 +1433,13 @@ function setDeviceRot(d,deg){
   if(out)out.textContent=Math.round(value)+"°";
  }
  drawWires();
+}
+
+function uprightText(rotor,deg){
+ rotor.querySelectorAll("svg text").forEach(t=>{
+  const x=t.getAttribute("x")||"0",y=t.getAttribute("y")||"0";
+  t.setAttribute("transform",deg?`rotate(${-deg} ${x} ${y})`:"");
+ });
 }
 
 function roundedPath(points,radius=16){
