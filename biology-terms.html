@@ -1,0 +1,207 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e14"><meta name="description" content="كل مصطلحات الأحياء في المنهج بتعريفاتها، مرتبة فصل فصل، مع بحث سريع."><title>مصطلحات الأحياء | الكميات والمصطلحات</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="print-watermark.css"><script src="i18n.js"></script><style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--gold);font-size:18px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link,.theme-fallback{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
+.progress-wrap{height:3px;background:#222b38}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
+.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
+.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"⚡";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
+.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:720px;color:var(--muted);margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
+.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+.nav-list{display:grid;gap:5px}
+.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
+.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
+.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px}
+.content{min-width:0}
+.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:17px;box-shadow:0 8px 25px #0002}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
+h2.section-title{font-size:22px;margin:0;color:var(--gold2)}
+.lesson-section p{color:#d5dce7;margin:10px 0}
+.points{list-style:none;padding:0;margin:12px 0}
+.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.points li:before{content:"✓";position:absolute;right:13px;color:var(--gold);font-weight:bold}
+.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:#3b3014;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
+.callout strong{color:var(--gold2)}
+.formula{margin:16px 0;padding:19px;text-align:center;border-radius:14px;background:#090e17;border:1px solid #80682d}
+.formula .eq{font-size:clamp(23px,4vw,31px);font-weight:800;color:var(--gold2);direction:ltr;unicode-bidi:isolate}
+.formula small{display:block;color:var(--muted);margin-top:6px}
+.example{margin-top:15px;padding:17px;border-radius:13px;background:var(--panel2);border-right:4px solid var(--gold)}
+.example h3{margin:0 0 8px;color:var(--gold2);font-size:17px}
+.solution{padding:10px 13px;margin-top:10px;background:#ffffff08;border-radius:9px;color:#dce4ef}
+.answer{color:var(--gold2);font-weight:bold}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:450px}
+th,td{padding:12px;border:1px solid var(--line);text-align:center}
+th{background:#e8bd4c18;color:var(--gold2)}
+td{color:#d9e0eb}
+.quiz-intro{color:var(--muted);font-size:14px}
+.question{padding:17px;margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:13px}
+.question h3{font-size:16px;margin:0 0 12px}
+.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;margin:7px 0;border:1px solid #293548;border-radius:9px;cursor:pointer;color:#dbe2ec}
+.option:hover{border-color:#9c7c32;background:#e8bd4c0b}
+.option input{margin-top:7px;accent-color:var(--gold)}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:11px 19px;font-weight:bold;cursor:pointer}
+.primary-btn{background:var(--gold);color:#16120a}
+.secondary-btn{background:#273244;color:#eef2f7}
+#quiz-result{display:none;margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--line);background:#ffffff08}
+#quiz-result strong{color:var(--gold2)}
+.quiz-feedback{font-size:13px;color:var(--muted);margin-top:10px}
+.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode td,body.light-mode .option{color:#344052}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .formula{background:#f8f8f5}
+body.light-mode .example{background:#f7f8fa}
+body.light-mode .callout{color:#574719}
+body.light-mode .option{border-color:#d9dee7}
+body.light-mode .secondary-btn{background:#e2e7ef;color:#17202d}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:600px){.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link,.theme-fallback{padding:7px 9px;font-size:11px}.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-heading{align-items:flex-start}.section-title{font-size:19px!important}.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}.hero-card:after{font-size:75px}.formula{padding:14px}}
+
+
+.m{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.solution p{unicode-bidi:plaintext;text-align:right}
+td{unicode-bidi:plaintext}
+.points li{unicode-bidi:plaintext}
+.formula small{unicode-bidi:plaintext}
+.td{unicode-bidi:normal;direction:rtl}
+.solution p{unicode-bidi:normal;direction:rtl;text-align:right}
+.example p{direction:rtl}
+
+.fig{margin:16px 0;padding:14px;border-radius:14px;background:#090e17;border:1px solid var(--line);text-align:center}
+.fig svg{width:100%;max-width:420px;height:auto}
+.fig img{width:100%;max-width:520px;height:auto;display:block;margin:auto;border-radius:10px;background:#fff}
+.fig figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+body.light-mode .fig{background:#f8f8f5}
+@media(max-width:600px){table{min-width:0}th,td{padding:8px 6px;font-size:13px}.table-wrap{overflow-x:visible}}
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.lesson-tile-wrap{display:flex;flex-direction:column;gap:7px}
+.lesson-tile-wrap a.tile-sum{display:block;padding:9px 12px;border:1px dashed var(--line);border-radius:11px;text-align:center;text-decoration:none;color:var(--muted);font-size:13px;background:var(--panel2)}
+.lesson-tile-wrap a.tile-sum:hover{color:var(--gold2);border-color:#80682d}
+.chapter-grid a.lesson-tile{display:block;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none}
+.chapter-grid a.lesson-tile:hover{border-color:#80682d}
+.lesson-tile b{display:block;color:var(--gold2);font-size:13px;margin-bottom:6px}
+.lesson-tile strong{display:block;font-size:16px;margin-bottom:6px}
+.lesson-tile span{color:var(--muted);font-size:13px}
+.mindmap-wrap{background:#090e17;border:1px solid var(--line);border-radius:16px;padding:14px}
+.mmap-center{margin:0 auto 18px;max-width:520px;text-align:center;padding:20px 16px;border-radius:18px;background:linear-gradient(135deg,#3a2f12,#1a1409);border:1px solid #80682d}
+.mmap-center b{display:block;color:var(--gold2);font-size:19px;margin-bottom:4px}
+.mmap-center span{display:block;color:#e6d9b4;font-size:14px}
+.mmap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mmap-branch{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px}
+.mmap-branch h4{margin:0 0 8px;color:var(--gold2);font-size:15px}
+.mmap-branch ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:13px;line-height:1.85}
+.mmap-branch li{unicode-bidi:plaintext}
+details.sol{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel2)}
+details.sol summary{cursor:pointer;color:var(--gold2);font-weight:700}
+details.sol[open] summary{margin-bottom:8px}
+
+
+.filterbar{position:sticky;top:54px;z-index:40;background:#0d121bf2;backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 16px}
+.search-in{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-family:inherit;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit}
+.chip.on{background:#e8bd4c1f;border-color:#80682d;color:var(--gold2);font-weight:700}
+.count{color:var(--muted);font-size:12px;margin-top:9px}
+.ch-group{margin:20px 0 4px;padding:9px 13px;border-radius:12px;background:#e8bd4c0f;border-right:4px solid var(--gold);color:var(--gold2);font-size:15px;font-weight:700}
+.qty-table{width:100%;border-collapse:collapse;min-width:0}
+.qty-table th,.qty-table td{padding:10px 8px;border:1px solid var(--line);font-size:13.5px;text-align:right;vertical-align:top}
+.qty-table th{background:#e8bd4c18;color:var(--gold2);font-size:13px}
+.qty-table td .m{font-weight:700;color:var(--gold2)}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid #283243;color:#aab4c3}
+.tag.vec{border-color:#7a5b1f;color:#e8bd4c}
+.empty{display:none;padding:16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+body.light-mode .filterbar{background:#fffffff2}
+body.light-mode .tag{color:#5e6877}
+@media(max-width:640px){
+ .filterbar{top:50px;padding:10px}
+ .qty-table thead{display:none}
+ .qty-table tr{display:block;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:8px 11px;background:var(--panel2)}
+ .qty-table td{display:block;border:0;padding:3px 0;font-size:13px}
+ .qty-table td:before{content:attr(data-label) " · ";color:var(--gold);font-weight:700;font-size:11.5px}
+ .qty-table td:first-child{font-size:15px;padding-bottom:6px}
+ .qty-table td:first-child:before{display:none}
+}
+</style></head><body><header class="topbar"><div class="topbar-inner"><div class="brand">🧬 الأحياء</div><div class="top-actions"><a class="top-link" href="biology.html">الأحياء</a><a class="top-link" href="biology-question-bank.html">بنك الأسئلة</a></div></div><div class="progress-wrap"><div class="progress-bar" id="readingProgress"></div></div></header><section class="hero"><div class="hero-card"><span class="eyebrow">🧬 الأحياء · المصطلحات</span><h1>مصطلحات <span>الأحياء</span></h1><p>كل مصطلح في المنهج بتعريفه، مرتب فصل فصل، وفي بحث فوق تقدر تكتب أي كلمة وتوصله في ثانية. مفيد للمراجعة السريعة قبل الامتحان.</p><div class="hero-meta"><span class="meta-chip">🔎 ٦٢ مصطلح</span><span class="meta-chip">📚 ٦ فصول</span><span class="meta-chip">🔍 بحث وفلترة</span></div></div></section><div class="layout"><aside class="sidebar"><h2>الفصول</h2><nav class="nav-list"><a href="#ch1">فصل ١ · الدعامة والحركة</a><a href="#ch2">فصل ٢ · التنسيق الهرموني</a><a href="#ch3">فصل ٣ · التكاثر</a><a href="#ch4">فصل ٤ · المناعة</a><a href="#ch5">فصل ٥ · المادة الوراثية</a><a href="#ch6">فصل ٦ · RNA والتكنولوجيا</a></nav><div class="sidebar-note">التعريفات مكتوبة بنفس صياغة شرح الدروس على الموقع.</div></aside><main class="content"><div class="filterbar"><input class="search-in" id="qtySearch" type="search" placeholder="دوّر على مصطلح أو كلمة…" aria-label="بحث في المصطلحات"><div class="chips"><button class="chip on" data-ch="all" type="button">كل الفصول</button><button class="chip" data-ch="1" type="button">فصل ١</button><button class="chip" data-ch="2" type="button">فصل ٢</button><button class="chip" data-ch="3" type="button">فصل ٣</button><button class="chip" data-ch="4" type="button">فصل ٤</button><button class="chip" data-ch="5" type="button">فصل ٥</button><button class="chip" data-ch="6" type="button">فصل ٦</button></div><div class="count" id="qtyCount"></div></div><section class="lesson-section"><h2 class="ch-group" id="ch1">الفصل الأول: الدعامة والحركة في الكائنات الحية <span style="color:var(--muted);font-size:12px;font-weight:400">(١٢ مصطلح)</span></h2><table class="qty-table"><thead><tr><th>المصطلح</th><th>التعريف</th></tr></thead><tbody><tr class="qty" data-ch="1" data-t="الدعامة قدرة الكائن الحي على المحافظة على شكله ووضع أعضائه؛ في النبات نسيجية، وفي الإنسان هيكلية."><td>الدعامة</td><td data-label="التعريف">قدرة الكائن الحي على المحافظة على شكله ووضع أعضائه؛ في النبات نسيجية، وفي الإنسان هيكلية.</td></tr><tr class="qty" data-ch="1" data-t="البارانشيمي نسيج نباتي بسيط جداره رقيق من السليلوز، وظيفته دعامة ضغط وتخزين الغذاء."><td>البارانشيمي</td><td data-label="التعريف">نسيج نباتي بسيط جداره رقيق من السليلوز، وظيفته دعامة ضغط وتخزين الغذاء.</td></tr><tr class="qty" data-ch="1" data-t="الكولنشيمي نسيج نباتي جداره سميك غير منتظم (بكتين وسليلوز)، بيدي دعامة مرنة في الأعضاء النامية."><td>الكولنشيمي</td><td data-label="التعريف">نسيج نباتي جداره سميك غير منتظم (بكتين وسليلوز)، بيدي دعامة مرنة في الأعضاء النامية.</td></tr><tr class="qty" data-ch="1" data-t="الإسكلرنشيمي نسيج نباتي ميت جداره سميك جدًا وبه لجنين، بيدي دعامة صلبة (ألياف وخلايا حجرية)."><td>الإسكلرنشيمي</td><td data-label="التعريف">نسيج نباتي ميت جداره سميك جدًا وبه لجنين، بيدي دعامة صلبة (ألياف وخلايا حجرية).</td></tr><tr class="qty" data-ch="1" data-t="الخشب نسيج نباتي مركب من قصيبات وأوعية خشبية وألياف وبارانشيم، ينقل الماء والأملاح ويدّي دعامة."><td>الخشب</td><td data-label="التعريف">نسيج نباتي مركب من قصيبات وأوعية خشبية وألياف وبارانشيم، ينقل الماء والأملاح ويدّي دعامة.</td></tr><tr class="qty" data-ch="1" data-t="اللحاء نسيج نباتي مركب من أنابيب غربالية وخلايا مرافقة وألياف، ينقل الغذاء ويدّي دعامة."><td>اللحاء</td><td data-label="التعريف">نسيج نباتي مركب من أنابيب غربالية وخلايا مرافقة وألياف، ينقل الغذاء ويدّي دعامة.</td></tr><tr class="qty" data-ch="1" data-t="الانتحاء نمو عضو نباتي في اتجاه مؤثر خارجي زي الضوء أو الجاذبية أو الماء أو اللمس."><td>الانتحاء</td><td data-label="التعريف">نمو عضو نباتي في اتجاه مؤثر خارجي زي الضوء أو الجاذبية أو الماء أو اللمس.</td></tr><tr class="qty" data-ch="1" data-t="العضلات الهيكلية عضلات إرادية مخططة أسطوانية متعددة الأنوية، مرتبطة بالهيكل العظمي ومسؤولة عن الحركة."><td>العضلات الهيكلية</td><td data-label="التعريف">عضلات إرادية مخططة أسطوانية متعددة الأنوية، مرتبطة بالهيكل العظمي ومسؤولة عن الحركة.</td></tr><tr class="qty" data-ch="1" data-t="العضلات الملساء عضلات لا إرادية مغزلية بنواة واحدة، موجودة في جدر الأمعاء والأوعية."><td>العضلات الملساء</td><td data-label="التعريف">عضلات لا إرادية مغزلية بنواة واحدة، موجودة في جدر الأمعاء والأوعية.</td></tr><tr class="qty" data-ch="1" data-t="العضلة القلبية عضلة لا إرادية مخططة متفرعة، موجودة في القلب."><td>العضلة القلبية</td><td data-label="التعريف">عضلة لا إرادية مخططة متفرعة، موجودة في القلب.</td></tr><tr class="qty" data-ch="1" data-t="الساركومير أصغر وحدة تركيبية ووظيفية في الليفة العضلية، فيه خيوط أكتين رفيعة وميوسين سميكة وخطوط Z."><td>الساركومير</td><td data-label="التعريف">أصغر وحدة تركيبية ووظيفية في الليفة العضلية، فيه خيوط أكتين رفيعة وميوسين سميكة وخطوط Z.</td></tr><tr class="qty" data-ch="1" data-t="التعب العضلي نقص قدرة العضلة على الانقباض بسبب تراكم حمض اللاكتيك ونقص الأكسجين والطاقة."><td>التعب العضلي</td><td data-label="التعريف">نقص قدرة العضلة على الانقباض بسبب تراكم حمض اللاكتيك ونقص الأكسجين والطاقة.</td></tr></tbody></table><h2 class="ch-group" id="ch2">الفصل الثاني: التنسيق الهرموني <span style="color:var(--muted);font-size:12px;font-weight:400">(١٠ مصطلح)</span></h2><table class="qty-table"><thead><tr><th>المصطلح</th><th>التعريف</th></tr></thead><tbody><tr class="qty" data-ch="2" data-t="الهرمون النباتي مادة عضوية بتتكون بكميات ضئيلة في جزء من النبات وبتنتقل لجزء تاني فتأثر على نموه."><td>الهرمون النباتي</td><td data-label="التعريف">مادة عضوية بتتكون بكميات ضئيلة في جزء من النبات وبتنتقل لجزء تاني فتأثر على نموه.</td></tr><tr class="qty" data-ch="2" data-t="الأوكسين هرمون نمو بينتقل قطبيًا لأسفل، بيستطيل الخلايا وبيسبب الانتحاءات والسيادة القمية."><td>الأوكسين</td><td data-label="التعريف">هرمون نمو بينتقل قطبيًا لأسفل، بيستطيل الخلايا وبيسبب الانتحاءات والسيادة القمية.</td></tr><tr class="qty" data-ch="2" data-t="السيادة القمية تثبيط القمة النامية للبراعم الجانبية بسبب الأوكسين."><td>السيادة القمية</td><td data-label="التعريف">تثبيط القمة النامية للبراعم الجانبية بسبب الأوكسين.</td></tr><tr class="qty" data-ch="2" data-t="الجبريلين هرمون بيستطيل الساق وبيكسر سكون البذور."><td>الجبريلين</td><td data-label="التعريف">هرمون بيستطيل الساق وبيكسر سكون البذور.</td></tr><tr class="qty" data-ch="2" data-t="الإيثيلين هرمون غازي بينضج الثمار وبيسقط الأوراق والثمار."><td>الإيثيلين</td><td data-label="التعريف">هرمون غازي بينضج الثمار وبيسقط الأوراق والثمار.</td></tr><tr class="qty" data-ch="2" data-t="حمض الأبسيسيك هرمون مثبط بيسبب سكون البذور وغلق الثغور عند الجفاف."><td>حمض الأبسيسيك</td><td data-label="التعريف">هرمون مثبط بيسبب سكون البذور وغلق الثغور عند الجفاف.</td></tr><tr class="qty" data-ch="2" data-t="الخلايا المستهدفة خلايا لها مستقبلات خاصة بالهرمون فيأثر عليها."><td>الخلايا المستهدفة</td><td data-label="التعريف">خلايا لها مستقبلات خاصة بالهرمون فيأثر عليها.</td></tr><tr class="qty" data-ch="2" data-t="الغدة النخامية سيدة الغدد، بتفرز هرمونات بتتحكم في باقي الغدد."><td>الغدة النخامية</td><td data-label="التعريف">سيدة الغدد، بتفرز هرمونات بتتحكم في باقي الغدد.</td></tr><tr class="qty" data-ch="2" data-t="ADH هرمون من الجزء العصبي للنخامية بيزود إعادة امتصاص الماء في الكلية."><td>ADH</td><td data-label="التعريف">هرمون من الجزء العصبي للنخامية بيزود إعادة امتصاص الماء في الكلية.</td></tr><tr class="qty" data-ch="2" data-t="الجويتر تضخم الغدة الدرقية بسبب نقص اليود."><td>الجويتر</td><td data-label="التعريف">تضخم الغدة الدرقية بسبب نقص اليود.</td></tr></tbody></table><h2 class="ch-group" id="ch3">الفصل الثالث: التكاثر في الكائنات الحية <span style="color:var(--muted);font-size:12px;font-weight:400">(١٠ مصطلح)</span></h2><table class="qty-table"><thead><tr><th>المصطلح</th><th>التعريف</th></tr></thead><tbody><tr class="qty" data-ch="3" data-t="التكاثر إنتاج أفراد جديدة تضمن استمرار النوع."><td>التكاثر</td><td data-label="التعريف">إنتاج أفراد جديدة تضمن استمرار النوع.</td></tr><tr class="qty" data-ch="3" data-t="الانشطار الثنائي انقسام الخلية لنصفين متساويين، في الأميبا والبكتيريا."><td>الانشطار الثنائي</td><td data-label="التعريف">انقسام الخلية لنصفين متساويين، في الأميبا والبكتيريا.</td></tr><tr class="qty" data-ch="3" data-t="التبرعم نمو برعم صغير على الكائن ثم انفصاله، في الخميرة والهيدرا."><td>التبرعم</td><td data-label="التعريف">نمو برعم صغير على الكائن ثم انفصاله، في الخميرة والهيدرا.</td></tr><tr class="qty" data-ch="3" data-t="التوالد البكري نمو بويضة بدون إخصاب."><td>التوالد البكري</td><td data-label="التعريف">نمو بويضة بدون إخصاب.</td></tr><tr class="qty" data-ch="3" data-t="التلقيح انتقال الأمشاج (أو حبوب اللقاح) لمكان الإخصاب."><td>التلقيح</td><td data-label="التعريف">انتقال الأمشاج (أو حبوب اللقاح) لمكان الإخصاب.</td></tr><tr class="qty" data-ch="3" data-t="الإخصاب اندماج نواة المشيج المذكر والمؤنث لتكوين اللاقحة."><td>الإخصاب</td><td data-label="التعريف">اندماج نواة المشيج المذكر والمؤنث لتكوين اللاقحة.</td></tr><tr class="qty" data-ch="3" data-t="الإخصاب المزدوج اندماجان في النبات الزهري ينتجا اللاقحة 2ن والإندوسبرم 3ن."><td>الإخصاب المزدوج</td><td data-label="التعريف">اندماجان في النبات الزهري ينتجا اللاقحة 2ن والإندوسبرم 3ن.</td></tr><tr class="qty" data-ch="3" data-t="الإثمار العذري تكوين ثمار بدون إخصاب فمفيش بذور."><td>الإثمار العذري</td><td data-label="التعريف">تكوين ثمار بدون إخصاب فمفيش بذور.</td></tr><tr class="qty" data-ch="3" data-t="الجسم الأصفر يتكون بعد الإباضة ويفرز البروجسترون."><td>الجسم الأصفر</td><td data-label="التعريف">يتكون بعد الإباضة ويفرز البروجسترون.</td></tr><tr class="qty" data-ch="3" data-t="المشيمة عضو لتبادل الغذاء والأكسجين والفضلات بين الأم والجنين."><td>المشيمة</td><td data-label="التعريف">عضو لتبادل الغذاء والأكسجين والفضلات بين الأم والجنين.</td></tr></tbody></table><h2 class="ch-group" id="ch4">الفصل الرابع: المناعة <span style="color:var(--muted);font-size:12px;font-weight:400">(١٠ مصطلح)</span></h2><table class="qty-table"><thead><tr><th>المصطلح</th><th>التعريف</th></tr></thead><tbody><tr class="qty" data-ch="4" data-t="المناعة التركيبية وسائل ثابتة في تركيب النبات تمنع دخول الميكروب أو انتشاره."><td>المناعة التركيبية</td><td data-label="التعريف">وسائل ثابتة في تركيب النبات تمنع دخول الميكروب أو انتشاره.</td></tr><tr class="qty" data-ch="4" data-t="التيلوزات خلايا بارانشيمية تنتفخ وتسد الوعاء الخشبي."><td>التيلوزات</td><td data-label="التعريف">خلايا بارانشيمية تنتفخ وتسد الوعاء الخشبي.</td></tr><tr class="qty" data-ch="4" data-t="الأنتيجين مادة غريبة تحفز الجهاز المناعي."><td>الأنتيجين</td><td data-label="التعريف">مادة غريبة تحفز الجهاز المناعي.</td></tr><tr class="qty" data-ch="4" data-t="الجسم المضاد بروتين Y تفرزه الخلايا البلازمية وبيرتبط بالأنتيجين."><td>الجسم المضاد</td><td data-label="التعريف">بروتين Y تفرزه الخلايا البلازمية وبيرتبط بالأنتيجين.</td></tr><tr class="qty" data-ch="4" data-t="الخلية البائية خلية ليمفاوية تنضج في نخاع العظم وتفرز أجسامًا مضادة."><td>الخلية البائية</td><td data-label="التعريف">خلية ليمفاوية تنضج في نخاع العظم وتفرز أجسامًا مضادة.</td></tr><tr class="qty" data-ch="4" data-t="الخلية التائية خلية ليمفاوية تنضج في التيموس، مساعدة CD4 أو قاتلة CD8."><td>الخلية التائية</td><td data-label="التعريف">خلية ليمفاوية تنضج في التيموس، مساعدة CD4 أو قاتلة CD8.</td></tr><tr class="qty" data-ch="4" data-t="البلعمة ابتلاع الميكروب في فجوة هضمية."><td>البلعمة</td><td data-label="التعريف">ابتلاع الميكروب في فجوة هضمية.</td></tr><tr class="qty" data-ch="4" data-t="الإنترلوكينات مواد كيميائية تنشط الخلايا المناعية وتسبب الحمى والالتهاب."><td>الإنترلوكينات</td><td data-label="التعريف">مواد كيميائية تنشط الخلايا المناعية وتسبب الحمى والالتهاب.</td></tr><tr class="qty" data-ch="4" data-t="خلايا الذاكرة خلايا تفضل بعد الشفاء وتسرع الاستجابة الثانوية."><td>خلايا الذاكرة</td><td data-label="التعريف">خلايا تفضل بعد الشفاء وتسرع الاستجابة الثانوية.</td></tr><tr class="qty" data-ch="4" data-t="المناعة الذاتية هجوم الجهاز المناعي على أنسجة الجسم نفسه."><td>المناعة الذاتية</td><td data-label="التعريف">هجوم الجهاز المناعي على أنسجة الجسم نفسه.</td></tr></tbody></table><h2 class="ch-group" id="ch5">الفصل الخامس: المادة الوراثية <span style="color:var(--muted);font-size:12px;font-weight:400">(١٠ مصطلح)</span></h2><table class="qty-table"><thead><tr><th>المصطلح</th><th>التعريف</th></tr></thead><tbody><tr class="qty" data-ch="5" data-t="المادة الوراثية المادة اللي بتحمل المعلومات الوراثية وتتضاعف وتنتقل من جيل لجيل، وهي DNA."><td>المادة الوراثية</td><td data-label="التعريف">المادة اللي بتحمل المعلومات الوراثية وتتضاعف وتنتقل من جيل لجيل، وهي DNA.</td></tr><tr class="qty" data-ch="5" data-t="التحول البكتيري انتقال صفة من بكتيريا لأخرى بعامل وراثي."><td>التحول البكتيري</td><td data-label="التعريف">انتقال صفة من بكتيريا لأخرى بعامل وراثي.</td></tr><tr class="qty" data-ch="5" data-t="النيوكليوتيد وحدة بناء DNA: فوسفات وسكر وقاعدة."><td>النيوكليوتيد</td><td data-label="التعريف">وحدة بناء DNA: فوسفات وسكر وقاعدة.</td></tr><tr class="qty" data-ch="5" data-t="البيورينات القواعد A و G."><td>البيورينات</td><td data-label="التعريف">القواعد A و G.</td></tr><tr class="qty" data-ch="5" data-t="البيريميدينات القواعد C و T."><td>البيريميدينات</td><td data-label="التعريف">القواعد C و T.</td></tr><tr class="qty" data-ch="5" data-t="رابطة فوسفودايستر الرابطة بين النيوكليوتيدات في السلسلة."><td>رابطة فوسفودايستر</td><td data-label="التعريف">الرابطة بين النيوكليوتيدات في السلسلة.</td></tr><tr class="qty" data-ch="5" data-t="قاعدة تشارجاف A=T و G=C."><td>قاعدة تشارجاف</td><td data-label="التعريف">A=T و G=C.</td></tr><tr class="qty" data-ch="5" data-t="التضاعف نصف المحافظ كل جزيء جديد يحتفظ بسلسلة قديمة وسلسلة جديدة."><td>التضاعف نصف المحافظ</td><td data-label="التعريف">كل جزيء جديد يحتفظ بسلسلة قديمة وسلسلة جديدة.</td></tr><tr class="qty" data-ch="5" data-t="الهيليكاز إنزيم يفك التفاف DNA."><td>الهيليكاز</td><td data-label="التعريف">إنزيم يفك التفاف DNA.</td></tr><tr class="qty" data-ch="5" data-t="بوليميراز DNA إنزيم يربط النيوكليوتيدات المتممة."><td>بوليميراز DNA</td><td data-label="التعريف">إنزيم يربط النيوكليوتيدات المتممة.</td></tr></tbody></table><h2 class="ch-group" id="ch6">الفصل السادس: RNA والتكنولوجيا الجزيئية <span style="color:var(--muted);font-size:12px;font-weight:400">(١٠ مصطلح)</span></h2><table class="qty-table"><thead><tr><th>المصطلح</th><th>التعريف</th></tr></thead><tbody><tr class="qty" data-ch="6" data-t="النسخ تكوين mRNA من أحد شريطي DNA في النواة."><td>النسخ</td><td data-label="التعريف">تكوين mRNA من أحد شريطي DNA في النواة.</td></tr><tr class="qty" data-ch="6" data-t="الترجمة تكوين البروتين على الريبوسوم من شفرة mRNA."><td>الترجمة</td><td data-label="التعريف">تكوين البروتين على الريبوسوم من شفرة mRNA.</td></tr><tr class="qty" data-ch="6" data-t="الكودون ثلاث قواعد على mRNA تشفر حمضًا أمينيًا."><td>الكودون</td><td data-label="التعريف">ثلاث قواعد على mRNA تشفر حمضًا أمينيًا.</td></tr><tr class="qty" data-ch="6" data-t="الكودون المضاد ثلاث قواعد على tRNA تكمل الكودون."><td>الكودون المضاد</td><td data-label="التعريف">ثلاث قواعد على tRNA تكمل الكودون.</td></tr><tr class="qty" data-ch="6" data-t="الشفرة الوراثية نظام الكودونات: غير متداخلة وعالمية ومتكررة."><td>الشفرة الوراثية</td><td data-label="التعريف">نظام الكودونات: غير متداخلة وعالمية ومتكررة.</td></tr><tr class="qty" data-ch="6" data-t="الهندسة الوراثية نقل جين من كائن لآخر لإنتاج بروتين أو صفة جديدة."><td>الهندسة الوراثية</td><td data-label="التعريف">نقل جين من كائن لآخر لإنتاج بروتين أو صفة جديدة.</td></tr><tr class="qty" data-ch="6" data-t="البلازميد DNA حلقي صغير في البكتيريا يستخدم ناقلًا."><td>البلازميد</td><td data-label="التعريف">DNA حلقي صغير في البكتيريا يستخدم ناقلًا.</td></tr><tr class="qty" data-ch="6" data-t="إنزيم القطع إنزيم يقطع DNA في مواقع محددة."><td>إنزيم القطع</td><td data-label="التعريف">إنزيم يقطع DNA في مواقع محددة.</td></tr><tr class="qty" data-ch="6" data-t="الاستنساخ إنتاج فرد مطابق وراثيًا بنقل نواة كاملة."><td>الاستنساخ</td><td data-label="التعريف">إنتاج فرد مطابق وراثيًا بنقل نواة كاملة.</td></tr><tr class="qty" data-ch="6" data-t="البصمة الوراثية تحليل DNA للتعرف على الأفراد في التحقيقات."><td>البصمة الوراثية</td><td data-label="التعريف">تحليل DNA للتعرف على الأفراد في التحقيقات.</td></tr></tbody></table></section><div class="cta-row"><a class="back-button" href="biology.html">رجوع لقسم الأحياء</a><a class="back-button" href="biology-question-bank.html">بنك الأسئلة</a></div></main></div><footer class="footer">منهج الأحياء للصف الثالث الثانوي</footer>
+<script src="theme.js"></script>
+<script>
+const progressBar=document.getElementById('readingProgress');
+function updateReadingProgress(){
+  const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+  const percent=scrollable>0?(window.scrollY/scrollable)*100:0;
+  progressBar.style.width=Math.min(100,Math.max(0,percent))+'%';
+}
+window.addEventListener('scroll',updateReadingProgress,{passive:true});
+window.addEventListener('resize',updateReadingProgress);
+updateReadingProgress();
+const navLinks=[...document.querySelectorAll('#lessonNav a')];
+const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+      }
+    });
+  },{rootMargin:'-20% 0px -65% 0px'});
+  sections.forEach(section=>observer.observe(section));
+}
+</script>
+
+<script>
+(function(){
+  var q=document.getElementById('qtySearch');
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var rows=[].slice.call(document.querySelectorAll('tr.qty'));
+  var count=document.getElementById('qtyCount');
+  var ch='all';
+  function apply(){
+    var s=(q.value||'').trim().toLowerCase();
+    var shown=0;
+    rows.forEach(function(r){
+      var okCh=(ch==='all'||r.getAttribute('data-ch')===ch);
+      var okQ=!s||(r.getAttribute('data-t')||'').toLowerCase().indexOf(s)>-1;
+      var vis=okCh&&okQ;
+      r.style.display=vis?'':'none';
+      if(vis)shown++;
+    });
+    document.querySelectorAll('.ch-group').forEach(function(h){
+      var t=h.nextElementSibling;var any=false;
+      if(t){t.querySelectorAll('tr.qty').forEach(function(r){if(r.style.display!=='none')any=true;});}
+      h.style.display=any?'':'none';if(t)t.style.display=any?'':'none';
+    });
+    if(count)count.textContent='ظاهر: '+shown+' من '+rows.length;
+  }
+  if(q)q.addEventListener('input',apply);
+  chips.forEach(function(b){b.addEventListener('click',function(){
+    chips.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    ch=b.getAttribute('data-ch');apply();
+  });});
+  apply();
+})();
+</script>
+
+<script type="module" src="visitor-tracker.js"></script>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+</body>
+</html>
