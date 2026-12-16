@@ -2141,6 +2141,15 @@ function magArrow(x,y,a,color="#eac46e"){magCtx.save();magCtx.translate(x,y);mag
 function magText(t,x,y,color="#e8edf5",size=14){magCtx.fillStyle=color;magCtx.font=`${size}px Arial`;magCtx.textAlign="center";magCtx.fillText(t,x,y)}
 function magRoundRect(x,y,w,h,r){const c=magCtx;c.beginPath();if(c.roundRect){c.roundRect(x,y,w,h,r);return}c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function magGlow(x,y,radius,color,alpha){const c=magCtx;const g=c.createRadialGradient(x,y,0,x,y,radius);g.addColorStop(0,color);g.addColorStop(1,"rgba(0,0,0,0)");c.save();c.globalAlpha=alpha;c.fillStyle=g;c.beginPath();c.arc(x,y,radius,0,Math.PI*2);c.fill();c.restore()}
+function magArcArrow(cx,cy,r,a0,a1,color,width){
+ const c=magCtx;
+ c.beginPath();c.arc(cx,cy,r,a0,a1);c.strokeStyle=color;c.lineWidth=width||2.6;c.lineCap="round";c.stroke();
+ const x=cx+Math.cos(a1)*r,y=cy+Math.sin(a1)*r,t=a1+Math.PI/2,sz=7.5;
+ c.beginPath();c.moveTo(x+Math.cos(t)*sz*0.55,y+Math.sin(t)*sz*0.55);
+ c.lineTo(x+Math.cos(t+2.5)*sz,y+Math.sin(t+2.5)*sz);
+ c.lineTo(x+Math.cos(t-2.5)*sz,y+Math.sin(t-2.5)*sz);
+ c.closePath();c.fillStyle=color;c.fill();
+}
 function magCurve(pts,color,width,dash){const c=magCtx;c.beginPath();c.moveTo(pts[0].x,pts[0].y);for(let i=1;i<pts.length-1;i++){const mx=(pts[i].x+pts[i+1].x)/2,my=(pts[i].y+pts[i+1].y)/2;c.quadraticCurveTo(pts[i].x,pts[i].y,mx,my)}const l=pts[pts.length-1];c.lineTo(l.x,l.y);c.strokeStyle=color;c.lineWidth=width||1.6;if(dash)c.setLineDash(dash);c.stroke();c.setLineDash([])}
 function magDraw(){
  if(!magCanvas.width)return;
@@ -2160,9 +2169,9 @@ function magDraw(){
    c.beginPath();c.arc(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad,5.4,0,Math.PI*2);
    c.fillStyle="#d8b06a";c.fill();c.strokeStyle="#8c6a2f";c.lineWidth=1;c.stroke();
   }
-  for(let i=0;i<8;i++){
-   const a=2*Math.PI*i/8+magPhase*.02;
-   magArrow(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad,a+Math.PI/2,"#8fd0ff");
+  for(let i=0;i<4;i++){
+   const a=2*Math.PI*i/4+magPhase*.02;
+   magArcArrow(cx,cy,rad,a+.18,a+.72,"#8fd0ff",2.8);
   }
   c.beginPath();c.arc(cx,cy,11,0,Math.PI*2);c.fillStyle="#eac46e";c.fill();
   c.beginPath();c.arc(cx,cy,4.4,0,Math.PI*2);c.fillStyle="#0a1422";c.fill();
@@ -2175,9 +2184,9 @@ function magDraw(){
    const rr=r+i*24;
    c.beginPath();c.arc(cx,cy,rr,0,Math.PI*2);
    c.strokeStyle="rgba(234,196,110,"+(0.8-i*0.1)+")";c.lineWidth=1.6;c.stroke();
-   for(let k=0;k<4;k++){
-    const a=2*Math.PI*k/4+magPhase*.03+i*.3;
-    magArrow(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,a+Math.PI/2,"rgba(234,196,110,.85)");
+   for(let k=0;k<3;k++){
+    const a=2*Math.PI*k/3+magPhase*.03+i*.3;
+    magArcArrow(cx,cy,rr,a+.2,a+.62,"rgba(234,196,110,"+(0.85-i*0.1)+")",2.2);
    }
   }
   c.beginPath();c.arc(cx,cy,15,0,Math.PI*2);c.fillStyle="#cfd9e6";c.fill();c.strokeStyle="#7d8fa4";c.lineWidth=2;c.stroke();
@@ -2507,10 +2516,10 @@ magBuildControls();
  const bar=document.getElementById("magPresets");
  if(!bar)return;
  const presets={
-  coil:{mode:"circular",vals:{N:120,I:2,r:0.08},bench:[["coil",.30,.44],["supply",.70,.32],["ammeter",.70,.64]],msg:"ملف دائري ١٢٠ لفة بتيار ٢ أمبير. كثافة الفيض عند المركز في القراءات — جرّب تزوّد التيار أو تصغّر نصف القطر."},
-  wire:{mode:"wire",vals:{I:5,d:0.02},bench:[["wire",.28,.48],["compass",.58,.42],["supply",.74,.68]],msg:"سلك مستقيم بتيار ٥ أمبير. البوصلة بتشير في اتجاه المجال — قرّبها أو بعّدها وشوف القراءة."},
-  flux:{mode:"flux",vals:{phi:2,A:20},bench:[["magnet",.30,.44],["tesla",.68,.52]],msg:"فيض ٢ ملي ويبر على مساحة ٢٠ سم². غيّر المساحة أو الفيض وشوف كثافة الفيض بتتغير إزاي."},
-  solenoid:{mode:"solenoid",vals:{N:500,I:2,L:0.25},bench:[["solenoid",.30,.48],["supply",.68,.34],["ammeter",.68,.66]],msg:"ملف لولبي ٥٠٠ لفة بتيار ٢ أمبير. المجال جوّاه منتظم — غيّر الطول أو عدد اللفات وقارن."}
+  coil:{mode:"circular",vals:{N:120,I:2,r:0.08},bench:[["coil",.17,.78],["supply",.17,.22],["ammeter",.84,.78]],msg:"ملف دائري ١٢٠ لفة بتيار ٢ أمبير. كثافة الفيض عند المركز في القراءات — جرّب تزوّد التيار أو تصغّر نصف القطر."},
+  wire:{mode:"wire",vals:{I:5,d:0.02},bench:[["wire",.17,.22],["compass",.84,.22],["supply",.5,.86]],msg:"سلك مستقيم بتيار ٥ أمبير. البوصلة بتشير في اتجاه المجال — قرّبها أو بعّدها وشوف القراءة."},
+  flux:{mode:"flux",vals:{phi:2,A:20},bench:[["magnet",.17,.78],["tesla",.84,.78]],msg:"فيض ٢ ملي ويبر على مساحة ٢٠ سم². غيّر المساحة أو الفيض وشوف كثافة الفيض بتتغير إزاي."},
+  solenoid:{mode:"solenoid",vals:{N:500,I:2,L:0.25},bench:[["solenoid",.17,.22],["supply",.5,.86],["ammeter",.84,.22]],msg:"ملف لولبي ٥٠٠ لفة بتيار ٢ أمبير. المجال جوّاه منتظم — غيّر الطول أو عدد اللفات وقارن."}
  };
  function apply(key){
   const p=presets[key];if(!p)return;
