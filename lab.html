@@ -41,6 +41,7 @@ button.active{background:#176b50;border-color:#55dba6}
 .device:active{cursor:grabbing}
 .device.selected{z-index:5}
 .device-rotor{position:relative;width:100%;height:67px;flex:0 0 auto;transform-origin:50% 50%}
+.device-rotor svg text{transform-box:fill-box;transform-origin:50% 50%;transform:rotate(calc(-1 * var(--dev-rot,0deg)))}
 .device-rot{position:absolute;left:50%;top:-27px;transform:translateX(-50%);width:27px;height:27px;padding:0;border-radius:50%;border:2px solid #eac46e;background:#152236;color:#eac46e;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:grab;z-index:9;opacity:.6;touch-action:none}
 .device.selected .device-rot{opacity:1;box-shadow:0 0 10px #eac46e88}
 .device-rot:active{cursor:grabbing}
@@ -1274,7 +1275,7 @@ function renderDevice(d){
  el.style.left=d.x+"px";
  el.style.top=d.y+"px";
  el.innerHTML=`
-  <div class="device-rotor" style="transform:rotate(${d.rot||0}deg)">
+  <div class="device-rotor" style="transform:rotate(${d.rot||0}deg);--dev-rot:${d.rot||0}deg">
    <div class="symbol">${getSymbol(d)}</div>
    <div class="terminal a" data-device="${d.id}" data-terminal="a"></div>
    <div class="terminal b" data-device="${d.id}" data-terminal="b"></div>
@@ -1323,8 +1324,6 @@ function renderDevice(d){
   knob.addEventListener("pointerup",end);
   knob.addEventListener("pointercancel",end);
  });
-
- uprightText(el.querySelector(".device-rotor"),d.rot||0);
 
  el.querySelectorAll(".terminal").forEach(t=>{
   t.addEventListener("pointerdown",e=>e.stopPropagation());
@@ -1422,10 +1421,12 @@ function setDeviceRot(d,deg){
  const value=((Math.round(deg*10)/10)%360+360)%360;
  d.rot=value;
  const rotor=document.querySelector(`#device-${d.id} .device-rotor`);
- if(rotor)rotor.style.transform=`rotate(${value}deg)`;
+ if(rotor){
+  rotor.style.transform=`rotate(${value}deg)`;
+  rotor.style.setProperty("--dev-rot",value+"deg");
+ }
  const badge=document.querySelector(`#device-${d.id} .rot-badge`);
  if(badge)badge.textContent=Math.round(value)+"°";
- if(rotor)uprightText(rotor,value);
  if(selected&&selected.id===d.id){
   const range=document.getElementById("deviceRotRange");
   const out=document.getElementById("deviceRotValue");
@@ -1433,13 +1434,6 @@ function setDeviceRot(d,deg){
   if(out)out.textContent=Math.round(value)+"°";
  }
  drawWires();
-}
-
-function uprightText(rotor,deg){
- rotor.querySelectorAll("svg text").forEach(t=>{
-  const x=t.getAttribute("x")||"0",y=t.getAttribute("y")||"0";
-  t.setAttribute("transform",deg?`rotate(${-deg} ${x} ${y})`:"");
- });
 }
 
 function roundedPath(points,radius=16){
