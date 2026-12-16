@@ -1,0 +1,49 @@
+/* المواد اللي بتتضاف من لوحة الأدمن (جدول content_items) بتظهر في شبكة المواد بالصفحة الرئيسية.
+   بتقرا بس اللي حالته «منشور»، ولو Supabase مش متاح الصفحة بتشتغل عادي من غيرها. */
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SB_URL = "https://zfxxvxoysxfmpyywtwpv.supabase.co";
+const SB_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
+
+const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+(async function () {
+  const grid = document.querySelector("#subjects .subject-cards");
+  if (!grid) return;
+  try {
+    const sb = createClient(SB_URL, SB_KEY);
+    const { data, error } = await sb
+      .from("content_items")
+      .select("id,title,page_url,track,status,sort_order,notes")
+      .eq("kind", "subject")
+      .eq("status", "published")
+      .order("sort_order", { ascending: true });
+    if (error || !data || !data.length) return;
+
+    const existing = new Set(
+      Array.from(grid.querySelectorAll(".subject-card h3")).map(h => h.textContent.trim())
+    );
+    let added = 0;
+    data.forEach(s => {
+      const title = (s.title || "").trim();
+      if (!title || !s.page_url || existing.has(title)) return;
+      const card = document.createElement("article");
+      card.className = "card subject-card";
+      card.dataset.track = s.track || "both";
+      card.innerHTML =
+        '<div class="card-icon">📘</div>' +
+        "<h3>" + esc(title) + "</h3>" +
+        "<p>" + esc(s.notes || "قسم مضاف من لوحة الإدارة.") + "</p>" +
+        '<a class="card-link" href="' + esc(s.page_url) + '">دخول القسم ←</a>';
+      grid.appendChild(card);
+      existing.add(title);
+      added++;
+    });
+    if (!added) return;
+    /* إعادة تطبيق فلتر المسار المختار على الكروت الجديدة */
+    const active = document.querySelector(".track-btn.active");
+    if (active) active.click();
+  } catch (e) {
+    /* الصفحة بتشتغل عادي لو الاتصال بـ Supabase فشل */
+  }
+})();
