@@ -27,7 +27,8 @@ function toast(text, type) {
 function note(hostId, text, type) {
   const host = $(hostId);
   if (!host) return;
-  host.innerHTML = text ? `<div class="notice ${type || ""}">${text}</div>` : "";
+  const t = (text === SQL_HINT) ? "" : (type || "");   /* نقص الجداول مش خطأ، ده خطوة لسه */
+  host.innerHTML = text ? `<div class="notice ${t}">${text}</div>` : "";
 }
 function clearNote(hostId) { note(hostId, ""); }
 
