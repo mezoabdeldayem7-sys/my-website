@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>الصخور الرسوبية والمتحولة ودورة الصخور - الأحياء</title>
+<meta name="description" content="الصخور الرسوبية وتقسيمها ومصادر الطاقة، والصخور المتحولة وأنواعها، ودورة الصخور ومراحلها.">
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+.book-fig{margin:18px 0 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:10px}
+.fig-pair .pair{display:flex;gap:10px;align-items:flex-start}.fig-pair .pair-item{flex:1;min-width:0;display:flex;flex-direction:column}.fig-pair .pair-item img{width:100%;max-width:none;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0}.fig-pair .pair-item .fig-credit{font-size:10px;line-height:1.5;margin-top:5px;text-align:center}.fig-stack .st-item{display:flex;flex-direction:column;margin:0 0 12px}.fig-stack .st-item:last-of-type{margin-bottom:0}.fig-stack .st-item img{width:100%;max-width:none;height:auto;margin:0}.fig-stack .st-label{font-size:12.5px;margin-top:6px;text-align:center;color:var(--text)}.fig-stack .st-item .fig-credit{font-size:10px;line-height:1.5;margin-top:2px;text-align:center}.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+.book-table caption{caption-side:top;text-align:start;font-size:13.5px;color:var(--muted);padding:0 0 8px}
+.book-table ul{padding-inline-start:18px;margin:0}
+.book-table li{margin:0 0 4px}
+@media(max-width:560px){
+  /* جدول المقارنة يتحول إلى بلوكات مرصوصة على الموبايل */
+  .book-table.compare{display:block;border:0;margin:12px 0}
+  .book-table.compare caption{display:block;font-size:13px;line-height:1.7;padding:0 2px 10px}
+  .book-table.compare thead{display:none}
+  .book-table.compare tbody{display:block}
+  .book-table.compare tr{display:block;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px 14px;margin-bottom:12px}
+  .book-table.compare td{display:block;border:0;padding:0;font-size:15px;line-height:1.75}
+  .book-table.compare td.row-label{color:var(--gold);font-weight:800;font-size:16px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
+  .book-table.compare td[data-col]:not(.row-label){margin-top:10px}
+  .book-table.compare td[data-col]:not(.row-label)::before{content:attr(data-col);display:block;color:var(--gold);font-weight:700;font-size:12.5px;margin-bottom:4px}
+  .book-table.compare ul{padding-inline-start:18px}
+  /* بقية الجداول تلف لو احتاجت */
+  .book-table:not(.compare){display:block;overflow-x:auto;font-size:13.5px}
+}
+
+.gap{border:1px dashed rgba(231,189,69,.55);background:rgba(231,189,69,.05);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px;color:var(--text)}
+.gap b{color:var(--gold)}
+.sub-h{margin:16px 0 8px;font-size:16.5px;color:var(--gold-2)}
+.qbox{border:1px solid var(--border);border-radius:14px;background:rgba(231,189,69,.06);padding:12px 14px;margin:12px 0}
+.qbox>b{display:block;color:var(--gold);margin-bottom:6px}
+.qbox ul{margin:6px 0 0}
+.book-table th,.book-table td{vertical-align:top}
+.graph-fig{max-width:420px;margin:18px auto}
+.graph-fig svg{max-width:420px}
+.graph-legend{list-style:none;padding:0;margin:10px 0 0;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center}
+.graph-legend li{display:flex;align-items:center;gap:6px}
+.graph-legend .lg{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* ===== تدريبات الدرس ===== */
+#drills .drill{border:1px solid var(--border);border-radius:13px;padding:14px 16px;margin:12px 0;background:var(--surface-2)}
+#drills .drill>p{margin:0 0 6px;font-weight:bold;color:var(--text)}
+#drills .opts{list-style:none;padding:0;margin:8px 0 4px}
+#drills .opts li{padding:7px 2px;border-bottom:1px dashed var(--border);color:var(--text)}
+#drills .opts li:last-child{border-bottom:0}
+#drills .opts .ol{color:var(--gold);font-weight:bold;margin-left:7px}
+#drills details{margin-top:8px}
+#drills summary{cursor:pointer;list-style:none;display:inline-block;min-height:44px;padding:9px 16px;border-radius:10px;background:rgba(231,189,69,.12);border:1px solid rgba(231,189,69,.32);color:var(--gold);font-weight:bold;font-size:14px}
+#drills summary::-webkit-details-marker{display:none}
+#drills summary:hover{background:rgba(231,189,69,.2)}
+#drills .ans{margin-top:10px;padding:11px 14px;border-radius:10px;background:rgba(42,150,94,.10);border:1px solid rgba(42,190,120,.35);color:var(--text);font-size:15px;line-height:1.9}
+#drills .ans b{color:var(--gold)}
+#drills .grp{color:var(--gold);font-size:18px;margin:18px 0 6px}
+@media(max-width:520px){#drills .drill{padding:12px 13px}#drills .opts li{font-size:14.5px}}
+</style>
+<style>
+.sm-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.sm-table th,.sm-table td{border:1px solid var(--border);padding:9px 11px;text-align:right;vertical-align:top}
+.sm-table thead th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:800;font-size:14px}
+.sm-table tbody th{background:rgba(255,255,255,.03);color:var(--gold-2);font-weight:700;white-space:nowrap}
+.sm-table tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.sm-cap{display:block;font-size:13px;color:var(--muted);margin:14px 0 -6px}
+</style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الصخور الرسوبية والمتحولة ودورة الصخور - الأحياء">
+<meta property="og:description" content="الصخور الرسوبية وتقسيمها ومصادر الطاقة، والصخور المتحولة وأنواعها، ودورة الصخور ومراحلها.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/biology-v2-ch7-l7.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مذكرة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الصخور الرسوبية والمتحولة ودورة الصخور - الأحياء">
+<meta name="twitter:description" content="الصخور الرسوبية والمتحولة ودورة الصخور - الأحياء">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<link rel="stylesheet" href="print-watermark.css">
+    <link rel="stylesheet" href="site-fixes.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">🧬</span> الأحياء</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero">
+    <a class="back-link" href="biology-v2-ch7.html">→ رجوع لدروس الفصل السابع</a>
+    <span class="eyebrow">الفصل السابع: الأحياء وعلوم الأرض · الدرس السابع</span>
+    <h1>الصخور الرسوبية والمتحولة و<span>دورة الصخور</span></h1>
+    <p class="meta-line">الرسوبية والفتاتية ومصادر الطاقة والمتحولة ودورة الصخور</p>
+    <p class="intro">الصخور الرسوبية وتقسيمها ومصادر الطاقة فيها، ثم الصخور المتحولة وأنواعها، ثم دورة الصخور ومراحلها.</p>
+  </section>
+
+  <section class="section lesson-ar" id="sharh" data-lesson-lang="ar">
+    <section class="body-sec">
+      <h2>الصخور الرسوبية (Sedimentary Rocks)</h2>
+      <p>هى صخور تكونت نتيجة تفتيت صخور قديمة نارية ورسوبية ومتحولة بعوامل التجوية ثم نقل الفتات بعوامل نقل طبيعية ثم ترسيبها ثم تماسكها.</p>
+      <p><strong>تكوينها:</strong> تتكون الصخور الرسوبية نتيجة تفتيت صخور قديمة نارية ورسوبية ومتحولة بعوامل التجوية والتى تنقلها عوامل النقل الطبيعية وتصل بها إلى أحواض الترسيب فتترسبها فى طبقات متوازية.</p>
+      <span class="sm-cap">المميزات</span>
+      <ul class="">
+        <li>تغطى حوالى ثلاثة أرباع سطح الأرض لكن في طبقات رقيقة نسبيًا حيث أنها لا تشكل أكثر من ٥٪ من حجم صخور القشرة الأرضية.</li>
+        <li>كثيرًا منها مهم اقتصاديًا مثل رواسب الحجر الجيرى والفوسفات والفحم والحديد وكذلك الحجر الرملى.</li>
+        <li>تضم صخورًا طينية يتكون فيها البترول والغاز الطبيعى والكريوجين وكذلك صخورا مسامية مثل الحجر الرملى والجيرى والرمال التى يختزن فيها النفط والغاز والمياه الجوفية.</li>
+        <li>أنواع الصخور الرسوبية قليلة بالنسبة للنارية والمتحولة وثلاثة منها تسود هى الصخور الطينية والصخور الرملية والصخور الجيرية التى تكون حوالى ٩٠٪ من الصخور الرسوبية.</li>
+      </ul>
+      <h3>تصنيف وتقسيم الصخور الرسوبية</h3>
+      <p>التقسيم الشائع للصخور الرسوبية حسب طريقة تكوّنها كما يلى:</p>
+      <span class="sm-cap">أولًا: الصخور الرسوبية الفتاتية</span>
+      <p>تقسم حسب الحجم السائد لمكوناتها الصلبة إلى:</p>
+      <table class="sm-table">
+        <thead><tr><th>رواسب</th><th>المكونات</th><th>الحجم (القطر)</th><th>الصخر المتماسك بمادة لاحمة</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">الزلط</th><td data-col="المكونات">الحصى والجلاميد</td><td data-col="الحجم">يزيد عن ٢ مم (أكبر من ٢٠٠٠ ميكرون)</td><td data-col="الصخر">الكونجلوميرات (مستدير)، البريشيا (حاد الحواف)</td></tr>
+          <tr><th scope="row">الرمل</th><td data-col="المكونات">حبيبات الكوارتز</td><td data-col="الحجم">٦٢ ميكرون – ٢ مم (٦٢–٢٠٠٠ ميكرون)</td><td data-col="الصخر">الحجر الرملي</td></tr>
+          <tr><th scope="row">الطين</th><td data-col="المكونات">الغرين، الصلصال</td><td data-col="الحجم">الغرين ٤–٦٢ ميكرون، والصلصال أقل من ٤ ميكرون</td><td data-col="الصخر">الصخور الطينية (الطفل أو الطين الصفحي)</td></tr>
+        </tbody>
+      </table>
+      <p>وتتكون الصخور الطينية عند تضاغط مكونات الصخور الطينية وتماسكها وتظهر فيها خاصية التورق وتسمى الطفل أو الطين الصفحي.</p>
+      <span class="sm-cap">ثانيًا: الصخور الرسوبية كيميائية النشأة</span>
+      <p>تتكون الصخور الرسوبية كيميائية النشأة نتيجة ترسب الأملاح الذائبة فى الماء عند تبخر الماء وزيادة تركيز الأملاح أو نتيجة التفاعلات الكيميائية. وتقسم الصخور الرسوبية الكيميائية إلى:</p>
+      <ul class="">
+        <li><strong>صخور كربونات:</strong> مثل الحجر الجيرى (صواعد وهوابط) والدولوميت.</li>
+        <li><strong>صخور سيليكاتية:</strong> مثل صخر الصوان الفاتح والغامق.</li>
+        <li><strong>صخور متبخرات:</strong> مثل الجبس (كبريتات الكالسيوم المائية) والأنهيدريت (كبريتات كالسيوم لا مائية) وملح الطعام الصخرى وهو معدن الهاليت (كلوريد الصوديوم) التى تترسب نتيجة تبخر المياه.</li>
+      </ul>
+      <span class="sm-cap">ثالثًا: الصخور الرسوبية العضوية (البيوكيميائية)</span>
+      <p>الأحياء البحرية تبني الأجزاء الصلبة من هيكلها الداخلى أو الخارجى من كربونات الكالسيوم التى تستخلصها من ماء البحر وبعد موتها تتراكم هذه الهياكل مكونة صخور عضوية مثل صخور الحجر الجيرى الغنية بالحفريات أى البقايا الصلبة للأحياء البحرية من فقاريات (أسماك) ولافقاريات من محاريات وشعاب مرجانية وأحياء دقيقة الحجم مثل الفورامينفرا. أيضًا صخور الفوسفات التى تحتوى على بقايا حفرية لحيوانات بحرية فقارية تحتوى الفوسفات بالإضافة إلى مكونات معدنية فوسفاتية.</p>
+      <h3>مصادر الطاقة فى الصخور الرسوبية العضوية والبيوكيميائية</h3>
+      <ul class="">
+        <li><strong>(١) الفحم:</strong> من الرواسب العضوية ذو القيمة الاقتصادية هو الفحم الذى يتكون نتيجة دفن مواد نباتية فى باطن الأرض بعيدًا عن الأوكسجين لمدة طويلة حتى تفقد الأنسجة النباتية المواد الطيارة ويتركز الكربون مكونا الفحم يتم ذلك عادة فى مناطق المستنقعات خلف دلتا الأنهار حيث الظروف ملائمة للطرس (الدفن السريع) للبقايا النباتية بمعزل عن الهواء.</li>
+        <li><strong>(٢) النفط والغاز:</strong> لا يعتبر كل من النفط والغاز رواسب لانهما يتكونان ويختزنان فى الصخور الرسوبية. وقد تكونت هذه المواد الهيدروكربونية أى التى تتكون من الكربون والهيدروجين من تحلل البقايا الحيوانية والنباتية البحرية الدقيقة بمعزل عن الهواء بعد ترسيبها مع الصخور الطينية التى تعرف بالصخور المصدر، حيث تنضج عند عمق ٢ إلى ٤ كيلو متر فى باطن الأرض وفى درجات حرارة بين ٧٠ إلى ١٠٠ درجة مئوية وتتحول إلى الحالة السائلة والغازية والهيدروكربون، وبعد ذلك تتحرك أو تهاجر إلى صخور الخزان المسامية المكونة من الرمال والحجر الرملى والحجر الجيرى أحيانًا.</li>
+        <li><strong>(٣) الطفلة النفطية:</strong> هو صخر طينى غنى بالمواد الهيدروكربونية والتى أغلبها من أصل نباتى توجد فى حاله شعبة صلبة تعرف بإسم الكيروجين حيث تتحول إلى مواد نفطية عند تسخين الصخر إلى درجة ٤٨٠ درجة مئوية تقريبًا، مصدر مهم من مصادر الطاقة ولا يستغل حاليًا لكنه يبقى كاحتياطى لحين نفاذ كميات البترول من الأرض، ولن يبدأ استغلاله كوقود قبل أن يصبح سعر إنتاجه منافسًا لسعر النفط.</li>
+      </ul>
+    </section>
+    <section class="body-sec">
+      <h2>الصخور المتحولة (Metamorphic Rocks)</h2>
+      <p><strong>تكوينها:</strong> هى صخور نارية أو رسوبية تأثرت بحرارة شديدة أو ضغط كبير أو حرارة وضغط فتحولت إلى صخور ذات صفات جديدة لا تنتمى لأى من النوعين.</p>
+      <p>يتحول الصخر أى يتغير إلى هيئة أخرى إذا تعرض لظروف ارتفاع الحرارة أو الحرارة والضغط بحيث يصبح فى حاجة إلى إعادة توازنه وتبلوره ليتلاءم مع هذه الظروف وبالتالى فإن أى صخر سواء كان ناريًا أو رسوبيًا أو حتى متحولًا يكون عرضة للتحول تحت ظروف ارتفاع الحرارة والضغط فى باطن الأرض.</p>
+      <p><strong>مظاهر التحول:</strong></p>
+      <ul class="">
+        <li>يظهر ذلك بتغيير معادنه إلى معادن جديدة أحيانًا.</li>
+        <li>كذلك نسيجه الصخرى بحيث يصبح أكثر تبلورًا أو تترتب معادنه فى اتجاهات عودية على اتجاه تأثير الضغط الواقع عليها أثناء نموها.</li>
+      </ul>
+      <span class="sm-cap">أنواع الصخور المتحولة</span>
+      <ul class="">
+        <li><strong>(١) صخور متحولة كتلية:</strong> وهى التى نشأت من تحول الصخور تحت تأثير الحرارة عند ملامسة أو ملاصقة الصخر لكتلة من الصهير ويقل تأثير التحول تدريجيًا كلما ابتعدنا عن منطقة التلامس حيث يحدث زيادة فى حجم البلورات مكونة نسيج حبيبى كما يحدث مع صخر الكوارتزيت الناتج من تحول الكوارتز فى الصخور الرملية عند تعرضها للحرارة الشديدة، وكذلك مع صخر الرخام الناتج من تعرض الحجر الجيرى لحرارة شديدة فى باطن الأرض حيث تتلاحم بلورات الكالسيت وتتداخل مما يزيد من صلابة الرخام وقوة تماسكه، كثير من أنواع الرخام ذات ألوان وتعريق متغير بسبب أنواع الشوائب مما يجعل استخدامه كواحد من أحجار الزينة أمرًا مستحبًا.</li>
+        <li><strong>(٢) صخور متحولة متورقة:</strong> وهى التى نشأت من تحول الصخور تحت تأثير الحرارة والضغط حيث تترتب البلورات التى نمت تحت تأثير الحرارة فى اتجاهات محددة وتكون على هيئة رقائق أو صفائح متعامدة على اتجاه الضغط مكونة نسيج متورق ومنها صخر الإردواز الناتج من تحول صخور الطفل تحت ضغط مرتفع وحرارة منخفضة نسبيًا أقل من ٢٠٠°م ويستخدم فى أعمال البناء. وصخور الشيست وهى أنواع أهمها الشيست الميكائى الذى تظهر فيه خاصية التورق نتيجة ترتيب بلورات الميكا فى الصخر الطينى بعد نمو البلورات بتأثير ارتفاع الحرارة ويكون فى اتجاه عمودى على اتجاه الضغط لتقليل تأثيره، ويتكون من صفائح رقيقة متشابهة فى تركيبها المعدنى غير متصلة، بينما النيس فهو متحول من تعرض الجرانيت للحرارة والضغط بلورات معادنه مرتبة فى صفوف متوازية ومتقطعة.</li>
+      </ul>
+    </section>
+    <section class="body-sec">
+      <h2>دورة الصخور فى الطبيعة</h2>
+      <p>كان العالم الاستكلندى جيمس هاتون فى عام ١٧٨٥ هو أول من ربط بين أنواع الصخور الثلاثة المعروفة على سطح الأرض وتأثير الغلافين الجوى والمائى وما يحدث بينها من عمليات جيولوجية تؤدى إلى تغير نوع من الصخور إلى نوع آخر فى دورة واحدة تسمى دورة الصخور.</p>
+      <figure class="fig"><svg viewBox="0 0 760 400" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a7c" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e7bd45"/></marker></defs><text x="380" y="22" font-size="14" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--gold)" font-weight="700">دورة الصخور</text><rect x="480" y="60" width="200" height="56" rx="14" fill="rgba(193,116,63,.20)" stroke="#c1743f" stroke-width="1.8"/><text x="580" y="95" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">صخور نارية</text><rect x="480" y="180" width="200" height="56" rx="14" fill="rgba(91,143,201,.20)" stroke="#5b8fc9" stroke-width="1.8"/><text x="580" y="215" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">صخور رسوبية</text><rect x="480" y="300" width="200" height="56" rx="14" fill="rgba(91,143,78,.20)" stroke="#5b8f4e" stroke-width="1.8"/><text x="580" y="335" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">صخور متحولة</text><rect x="120" y="180" width="180" height="56" rx="14" fill="rgba(231,189,69,.18)" stroke="#e7bd45" stroke-width="1.8"/><text x="210" y="215" font-size="13" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">صهير (ماجما)</text><path d="M480 96 C420 96 420 200 400 205" fill="none" stroke="#e7bd45" stroke-width="2" marker-end="url(#a7c)"/><text x="420" y="130" font-size="11" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)">تجوية ونقل وترسيب</text><path d="M480 320 C420 320 420 220 400 212" fill="none" stroke="#e7bd45" stroke-width="2" marker-end="url(#a7c)"/><text x="420" y="290" font-size="11" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)">حرارة وضغط</text><path d="M400 200 C430 200 430 200 480 200" fill="none" stroke="#e7bd45" stroke-width="2" marker-end="url(#a7c)"/><text x="430" y="188" font-size="11" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)">تبريد وتبلور</text><path d="M210 236 C210 300 300 330 480 328" fill="none" stroke="#e7bd45" stroke-width="2" marker-end="url(#a7c)"/><text x="330" y="360" font-size="11" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)">انصهار</text><path d="M480 236 C400 236 300 236 210 236" fill="none" stroke="#e7bd45" stroke-width="2" marker-end="url(#a7c)" opacity=".0"/><text x="380" y="378" font-size="11" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)">كل نوع يمكن أن يتحول إلى الأنواع الأخرى بعمليات جيولوجية</text></svg><figcaption>دورة الصخور: التجوية والنقل والترسيب تصنع الرسوبية، والحرارة والضغط تصنع المتحولة، والانصهار يعيد الصهير الذي يبرد ويتبلور إلى نارية.</figcaption></figure>
+      <span class="sm-cap">مراحل دورة الصخور</span>
+      <ul class="">
+        <li><strong>عملية التجوية:</strong> تفتيت وتحلل صخور القشرة الأرضية بعوامل الجو وتنقسم إلى ميكانيكية وكيميائية.</li>
+        <li><strong>عملية النقل:</strong> تنقل الفتات الناتج من التجوية بعوامل النقل الطبيعية بالإضافة للجاذبية الأرضية فيتعرف سطح جديد لتنشط عملية التجوية.</li>
+        <li><strong>عملية الترسيب:</strong> عندما يفقد عامل النقل قدرته على حمل الفتات فيرسلها على صورة رواسب.</li>
+        <li><strong>عملية التصلب أو التحجر:</strong> تتماسك الرواسب مكونة صخور رسوبية عند تضاغطها أو تماسكها بمادة لاحمة.</li>
+        <li><strong>عملية التحول:</strong> عند تعرض الصخور لارتفاع الحرارة أو الحرارة مع الضغط تتكون صخور جديدة تسمى صخور متحولة ملائمة للظروف التي تعرضت لها.</li>
+        <li><strong>عملية الانصهار:</strong> عندما ترتفع درجة الحرارة التي تتعرض لها الصخور إلى درجة الانصهار فإنها تنصهر مكونة الصهير.</li>
+        <li><strong>عملية التبريد والتبلور:</strong> عندما تخرج الصهارة من موقعها تفقد حرارتها وتبريد وتبلور مكونة صخور نارية.</li>
+      </ul>
+      <div class="note"><strong>خلاصة الفصل:</strong> أنواع الصخور الثلاثة مرتبطة بدورة واحدة: النارية تتحول بالحرارة والضغط إلى متحولة، والمتحولة تنصهر إلى صهير يعود ناريًا، والرسوبية تنشأ من تفتيت الثلاثة ثم ترسيبها وتماسكها.</div>
+    </section>
+
+    <section class="panel" id="drills">
+<h2>تدريبات الدرس</h2>
+<p style="color:var(--muted,#aeb9c9)">ستة أسئلة اختيار من متعدد وأربعة أسئلة مقالية قصيرة، كلها من مضمون الدرس. أجب بنفسك أولًا، ثم اضغط «أظهر الإجابة» للتأكد من إجابتك.</p>
+<h3 class="grp">أ) اختيار من متعدد</h3>
+<div class="drill"><p>1. الصخور الرسوبية تتكون من:</p>
+<ul class="opts"><li><span class="ol">أ)</span> تبريد الصهير</li><li><span class="ol">ب)</span> تفتيت صخور قديمة ثم نقل الفتات وترسيبه وتماسكه</li><li><span class="ol">ج)</span> تحول الصخور بالحرارة والضغط</li><li><span class="ol">د)</span> ترتيب بلورات الميكا</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — الصخور الرسوبية تكونت نتيجة تفتيت صخور قديمة نارية ورسوبية ومتحولة بعوامل التجوية ثم نقل الفتات بعوامل نقل طبيعية ثم ترسيبها ثم تماسكها.</div></details></div>
+<div class="drill"><p>2. الصخور الرسوبية تغطي حوالي ثلاثة أرباع سطح الأرض لكنها لا تشكل من حجم صخور القشرة أكثر من:</p>
+<ul class="opts"><li><span class="ol">أ)</span> ٥٪</li><li><span class="ol">ب)</span> ٢٥٪</li><li><span class="ol">ج)</span> ٥٠٪</li><li><span class="ol">د)</span> ٩٠٪</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — تغطي ثلاثة أرباع سطح الأرض لكن في طبقات رقيقة نسبيًا، فلا تشكل أكثر من ٥٪ من حجم صخور القشرة الأرضية.</div></details></div>
+<div class="drill"><p>3. الكونجلوميرات صخر رسوبي فتاتي متماسك نتج من تماسك:</p>
+<ul class="opts"><li><span class="ol">أ)</span> حبيبات الكوارتز</li><li><span class="ol">ب)</span> الحصى والجلاميد المستديرة</li><li><span class="ol">ج)</span> الصلصال</li><li><span class="ol">د)</span> الغرين</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — الزلط (الحصى والجلاميد) يتماسك مكونًا الكونجلوميرات إذا كانت الحصى مستديرة، والبريشيا إذا كانت حادة الحواف.</div></details></div>
+<div class="drill"><p>4. الرخام صخر متحول ناتج من تحول:</p>
+<ul class="opts"><li><span class="ol">أ)</span> الكوارتز في الصخور الرملية</li><li><span class="ol">ب)</span> الحجر الجيري تحت حرارة شديدة</li><li><span class="ol">ج)</span> صخور الطفل تحت ضغط مرتفع</li><li><span class="ol">د)</span> الجرانيت</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — الرخام ناتج من تعرض الحجر الجيري لحرارة شديدة في باطن الأرض حيث تتلاحم بلورات الكالسيت وتتداخل فتزيد صلابته وقوة تماسكه.</div></details></div>
+<div class="drill"><p>5. الإردواز صخر متحول متورق ناتج من تحول:</p>
+<ul class="opts"><li><span class="ol">أ)</span> صخور الطفل تحت ضغط مرتفع وحرارة منخفضة نسبيًا</li><li><span class="ol">ب)</span> الحجر الجيري</li><li><span class="ol">ج)</span> الجرانيت</li><li><span class="ol">د)</span> البازلت</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — الإردواز ناتج من تحول صخور الطفل تحت ضغط مرتفع وحرارة منخفضة نسبيًا أقل من ٢٠٠°م ويستخدم في أعمال البناء.</div></details></div>
+<div class="drill"><p>6. أول من ربط بين أنواع الصخور الثلاثة في دورة واحدة هو:</p>
+<ul class="opts"><li><span class="ol">أ)</span> موهس</li><li><span class="ol">ب)</span> بوين</li><li><span class="ol">ج)</span> جيمس هاتون عام ١٧٨٥</li><li><span class="ol">د)</span> نيوتن</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ج</b> — العالم الاسكتلندي جيمس هاتون في عام ١٧٨٥ أول من ربط بين أنواع الصخور الثلاثة وما يحدث بينها من عمليات جيولوجية في دورة واحدة تسمى دورة الصخور.</div></details></div>
+<h3 class="grp">ب) أسئلة مقالية قصيرة</h3>
+<div class="drill"><p>7. اذكر مراحل دورة الصخور.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> التجوية (تفتيت وتحلل بعوامل الجو، ميكانيكية وكيميائية)، ثم النقل بعوامل النقل الطبيعية والجاذبية، ثم الترسيب عند فقد عامل النقل قدرته على الحمل، ثم التصلب أو التحجر بتماسك الرواسب بمادة لاحمة، ثم التحول بالحرارة والضغط، ثم الانصهار إلى صهير، ثم التبريد والتبلور مكونة صخورًا نارية.</div></details></div>
+<div class="drill"><p>8. ما الفرق بين الصخور المتحولة الكتلية والمتورقة؟ اذكر مثالًا لكل نوع.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> الكتلية تنشأ من تحول الصخور تحت تأثير الحرارة عند ملامسة كتلة الصهير ويقل التأثير كلما ابتعدنا عن منطقة التلامس فتزيد البلورات ويكون النسيج حبيبيًا، مثل الكوارتزيت والرخام. والمتورقة تنشأ تحت تأثير الحرارة والضغط فتترتب البلورات في اتجاهات محددة على هيئة رقائق أو صفائح متعامدة على اتجاه الضغط، مثل الإردواز والشيست الميكائي والنيس.</div></details></div>
+<div class="drill"><p>9. اشرح كيف يتكون النفط والغاز في الصخور الرسوبية.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> تتكون المواد الهيدروكربونية من تحلل البقايا الحيوانية والنباتية البحرية الدقيقة بمعزل عن الهواء بعد ترسيبها مع الصخور الطينية التي تعرف بالصخور المصدر، وتنضج عند عمق ٢ إلى ٤ كيلومتر ودرجات حرارة بين ٧٠ و١٠٠°م فتتحول إلى الحالة السائلة والغازية، ثم تهاجر إلى صخور الخزان المسامية المكونة من الرمال والحجر الرملي والحجر الجيري.</div></details></div>
+<div class="drill"><p>10. لماذا تعتبر الصخور الرسوبية مهمة اقتصاديًا؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> لأنها تضم رواسب مهمة مثل الحجر الجيري والفوسفات والفحم والحديد والحجر الرملي، وفيها تتكون الصخور الطينية التي يتكون فيها البترول والغاز الطبيعي والكيروجين، وتضم صخورًا مسامية مثل الحجر الرملي والجيري والرمال التي تختزن النفط والغاز والمياه الجوفية.</div></details></div>
+
+    </section>
+
+    <div class="credits">
+      <h3>المصادر</h3>
+      <ul>
+        <li>شرح الدرس من منهج الأحياء للصف الثالث الثانوي (الفصل السابع: الأحياء وعلوم الأرض).</li>
+        <li>الأشكال المرسومة في الدرس مصممة خصيصًا له بتصميم الموقع، والصور الفوتوغرافية من ويكيميديا كومنز بترخيص حر ومكتوب تحتها مصدرها.</li>
+      </ul>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="biology-v2-ch7.html">→ رجوع لدروس الفصل السابع</a>
+      <a href="biology-v2-ch7-l6.html">الدرس السابق ←</a>
+
+      <a href="#sharh">الشرح</a>
+    </div>
+  </section>
+</main>
+<footer>منهج الأحياء للصف الثالث الثانوي</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>

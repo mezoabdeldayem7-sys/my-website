@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>الفوالق والفواصل وعدم التوافق - الأحياء</title>
+<meta name="description" content="الفوالق وأنواعها وعناصرها، والفواصل، وتراكيب عدم التوافق وشواهده وأنواعه.">
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+.book-fig{margin:18px 0 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:10px}
+.fig-pair .pair{display:flex;gap:10px;align-items:flex-start}.fig-pair .pair-item{flex:1;min-width:0;display:flex;flex-direction:column}.fig-pair .pair-item img{width:100%;max-width:none;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0}.fig-pair .pair-item .fig-credit{font-size:10px;line-height:1.5;margin-top:5px;text-align:center}.fig-stack .st-item{display:flex;flex-direction:column;margin:0 0 12px}.fig-stack .st-item:last-of-type{margin-bottom:0}.fig-stack .st-item img{width:100%;max-width:none;height:auto;margin:0}.fig-stack .st-label{font-size:12.5px;margin-top:6px;text-align:center;color:var(--text)}.fig-stack .st-item .fig-credit{font-size:10px;line-height:1.5;margin-top:2px;text-align:center}.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+.book-table caption{caption-side:top;text-align:start;font-size:13.5px;color:var(--muted);padding:0 0 8px}
+.book-table ul{padding-inline-start:18px;margin:0}
+.book-table li{margin:0 0 4px}
+@media(max-width:560px){
+  /* جدول المقارنة يتحول إلى بلوكات مرصوصة على الموبايل */
+  .book-table.compare{display:block;border:0;margin:12px 0}
+  .book-table.compare caption{display:block;font-size:13px;line-height:1.7;padding:0 2px 10px}
+  .book-table.compare thead{display:none}
+  .book-table.compare tbody{display:block}
+  .book-table.compare tr{display:block;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px 14px;margin-bottom:12px}
+  .book-table.compare td{display:block;border:0;padding:0;font-size:15px;line-height:1.75}
+  .book-table.compare td.row-label{color:var(--gold);font-weight:800;font-size:16px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
+  .book-table.compare td[data-col]:not(.row-label){margin-top:10px}
+  .book-table.compare td[data-col]:not(.row-label)::before{content:attr(data-col);display:block;color:var(--gold);font-weight:700;font-size:12.5px;margin-bottom:4px}
+  .book-table.compare ul{padding-inline-start:18px}
+  /* بقية الجداول تلف لو احتاجت */
+  .book-table:not(.compare){display:block;overflow-x:auto;font-size:13.5px}
+}
+
+.gap{border:1px dashed rgba(231,189,69,.55);background:rgba(231,189,69,.05);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px;color:var(--text)}
+.gap b{color:var(--gold)}
+.sub-h{margin:16px 0 8px;font-size:16.5px;color:var(--gold-2)}
+.qbox{border:1px solid var(--border);border-radius:14px;background:rgba(231,189,69,.06);padding:12px 14px;margin:12px 0}
+.qbox>b{display:block;color:var(--gold);margin-bottom:6px}
+.qbox ul{margin:6px 0 0}
+.book-table th,.book-table td{vertical-align:top}
+.graph-fig{max-width:420px;margin:18px auto}
+.graph-fig svg{max-width:420px}
+.graph-legend{list-style:none;padding:0;margin:10px 0 0;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center}
+.graph-legend li{display:flex;align-items:center;gap:6px}
+.graph-legend .lg{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* ===== تدريبات الدرس ===== */
+#drills .drill{border:1px solid var(--border);border-radius:13px;padding:14px 16px;margin:12px 0;background:var(--surface-2)}
+#drills .drill>p{margin:0 0 6px;font-weight:bold;color:var(--text)}
+#drills .opts{list-style:none;padding:0;margin:8px 0 4px}
+#drills .opts li{padding:7px 2px;border-bottom:1px dashed var(--border);color:var(--text)}
+#drills .opts li:last-child{border-bottom:0}
+#drills .opts .ol{color:var(--gold);font-weight:bold;margin-left:7px}
+#drills details{margin-top:8px}
+#drills summary{cursor:pointer;list-style:none;display:inline-block;min-height:44px;padding:9px 16px;border-radius:10px;background:rgba(231,189,69,.12);border:1px solid rgba(231,189,69,.32);color:var(--gold);font-weight:bold;font-size:14px}
+#drills summary::-webkit-details-marker{display:none}
+#drills summary:hover{background:rgba(231,189,69,.2)}
+#drills .ans{margin-top:10px;padding:11px 14px;border-radius:10px;background:rgba(42,150,94,.10);border:1px solid rgba(42,190,120,.35);color:var(--text);font-size:15px;line-height:1.9}
+#drills .ans b{color:var(--gold)}
+#drills .grp{color:var(--gold);font-size:18px;margin:18px 0 6px}
+@media(max-width:520px){#drills .drill{padding:12px 13px}#drills .opts li{font-size:14.5px}}
+</style>
+<style>
+.sm-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.sm-table th,.sm-table td{border:1px solid var(--border);padding:9px 11px;text-align:right;vertical-align:top}
+.sm-table thead th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:800;font-size:14px}
+.sm-table tbody th{background:rgba(255,255,255,.03);color:var(--gold-2);font-weight:700;white-space:nowrap}
+.sm-table tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.sm-cap{display:block;font-size:13px;color:var(--muted);margin:14px 0 -6px}
+</style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الفوالق والفواصل وعدم التوافق - الأحياء">
+<meta property="og:description" content="الفوالق وأنواعها وعناصرها، والفواصل، وتراكيب عدم التوافق وشواهده وأنواعه.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/biology-v2-ch7-l4.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مذكرة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الفوالق والفواصل وعدم التوافق - الأحياء">
+<meta name="twitter:description" content="الفوالق والفواصل وعدم التوافق - الأحياء">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<link rel="stylesheet" href="print-watermark.css">
+    <link rel="stylesheet" href="site-fixes.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">🧬</span> الأحياء</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero">
+    <a class="back-link" href="biology-v2-ch7.html">→ رجوع لدروس الفصل السابع</a>
+    <span class="eyebrow">الفصل السابع: الأحياء وعلوم الأرض · الدرس الرابع</span>
+    <h1>الفوالق والفواصل و<span>عدم التوافق</span></h1>
+    <p class="meta-line">أنواع الفوالق وعناصرها والفواصل وسطح عدم التوافق</p>
+    <p class="intro">الفوالق وأنواعها وعناصرها وأهميتها الاقتصادية، ثم الفواصل، ثم تراكيب عدم التوافق وشواهده وأنواعه.</p>
+  </section>
+
+  <section class="section lesson-ar" id="sharh" data-lesson-lang="ar">
+    <section class="body-sec">
+      <h2>ثانيًا: الفوالق (Faults)</h2>
+      <p>الفوالق واحدة من أهم التراكيب التكتونية الأصل وتُعرف بأنها كسور وتشققات في الكتل الصخرية التي يصاحبها حركة نسبية للصخور المهشمة على جانبي مستوى الكسر.</p>
+      <h3>عناصر الفالق</h3>
+      <p>وللفوالق كما للطيات عناصرها التركيبية أهمها:</p>
+      <ul class="">
+        <li><strong>مستوى الفالق:</strong> هو المستوى الذي تتحرك على جانبيه الكتل الصخرية المهشمة بحركة نسبية ينتج عنها إزاحة.</li>
+        <li><strong>صخور الحائط العلوي:</strong> هي كتلة الصخور الموجودة أعلى مستوى الفالق.</li>
+        <li><strong>صخور الحائط السفلي:</strong> هي كتلة الصخور الموجودة أسفل مستوى الفالق.</li>
+      </ul>
+      <h3>تحديد نوع الفالق</h3>
+      <p>ولمعرفة نوعية الفالق سواء كان فالقًا عاديًا أو فالقًا معكوسًا فإنه يجب أولًا أن نحدد الإتجاه الذي تحركت فيه مجموعة من الصخور الموجودة على أحد جانبي مستوى الفالق بالنسبة لإتجاه حركة نفس هذه المجموعة الصخرية على الجانب الآخر، وعلى هذا الأساس يمكن تصنيف الفوالق كما يلي:</p>
+      <span class="sm-cap">أنواع الفوالق</span>
+      <table class="sm-table">
+        <thead><tr><th>النوع</th><th>ما يحدث</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">(أ) الفالق العادي (Normal Fault)</th><td data-col="ما يحدث">هو الكسر الناتج عن الشد والذي تتحرك على مستواه صخور الحائط العلوي إلى أسفل بالنسبة لصخور الحائط السفلي</td></tr>
+          <tr><th scope="row">(ب) الفالق المعكوس (Reverse Fault)</th><td data-col="ما يحدث">هو الكسر الذي ينشأ من الضغط ويظهر فيه تحرك واضح لصخور الحائط العلوي إلى أعلى بالنسبة لصخور الحائط السفلي</td></tr>
+          <tr><th scope="row">(ج) فالق الدسر (Thrust Fault)</th><td data-col="ما يحدث">هو أحد أنواع الفوالق السعكوسة ويتيمز عن الفالق المعكوس بأن مستوى الفالق أفقيًا تقريبًا (أو قليل الميل) ولذلك قد يسميه البعض فالق زحفي لأن صخوره المهشمة تزحف أفقيًا تقريبًا بمسافة «س» على مستوى الفالق</td></tr>
+          <tr><th scope="row">(د) فلق ذو حركة أفقية (Strike-slip Fault)</th><td data-col="ما يحدث">تتحرك صخوره المهشمة حركة أفقية في نفس المستوى دون وجود إزاحة رأسية</td></tr>
+          <tr><th scope="row">(هـ) فالق بارز أو ساتر (Horst Faults)</th><td data-col="ما يحدث">يحدث عندما تتأثر الصخور بفالقين عاديين يتحدان معًا في صخور الحائط السفلي</td></tr>
+          <tr><th scope="row">(و) فالق خندقي أو خسفي (Graben Faults)</th><td data-col="ما يحدث">يحدث عندما تتأثر الصخور بفالقين عاديين يتحدان في صخور الحائط العلوي</td></tr>
+        </tbody>
+      </table>
+      <figure class="fig"><svg viewBox="0 0 760 320" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a7f" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#e7bd45"/></marker></defs><text x="380" y="20" font-size="14" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--gold)" font-weight="700">الفالق العادي والفالق المعكوس</text><rect x="60" y="60" width="200" height="26" fill="rgba(91,143,201,.35)" stroke="#5b8fc9"/><rect x="60" y="90" width="200" height="26" fill="rgba(231,189,69,.30)" stroke="#e7bd45"/><rect x="60" y="120" width="200" height="26" fill="rgba(193,116,63,.30)" stroke="#c1743f"/><rect x="250" y="96" width="200" height="26" fill="rgba(91,143,201,.35)" stroke="#5b8fc9"/><rect x="250" y="126" width="200" height="26" fill="rgba(231,189,69,.30)" stroke="#e7bd45"/><rect x="250" y="156" width="200" height="26" fill="rgba(193,116,63,.30)" stroke="#c1743f"/><line x1="250" y1="50" x2="230" y2="190" stroke="#e7bd45" stroke-width="2.4" stroke-dasharray="6 4"/><text x="160" y="215" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">فالق عادي</text><text x="160" y="236" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)">الشد: العلوي يهبط</text><rect x="470" y="96" width="200" height="26" fill="rgba(91,143,201,.35)" stroke="#5b8fc9"/><rect x="470" y="126" width="200" height="26" fill="rgba(231,189,69,.30)" stroke="#e7bd45"/><rect x="470" y="156" width="200" height="26" fill="rgba(193,116,63,.30)" stroke="#c1743f"/><rect x="650" y="58" width="90" height="26" fill="rgba(91,143,201,.35)" stroke="#5b8fc9"/><rect x="650" y="88" width="90" height="26" fill="rgba(231,189,69,.30)" stroke="#e7bd45"/><rect x="650" y="118" width="90" height="26" fill="rgba(193,116,63,.30)" stroke="#c1743f"/><line x1="650" y1="50" x2="676" y2="170" stroke="#e7bd45" stroke-width="2.4" stroke-dasharray="6 4"/><text x="560" y="215" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">فالق معكوس</text><text x="560" y="236" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)">الضغط: العلوي يصعد</text><text x="380" y="285" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)">الطبقات نفسها على جانبي مستوى الفالق، والفرق في اتجاه حركة الحائط العلوي</text></svg><figcaption>مقارنة بين الفالق العادي (شد، الحائط العلوي يهبط) والفالق المعكوس (ضغط، الحائط العلوي يصعد).</figcaption></figure>
+      <figure class="fig"><svg viewBox="0 0 760 250" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><text x="380" y="20" font-size="14" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--gold)" font-weight="700">الساتر والخندقي</text><path d="M40 160 L140 160 L190 100 L260 100 L310 160 L410 160 L460 100 L530 100 L580 160 L720 160" fill="none" stroke="#5b8fc9" stroke-width="3"/><rect x="190" y="100" width="70" height="60" fill="rgba(91,143,201,.18)"/><rect x="460" y="100" width="70" height="60" fill="rgba(193,116,63,.18)"/><text x="225" y="80" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">ساتر</text><text x="495" y="80" font-size="12.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-ink)" font-weight="700">خندقي</text><text x="380" y="205" font-size="11.5" font-family="Arial,Tahoma,sans-serif" direction="rtl" text-anchor="middle" fill="var(--fig-mut)">في الساتر ترتفع الكتلة بين الفالقين، وفي الخندقي تهبط الكتلة بينهما</text></svg><figcaption>الكتلة المرتفعة بين فالقين عاديين ساتر، والكتلة الهابطة بينهما خندقي.</figcaption></figure>
+    </section>
+    <section class="body-sec">
+      <h2>أهمية الفوالق</h2>
+      <ul class="">
+        <li>تعتبر الفوالق مصايد للبترول والغاز الطبيعي والمياه الجوفية.</li>
+        <li>أماكن تصاعد مياه ونافورات ساخنة على مستوى الفالق كما في منطقة عيون حلوان وحلوان والعين السخنة على الساحل الغربي لخليج السويس وحمام فرعون على الساحل الشرقي لخليج السويس والتي تستخدم للسياحة والعلاج.</li>
+        <li>ترسيب معادن الكالسيت والمنجنيز والنحاس وخامات القصدير ذات القيمة الاقتصادية نتيجة صعود مياه معدنية في الشقوق على طول مستوى الفالق.</li>
+      </ul>
+    </section>
+    <section class="body-sec">
+      <h2>ثالثًا: الفواصل (Joints)</h2>
+      <p>تراكيب جيولوجية تكتونية الأصل وهي عبارة عن كسور متواجدة في الصخور المختلفة النارية والرسوبية والمتحولة ولكن بدون إزاحة. ولقد وجد أن المسافة بين كل فاصل وآخر تختلف من عدة سنتيمترات إلى عشرات الأمتار ويعتمد ذلك على نوع الصخر وسمك الصخر وطريقة استجابته للقوى المؤثرة عليه.</p>
+      <p>ويجدر الإشارة هنا إلى أن قدماء المصريين استفادوا من وجود هذه الفواصل في الصخور في بناء معابدهم ومقابرهم وكذلك في عمل المسلات.</p>
+    </section>
+    <section class="body-sec">
+      <h2>تراكيب عدم التوافق (Unconformity)</h2>
+      <p><strong>سطح عدم التوافق:</strong> هو سطح تعرية أو سطح ترسيب واضح ومميز يفصل ما بين مجموعتين صخريتين ويدل على غياب الترسيب لفترات زمنية تصل إلى عشرات الملايين من السنين، ويستدل عليها بعدة شواهد:</p>
+      <span class="sm-cap">الشواهد التي تدل على وجود عدم التوافق</span>
+      <ul class="">
+        <li>وجود طبقة من الحصى المستدير (الكونجلوميرات) تقع فوق سطح عدم التوافق مباشرة.</li>
+        <li>تغير مفاجئ في تتابع المحتوى الحفري بين الطبقات.</li>
+        <li>اختلاف ميل الطبقات على جانبي سطح عدم التوافق.</li>
+        <li>وجود تراكيب جيولوجية أو تداخلات نارية في إحدى الطبقات وعدم وجودها في الأخرى.</li>
+      </ul>
+      <span class="sm-cap">أنواع عدم التوافق</span>
+      <table class="sm-table">
+        <thead><tr><th>النوع</th><th>وصفه</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">عدم التوافق المتباين (Nonconformity)</th><td data-col="وصفه">ويتكون هذا النوع بين الصخور الرسوبية والصخور النارية أو المتحولة من جهة أخرى وتكون الصخور الرسوبية هي الأحدث</td></tr>
+          <tr><th scope="row">عدم التوافق الزاوي (Angular unconformity)</th><td data-col="وصفه">في هذا النوع تكون مجموعة الطبقات الأقدم مائلة أما مجموعة الطبقات الأحدث فهي أفقية أو تكون المجموعتان مائلتين في اتجاهين مختلفين</td></tr>
+          <tr><th scope="row">عدم التوافق الإنقطاعي (Disconformity)</th><td data-col="وصفه">وفيه يكون عدم التوافق بين مجموعتين من الصخور الرسوبية في وضع أفقي تقريبًا تحدث بسبب التعرية أو انقطاع الترسيب ويمكن للجيولوجي تحديد سطح عدم التوافق من خلال المحتوى الحفري لها</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><strong>تذكّر:</strong> الفالق يحدث به إزاحة، أما الفاصل فكسر بدون إزاحة. وسطح عدم التوافق يدل على فترة لم يُرسَّب فيها شيء، وليست نوعًا من الكسر.</div>
+    </section>
+
+    <section class="panel" id="drills">
+<h2>تدريبات الدرس</h2>
+<p style="color:var(--muted,#aeb9c9)">ستة أسئلة اختيار من متعدد وأربعة أسئلة مقالية قصيرة، كلها من مضمون الدرس. أجب بنفسك أولًا، ثم اضغط «أظهر الإجابة» للتأكد من إجابتك.</p>
+<h3 class="grp">أ) اختيار من متعدد</h3>
+<div class="drill"><p>1. الفالق هو:</p>
+<ul class="opts"><li><span class="ol">أ)</span> كسر في الصخور بدون إزاحة</li><li><span class="ol">ب)</span> كسر وتشققات في الكتل الصخرية يصاحبها حركة نسبية على جانبي مستوى الكسر</li><li><span class="ol">ج)</span> سطح تعرية بين مجموعتين صخريتين</li><li><span class="ol">د)</span> انثناء في الطبقات</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — الفوالق كسور وتشققات في الكتل الصخرية يصاحبها حركة نسبية للصخور المهشمة على جانبي مستوى الكسر، أما الكسر بدون إزاحة فهو الفاصل.</div></details></div>
+<div class="drill"><p>2. الفالق الناتج عن الشد والذي يهبط فيه الحائط العلوي بالنسبة للحائط السفلي هو:</p>
+<ul class="opts"><li><span class="ol">أ)</span> الفالق العادي</li><li><span class="ol">ب)</span> الفالق المعكوس</li><li><span class="ol">ج)</span> فالق الدسر</li><li><span class="ol">د)</span> الساتر</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — الفالق العادي هو الكسر الناتج عن الشد والذي تتحرك على مستواه صخور الحائط العلوي إلى أسفل بالنسبة لصخور الحائط السفلي.</div></details></div>
+<div class="drill"><p>3. فالق الدسر يتميز عن الفالق المعكوس بأن:</p>
+<ul class="opts"><li><span class="ol">أ)</span> مستوى الفالق رأسي تمامًا</li><li><span class="ol">ب)</span> مستوى الفالق أفقي تقريبًا وتزحف صخوره مسافة «س»</li><li><span class="ol">ج)</span> حركته أفقية في نفس المستوى</li><li><span class="ol">د)</span> لا يصاحبه إزاحة</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — الدسر أحد أنواع الفوالق المعكوسة، ويتميز بأن مستوى الفالق أفقي تقريبًا (أو قليل الميل) ولذلك قد يسمى فالقًا زحفيًا لأن صخوره تزحف أفقيًا تقريبًا بمسافة «س».</div></details></div>
+<div class="drill"><p>4. الكتلة الصخرية المرتفعة بين فالقين عاديين تكون تركيبًا يسمى:</p>
+<ul class="opts"><li><span class="ol">أ)</span> خندقيًا</li><li><span class="ol">ب)</span> ساترًا</li><li><span class="ol">ج)</span> فاصلًا</li><li><span class="ol">د)</span> طية محدبة</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — الساتر يحدث عندما تتأثر الصخور بفالقين عاديين يتحدان معًا في صخور الحائط السفلي، أما الخندقي فيتحدان فيه في صخور الحائط العلوي.</div></details></div>
+<div class="drill"><p>5. الكسور في الصخور المختلفة بدون إزاحة تسمى:</p>
+<ul class="opts"><li><span class="ol">أ)</span> فوالق</li><li><span class="ol">ب)</span> فواصل</li><li><span class="ol">ج)</span> طيات</li><li><span class="ol">د)</span> عدم توافق</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — الفواصل تراكيب جيولوجية تكتونية الأصل وهي كسور متواجدة في الصخور النارية والرسوبية والمتحولة ولكن بدون إزاحة.</div></details></div>
+<div class="drill"><p>6. سطح عدم التوافق يدل على:</p>
+<ul class="opts"><li><span class="ol">أ)</span> استمرار الترسيب بلا انقطاع</li><li><span class="ol">ب)</span> غياب الترسيب لفترات زمنية قد تصل عشرات الملايين من السنين</li><li><span class="ol">ج)</span> حدوث طية محدبة</li><li><span class="ol">د)</span> وجود فالق عادي</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — سطح عدم التوافق سطح تعرية أو ترسيب واضح يفصل بين مجموعتين صخريتين ويدل على غياب الترسيب لفترات زمنية تصل إلى عشرات الملايين من السنين.</div></details></div>
+<h3 class="grp">ب) أسئلة مقالية قصيرة</h3>
+<div class="drill"><p>7. اذكر عناصر الفالق.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> مستوى الفالق وهو المستوى الذي تتحرك على جانبيه الكتل الصخرية بحركة نسبية، وصخور الحائط العلوي وهي الكتلة أعلى مستوى الفالق، وصخور الحائط السفلي وهي الكتلة أسفل مستوى الفالق.</div></details></div>
+<div class="drill"><p>8. اذكر ثلاث فوائد اقتصادية للفوالق.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> تعتبر مصايد للبترول والغاز الطبيعي والمياه الجوفية، وتوجد على مستواها أماكن تصاعد مياه ونافورات ساخنة تستخدم في السياحة والعلاج، وتترسب على طولها معادن الكالسيت والمنجنيز والنحاس وخامات القصدير ذات القيمة الاقتصادية.</div></details></div>
+<div class="drill"><p>9. ما الشواهد التي تدل على وجود سطح عدم توافق؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> وجود طبقة من الحصى المستدير (الكونجلوميرات) فوق سطح عدم التوافق مباشرة، وتغير مفاجئ في تتابع المحتوى الحفري، واختلاف ميل الطبقات على جانبي السطح، ووجود تراكيب جيولوجية أو تداخلات نارية في إحدى الطبقات وعدم وجودها في الأخرى.</div></details></div>
+<div class="drill"><p>10. ما الفرق بين عدم التوافق الزاوي والانقطاعي؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> في الزاوي تكون مجموعة الطبقات الأقدم مائلة أما الأحدث فأفقية أو تكون المجموعتان مائلتين في اتجاهين مختلفين. أما الانقطاعي فيكون بين مجموعتين من الصخور الرسوبية في وضع أفقي تقريبًا بسبب التعرية أو انقطاع الترسيب، ويحدده الجيولوجي من خلال المحتوى الحفري.</div></details></div>
+
+    </section>
+
+    <div class="credits">
+      <h3>المصادر</h3>
+      <ul>
+        <li>شرح الدرس من منهج الأحياء للصف الثالث الثانوي (الفصل السابع: الأحياء وعلوم الأرض).</li>
+        <li>الأشكال المرسومة في الدرس مصممة خصيصًا له بتصميم الموقع، والصور الفوتوغرافية من ويكيميديا كومنز بترخيص حر ومكتوب تحتها مصدرها.</li>
+      </ul>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="biology-v2-ch7.html">→ رجوع لدروس الفصل السابع</a>
+      <a href="biology-v2-ch7-l3.html">الدرس السابق ←</a>
+      <a href="biology-v2-ch7-l5.html">الدرس التالي ←</a>
+
+      <a href="#sharh">الشرح</a>
+    </div>
+  </section>
+</main>
+<footer>منهج الأحياء للصف الثالث الثانوي</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>
