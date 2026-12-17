@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>النحو: التدريبات اللغوية (عام) — الصف الثالث الثانوي</title>
+<meta name="description" content="النحو لمنهج اللغة العربية للصف الثالث الثانوي (عام): سبع وحدات وتدريبات عامة.">
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+.hero-actions{margin-top:18px}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link{color:#17130a}
+
+.src{margin:30px 0 6px;padding:14px 16px;border:1px dashed var(--border);border-radius:14px;background:var(--surface);font-size:13px;color:var(--muted);line-height:1.95}
+.src b{color:var(--gold)}
+.src span{display:block;margin-top:4px}
+.lesson-link,.lesson-link-alt{font-size:12.5px;border:1px solid var(--border);color:var(--gold);padding:7px 12px;border-radius:10px;white-space:nowrap;font-weight:700}
+.lesson-link-alt{color:var(--muted)}
+.lesson-link:hover,.lesson-link-alt:hover{background:var(--gold);color:#17130a}
+.aam-note{border:1px dashed var(--border);background:var(--surface);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:14px;margin:0 0 22px}
+.aam-note b{color:var(--gold)}
+@media(max-width:560px){
+.chapter-card{flex-wrap:wrap;row-gap:10px}
+.chapter-num{order:1}
+.chapter-link{order:2;margin-inline-start:auto;font-size:13px;padding:8px 12px}
+.chapter-body{order:3;flex:1 1 100%}
+.chapter-body h3{font-size:17px}
+.chapter-body p{font-size:13.5px}
+}
+@media(max-width:520px){.src{font-size:12px}.hero{padding:44px 0 26px}.chapter-card{padding:15px 16px;gap:12px}.chapter-num{width:40px;height:40px;flex:0 0 40px;font-size:16px}.chapter-body h3{font-size:16.5px}.chapter-link{font-size:13px;padding:8px 11px}.lesson-row{padding:13px 15px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="النحو: التدريبات اللغوية (عام) — الصف الثالث الثانوي">
+<meta property="og:description" content="النحو لمنهج اللغة العربية للصف الثالث الثانوي (عام): سبع وحدات وتدريبات عامة.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/arabic-aam-nahw.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مذكرة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="النحو: التدريبات اللغوية (عام) — الصف الثالث الثانوي">
+<meta name="twitter:description" content="النحو لمنهج اللغة العربية للصف الثالث الثانوي (عام): سبع وحدات وتدريبات عامة.">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+    <link rel="stylesheet" href="site-fixes.css">
+</head><body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">📚</span> اللغة العربية (عام)</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a> <a class="home-link" href="arabic-aam.html">قسم العربي (عام)</a></nav>
+</header>
+<main class="wrap">
+<section class="hero">
+<a class="back-link" href="arabic-aam.html">→ رجوع لقسم اللغة العربية (عام)</a>
+<span class="eyebrow">القسم الخامس · النحو — التدريبات اللغوية</span>
+<h1>النحو: <span>سبع وحدات</span></h1>
+<p>التدريبات اللغوية في الكتاب مقسومة على سبع وحدات، ومعاها تدريبات عامة على المنهج كله.</p>
+<div class="stats"><span class="stat">الوحدات <b>٧</b></span></div></section>
+<section class="section" style="padding-bottom:0"><p class="aam-note">المحتوى لسه مش منشور: الصفحة دي فيها <b>فهرس الدروس</b> بس، بالترتيب اللي في الكتاب. الشرح والمختصر والأسئلة هيتبنوا في المرحلة الجاية، وكل درس هيتفتح على صفحته.</p></section>
+<section class="section">
+<h2>وحدات <span>القسم</span></h2>
+<div class="lesson-row"><div class="lesson-info"><h3>الوحدة الأولى: النطق والإملاء</h3><p>شرح الوحدة وتدريباتها وأسئلتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>الوحدة الثانية: الأبنية</h3><p>شرح الوحدة وتدريباتها وأسئلتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>الوحدة الثالثة: النواسخ</h3><p>شرح الوحدة وتدريباتها وأسئلتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>الوحدة الرابعة: في إعراب الاسم</h3><p>شرح الوحدة وتدريباتها وأسئلتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>الوحدة الخامسة: في إعراب الفعل</h3><p>شرح الوحدة وتدريباتها وأسئلتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>الوحدة السادسة: الأدوات</h3><p>شرح الوحدة وتدريباتها وأسئلتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>الوحدة السابعة: الممنوع من الصرف</h3><p>شرح الوحدة وتدريباتها وأسئلتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>تدريبات عامة</h3><p>شرح الوحدة وتدريباتها وأسئلتها.</p></div><span class="pill">قريباً</span></div>
+</section>
+<p class="src"><b>المصدر:</b> كتاب اللغة العربية — الصف الثالث الثانوي، وزارة التربية والتعليم والتعليم الفني، طبعة ٢٠٢٦/٢٠٢٧ (فهرس الكتاب)، وقصة «الأيام» لطه حسين المقرَّرة على الصف. الفهرس مكتوب زي ما هو في الكتاب، من غير أرقام صفحات.</p>
+</main>
+<footer>اللغة العربية — الصف الثالث الثانوي (عام)</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>

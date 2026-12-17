@@ -142,6 +142,11 @@ nav.open{display:flex}
 .ar-branches li{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(233,196,106,.07);color:var(--text);font-size:13px;font-weight:bold;line-height:1.6;white-space:nowrap}
 .ar-branches .tag-adabi{padding:1px 8px;border-radius:999px;background:var(--gold);color:#111;font-size:11px;font-weight:bold;line-height:1.6}
 body.light-mode .ar-branches .tag-adabi{color:#fff}
+.tag-aam,.tag-azhar{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:bold;line-height:1.7;vertical-align:middle}
+.tag-aam{background:var(--gold);color:#111}
+.tag-azhar{border:1px solid var(--border);color:var(--muted);background:transparent}
+body.light-mode .tag-aam{color:#fff}
+body.light-mode .tag-azhar{color:#5c6470;border-color:rgba(166,124,13,.35)}
 .track-filter{display:flex;justify-content:center;gap:10px;margin:0 0 26px;flex-wrap:wrap}
 .track-btn{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 26px;font:inherit;font-weight:bold;cursor:pointer;transition:.2s}
 .track-btn.active,.track-btn:hover{background:var(--gold);color:#111;border-color:var(--gold)}
@@ -343,7 +348,7 @@ img{max-width:100% !important}
 </article>
 <article data-track="both" class="card subject-card">
   <div class="card-icon">📚</div>
-  <h3>اللغة العربية</h3>
+  <h3>اللغة العربية <span class="tag-azhar">أزهر</span></h3>
   <p>مادة واحدة شاملة: النحو والصرف، والبلاغة، والأدب والنصوص، والمطالعة والإنشاء.</p>
   <ul class="ar-branches">
     <li>نحو وصرف</li>
@@ -352,6 +357,19 @@ img{max-width:100% !important}
     <li>مطالعة وإنشاء <span class="tag-adabi">أدبي</span></li>
   </ul>
   <a class="card-link" href="arabic.html">دخول قسم اللغة العربية ←</a>
+</article>
+<article data-track="both" class="card subject-card">
+  <div class="card-icon">📚</div>
+  <h3>اللغة العربية <span class="tag-aam">عام</span></h3>
+  <p>منهج الثانوية العامة: القراءة العربية، والأدب والنصوص، والبلاغة، والنحو، وقصة الأيام.</p>
+  <ul class="ar-branches">
+    <li>قراءة عربية</li>
+    <li>أدب ونصوص</li>
+    <li>بلاغة</li>
+    <li>نحو</li>
+    <li>قصة الأيام</li>
+  </ul>
+  <a class="card-link" href="arabic-aam.html">دخول قسم العربي (عام) ←</a>
 </article>
 <article data-track="lit" class="card subject-card">
   <div class="card-icon">🇫🇷</div>
