@@ -1,0 +1,165 @@
+/* ==========================================================================
+   site-fixes.css  —  إصلاحات مشتركة لكل صفحات الموقع
+   ملف واحد بيتحمّل في الـ head من كل صفحة، بدل ما نكرر نفس التعديل في كل صفحة.
+
+   ١) تباين الوضع الفاتح: النصوص الذهبية كانت فاتحة على خلفية بيضاء (1.2:1 – 1.8:1)
+      فبقت غامقة. الخلفيات الذهبية (الأزرار والشرائط) بتفضل زي ما هي عشان
+      الكلام الغامق عليها يفضل مقروء.
+   ========================================================================== */
+
+/* ---------- ١) الوضع الفاتح: ذهبي غامق للنصوص ---------- */
+html body.light-mode {
+  --gold: #7a5a00;
+  --gold2: #6b4f00;
+  --gold-2: #6b4f00;
+}
+
+/* كارت المعادلة: في الوضع الفاتح الخلفية فاتحة، فالمعادلة نفسها لازم تبقى غامقة */
+html body.light-mode .formula .eq,
+html body.light-mode .formula small strong,
+html body.light-mode .eq b {
+  color: #6b4f00;
+}
+
+/* ---------- الخلفيات الذهبية بتفضل ذهبي فاتح زي الأصل ---------- */
+/* عناصر خلفيتها ذهبية دايمًا */
+html body.light-mode .primary-btn,
+html body.light-mode .back-button,
+html body.light-mode .filter-btn.active,
+html body.light-mode .q-btn.primary,
+html body.light-mode .se-btn.primary,
+html body.light-mode .r-btn,
+html body.light-mode .fbtn.on,
+html body.light-mode .track-btn.active,
+html body.light-mode .presets button.active,
+html body.light-mode .mag-preset.active,
+html body.light-mode #electricityWorkspace .preset.active,
+html body.light-mode .tag-adabi,
+html body.light-mode .ar-branches .tag-adabi,
+html body.light-mode .inline-ad .tag,
+html body.light-mode .btn-primary,
+html body.light-mode .welcome-btn,
+html body.light-mode .primary,
+html body.light-mode button.primary {
+  background: #e8bd4c;
+  color: #17130a;
+  border-color: #c9a227;
+}
+
+/* نفس الحكاية للحالات اللي بتظهر بالماوس فوق العنصر */
+html body.light-mode .chapter-card:hover .chapter-link,
+html body.light-mode .chapter-card:hover .card-link,
+html body.light-mode .lesson-nav a:hover,
+html body.light-mode .print-btn:hover,
+html body.light-mode .lesson-link:hover,
+html body.light-mode .lesson-link-alt:hover,
+html body.light-mode .top-link:hover,
+html body.light-mode .home-link:hover,
+html body.light-mode .theme-control:hover,
+html body.light-mode .card-link:hover,
+html body.light-mode .seg-nav a:hover,
+html body.light-mode .jump a:hover,
+html body.light-mode .btn:hover,
+html body.light-mode .prow .go:hover,
+html body.light-mode .rb-btn:hover:not(:disabled),
+html body.light-mode .back-link:hover {
+  background: #e8bd4c;
+  color: #17130a;
+}
+
+/* ---------- حالات خاصة بصفحات معينة ---------- */
+/* دروس المنهج (lessons.html) */
+html body.light-mode .lesson-card .lesson-link {
+  background: #e8bd4c;
+  color: #17130a;
+}
+
+html body.light-mode .lesson-card .lesson-link:hover {
+  background: #ffd97a;
+}
+
+html body.light-mode .lesson-card .lesson-status {
+  color: #1c7a4a;
+}
+
+/* صفحة الإعدادات */
+html body.light-mode #setting-title {
+  color: #6b4f00;
+}
+
+/* صفحة المعمل الافتراضي (lap.html) بألوانها الخاصة */
+html body.light-mode header h2,
+html body.light-mode header h3 {
+  color: #6b4f00;
+}
+
+html body.light-mode header p {
+  color: #4a5769;
+}
+
+html body.light-mode .sidebar h3,
+html body.light-mode .wire-panel h3,
+html body.light-mode .settings h3 {
+  color: #6b4f00;
+}
+
+html body.light-mode .readings small,
+html body.light-mode .reading small {
+  color: #4a5769;
+}
+
+html body.light-mode .sidebar .hint,
+html body.light-mode .wire-help,
+html body.light-mode .hint {
+  color: #4a5769;
+}
+
+html body.light-mode .wire-controls label,
+html body.light-mode .settings label {
+  color: #3a4757;
+}
+
+html body.light-mode .settings small,
+html body.light-mode #current,
+html body.light-mode #voltage,
+html body.light-mode #resistance,
+html body.light-mode #power {
+  color: #6b4f00;
+}
+
+/* معمل الأحياء */
+html body.light-mode .steps b {
+  background: #e8bd4c33;
+  color: #7a5a00;
+}
+
+html body.light-mode .kicker {
+  color: #8a6a10;
+}
+
+/* وصف صفحة المعمل */
+html body.light-mode #homeDescription {
+  color: #4f5c70;
+}
+
+/* شرائح ووسوم بألوان فاتحة */
+html body.light-mode .revtag {
+  background: rgba(180, 40, 40, .10);
+  border-color: rgba(180, 40, 40, .32);
+  color: #a12b2b;
+}
+
+html body.light-mode .chapter-meta {
+  color: #1c7a4a;
+}
+
+html body.light-mode .opt .ol,
+html body.light-mode span.ol {
+  color: #6b4f00;
+}
+
+html body.light-mode .branch-card strong,
+html body.light-mode .shell-brand,
+html body.light-mode .chap {
+  color: #7a5a00;
+}
