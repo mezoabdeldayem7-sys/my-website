@@ -2,6 +2,8 @@
    بتحتاج ملف admin-panel.sql يكون اتنفّذ في Supabase الأول. */
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
+import { safeContentLink } from "./safe-content-link.js";
+
 const SB_URL = "https://zfxxvxoysxfmpyywtwpv.supabase.co";
 const SB_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
 const sb = createClient(SB_URL, SB_KEY);
@@ -471,6 +473,10 @@ function mountContent(container) {
       notes: $(`f-${p}-notes`).value.trim() || null,
       updated_at: new Date().toISOString()
     };
+    if ([payload.page_url, payload.summary_url].some(url => url && !safeContentLink(url))) {
+      note(`${p}-form-msg`, "اكتب مسار صفحة من الموقع أو رابط يبدأ بـ https://.", "error");
+      btn.disabled = false; return;
+    }
     if (kind !== "subject" && !payload.parent_id) {
       note(`${p}-form-msg`, kind === "chapter" ? "اختار المادة اللي الفصل تابع لها." : "اختار الفصل اللي الدرس تابع له.", "error");
       btn.disabled = false; return;
