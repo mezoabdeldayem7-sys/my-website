@@ -283,8 +283,10 @@
   window.addEventListener("pagehide", flush);
 
   function start() {
-    pageview();
-    loadAdsEngine();
+    const active = function () { pageview(); loadAdsEngine(); };
+    import("./site-runtime-settings.js?v=1").then(async runtime => {
+      if (!runtime.underMaintenance(await runtime.settingsReady)) active();
+    }).catch(active);
   }
 
   if (document.readyState === "loading") {

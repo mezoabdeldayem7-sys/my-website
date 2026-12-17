@@ -1,5 +1,6 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { safeContentLink } from './safe-content-link.js';
+import { settingsReady, underMaintenance } from './site-runtime-settings.js?v=1';
 const sb = createClient('https://zfxxvxoysxfmpyywtwpv.supabase.co', 'sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp', {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
 const text={
   ar:{brand:'مذكرة',home:'الرئيسية',badge:'دليل الطلاب',title:'دليل المدرسين والسناتر',intro:'ابحث بالاسم، أو اختار المادة والمنطقة. الدليل بيعرض بيانات التواصل اللي نُشرت على الموقع.',search:'بحث',placeholder:'اسم أو منطقة',type:'النوع',all:'الكل',subject:'المادة',allSubjects:'كل المواد',area:'المنطقة',allAreas:'كل المناطق',teachers:'المدرسون',centers:'السناتر',loading:'جارٍ تحميل الدليل…',unavailable:'تعذّر تحميل جزء من الدليل.',retry:'حاول تاني',noTeachers:'مفيش مدرسين مطابقين للبحث.',noCenters:'مفيش سناتر مطابقة للبحث.',emptyTeachers:'مفيش مدرسين منشورين لسه.',emptyCenters:'مفيش سناتر منشورة لسه.',results:'النتائج:',phone:'تليفون',whatsapp:'واتساب',map:'افتح الخريطة',filters:'فلترة الدليل'},
@@ -78,6 +79,7 @@ async function readPublished(table,columns){
   }
 }
 async function load(){
+  if(underMaintenance(await settingsReady))return;
   ready=false;failed=false;render();
   const results=await Promise.allSettled([
     readPublished('public_teacher_directory','id,name,subject,phone,whatsapp,area,center_name,bio,image_url,status,sort_order')

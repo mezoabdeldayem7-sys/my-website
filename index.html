@@ -228,7 +228,7 @@ img{max-width:100% !important}
 <button class="welcome-x" type="button" aria-label="إغلاق" data-welcome-close>✕</button>
 <div class="welcome-icon">🎓</div>
 <h2 id="welcomeTitle">أهلًا بيك 👋</h2>
-<p class="welcome-sub" id="welcomeSub">منصة مذاكرة للصف الثالث الثانوي الأزهري — كل موادك في مكان واحد.</p>
+<p class="welcome-sub" id="welcomeSub" data-platform-welcome>منصة مذاكرة للصف الثالث الثانوي الأزهري — كل موادك في مكان واحد.</p>
 <ul class="welcome-list">
 <li><b>📘</b><span>شرح كل باب كامل، درس درس، بأمثلة محلولة وتدريبات.</span></li>
 <li><b>⚡</b><span>مختصر لكل درس تراجعه قبل الامتحان في دقايق.</span></li>
@@ -241,7 +241,7 @@ img{max-width:100% !important}
 </div>
 <header>
 <div class="container header-inner">
-<a class="brand" href="#home"><span class="brand-mark">🚀</span><span>مذكرة</span></a>
+<a class="brand" href="#home"><span class="brand-mark">🚀</span><span data-platform-name>مذكرة</span></a>
 <nav id="mainNav">
 <a href="#home">الرئيسية</a>
 <a href="#subjects">الأقسام التعليمية</a>
@@ -262,7 +262,7 @@ img{max-width:100% !important}
 <div>
 <span class="eyebrow">✨ منصة تعليمية في تطور مستمر</span>
 <h1>ابدأ رحلتك في<br><span>التعلّم والتفوّق</span></h1>
-<p>موادك الدراسية في مكان واحد، مع شرح مبسّط وتدريبات وأدوات تساعدك تفهم وتطبّق خطوة بخطوة.</p>
+<p data-platform-tagline>موادك الدراسية في مكان واحد، مع شرح مبسّط وتدريبات وأدوات تساعدك تفهم وتطبّق خطوة بخطوة.</p>
 <div class="actions">
 <a href="#subjects" class="btn btn-primary">ابدأ المذاكرة <span>←</span></a>
 <a href="#about" class="btn btn-secondary">اكتشف الموقع</a>
@@ -546,7 +546,7 @@ document.addEventListener('keydown',function(e){if(!modal.hidden&&e.key==='Escap
 if(startBtn) try{startBtn.focus({preventScroll:true})}catch(e){}
 })();
 </script>
-<script type="module" src="content-live.js?v=2"></script>
+<script type="module" src="content-live.js?v=3"></script>
 <script type="module" src="visitor-tracker.js"></script>
 <script src="site-analytics.js" defer></script>
 </body>

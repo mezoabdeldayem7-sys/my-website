@@ -725,6 +725,19 @@
 
   function load() {
     if (isExcludedPage()) return;
+    import("./site-runtime-settings.js?v=1").then(async runtime => {
+      const settings = await runtime.settingsReady;
+      if (runtime.underMaintenance(settings) || settings?.ads_enabled === false) {
+        ALL_PLACEMENTS.forEach(function (placement) {
+          if (existingSlot(placement)) removeSlot(placement);
+        });
+        return;
+      }
+      loadActiveAds();
+    }).catch(loadActiveAds);
+  }
+
+  function loadActiveAds() {
     if (!window.fetch) return;
 
     addStyles();

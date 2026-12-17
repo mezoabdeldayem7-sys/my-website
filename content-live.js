@@ -3,6 +3,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 import { safeContentLink } from "./safe-content-link.js";
+import { settingsReady, underMaintenance } from "./site-runtime-settings.js?v=1";
 
 const SB_URL = "https://zfxxvxoysxfmpyywtwpv.supabase.co";
 const SB_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
@@ -11,7 +12,7 @@ const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&a
 
 (async function () {
   const grid = document.querySelector("#subjects .subject-cards");
-  if (!grid) return;
+  if (!grid || underMaintenance(await settingsReady)) return;
   try {
     const sb = createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
     const { data, error } = await sb

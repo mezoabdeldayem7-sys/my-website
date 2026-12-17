@@ -132,4 +132,6 @@ async function recordVisit() {
   }
 }
 
-recordVisit();
+import("./site-runtime-settings.js?v=1").then(async runtime => {
+  if (!runtime.underMaintenance(await runtime.settingsReady)) recordVisit();
+}).catch(recordVisit);
