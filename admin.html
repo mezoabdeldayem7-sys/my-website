@@ -259,6 +259,24 @@ body.light-mode .dash-dot{stroke:#fff}
   table{font-size:12.5px}
   .stat-card strong{font-size:22px}
 }
+
+/* ===== إدارة الطلاب ===== */
+.st-list{display:grid;gap:10px;margin-top:6px}
+.st-card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:13px 15px}
+.st-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.st-name{font-weight:bold;font-size:15px;line-height:1.5}
+.st-mail{color:var(--muted);font-size:12px;text-align:right;word-break:break-all;margin-top:2px}
+.st-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.st-chip{border:1px solid var(--line);border-radius:9px;padding:2px 9px;background:var(--chip);color:var(--muted);font-size:11.5px}
+.st-badge{border-radius:20px;padding:2px 11px;font-size:11px;border:1px solid;white-space:nowrap;height:fit-content}
+.st-badge.ok{color:var(--ok);border-color:var(--ok);background:var(--okbg)}
+.st-badge.bad{color:var(--bad);border-color:var(--bad);background:var(--badbg)}
+.st-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap}
+.st-btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:7px 13px;font-size:12px;cursor:pointer;font-weight:bold;font-family:inherit}
+.st-btn:hover{border-color:var(--gold)}
+.st-btn.danger{color:var(--bad);border-color:var(--bad)}
+.st-btn.ok{color:var(--ok);border-color:var(--ok)}
+.st-btn[disabled]{opacity:.6;cursor:progress}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
     <link rel="stylesheet" href="site-fixes.css">
@@ -272,7 +290,7 @@ body.light-mode .dash-dot{stroke:#fff}
       <button class="nav-item active" data-section="overview"><span>⌂</span> الرئيسية</button>
       <button class="nav-item" data-section="dash"><span>◉</span> لوحة القيادة <em style="font-style:normal;font-size:10px;color:#141008;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:20px;padding:1px 7px;margin-inline-start:6px">مباشر</em></button>
       <button class="nav-item" data-section="content"><span>▤</span> المواد والدروس</button>
-      <button class="nav-item" data-section="users"><span>♙</span> المستخدمون</button>
+      <button class="nav-item" data-section="users"><span>♙</span> إدارة الطلاب</button>
       <button class="nav-item" data-section="ads"><span>▣</span> الإعلانات</button>
       <button class="nav-item" data-section="teachers"><span>✧</span> المدرسون والسناتر</button>
       <button class="nav-item" data-section="quizzes"><span>☷</span> الاختبارات والأسئلة</button>
@@ -659,7 +677,7 @@ function applyAdminTheme(theme) {
 
 
 const sectionTitles = {
-  dash:"لوحة القيادة",overview:"الرئيسية",content:"المواد والدروس",users:"المستخدمون",ads:"الإعلانات",
+  dash:"لوحة القيادة",overview:"الرئيسية",content:"المواد والدروس",users:"إدارة الطلاب",ads:"الإعلانات",
   teachers:"المدرسون والسناتر",quizzes:"الاختبارات والأسئلة",
   reports:"الإحصائيات والتقارير",settings:"إعدادات الموقع",security:"الصلاحيات والأمان"
 };

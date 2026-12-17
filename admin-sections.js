@@ -1033,36 +1033,146 @@ function mountUsers(container) {
   const p = "us";
   container.innerHTML = `
     <div class="stats-grid">
-      <article class="stat-card"><span>حسابات الطلاب</span><strong>0</strong><small>الموقع مالوش حسابات طلاب لحد الآن</small></article>
-      <article class="stat-card"><span>حسابات الإدارة</span><strong id="${p}-cAdmins">—</strong><small>اللي يقدروا يدخلوا اللوحة</small></article>
-      <article class="stat-card"><span>إجمالي الزيارات</span><strong id="${p}-cVisits">—</strong><small>من عداد الزيارات</small></article>
+      <article class="stat-card"><span>حسابات الطلاب</span><strong id="${p}-cAll">—</strong><small>كل الحسابات المسجلة على المنصة</small></article>
+      <article class="stat-card"><span>نشطة</span><strong id="${p}-cActive">—</strong><small>بتقدر تدخل وتستخدم حسابها</small></article>
+      <article class="stat-card"><span>محظورة</span><strong id="${p}-cBanned">—</strong><small>موقوفة ومش بتفتح حسابها</small></article>
     </div>
     <section class="card">
-      <h2>حسابات المستخدمين</h2>
-      <div class="notice">الموقع بيحفظ تقدّم الطالب في متصفحه (localStorage) من غير حسابات، فمفيش قايمة طلاب تتدار من هنا. اللي موجود دلوقتي هو حسابات الإدارة بس.</div>
-      <div class="vtable-box" style="max-height:none"><table class="vtable"><thead><tr><th>الإيميل</th><th>النوع</th><th>اتضاف</th></tr></thead><tbody id="${p}-rows"><tr><td colspan="3">جارٍ التحميل…</td></tr></tbody></table></div>
-      <div class="actions"><button class="btn secondary" id="${p}-goSecurity" type="button">إدارة حسابات الأدمن</button></div>
-      <p class="smallmuted" style="margin-top:12px">لو عايز حسابات طلاب حقيقية (تسجيل، متابعة تقدّم من أي جهاز، نتائج الاختبارات) ده بيحتاج جدول مستخدمين وصلاحيات، وقرار منك قبل ما نبنيه.</p>
+      <div class="toolbar">
+        <div><h2 style="margin:0">إدارة الطلاب</h2><div class="smallmuted">ابحث بالاسم أو الإيميل، شوف بيانات كل حساب، واقفله لو محتاج.</div></div>
+        <button class="btn secondary" id="${p}-refresh" type="button">تحديث</button>
+      </div>
+      <div class="list-toolbar" style="grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr)">
+        <input id="${p}-search" type="search" placeholder="ابحث بالاسم أو الإيميل…" autocomplete="off">
+        <select id="${p}-filter">
+          <option value="all">كل الحسابات</option>
+          <option value="active">النشطة بس</option>
+          <option value="banned">المحظورة بس</option>
+        </select>
+      </div>
+      <div id="${p}-msg"></div>
+      <div id="${p}-list" class="st-list"><div class="smallmuted">جارٍ التحميل…</div></div>
+      <div class="actions" style="margin-top:14px"><button class="btn secondary" id="${p}-goSecurity" type="button">إدارة حسابات الأدمن</button></div>
     </section>`;
 
-  async function load() {
-    try {
-      const { data, error } = await sb.rpc("admin_list_admins");
-      if (error) throw error;
-      const rows = data || [];
-      $(`${p}-cAdmins`).textContent = num(rows.length);
-      $(`${p}-rows`).innerHTML = rows.map(a => `<tr><td>${esc(a.email || "—")}</td><td><span class="pill">أدمن</span></td>
-        <td>${a.created_at ? new Date(a.created_at).toLocaleDateString("ar-EG") : "—"}</td></tr>`).join("") || `<tr><td colspan="3">مفيش حسابات.</td></tr>`;
-    } catch (e) { $(`${p}-rows`).innerHTML = `<tr><td colspan="3">مش قادر أقرا الحسابات.</td></tr>`; }
-    try {
-      const { data } = await sb.from("site_stats").select("total_visits").eq("id", 1).maybeSingle();
-      $(`${p}-cVisits`).textContent = data ? num(data.total_visits) : "—";
-    } catch (e) { $(`${p}-cVisits`).textContent = "—"; }
+  let rows = [];
+  let query = "";
+  let typing = null;
+
+  function fmtDate(v) {
+    if (!v) return "—";
+    try { return new Date(v).toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" }); }
+    catch (e) { return "—"; }
   }
+
+  function render() {
+    const filter = $(`${p}-filter`).value;
+    const list = $(`${p}-list`);
+    const q = query.trim().toLowerCase();
+
+    const shown = rows.filter(r => {
+      if (filter !== "all" && (r.status || "active") !== filter) return false;
+      if (!q) return true;
+      return ((r.full_name || "") + " " + (r.email || "")).toLowerCase().includes(q);
+    });
+
+    $(`${p}-cAll`).textContent = num(rows.length);
+    $(`${p}-cActive`).textContent = num(rows.filter(r => (r.status || "active") === "active").length);
+    $(`${p}-cBanned`).textContent = num(rows.filter(r => r.status === "banned").length);
+
+    if (!rows.length) {
+      list.innerHTML = '<div class="notice">مفيش حسابات طلاب لحد الآن. أول ما طالب يعمل حساب على الموقع هيظهر هنا.</div>';
+      return;
+    }
+    if (!shown.length) {
+      list.innerHTML = '<div class="notice">مفيش نتايج مطابقة للبحث.</div>';
+      return;
+    }
+
+    list.innerHTML = shown.map(r => {
+      const banned = r.status === "banned";
+      const chips = [
+        r.governorate ? `<span class="st-chip">${esc(r.governorate)}</span>` : "",
+        r.school ? `<span class="st-chip">${esc(r.school)}</span>` : "",
+        r.track ? `<span class="st-chip">${esc(r.track)}</span>` : "",
+        r.phone ? `<span class="st-chip" dir="ltr">${esc(r.phone)}</span>` : ""
+      ].filter(Boolean).join("");
+      return `<article class="st-card">
+        <div class="st-top">
+          <div>
+            <div class="st-name">${esc(r.full_name || "من غير اسم")}</div>
+            <div class="st-mail" dir="ltr">${esc(r.email || "—")}</div>
+          </div>
+          <span class="st-badge ${banned ? "bad" : "ok"}">${banned ? "محظور" : "نشط"}</span>
+        </div>
+        <div class="st-meta">${chips || '<span class="st-chip">مفيش بيانات إضافية</span>'}</div>
+        <div class="st-foot">
+          <div class="smallmuted">اتسجل: ${fmtDate(r.created_at)}${r.last_sign_in_at ? " · آخر دخول: " + fmtDate(r.last_sign_in_at) : ""}</div>
+          <button class="st-btn ${banned ? "ok" : "danger"}" data-id="${esc(r.id)}" data-act="${banned ? "unban" : "ban"}" type="button">${banned ? "فك الحظر" : "حظر الحساب"}</button>
+        </div>
+      </article>`;
+    }).join("");
+
+    list.querySelectorAll("[data-act]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        changeStatus(btn.dataset.id, btn.dataset.act === "ban" ? "banned" : "active", btn);
+      });
+    });
+  }
+
+  async function changeStatus(id, status, btn) {
+    const student = rows.find(r => r.id === id);
+    const who = (student && (student.email || student.full_name)) || "الحساب";
+    const question = status === "banned"
+      ? `تحظر حساب ${who}؟ مش هيقدر يدخل بحسابه ولا يعدّل بياناته.`
+      : `تفك حظر حساب ${who}؟ هيرجع يستخدم حسابه عادي.`;
+    if (!confirm(question)) return;
+
+    btn.disabled = true;
+    btn.textContent = "…";
+    try {
+      const { error } = await sb.rpc("admin_set_student_status", { student_id: id, new_status: status });
+      if (error) throw error;
+      logAction(status === "banned" ? "ban_student" : "unban_student", who);
+      toast(status === "banned" ? "تم حظر الحساب." : "تم فك الحظر.");
+      await load();
+    } catch (e) {
+      note(`${p}-msg`, describe(e), "error");
+      btn.disabled = false;
+      btn.textContent = status === "banned" ? "حظر الحساب" : "فك الحظر";
+    }
+  }
+
+  async function load() {
+    clearNote(`${p}-msg`);
+    try {
+      const { data, error } = await sb.rpc("admin_list_students", { search_term: query.trim() || null });
+      if (error) throw error;
+      rows = Array.isArray(data) ? data : [];
+      render();
+    } catch (e) {
+      const msg = (e && (e.message || e.details || e)) + "";
+      if (/admin_list_students|could not find the function|schema cache/i.test(msg)) {
+        note(`${p}-msg`, "القسم ده محتاج أمر SQL بتاع الحسابات (جدول profiles ودوال الإدارة). شغّله في Supabase > SQL Editor وبعدها اضغط «تحديث».", "error");
+      } else {
+        note(`${p}-msg`, describe(e), "error");
+      }
+      $(`${p}-list`).innerHTML = "";
+    }
+  }
+
+  $(`${p}-search`).addEventListener("input", e => {
+    query = e.target.value;
+    clearTimeout(typing);
+    typing = setTimeout(load, 320);
+  });
+  $(`${p}-filter`).addEventListener("change", render);
+  $(`${p}-refresh`).addEventListener("click", load);
   $(`${p}-goSecurity`).addEventListener("click", () => {
     const btn = document.querySelector('.nav-item[data-section="security"]');
     if (btn) btn.click();
   });
+
   load();
   return { load: load };
 }

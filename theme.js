@@ -22,6 +22,22 @@
 
     loadPrintStyles();
 
+    // ==========================================
+    // نظام الحساب (auth.js): زرار الدخول في الهيدر
+    // ملف واحد بيتحمّل مع المظهر على كل صفحات الموقع
+    // ==========================================
+    function loadAuth() {
+        if (window.__MZK_AUTH_LOADED) return;
+        if (document.querySelector('script[src*="auth.js"]')) return;
+
+        const script = document.createElement("script");
+        script.src = "auth.js";
+        script.async = false;
+        (document.head || document.documentElement).appendChild(script);
+    }
+
+    loadAuth();
+
     // استرجاع المظهر المحفوظ
     function storedTheme() {
         try {
