@@ -84,6 +84,7 @@ body.light-mode .print-btn:hover{color:#17130a}
 :root{--fig-ink:#eef2f8}.light-mode{--fig-ink:#151a24}
 .mapwrap{border:1px solid var(--border);border-radius:20px;padding:14px;background:linear-gradient(160deg,var(--surface),var(--surface-2))}
 .mapwrap svg{width:100%;height:auto;display:block}
+@media(max-width:640px){.mapwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.mapwrap svg{min-width:640px}}
 .legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:12px;font-size:13px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .dot{width:12px;height:12px;border-radius:4px;display:inline-block}
