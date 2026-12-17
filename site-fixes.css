@@ -163,3 +163,27 @@ html body.light-mode .shell-brand,
 html body.light-mode .chap {
   color: #7a5a00;
 }
+
+/* بلوك الحل في صفحات الدروس */
+html body.light-mode .solution,
+html body.light-mode .solution p,
+html body.light-mode .solution bdi,
+html body.light-mode .solution span {
+  color: #2a3646;
+}
+
+html body.light-mode .solution .answer,
+html body.light-mode .solution .m {
+  color: #6b4f00;
+}
+
+/* نص صغير تحت العناوين */
+html body.light-mode .hero small,
+html body.light-mode .card small,
+html body.light-mode main small {
+  color: #4a5769;
+}
+
+html body.light-mode small {
+  color: #4a5769;
+}
