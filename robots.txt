@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin.html
+Disallow: /biology-v2.html
+
+Sitemap: https://mezoabdeldayem7-sys.github.io/my-website/sitemap.xml
