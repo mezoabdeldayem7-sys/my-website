@@ -4,177 +4,215 @@
     <script src="i18n.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090c12">
-<meta name="description" content="سورة الطور: تيسير تفسير النسفي، بين يدي السورة، ثم موضوعات السورة.">
+<meta name="theme-color" content="#080b11">
+<meta name="description" content="مادة التفسير للصف الثالث الثانوي الأزهري: تيسير تفسير النسفي للمقرر من جزء الذاريات، شرح كل سورة وموضوعاتها.">
 <title>الميراث (الفرائض) — الصف الثالث الثانوي الأزهري</title>
+
 <style>
-:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
-a{color:inherit}
-.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{font-weight:800;color:var(--gold);font-size:18px;text-decoration:none}
-.top-actions{display:flex;align-items:center;gap:9px}
-.top-link{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
-.top-link:hover{background:var(--gold);color:#111}
-.progress-wrap{height:3px;background:#222b38}
-.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
-.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
-.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
-.hero-card:after{content:"📖";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
-.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
-.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
-.hero h1 span{color:var(--gold)}
-.hero p{max-width:720px;color:var(--muted);margin:0}
-.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
-.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
-.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
-.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
-.nav-list{display:grid;gap:5px}
-.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
-.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
-.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px;line-height:1.85}
-.content{min-width:0}
-.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:15px;box-shadow:0 8px 25px #0002}
-.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
-.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
-h2.section-title{font-size:22px;margin:0;color:var(--gold2);line-height:1.5}
-.lesson-section p{color:#d5dce7;margin:10px 0}
-.subhead{display:inline-block;margin:16px 0 10px;padding:6px 14px;border-radius:10px;background:#e8bd4c1a;border:1px solid #80682d;color:var(--gold2);font-weight:bold;font-size:15px}
-.points{list-style:none;padding:0;margin:12px 0}
-.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
-.points li:before{content:"✳";position:absolute;right:13px;color:var(--gold);font-weight:bold}
-.goals{list-style:none;padding:0;margin:12px 0;counter-reset:g}
-.goals li{position:relative;counter-increment:g;margin:9px 0;padding:11px 44px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
-.goals li:before{content:counter(g, arabic-indic) "-";position:absolute;right:14px;color:var(--gold);font-weight:bold}
-.verse-block{margin:14px 0;padding:20px 18px;border-radius:16px;background:linear-gradient(160deg,#101a26,#0a1017);border:1px solid #80682d;box-shadow:inset 0 0 40px #e8bd4c0a}
-.verse-block .basmala{text-align:center;color:var(--gold2);font-size:clamp(17px,3vw,21px);margin:0 0 14px;font-weight:bold}
-.verse-block p{display:block;margin:8px 0;text-align:center;color:var(--gold2);font-size:clamp(18px,3.2vw,24px);line-height:2.15;font-family:"Traditional Arabic",Tahoma,Arial,sans-serif}
-.verse-block p .vnum{display:inline-grid;place-items:center;min-width:26px;height:26px;margin:0 6px;border:1px solid #80682d;border-radius:50%;font-size:12px;color:var(--gold);vertical-align:middle;font-family:Tahoma,Arial,sans-serif}
-.q{color:var(--gold2);font-weight:bold}
-.fn{list-style:none;padding:0;margin:10px 0 0;border-top:1px dashed #3a4761;padding-top:12px}
-.fn li{margin:8px 0;color:var(--muted);font-size:13.5px;line-height:1.85}
-.fn li b{color:var(--gold)}
-.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
-.callout strong{color:var(--gold2)}
-.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
-.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
-body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
-body.light-mode .topbar{background:#ffffffed}
-body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
-body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode .goals li{color:#344052}
-body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
-body.light-mode .callout{color:#574719}
-body.light-mode .verse-block{background:linear-gradient(160deg,#fdf8ea,#fbf4e0);border-color:#c9ab63}
-body.light-mode .verse-block p,body.light-mode .verse-block .basmala{color:#7a5a10}
-body.light-mode .q{color:#7a5a10}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
-@media(max-width:600px){
-.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link{padding:7px 9px;font-size:11px}
-.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.hero-card:after{font-size:75px}
-.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-title{font-size:19px!important}
-.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}
-.verse-block{padding:15px 10px}.points li,.goals li{padding:10px 34px 10px 11px;font-size:14.5px}
+:root{
+--bg:#080b11;--panel:#111824;--panel2:#151e2b;--text:#f4f6fa;
+--muted:#aeb9c9;--gold:#e9c46a;--gold2:#c89b3c;
+--border:rgba(233,196,106,.20);--shadow:0 18px 50px rgba(0,0,0,.28)
 }
-
-.ayat{margin:0;padding:24px 20px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:23px;line-height:2.45;text-align:justify;text-align-last:center;color:var(--text)}
-.ayat .vend{white-space:nowrap}
-.ayat .vnum{display:inline-grid;place-items:center;min-width:28px;height:28px;margin:0 6px;border:1px solid #80682d;border-radius:50%;font-size:12px;color:var(--gold);vertical-align:middle;font-family:Tahoma,Arial,sans-serif}
-#munaqasha .q{font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.06em;line-height:2.1}
-body.light-mode .ayat{background:#fff;border-color:#d8dee9;color:#1b2431}
-@media(max-width:600px){.ayat{padding:16px 13px;font-size:19px;line-height:2.3}}
-.q{font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
-html[data-lang="en"] .goals li:before{content:counter(g) "-";right:auto;left:14px}
-html[data-lang="en"] .goals li{padding:11px 13px 11px 44px}
-html[data-lang="en"] .points li{padding:11px 13px 11px 38px}
-html[data-lang="en"] .points li:before{right:auto;left:13px}
-p.ayat-en{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75;color:var(--muted);background:rgba(255,255,255,.025);border-left:2px solid var(--gold);padding:10px 14px;border-radius:8px;margin:8px 0 20px}
-p.ayat-en .vn{color:var(--gold);font-weight:700;margin-right:6px;font-size:12px}
-p.ayat-en .src{display:block;margin-top:6px;font-size:11px;opacity:.65;font-style:italic}
-</style>
-<style>
-.vend{white-space:nowrap}
-.vend .vnum{margin-right:6px}
-
-/* ===== كروت الموضوعات ===== */
-.topics-view{margin-bottom:15px}
-.topics-head{margin:0 0 14px;padding:2px 2px 0}
-.topics-head h2{margin:0 0 6px;font-size:24px;color:var(--gold2)}
-.topics-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
-.topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.topic-card{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 14px;text-decoration:none;color:var(--text);transition:.18s;box-shadow:0 8px 25px #0002}
-.topic-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 12px 30px #0004}
-.topic-num{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:11px;background:#e8bd4c18;color:var(--gold);font-weight:bold;font-size:14px}
-.topic-name{font-size:14.5px;line-height:1.55;font-weight:bold}
-.topic-back{display:none;align-items:center;gap:8px;margin-bottom:14px;padding:10px 18px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--gold);text-decoration:none;font-size:13.5px;font-weight:bold;width:max-content}
-.topic-back:hover{border-color:var(--gold)}
-body.js-cards .lesson-section{display:none}
-body.js-cards .lesson-section.active{display:block}
-body.js-cards.topic-mode .topics-view{display:none}
-body.js-cards.topic-mode .topic-back{display:inline-flex}
-
-body.js-cards .sidebar{display:none}
-body.js-cards .layout{grid-template-columns:minmax(0,1fr)}
-@media(max-width:600px){.topics-grid{grid-template-columns:1fr}.topics-head h2{font-size:21px}}
-</style><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Scheherazade+New:wght@400;700&amp;display=swap" rel="stylesheet">
-<style>
-.start-hw{text-align:center;margin:26px 0 8px}
-.hw-btn{display:inline-block;padding:13px 30px;border-radius:14px;background:linear-gradient(135deg,#43c98b,#2ea06c);color:#06251a;font-weight:800;font-size:15px;border:0;cursor:pointer;box-shadow:0 10px 24px #43c98b33}
-.hw-btn:hover{filter:brightness(1.08)}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+margin:0;font-family:Arial,Tahoma,sans-serif;
+background:radial-gradient(ellipse at 80% 0%,rgba(185,139,39,.10),transparent 34%),var(--bg);
+color:var(--text);line-height:1.7
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,92%);margin:auto}
+.site-header{
+position:sticky;top:0;z-index:20;background:rgba(8,11,17,.91);
+backdrop-filter:blur(14px);border-bottom:1px solid var(--border)
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--gold)}
+.brand-mark{
+width:39px;height:39px;display:grid;place-items:center;border-radius:12px;
+background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111
+}
+.header-actions{display:flex;gap:9px;align-items:center}
+.home-link,.theme-control{
+display:inline-flex;align-items:center;justify-content:center;min-height:41px;
+padding:8px 15px;border:1px solid var(--border);border-radius:999px;
+background:var(--panel);color:var(--text);font:inherit;cursor:pointer
+}
+.home-link:hover,.theme-control:hover{background:var(--gold);color:#111}
+.hero{position:relative;overflow:hidden;padding:68px 0 55px;text-align:center}
+.hero:before{
+content:"";position:absolute;width:480px;height:480px;border-radius:50%;
+background:radial-gradient(circle,rgba(203,157,58,.13),transparent 68%);
+top:-260px;right:-100px;pointer-events:none
+}
+.hero-content{position:relative;max-width:850px;margin:auto}
+.eyebrow{
+display:inline-flex;padding:7px 14px;border:1px solid var(--border);border-radius:999px;
+background:rgba(233,196,106,.07);color:var(--gold);font-size:14px;font-weight:700
+}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.3;margin:18px 0 10px}
+h1 span,.section-head h2 span{color:var(--gold)}
+.hero p{max-width:700px;margin:0 auto;color:var(--muted);font-size:17px}
+.section{padding:22px 0 75px}
+.section-head{text-align:center;margin-bottom:28px}
+.section-head h2{font-size:clamp(25px,4vw,34px);margin:7px 0}
+.section-head p{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{
+display:flex;flex-direction:column;min-height:255px;padding:23px;
+background:linear-gradient(145deg,var(--panel2),var(--panel));
+border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);transition:.23s
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(233,196,106,.58)}
+.card-top{display:flex;align-items:center;gap:13px;margin-bottom:13px}
+.card-icon{
+width:49px;height:49px;display:grid;place-items:center;border:1px solid var(--border);
+border-radius:15px;background:rgba(233,196,106,.09);font-size:25px;flex:none
+}
+.card h3{margin:0;color:var(--gold);font-size:19px;line-height:1.5}
+.card p{color:var(--muted);margin:0 0 20px;flex:1;font-size:15px}
+.card-link{
+display:flex;align-items:center;justify-content:center;min-height:43px;padding:9px 13px;
+border:1px solid var(--gold2);border-radius:11px;color:var(--gold);
+font-weight:800;text-align:center;transition:.2s
+}
+.card-link:hover{background:var(--gold);color:#111}
+.coming-soon{
+display:flex;align-items:center;justify-content:center;min-height:43px;padding:9px 13px;
+border:1px dashed var(--border);border-radius:11px;color:var(--muted);font-weight:700
+}
+.note{
+margin-top:25px;padding:17px 19px;border-right:3px solid var(--gold);
+border-radius:12px;background:rgba(233,196,106,.055);color:var(--muted)
+}
+footer{padding:23px 0;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:14px}
+body.light-mode{
+--bg:#f4f6fa;--panel:#fff;--panel2:#fff;--text:#172033;--muted:#586579;
+--gold:#a77b20;--gold2:#c99b3c;--border:rgba(167,123,32,.22);
+--shadow:0 18px 45px rgba(35,45,65,.09);background:var(--bg);color:var(--text)
+}
+body.light-mode .site-header{background:rgba(244,246,250,.92)}
+body.light-mode .home-link,body.light-mode .theme-control{background:#fff;color:#172033}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+.header-inner{min-height:65px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}
+.home-link,.theme-control{padding:7px 10px;font-size:13px}
+.hero{padding:50px 0 35px}.cards{grid-template-columns:1fr}
+.card{min-height:220px}.section{padding-bottom:50px}
+}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="سورة الطور | التفسير">
-<meta property="og:description" content="سورة الطور: تيسير تفسير النسفي، بين يدي السورة، ثم موضوعات السورة.">
+<meta property="og:title" content="التفسير | الصف الثالث الثانوي">
+<meta property="og:description" content="مادة التفسير للصف الثالث الثانوي الأزهري: تيسير تفسير النسفي للمقرر من جزء الذاريات، شرح كل سورة وموضوعاتها.">
 <meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
-<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/tafsir-tur.html">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/tafsir.html">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="مذكرة">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="سورة الطور | التفسير">
-<meta name="twitter:description" content="سورة الطور: تيسير تفسير النسفي، بين يدي السورة، ثم موضوعات السورة.">
+<meta name="twitter:title" content="التفسير | الصف الثالث الثانوي">
+<meta name="twitter:description" content="مادة التفسير للصف الثالث الثانوي الأزهري: تيسير تفسير النسفي للمقرر من جزء الذاريات، شرح كل سورة وموضوعاتها.">
 <meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
 </head>
 <body>
-<div class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">🚀 مذكرة</a><div class="top-actions"><a class="top-link" href="mirath.html">← الميراث</a><a class="top-link" href="index.html">⌂ الرئيسية</a></div></div></div>
-<header class="hero"><div class="hero-card"><span class="eyebrow">⚖️ المواد الشرعية · الميراث (الفرائض)</span><h1>قسم <span>الميراث (الفرائض)</span></h1><p>شرح مقرر الميراث من كتاب «الوجيز في الميراث»: التعريفات، وشروط الإرث وأسبابه وموانعه، والفروض المقدرة، وأحوال الورثة، ثم العصبات والحجب والعول والرد.</p><div class="hero-meta"><span class="meta-chip">الوجيز في الميراث · الصف الثالث الثانوي الأزهري · ٨٠ صفحة</span></div></div></header>
-<div class="layout"><aside class="sidebar"><h2>محتوى الدرس</h2><nav class="nav-list" id="navList"><a href="#intro">عن القسم</a>
-<a href="#lessons">الدروس</a>
-<a href="#plan">خطة التكميل</a>
-</nav></aside><main class="content">
-<section class="lesson-section" id="intro">
-<div class="section-heading"><div class="section-number">١</div><h2 class="section-title">عن القسم</h2></div>
-<ul class="points">
-<li>قسم جديد لمادة <b>الميراث (الفرائض)</b>، من كتاب «الوجيز في الميراث» المقرر على الصف الثالث الثانوي الأزهري.</li>
-<li>كل درس فيه: التعريفات وأحكام الباب، ثم الخلاصة، ثم أسئلة تدريب بإجاباتها.</li>
-<li>الكتاب ٨٠ صفحة، والقسم هيتكمّل باب باب — الدروس اللي مش مبنية بعد هتبان «قريبًا».</li>
-</ul>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="index.html"><span class="brand-mark">🚀</span><span>مذكرة</span></a>
+<div class="header-actions"><a class="home-link" href="index.html">⌂ الرئيسية</a></div>
+</div>
+</header>
 
-</section>
-<section class="lesson-section" id="lessons">
-<div class="section-heading"><div class="section-number">٢</div><h2 class="section-title">الدروس</h2></div>
-<div class="cards"><article class="card"><div class="card-top"><div class="card-icon">📜</div><h3>الدرس ١<br>مدخل إلى علم الميراث</h3></div><p>تعريف العلم والفرائض، وفضله، والحكمة من مشروعيته، والحقوق المتعلقة بالتركة.</p><a class="card-link" href="mirath-l1.html">دخول الدرس ←</a></article>
-<article class="card"><div class="card-top"><div class="card-icon">🧮</div><h3>الدرس ٢<br>شروط الإرث وأسبابه</h3></div><p>شروط الإرث الثلاثة، وأسبابه، وترتيب المستحقين، والوارثون من الرجال والنساء.</p><a class="card-link" href="mirath-l2.html">دخول الدرس ←</a></article>
-<article class="card"><div class="card-top"><div class="card-icon">🚫</div><h3>الدرس ٣<br>موانع الإرث والفروض</h3></div><p>القتل واختلاف الدين والرق، والفروض المقدرة الستة ومن يستحق كل فرض.</p><a class="card-link" href="mirath-l3.html">دخول الدرس ←</a></article>
+<main>
+<section class="hero">
+<div class="container hero-content">
+<span class="eyebrow">📖 المواد الشرعية · الصف الثالث الثانوي</span>
+<h1>قسم <span>الميراث (الفرائض)</span></h1>
+<p>الوجيز في الميراث — المقرر على الصف الثالث الثانوي الأزهري: مدخل العلم، وشروط الإرث وأسبابه وموانعه، والفروض المقدرة، وأحوال الورثة، ثم العصبات والحجب والعول والرد.</p>
 </div>
 </section>
-<section class="lesson-section" id="plan">
-<div class="section-heading"><div class="section-number">٣</div><h2 class="section-title">خطة التكميل</h2></div>
-<ul class="points">
-<li>أحوال أصحاب الفروض: الأب والجد والزوج وأولاد الأم.</li>
-<li>أحوال النساء: الزوجة وبنات الصلب وبنات الابن.</li>
-<li>الأخوات والمسألة الحجرية، ثم الأم والجدات.</li>
-<li>العصبات، والحجب، والعول وتصحيح المسائل.</li>
-<li>الرد، ومقاسمة الجد للإخوة، والمسألة الأكدية.</li>
-<li>ميراث الحمل، والوصية الواجبة.</li>
-</ul>
 
+<section class="section">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">محتوى القسم</span>
+<h2>دروس <span>الميراث</span></h2>
+<p>كل درس فيه التعريفات وأحكام الباب، ثم الخلاصة، ثم أسئلة تدريب بإجاباتها. الدروس اللي لسه ما اتبنتش ظاهرة «قريبًا».</p>
+</div>
+
+<div class="cards">
+<article class="card">
+<div class="card-top"><div class="card-icon">📜</div><h3>الدرس ١<br>مدخل إلى علم الميراث</h3></div>
+<p>تعريف علم الميراث والفرائض، وفضله، والحكمة من مشروعيته، والحقوق المتعلقة بالتركة.</p>
+<a class="card-link" href="mirath-l1.html">دخول الدرس ←</a>
+</article>
+<article class="card">
+<div class="card-top"><div class="card-icon">🧮</div><h3>الدرس ٢<br>شروط الإرث وأسبابه</h3></div>
+<p>شروط الإرث الثلاثة، وأسبابه، وترتيب المستحقين للتركة، والوارثون من الرجال والنساء.</p>
+<a class="card-link" href="mirath-l2.html">دخول الدرس ←</a>
+</article>
+<article class="card">
+<div class="card-top"><div class="card-icon">🚫</div><h3>الدرس ٣<br>موانع الإرث والفروض</h3></div>
+<p>القتل واختلاف الدين والرق، والفروض المقدرة الستة ومن يستحق كل فرض.</p>
+<a class="card-link" href="mirath-l3.html">دخول الدرس ←</a>
+</article>
+<article class="card">
+<div class="card-top"><div class="card-icon">👨‍👦</div><h3>الدرس ٤<br>أحوال الأب والجد والزوج</h3></div>
+<p>أحوال أصحاب الفروض: الأب، والجد الصحيح، والزوج، وأولاد الأم.</p>
+<span class="soon-pill">قريبًا</span>
+</article>
+<article class="card">
+<div class="card-top"><div class="card-icon">👩</div><h3>الدرس ٥<br>أحوال النساء</h3></div>
+<p>الزوجة، وبنات الصلب، وبنات الابن، والأخوات، والمسألة الحجرية.</p>
+<span class="soon-pill">قريبًا</span>
+</article>
+<article class="card">
+<div class="card-top"><div class="card-icon">👵</div><h3>الدرس ٦<br>الأم والجدات</h3></div>
+<p>أحوال الأم، والجدات، ولطائف في الميراث، ونماذج محلولة.</p>
+<span class="soon-pill">قريبًا</span>
+</article>
+<article class="card">
+<div class="card-top"><div class="card-icon">🧬</div><h3>الدرس ٧<br>العصبات</h3></div>
+<p>أقسام العصبة بالنفس، وكيفية ميراث العصبات، والعصبة بالغير ومع الغير.</p>
+<span class="soon-pill">قريبًا</span>
+</article>
+<article class="card">
+<div class="card-top"><div class="card-icon">🚧</div><h3>الدرس ٨<br>الحجب</h3></div>
+<p>أقسام الحجب، وحجب الحرمان، والفرق بين المحروم والمحجوب، والتنبيهات.</p>
+<span class="soon-pill">قريبًا</span>
+</article>
+<article class="card">
+<div class="card-top"><div class="card-icon">➗</div><h3>الدرس ٩<br>العول وتصحيح المسائل</h3></div>
+<p>خارج الفروض وأصول المسائل، والعول، وكيفية تقسيم التركة، والتخارج.</p>
+<span class="soon-pill">قريبًا</span>
+</article>
+<article class="card">
+<div class="card-top"><div class="card-icon">↩️</div><h3>الدرس ١٠<br>الرد ومقاسمة الجد</h3></div>
+<p>الرد وكيفيته، ومقاسمة الجد للإخوة، والمسألة الأكدية.</p>
+<span class="soon-pill">قريبًا</span>
+</article>
+<article class="card">
+<div class="card-top"><div class="card-icon">👶</div><h3>الدرس ١١<br>ميراث الحمل</h3></div>
+<p>أقل مدة الحمل وأكثرها، ونصيب الحمل في التركة، والضوابط التي تراعى للورثة مع الحمل.</p>
+<span class="soon-pill">قريبًا</span>
+</article>
+<article class="card">
+<div class="card-top"><div class="card-icon">📝</div><h3>الدرس ١٢<br>الوصية الواجبة</h3></div>
+<p>الوصية الواجبة وشروط إيجابها وأدلتها، والمسائل التي تشتمل عليها، وتمارين عامة.</p>
+<span class="soon-pill">قريبًا</span>
+</article>
+</div>
+<div class="note">
+المصدر: «الوجيز في الميراث» — تأليف الشيخ مشناوي عثمان عبده، المقرر على الصف الثالث الثانوي الأزهري (٨٠ صفحة)، وزارة التربية والتعليم والتعليم الفني ١٤٤٨هـ / ٢٠٢٦-٢٠٢٧م. القسم يُبنى بابًا بابًا.
+</div>
+</div>
 </section>
-<div class="src"><b>المصدر:</b> الوجيز في الميراث — تأليف الشيخ مشناوي عثمان عبده، مقرر الصف الثالث الثانوي الأزهري، وزارة التربية والتعليم والتعليم الفني (الأزهر الشريف) ١٤٤٨هـ / ٢٠٢٦-٢٠٢٧م.</div>
-<div class="lesson-nav"><a href="index.html">→ رجوع للرئيسية</a><a href="mirath-l1.html">ابدأ الدرس الأول ←</a></div>
-</main></div>
+</main>
+
+<footer>جميع الحقوق محفوظة © 2026</footer>
+<script src="theme.js"></script>
+<script src="visitor-tracker.js"></script>
+<script src="site-analytics.js"></script>
+<script src="progress.js"></script>
 </body>
 </html>
