@@ -227,6 +227,9 @@ html body.light-mode small {
     line-height: 1.35;
   }
 
+  a.brand { min-height: 44px; display: inline-flex; align-items: center; }
+  .ans-inp, input.ans-inp { min-height: 44px; }
+
   /* أزرار صغيرة جوّه كروت الأسئلة ما تتكسرش */
   .topbar .top-link,
   .top-actions .btn,
