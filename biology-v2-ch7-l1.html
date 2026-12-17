@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>علم الجيولوجيا ومادة الأرض - الأحياء</title>
+<meta name="description" content="تعريف الجيولوجيا وأفرعها العشرة وأهمية علم الأرض في حياة الإنسان.">
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+.book-fig{margin:18px 0 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:10px}
+.fig-pair .pair{display:flex;gap:10px;align-items:flex-start}.fig-pair .pair-item{flex:1;min-width:0;display:flex;flex-direction:column}.fig-pair .pair-item img{width:100%;max-width:none;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0}.fig-pair .pair-item .fig-credit{font-size:10px;line-height:1.5;margin-top:5px;text-align:center}.fig-stack .st-item{display:flex;flex-direction:column;margin:0 0 12px}.fig-stack .st-item:last-of-type{margin-bottom:0}.fig-stack .st-item img{width:100%;max-width:none;height:auto;margin:0}.fig-stack .st-label{font-size:12.5px;margin-top:6px;text-align:center;color:var(--text)}.fig-stack .st-item .fig-credit{font-size:10px;line-height:1.5;margin-top:2px;text-align:center}.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+.book-table caption{caption-side:top;text-align:start;font-size:13.5px;color:var(--muted);padding:0 0 8px}
+.book-table ul{padding-inline-start:18px;margin:0}
+.book-table li{margin:0 0 4px}
+@media(max-width:560px){
+  /* جدول المقارنة يتحول إلى بلوكات مرصوصة على الموبايل */
+  .book-table.compare{display:block;border:0;margin:12px 0}
+  .book-table.compare caption{display:block;font-size:13px;line-height:1.7;padding:0 2px 10px}
+  .book-table.compare thead{display:none}
+  .book-table.compare tbody{display:block}
+  .book-table.compare tr{display:block;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px 14px;margin-bottom:12px}
+  .book-table.compare td{display:block;border:0;padding:0;font-size:15px;line-height:1.75}
+  .book-table.compare td.row-label{color:var(--gold);font-weight:800;font-size:16px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
+  .book-table.compare td[data-col]:not(.row-label){margin-top:10px}
+  .book-table.compare td[data-col]:not(.row-label)::before{content:attr(data-col);display:block;color:var(--gold);font-weight:700;font-size:12.5px;margin-bottom:4px}
+  .book-table.compare ul{padding-inline-start:18px}
+  /* بقية الجداول تلف لو احتاجت */
+  .book-table:not(.compare){display:block;overflow-x:auto;font-size:13.5px}
+}
+
+.gap{border:1px dashed rgba(231,189,69,.55);background:rgba(231,189,69,.05);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px;color:var(--text)}
+.gap b{color:var(--gold)}
+.sub-h{margin:16px 0 8px;font-size:16.5px;color:var(--gold-2)}
+.qbox{border:1px solid var(--border);border-radius:14px;background:rgba(231,189,69,.06);padding:12px 14px;margin:12px 0}
+.qbox>b{display:block;color:var(--gold);margin-bottom:6px}
+.qbox ul{margin:6px 0 0}
+.book-table th,.book-table td{vertical-align:top}
+.graph-fig{max-width:420px;margin:18px auto}
+.graph-fig svg{max-width:420px}
+.graph-legend{list-style:none;padding:0;margin:10px 0 0;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center}
+.graph-legend li{display:flex;align-items:center;gap:6px}
+.graph-legend .lg{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* ===== تدريبات الدرس ===== */
+#drills .drill{border:1px solid var(--border);border-radius:13px;padding:14px 16px;margin:12px 0;background:var(--surface-2)}
+#drills .drill>p{margin:0 0 6px;font-weight:bold;color:var(--text)}
+#drills .opts{list-style:none;padding:0;margin:8px 0 4px}
+#drills .opts li{padding:7px 2px;border-bottom:1px dashed var(--border);color:var(--text)}
+#drills .opts li:last-child{border-bottom:0}
+#drills .opts .ol{color:var(--gold);font-weight:bold;margin-left:7px}
+#drills details{margin-top:8px}
+#drills summary{cursor:pointer;list-style:none;display:inline-block;min-height:44px;padding:9px 16px;border-radius:10px;background:rgba(231,189,69,.12);border:1px solid rgba(231,189,69,.32);color:var(--gold);font-weight:bold;font-size:14px}
+#drills summary::-webkit-details-marker{display:none}
+#drills summary:hover{background:rgba(231,189,69,.2)}
+#drills .ans{margin-top:10px;padding:11px 14px;border-radius:10px;background:rgba(42,150,94,.10);border:1px solid rgba(42,190,120,.35);color:var(--text);font-size:15px;line-height:1.9}
+#drills .ans b{color:var(--gold)}
+#drills .grp{color:var(--gold);font-size:18px;margin:18px 0 6px}
+@media(max-width:520px){#drills .drill{padding:12px 13px}#drills .opts li{font-size:14.5px}}
+</style>
+<style>
+.sm-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.sm-table th,.sm-table td{border:1px solid var(--border);padding:9px 11px;text-align:right;vertical-align:top}
+.sm-table thead th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:800;font-size:14px}
+.sm-table tbody th{background:rgba(255,255,255,.03);color:var(--gold-2);font-weight:700;white-space:nowrap}
+.sm-table tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.sm-cap{display:block;font-size:13px;color:var(--muted);margin:14px 0 -6px}
+</style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="علم الجيولوجيا ومادة الأرض - الأحياء">
+<meta property="og:description" content="تعريف الجيولوجيا وأفرعها العشرة وأهمية علم الأرض في حياة الإنسان.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/biology-v2-ch7-l1.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مذكرة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="علم الجيولوجيا ومادة الأرض - الأحياء">
+<meta name="twitter:description" content="علم الجيولوجيا ومادة الأرض - الأحياء">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<link rel="stylesheet" href="print-watermark.css">
+    <link rel="stylesheet" href="site-fixes.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">🧬</span> الأحياء</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero">
+    <a class="back-link" href="biology-v2-ch7.html">→ رجوع لدروس الفصل السابع</a>
+    <span class="eyebrow">الفصل السابع: الأحياء وعلوم الأرض · الدرس الأول</span>
+    <h1>علم الجيولوجيا و<span>مادة الأرض</span></h1>
+    <p class="meta-line">تعريف الجيولوجيا وأفرعها وأهميتها في حياتنا</p>
+    <p class="intro">ما الجيولوجيا؟ وما أفرعها المختلفة؟ وما علاقتها بالعلوم؟ وأهم فوائد علم الأرض في حياتنا اليومية.</p>
+  </section>
+
+  <section class="section lesson-ar" id="sharh" data-lesson-lang="ar">
+    <section class="body-sec">
+      <h2>أولًا: ما هي الجيولوجيا؟</h2>
+      <p>إذا تأملنا في حياتنا نستطيع الآن أن نقول ماذا في عالمنا ليس جيولوجيا؟ فقبل أن نجيب على هذا السؤال يجب علينا أولًا أن نعرف ما الجيولوجيا؟ وما أفرعها المختلفة؟ وما علاقتها بالعلوم المختلفة؟</p>
+      <p><strong>الجيولوجيا (علم الأرض):</strong> هو العلم الذي يتناول كل ما له علاقة بالأرض ومكوناتها وحركاتها وتاريخها وظواهرها وثرواتها.</p>
+      <p>ويتفرع علم الجيولوجيا إلى عدة أفرع، كل منها يبحث في ناحية معينة، ومنها ما يلي:</p>
+      <span class="sm-cap">أفرع علم الجيولوجيا</span>
+      <table class="sm-table">
+        <thead><tr><th>الفرع</th><th>ما يبحث فيه</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">الجيولوجيا الطبيعية (Physical Geology)</th><td data-col="ما يبحث فيه">يختص أساسًا بدراسة العوامل الخارجية والداخلية وتأثير كل منهما على صخور القشرة الأرضية</td></tr>
+          <tr><th scope="row">علم المعادن والبلورات (Mineralogy and Crystallography)</th><td data-col="ما يبحث فيه">يبحث في دراسة أشكال المعادن وخصائصها الفيزيائية والكيميائية وصور أنظمتها البلورية</td></tr>
+          <tr><th scope="row">الجيولوجيا المائية (الجوفية) (Hydrogeology)</th><td data-col="ما يبحث فيه">يبحث عن كل ما يتعلق بالمياه الأرضية والكيفية التي يتم بها استخراج هذه المياه للاستفادة منها في الزراعة واستصلاح الأراضي</td></tr>
+          <tr><th scope="row">الجيولوجيا التركيبية (Structural Geology)</th><td data-col="ما يبحث فيه">تختص بدراسة التراكيب والبنيات المختلفة التي تتواجد عليها الصخور الناتجة من تأثير كل من القوى الخارجية والداخلية التي تعمل باستمرار وبدرجات قوة متباينة على الأرض</td></tr>
+          <tr><th scope="row">علم الطبقات (Stratigraphy)</th><td data-col="ما يبحث فيه">يختص بدراسة القوانين والظروف المختلفة المتحكمة في تكوين الطبقات الصخرية وعلاقاتها الجيولوجية ببعضها</td></tr>
+          <tr><th scope="row">علم الأحافير (Paleontology)</th><td data-col="ما يبحث فيه">يختص بدراسة بقايا أو آثار الكائنات الحية (نباتية أو حيوانية) في الصخور الرسوبية والتي عاشت في أزمنة جيولوجية مختلفة ومنها نستطيع أن نحدد العمر الجيولوجي لهذه الصخور وظروف البيئة التي تكونت فيها</td></tr>
+          <tr><th scope="row">الجيوكيمياء (Geochemistry)</th><td data-col="ما يبحث فيه">تختص بدراسة الجانب الكيميائي للمعادن والصخور وتوزيع العناصر في القشرة الأرضية وتحديد نوع ونسبة الخامات المعدنية في القشرة الأرضية</td></tr>
+          <tr><th scope="row">الجيولوجيا الهندسية (Engineering Geology)</th><td data-col="ما يبحث فيه">يختص بدراسة الخواص الميكانيكية والهندسية للصخور بهدف إقامة المنشآت الهندسية المختلفة مثل السدود والأنفاق والكباري العملاقة وناطحات السحاب والأبراج</td></tr>
+          <tr><th scope="row">جيولوجيا البترول (Petroleum Geology)</th><td data-col="ما يبحث فيه">يختص بكل العمليات التي تتعلق بنشأة البترول أو الغاز وهجرته وتخزينه في الصخور</td></tr>
+          <tr><th scope="row">الجيوفيزياء (Geophysics)</th><td data-col="ما يبحث فيه">الذي يبحث عن أماكن تواجد الثروات البترولية والخامات المعدنية وكل ما هو تحت سطح الأرض بعد الكشف عنها بالأجهزة الكاشفة الحساسة</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="body-sec">
+      <h2>ثانيًا: أهمية الجيولوجيا في حياتنا</h2>
+      <p>إن التطور الصناعي والاقتصادي قائم في جزء كبير منه على الدراسات الجيولوجية حيث تعتمد على ما يتم استخراجه من ثروات من القشرة الأرضية واستغلال هذه الثروات.</p>
+      <span class="sm-cap">أهم فوائد علم الأرض</span>
+      <ul class="">
+        <li>التنقيب عن الخامات المعدنية كالذهب والحديد والفضة وغيرها.</li>
+        <li>الكشف عن مصادر الطاقة المختلفة مثل الفحم والبترول والغاز الطبيعي والمعادن المشعة.</li>
+        <li>البحث عن مواد البناء المختلفة مثل الحجر والرخام والجبس والحجر الرملي والجرانيت وغيرها.</li>
+        <li>تساعد في تخطيط المشاريع العمرانية كبناء مدن جديدة وسدود وأنفاق وشق طرق آمنة من الأخطار والكوارث.</li>
+        <li>البحث عن المواد الأولية المستخدمة في الصناعات الكيميائية كالصوديوم والكبريت والكلور لتصنيع أسمدة ومبيدات حشرية وأدوية.</li>
+        <li>الكشف عن مصادر المياه الأرضية التي نعتمد عليها في استصلاح الأراضي.</li>
+        <li>تسهم في انجاح العمليات العسكرية.</li>
+      </ul>
+      <figure class="book-fig"><img src="ch7-earth.jpg" alt="كوكب الأرض من الفضاء" loading="lazy" decoding="async" width="900" height="901"><figcaption>كوكب الأرض كما يبدو من الفضاء: الكوكب الذي يدرسه علم الجيولوجيا بمكوناته وحركاته وتاريخه وثرواته.<span class="fig-credit">المصدر: <a href="https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> &middot; NASA / طاقم أبولو ١٧ &middot; ملكية عامة</span></figcaption></figure>
+    </section>
+    <section class="body-sec">
+      <h2>ثالثًا: خلاصة</h2>
+      <div class="note"><strong>خلاصة الدرس:</strong> الجيولوجيا علم يتناول كل ما له علاقة بالأرض ومكوناتها وحركاتها وتاريخها وظواهرها وثرواتها، ويتفرع إلى عشرة أفرع كل منها يبحث في ناحية معينة، وله فوائد اقتصادية وهندسية وزراعية وعسكرية واضحة في حياتنا.</div>
+    </section>
+
+    <section class="panel" id="drills">
+<h2>تدريبات الدرس</h2>
+<p style="color:var(--muted,#aeb9c9)">ستة أسئلة اختيار من متعدد وأربعة أسئلة مقالية قصيرة، كلها من مضمون الدرس. أجب بنفسك أولًا، ثم اضغط «أظهر الإجابة» للتأكد من إجابتك.</p>
+<h3 class="grp">أ) اختيار من متعدد</h3>
+<div class="drill"><p>1. الجيولوجيا هي العلم الذي:</p>
+<ul class="opts"><li><span class="ol">أ)</span> يدرس الكائنات الحية فقط</li><li><span class="ol">ب)</span> يتناول كل ما له علاقة بالأرض ومكوناتها وحركاتها وتاريخها وثرواتها</li><li><span class="ol">ج)</span> يدرس الغلاف الجوي فقط</li><li><span class="ol">د)</span> يختص بدراسة النجوم</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — الجيولوجيا (علم الأرض) هو العلم الذي يتناول كل ما له علاقة بالأرض ومكوناتها وحركاتها وتاريخها وظواهرها وثرواتها.</div></details></div>
+<div class="drill"><p>2. الفرع الذي يختص بدراسة القوانين والظروف المتحكمة في تكوين الطبقات الصخرية وعلاقاتها ببعضها هو:</p>
+<ul class="opts"><li><span class="ol">أ)</span> علم الطبقات (Stratigraphy)</li><li><span class="ol">ب)</span> الجيوفيزياء</li><li><span class="ol">ج)</span> الجيولوجيا الهندسية</li><li><span class="ol">د)</span> علم الأحافير</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — علم الطبقات يختص بدراسة القوانين والظروف المختلفة المتحكمة في تكوين الطبقات الصخرية وعلاقاتها الجيولوجية ببعضها.</div></details></div>
+<div class="drill"><p>3. دراسة بقايا أو آثار الكائنات الحية في الصخور الرسوبية لتحديد العمر الجيولوجي وظروف البيئة مهمة فرع:</p>
+<ul class="opts"><li><span class="ol">أ)</span> الجيوكيمياء</li><li><span class="ol">ب)</span> جيولوجيا البترول</li><li><span class="ol">ج)</span> علم الأحافير (Paleontology)</li><li><span class="ol">د)</span> الجيولوجيا المائية</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ج</b> — علم الأحافير يدرس بقايا أو آثار الكائنات الحية في الصخور الرسوبية، ومنها نحدد العمر الجيولوجي للصخور وظروف البيئة التي تكونت فيها.</div></details></div>
+<div class="drill"><p>4. الفرع الذي يدرس الخواص الميكانيكية والهندسية للصخور بهدف إقامة السدود والأنفاق والأبراج هو:</p>
+<ul class="opts"><li><span class="ol">أ)</span> الجيولوجيا التركيبية</li><li><span class="ol">ب)</span> الجيولوجيا الهندسية</li><li><span class="ol">ج)</span> الجيوفيزياء</li><li><span class="ol">د)</span> الجيولوجيا الطبيعية</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ب</b> — الجيولوجيا الهندسية تختص بدراسة الخواص الميكانيكية والهندسية للصخور بهدف إقامة المنشآت الهندسية المختلفة.</div></details></div>
+<div class="drill"><p>5. البحث عن أماكن تواجد الثروات البترولية والخامات المعدنية تحت سطح الأرض بالأجهزة الكاشفة الحساسة هو عمل:</p>
+<ul class="opts"><li><span class="ol">أ)</span> الجيوفيزياء (Geophysics)</li><li><span class="ol">ب)</span> علم المعادن والبلورات</li><li><span class="ol">ج)</span> الجيولوجيا المائية</li><li><span class="ol">د)</span> الجيوكيمياء</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: أ</b> — الجيوفيزياء يبحث عن أماكن تواجد الثروات البترولية والخامات المعدنية وكل ما هو تحت سطح الأرض بعد الكشف عنها بالأجهزة الكاشفة الحساسة.</div></details></div>
+<div class="drill"><p>6. أي مما يلي ليس من فوائد علم الأرض؟</p>
+<ul class="opts"><li><span class="ol">أ)</span> التنقيب عن الخامات المعدنية</li><li><span class="ol">ب)</span> الكشف عن مصادر المياه الأرضية</li><li><span class="ol">ج)</span> دراسة تركيب النجوم والمجرات</li><li><span class="ol">د)</span> البحث عن مواد البناء مثل الرخام والجبس</li></ul>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة: ج</b> — فوائد علم الأرض تشمل التنقيب عن الخامات ومصادر الطاقة ومواد البناء والمياه الأرضية، أما دراسة النجوم والمجرات فليست من علم الأرض.</div></details></div>
+<h3 class="grp">ب) أسئلة مقالية قصيرة</h3>
+<div class="drill"><p>7. عرّف الجيولوجيا، واذكر ثلاثة من أفرعها.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> الجيولوجيا (علم الأرض) هو العلم الذي يتناول كل ما له علاقة بالأرض ومكوناتها وحركاتها وتاريخها وظواهرها وثرواتها. ومن أفرعها: الجيولوجيا الطبيعية، وعلم المعادن والبلورات، والجيولوجيا التركيبية، وعلم الطبقات، وعلم الأحافير، والجيوفيزياء.</div></details></div>
+<div class="drill"><p>8. اذكر أربع فوائد لعلم الأرض في حياة الإنسان.</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> التنقيب عن الخامات المعدنية كالذهب والحديد والفضة، والكشف عن مصادر الطاقة مثل الفحم والبترول والغاز الطبيعي، والبحث عن مواد البناء المختلفة، والكشف عن مصادر المياه الأرضية التي نعتمد عليها في استصلاح الأراضي، وتساعد في تخطيط المشاريع العمرانية وشق الطرق الآمنة.</div></details></div>
+<div class="drill"><p>9. ما الذي يدرسه علم الطبقات، وما علاقته بالأحافير؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> علم الطبقات يختص بدراسة القوانين والظروف المختلفة المتحكمة في تكوين الطبقات الصخرية وعلاقاتها الجيولوجية ببعضها، ويستعين بالأحافير التي توجد في الصخور الرسوبية لتحديد العمر الجيولوجي للصخور وظروف البيئة التي تكونت فيها.</div></details></div>
+<div class="drill"><p>10. لماذا يُعد التطور الصناعي والاقتصادي مرتبطًا بالدراسات الجيولوجية؟</p>
+<details><summary>أظهر الإجابة</summary><div class="ans"><b>الإجابة:</b> لأن التطور الصناعي والاقتصادي قائم في جزء كبير منه على الدراسات الجيولوجية، حيث تعتمد على ما يتم استخراجه من ثروات من القشرة الأرضية واستغلال هذه الثروات مثل الخامات المعدنية ومصادر الطاقة ومواد البناء والمواد الأولية للصناعات الكيميائية.</div></details></div>
+
+    </section>
+
+    <div class="credits">
+      <h3>المصادر</h3>
+      <ul>
+        <li>شرح الدرس من منهج الأحياء للصف الثالث الثانوي (الفصل السابع: الأحياء وعلوم الأرض).</li>
+        <li>الأشكال المرسومة في الدرس مصممة خصيصًا له بتصميم الموقع، والصور الفوتوغرافية من ويكيميديا كومنز بترخيص حر ومكتوب تحتها مصدرها.</li>
+      </ul>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="biology-v2-ch7.html">→ رجوع لدروس الفصل السابع</a>
+      <a href="biology-v2-ch7-l2.html">الدرس التالي ←</a>
+
+      <a href="#sharh">الشرح</a>
+    </div>
+  </section>
+</main>
+<footer>منهج الأحياء للصف الثالث الثانوي</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>
