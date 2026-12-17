@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<meta name="description" content="سورة الطور: تيسير تفسير النسفي، بين يدي السورة، ثم موضوعات السورة.">
+<title>الدرس ١٣: الوصية الواجبة | الميراث</title>
+<style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--gold);font-size:18px;text-decoration:none}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
+.top-link:hover{background:var(--gold);color:#111}
+.progress-wrap{height:3px;background:#222b38}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
+.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
+.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"📖";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
+.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:720px;color:var(--muted);margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
+.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+.nav-list{display:grid;gap:5px}
+.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
+.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
+.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px;line-height:1.85}
+.content{min-width:0}
+.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:15px;box-shadow:0 8px 25px #0002}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
+h2.section-title{font-size:22px;margin:0;color:var(--gold2);line-height:1.5}
+.lesson-section p{color:#d5dce7;margin:10px 0}
+.subhead{display:inline-block;margin:16px 0 10px;padding:6px 14px;border-radius:10px;background:#e8bd4c1a;border:1px solid #80682d;color:var(--gold2);font-weight:bold;font-size:15px}
+.points{list-style:none;padding:0;margin:12px 0}
+.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.points li:before{content:"✳";position:absolute;right:13px;color:var(--gold);font-weight:bold}
+.goals{list-style:none;padding:0;margin:12px 0;counter-reset:g}
+.goals li{position:relative;counter-increment:g;margin:9px 0;padding:11px 44px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.goals li:before{content:counter(g, arabic-indic) "-";position:absolute;right:14px;color:var(--gold);font-weight:bold}
+.verse-block{margin:14px 0;padding:20px 18px;border-radius:16px;background:linear-gradient(160deg,#101a26,#0a1017);border:1px solid #80682d;box-shadow:inset 0 0 40px #e8bd4c0a}
+.verse-block .basmala{text-align:center;color:var(--gold2);font-size:clamp(17px,3vw,21px);margin:0 0 14px;font-weight:bold}
+.verse-block p{display:block;margin:8px 0;text-align:center;color:var(--gold2);font-size:clamp(18px,3.2vw,24px);line-height:2.15;font-family:"Traditional Arabic",Tahoma,Arial,sans-serif}
+.verse-block p .vnum{display:inline-grid;place-items:center;min-width:26px;height:26px;margin:0 6px;border:1px solid #80682d;border-radius:50%;font-size:12px;color:var(--gold);vertical-align:middle;font-family:Tahoma,Arial,sans-serif}
+.q{color:var(--gold2);font-weight:bold}
+.fn{list-style:none;padding:0;margin:10px 0 0;border-top:1px dashed #3a4761;padding-top:12px}
+.fn li{margin:8px 0;color:var(--muted);font-size:13.5px;line-height:1.85}
+.fn li b{color:var(--gold)}
+.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
+.callout strong{color:var(--gold2)}
+.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode .goals li{color:#344052}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .callout{color:#574719}
+body.light-mode .verse-block{background:linear-gradient(160deg,#fdf8ea,#fbf4e0);border-color:#c9ab63}
+body.light-mode .verse-block p,body.light-mode .verse-block .basmala{color:#7a5a10}
+body.light-mode .q{color:#7a5a10}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:600px){
+.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link{padding:7px 9px;font-size:11px}
+.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.hero-card:after{font-size:75px}
+.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-title{font-size:19px!important}
+.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}
+.verse-block{padding:15px 10px}.points li,.goals li{padding:10px 34px 10px 11px;font-size:14.5px}
+}
+
+.ayat{margin:0;padding:24px 20px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:23px;line-height:2.45;text-align:justify;text-align-last:center;color:var(--text)}
+.ayat .vend{white-space:nowrap}
+.ayat .vnum{display:inline-grid;place-items:center;min-width:28px;height:28px;margin:0 6px;border:1px solid #80682d;border-radius:50%;font-size:12px;color:var(--gold);vertical-align:middle;font-family:Tahoma,Arial,sans-serif}
+#munaqasha .q{font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.06em;line-height:2.1}
+body.light-mode .ayat{background:#fff;border-color:#d8dee9;color:#1b2431}
+@media(max-width:600px){.ayat{padding:16px 13px;font-size:19px;line-height:2.3}}
+.q{font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+html[data-lang="en"] .goals li:before{content:counter(g) "-";right:auto;left:14px}
+html[data-lang="en"] .goals li{padding:11px 13px 11px 44px}
+html[data-lang="en"] .points li{padding:11px 13px 11px 38px}
+html[data-lang="en"] .points li:before{right:auto;left:13px}
+p.ayat-en{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75;color:var(--muted);background:rgba(255,255,255,.025);border-left:2px solid var(--gold);padding:10px 14px;border-radius:8px;margin:8px 0 20px}
+p.ayat-en .vn{color:var(--gold);font-weight:700;margin-right:6px;font-size:12px}
+p.ayat-en .src{display:block;margin-top:6px;font-size:11px;opacity:.65;font-style:italic}
+</style>
+<style>
+.vend{white-space:nowrap}
+.vend .vnum{margin-right:6px}
+
+/* ===== كروت الموضوعات ===== */
+.topics-view{margin-bottom:15px}
+.topics-head{margin:0 0 14px;padding:2px 2px 0}
+.topics-head h2{margin:0 0 6px;font-size:24px;color:var(--gold2)}
+.topics-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.topic-card{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 14px;text-decoration:none;color:var(--text);transition:.18s;box-shadow:0 8px 25px #0002}
+.topic-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 12px 30px #0004}
+.topic-num{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:11px;background:#e8bd4c18;color:var(--gold);font-weight:bold;font-size:14px}
+.topic-name{font-size:14.5px;line-height:1.55;font-weight:bold}
+.topic-back{display:none;align-items:center;gap:8px;margin-bottom:14px;padding:10px 18px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--gold);text-decoration:none;font-size:13.5px;font-weight:bold;width:max-content}
+.topic-back:hover{border-color:var(--gold)}
+body.js-cards .lesson-section{display:none}
+body.js-cards .lesson-section.active{display:block}
+body.js-cards.topic-mode .topics-view{display:none}
+body.js-cards.topic-mode .topic-back{display:inline-flex}
+
+body.js-cards .sidebar{display:none}
+body.js-cards .layout{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){.topics-grid{grid-template-columns:1fr}.topics-head h2{font-size:21px}}
+</style><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Scheherazade+New:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+.start-hw{text-align:center;margin:26px 0 8px}
+.hw-btn{display:inline-block;padding:13px 30px;border-radius:14px;background:linear-gradient(135deg,#43c98b,#2ea06c);color:#06251a;font-weight:800;font-size:15px;border:0;cursor:pointer;box-shadow:0 10px 24px #43c98b33}
+.hw-btn:hover{filter:brightness(1.08)}
+</style>
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="سورة الطور | التفسير">
+<meta property="og:description" content="سورة الطور: تيسير تفسير النسفي، بين يدي السورة، ثم موضوعات السورة.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/tafsir-tur.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مذكرة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سورة الطور | التفسير">
+<meta name="twitter:description" content="سورة الطور: تيسير تفسير النسفي، بين يدي السورة، ثم موضوعات السورة.">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">🚀 مذكرة</a><div class="top-actions"><a class="top-link" href="mirath.html">← الميراث</a><a class="top-link" href="index.html">⌂ الرئيسية</a></div></div></div>
+<header class="hero"><div class="hero-card"><span class="eyebrow">⚖️ الميراث (الفرائض) · الوصية الواجبة</span><h1>الدرس ١٣: الوصية الواجبة <span>الوجيز في الميراث</span></h1><p>الباعث عليها، ونص المادة ٧٦، وأحكامها وشروطها وأدلتها، والمذاهب فيها، وطريقة حل مسائلها.</p><div class="hero-meta"><span class="meta-chip">الصف الثالث الثانوي الأزهري · ص ٦٧–٧٣</span></div></div></header>
+<div class="layout"><aside class="sidebar"><h2>محتوى الدرس</h2><nav class="nav-list" id="navList"><a href="#intro">أهداف الدرس</a>
+<a href="#baith">الباعث عليها (ص ٦٧)</a>
+<a href="#nass">نص المادة ٧٦ من القانون (ص ٦٧)</a>
+<a href="#ahkam">أحكامها (ص ٦٧–٦٨)</a>
+<a href="#shurut">شروط إيجابها (ص ٦٩)</a>
+<a href="#adilla">أدلة الوصية الواجبة (ص ٦٩–٧٠)</a>
+<a href="#madhahib">المذاهب في الوصية الواجبة (ص ٧٠–٧١)</a>
+<a href="#tariqa">طريقة حل المسائل التي تشتمل على الوصية الواجبة (ص ٧٢)</a>
+<a href="#asila">أسئلة الباب (ص ٧٣)</a>
+<a href="#kholasa">الخلاصة</a>
+</nav></aside><main class="content">
+<section class="lesson-section" id="intro">
+<div class="section-heading"><div class="section-number">١</div><h2 class="section-title">أهداف الدرس</h2></div>
+<ul class="points">
+<li>أن تعرف الباعث على الوصية الواجبة ونص المادة ٧٦ من القانون.</li>
+<li>أن تعرف أحكامها الخمسة وشروط إيجابها.</li>
+<li>أن تعرف أدلتها ومن قال بها من الفقهاء.</li>
+<li>أن تحلّ المسائل التي تشتمل عليها.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="baith">
+<div class="section-heading"><div class="section-number">٢</div><h2 class="section-title">الباعث عليها (ص ٦٧)</h2></div>
+<ul class="points">
+<li>أن تكون الأسرة مستمتعة بعيش رغيد، وحياة باسمة ويتبادل أفرادها المودة والصفاء، ولكن تفاجأ في بعض الأحوال بموت الولد في حياة أبيه وأمه، ولو عاش إلى موتهما لورث مالًا وفيرًا ولكنه قد مات قبلهما، أو قبل أحدهما فاختص بالميراث إخوة المتوفى بينما يصير أولاده في فقر مدقع.</li>
+<li>واجتمع لهم مع اليتم وفقد العائل الفاقة والحرمان، وقد يكون لهذا الولد المتوفى أثر كبير في تكوين ثروة أبيه أو أمه؛ لذا جاء قانون الوصية العادل رحمة بأولاد هذا المتوفى وعلاجًا لمشكلاتهم، وبلسمًا شافيًا لجراحهم.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="nass">
+<div class="section-heading"><div class="section-number">٣</div><h2 class="section-title">نص المادة ٧٦ من القانون (ص ٦٧)</h2></div>
+<p class="small">إذا لم يوص الميت لفرع ولده الذي مات في حياته أو مات معه ولو حكمًا بمثل ما كان يستحقه هذا الولد ميراثًا في تركته لو كان حيًّا عند موته وجبت وصية بذلك القدر في التركة وصية بمقدار هذا النصيب في حدود الثلث بشرط أن يكون غير وارث، وألا يكون الميت قد أعطاه عوضًا عن طريق آخر كطريق الهبة مثلًا بأن أعطاهم ما يساوي الوصية، فإن أعطاهم أقل منها وجب لهم ما يكمل المقدار الواجب في الوصية.</p><p class="small">وإن كان ما أعطاه أقل منه وجبت له وصية بقدر ما يكمله، وتكون هذه الوصية لأهل الطبقة الأولى من أولاد البنت، ولأولاد الأبناء من أولاد الظهور وإن نزلوا، على أن يحجب كل أصل فرعه من دون غيره وأن يُقسَّم نصيب كل أصل على فرعه وإن نزل قسمة الميراث كما لو كان أصله أو أصوله الذين يدلي بهم إلى الميت ماتوا بعده وكان موتهم مرتبًا كترتيب الطبقات.</p>
+</section>
+<section class="lesson-section" id="ahkam">
+<div class="section-heading"><div class="section-number">٤</div><h2 class="section-title">أحكامها (ص ٦٧–٦٨)</h2></div>
+<ul class="points">
+<li><b>١-</b> أن يوصي لفرع ولده المتوفى الذي لا يرث شيئًا مهما نزل الفرع ما دام لم يتوسط بينه وبين ولده أنثى، إذا كان الولد المتوفى في حياة أبيه أو أمه، ذلك الحق لابنه وابن ابنه وإن نزل ـ وإذا كان ذلك الولد المتوفى في حياة أبيه أو أمه أنثى لا يستحق تلك الوصية الواجبة إلا الطبقة الأولى، أي أولاد البنت فقط دون أولاد أولادها.</li>
+<li><b>٢-</b> يُحجب كل أصل فروعه دون غيره. <b>مثال ذلك:</b> توفي رجل عن ابن، ولهذا المتوفى ابن مات في حياته وترك خالدًا وعصامًا ومات عصام أيضًا عن ذرية في حياة جده، فإن الوصية الواجبة تكون لخالد وعصام مناصفة، وما يخص خالدًا يأخذه دون أولاده إن كان له أولاد، وما يخص عصامًا يكون لأولاده يقسم بينهم قسمة الميراث ﴿لِلذَّكَرِ مِثْلُ حَظِّ الْأُنْثَيَيْنِ﴾.</li>
+<li><b>٣-</b> تكون الوصية لفرع الولد الذي مات في حياة أصله، أو مات معه ولو حكمًا بمثل ما كان يستحقه هذا الولد ميراثًا في تركته لو كان حيًّا عند موته بشرط ألا يزيد عن الثلث؛ أي يأخذ ما يستحقه بالميراث إن كان أقل من الثلث أو مساويًا، وإن كان أزيد فليس له إلا الثلث.</li>
+<li><b>٤-</b> إذا لم يوص الميت لفرع ولده المتوفى وجبت له بحكم القانون وصية بمقدار هذا النصيب في حدود الثلث.</li>
+<li><b>٥-</b> المقدار الحاصل بالوصية: الواجبة يوزع دائمًا بين المستحقين طبقًا لنظام الميراث للذكر مثل حظ الأنثيين؛ لأنه عوض عما فاتهم من الميراث فيأخذ حكمه.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="shurut">
+<div class="section-heading"><div class="section-number">٥</div><h2 class="section-title">شروط إيجابها (ص ٦٩)</h2></div>
+<p>يُشترط لإيجابها للفروع الذين ذكروا ما يأتي:</p><ul class="points">
+<li><b>١-</b> ألا يستحقوا شيئًا قط من الميراث، فإن استحقوا ميراثًا ولو قليلًا فلا يستحقون الوصية الواجبة. <b>مثال ذلك:</b> مات رجل وترك بنتًا وأولاد ابن توفي في حياة أبيه، فأولاد الابن هنا يستحقون بالميراث، فلا تجب لهم الوصية الواجبة.</li>
+<li><b>٢-</b> يشترط لإيجابها أيضًا ألا يكون الميت قد أعطى هؤلاء الفروع بعوض عن طريق آخر كطريق الهبة مثلًا بأن أعطاهم ما يساوي الوصية، فإن أعطاهم أقل منها وجب لهم ما يكمل المقدار الواجب في الوصية.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="adilla">
+<div class="section-heading"><div class="section-number">٦</div><h2 class="section-title">أدلة الوصية الواجبة (ص ٦٩–٧٠)</h2></div>
+<ul class="points">
+<li><b>١-</b> قوله تعالى: ﴿كُتِبَ عَلَيْكُمْ إِذَا حَضَرَ أَحَدَكُمُ الْمَوْتُ إِنْ تَرَكَ خَيْرًا الْوَصِيَّةُ لِلْوَالِدَيْنِ وَالْأَقْرَبِينَ بِالْمَعْرُوفِ حَقًّا عَلَى الْمُتَّقِينَ﴾ [البقرة: ١٨٠].</li>
+<li>فالآية تفيد الوجوب للتعبير بقوله تعالى: ﴿كُتِبَ﴾ وهي تدل على الفرضية، وخُتمت بقوله تعالى: ﴿حَقًّا عَلَى الْمُتَّقِينَ﴾ فإنه من أبلغ ما يدل على الوجوب، وتخصيص (المتقين) بالذكر للتأكيد، والمراد بالخير المال، والمراد بالمعروف ما تطمئن إليه النفوس، ويكون عدلًا لا جور فيه ولا شطط.</li>
+<li>وعلى هذا يكون لولي الأمر أن يأمر الناس بالمعروف في الوصية الواجبة لأولاد الولد، بأن يكون نصيب أصلهم في حدود الثلث، فإن نقصوا أحدًا عما وجب له، أو لم يوصوا له بشيء رُدُّوا بأمر ولي الأمر إلى المعروف.</li>
+<li><b>٢-</b> روى قتادة أن النبي ﷺ قال: «انظر قرابتك الذين يحتاجون ولا يرثون فأوص لهم من مالك بالمعروف». <span class="small">(عزاه هامش الكتاب إلى عبد الرزاق وعبد بن حميد، ولم يذكر حكمًا عليه)</span></li>
+<li><b>٣-</b> قال ﷺ: «ما حق امرئ مسلم له شيء يوصي فيه بيت ليلتين إلا ووصيته مكتوبة عنده». <span class="small">(رواه البخاري، ولفظه في الصحيح: «يبيت ليلتين»، وما هنا مطابق للمطبوع في الكتاب)</span> وأجمعوا على أن الوصية لغير الأقارب لا تجب فلزم أن تكون الوصية الواجبة للأقارب.</li>
+<li><b>٤-</b> يمكن أن يُستدل لذلك أيضًا بعموم قوله تعالى: ﴿وَآتِ ذَا الْقُرْبَى حَقَّهُ﴾ [الإسراء: ٢٦].</li>
+<li><b>٥-</b> قد يكون أصل هؤلاء الفروع له دخل في تكوين تلك الثروة، فمن العدل أن يكون لأولاده نصيب فيها.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="madhahib">
+<div class="section-heading"><div class="section-number">٧</div><h2 class="section-title">المذاهب في الوصية الواجبة (ص ٧٠–٧١)</h2></div>
+<ul class="points">
+<li>يرى بعض الفقهاء عدم وجوب الوصية ويجيب عن الآية وهي قوله تعالى: ﴿كُتِبَ عَلَيْكُمْ﴾ بأنها منسوخة بآية المواريث، وأن العمل بها كان في بدء الإسلام، ثم نسخت بآية المواريث، وبقوله ﷺ: «إن الله أعطى كل ذي حق حقه، فلا وصية لوارث». <span class="small">(والكتاب عزاه في هامشه إلى البخاري، والمشهور في تخريجه: رواه أبو داود ٢٨٧٠ والترمذي ٢١٢٠ وابن ماجه ٢٧١٣ عن أبي أمامة، وقال الترمذي: حسن صحيح)</span></li>
+<li>ويرى البعض الآخر وجوب الوصية، ويجيب عن دعوى النسخ بأن الذي ينسخ هو الوصية للوالدين والأقارب الذين يرثون، وأما الذي لا يرث فلا ينسخ وجوب الوصية له.</li>
+<li>والصحيح: أن الآية محكمة ظاهرها العموم ومعناها الخصوص في الوالدين الذين لا يرثان لكفر، أو رق وفي القرابة غير الوارثة، وإلى هذا ذهب الضحاك.</li>
+<li>وطاوس والحسن واختاره الطبري، قال الضحاك: «من مات من غير أن يوصي لأقربائه فقد ختم عمله بمعصية».</li>
+<li>ورُوي عن طاوس أنه قال: «من أوصى لقوم وسماهم وترك ذوي قرابته محتاجين انتزعت منهم، وردت على قرابته» فتح القدير للشوكاني.</li>
+<li>والقول بوجوب الوصية: مذهب كثير من الفقهاء التابعين وغيرهم من أئمة الفقه، والحديث منهم سعيد بن المسيب والحسن البصري وطاوس والإمام أحمد وداود الظاهري وابن حزم والشافعي في القديم.</li>
+<li>ومعنى القول بوجوب الوصية: أنه يثاب على الفعل ويأثم بالترك، والقول بإعطاء جزء من مال المتوفى لقريبه غير الوارث على أنه وصية وجبت في ماله ـ إذا لم يوص له ـ مذهب ابن حزم ـ ويؤخذ من أقوال بعض التابعين.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="tariqa">
+<div class="section-heading"><div class="section-number">٨</div><h2 class="section-title">طريقة حل المسائل التي تشتمل على الوصية الواجبة (ص ٧٢)</h2></div>
+<ul class="points">
+<li>يتوصل إلى ذلك باتباع ما يأتي:</li>
+<li><b>١-</b> يُفترض الولد الذي مات حيًّا ويُقدَّر نصيبه كما لو كان موجودًا.</li>
+<li><b>٢-</b> يُخرج من التركة نصيب المتوفى ويُعطى لفرعه المستحق للوصية الواجبة.</li>
+<li><b>٣-</b> يُقسم باقي التركة بين الورثة الحقيقيين على حسب فرائضهم الشرعية.</li>
+</ul>
+<div class="subhead">مثال (١)</div>
+<ul class="points">
+<li>ترك الميت بنت ابن توفي أبوها في حياة أبيه، وبنتين صليبتين، وابنًا، وأبًا، وجدة لأم، والتركة ٥٤ فدانًا، فافترض الابن الذي توفي في حياة أبيه حيًّا ونوزع على هذا الأساس.</li>
+<li>فيكون للجدة السدس وللأب السدس ويكون الباقي وهو الثلثان للابن المتوفى والابن الحي والبنتين للذكر مثل حظ الأنثيين، فيكون للابن الذي فرض حيًّا ثلث الثلثين، فيُعطى لابنته وهو دون ثلث التركة، ثم يُخرج من التركة ثلث ثانيتها هكذا: ١/٣ × ٢/٣ × ٥٤ = ١٢ فدانًا.</li>
+<li>فهذا هو مقدار الوصية الواجبة، يُخرج من التركة ويُعطى لمستحقيها، وهو هنا بنت الابن المتوفى، ثم يُقسم باقي التركة بين الورثة الحقيقيين على حسب فرائضهم الشرعية، فيُعطى الأب السدس والجدة السدس، والباقي للذكر مثل حظ الأنثيين.</li>
+<li>وتكون التركة بالنسبة لهؤلاء الباقي بعد الوصية الواجبة وهو ٤٢ فدانًا يُقسم بين الورثة على قدر أنصبائهم.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="asila">
+<div class="section-heading"><div class="section-number">٩</div><h2 class="section-title">أسئلة الباب (ص ٧٣)</h2></div>
+<p class="small">السؤال من الكتاب، والإجابة مصوغة من كلام الكتاب في الدرس.</p><ul class="points">
+<li><b>س١:</b> ما الباعث على الوصية الواجبة؟ ثم بيّن الأحكام المتعلقة بها موضحًا هل يرث أولاد البنت؟ وما القدر الذي يأخذه من نصيب أبيه أو أمه عن طريق الوصية الواجبة؟ وهل يسوي فيها بين الذكور والإناث أم يطبق نظام الإرث للذكر مثل حظ الأنثيين؟ وضّح ذلك بالأمثلة، ثم اذكر دليل هذه الوصية.</li>
+<li><b>الجواب:</b> الباعث عليها: موت الولد في حياة أبيه أو أمه فيصير أولاده في فقر وحرمان مع أن لهم أثرًا في تكوين الثروة، فجاء القانون رحمة بهم. وأحكامها: أن يوصي لفرع الولد المتوفى الذي لا يرث، وأن يُحجب كل أصل فروعه، وأن تكون بمثل نصيبه في حدود الثلث، وأنها تجب بحكم القانون إن لم يوص، وأنها توزع للذكر مثل حظ الأنثيين. وأولاد البنت يرثون الوصية الواجبة في الطبقة الأولى فقط دون أولاد أولادها. والقدر: مثل نصيب أصلهم في حدود الثلث، فإن زاد فليس لهم إلا الثلث. وتُسوَّى بالتقسيم الشرعي لا بالتساوي. ومثالها في الدرس مسألة الـ ٥٤ فدانًا، ودليلها آية البقرة ١٨٠ وحديث «انظر قرابتك الذين يحتاجون ولا يرثون» وآية الإسراء ٢٦.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="kholasa">
+<div class="section-heading"><div class="section-number">١٠</div><h2 class="section-title">الخلاصة</h2></div>
+<ul class="points">
+<li>الوصية الواجبة: وصية تُفرض بحكم القانون لفرع الولد الذي مات في حياة أصله، بمثل نصيبه في حدود الثلث، بشرط ألا يكون وارثًا ولا معوَّضًا.</li>
+<li>تُخرج من التركة أولًا، ثم يُقسم الباقي بين الورثة الحقيقيين على فرائضهم.</li>
+<li>أولاد البنت يستحقون في الطبقة الأولى فقط، ويُحجب كل أصل فروعه.</li>
+<li>توزع بين المستحقين للذكر مثل حظ الأنثيين.</li>
+<li>دليلها آية البقرة ١٨٠، وحديث «انظر قرابتك الذين يحتاجون ولا يرثون»، وآية الإسراء ٢٦، وذهب إلى وجوبها كثير من التابعين والإمام أحمد وداود وابن حزم والشافعي في القديم.</li>
+</ul>
+
+</section>
+<div class="src"><b>المصدر:</b> الوجيز في الميراث — تأليف الشيخ مشناوي عثمان عبده، مقرر الصف الثالث الثانوي الأزهري، وزارة التربية والتعليم والتعليم الفني (الأزهر الشريف) ١٤٤٨هـ / ٢٠٢٦-٢٠٢٧م.</div>
+<div class="lesson-nav"><a href="mirath-l12.html">→ الدرس السابق: ميراث الحمل</a><a href="mirath.html">رجوع إلى قسم الميراث ←</a></div>
+</main></div>
+</body>
+</html>
