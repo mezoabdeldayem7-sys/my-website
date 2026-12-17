@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<meta name="description" content="سورة الطور: تيسير تفسير النسفي، بين يدي السورة، ثم موضوعات السورة.">
+<title>الدرس ٣: موانع الإرث والفروض المقدرة | الميراث (الفرائض)</title>
+<style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--gold);font-size:18px;text-decoration:none}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
+.top-link:hover{background:var(--gold);color:#111}
+.progress-wrap{height:3px;background:#222b38}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
+.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
+.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"📖";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
+.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:720px;color:var(--muted);margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
+.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+.nav-list{display:grid;gap:5px}
+.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
+.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
+.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px;line-height:1.85}
+.content{min-width:0}
+.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:15px;box-shadow:0 8px 25px #0002}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
+h2.section-title{font-size:22px;margin:0;color:var(--gold2);line-height:1.5}
+.lesson-section p{color:#d5dce7;margin:10px 0}
+.subhead{display:inline-block;margin:16px 0 10px;padding:6px 14px;border-radius:10px;background:#e8bd4c1a;border:1px solid #80682d;color:var(--gold2);font-weight:bold;font-size:15px}
+.points{list-style:none;padding:0;margin:12px 0}
+.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.points li:before{content:"✳";position:absolute;right:13px;color:var(--gold);font-weight:bold}
+.goals{list-style:none;padding:0;margin:12px 0;counter-reset:g}
+.goals li{position:relative;counter-increment:g;margin:9px 0;padding:11px 44px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.goals li:before{content:counter(g, arabic-indic) "-";position:absolute;right:14px;color:var(--gold);font-weight:bold}
+.verse-block{margin:14px 0;padding:20px 18px;border-radius:16px;background:linear-gradient(160deg,#101a26,#0a1017);border:1px solid #80682d;box-shadow:inset 0 0 40px #e8bd4c0a}
+.verse-block .basmala{text-align:center;color:var(--gold2);font-size:clamp(17px,3vw,21px);margin:0 0 14px;font-weight:bold}
+.verse-block p{display:block;margin:8px 0;text-align:center;color:var(--gold2);font-size:clamp(18px,3.2vw,24px);line-height:2.15;font-family:"Traditional Arabic",Tahoma,Arial,sans-serif}
+.verse-block p .vnum{display:inline-grid;place-items:center;min-width:26px;height:26px;margin:0 6px;border:1px solid #80682d;border-radius:50%;font-size:12px;color:var(--gold);vertical-align:middle;font-family:Tahoma,Arial,sans-serif}
+.q{color:var(--gold2);font-weight:bold}
+.fn{list-style:none;padding:0;margin:10px 0 0;border-top:1px dashed #3a4761;padding-top:12px}
+.fn li{margin:8px 0;color:var(--muted);font-size:13.5px;line-height:1.85}
+.fn li b{color:var(--gold)}
+.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
+.callout strong{color:var(--gold2)}
+.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode .goals li{color:#344052}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .callout{color:#574719}
+body.light-mode .verse-block{background:linear-gradient(160deg,#fdf8ea,#fbf4e0);border-color:#c9ab63}
+body.light-mode .verse-block p,body.light-mode .verse-block .basmala{color:#7a5a10}
+body.light-mode .q{color:#7a5a10}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:600px){
+.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link{padding:7px 9px;font-size:11px}
+.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.hero-card:after{font-size:75px}
+.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-title{font-size:19px!important}
+.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}
+.verse-block{padding:15px 10px}.points li,.goals li{padding:10px 34px 10px 11px;font-size:14.5px}
+}
+
+.ayat{margin:0;padding:24px 20px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:23px;line-height:2.45;text-align:justify;text-align-last:center;color:var(--text)}
+.ayat .vend{white-space:nowrap}
+.ayat .vnum{display:inline-grid;place-items:center;min-width:28px;height:28px;margin:0 6px;border:1px solid #80682d;border-radius:50%;font-size:12px;color:var(--gold);vertical-align:middle;font-family:Tahoma,Arial,sans-serif}
+#munaqasha .q{font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.06em;line-height:2.1}
+body.light-mode .ayat{background:#fff;border-color:#d8dee9;color:#1b2431}
+@media(max-width:600px){.ayat{padding:16px 13px;font-size:19px;line-height:2.3}}
+.q{font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+html[data-lang="en"] .goals li:before{content:counter(g) "-";right:auto;left:14px}
+html[data-lang="en"] .goals li{padding:11px 13px 11px 44px}
+html[data-lang="en"] .points li{padding:11px 13px 11px 38px}
+html[data-lang="en"] .points li:before{right:auto;left:13px}
+p.ayat-en{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75;color:var(--muted);background:rgba(255,255,255,.025);border-left:2px solid var(--gold);padding:10px 14px;border-radius:8px;margin:8px 0 20px}
+p.ayat-en .vn{color:var(--gold);font-weight:700;margin-right:6px;font-size:12px}
+p.ayat-en .src{display:block;margin-top:6px;font-size:11px;opacity:.65;font-style:italic}
+</style>
+<style>
+.vend{white-space:nowrap}
+.vend .vnum{margin-right:6px}
+
+/* ===== كروت الموضوعات ===== */
+.topics-view{margin-bottom:15px}
+.topics-head{margin:0 0 14px;padding:2px 2px 0}
+.topics-head h2{margin:0 0 6px;font-size:24px;color:var(--gold2)}
+.topics-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.topic-card{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 14px;text-decoration:none;color:var(--text);transition:.18s;box-shadow:0 8px 25px #0002}
+.topic-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 12px 30px #0004}
+.topic-num{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:11px;background:#e8bd4c18;color:var(--gold);font-weight:bold;font-size:14px}
+.topic-name{font-size:14.5px;line-height:1.55;font-weight:bold}
+.topic-back{display:none;align-items:center;gap:8px;margin-bottom:14px;padding:10px 18px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--gold);text-decoration:none;font-size:13.5px;font-weight:bold;width:max-content}
+.topic-back:hover{border-color:var(--gold)}
+body.js-cards .lesson-section{display:none}
+body.js-cards .lesson-section.active{display:block}
+body.js-cards.topic-mode .topics-view{display:none}
+body.js-cards.topic-mode .topic-back{display:inline-flex}
+
+body.js-cards .sidebar{display:none}
+body.js-cards .layout{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){.topics-grid{grid-template-columns:1fr}.topics-head h2{font-size:21px}}
+</style><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Scheherazade+New:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+.start-hw{text-align:center;margin:26px 0 8px}
+.hw-btn{display:inline-block;padding:13px 30px;border-radius:14px;background:linear-gradient(135deg,#43c98b,#2ea06c);color:#06251a;font-weight:800;font-size:15px;border:0;cursor:pointer;box-shadow:0 10px 24px #43c98b33}
+.hw-btn:hover{filter:brightness(1.08)}
+</style>
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="سورة الطور | التفسير">
+<meta property="og:description" content="سورة الطور: تيسير تفسير النسفي، بين يدي السورة، ثم موضوعات السورة.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/tafsir-tur.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مذكرة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سورة الطور | التفسير">
+<meta name="twitter:description" content="سورة الطور: تيسير تفسير النسفي، بين يدي السورة، ثم موضوعات السورة.">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">🚀 مذكرة</a><div class="top-actions"><a class="top-link" href="mirath.html">← الميراث</a><a class="top-link" href="index.html">⌂ الرئيسية</a></div></div></div>
+<header class="hero"><div class="hero-card"><span class="eyebrow">⚖️ الميراث (الفرائض) · موانع الإرث والفروض</span><h1>الدرس ٣: موانع الإرث والفروض المقدرة <span>الوجيز في الميراث</span></h1><p>شرح من كتاب «الوجيز في الميراث» المقرر على الصف الثالث الثانوي الأزهري: التعريفات، والأحكام، والأنصبة، مع الخلاصة وأسئلة التدريب.</p><div class="hero-meta"><span class="meta-chip">الصف الثالث الثانوي الأزهري · ص ٩–١٢</span></div></div></header>
+<div class="layout"><aside class="sidebar"><h2>محتوى الدرس</h2><nav class="nav-list" id="navList"><a href="#intro">أهداف الدرس</a>
+<a href="#mawani">موانع الإرث</a>
+<a href="#furud">الفروض المقدرة</a>
+<a href="#nisf">من يستحق النصف والربع والثمن</a>
+<a href="#thuluthan">من يستحق الثلثين والثلث</a>
+<a href="#suds">من يستحق السدس</a>
+<a href="#kholasa">الخلاصة</a>
+<a href="#q">أسئلة وتدريبات</a>
+</nav></aside><main class="content">
+<section class="lesson-section" id="intro">
+<div class="section-heading"><div class="section-number">١</div><h2 class="section-title">أهداف الدرس</h2></div>
+<ul class="points">
+<li>أن تعدد موانع الإرث وأدلتها.</li>
+<li>أن تحفظ الفروض المقدرة الستة.</li>
+<li>أن تعرف من يستحق كل فرض من الورثة.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="mawani">
+<div class="section-heading"><div class="section-number">٢</div><h2 class="section-title">موانع الإرث</h2></div>
+<ul class="points">
+<li><b>المانع لغة:</b> الحائل.</li>
+<li><b>واصطلاحًا:</b> ما تفوت به أهلية الإرث بعد وجود سببه.</li>
+</ul>
+<div class="subhead">ويمنع الإرث أحد ثلاثة أمور</div>
+<ul class="points">
+<li><b>١) قتل الوارث لمورّثه</b> عمدًا أو شبه عمد أو بسبب؛ لقوله ﷺ: «القَاتِلُ لَا يَرِثُ» — أخرجه ابن ماجه والنسائي والترمذي عن أبي هريرة (كما أورده الكتاب).</li>
+<li><b>٢) اختلاف الدين:</b> فلا يرث المسلم غير المسلم وبالعكس، أما غير المسلمين فيرث بعضهم بعضًا على الراجح؛ والدليل على عدم التوارث مع اختلاف الدين قوله ﷺ: «لَا يَتَوَارَثُ أَهْلُ مِلَّتَيْنِ شَتَّى» — أخرجه أبو داود (٢٩١١) عن عبد الله بن عمرو بن العاص، وحسّنه المحدثون وصححه غير واحد لغيره.</li>
+<li><b>٣) الرِّقّ</b> (لا يوجد في زماننا).</li>
+</ul>
+<p class="small">الأدلة منقولة كما أوردها الكتاب مع تخريجه، ولم أضف حكمًا على الأحاديث من عندي.</p>
+</section>
+<section class="lesson-section" id="furud">
+<div class="section-heading"><div class="section-number">٣</div><h2 class="section-title">الفروض المقدرة</h2></div>
+<ul class="points">
+<li><b>الفرض لغة:</b> التقدير.</li>
+<li><b>واصطلاحًا:</b> جزء مقدّر شرعًا من التركة يُعطى لوارث خاص.</li>
+</ul>
+<div class="subhead">والفروض ستة</div>
+<div class="tblwrap"><table class="tbl"><tr><th>الفرض</th><th>مقداره</th></tr><tr><td>النصف</td><td>١/٢</td></tr><tr><td>الربع</td><td>١/٤</td></tr><tr><td>الثمن</td><td>١/٨</td></tr><tr><td>الثلثان</td><td>٢/٣</td></tr><tr><td>الثلث</td><td>١/٣</td></tr><tr><td>السدس</td><td>١/٦</td></tr></table></div>
+</section>
+<section class="lesson-section" id="nisf">
+<div class="section-heading"><div class="section-number">٤</div><h2 class="section-title">من يستحق النصف والربع والثمن</h2></div>
+<div class="subhead">النصف: فرض خمسة</div>
+<ul class="points">
+<li>البنت الصلبية إن كانت واحدة ولم يوجد مَن يُعصّبها.</li>
+<li>بنت الابن إذا كانت واحدة ولم يوجد مَن يُعصّبها أو فرع وارث للميت مطلقًا أقرب منها.</li>
+<li>الأخت الشقيقة إن كانت واحدة عند عدم العصاب وعدم الفرع الوارث مطلقًا والأصل الوارث الذكر.</li>
+<li>الأخت لأب إن كانت واحدة عند عدم العصاب وعدم الفرع الوارث مطلقًا والأصل الوارث الذكر وعدم الأخت الشقيقة والأخ الشقيق.</li>
+<li>الزوج إذا لم يكن للزوجة فرع وارث مطلقًا.</li>
+</ul>
+<div class="subhead">الربع: فرض اثنين</div>
+<ul class="points">
+<li>الزوج مع وجود الفرع الوارث مطلقًا للزوجة.</li>
+<li>الزوجة عند عدم وجود الفرع الوارث مطلقًا للزوج، تستقل به الواحدة، ويشترك فيه الأكثر.</li>
+</ul>
+<div class="subhead">الثمن: فرض واحد</div>
+<ul class="points">
+<li>الزوجة عند وجود الفرع الوارث مطلقًا للزوج، تستقل به الواحدة ويشترك فيه الأكثر.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="thuluthan">
+<div class="section-heading"><div class="section-number">٥</div><h2 class="section-title">من يستحق الثلثين والثلث</h2></div>
+<div class="subhead">الثلثان: فرض أربعة</div>
+<ul class="points">
+<li>البنتان الصلبيتان فأكثر عند عدم الابن.</li>
+<li>بنتا الابن فأكثر عند عدم فرع وارث للميت أقرب منهما أو من ذَكَر يُعصّبهما أو يُعصّبهنّ.</li>
+<li>الأختان الشقيقتان فأكثر عند عدم العصاب وعدم الفرع الوارث مطلقًا والأب اتفاقًا والجد عند الإمام.</li>
+<li>الأختان لأب فأكثر عند عدم الفرع الوارث مطلقًا وعدم العصاب وعدم الأخت الشقيقة، وعدم وجود من يحجبهما.</li>
+</ul>
+<div class="subhead">الثلث: فرض اثنين</div>
+<ul class="points">
+<li>الأم إذا لم يكن للميت فرع وارث مطلقًا ولا اثنان فأكثر من الإخوة والأخوات أشقاء أو لأب أو لأم، ذكورًا كانوا أو إناثًا. ويكون لها ثلث الباقي بعد فرض أحد الزوجين في المسألتين العُمريتين، وهما: (أ) مات وترك زوجة وأمًّا وأبًا. (ب) مات وترك زوجًا وأمًّا وأبًا.</li>
+<li>الاثنان فصاعدًا من ولد الأم (الإخوة والأخوات لأم) يستوي فيه الذكور والإناث عند عدم الفرع الوارث مطلقًا أو الأصل الوارث الذكر.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="suds">
+<div class="section-heading"><div class="section-number">٦</div><h2 class="section-title">من يستحق السدس</h2></div>
+<div class="subhead">السدس: فرض سبعة</div>
+<ul class="points">
+<li>الأب مع وجود الفرع الوارث الذكر وإن نزل بمحض الذكورة.</li>
+<li>الجد الصحيح عند عدم الأب، مع وجود الفرع الوارث الذكر وإن نزل بمحض الذكورة.</li>
+<li>الأم إذا كان للميت فرع وارث مطلقًا أو اثنان فأكثر من الإخوة أو الأخوات مطلقًا.</li>
+<li>الجدة الصحيحة، فتستقل به الواحدة ويشترك فيه لو تعدّدن بشرط التساوي في الدرجة.</li>
+<li>ولد الأم إذا كان واحدًا مع عدم الفرع الوارث مطلقًا والأصل الوارث الذكر.</li>
+<li>بنت الابن فأكثر مع الصلبية المنفردة، إذا لم يكن معها من يُعصّبها وعدم وجود من يحجبها.</li>
+<li>الأخت لأب فأكثر مع الشقيقة المنفردة إذا لم يكن معها من يُعصّبها أو يحجبها.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="kholasa">
+<div class="section-heading"><div class="section-number">٧</div><h2 class="section-title">الخلاصة</h2></div>
+<ul class="points">
+<li>الموانع: القتل، اختلاف الدين، الرق.</li>
+<li>الفروض ستة: النصف، الربع، الثمن، الثلثان، الثلث، السدس.</li>
+<li>اضبط لكل فرض أصحابه؛ فالنصف لخمسة، والربع لاثنين، والثمن لواحد، والثلثان لأربعة، والثلث لاثنين، والسدس لسبعة.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="q">
+<div class="section-heading"><div class="section-number">٨</div><h2 class="section-title">أسئلة وتدريبات</h2></div>
+<ul class="points">
+<li>اذكر موانع الإرث مع الدليل.</li>
+<li>ما الفروض المقدرة؟ وكم عددها؟</li>
+<li>متى يستحق الزوج النصف ومتى يستحق الربع؟</li>
+<li>متى ترث الأم الثلث ومتى ترث السدس؟</li>
+</ul>
+<div class="subhead">الإجابات (من عندي، من نص الكتاب)</div>
+<ul class="points">
+<li>القتل لقوله ﷺ «القَاتِلُ لَا يَرِثُ»، واختلاف الدين لقوله ﷺ «لَا يَتَوَارَثُ أَهْلُ مِلَّتَيْنِ شَتَّى»، والرِّق.</li>
+<li>جزء مقدّر شرعًا من التركة لوارث خاص، وعددها ستة: النصف والربع والثمن والثلثان والثلث والسدس.</li>
+<li>يستحق النصف إذا لم يكن للزوجة فرع وارث مطلقًا، والربع مع وجود الفرع الوارث.</li>
+<li>ترث الثلث إذا لم يكن للميت فرع وارث مطلقًا ولا اثنان فأكثر من الإخوة والأخوات، وترث السدس إذا وُجد فرع وارث أو اثنان فأكثر من الإخوة والأخوات.</li>
+</ul>
+
+</section>
+<div class="src"><b>المصدر:</b> الوجيز في الميراث — تأليف الشيخ مشناوي عثمان عبده، مقرر الصف الثالث الثانوي الأزهري، وزارة التربية والتعليم والتعليم الفني (الأزهر الشريف) ١٤٤٨هـ / ٢٠٢٦-٢٠٢٧م.</div>
+<div class="lesson-nav"><a href="mirath-l2.html">→ الدرس السابق</a><a href="mirath.html">رجوع إلى قسم الميراث ←</a></div>
+</main></div>
+</body>
+</html>
