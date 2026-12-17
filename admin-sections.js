@@ -30,7 +30,13 @@ function note(hostId, text, type) {
   const host = $(hostId);
   if (!host) return;
   const t = (text === SQL_HINT) ? "" : (type || "");   /* نقص الجداول مش خطأ، ده خطوة لسه */
-  host.innerHTML = text ? `<div class="notice ${t}">${text}</div>` : "";
+  host.replaceChildren();
+  if (!text) return;
+  const message = document.createElement("div");
+  message.className = "notice " + t;
+  message.setAttribute("role", t === "error" ? "alert" : "status");
+  message.textContent = text;
+  host.append(message);
 }
 function clearNote(hostId) { note(hostId, ""); }
 
@@ -622,10 +628,10 @@ function mountQuizzes(container) {
           <div><label for="f-${p}-qpoints">الدرجة</label><input id="f-${p}-qpoints" type="number" step="0.25" value="1"></div>
           <div class="full"><label for="f-${p}-qprompt">نص السؤال *</label><textarea id="f-${p}-qprompt" required></textarea></div>
           <div class="full" id="${p}-optsWrap"><label>الاختيارات (علّم الصح على الإجابة الصحيحة)</label>
-            <div class="grid">${[0, 1, 2, 3].map(i => `<div><div style="display:flex;gap:8px;align-items:center"><input type="radio" name="${p}-correct" value="${i}" style="width:18px;flex:0 0 auto" id="f-${p}-correct${i}"><input id="f-${p}-opt${i}" placeholder="اختيار ${i + 1}"></div></div>`).join("")}</div>
+            <div class="grid">${[0, 1, 2, 3].map(i => `<div><div style="display:flex;gap:8px;align-items:center"><input type="radio" name="${p}-correct" value="${i}" style="width:18px;flex:0 0 auto" id="f-${p}-correct${i}" aria-label="الاختيار ${i + 1} هو الإجابة الصحيحة"><input id="f-${p}-opt${i}" placeholder="اختيار ${i + 1}" aria-label="نص الاختيار ${i + 1}"></div></div>`).join("")}</div>
           </div>
           <div class="full" id="${p}-answerWrap" style="display:none"><label for="f-${p}-qanswer">الإجابة النموذجية</label><textarea id="f-${p}-qanswer"></textarea></div>
-          <div class="full"><label for="f-${p}-qexp">التفسير (يظهر للطالب بعد الحل)</label><textarea id="f-${p}-qexp"></textarea></div>
+          <div class="full"><label for="f-${p}-qexp">تفسير الإجابة (داخل اللوحة)</label><textarea id="f-${p}-qexp"></textarea></div>
         </div>
         <div class="actions"><button class="btn" type="submit">حفظ السؤال</button><button class="btn secondary" type="button" id="${p}-qCancel">إلغاء</button></div>
         <div id="${p}-qFormMsg"></div>
@@ -772,7 +778,7 @@ function mountQuizzes(container) {
     $(`f-${p}-qtype`).value = "mcq"; syncQType();
     $(`f-${p}-qprompt`).value = ""; $(`f-${p}-qanswer`).value = ""; $(`f-${p}-qexp`).value = "";
     $(`f-${p}-qpoints`).value = 1;
-    [0, 1, 2, 3].forEach(i => { $(`f-${p}-opt${i}`).value = ""; $(`f-${p}-correct${i}`).checked = i === 0; });
+    [0, 1, 2, 3].forEach(i => { $(`f-${p}-opt${i}`).value = ""; $(`f-${p}-correct${i}`).checked = false; });
     $(`${p}-qForm`).style.display = "";
     $(`${p}-qForm`).scrollIntoView({ behavior: "smooth", block: "center" });
     note(`${p}-qFormMsg`, "");
@@ -788,7 +794,7 @@ function mountQuizzes(container) {
       $(`f-${p}-qtype`).value = q.type || "mcq"; syncQType();
       $(`f-${p}-qprompt`).value = q.prompt || "";
       const opts = Array.isArray(q.options) ? q.options : [];
-      [0, 1, 2, 3].forEach(i => { $(`f-${p}-opt${i}`).value = opts[i] || ""; $(`f-${p}-correct${i}`).checked = Number(q.correct_index) === i; });
+      [0, 1, 2, 3].forEach(i => { $(`f-${p}-opt${i}`).value = opts[i] || ""; $(`f-${p}-correct${i}`).checked = q.correct_index != null && Number(q.correct_index) === i; });
       $(`f-${p}-qanswer`).value = q.answer_text || ""; $(`f-${p}-qexp`).value = q.explanation || "";
       $(`f-${p}-qpoints`).value = q.points == null ? 1 : q.points;
       $(`${p}-qForm`).style.display = "";
@@ -809,13 +815,17 @@ function mountQuizzes(container) {
   $(`${p}-qForm`).addEventListener("submit", async ev => {
     ev.preventDefault();
     const type = $(`f-${p}-qtype`).value;
-    const opts = [0, 1, 2, 3].map(i => $(`f-${p}-opt${i}`).value.trim()).filter(Boolean);
-    const correct = Number((document.querySelector(`input[name="${p}-correct"]:checked`) || {}).value || 0);
-    if (type === "mcq" && opts.length < 2) { note(`${p}-qFormMsg`, "اكتب اختيارين على الأقل.", "error"); return; }
+    const entries = [0, 1, 2, 3]
+      .map(slot => ({ slot, text: $(`f-${p}-opt${slot}`).value.trim() }))
+      .filter(option => option.text);
+    const checked = document.querySelector(`input[name="${p}-correct"]:checked`);
+    const correct = checked ? entries.findIndex(option => option.slot === Number(checked.value)) : -1;
+    if (type === "mcq" && entries.length < 2) { note(`${p}-qFormMsg`, "اكتب اختيارين على الأقل.", "error"); return; }
+    if (type === "mcq" && correct < 0) { note(`${p}-qFormMsg`, "اختار الإجابة الصحيحة من الاختيارات المكتوبة.", "error"); return; }
     const payload = {
       set_id: currentSet, type,
       prompt: $(`f-${p}-qprompt`).value.trim(),
-      options: type === "mcq" ? opts : null,
+      options: type === "mcq" ? entries.map(option => option.text) : null,
       correct_index: type === "mcq" ? correct : null,
       answer_text: type === "essay" ? ($(`f-${p}-qanswer`).value.trim() || null) : null,
       explanation: $(`f-${p}-qexp`).value.trim() || null,
@@ -861,7 +871,7 @@ function mountSettings(container) {
     </div>
     <div class="actions"><button class="btn" type="submit" id="${p}-save">حفظ الإعدادات</button></div>
     <div id="${p}-formMsg"></div></form>
-    <p class="smallmuted" style="margin-top:12px">الاسم والرسالة واللغة والوضع والإعلانات بتتحفظ هنا، وتطبيقها على صفحات الموقع بيتم في خطوة الربط الجاية (الصفحات الحالية لسه ثابتة).</p>`;
+    <p class="smallmuted" style="margin-top:12px">الإعدادات دي بتتحفظ في اللوحة فقط. حفظها لا يغيّر صفحات الطلاب، ولا يوقف الإعلانات أو يفعّل الصيانة على الموقع.</p>`;
   container.appendChild(formCard);
   existing.filter(n => !n.querySelector(".future-tag") && !n.classList.contains("future-card")).forEach(n => container.appendChild(n));
 
@@ -1072,7 +1082,7 @@ async function enhanceOverview() {
     <div id="ov-msg"></div>
     <div class="stats-grid" style="margin:0">
       <article class="stat-card"><span>المواد</span><strong id="ov-subjects">—</strong><small>مسجّلة في قسم المواد</small></article>
-      <article class="stat-card"><span>الدروس</span><strong id="ov-lessons">—</strong><small>شرح + مختصر</small></article>
+      <article class="stat-card"><span>الدروس</span><strong id="ov-lessons">—</strong><small>مسجلة في قسم المواد</small></article>
       <article class="stat-card"><span>المدرسون</span><strong id="ov-teachers">—</strong><small>في دليل المدرسين</small></article>
       <article class="stat-card"><span>الأسئلة</span><strong id="ov-questions">—</strong><small>في بنوك الأسئلة</small></article>
     </div>`;
@@ -1085,7 +1095,7 @@ async function enhanceOverview() {
   if (quickContent) quickContent.textContent = "المواد والفصول والدروس";
   const quickSettings = sec.querySelector('.quick-link[data-go="settings"] small');
   if (quickSettings) quickSettings.textContent = "الإعدادات وإحصائيات الزوار";
-  if (notice) notice.textContent = "الإعلانات والإحصائيات والمحتوى والمدرسون والاختبارات والإعدادات كلهم متوصلين بقاعدة البيانات. اللي لسه محتاج خطوة هو ربط بيانات المحتوى والمدرسين بصفحات الموقع نفسه.";
+  if (notice) notice.textContent = "الأرقام دي بتحسب اللي اتسجّل في اللوحة، مش عدد الدروس أو الأسئلة في الصفحات الثابتة.";
 
   async function load() {
     note("ov-msg", "");
