@@ -1,0 +1,135 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e14"><meta name="description" content="اختبار على دروس الجغرافيا من بنك أسئلة المادة."><title>اختبار الجغرافيا الجزء ١ | الجغرافيا</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="print-watermark.css"><script src="i18n.js"></script><style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+.topbar{position:sticky;top:0;z-index:60;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1000px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;color:var(--gold);font-size:17px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-link{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 11px;border-radius:10px;font-size:12.5px}
+.hero{max-width:1000px;margin:22px auto 14px;padding:0 18px}
+.hero-card{position:relative;overflow:hidden;padding:26px 24px;border:1px solid #59491f;border-radius:20px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"🎯";position:absolute;left:4%;top:2%;font-size:96px;opacity:.06;transform:rotate(-10deg)}
+.eyebrow{display:inline-block;padding:4px 11px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(24px,6vw,36px);line-height:1.4;margin:12px 0 6px}
+.hero p{max-width:640px;color:var(--muted);margin:0;font-size:14.5px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:6px 10px}
+.wrap{max-width:1000px;margin:auto;padding:0 18px 46px}
+.exambar{position:sticky;top:var(--topbar-h,0px);z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px;box-shadow:0 10px 30px #0004}
+.bar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font-weight:800;font-size:18px;color:var(--gold2);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.timer.warn{color:var(--red)}
+.bar-note{font-size:12.5px;color:var(--muted)}
+.bar-note b{color:var(--text)}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:9px 16px;font:inherit;font-weight:bold;font-size:14px;cursor:pointer}
+.primary-btn{background:linear-gradient(135deg,var(--gold),#c99b3c);color:#171205}
+.secondary-btn{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.primary-btn[disabled],.secondary-btn[disabled]{opacity:.5;cursor:not-allowed}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+.qhead{display:flex;align-items:flex-start;gap:10px}
+.qnum{flex:none;min-width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#e8bd4c1a;color:var(--gold);font-weight:800;font-size:14px}
+.qtext{font-size:15px;line-height:1.95;overflow-wrap:anywhere}
+.qtext .m,.opt .m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.figwrap{margin:12px 0;padding:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.figwrap svg{display:block;width:100%;height:auto;max-height:230px;margin:auto}
+.fig .w{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-linecap:round}
+.fig .hot{stroke:var(--gold);stroke-width:1.7;fill:none;stroke-linecap:round}
+.fig .rod{stroke:var(--gold);stroke-width:4;fill:none;stroke-linecap:round}
+.fig .box{stroke:var(--gold);stroke-width:1.5;fill:var(--panel)}
+.fig .mask{fill:var(--panel);stroke:none}
+.fig .shade{fill:rgba(233,196,106,.28);stroke:var(--gold);stroke-width:1.3}
+.fig .dot{fill:var(--gold);stroke:none}
+.fig .lamp{stroke:var(--gold);stroke-width:1.5;fill:var(--panel)}
+.fig .dash{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4;fill:none}
+.fig .ah{fill:var(--gold)}
+.fig text{font-family:Arial,Tahoma,sans-serif}
+.fig .num{fill:var(--muted);font-size:10.5px;direction:ltr}
+.fig .lab{fill:var(--muted);font-size:11px}
+.fig .sym{fill:var(--text);font-size:11px;font-weight:700;direction:ltr}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font:inherit;font-size:14.5px;text-align:right;cursor:pointer;transition:.16s}
+.opt:hover{border-color:#9c7c32}
+.rvcard .opt{cursor:default}
+.rvcard .opt:hover{border-color:var(--line)}
+.rvcard .opt.right:hover{border-color:var(--green)}
+.rvcard .opt.wrong:hover{border-color:var(--red)}
+.opt .ol{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#e8bd4c1a;color:var(--gold);font-weight:800;font-size:12.5px}
+.opt .ot{flex:1;min-width:0;overflow-wrap:anywhere}
+.opt svg{width:100%;height:auto;max-height:120px;margin-top:6px}
+.opt.sel{border-color:var(--gold);background:#e8bd4c16}
+.opt.right{border-color:var(--green);background:#43c98b1f}
+.opt.wrong{border-color:var(--red);background:#ff73731f}
+.opt[disabled]{cursor:default}
+.result{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid #59491f;border-radius:18px;padding:20px;margin:0 0 14px}
+.result h2{margin:0 0 4px;font-size:19px;color:var(--gold2)}
+.score-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
+.score-big{font-size:40px;font-weight:800;color:var(--gold);line-height:1}
+.score-sub{font-size:14px;color:var(--muted)}
+.result p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.best-line{margin-top:10px;font-size:13.5px;color:var(--gold2)}
+.review-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.review-head h2{font-size:18px;margin:0;color:var(--gold2)}
+.filters{display:flex;gap:8px}
+.filter-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;cursor:pointer}
+.filter-btn.active{background:var(--gold);color:#171205;border-color:var(--gold)}
+.rvcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px}
+.rvcard.ok{border-color:#2f6b51}
+.rvcard.no{border-color:#7a3b37}
+.rvtop{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-weight:800;font-size:12px}
+.badge.ok{background:#43c98b22;color:var(--green)}
+.badge.no{background:#ff737322;color:var(--red)}
+.ansline{font-size:13.5px;margin-top:8px}
+.ansline b{font-weight:800}
+.ansline.your b{color:var(--red)}
+.ansline.correct b{color:var(--green)}
+.explain{margin-top:8px;font-size:13.5px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.footer{max-width:1000px;margin:auto;padding:16px 18px 40px;color:var(--muted);font-size:12.5px;text-align:center}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--gold:#a87c1f;--gold2:#8a6416;--shadow:0 12px 30px #26344a12}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .opt{background:#fbfbfd}
+body.light-mode .opt.sel{background:#e8bd4c1f}
+body.light-mode .figwrap,body.light-mode .explain{background:#f6f7fa}
+body.light-mode .primary-btn{color:#fff}
+@media(max-width:520px){
+.top-actions .top-link:nth-child(3){display:none}
+.topbar-inner{padding:10px 14px}
+.brand{font-size:15px}
+.top-link{padding:6px 9px;font-size:12px}
+.hero{margin:16px auto 10px;padding:0 14px}
+.hero-card{padding:20px 16px;border-radius:16px}
+.hero h1{font-size:25px}
+.hero p{font-size:13.5px}
+.wrap{padding:0 14px 40px}
+.exambar{padding:8px 10px;gap:8px;border-radius:12px}
+.timer{font-size:16px}
+.bar-note{font-size:11.5px}
+.primary-btn,.secondary-btn{padding:8px 13px;font-size:13px}
+.qcard{padding:13px;border-radius:14px}
+.qtext{font-size:14px}
+.opt{font-size:13.5px;padding:9px}
+.score-big{font-size:34px}
+}
+.egrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ecard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ecard.soon{opacity:.62;border-style:dashed}
+.ehead{display:flex;gap:11px;align-items:flex-start}
+.eicon{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e8bd4c1a;border:1px solid var(--line);font-size:20px}
+.ecard h3{margin:0;font-size:15.5px;line-height:1.6}
+.emeta{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.ebest{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin-top:auto}
+.ebest b{color:var(--gold);font-size:15px}
+.ebest.has{color:var(--text)}
+.ecard .primary-btn{text-align:center;display:block}
+.soon-pill{display:inline-flex;width:fit-content;padding:4px 13px;border-radius:999px;background:#ffffff10;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:bold}
+@media(max-width:640px){.egrid{grid-template-columns:1fr}}
+
+.past-tag{display:inline-block;font-size:12px;padding:2px 9px;border:1px solid var(--border);border-radius:999px;background:rgba(233,196,106,.10);color:var(--gold);margin-left:6px;font-weight:700}
+</style>    <link rel="stylesheet" href="site-fixes.css">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/geography-exam-1.html">
+</head><body><header class="topbar"><div class="topbar-inner"><div class="brand">🌍 الجغرافيا</div><div class="top-actions"><a class="top-link" href="geography-exams.html">كل الاختبارات</a><a class="top-link" href="geography.html">الجغرافيا</a><a class="top-link" href="geography-question-bank.html">بنك الأسئلة</a></div></div></header><section class="hero"><div class="hero-card"><span class="eyebrow">الجغرافيا · اختبار</span><h1>اختبار <span style="color:var(--gold)">الجغرافيا — الجزء ١</span></h1><p>أسئلة اختيار من متعدد من أسئلة دروس الجغرافيا، بوقت محدد، ونتيجة فورية، ومراجعة لكل خطأ.</p><div class="hero-meta"><span class="meta-chip">٢٠ سؤال اختيار من متعدد</span><span class="meta-chip">٢٤ دقيقة</span><span class="meta-chip">مراجعة الأخطاء بعد التسليم</span></div></div></section><main class="wrap"><div class="exambar"><div class="bar-left"><span class="timer" id="barTimer">--:--</span><span class="bar-note" id="barNote"></span></div><div class="bar-left"><button class="primary-btn" id="submitBtn" type="button">سلّم الاختبار</button></div></div><div id="qlist"></div><div class="result" id="result" hidden></div><div id="reviewWrap" hidden><div class="review-head"><h2>مراجعة الأسئلة</h2><div class="filters"><button class="filter-btn active" type="button" data-filter="all">كل الأسئلة</button><button class="filter-btn" type="button" data-filter="wrong">الأخطاء بس</button></div></div><div id="reviewList"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="primary-btn" id="retryBtn" type="button">إعادة المحاولة</button><a class="secondary-btn" href="geography-exams.html">كل الاختبارات</a><a class="secondary-btn" href="geography-question-bank.html">بنك أسئلة المادة</a></div></div></main><footer class="footer">مادة الجغرافيا — الصف الثالث الثانوي</footer><script>window.EXAM_DATA = {"ch": "geography-1", "minutes": 24, "qs": [{"q": "ما المقصود بالاستشعار من بعد؟", "opts": ["هو استخدام وسائل التصوير الجوي والفضائي وأجهزة تحديد المواقع (GPS) للحصول على مرئيات فضائية ومعلومات أكثر دقة عن الكثير من المجالات التي تهتم بها الجغرافيا السياسية.", "هي تقنية حديثة توفّر بيانات ومعلومات رقمية عن الموارد الطبيعية والبشرية واستخدامات الأراضي، وخرائط حديثة دقيقة عن الدول، وتساعد متخذي القرار في اتخاذ قرارات سياسية سليمة.", "القوة المورفولوجية (مساحة الدولة وشكلها)، والقوة الديموغرافية (السكانية)، والقوة الاقتصادية، والقوة العسكرية، والقوة التنظيمية.", "(✓) صحيحة. وهذه هي المياه المحايدة، وقد حددت بعض الدول القوية لنفسها مناطق في وسط المحيط لتجري فيها تجاربها النووية والتصاروخية."], "correct": 0, "explain": "هو استخدام وسائل التصوير الجوي والفضائي وأجهزة تحديد المواقع (GPS) للحصول على مرئيات فضائية ومعلومات أكثر دقة عن الكثير من المجالات التي تهتم بها الجغرافيا السياسية."}, {"q": "ما المقصود بنظم المعلومات الجغرافية؟", "opts": ["زيادة عدد السكان، والحاجة إلى تنمية المناطق الهامشية، والمعاهدات المبرمة بين الدول، وتقسيم الاستعمار لمستعمراته، والحروب.", "لأن الجبال ظاهرة دائمة ومرئية وعريضة ووعرة وقليلة السكان ويقتصر عبورها على ممرات معينة، فتستغلها الدول في إقامة التحصينات عليها للدفاع عن نفسها ضد أي غزو خارجي.", "حق الملاحة، وحق اقتسام مياه النهر، وحق صيد الأسماك، وحق توليد الكهرباء.", "هي تقنية حديثة توفّر بيانات ومعلومات رقمية عن الموارد الطبيعية والبشرية واستخدامات الأراضي، وخرائط حديثة دقيقة عن الدول، وتساعد متخذي القرار في اتخاذ قرارات سياسية سليمة."], "correct": 3, "explain": "هي تقنية حديثة توفّر بيانات ومعلومات رقمية عن الموارد الطبيعية والبشرية واستخدامات الأراضي، وخرائط حديثة دقيقة عن الدول، وتساعد متخذي القرار في اتخاذ قرارات سياسية سليمة."}, {"q": "ما المقومات الطبيعية لقوة الدولة؟", "opts": ["بسبب إنشاء السد العالى، وهو مثال على الهجرة الإجبارية (القسرية) داخل الوطن لأسباب ودوافع قومية.", "أ. منتدى التعاون الاقتصادي. وهو من التكتلات التي يذكرها الكتاب على خريطة العالم: «منتدى التعاون الاقتصادي الذي يضم معظم دول آسيا والمحيط الهادئ».", "الموقع، والمساحة، وشكل الدولة، والتضاريس، والمناخ، والنبات الطبيعي.", "فلسطين والفاتيكان."], "correct": 2, "explain": "الموقع، والمساحة، وشكل الدولة، والتضاريس، والمناخ، والنبات الطبيعي."}, {"q": "اذكر صور الموقع الجغرافي للدولة.", "opts": ["تأسس لمواجهة تهديدات أعضاء حلف شمال الأطلسي (الناتو)، وكان من أبرز أسباب إنشائه انضمام ألمانيا الغربية لحلف شمال الأطلسي عام ١٩٥٥م.", "الموقع البحري، والموقع الداخلي (الحبيسة)، والموقع بالنسبة للدول المجاورة، والموقع المركزي والهامشي، والموقع الاستراتيجي.", "(✓) صحيحة. فالتكامل بطبيعته يقوم على التنوع في الموارد لا التشابه، وعدم توفر الموارد الطبيعية بشكل كاف لدى بعض الدول يكون حافزًا لها على الدخول في التكامل مع غيرها.", "علاقة طردية: تشابه العادات والتقاليد والخصائص الثقافية لسكان الدول يعد عاملًا مهمًا يشجع على قيام التكتل واستمراره، وهو من المقومات البشرية والتكنولوجية في الدرس."], "correct": 1, "explain": "الموقع البحري، والموقع الداخلي (الحبيسة)، والموقع بالنسبة للدول المجاورة، والموقع المركزي والهامشي، والموقع الاستراتيجي."}, {"q": "ما أشكال الدول من حيث شكل رقعتها الأرضية؟", "opts": ["الدولة المنتظمة (المندمجة)، والدولة المستطيلة (الشريطية)، والدولة المجزأة (بحريًا أو بريًا أو بريًا وبحريًا)، والدولة الجيبية.", "الدليل الخصائص التي يعددها الكتاب: الدين (الديانة الإسلامية)، واللغة (العربية)، والجوار، والتاريخ المشترك، والعادات والتقاليد؛ وهي خصائص زادت من تلاحمهم.", "الدليل أن العلاقات الدولية لدولة هامشية مثل نيوزيلندا وأستراليا تختلف بالطبع عن دولة مركزية على خريطة العالم كمصر.", "(×) السبب: الذي عقد المعاهدة هو الملك رمسيس الثاني وليس الثالث، وذلك لتنظيم مبادئ الحرب والسلم بين الدولتين."], "correct": 0, "explain": "الدولة المنتظمة (المندمجة)، والدولة المستطيلة (الشريطية)، والدولة المجزأة (بحريًا أو بريًا أو بريًا وبحريًا)، والدولة الجيبية."}, {"q": "ما المقصود بخصائص السكان؟ واذكر أهمها.", "opts": ["تنشأ الحروب عادة إما لأسباب اقتصادية أو اجتماعية داخلية، أو دينية أو أيديولوجية، أو لأسباب سياسية.", "(✓) فعقد مؤتمر الصلح عام ١٩١٩م في باريس بعد أن وضعت الحرب العالمية الأولى أوزارها، وكان من أهم ما تضمنه إقامة منظمة عالمية تحول دون تكرار الحروب عرفت باسم عصبة الأمم.", "الرئيس الأمريكي «ويلسون» خلال الحرب العالمية الأولى (١٩١٤ - ١٩١٨)، والذي وضع أربعة عشر مبدأ لنظام عالمي جديد.", "هي مجموعة الخصائص السكانية التي تميز مجموعة بشرية عن أخرى، وأهمها: التركيب النوعي، والتركيب العمري، والهجرة، والدين واللغة، والحالة التعليمية والتكنولوجيا."], "correct": 3, "explain": "هي مجموعة الخصائص السكانية التي تميز مجموعة بشرية عن أخرى، وأهمها: التركيب النوعي، والتركيب العمري، والهجرة، والدين واللغة، والحالة التعليمية والتكنولوجيا."}, {"q": "اذكر أبعاد وعناصر قوة الدولة.", "opts": ["لأن ذلك من مظاهر تأثير النظام العالمي الجديد على الدول المتقدمة والنامية، بعد انفراد الولايات المتحدة الأمريكية بالقمة وسقوط الاتحاد السوفيتي والمعسكر الشرقي.", "تحويل كثير من المساعدات الاقتصادية والمالية والتكنولوجية والتبادل التجاري لصالح العلاقات الجديدة بين شرق أوربا والغرب عمومًا على حساب الدول النامية.", "القوة المورفولوجية (مساحة الدولة وشكلها)، والقوة الديموغرافية (السكانية)، والقوة الاقتصادية، والقوة العسكرية، والقوة التنظيمية.", "الدليل هيمنة الدول الكبرى على قراراتها، وعدم الحيادية في بعض القضايا مثل القضية الفلسطينية."], "correct": 2, "explain": "القوة المورفولوجية (مساحة الدولة وشكلها)، والقوة الديموغرافية (السكانية)، والقوة الاقتصادية، والقوة العسكرية، والقوة التنظيمية."}, {"q": "ما سن حق التصويت وسن الترشيح لمجلس النواب في مصر؟", "opts": ["لأنها تقع في مواجهة جبل طارق مباشرة على الجانب الآخر من المضيق، ولا تبعد عن جبل طارق إلا بحوالي ٢٦ كم.", "سن حق التصويت ١٨ سنة، وسن الترشيح لمجلس النواب ٢٥ سنة.", "(أ) الاقتصادي.", "(✓) صحيحة. وهذه هي المياه المحايدة، وقد حددت بعض الدول القوية لنفسها مناطق في وسط المحيط لتجري فيها تجاربها النووية والتصاروخية."], "correct": 1, "explain": "سن حق التصويت ١٨ سنة، وسن الترشيح لمجلس النواب ٢٥ سنة."}, {"q": "اذكر العوامل المؤثرة على نشأة الحدود السياسية.", "opts": ["زيادة عدد السكان، والحاجة إلى تنمية المناطق الهامشية، والمعاهدات المبرمة بين الدول، وتقسيم الاستعمار لمستعمراته، والحروب.", "الموقع، والمساحة، وشكل الدولة، والتضاريس، والمناخ، والنبات الطبيعي.", "سن حق التصويت ١٨ سنة، وسن الترشيح لمجلس النواب ٢٥ سنة.", "لأن الجبال ظاهرة دائمة ومرئية وعريضة ووعرة وقليلة السكان ويقتصر عبورها على ممرات معينة، فتستغلها الدول في إقامة التحصينات عليها للدفاع عن نفسها ضد أي غزو خارجي."], "correct": 0, "explain": "زيادة عدد السكان، والحاجة إلى تنمية المناطق الهامشية، والمعاهدات المبرمة بين الدول، وتقسيم الاستعمار لمستعمراته، والحروب."}, {"q": "اذكر وظائف الحدود السياسية.", "opts": ["الدولة المنتظمة (المندمجة)، والدولة المستطيلة (الشريطية)، والدولة المجزأة (بحريًا أو بريًا أو بريًا وبحريًا)، والدولة الجيبية.", "(✓) صحيحة. فالحدود الهندسية عادة ما تمتد في مناطق قليلة السكان أو خالية من الموارد الطبيعية.", "فلسطين والفاتيكان.", "الفصل بين الدول، والحماية والأمن، والحماية الاقتصادية، والوظيفة السياسية والقانونية للحد."], "correct": 3, "explain": "الفصل بين الدول، والحماية والأمن، والحماية الاقتصادية، والوظيفة السياسية والقانونية للحد."}, {"q": "السؤال الأول: ضع علامة (✓) أمام العبارات الصحيحة، وعلامة (×) أمام العبارات غير الصحيحة مع التصويب: (١) تمتد الحدود الهندسية في مناطق متميزة السكان أو خالية من الموارد الطبيعية.", "opts": ["إيران وعمان.", "(✓) صحيحة. فالتكامل بطبيعته يقوم على التنوع في الموارد لا التشابه، وعدم توفر الموارد الطبيعية بشكل كاف لدى بعض الدول يكون حافزًا لها على الدخول في التكامل مع غيرها.", "(✓) صحيحة. فالحدود الهندسية عادة ما تمتد في مناطق قليلة السكان أو خالية من الموارد الطبيعية.", "(×) خطأ. التصويب: تحدد الحافة الخارجية للمياه الإقليمية — من جهة البحر — الحد البحري السياسي للدولة."], "correct": 2, "explain": "(✓) صحيحة. فالحدود الهندسية عادة ما تمتد في مناطق قليلة السكان أو خالية من الموارد الطبيعية."}, {"q": "السؤال الأول (٣): تدّعي بعض الدول سيادتها على عدة مناطق من البحر داخل حدودها البحرية لتحقيق أهداف خاصة.", "opts": ["الدليل الخصائص التي يعددها الكتاب: الدين (الديانة الإسلامية)، واللغة (العربية)، والجوار، والتاريخ المشترك، والعادات والتقاليد؛ وهي خصائص زادت من تلاحمهم.", "(✓) صحيحة. وهذه هي المياه المحايدة، وقد حددت بعض الدول القوية لنفسها مناطق في وسط المحيط لتجري فيها تجاربها النووية والتصاروخية.", "خوفًا من مطالبة تلك الأقليات بالاستقلال عن الدولة، كما هو الحال مع الأكراد في شمال العراق في الوقت الحالى.", "ب. الكوميسا. وهي اختصار السوق المشتركة لدول الشرق والجنوب الإفريقي (COMESA)، وتضم ٢١ دولة إفريقية، ومقرها لوساكا في زامبيا."], "correct": 1, "explain": "(✓) صحيحة. وهذه هي المياه المحايدة، وقد حددت بعض الدول القوية لنفسها مناطق في وسط المحيط لتجري فيها تجاربها النووية والتصاروخية."}, {"q": "السؤال الأول (٤): تحدد الحافة الداخلية للمياه الإقليمية الحد السياسي البحري للدولة.", "opts": ["(×) خطأ. التصويب: تحدد الحافة الخارجية للمياه الإقليمية — من جهة البحر — الحد البحري السياسي للدولة.", "لأنه يتكون من رؤساء الدول والحكومات التي يتشكل منها الاتحاد، ويحدد اتجاه وأولويات السياسة العامة للاتحاد، فهو أعلى أجهزة الاتحاد مرتبةً.", "(×) غير صحيحة، والتصحيح: فشلت سياسة جورباتشوف في إيجاد نظام اقتصادي أكثر تطورًا، وبدأت النزعة الانفصالية تظهر بين الجمهوريات السوفيتية ودول حلف وارسو.", "تنشأ الحروب عادة إما لأسباب اقتصادية أو اجتماعية داخلية، أو دينية أو أيديولوجية، أو لأسباب سياسية."], "correct": 0, "explain": "(×) خطأ. التصويب: تحدد الحافة الخارجية للمياه الإقليمية — من جهة البحر — الحد البحري السياسي للدولة."}, {"q": "السؤال الثالث: بم تفسر...؟ (١) تعد الجبال بمثابة خطوط دفاعية للدولة.", "opts": ["الموقع، والمساحة، وعدد السكان، والوزن الاقتصادي، والقوة العسكرية.", "التحكيم هو الأسلوب القانوني حيث يصدر الحكم بين دولتين ويعد الحكم إلزامًا للطرفين، ومثاله قضية طابا.", "الدليل هيمنة الدول الكبرى على قراراتها، وعدم الحيادية في بعض القضايا مثل القضية الفلسطينية.", "لأن الجبال ظاهرة دائمة ومرئية وعريضة ووعرة وقليلة السكان ويقتصر عبورها على ممرات معينة، فتستغلها الدول في إقامة التحصينات عليها للدفاع عن نفسها ضد أي غزو خارجي."], "correct": 3, "explain": "لأن الجبال ظاهرة دائمة ومرئية وعريضة ووعرة وقليلة السكان ويقتصر عبورها على ممرات معينة، فتستغلها الدول في إقامة التحصينات عليها للدفاع عن نفسها ضد أي غزو خارجي."}, {"q": "السؤال الثالث (٣): قيام بعض الدول القوية بتحديد مناطق لها وسط المحيط.", "opts": ["مجموعة التفاعلات بين أعضاء المجتمع الدولي على المستويين الإقليمي والعالمي والتي تجري وفق نسق أو منظومة معينة مستمدة من فلسفة العولمة.", "(ب) الخامات المعدنية كاليورانيوم، وهو ما يذكره الكتاب صراحة: اليورانيوم الذي تتوفر خاماته في بعض الدول النامية وخاصة دول قارة إفريقيا مما يجعلها مطمعًا للدول المتقدمة.", "لتجري فيها تجاربها النووية والتصاروخية المختلفة في المياه المحايدة، ولأن الاعتراف بالدولة التي تدّعي هذا الحق يعتمد على قوة الدولة.", "(✓) فالعلاقات الدولية لدولة هامشية مثل نيوزيلندا وأستراليا تختلف بالطبع عن دولة مركزية على خريطة العالم كمصر."], "correct": 2, "explain": "لتجري فيها تجاربها النووية والتصاروخية المختلفة في المياه المحايدة، ولأن الاعتراف بالدولة التي تدّعي هذا الحق يعتمد على قوة الدولة."}, {"q": "السؤال الثاني: اختر الإجابة الصحيحة: (١) من أمثلة الدول غير كاملة العضوية بالأمم المتحدة .......... (كوريا واليابان - فلسطين وسوريا - فلسطين والفاتيكان - بنما وتايوان)", "opts": ["الموقع، والمساحة، وشكل الدولة، والتضاريس، والمناخ، والنبات الطبيعي.", "فلسطين والفاتيكان.", "لأنها من خصائص النظام العالمي الجديد، الذي يقوم على تدويل المشاكل والقضايا التي يواجهها العالم.", "(ب) الأمم المتحدة."], "correct": 1, "explain": "فلسطين والفاتيكان."}, {"q": "السؤال الرابع (٢): تعد مدينة سبتة ذات موقع استراتيجي مهم.", "opts": ["لأنها تقع في مواجهة جبل طارق مباشرة على الجانب الآخر من المضيق، ولا تبعد عن جبل طارق إلا بحوالي ٢٦ كم.", "(د) الثورة المعلوماتية، فالكتاب يسميها «الثورة المعلوماتية والتكنولوجية».", "لأن ذلك من مظاهر تأثير النظام العالمي الجديد على الدول المتقدمة والنامية بعد سقوط الاتحاد السوفيتي وانفراد الولايات المتحدة الأمريكية بالقمة.", "الدولة المنتظمة (المندمجة)، والدولة المستطيلة (الشريطية)، والدولة المجزأة (بحريًا أو بريًا أو بريًا وبحريًا)، والدولة الجيبية."], "correct": 0, "explain": "لأنها تقع في مواجهة جبل طارق مباشرة على الجانب الآخر من المضيق، ولا تبعد عن جبل طارق إلا بحوالي ٢٦ كم."}, {"q": "السؤال الثاني (٣): يفصل مضيق هرمز بين .......... (المغرب وإسبانيا - الصومال وجيبوتي - إيران وعمان - جزر يسمة وسومطرة وسنغافورة)", "opts": ["لأنها تقع في مواجهة جبل طارق مباشرة على الجانب الآخر من المضيق، ولا تبعد عن جبل طارق إلا بحوالي ٢٦ كم.", "لأنها من خصائص النظام العالمي الجديد، الذي يقوم على تدويل المشاكل والقضايا التي يواجهها العالم.", "(ب) الأمم المتحدة.", "إيران وعمان."], "correct": 3, "explain": "إيران وعمان."}, {"q": "السؤال الرابع: دل جغرافيًا على صحة هذه العبارات: (١) يتمثل النزاع الدائر على الأنهار الدولية بين الدول في عدة حقوق.", "opts": ["لأن الجبال ظاهرة دائمة ومرئية وعريضة ووعرة وقليلة السكان ويقتصر عبورها على ممرات معينة، فتستغلها الدول في إقامة التحصينات عليها للدفاع عن نفسها ضد أي غزو خارجي.", "خوفًا من مطالبة تلك الأقليات بالاستقلال عن الدولة، كما هو الحال مع الأكراد في شمال العراق في الوقت الحالى.", "حق الملاحة، وحق اقتسام مياه النهر، وحق صيد الأسماك، وحق توليد الكهرباء.", "زيادة عدد السكان، والحاجة إلى تنمية المناطق الهامشية، والمعاهدات المبرمة بين الدول، وتقسيم الاستعمار لمستعمراته، والحروب."], "correct": 2, "explain": "حق الملاحة، وحق اقتسام مياه النهر، وحق صيد الأسماك، وحق توليد الكهرباء."}, {"q": "السؤال الثاني: بم تفسر...؟ (١) تلجأ بعض الدول للاعتراف بحرية الأقليات في استخدام لغتها القومية.", "opts": ["لأنه يتكون من رؤساء الدول والحكومات التي يتشكل منها الاتحاد، ويحدد اتجاه وأولويات السياسة العامة للاتحاد، فهو أعلى أجهزة الاتحاد مرتبةً.", "خوفًا من مطالبة تلك الأقليات بالاستقلال عن الدولة، كما هو الحال مع الأكراد في شمال العراق في الوقت الحالى.", "فلسطين والفاتيكان.", "(✓) صحيحة. فالكتاب يقرر أن وجود مستوى تكنولوجي متقارب بين دول التكتل يساعد على أن تعم الفائدة كل الدول الأعضاء دون استئثار دولة بمزايا التكتل عن باقي الدول."], "correct": 1, "explain": "خوفًا من مطالبة تلك الأقليات بالاستقلال عن الدولة، كما هو الحال مع الأكراد في شمال العراق في الوقت الحالى."}]};</script><script src="exam.js"></script><script src="theme.js"></script><script type="module" src="visitor-tracker.js"></script><script src="site-analytics.js" defer></script></body></html>
