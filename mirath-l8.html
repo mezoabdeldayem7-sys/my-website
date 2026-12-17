@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<meta name="description" content="سورة الطور: تيسير تفسير النسفي، بين يدي السورة، ثم موضوعات السورة.">
+<title>الدرس ٨: الحجب | الميراث (الفرائض)</title>
+<style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--gold);font-size:18px;text-decoration:none}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
+.top-link:hover{background:var(--gold);color:#111}
+.progress-wrap{height:3px;background:#222b38}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
+.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
+.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"📖";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
+.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:720px;color:var(--muted);margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
+.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+.nav-list{display:grid;gap:5px}
+.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
+.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
+.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px;line-height:1.85}
+.content{min-width:0}
+.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:15px;box-shadow:0 8px 25px #0002}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
+h2.section-title{font-size:22px;margin:0;color:var(--gold2);line-height:1.5}
+.lesson-section p{color:#d5dce7;margin:10px 0}
+.subhead{display:inline-block;margin:16px 0 10px;padding:6px 14px;border-radius:10px;background:#e8bd4c1a;border:1px solid #80682d;color:var(--gold2);font-weight:bold;font-size:15px}
+.points{list-style:none;padding:0;margin:12px 0}
+.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.points li:before{content:"✳";position:absolute;right:13px;color:var(--gold);font-weight:bold}
+.goals{list-style:none;padding:0;margin:12px 0;counter-reset:g}
+.goals li{position:relative;counter-increment:g;margin:9px 0;padding:11px 44px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.goals li:before{content:counter(g, arabic-indic) "-";position:absolute;right:14px;color:var(--gold);font-weight:bold}
+.verse-block{margin:14px 0;padding:20px 18px;border-radius:16px;background:linear-gradient(160deg,#101a26,#0a1017);border:1px solid #80682d;box-shadow:inset 0 0 40px #e8bd4c0a}
+.verse-block .basmala{text-align:center;color:var(--gold2);font-size:clamp(17px,3vw,21px);margin:0 0 14px;font-weight:bold}
+.verse-block p{display:block;margin:8px 0;text-align:center;color:var(--gold2);font-size:clamp(18px,3.2vw,24px);line-height:2.15;font-family:"Traditional Arabic",Tahoma,Arial,sans-serif}
+.verse-block p .vnum{display:inline-grid;place-items:center;min-width:26px;height:26px;margin:0 6px;border:1px solid #80682d;border-radius:50%;font-size:12px;color:var(--gold);vertical-align:middle;font-family:Tahoma,Arial,sans-serif}
+.q{color:var(--gold2);font-weight:bold}
+.fn{list-style:none;padding:0;margin:10px 0 0;border-top:1px dashed #3a4761;padding-top:12px}
+.fn li{margin:8px 0;color:var(--muted);font-size:13.5px;line-height:1.85}
+.fn li b{color:var(--gold)}
+.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
+.callout strong{color:var(--gold2)}
+.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode .goals li{color:#344052}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .callout{color:#574719}
+body.light-mode .verse-block{background:linear-gradient(160deg,#fdf8ea,#fbf4e0);border-color:#c9ab63}
+body.light-mode .verse-block p,body.light-mode .verse-block .basmala{color:#7a5a10}
+body.light-mode .q{color:#7a5a10}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:600px){
+.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link{padding:7px 9px;font-size:11px}
+.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.hero-card:after{font-size:75px}
+.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-title{font-size:19px!important}
+.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}
+.verse-block{padding:15px 10px}.points li,.goals li{padding:10px 34px 10px 11px;font-size:14.5px}
+}
+
+.ayat{margin:0;padding:24px 20px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:23px;line-height:2.45;text-align:justify;text-align-last:center;color:var(--text)}
+.ayat .vend{white-space:nowrap}
+.ayat .vnum{display:inline-grid;place-items:center;min-width:28px;height:28px;margin:0 6px;border:1px solid #80682d;border-radius:50%;font-size:12px;color:var(--gold);vertical-align:middle;font-family:Tahoma,Arial,sans-serif}
+#munaqasha .q{font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.06em;line-height:2.1}
+body.light-mode .ayat{background:#fff;border-color:#d8dee9;color:#1b2431}
+@media(max-width:600px){.ayat{padding:16px 13px;font-size:19px;line-height:2.3}}
+.q{font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+html[data-lang="en"] .goals li:before{content:counter(g) "-";right:auto;left:14px}
+html[data-lang="en"] .goals li{padding:11px 13px 11px 44px}
+html[data-lang="en"] .points li{padding:11px 13px 11px 38px}
+html[data-lang="en"] .points li:before{right:auto;left:13px}
+p.ayat-en{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75;color:var(--muted);background:rgba(255,255,255,.025);border-left:2px solid var(--gold);padding:10px 14px;border-radius:8px;margin:8px 0 20px}
+p.ayat-en .vn{color:var(--gold);font-weight:700;margin-right:6px;font-size:12px}
+p.ayat-en .src{display:block;margin-top:6px;font-size:11px;opacity:.65;font-style:italic}
+</style>
+<style>
+.vend{white-space:nowrap}
+.vend .vnum{margin-right:6px}
+
+/* ===== كروت الموضوعات ===== */
+.topics-view{margin-bottom:15px}
+.topics-head{margin:0 0 14px;padding:2px 2px 0}
+.topics-head h2{margin:0 0 6px;font-size:24px;color:var(--gold2)}
+.topics-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.topic-card{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 14px;text-decoration:none;color:var(--text);transition:.18s;box-shadow:0 8px 25px #0002}
+.topic-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 12px 30px #0004}
+.topic-num{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:11px;background:#e8bd4c18;color:var(--gold);font-weight:bold;font-size:14px}
+.topic-name{font-size:14.5px;line-height:1.55;font-weight:bold}
+.topic-back{display:none;align-items:center;gap:8px;margin-bottom:14px;padding:10px 18px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--gold);text-decoration:none;font-size:13.5px;font-weight:bold;width:max-content}
+.topic-back:hover{border-color:var(--gold)}
+body.js-cards .lesson-section{display:none}
+body.js-cards .lesson-section.active{display:block}
+body.js-cards.topic-mode .topics-view{display:none}
+body.js-cards.topic-mode .topic-back{display:inline-flex}
+
+body.js-cards .sidebar{display:none}
+body.js-cards .layout{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){.topics-grid{grid-template-columns:1fr}.topics-head h2{font-size:21px}}
+</style><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Scheherazade+New:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+.start-hw{text-align:center;margin:26px 0 8px}
+.hw-btn{display:inline-block;padding:13px 30px;border-radius:14px;background:linear-gradient(135deg,#43c98b,#2ea06c);color:#06251a;font-weight:800;font-size:15px;border:0;cursor:pointer;box-shadow:0 10px 24px #43c98b33}
+.hw-btn:hover{filter:brightness(1.08)}
+</style>
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="سورة الطور | التفسير">
+<meta property="og:description" content="سورة الطور: تيسير تفسير النسفي، بين يدي السورة، ثم موضوعات السورة.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/tafsir-tur.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مذكرة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سورة الطور | التفسير">
+<meta name="twitter:description" content="سورة الطور: تيسير تفسير النسفي، بين يدي السورة، ثم موضوعات السورة.">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">🚀 مذكرة</a><div class="top-actions"><a class="top-link" href="mirath.html">← الميراث</a><a class="top-link" href="index.html">⌂ الرئيسية</a></div></div></div>
+<header class="hero"><div class="hero-card"><span class="eyebrow">⚖️ الميراث (الفرائض) · الحجب</span><h1>الدرس ٨: الحجب <span>الوجيز في الميراث</span></h1><p>تعريف الحجب وأقسامه، وحجب النقصان والحرمان، والفرق بين المحروم والمحجوب، وجدول الحجب كاملًا.</p><div class="hero-meta"><span class="meta-chip">الصف الثالث الثانوي الأزهري · ص ٣٨–٤٤</span></div></div></header>
+<div class="layout"><aside class="sidebar"><h2>محتوى الدرس</h2><nav class="nav-list" id="navList"><a href="#intro">أهداف الدرس</a>
+<a href="#tarif">تعريف الحجب</a>
+<a href="#aqsam">أقسام الحجب (قسمان)</a>
+<a href="#usus">أسس حجب الحرمان (أصلان)</a>
+<a href="#farq">الفرق بين المحروم والمحجوب</a>
+<a href="#jadwal">جدول الحجب (ص ٤٠–٤٢)</a>
+<a href="#tanbihat">تنبيهات (ص ٤٣)</a>
+<a href="#namadhij">نماذج محلولة (ص ٤٣–٤٤)</a>
+<a href="#tamarin">تمارين (ج) ص ٤٤ — بيّن الوارث ونصيبه وغير الوارث وسبب حجبه</a>
+<a href="#kholasa">الخلاصة</a>
+</nav></aside><main class="content">
+<section class="lesson-section" id="intro">
+<div class="section-heading"><div class="section-number">١</div><h2 class="section-title">أهداف الدرس</h2></div>
+<ul class="points">
+<li>أن تعرّف الحجب، وتعدد قسميه.</li>
+<li>أن تعرف حجب النقصان وأصحابه الخمسة، وحجب الحرمان وقسميه.</li>
+<li>أن تفرّق بين المحروم والمحجوب.</li>
+<li>أن تحفظ جدول الحجب وتطبّقه على المسائل.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="tarif">
+<div class="section-heading"><div class="section-number">٢</div><h2 class="section-title">تعريف الحجب</h2></div>
+<p><b>لغة:</b> المنع. <b>واصطلاحًا:</b> منع شخص معين من ميراثه كله أو بعضه لوجود شخص آخر أقرب منه.</p>
+</section>
+<section class="lesson-section" id="aqsam">
+<div class="section-heading"><div class="section-number">٣</div><h2 class="section-title">أقسام الحجب (قسمان)</h2></div>
+<ul class="points">
+<li><b>١- حجب نقصان.</b></li>
+<li><b>٢- حجب حرمان.</b></li>
+</ul>
+<div class="subhead">أولًا: حجب النقصان</div>
+<ul class="points">
+<li>هو حجب عن سهم أكثر إلى سهم أقل منه، ويكون لخمسة أشخاص:</li>
+<li>الزوج، والزوجة، والأم، وبنت الابن، والأخت لأب.</li>
+<li>فمثلًا: الزوج يُحجَب من النصف إلى الربع مع الولد أو ولد الابن، وتقدَّم في أحوال أصحاب الفروض ما يوضح حجب النقصان في الزوجة والأم وبنت الابن والأخت لأب.</li>
+</ul>
+<div class="subhead">ثانيًا: حجب الحرمان</div>
+<ul class="points">
+<li>هو منع الشخص من ميراثه كله وعدم إعطائه شيئًا منه؛ لوجود شخص آخر أولى منه بالميراث.</li>
+<li>والورثة فيه قسمان: قسم لا يحجب هذا الحجب أبدًا وإن جاز أن يحجب بعضهم حجب نقصان وهم ستة: الابن، والبنت، والأب، والأم، والزوج، والزوجة. وقسم يرث في حالة ويُحجب في حالة وهم عدا مَن ذُكر من هؤلاء الورثة.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="usus">
+<div class="section-heading"><div class="section-number">٤</div><h2 class="section-title">أسس حجب الحرمان (أصلان)</h2></div>
+<ul class="points">
+<li><b>١-</b> كل مَن أدلى إلى الميت بشخص لا يرث مع وجود ذلك الشخص، كالجد لا ميراث له مع وجود الأب، ويُستثنى من هذه القاعدة أولاد الأم فإنهم يرثون مع وجود الأم، سواء أكانوا أشقاء المتوفى أم إخوة لأم فقط.</li>
+<li><b>٢-</b> يُقدَّم الأقرب على الأبعد، فالابن يحجب ابن الابن سواء أكان ابنه أم ابن أخيه، فإن تساووا في الدرجة يُرجَّح بقوة القرابة كالأخ الشقيق يحجب الأخ لأب.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="farq">
+<div class="section-heading"><div class="section-number">٥</div><h2 class="section-title">الفرق بين المحروم والمحجوب</h2></div>
+<ul class="points">
+<li><b>١-</b> المحروم ليس أهلًا للإرث كالقاتل، ولكن المحجوب أهل له ولكن حُجب لوجود شخص آخر أولى منه بالميراث.</li>
+<li><b>٢-</b> المحروم لا يحجب غيره أصلًا، ولكن المحجوب قد يحجب غيره.</li>
+</ul>
+<div class="subhead">مثال ذلك</div>
+<ul class="points">
+<li>الاثنان فصاعدًا من الإخوة أو الأخوات مع وجود الأب والأم لا يرثون لوجود الأب، ولكنهم يحجبون الأم من الثلث إلى السدس.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="jadwal">
+<div class="section-heading"><div class="section-number">٦</div><h2 class="section-title">جدول الحجب (ص ٤٠–٤٢)</h2></div>
+<p class="small">الجدول في الكتاب مُبوَّب بأعمدة كثيرة، وهذا عرضه في عمودين لتسهيل القراءة على الموبايل، والمضمون كما في الكتاب.</p><div class="tblwrap"><table class="tbl"><tr><th>المحجوب</th><th>الحاجب</th></tr><tr><td>ابن الابن</td><td>الابن الصليبي، وابن ابن أعلى منه عند عدم الصليبي</td></tr><tr><td>جدة صحيحة من جهة الأم</td><td>الأم، وجدة من جهة الأم أقرب منها، وجدة من جهة الأب أقرب منها خلافًا لمالك، والمرجح عند الشافعي، فعلى مذهبهما يشترك في السدس البعدى الأمية مع القربى الأبوية</td></tr><tr><td>جدة صحيحة من جهة الأب</td><td>الأم، والأب، والجد الذي يدلي به، وجدة أمية أقرب منها، وجدة أبوية أقرب منها</td></tr><tr><td>أخت شقيقة</td><td>الابن، وابن الابن وإن نزل، والأب، وجد صحيح عند أبي حنيفة</td></tr><tr><td>بنت ابن</td><td>الابن، وابن ابن أعلى منها، وبنتان صليبتان فأكثر إذا لم يوجد لبنت الابن معصِّب</td></tr><tr><td>أخت لأب</td><td>الابن، وابن الابن وإن نزل، والأب، وجد صحيح عند أبي حنيفة، وأخ شقيق، وأختان شقيقتان إن لم تُعصَب الأخت لأب بالأخ لأب</td></tr><tr><td>ولد الأم مذكرًا كان أو مؤنثًا</td><td>الابن، وابن الابن وإن نزل، والبنت، وبنت ابن وإن نزل، والأب، وجد صحيح اتفاقًا</td></tr><tr><td>أخ شقيق</td><td>الابن، وابن الابن وإن نزل، والأب، وجد صحيح عند أبي حنيفة</td></tr><tr><td>أخ لأب</td><td>الابن، وابن الابن وإن نزل، والأب، وجد صحيح عند أبي حنيفة، والأخ الشقيق، والأخت الشقيقة إذا صارت عصبة مع الغير أي البنت أو بنت الابن</td></tr><tr><td>ابن أخ شقيق</td><td>الابن، وابن الابن وإن نزل، والأب، وجد صحيح عند أبي حنيفة، والأخ الشقيق، والأخت الشقيقة إذا صارت عصبة مع الغير، والأخ لأب، والأخت لأب إذا صارت عصبة مع الغير</td></tr><tr><td>ابن أخ لأب</td><td>الابن، وابن الابن وإن نزل، والأب، وجد صحيح عند أبي حنيفة، والأخ الشقيق، والأخت الشقيقة إذا صارت عصبة مع الغير، والأخ لأب، والأخت لأب إذا صارت عصبة مع الغير، وابن الأخ الشقيق</td></tr><tr><td>عم شقيق للميت</td><td>الحاجبان لابن الأخ لأب، ويُحجب أيضًا بابن الأخ لأب</td></tr><tr><td>عم لأب للميت</td><td>الحاجبان لابن الأخ لأب، ويُحجب أيضًا بابن الأخ لأب، ويُحجب بالعم الشقيق</td></tr><tr><td>ابن عم شقيق للميت</td><td>الحاجبان للعم لأب، وبالعم لأب</td></tr><tr><td>عم أبي الميت</td><td>الحاجبان لابن عم الميت الشقيق، وبابن عم الميت</td></tr><tr><td>ابن عم أبي الميت</td><td>الحاجبان لعم الميت لأب، وبعم الميت</td></tr><tr><td>عم جد الميت</td><td>الحاجبان لابن عم أبي الميت، وبابن عم أبي الميت</td></tr><tr><td>ابن عم جد الميت</td><td>الحاجبان لعم جد الميت، وبعم الميت، وهكذا كل عاصب من فروع الجد يحجبه الحاجبون لمن قبله ويحجبه أيضًا من قبله</td></tr></table></div>
+</section>
+<section class="lesson-section" id="tanbihat">
+<div class="section-heading"><div class="section-number">٧</div><h2 class="section-title">تنبيهات (ص ٤٣)</h2></div>
+<ul class="points">
+<li>هذا الجدول بين حجب الحرمان، وأما حجب النقصان الذي هو منع الوارث عن سهم أكثر إلى سهم أقل منه فإنه يختص بخمسة من أصحاب الفروض وهم: الزوج، والزوجة، والأم، وبنت الابن، والأخت لأب، وتقدَّم في أحوال أصحاب الفروض ما يوضح لك حجب النقصان بالنسبة لهؤلاء.</li>
+<li>عُلم بالاستقراء أن ستة من الورثة لا يحجبون حجب الحرمان أبدًا وهم: الأب، الأم، الابن، البنت، الزوج، الزوجة.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="namadhij">
+<div class="section-heading"><div class="section-number">٨</div><h2 class="section-title">نماذج محلولة (ص ٤٣–٤٤)</h2></div>
+<div class="subhead">س١: مات عن: زوجة، وأب، وابن ابن. فما نصيب كل وارث؟</div>
+<ul class="points">
+<li>الزوجة: الثمن فرضًا لوجود الفرع الوارث.</li>
+<li>الأب: السدس فرضًا لوجود الفرع الوارث.</li>
+<li>الباقي لابن الابن؛ لأنه أقرب عاصب.</li>
+<li>وإنما ورث ابن الابن بالتعصيب دون الأب؛ لأن العاصب من جهة الميت مقدَّم على العاصب من جهة أصله.</li>
+</ul>
+<div class="subhead">س٢: ماتت عن: زوج، وأب، وأب الأب، وأخ شقيق. فما نصيب كل وارث؟</div>
+<ul class="points">
+<li>للزوج النصف فرضًا؛ لعدم وجود فرع وارث.</li>
+<li>وللأب الباقي تعصيبًا.</li>
+<li>ولا شيء للأخ الشقيق ولا لأبي الأب؛ لحجبهما بالأب.</li>
+<li>أما حجب الأب للأخ الشقيق فلأن أصل الميت مقدَّم على فرع أبيه، وأما حجبه لأبي الأب فلأن الأب أقرب درجة للميت من أبي الأب.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="tamarin">
+<div class="section-heading"><div class="section-number">٩</div><h2 class="section-title">تمارين (ج) ص ٤٤ — بيّن الوارث ونصيبه وغير الوارث وسبب حجبه</h2></div>
+<div class="subhead">الإجابات (من عندي، محسوبة على قواعد الكتاب)</div>
+<div class="tblwrap"><table class="tbl"><tr><th>المسألة</th><th>الوارث ونصيبه</th><th>غير الوارث وسبب حجبه</th></tr><tr><td>١- أخت لأب، وابن أخ شقيق، وزوجة</td><td>الزوجة: الربع لعدم الفرع الوارث. الأخت لأب: النصف لانفرادها. ابن الأخ الشقيق: الباقي تعصيبًا (الربع).</td><td>لا أحد</td></tr><tr><td>٢- أخ لأم، وأم، وعم لأب، وابن عم شقيق</td><td>الأم: الثلث لعدم الفرع الوارث وعدم اثنين فأكثر من الإخوة. الأخ لأم: السدس لانفراده. العم لأب: الباقي تعصيبًا (النصف).</td><td>ابن العم الشقيق: محجوب بالعم لأب؛ لأنه من فرع الجد والأعمام مقدَّمون على أبنائهم</td></tr><tr><td>٣- بنت ابن، وابن ابن، وزوجة، وابن ابن ابن</td><td>الزوجة: الثمن لوجود الفرع الوارث. ابن الابن وبنت الابن: الباقي تعصيبًا للذكر مثل حظ الأنثيين.</td><td>ابن ابن الابن: محجوب بابن الابن لأنه أنزل منه درجة</td></tr><tr><td>٤- بنت صلبية، وبنت ابن، وأخت شقيقة، وأخ لأب</td><td>البنت الصلبية: النصف. بنت الابن: السدس تكملة للثلثين. الأخت الشقيقة: الباقي تعصيبًا لأنها صارت عصبة مع البنت.</td><td>الأخ لأب: محجوب بالأخت الشقيقة لأنها صارت عصبة مع الغير</td></tr><tr><td>٥- زوجة، وأبناء وبنات أخ شقيق</td><td>الزوجة: الربع لعدم الفرع الوارث. أبناء الأخ الشقيق وبناته: الباقي تعصيبًا للذكر مثل حظ الأنثيين.</td><td>لا أحد</td></tr><tr><td>٦- زوج، وأم، وأخوان لأم، وأم أب</td><td>الزوج: النصف. الأم: السدس لوجود اثنين من الإخوة، وهي أيضًا ثلث الباقي بعد فرض الزوج. الأخوان لأم: الثلث بينهما بالتساوي.</td><td>أم الأب: محجوبة بالأم</td></tr><tr><td>٧- بنت ابن، وأخت لأم، وأخ لأب، وأخت شقيقة</td><td>بنت الابن: النصف لانفرادها. الأخت الشقيقة: الباقي تعصيبًا لأنها صارت عصبة مع بنت الابن.</td><td>الأخت لأم: محجوبة بالفرع الوارث. الأخ لأب: محجوب بالأخت الشقيقة التي صارت عصبة مع الغير</td></tr></table></div>
+</section>
+<section class="lesson-section" id="kholasa">
+<div class="section-heading"><div class="section-number">١٠</div><h2 class="section-title">الخلاصة</h2></div>
+<ul class="points">
+<li>الحجب: منع شخص من ميراثه كله أو بعضه لوجود شخص آخر أقرب منه.</li>
+<li>حجب النقصان لخمسة: الزوج، والزوجة، والأم، وبنت الابن، والأخت لأب.</li>
+<li>حجب الحرمان: ستة لا يحجبونه أبدًا وهم الأب والأم والابن والبنت والزوج والزوجة، والباقي يرث في حالة ويُحجب في حالة.</li>
+<li>المحروم ليس أهلًا للإرث ولا يحجب غيره، والمحجوب أهل له وقد يحجب غيره.</li>
+</ul>
+
+</section>
+<div class="src"><b>المصدر:</b> الوجيز في الميراث — تأليف الشيخ مشناوي عثمان عبده، مقرر الصف الثالث الثانوي الأزهري، وزارة التربية والتعليم والتعليم الفني (الأزهر الشريف) ١٤٤٨هـ / ٢٠٢٦-٢٠٢٧م.</div>
+<div class="lesson-nav"><a href="mirath-l7.html">→ الدرس السابق: العصبات</a><a href="mirath-l9.html">الدرس التالي: العول وتصحيح المسائل ←</a></div>
+</main></div>
+</body>
+</html>
