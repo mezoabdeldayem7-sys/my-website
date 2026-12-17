@@ -2,6 +2,8 @@
    بتقرا بس اللي حالته «منشور»، ولو Supabase مش متاح الصفحة بتشتغل عادي من غيرها. */
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
+import { safeContentLink } from "./safe-content-link.js";
+
 const SB_URL = "https://zfxxvxoysxfmpyywtwpv.supabase.co";
 const SB_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
 
@@ -11,10 +13,10 @@ const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&a
   const grid = document.querySelector("#subjects .subject-cards");
   if (!grid) return;
   try {
-    const sb = createClient(SB_URL, SB_KEY);
+    const sb = createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
     const { data, error } = await sb
       .from("content_items")
-      .select("id,title,page_url,track,status,sort_order,notes")
+      .select("id,title,page_url,track,status,sort_order")
       .eq("kind", "subject")
       .eq("status", "published")
       .order("sort_order", { ascending: true });
@@ -26,15 +28,16 @@ const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&a
     let added = 0;
     data.forEach(s => {
       const title = (s.title || "").trim();
-      if (!title || !s.page_url || existing.has(title)) return;
+      const href = safeContentLink(s.page_url);
+      if (!title || !href || existing.has(title)) return;
       const card = document.createElement("article");
       card.className = "card subject-card";
       card.dataset.track = s.track || "both";
       card.innerHTML =
         '<div class="card-icon">📘</div>' +
         "<h3>" + esc(title) + "</h3>" +
-        "<p>" + esc(s.notes || "قسم مضاف من لوحة الإدارة.") + "</p>" +
-        '<a class="card-link" href="' + esc(s.page_url) + '">دخول القسم ←</a>';
+        "<p>" + esc("قسم مضاف من لوحة الإدارة.") + "</p>" +
+        '<a class="card-link" href="' + esc(href) + '">دخول القسم ←</a>';
       grid.appendChild(card);
       existing.add(title);
       added++;
