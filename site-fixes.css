@@ -187,3 +187,50 @@ html body.light-mode main small {
 html body.light-mode small {
   color: #4a5769;
 }
+
+/* ==========================================================================
+   ٢) على الموبايل: أي زر أو لينك بشكل زر لازم يكون 44px على الأقل
+   (سهل الضغط بالإصبع، ومش بيأثر على اللينكات اللي جوه النص)
+   ========================================================================== */
+@media (max-width: 600px) {
+  a.top-link,
+  a.back-button,
+  a.back-link,
+  a.home-link,
+  .primary-btn,
+  .back-button,
+  .btn,
+  .btn-primary,
+  .welcome-btn,
+  .print-btn,
+  .lesson-link,
+  .lesson-link-alt,
+  .chapter-link,
+  .card-link,
+  .tool-card a,
+  .chapter-card a,
+  .chip,
+  .filter-btn,
+  .fbtn,
+  .q-btn,
+  .se-btn,
+  .r-btn,
+  .pickbtn,
+  .theme-control,
+  .nav-list a,
+  .lesson-nav a,
+  .jump a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.35;
+  }
+
+  /* أزرار صغيرة جوّه كروت الأسئلة ما تتكسرش */
+  .topbar .top-link,
+  .top-actions .btn,
+  .top-actions .icon-btn {
+    min-height: 44px;
+  }
+}
