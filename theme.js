@@ -23,15 +23,20 @@
     loadPrintStyles();
 
     // استرجاع المظهر المحفوظ
-    const savedTheme = localStorage.getItem("theme") || "dark";
+    function storedTheme() {
+        try {
+            const value = localStorage.getItem("theme");
+            return value === "light" || value === "dark" ? value : null;
+        } catch (e) { return null; }
+    }
 
     // تطبيق المظهر
-    function applyTheme(theme) {
+    function applyTheme(theme, persist = true) {
         const isLight = theme === "light";
 
         document.body.classList.toggle("light-mode", isLight);
 
-        localStorage.setItem("theme", isLight ? "light" : "dark");
+        if (persist) try { localStorage.setItem("theme", isLight ? "light" : "dark"); } catch (e) {}
 
         updateThemeButton();
     }
@@ -302,8 +307,9 @@
     }
 
     // بدء النظام
+    let runtimeDefaultTheme = "dark";
     function initializeTheme() {
-        applyTheme(savedTheme);
+        applyTheme(storedTheme() || runtimeDefaultTheme, false);
         setupThemeButton();
         initReadingSettings();
 
@@ -346,6 +352,39 @@
         initializeTheme();
     }
 
-    loadAdsEngine();
+    function applyPublicCopy(settings) {
+        const fields = [
+            ["site_name", "[data-platform-name]"],
+            ["tagline", "[data-platform-tagline]"],
+            ["welcome_message", "[data-platform-welcome]"]
+        ];
+        for (const [key, selector] of fields) {
+            const value = typeof settings[key] === "string" ? settings[key].trim() : "";
+            if (!value || (key === "site_name" && value === "مذكرة")) continue;
+            document.querySelectorAll(selector).forEach(node => {
+                node.setAttribute("data-no-i18n", "");
+                if (node.textContent !== value) node.textContent = value;
+            });
+        }
+    }
+
+    import("./site-runtime-settings.js?v=1").then(async runtime => {
+        const settings = await runtime.settingsReady;
+        if (runtime.underMaintenance(settings)) return;
+        const apply = () => {
+            if (settings) {
+                if (["dark", "light"].includes(settings.default_theme)) {
+                    runtimeDefaultTheme = settings.default_theme;
+                    if (!storedTheme()) applyTheme(runtimeDefaultTheme, false);
+                }
+                applyPublicCopy(settings);
+                window.addEventListener("site:lang", () => applyPublicCopy(settings));
+            }
+            // Ads.js also checks the setting if another existing script loads it.
+            loadAdsEngine();
+        };
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply, {once: true});
+        else apply();
+    }).catch(loadAdsEngine);
 
 })();

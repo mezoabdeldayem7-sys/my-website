@@ -860,18 +860,18 @@ function mountSettings(container) {
       <button class="btn secondary" id="${p}-reload" type="button">إعادة التحميل</button></div>
     <div id="${p}-msg"></div>
     <form id="${p}-form"><div class="grid">
-      <div><label for="f-${p}-site_name">اسم المنصة</label><input id="f-${p}-site_name" placeholder="مذكرة"></div>
-      <div><label for="f-${p}-tagline">الوصف المختصر</label><input id="f-${p}-tagline" placeholder="منصة المذاكرة للمرحلة الثانوية"></div>
-      <div><label for="f-${p}-default_theme">الوضع الافتراضي</label><select id="f-${p}-default_theme"><option value="light">فاتح</option><option value="dark">غامق</option></select></div>
-      <div><label for="f-${p}-default_lang">اللغة الافتراضية</label><select id="f-${p}-default_lang"><option value="ar">عربي</option><option value="en">English</option></select></div>
+      <div><label for="f-${p}-site_name">اسم المنصة على الرئيسية</label><input id="f-${p}-site_name" placeholder="مذكرة"></div>
+      <div><label for="f-${p}-tagline">الوصف المختصر على الرئيسية</label><input id="f-${p}-tagline" placeholder="منصة المذاكرة للمرحلة الثانوية"></div>
+      <div><label for="f-${p}-default_theme">المظهر للزائر الجديد</label><select id="f-${p}-default_theme"><option value="light">فاتح</option><option value="dark">غامق</option></select></div>
+      <div><label for="f-${p}-default_lang">اللغة للزائر الجديد</label><select id="f-${p}-default_lang"><option value="ar">عربي</option><option value="en">English</option></select></div>
       <div><label for="f-${p}-ads_enabled">الإعلانات</label><select id="f-${p}-ads_enabled"><option value="true">شغالة</option><option value="false">متوقفة</option></select></div>
       <div><label for="f-${p}-maintenance_mode">وضع الصيانة</label><select id="f-${p}-maintenance_mode"><option value="false">الموقع شغال</option><option value="true">الموقع تحت الصيانة</option></select></div>
-      <div class="full"><label for="f-${p}-contact_whatsapp">رقم التواصل (واتساب)</label><input id="f-${p}-contact_whatsapp" placeholder="2010xxxxxxxx"></div>
-      <div class="full"><label for="f-${p}-welcome_message">رسالة الترحيب للزائر الجديد</label><textarea id="f-${p}-welcome_message" placeholder="الرسالة اللي بتظهر أول مرة الزائر يفتح الموقع"></textarea></div>
+      <div class="full"><label for="f-${p}-contact_whatsapp">رقم التواصل (واتساب، غير مطبّق على الموقع)</label><input id="f-${p}-contact_whatsapp" placeholder="2010xxxxxxxx"></div>
+      <div class="full"><label for="f-${p}-welcome_message">رسالة الترحيب للزائر الجديد على الرئيسية</label><textarea id="f-${p}-welcome_message" placeholder="الرسالة اللي بتظهر أول مرة الزائر يفتح الموقع"></textarea></div>
     </div>
     <div class="actions"><button class="btn" type="submit" id="${p}-save">حفظ الإعدادات</button></div>
     <div id="${p}-formMsg"></div></form>
-    <p class="smallmuted" style="margin-top:12px">الإعدادات دي بتتحفظ في اللوحة فقط. حفظها لا يغيّر صفحات الطلاب، ولا يوقف الإعلانات أو يفعّل الصيانة على الموقع.</p>`;
+    <p class="smallmuted" style="margin-top:12px">التعديلات بتظهر عند فتح الصفحة أو تحديثها. اللغة والمظهر الافتراضيين ما بيغيروش اختيارات الطالب المحفوظة. الصيانة بتعرض الشاشة للزوار، ومتصفح الأدمن يقدر يفتح الصفحات بنفسه. رقم واتساب لا يظهر للزوار.</p>`;
   container.appendChild(formCard);
   existing.filter(n => !n.querySelector(".future-tag") && !n.classList.contains("future-card")).forEach(n => container.appendChild(n));
 

@@ -362,16 +362,16 @@
     }
   }
 
-  function setLang(lang) {
+  function setLang(lang, persist) {
     lang = lang === "en" ? "en" : "ar";
-    saveLang(lang);
+    if (persist !== false) saveLang(lang);
     document.documentElement.setAttribute("data-lang", lang);
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
     updateLangButtons();
     /* أول تبديل للإنجليزي: نحمّل القاموس وبعدين نكمل الترجمة */
     if (lang === "en" && !window.__SITE_DICT_READY) {
-      window.__SITE_LANG_PENDING = "en";
+      window.__SITE_LANG_PENDING = { lang: "en", persist: persist !== false };
       if (typeof window.__loadI18nDict === "function") window.__loadI18nDict();
       return lang;
     }
@@ -422,10 +422,9 @@
     htmlStore.length = 0;
     if (booted) collect();
     if (initial === "en") boot();
-    if (window.__SITE_LANG_PENDING === "en") {
-      window.__SITE_LANG_PENDING = null;
-      setLang("en");
-    }
+    const pending = window.__SITE_LANG_PENDING;
+    window.__SITE_LANG_PENDING = null;
+    if (pending?.lang === "en" && document.documentElement.lang === "en") setLang("en", pending.persist);
   };
 
   window.SiteI18n = {
@@ -463,6 +462,15 @@
   } else {
     maybeBoot();
   }
+
+  import("./site-runtime-settings.js?v=1").then(async runtime => {
+    const settings = await runtime.settingsReady;
+    if (!settings || runtime.underMaintenance(settings)) return;
+    let saved;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === "ar" || saved === "en") return;
+    if (settings.default_lang === "en") setLang("en", false);
+  }).catch(() => {});
 
   window.addEventListener("storage", function (e) {
     if (e.key !== KEY) return;
