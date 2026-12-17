@@ -237,3 +237,9 @@ html body.light-mode small {
     min-height: 44px;
   }
 }
+
+/* كروت فروع المعمل خلفيتها غامقة حتى في الوضع الفاتح، فالنص الصغير جواها يفضل فاتح */
+html body.light-mode .branch-card small,
+html body.light-mode .branch-card .meta {
+  color: #c9d4e2;
+}
