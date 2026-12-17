@@ -1,0 +1,135 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e14"><meta name="description" content="اختبار على موضوعات الفقه من بنك أسئلة المادة."><title>اختبار الفقه الجزء ٣ | الفقه</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="print-watermark.css"><script src="i18n.js"></script><style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+.topbar{position:sticky;top:0;z-index:60;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1000px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;color:var(--gold);font-size:17px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-link{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 11px;border-radius:10px;font-size:12.5px}
+.hero{max-width:1000px;margin:22px auto 14px;padding:0 18px}
+.hero-card{position:relative;overflow:hidden;padding:26px 24px;border:1px solid #59491f;border-radius:20px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"🎯";position:absolute;left:4%;top:2%;font-size:96px;opacity:.06;transform:rotate(-10deg)}
+.eyebrow{display:inline-block;padding:4px 11px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(24px,6vw,36px);line-height:1.4;margin:12px 0 6px}
+.hero p{max-width:640px;color:var(--muted);margin:0;font-size:14.5px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:6px 10px}
+.wrap{max-width:1000px;margin:auto;padding:0 18px 46px}
+.exambar{position:sticky;top:var(--topbar-h,0px);z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px;box-shadow:0 10px 30px #0004}
+.bar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font-weight:800;font-size:18px;color:var(--gold2);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.timer.warn{color:var(--red)}
+.bar-note{font-size:12.5px;color:var(--muted)}
+.bar-note b{color:var(--text)}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:9px 16px;font:inherit;font-weight:bold;font-size:14px;cursor:pointer}
+.primary-btn{background:linear-gradient(135deg,var(--gold),#c99b3c);color:#171205}
+.secondary-btn{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.primary-btn[disabled],.secondary-btn[disabled]{opacity:.5;cursor:not-allowed}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+.qhead{display:flex;align-items:flex-start;gap:10px}
+.qnum{flex:none;min-width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#e8bd4c1a;color:var(--gold);font-weight:800;font-size:14px}
+.qtext{font-size:15px;line-height:1.95;overflow-wrap:anywhere}
+.qtext .m,.opt .m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.figwrap{margin:12px 0;padding:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.figwrap svg{display:block;width:100%;height:auto;max-height:230px;margin:auto}
+.fig .w{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-linecap:round}
+.fig .hot{stroke:var(--gold);stroke-width:1.7;fill:none;stroke-linecap:round}
+.fig .rod{stroke:var(--gold);stroke-width:4;fill:none;stroke-linecap:round}
+.fig .box{stroke:var(--gold);stroke-width:1.5;fill:var(--panel)}
+.fig .mask{fill:var(--panel);stroke:none}
+.fig .shade{fill:rgba(233,196,106,.28);stroke:var(--gold);stroke-width:1.3}
+.fig .dot{fill:var(--gold);stroke:none}
+.fig .lamp{stroke:var(--gold);stroke-width:1.5;fill:var(--panel)}
+.fig .dash{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4;fill:none}
+.fig .ah{fill:var(--gold)}
+.fig text{font-family:Arial,Tahoma,sans-serif}
+.fig .num{fill:var(--muted);font-size:10.5px;direction:ltr}
+.fig .lab{fill:var(--muted);font-size:11px}
+.fig .sym{fill:var(--text);font-size:11px;font-weight:700;direction:ltr}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font:inherit;font-size:14.5px;text-align:right;cursor:pointer;transition:.16s}
+.opt:hover{border-color:#9c7c32}
+.rvcard .opt{cursor:default}
+.rvcard .opt:hover{border-color:var(--line)}
+.rvcard .opt.right:hover{border-color:var(--green)}
+.rvcard .opt.wrong:hover{border-color:var(--red)}
+.opt .ol{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#e8bd4c1a;color:var(--gold);font-weight:800;font-size:12.5px}
+.opt .ot{flex:1;min-width:0;overflow-wrap:anywhere}
+.opt svg{width:100%;height:auto;max-height:120px;margin-top:6px}
+.opt.sel{border-color:var(--gold);background:#e8bd4c16}
+.opt.right{border-color:var(--green);background:#43c98b1f}
+.opt.wrong{border-color:var(--red);background:#ff73731f}
+.opt[disabled]{cursor:default}
+.result{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid #59491f;border-radius:18px;padding:20px;margin:0 0 14px}
+.result h2{margin:0 0 4px;font-size:19px;color:var(--gold2)}
+.score-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
+.score-big{font-size:40px;font-weight:800;color:var(--gold);line-height:1}
+.score-sub{font-size:14px;color:var(--muted)}
+.result p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.best-line{margin-top:10px;font-size:13.5px;color:var(--gold2)}
+.review-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.review-head h2{font-size:18px;margin:0;color:var(--gold2)}
+.filters{display:flex;gap:8px}
+.filter-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;cursor:pointer}
+.filter-btn.active{background:var(--gold);color:#171205;border-color:var(--gold)}
+.rvcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px}
+.rvcard.ok{border-color:#2f6b51}
+.rvcard.no{border-color:#7a3b37}
+.rvtop{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-weight:800;font-size:12px}
+.badge.ok{background:#43c98b22;color:var(--green)}
+.badge.no{background:#ff737322;color:var(--red)}
+.ansline{font-size:13.5px;margin-top:8px}
+.ansline b{font-weight:800}
+.ansline.your b{color:var(--red)}
+.ansline.correct b{color:var(--green)}
+.explain{margin-top:8px;font-size:13.5px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.footer{max-width:1000px;margin:auto;padding:16px 18px 40px;color:var(--muted);font-size:12.5px;text-align:center}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--gold:#a87c1f;--gold2:#8a6416;--shadow:0 12px 30px #26344a12}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .opt{background:#fbfbfd}
+body.light-mode .opt.sel{background:#e8bd4c1f}
+body.light-mode .figwrap,body.light-mode .explain{background:#f6f7fa}
+body.light-mode .primary-btn{color:#fff}
+@media(max-width:520px){
+.top-actions .top-link:nth-child(3){display:none}
+.topbar-inner{padding:10px 14px}
+.brand{font-size:15px}
+.top-link{padding:6px 9px;font-size:12px}
+.hero{margin:16px auto 10px;padding:0 14px}
+.hero-card{padding:20px 16px;border-radius:16px}
+.hero h1{font-size:25px}
+.hero p{font-size:13.5px}
+.wrap{padding:0 14px 40px}
+.exambar{padding:8px 10px;gap:8px;border-radius:12px}
+.timer{font-size:16px}
+.bar-note{font-size:11.5px}
+.primary-btn,.secondary-btn{padding:8px 13px;font-size:13px}
+.qcard{padding:13px;border-radius:14px}
+.qtext{font-size:14px}
+.opt{font-size:13.5px;padding:9px}
+.score-big{font-size:34px}
+}
+.egrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ecard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ecard.soon{opacity:.62;border-style:dashed}
+.ehead{display:flex;gap:11px;align-items:flex-start}
+.eicon{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e8bd4c1a;border:1px solid var(--line);font-size:20px}
+.ecard h3{margin:0;font-size:15.5px;line-height:1.6}
+.emeta{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.ebest{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin-top:auto}
+.ebest b{color:var(--gold);font-size:15px}
+.ebest.has{color:var(--text)}
+.ecard .primary-btn{text-align:center;display:block}
+.soon-pill{display:inline-flex;width:fit-content;padding:4px 13px;border-radius:999px;background:#ffffff10;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:bold}
+@media(max-width:640px){.egrid{grid-template-columns:1fr}}
+
+.past-tag{display:inline-block;font-size:12px;padding:2px 9px;border:1px solid var(--border);border-radius:999px;background:rgba(233,196,106,.10);color:var(--gold);margin-left:6px;font-weight:700}
+</style>    <link rel="stylesheet" href="site-fixes.css">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/fiqh-exam-3.html">
+</head><body><header class="topbar"><div class="topbar-inner"><div class="brand">⚖️ الفقه</div><div class="top-actions"><a class="top-link" href="fiqh-exams.html">كل الاختبارات</a><a class="top-link" href="fiqh.html">الفقه</a><a class="top-link" href="fiqh-question-bank.html">بنك الأسئلة</a></div></div></header><section class="hero"><div class="hero-card"><span class="eyebrow">الفقه · اختبار</span><h1>اختبار <span style="color:var(--gold)">الفقه — الجزء ٣</span></h1><p>أسئلة اختيار من متعدد من أسئلة كتاب المعهد في الفقه، بوقت محدد، ونتيجة فورية، ومراجعة لكل خطأ.</p><div class="hero-meta"><span class="meta-chip">٢٠ سؤال اختيار من متعدد</span><span class="meta-chip">٢٤ دقيقة</span><span class="meta-chip">مراجعة الأخطاء بعد التسليم</span></div></div></section><main class="wrap"><div class="exambar"><div class="bar-left"><span class="timer" id="barTimer">--:--</span><span class="bar-note" id="barNote"></span></div><div class="bar-left"><button class="primary-btn" id="submitBtn" type="button">سلّم الاختبار</button></div></div><div id="qlist"></div><div class="result" id="result" hidden></div><div id="reviewWrap" hidden><div class="review-head"><h2>مراجعة الأسئلة</h2><div class="filters"><button class="filter-btn active" type="button" data-filter="all">كل الأسئلة</button><button class="filter-btn" type="button" data-filter="wrong">الأخطاء بس</button></div></div><div id="reviewList"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="primary-btn" id="retryBtn" type="button">إعادة المحاولة</button><a class="secondary-btn" href="fiqh-exams.html">كل الاختبارات</a><a class="secondary-btn" href="fiqh-question-bank.html">بنك أسئلة المادة</a></div></div></main><footer class="footer">مادة الفقه — الصف الثالث الثانوي الأزهري</footer><script>window.EXAM_DATA = {"ch": "fiqh-3", "minutes": 24, "qs": [{"q": "هل يستوي القاصد والمكره والناسي في اليمين؟", "opts": ["نعم؛ لحديث: «ثلاثٌ جدُّهنَّ جدٌّ وهزلهنَّ جدٌّ: الطلاق والنكاح والأيمان»، ولأن شرط الحنث هو الفعل، ووجوده حقيقةً لا يعدمه الإكراه ولا النسيان.", "لغةً: المصُّ، وشرعًا: مصُّ لبن آدميةٍ في وقتٍ مخصوص. والمدة: ثلاثون شهرًا عند أبي حنيفة، وسنتان عند أبي يوسف ومحمد.", "لأن الطعام يسلب قوة اللبن، ولا يكتفي الصبي بشربه، والتغذي يحصل بالطعام إذ هو الأصل فكان اللبن تبعًا، بخلاف الدواء فإنه يقوِّي اللبن ويزيد في قوته.", "لا؛ فللزوج مراجعتها في العدَّة بغير رضاها، ولا خلاف فيه؛ لأن الله تعالى أثبت له حقَّ الردِّ من غير رضاها."], "correct": 0, "explain": "نعم؛ لحديث: «ثلاثٌ جدُّهنَّ جدٌّ وهزلهنَّ جدٌّ: الطلاق والنكاح والأيمان»، ولأن شرط الحنث هو الفعل، ووجوده حقيقةً لا يعدمه الإكراه ولا النسيان."}, {"q": "بم يكون اليمين؟ وما حكم الحلف بغير الله؟", "opts": ["تقع بطلوع الفجر؛ لأنه وصفها بالطلاق في جميع الغد، ولا يكون ذلك إلا بوقوعه في أول جزءٍ منه، ولو نوى آخر النهار صُدِّق ديانةً لا قضاءً.", "الخلوة ليست رجعة؛ لأنه لم يوجد ما يدل عليها قولًا ولا فعلًا. ولا تصح الرجعة معلَّقةً بشرط؛ لأنها استدراكٌ فلا تصح بالتعليق كإسقاط الخيار.", "ما صلح مهرًا صلح بدلًا. فإذا بطل البدل كان الخلع بائنًا، وفي الطلاق يكون رجعيًّا، ولا يجب للزوج عليها شيء.", "يكون بالله تعالى وبأسمائه، والأيمان مبنيةٌ على العرف. والحلف بغير الله تعالى ليس بيمين كالنبي والقرآن والكعبة."], "correct": 3, "explain": "يكون بالله تعالى وبأسمائه، والأيمان مبنيةٌ على العرف. والحلف بغير الله تعالى ليس بيمين كالنبي والقرآن والكعبة."}, {"q": "ما حكم النذر؟ وبم يصح؟", "opts": ["حديث خولة بنت ثعلبة مع أوس بن الصامت، وقوله تعالى: «قد سمع الله قول التي تجادلك في زوجها وتشتكي إلى الله».", "لغةً: مأخوذة من العدد والإحصاء. وشرعًا: تربُّصٌ وانتظارٌ يلزم المرأة عند زوال النكاح أو شبهته. وأنواعها ثلاثة: الحيض، والشهور، ووضع الحمل.", "قربةٌ مشروعة. ولا يصح إلا بقربةٍ لله تعالى من جنسها واجب، ولا يصح بما ليس لله من جنسه واجب كالتسبيح وبناء المساجد.", "يُكره عند أبي حنيفة وتحلُّ به للأول؛ لحديث «لعن الله المحلِّل والمحلَّل له». وقال أبو يوسف: النكاح فاسد. وقال محمد: جائزٌ ولا تحلُّ للأول."], "correct": 2, "explain": "قربةٌ مشروعة. ولا يصح إلا بقربةٍ لله تعالى من جنسها واجب، ولا يصح بما ليس لله من جنسه واجب كالتسبيح وبناء المساجد."}, {"q": "ما الحكم لو نقص الشهود عن أربعة؟", "opts": ["المعتدَّة من طلاقٍ لها النفقة والسكنى بائنًا كان أو رجعيًّا، ولا نفقة للمتوفَّى عنها زوجها؛ لأنها محبوسةٌ لحق الشرع لا للزوج، ولأن المال انتقل إلى الورثة.", "فهم قذفةٌ يُحدُّون للقذف إذا طلب المشهود عليه، وكذلك إن جاءوا متفرِّقين إلا أن يكونوا في مجلسٍ واحدٍ في ساعةٍ واحدة.", "عتق رقبة، فإن لم يجد صام شهرين متتابعين ليس فيهما رمضان ولا العيدان وأيام التشريق، فإن لم يستطع أطعم ستين مسكينًا.", "أقل مدة الحمل ستة أشهر. ولا يثبت نسب ولد المعتدَّة إلا بشهادة رجلين أو رجلٍ وامرأتين أو حبلٍ ظاهر أو اعتراف الزوج أو تصديق الورثة."], "correct": 1, "explain": "فهم قذفةٌ يُحدُّون للقذف إذا طلب المشهود عليه، وكذلك إن جاءوا متفرِّقين إلا أن يكونوا في مجلسٍ واحدٍ في ساعةٍ واحدة."}, {"q": "ما حد الزاني المحصن وغير المحصن؟ وما دليلهما؟", "opts": ["المحصن: الرجم؛ لحديث ماعز والغامدية وإجماع العلماء. وغير المحصن: الجلد مائة؛ لقوله تعالى: «فاجلدوا كل واحدٍ منهما مائة جلدة».", "لا؛ لأن الموجب للنفقة الاحتباس وقد زال. فإن عادت إلى منزله عادت النفقة لعود الاحتباس. وإن منعت نفسها حتى يوفيها مهرها فلها النفقة.", "الغلام حتى يستغني عن الخدمة، وقدَّره أبو بكر الرازي بتسع سنين والخصَّاف بسبع، والجارية عند الأم والجدة حتى تحيض، وعند غيرهما حتى تستغني.", "قربةٌ مشروعة. ولا يصح إلا بقربةٍ لله تعالى من جنسها واجب، ولا يصح بما ليس لله من جنسه واجب كالتسبيح وبناء المساجد."], "correct": 0, "explain": "المحصن: الرجم؛ لحديث ماعز والغامدية وإجماع العلماء. وغير المحصن: الجلد مائة؛ لقوله تعالى: «فاجلدوا كل واحدٍ منهما مائة جلدة»."}, {"q": "ما الذي يثبت به الإحصان؟", "opts": ["لا؛ لقوله ﷺ: «فليكفِّر عن يمينه»، وهو أمرٌ يقتضي الوجوب ولا وجوب قبل الحنث، ولأن الكفارة ساترة والستر يعتمد ذنبًا ولم يوجد قبل الحنث.", "المحصن: الرجم؛ لحديث ماعز والغامدية وإجماع العلماء. وغير المحصن: الجلد مائة؛ لقوله تعالى: «فاجلدوا كل واحدٍ منهما مائة جلدة».", "المحرز بالحافظ يجب القطع بمجرد الأخذ؛ لأن يد المالك زالت به. والمحرز بالمكان لا يجب القطع إلا بالإخراج منه؛ لأن يد المالك قائمة ما لم يُخرجه.", "بالإقرار، أو بشهادة رجلين أو رجلٍ وامرأتين، أو بوجود ولدٍ معروفٍ بهما، ويكفي أن يقول الشهود: دخل بها."], "correct": 3, "explain": "بالإقرار، أو بشهادة رجلين أو رجلٍ وامرأتين، أو بوجود ولدٍ معروفٍ بهما، ويكفي أن يقول الشهود: دخل بها."}, {"q": "علِّل: لا تُحدُّ الحامل حتى تضع حملها.", "opts": ["فرضُ عينٍ عند النفير العام، وفرضُ كفايةٍ عند عدمه. والنفير العام أن يُحتاج إلى جميع المسلمين فلا يحصل قهر المعتدين إلا بهم، كما إذا داهم العدوُّ أرض الوطن.", "مقدارها الثلث، وتصحُّ للأجنبي مسلمًا كان أو كافرًا بغير إجازة الورثة. وما زاد على الثلث وللقاتل والوارث تصحُّ بإجازة الورثة.", "لأنه يُخاف من الحد هلاكُ ولدها البريء عن الجناية، ولِما رُوي أن عمر همَّ برجم حامل فقال له عليٌّ: إن كان لك عليها سبيلٌ فلا سبيل لك على ما في بطنها.", "لأن فيه حقَّ العبد وهو دفع العار عنه، ولا يُنزع عنه إلا ما يمنع إيصال الألم إليه لأن سببه غير مقطوعٍ به."], "correct": 2, "explain": "لأنه يُخاف من الحد هلاكُ ولدها البريء عن الجناية، ولِما رُوي أن عمر همَّ برجم حامل فقال له عليٌّ: إن كان لك عليها سبيلٌ فلا سبيل لك على ما في بطنها."}, {"q": "علِّل: تجب إقامة حد القذف بطلب المقذوف، ولا يُنزع عن القاذف إلا الحشو والفرو.", "opts": ["يطلِّق عليه الحاكم طلقةً نيابةً عنه؛ لأنه لا سبيل إلى دوام إضرارها، ولا إجبار على الفيئة، والطلاق يقبل النيابة.", "لأن فيه حقَّ العبد وهو دفع العار عنه، ولا يُنزع عنه إلا ما يمنع إيصال الألم إليه لأن سببه غير مقطوعٍ به.", "ألا يغدروا ولا يغلُّوا ولا يمثِّلوا، ولا يقتلوا مجنونًا ولا امرأةً ولا صبيًّا ولا أعمى ولا مقعدًا ولا مقطوع اليمين ولا شيخًا فانيًا.", "لا تصح إلا ممن يصحُّ تبرُّعه، فلا تصح من الصبي والمجنون. ويُستحب أن ينقص من الثلث، وإن كانت الورثة فقراء فتركها أفضل."], "correct": 1, "explain": "لأن فيه حقَّ العبد وهو دفع العار عنه، ولا يُنزع عنه إلا ما يمنع إيصال الألم إليه لأن سببه غير مقطوعٍ به."}, {"q": "ما شروط إقامة حد السرقة؟", "opts": ["العقل والبلوغ، وبلوغ النصاب، والحرز، وألا يكون مأذونًا له بالدخول، وأن يكون مالًا للغير لا شبهة له فيه، وأن تكون على سبيل الخفية.", "لا، إلا في الضروريات: تجهيز الميت، ومئونة الصغار، والخصومة، ورد الوديعة والمغصوب، وقضاء الديون، وتنفيذ وصيةٍ بعينها.", "هي تربيةُ من لا يستقل بأموره بما يصلحه ويقيه عما يضره. وهي نوعُ ولايةٍ وسلطنة، لكن الإناث أليق بها؛ لأنهما أشفق وأهدى إلى التربية وأصبر على القيام بها.", "(أ) لا جهاد عليها؛ لضعفها، ولقوله ﷺ لعائشة: «لكن أفضل الجهاد حجٌّ مبرور». (ب) لا جهاد عليه؛ لعدم الطاقة على القتال. (ج) يجب عليه كأهل البلدة؛ لأنه كالحاضر معهم."], "correct": 0, "explain": "العقل والبلوغ، وبلوغ النصاب، والحرز، وألا يكون مأذونًا له بالدخول، وأن يكون مالًا للغير لا شبهة له فيه، وأن تكون على سبيل الخفية."}, {"q": "ما مقدار النصاب؟ وما أقسام الحرز؟", "opts": ["تُجبر إذا وجبت النفقة عليها للولد المحضون، كأن لم يكن له أبٌ ولا مال؛ لأنها من جملة النفقة. وإذا بلغ المحضون رشيدًا وَلِيَ أمرَ نفسه؛ لاستغنائه عمن يكفله.", "الصبي والمجنون: لعدم تكليفهما. والمرأة: لضعفها ولما ورد في حديث عائشة. وأشلُّ اليد: لأن مقصود الجهاد البطش والنكاية وهو مفقودٌ فيه.", "(أ) يقع يمينًا. (ب) لا تنعقد اليمين به. (ج) عصى بحلفه ولزمه الحنث والكفارة. (د) لا يحنث. (هـ) لا يحنث. (و) لا يجزئ.", "النصاب دينارٌ أو عشرة دراهم مضروبة من النقرة. والحرز قسمان: بالحافظ، وبالمكان."], "correct": 3, "explain": "النصاب دينارٌ أو عشرة دراهم مضروبة من النقرة. والحرز قسمان: بالحافظ، وبالمكان."}, {"q": "ما الفرق بين الحرز بالحافظ والحرز بالمكان في وجوب القطع؟", "opts": ["إذن — «ولو ضحكت فهو إذن؛ لأنّه دليل الرضا، إلا إذا كان على وجه الاستهزاء» — كتاب المعهد، ص ٢٨.", "فسد نكاحهما — «ولو تزوج أختين في عقد واحد فسد نكاحهما؛ لعدم أولوية جواز نكاح إحداهما» — كتاب المعهد، ص ١٥.", "المحرز بالحافظ يجب القطع بمجرد الأخذ؛ لأن يد المالك زالت به. والمحرز بالمكان لا يجب القطع إلا بالإخراج منه؛ لأن يد المالك قائمة ما لم يُخرجه.", "(أ) تُجزئ؛ لأن فقدها خِلقةً لا يضر. (ب) تُجزئ؛ لفقدها خِلقةً. (ج) لا تُجزئ؛ لذهاب جزءٍ مأكول. (د) تُجزئ؛ لأن التطريف يُجبر بسمنها."], "correct": 2, "explain": "المحرز بالحافظ يجب القطع بمجرد الأخذ؛ لأن يد المالك زالت به. والمحرز بالمكان لا يجب القطع إلا بالإخراج منه؛ لأن يد المالك قائمة ما لم يُخرجه."}, {"q": "ما معنى السِّيَر والجهاد لغةً وشرعًا؟", "opts": ["العرف — «والخمس رضعات ضبطهن بالعرف؛ إذ لا ضابط لها في اللغة ولا في الشرع، فرجع فيها إلى العرف» — كتاب المعهد، ص ٦١.", "السِّيَر جمعُ سِريةٍ وهي الطريقة. والجهاد لغةً: بذل الجهد وتحمُّل المشقة، وشرعًا: استفراغُ الوسع في محاربة المعتدين.", "مباح مبغوض — «متى وقع لغير حاجة فهو مباح مبغوض؛ لأنّه قاطع للمصالح» — كتاب المعهد، ص ٧٦.", "أم أخته — «ويحرم من الرضاع ما يحرم من النسب إلا أخت ابنه وأم أخته؛ فإنها تحرم من النسب دون الرضاع» — كتاب المعهد، ص ٦٩."], "correct": 1, "explain": "السِّيَر جمعُ سِريةٍ وهي الطريقة. والجهاد لغةً: بذل الجهد وتحمُّل المشقة، وشرعًا: استفراغُ الوسع في محاربة المعتدين."}, {"q": "ما حكم الجهاد؟ ومتى يكون فرض عين؟", "opts": ["فرضُ عينٍ عند النفير العام، وفرضُ كفايةٍ عند عدمه. والنفير العام أن يُحتاج إلى جميع المسلمين فلا يحصل قهر المعتدين إلا بهم، كما إذا داهم العدوُّ أرض الوطن.", "يحرم — «ويحرم عليها دهن شعر رأسها؛ لما فيه من الزينة» — كتاب المعهد، ص ٥٦.", "نعم تتعلق؛ لأنه سببٌ لإبنات اللحم وإنشاز العظم، ومعنى الغذاء لا يزول بالموت، فصار كما لو حُلب منها حال حياتها.", "تقع بطلوع الفجر؛ لأنه وصفها بالطلاق في جميع الغد، ولا يكون ذلك إلا بوقوعه في أول جزءٍ منه، ولو نوى آخر النهار صُدِّق ديانةً لا قضاءً."], "correct": 0, "explain": "فرضُ عينٍ عند النفير العام، وفرضُ كفايةٍ عند عدمه. والنفير العام أن يُحتاج إلى جميع المسلمين فلا يحصل قهر المعتدين إلا بهم، كما إذا داهم العدوُّ أرض الوطن."}, {"q": "هل تخرج المرأة للدفع بغير إذن زوجها؟", "opts": ["لها ذلك إن كان المهر معجَّلًا؛ لأن حقه تعيَّن في المبدل فتعيَّن حقها في البدل. وإن كان المهر كله مؤجَّلًا فليس لها ذلك؛ لأنها رضيت بتأخير حقها.", "لأن اللبن لبن شاةٍ لا لبن آدمية، ولم تثبت الحرمة بين الرضيع وبين الأم.", "تقع الثلاث إذا أرادها الزوج؛ لأن «افعلي الطلاق» اسم جنسٍ يتناول الأدنى مع الجميع، وتصح نية الثلاث دون الثنتين.", "نعم؛ لأن الدفع يصير فرض عين، وحقُّ الزوج لا يظهر في مقابلة فرض الأعيان كالصلاة والصوم."], "correct": 3, "explain": "نعم؛ لأن الدفع يصير فرض عين، وحقُّ الزوج لا يظهر في مقابلة فرض الأعيان كالصلاة والصوم."}, {"q": "ما آداب الإسلام في الحرب؟", "opts": ["بقوله: راجعتُك، ورجعتُك، ورددتُك، وأمسكتُك، وبكل فعلٍ تثبت به حرمة المصاهرة من الجانبين؛ لأنها استدامةٌ للنكاح.", "تقع به تطليقةٌ بائنة، ولا يحتاج إلى نية؛ إما لدلالة الحال، أو لأنها ما رضيت ببذل المال إلا لتملك نفسها وتخرج من نكاحه، وذلك بالبينونة.", "ألا يغدروا ولا يغلُّوا ولا يمثِّلوا، ولا يقتلوا مجنونًا ولا امرأةً ولا صبيًّا ولا أعمى ولا مقعدًا ولا مقطوع اليمين ولا شيخًا فانيًا.", "الصريح لا يحتاج إلى نية لأنه موضوعٌ له شرعًا، والكنائي لا يقع به إلا بنيةٍ أو دلالة حال؛ لاحتماله الطلاق وغيره."], "correct": 2, "explain": "ألا يغدروا ولا يغلُّوا ولا يمثِّلوا، ولا يقتلوا مجنونًا ولا امرأةً ولا صبيًّا ولا أعمى ولا مقعدًا ولا مقطوع اليمين ولا شيخًا فانيًا."}, {"q": "من يصحُّ منه الأمان؟", "opts": ["لكل واحدةٍ كفارة؛ لأنه يصير مظاهرًا من كل واحدةٍ، والكفارة لإنهاء الحرمة فتتعدد بتعددها. وإن ظاهر منها مرارًا فلكل ظهارٍ كفارة كما في تكرار اليمين.", "يصحُّ من الرجل والمرأة، لجماعةٍ أو أهل مدينة؛ فقد أجاز النبي ﷺ أمان زينب لأمانها زوجها، وأمان أم هانئ.", "لا تحلُّ حتى تنكح زوجًا غيره نكاحًا صحيحًا ويدخل بها ثم تبيّن منه، والشرط هو الإيلاج دون الإنزال؛ لحديث رفاعة: «حتى يذوق عُسيلتك وتذوقي عُسيلته».", "فلا شيء عليها؛ لأنها لم تسمِّ المال فلم تغرَّه. ولو قالت: «على ما في يدي من مال» ولا شيء في يدها ردَّت عليه مهرها؛ لأنها غرَّته."], "correct": 1, "explain": "يصحُّ من الرجل والمرأة، لجماعةٍ أو أهل مدينة؛ فقد أجاز النبي ﷺ أمان زينب لأمانها زوجها، وأمان أم هانئ."}, {"q": "ما الوصية لغةً وشرعًا؟ وما حكمها؟", "opts": ["لغةً: طلبُ فعلٍ يفعله الموصى إليه بعد غيبة الموصي أو بعد موته، وشرعًا: تمليكٌ مضافٌ لما بعد الموت. وحكمها: مندوبةٌ.", "أن يعزم على وطئها؛ لقوله ﷺ: «ولا تعُد حتى تُكفِّر»، ولأن النهي عن الوطء إلى غاية التكفير فتنتهي حرمة الوطء بالتكفير.", "تجب بالطلاق وبالوفاة وبالوطء. وعدة الحامل وضعُ حملها؛ لعموم قوله تعالى: «وأولات الأحمال أجلهن أن يضعن حملهن».", "إذا مضت مدةٌ ولم ينفق عليها سقطت، إلا أن يكون قُضي بها أو صالحته على مقدارها؛ لأنها صلةٌ لا عوض، والصلات لا تملك إلا بالتسليم أو القضاء أو الالتزام."], "correct": 0, "explain": "لغةً: طلبُ فعلٍ يفعله الموصى إليه بعد غيبة الموصي أو بعد موته، وشرعًا: تمليكٌ مضافٌ لما بعد الموت. وحكمها: مندوبةٌ."}, {"q": "ما مقدار الوصية؟ ولمن تصح بغير إجازة الورثة؟", "opts": ["احتباسُها عند الزوج إذا كان يتهيَّأ له الاستمتاع وطئًا أو دواعيه أو التحصينُ لمائه؛ لأنها لما صارت موجودةً عنده عجزت عن الاكتساب والإنفاق على نفسها.", "نفقة الأولاد الصغار على الأب إذا كانوا فقراء، ونفقة الآباء والأجداد على الأولاد الذكور والإناث إذا كانوا فقراء، ونفقة ذي الرحم على قدر الميراث.", "يكون بالله تعالى وبأسمائه، والأيمان مبنيةٌ على العرف. والحلف بغير الله تعالى ليس بيمين كالنبي والقرآن والكعبة.", "مقدارها الثلث، وتصحُّ للأجنبي مسلمًا كان أو كافرًا بغير إجازة الورثة. وما زاد على الثلث وللقاتل والوارث تصحُّ بإجازة الورثة."], "correct": 3, "explain": "مقدارها الثلث، وتصحُّ للأجنبي مسلمًا كان أو كافرًا بغير إجازة الورثة. وما زاد على الثلث وللقاتل والوارث تصحُّ بإجازة الورثة."}, {"q": "متى تُعتبر إجازة الورثة؟", "opts": ["فهم قذفةٌ يُحدُّون للقذف إذا طلب المشهود عليه، وكذلك إن جاءوا متفرِّقين إلا أن يكونوا في مجلسٍ واحدٍ في ساعةٍ واحدة.", "العقل والبلوغ، وبلوغ النصاب، والحرز، وألا يكون مأذونًا له بالدخول، وأن يكون مالًا للغير لا شبهة له فيه، وأن تكون على سبيل الخفية.", "بعد موت الموصي؛ لأنه عند ذلك ثبت حقهم فيه لا قبله، وإنما يسقط الحق بعد ثبوته.", "عتق رقبة، أو إطعام عشرة مساكين، أو كسوتهم، فإن لم يجد صام ثلاثة أيامٍ متتابعات؛ لقوله تعالى: «فكفارته إطعام عشرة مساكين... فمن لم يجد فصيام ثلاثة أيام»."], "correct": 2, "explain": "بعد موت الموصي؛ لأنه عند ذلك ثبت حقهم فيه لا قبله، وإنما يسقط الحق بعد ثبوته."}, {"q": "ممن تصح الوصية؟ وما المستحب فيها؟", "opts": ["يصحُّ من الرجل والمرأة، لجماعةٍ أو أهل مدينة؛ فقد أجاز النبي ﷺ أمان زينب لأمانها زوجها، وأمان أم هانئ.", "لا تصح إلا ممن يصحُّ تبرُّعه، فلا تصح من الصبي والمجنون. ويُستحب أن ينقص من الثلث، وإن كانت الورثة فقراء فتركها أفضل.", "بالإقرار، أو بشهادة رجلين أو رجلٍ وامرأتين، أو بوجود ولدٍ معروفٍ بهما، ويكفي أن يقول الشهود: دخل بها.", "المحرز بالحافظ يجب القطع بمجرد الأخذ؛ لأن يد المالك زالت به. والمحرز بالمكان لا يجب القطع إلا بالإخراج منه؛ لأن يد المالك قائمة ما لم يُخرجه."], "correct": 1, "explain": "لا تصح إلا ممن يصحُّ تبرُّعه، فلا تصح من الصبي والمجنون. ويُستحب أن ينقص من الثلث، وإن كانت الورثة فقراء فتركها أفضل."}]};</script><script src="exam.js"></script><script src="theme.js"></script><script type="module" src="visitor-tracker.js"></script><script src="site-analytics.js" defer></script></body></html>

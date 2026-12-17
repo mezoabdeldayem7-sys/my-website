@@ -1,0 +1,135 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e14"><meta name="description" content="اختبار على موضوعات الحديث من بنك أسئلة المادة."><title>اختبار الحديث الجزء ١ | الحديث</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="print-watermark.css"><script src="i18n.js"></script><style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+.topbar{position:sticky;top:0;z-index:60;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1000px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;color:var(--gold);font-size:17px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-link{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 11px;border-radius:10px;font-size:12.5px}
+.hero{max-width:1000px;margin:22px auto 14px;padding:0 18px}
+.hero-card{position:relative;overflow:hidden;padding:26px 24px;border:1px solid #59491f;border-radius:20px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"🎯";position:absolute;left:4%;top:2%;font-size:96px;opacity:.06;transform:rotate(-10deg)}
+.eyebrow{display:inline-block;padding:4px 11px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(24px,6vw,36px);line-height:1.4;margin:12px 0 6px}
+.hero p{max-width:640px;color:var(--muted);margin:0;font-size:14.5px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:6px 10px}
+.wrap{max-width:1000px;margin:auto;padding:0 18px 46px}
+.exambar{position:sticky;top:var(--topbar-h,0px);z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px;box-shadow:0 10px 30px #0004}
+.bar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font-weight:800;font-size:18px;color:var(--gold2);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.timer.warn{color:var(--red)}
+.bar-note{font-size:12.5px;color:var(--muted)}
+.bar-note b{color:var(--text)}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:9px 16px;font:inherit;font-weight:bold;font-size:14px;cursor:pointer}
+.primary-btn{background:linear-gradient(135deg,var(--gold),#c99b3c);color:#171205}
+.secondary-btn{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.primary-btn[disabled],.secondary-btn[disabled]{opacity:.5;cursor:not-allowed}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+.qhead{display:flex;align-items:flex-start;gap:10px}
+.qnum{flex:none;min-width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#e8bd4c1a;color:var(--gold);font-weight:800;font-size:14px}
+.qtext{font-size:15px;line-height:1.95;overflow-wrap:anywhere}
+.qtext .m,.opt .m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.figwrap{margin:12px 0;padding:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.figwrap svg{display:block;width:100%;height:auto;max-height:230px;margin:auto}
+.fig .w{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-linecap:round}
+.fig .hot{stroke:var(--gold);stroke-width:1.7;fill:none;stroke-linecap:round}
+.fig .rod{stroke:var(--gold);stroke-width:4;fill:none;stroke-linecap:round}
+.fig .box{stroke:var(--gold);stroke-width:1.5;fill:var(--panel)}
+.fig .mask{fill:var(--panel);stroke:none}
+.fig .shade{fill:rgba(233,196,106,.28);stroke:var(--gold);stroke-width:1.3}
+.fig .dot{fill:var(--gold);stroke:none}
+.fig .lamp{stroke:var(--gold);stroke-width:1.5;fill:var(--panel)}
+.fig .dash{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4;fill:none}
+.fig .ah{fill:var(--gold)}
+.fig text{font-family:Arial,Tahoma,sans-serif}
+.fig .num{fill:var(--muted);font-size:10.5px;direction:ltr}
+.fig .lab{fill:var(--muted);font-size:11px}
+.fig .sym{fill:var(--text);font-size:11px;font-weight:700;direction:ltr}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font:inherit;font-size:14.5px;text-align:right;cursor:pointer;transition:.16s}
+.opt:hover{border-color:#9c7c32}
+.rvcard .opt{cursor:default}
+.rvcard .opt:hover{border-color:var(--line)}
+.rvcard .opt.right:hover{border-color:var(--green)}
+.rvcard .opt.wrong:hover{border-color:var(--red)}
+.opt .ol{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#e8bd4c1a;color:var(--gold);font-weight:800;font-size:12.5px}
+.opt .ot{flex:1;min-width:0;overflow-wrap:anywhere}
+.opt svg{width:100%;height:auto;max-height:120px;margin-top:6px}
+.opt.sel{border-color:var(--gold);background:#e8bd4c16}
+.opt.right{border-color:var(--green);background:#43c98b1f}
+.opt.wrong{border-color:var(--red);background:#ff73731f}
+.opt[disabled]{cursor:default}
+.result{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid #59491f;border-radius:18px;padding:20px;margin:0 0 14px}
+.result h2{margin:0 0 4px;font-size:19px;color:var(--gold2)}
+.score-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
+.score-big{font-size:40px;font-weight:800;color:var(--gold);line-height:1}
+.score-sub{font-size:14px;color:var(--muted)}
+.result p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.best-line{margin-top:10px;font-size:13.5px;color:var(--gold2)}
+.review-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.review-head h2{font-size:18px;margin:0;color:var(--gold2)}
+.filters{display:flex;gap:8px}
+.filter-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;cursor:pointer}
+.filter-btn.active{background:var(--gold);color:#171205;border-color:var(--gold)}
+.rvcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px}
+.rvcard.ok{border-color:#2f6b51}
+.rvcard.no{border-color:#7a3b37}
+.rvtop{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-weight:800;font-size:12px}
+.badge.ok{background:#43c98b22;color:var(--green)}
+.badge.no{background:#ff737322;color:var(--red)}
+.ansline{font-size:13.5px;margin-top:8px}
+.ansline b{font-weight:800}
+.ansline.your b{color:var(--red)}
+.ansline.correct b{color:var(--green)}
+.explain{margin-top:8px;font-size:13.5px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.footer{max-width:1000px;margin:auto;padding:16px 18px 40px;color:var(--muted);font-size:12.5px;text-align:center}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--gold:#a87c1f;--gold2:#8a6416;--shadow:0 12px 30px #26344a12}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .opt{background:#fbfbfd}
+body.light-mode .opt.sel{background:#e8bd4c1f}
+body.light-mode .figwrap,body.light-mode .explain{background:#f6f7fa}
+body.light-mode .primary-btn{color:#fff}
+@media(max-width:520px){
+.top-actions .top-link:nth-child(3){display:none}
+.topbar-inner{padding:10px 14px}
+.brand{font-size:15px}
+.top-link{padding:6px 9px;font-size:12px}
+.hero{margin:16px auto 10px;padding:0 14px}
+.hero-card{padding:20px 16px;border-radius:16px}
+.hero h1{font-size:25px}
+.hero p{font-size:13.5px}
+.wrap{padding:0 14px 40px}
+.exambar{padding:8px 10px;gap:8px;border-radius:12px}
+.timer{font-size:16px}
+.bar-note{font-size:11.5px}
+.primary-btn,.secondary-btn{padding:8px 13px;font-size:13px}
+.qcard{padding:13px;border-radius:14px}
+.qtext{font-size:14px}
+.opt{font-size:13.5px;padding:9px}
+.score-big{font-size:34px}
+}
+.egrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ecard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ecard.soon{opacity:.62;border-style:dashed}
+.ehead{display:flex;gap:11px;align-items:flex-start}
+.eicon{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e8bd4c1a;border:1px solid var(--line);font-size:20px}
+.ecard h3{margin:0;font-size:15.5px;line-height:1.6}
+.emeta{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.ebest{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin-top:auto}
+.ebest b{color:var(--gold);font-size:15px}
+.ebest.has{color:var(--text)}
+.ecard .primary-btn{text-align:center;display:block}
+.soon-pill{display:inline-flex;width:fit-content;padding:4px 13px;border-radius:999px;background:#ffffff10;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:bold}
+@media(max-width:640px){.egrid{grid-template-columns:1fr}}
+
+.past-tag{display:inline-block;font-size:12px;padding:2px 9px;border:1px solid var(--border);border-radius:999px;background:rgba(233,196,106,.10);color:var(--gold);margin-left:6px;font-weight:700}
+</style>    <link rel="stylesheet" href="site-fixes.css">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/hadith-exam-1.html">
+</head><body><header class="topbar"><div class="topbar-inner"><div class="brand">📜 الحديث</div><div class="top-actions"><a class="top-link" href="hadith-exams.html">كل الاختبارات</a><a class="top-link" href="hadith.html">الحديث</a><a class="top-link" href="hadith-question-bank.html">بنك الأسئلة</a></div></div></header><section class="hero"><div class="hero-card"><span class="eyebrow">الحديث · اختبار</span><h1>اختبار <span style="color:var(--gold)">الحديث — الجزء ١</span></h1><p>أسئلة اختيار من متعدد من أسئلة كتاب المعهد في الحديث، بوقت محدد، ونتيجة فورية، ومراجعة لكل خطأ.</p><div class="hero-meta"><span class="meta-chip">٢٠ سؤال اختيار من متعدد</span><span class="meta-chip">٢٤ دقيقة</span><span class="meta-chip">مراجعة الأخطاء بعد التسليم</span></div></div></section><main class="wrap"><div class="exambar"><div class="bar-left"><span class="timer" id="barTimer">--:--</span><span class="bar-note" id="barNote"></span></div><div class="bar-left"><button class="primary-btn" id="submitBtn" type="button">سلّم الاختبار</button></div></div><div id="qlist"></div><div class="result" id="result" hidden></div><div id="reviewWrap" hidden><div class="review-head"><h2>مراجعة الأسئلة</h2><div class="filters"><button class="filter-btn active" type="button" data-filter="all">كل الأسئلة</button><button class="filter-btn" type="button" data-filter="wrong">الأخطاء بس</button></div></div><div id="reviewList"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="primary-btn" id="retryBtn" type="button">إعادة المحاولة</button><a class="secondary-btn" href="hadith-exams.html">كل الاختبارات</a><a class="secondary-btn" href="hadith-question-bank.html">بنك أسئلة المادة</a></div></div></main><footer class="footer">مادة الحديث — الصف الثالث الثانوي الأزهري</footer><script>window.EXAM_DATA = {"ch": "hadith-1", "minutes": 24, "qs": [{"q": "بيِّن المراد بقوله ﷺ: «أيُّ الإسلام خيرٌ؟».", "opts": ["سأل الرجلُ عن خِصال الإسلام الأكثر نفعًا وأعظم أثرًا، لا عن أفضل الدرجات؛ لأن «خير» في مقابلة الشر، و«أفضل» في مقابلة القلَّة.", "قيل: هو أبو ذر الغفاري، وقيل: هو هانئ بن يزيد والد شريح، ولم يثبت تعيينه في الحديث نفسه.", "ذمَّةُ الله: أمانُه وعهدُه. وذمَّةُ رسوله: عهدُه ﷺ وأمانُه. ولا تُخفِروا الله: لا تنقضوا عهدَه ولا تُبطلوا أمانَه.", "هو مسلمٌ عاصٍ بترك الصلاة، لا يُحكم بكفره بمجرَّد الترك؛ لأن الحكم بالكفر يحتاج دليلًا قاطعًا، وقد قال ﷺ في شأنه ما يدل على ثبوت الإسلام بالشعار الظاهر."], "correct": 0, "explain": "سأل الرجلُ عن خِصال الإسلام الأكثر نفعًا وأعظم أثرًا، لا عن أفضل الدرجات؛ لأن «خير» في مقابلة الشر، و«أفضل» في مقابلة القلَّة."}, {"q": "مَن الرجل السائل المذكور في الحديث؟", "opts": ["التوكيدُ وإشعارًا بأن كلامهما مقصود، ولأنَّ حرمة المسلم ثابتةٌ بعهد الله وعهد رسوله ﷺ.", "لا؛ لأنه كان عن اجتهادٍ وظنٍّ لصلاح الدين، فللمصيب أجران وللمخطئ أجر، وكلهم مجتهدٌ مثاب، ويُمسك عن الخوض فيه حفظًا لمكانتهم.", "لأنَّ رفع السلاح لا يُؤمَن معه حصولُ القتال، فنهى عن السبب المؤدِّي إليه سدًّا للذريعة.", "قيل: هو أبو ذر الغفاري، وقيل: هو هانئ بن يزيد والد شريح، ولم يثبت تعيينه في الحديث نفسه."], "correct": 3, "explain": "قيل: هو أبو ذر الغفاري، وقيل: هو هانئ بن يزيد والد شريح، ولم يثبت تعيينه في الحديث نفسه."}, {"q": "لماذا خصَّ النبي ﷺ إطعام الطعام وإفشاء السلام بالذكر؟", "opts": ["«كلمته»: قوله تعالى «كُن»، فخُلق عيسى بها وأُضيفت إلى الله تشريفًا. و«روحٌ منه»: ذو روحٍ صدرت بأمره سبحانه، وقيل: رحمةٌ ونفخةٌ.", "لأنَّ هذه الصفة متضمِّنةٌ لسائر الصفات؛ فالاعترافُ بأنه هو المعبودُ بحق اعترافٌ تقريريٌّ يدخل فيه كلُّ كمالٍ، وتنزيهٌ من كل نقص.", "لما فيهما من الجمع بين المكارم المالية والأخلاقية، ولشدة الحاجة إليهما في ذلك الوقت، ولمصلحة التأليف بين القلوب.", "لا؛ لأنَّ مَن قُتل دون دمه أو ماله أو عرضه فهو شهيد، والأحاديثُ يُفهَم بعضها ببعض."], "correct": 2, "explain": "لما فيهما من الجمع بين المكارم المالية والأخلاقية، ولشدة الحاجة إليهما في ذلك الوقت، ولمصلحة التأليف بين القلوب."}, {"q": "لماذا اختلف جوابه ﷺ عن الأفضلية والخيرية؟", "opts": ["استعارةٌ تبعية؛ شبَّه غشيانَ الرحمة على الإنسان بغشيان الغِمد على السيف بجامع الوقاية.", "لاختلاف السؤال؛ فالأفضليةُ في الكميَّة وكثرة الثواب، والخيريةُ في الكيفيَّة والنفع، وقد يختلف الجوابُ باختلاف حال السائلين.", "على أنَّ عصاة أهل القبلة لا يُخلَّدون في النار، وعلى سعة عفو الله عن السيئات، وعلى أنَّ دخولَ الجنة بالفضل لا بمحض العمل.", "مذهبان: عدمُ قبول توبته وهو رأيُ ابن عمر، وقبولُها كتوبة باقي أصحاب الكبائر وهو مذهب الجمهور."], "correct": 1, "explain": "لاختلاف السؤال؛ فالأفضليةُ في الكميَّة وكثرة الثواب، والخيريةُ في الكيفيَّة والنفع، وقد يختلف الجوابُ باختلاف حال السائلين."}, {"q": "هل يجوز إلقاء التحية على غير المسلم؟", "opts": ["نعم؛ فقد كان النبي ﷺ يُسلِّم على مجلسٍ فيه أخلاط، وكان يردُّ على أهل الكتاب بأحسن ما يُقال، ويعاملهم بالأخلاق الحسنة.", "لأنَّ الحديث يدل على أنَّ الطاعةَ هي الاعتصامُ بالكتاب والسنَّة، وأنَّ المعصيةَ اتِّباعٌ للهوى ومخالفةٌ للطريق المستقيم.", "«الصالحين»: القائمين بحقوق الله وحقوق عباده. والباقي: نعيمٌ لم ترَه عينٌ ولم تسمع به أذنٌ ولم يخطر على قلب إنسان.", "بأنهم كانوا ينتهكون حرمات الله تعالى، أو أنَّ إيذاءهم من حيث هو رسولُ الله انتهاكٌ لمحارم الله؛ فانتقامُه ﷺ كان لله لا لنفسه."], "correct": 0, "explain": "نعم؛ فقد كان النبي ﷺ يُسلِّم على مجلسٍ فيه أخلاط، وكان يردُّ على أهل الكتاب بأحسن ما يُقال، ويعاملهم بالأخلاق الحسنة."}, {"q": "هل إطعام الطعام مقصور على الإنسان؟", "opts": ["لأنَّ البشرَ هم المنتفعون بما أُعِدَّ لهم، المهتمُّون بشأنه، بخلاف الملائكة.", "«ثمَّ» حرفُ عطفٍ للترتيب مع التراخي، و«مَن» اسمُ استفهامٍ مبتدأ، وخبره محذوف تقديره: ثم مَن أحقُّ بها.", "لم يثبت في الروايات ما يدل على إسلامها، والحديثُ ورد في حال شركها.", "لا؛ بل يتعدَّاه إلى الحيوان، لقوله ﷺ: «في كل كبدٍ رطبةٍ أجر»."], "correct": 3, "explain": "لا؛ بل يتعدَّاه إلى الحيوان، لقوله ﷺ: «في كل كبدٍ رطبةٍ أجر»."}, {"q": "بيِّن معاني الكلمات الآتية: (ذمَّةُ الله، ذمَّةُ رسوله، لا تُخفِروا الله).", "opts": ["«السفرة»: الملائكةُ الكَتَبة. و«الكرام البررة»: الكرام على الله المطيعون. و«يتعاهده»: يواظب على قراءته وإعادته. و«عليه شديد»: يشقُّ عليه حفظُه وتلاوتُه.", "بمعنى «بل»، ويجوز أن تكون للتخيير والإباحة.", "ذمَّةُ الله: أمانُه وعهدُه. وذمَّةُ رسوله: عهدُه ﷺ وأمانُه. ولا تُخفِروا الله: لا تنقضوا عهدَه ولا تُبطلوا أمانَه.", "تُقدَّم الأمُّ؛ للحديث، ولأنَّ الشافعية قالوا: بِرُّهما سواء، والجمهور على تقديم الأمِّ للحقِّ الزائد."], "correct": 2, "explain": "ذمَّةُ الله: أمانُه وعهدُه. وذمَّةُ رسوله: عهدُه ﷺ وأمانُه. ولا تُخفِروا الله: لا تنقضوا عهدَه ولا تُبطلوا أمانَه."}, {"q": "ما إعراب قوله ﷺ: «فذلك المسلمُ الذي له ذمَّةُ الله»؟", "opts": ["«الفاء» في جواب الشرط، و«اللام» لامُ الأمر، و«ينظر» مجزومٌ بها. و«أسفل» اسمُ تفضيلٍ بمعنى أدنى وأقلّ.", "«فذلك»: الفاء حرف استئناف، و«ذلك» مبتدأ، و«المسلمُ» خبره، و«الذي» اسم موصول صفةٌ للمسلم، وجملة «له ذمَّةُ الله» صلة الموصول.", "حجَّتُه أنَّ الأجر على قدر المشقة؛ ويُرَدُّ عليه بأنَّ الحافظَ الماهر لا يخلو من مشقةٍ في تحصيله، وبأنَّ الحديث جعل الماهرَ مع السفرة وهي أعلى المنازل.", "«الكسل»: التراخي عن العمل. و«الهرم»: الخَرَف وضعف القوى. و«المغرم»: الدَّين الذي لا يُقدر على أدائه. و«فتنة القبر»: سؤال منكر ونكير. و«الدجال»: المموِّه المفسد."], "correct": 1, "explain": "«فذلك»: الفاء حرف استئناف، و«ذلك» مبتدأ، و«المسلمُ» خبره، و«الذي» اسم موصول صفةٌ للمسلم، وجملة «له ذمَّةُ الله» صلة الموصول."}, {"q": "ما سرُّ ذكر ذمَّة الرسول بعد ذمَّة الله عز وجل؟", "opts": ["التوكيدُ وإشعارًا بأن كلامهما مقصود، ولأنَّ حرمة المسلم ثابتةٌ بعهد الله وعهد رسوله ﷺ.", "أنه قصد تعليم أمته، أو أنَّ الدعاء لأمته، أو أنه سلك طريق التواضع وإظهار العبودية والافتقار إلى الله.", "أن ينظر في دينه إلى مَن هو فوقه فيقتدي به، وينظر في دنياه إلى مَن هو دونه فيحمد الله على ما فضَّله به عليه.", "«جعل»: خلق وقدَّر. و«يتراحم الخلق»: يتعاطفون. و«حافرها»: ظِلْفُ الدابة أو قدمُها."], "correct": 0, "explain": "التوكيدُ وإشعارًا بأن كلامهما مقصود، ولأنَّ حرمة المسلم ثابتةٌ بعهد الله وعهد رسوله ﷺ."}, {"q": "لماذا خصَّ النبي ﷺ هذه الأمور الثلاثة بالذكر دون غيرها؟", "opts": ["«يتناجى»: يتحدَّث سرًّا. و«تختلطوا»: تنضمُّوا إلى جماعةٍ يزول معها إفرادُ الواحد. و«يُحزِنَه»: يُوقِع الحزنَ في قلبه.", "لأنها أشدُّ الحيوانات المألوفة وأسرعُها، ومع ذلك تتجنَّب إيذاءَ ولدها؛ فدلَّ ذلك على عظيم أثر الرحمة.", "المجاز؛ فهي كنايةٌ عن القرب وسرعة إجابة الله لعبده، ومستحيلةٌ على الله على سبيل الحقيقة.", "لأنها علاماتٌ ظاهرة دالَّة على الإسلام، تُعيِّن المسلمَ من غيره، وقد ذكر استقبال القبلة مع كونه شرطًا في الصلاة لاشتهاره واختصاصه بصلاتنا."], "correct": 3, "explain": "لأنها علاماتٌ ظاهرة دالَّة على الإسلام، تُعيِّن المسلمَ من غيره، وقد ذكر استقبال القبلة مع كونه شرطًا في الصلاة لاشتهاره واختصاصه بصلاتنا."}, {"q": "مات رجلٌ صلَّى مع المسلمين ولم يعرفه أحد؛ هل يُصلَّى عليه؟", "opts": ["أنَّ الله يعامل العبدَ على حسب ظنِّه به؛ فإن ظنَّ العفوَ والمغفرة غُفر له، وإن ظنَّ العقوبةَ عُوقب.", "ليبقى بابُ الرجاء مفتوحًا؛ فمَن تاب عن الحرص ورجع إلى القناعة تاب اللهُ عليه.", "نعم؛ لأنَّ الظاهر منه الإسلام، وقد قال ﷺ: «فذلك المسلمُ الذي له ذمَّةُ الله وذمَّةُ رسوله»، وأمرُ السرائر إلى الله.", "مفعولُ «أملك» على حذف مضاف؛ أي: لا أقدر أن أجعل الرحمةَ في قلبك بعد أن نزعها اللهُ منه؛ وقيل غير ذلك كما بُيِّن في المباحث العربية."], "correct": 2, "explain": "نعم؛ لأنَّ الظاهر منه الإسلام، وقد قال ﷺ: «فذلك المسلمُ الذي له ذمَّةُ الله وذمَّةُ رسوله»، وأمرُ السرائر إلى الله."}, {"q": "مسلمٌ تاركٌ للصلاة معتقدٌ لفرضيتها، ما حكمه؟", "opts": ["«المتشبِّع»: المظهرُ لما ليس عنده. و«ضَرَّة»: امرأةُ الزوج الأخرى. و«جُناح»: إثمٌ. و«ثوبا زور»: ثوبا كذبٍ وتزوير.", "هو مسلمٌ عاصٍ بترك الصلاة، لا يُحكم بكفره بمجرَّد الترك؛ لأن الحكم بالكفر يحتاج دليلًا قاطعًا، وقد قال ﷺ في شأنه ما يدل على ثبوت الإسلام بالشعار الظاهر.", "أنَّ النهيَ عن تمنِّي الموت في حال الحياة المستمرة، أما محبَّةُ اللقاء فتكون مع الاستعداد والرضا عند نزول الموت، فلا تعارض.", "لا؛ المذمومُ الحرصُ المفضي إلى منع الحقوق والطمع، أما المالُ الذي يُؤدَّى حقُّه ويُنفَق في الخير فهو نعمة."], "correct": 1, "explain": "هو مسلمٌ عاصٍ بترك الصلاة، لا يُحكم بكفره بمجرَّد الترك؛ لأن الحكم بالكفر يحتاج دليلًا قاطعًا، وقد قال ﷺ في شأنه ما يدل على ثبوت الإسلام بالشعار الظاهر."}, {"q": "وضِّح معاني العبارات: «إذا التقى المسلمان بسيفيهما فالقاتل والمقتول في النار» — «إنه كان حريصًا على قتل صاحبه».", "opts": ["أي: إذا تحاربا ضاربًا كلٌّ منهما الآخرَ بسيفه استحقَّا دخول النار؛ لأنَّ المقتولَ كان عازمًا على قتل صاحبه وقاصدًا إليه، فلم يكن مظلومًا محضًا.", "لا؛ لا يؤاخَذ بما حدَّثت به نفسه ما لم يعمل أو يتكلَّم؛ لأنَّ الاعتبارَ بالقول والعمل لا بالخاطر.", "على المجاز؛ استعارةً للكذب والتزوير. وثنَّاهما لأنَّ اللابسَ يتزيَّا بأحدهما ويتزر بالآخر، أو للإشارة إلى حالتين مذمومتين: فقدانِ ما يتشبَّع به وإظهارِ الباطل.", "ما أدركتم مع الإمام فصلُّوه معه، وما فاتكم فأكمِلوه بعد سلامه؛ وهو أصلٌ في صلاة المسبوق."], "correct": 0, "explain": "أي: إذا تحاربا ضاربًا كلٌّ منهما الآخرَ بسيفه استحقَّا دخول النار؛ لأنَّ المقتولَ كان عازمًا على قتل صاحبه وقاصدًا إليه، فلم يكن مظلومًا محضًا."}, {"q": "هل ينسحب الحديث على قتال الصحابة رضي الله عنهم فيما بينهم؟", "opts": ["«جلبة»: أصواتٌ وضجيج. و«السكينة»: الوقارُ والطمأنينة. و«فأتمُّوا»: أكمِلوا ما فاتكم بعد سلام الإمام.", "لئلا يفوته الوتر؛ لأنَّ الليل وقتُ غفلةٍ وكسل، ولأنه كان يشتغل بدرس الحديث.", "«جُنَّة»: وقايةٌ. و«يرفث»: يقول الفحش. و«يجهل»: يسفه. و«خُلوف»: تغيُّرُ رائحة الفم.", "لا؛ لأنه كان عن اجتهادٍ وظنٍّ لصلاح الدين، فللمصيب أجران وللمخطئ أجر، وكلهم مجتهدٌ مثاب، ويُمسك عن الخوض فيه حفظًا لمكانتهم."], "correct": 3, "explain": "لا؛ لأنه كان عن اجتهادٍ وظنٍّ لصلاح الدين، فللمصيب أجران وللمخطئ أجر، وكلهم مجتهدٌ مثاب، ويُمسك عن الخوض فيه حفظًا لمكانتهم."}, {"q": "بمَ أجاب مَن لم يقل بالمؤاخذة بالعزم وإن لم يقع الفعل؟", "opts": ["لما فيهما من الجمع بين المكارم المالية والأخلاقية، ولشدة الحاجة إليهما في ذلك الوقت، ولمصلحة التأليف بين القلوب.", "«فذلك»: الفاء حرف استئناف، و«ذلك» مبتدأ، و«المسلمُ» خبره، و«الذي» اسم موصول صفةٌ للمسلم، وجملة «له ذمَّةُ الله» صلة الموصول.", "بأنَّ في الحديث فعلًا وهو المواجهة بالسلاح ووقوع القتال، ولا يلزم تساوي القاتل والمقتول في المرتبة؛ فالقاتل يُعذَّب على القتال والقتل، والمقتول على القتال فقط.", "«كلمتان» خبرٌ مقدَّم مرفوع، و«خفيفتان» صفةٌ له، والمبتدأُ «سبحان الله وبحمده...»، ويجوز العكس."], "correct": 2, "explain": "بأنَّ في الحديث فعلًا وهو المواجهة بالسلاح ووقوع القتال، ولا يلزم تساوي القاتل والمقتول في المرتبة؛ فالقاتل يُعذَّب على القتال والقتل، والمقتول على القتال فقط."}, {"q": "هل ينسحب الحديث على مَن قُتل دفاعًا عن نفسه؟", "opts": ["نعم؛ فقد كان النبي ﷺ يُسلِّم على مجلسٍ فيه أخلاط، وكان يردُّ على أهل الكتاب بأحسن ما يُقال، ويعاملهم بالأخلاق الحسنة.", "لا؛ لأنَّ مَن قُتل دون دمه أو ماله أو عرضه فهو شهيد، والأحاديثُ يُفهَم بعضها ببعض.", "لأنه ثناءٌ يُستفتَح به الدعاء؛ فإذا بدأ العبدُ بالثناء قبل الدعاء استُجيب له.", "تنزيهُ الله عن كل نقص، وحمدُه على نعمه وتوفيقه للعبادة."], "correct": 1, "explain": "لا؛ لأنَّ مَن قُتل دون دمه أو ماله أو عرضه فهو شهيد، والأحاديثُ يُفهَم بعضها ببعض."}, {"q": "مَن عزم على معصية ووطَّن نفسه عليها ثم حال بينه وبينها حائل، هل تُكتب عليه؟", "opts": ["نعم يُؤاخَذ على عزمه وتوطين نفسه عليها؛ لأنَّ العزمَ المستقرَّ عملٌ قلبيٌّ يُحاسَب عليه العبد، بخلاف الخاطر العارض الذي لم يستقر.", "قيل: هو أبو ذر الغفاري، وقيل: هو هانئ بن يزيد والد شريح، ولم يثبت تعيينه في الحديث نفسه.", "ذمَّةُ الله: أمانُه وعهدُه. وذمَّةُ رسوله: عهدُه ﷺ وأمانُه. ولا تُخفِروا الله: لا تنقضوا عهدَه ولا تُبطلوا أمانَه.", "هو مسلمٌ عاصٍ بترك الصلاة، لا يُحكم بكفره بمجرَّد الترك؛ لأن الحكم بالكفر يحتاج دليلًا قاطعًا، وقد قال ﷺ في شأنه ما يدل على ثبوت الإسلام بالشعار الظاهر."], "correct": 0, "explain": "نعم يُؤاخَذ على عزمه وتوطين نفسه عليها؛ لأنَّ العزمَ المستقرَّ عملٌ قلبيٌّ يُحاسَب عليه العبد، بخلاف الخاطر العارض الذي لم يستقر."}, {"q": "ما المقصود بقوله ﷺ: «مَن حمل علينا السلاح»؟", "opts": ["التوكيدُ وإشعارًا بأن كلامهما مقصود، ولأنَّ حرمة المسلم ثابتةٌ بعهد الله وعهد رسوله ﷺ.", "لا؛ لأنه كان عن اجتهادٍ وظنٍّ لصلاح الدين، فللمصيب أجران وللمخطئ أجر، وكلهم مجتهدٌ مثاب، ويُمسك عن الخوض فيه حفظًا لمكانتهم.", "ليس على طريقتنا ولا من كامل المسلمين المتبعين سنة رسولهم ﷺ؛ وهو وعيدٌ ومبالغة في الزجر لا حكمٌ بالكفر.", "مَن رفع السلاح على المسلمين يريد قتالهم وإيذاءهم، و«السلاح» يشمل أيَّ نوع من أنواع الإيذاء والقتال."], "correct": 3, "explain": "مَن رفع السلاح على المسلمين يريد قتالهم وإيذاءهم، و«السلاح» يشمل أيَّ نوع من أنواع الإيذاء والقتال."}, {"q": "لماذا عبَّر بالحمل في الحديث؟", "opts": ["جارٌّ ومجرور متعلق بـ«أدخله»، والجملة في محل نصب حال من «أدخله الله الجنة».", "«فُسحة»: سَعةٌ، وقيل: قوَّةُ رجائه في عفو الله. والمراد: ما لم يقتل نفسًا بغير حقٍّ.", "لأنَّ رفع السلاح لا يُؤمَن معه حصولُ القتال، فنهى عن السبب المؤدِّي إليه سدًّا للذريعة.", "لا؛ لأنَّ مَن قُتل دون دمه أو ماله أو عرضه فهو شهيد، والأحاديثُ يُفهَم بعضها ببعض."], "correct": 2, "explain": "لأنَّ رفع السلاح لا يُؤمَن معه حصولُ القتال، فنهى عن السبب المؤدِّي إليه سدًّا للذريعة."}, {"q": "ما المراد بقوله ﷺ: «فليس منَّا»؟", "opts": ["أنهم قالوا: الطاعةُ سببٌ موجبٌ للثواب بذاتها، والحديثُ يدل على أنَّ الدخولَ برحمة الله وفضله، حتى النبيُّ ﷺ قال: «ولا أنا».", "ليس على طريقتنا ولا من كامل المسلمين المتبعين سنة رسولهم ﷺ؛ وهو وعيدٌ ومبالغة في الزجر لا حكمٌ بالكفر.", "تقريرًا لعبوديته ورسالته، وتعريضًا باليهود في إنكارهم رسالته وقذفهم له ولأمه.", "«أمتي»: أمةُ الإجابة أو الدعوة. و«مَن أبى»: مَن امتنع عن الامتثال. و«مَن أطاعني»: مَن انقاد وأذعن لما جئتُ به."], "correct": 1, "explain": "ليس على طريقتنا ولا من كامل المسلمين المتبعين سنة رسولهم ﷺ؛ وهو وعيدٌ ومبالغة في الزجر لا حكمٌ بالكفر."}]};</script><script src="exam.js"></script><script src="theme.js"></script><script type="module" src="visitor-tracker.js"></script><script src="site-analytics.js" defer></script></body></html>
