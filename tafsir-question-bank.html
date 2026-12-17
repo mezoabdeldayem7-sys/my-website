@@ -355,7 +355,9 @@ body.light-mode .qz-opt.wrong{background:rgba(255,115,115,.14)}
   var score=0, done={};
   var box=document.getElementById('quiz-score');
   function paint(){
-    box.innerHTML='النتيجة: <b>'+score+'</b> من <b>'+items.length+'</b>';
+    var AR='٠١٢٣٤٥٦٧٨٩';
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d];});}
+  box.innerHTML='النتيجة: <b>'+ar(score)+'</b> من <b>'+ar(items.length)+'</b>';
   }
   items.forEach(function(q,qi){
     var ok=parseInt(q.getAttribute('data-ok'),10);
