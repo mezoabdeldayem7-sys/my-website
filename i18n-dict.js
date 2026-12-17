@@ -49,8 +49,6 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
   "فهم الظواهر الجغرافية والسكانية والاقتصادية والخرائط.": "Physical, human and economic geography, and maps.",
   "الفلسفة والمنطق": "Philosophy and Logic",
   "التعرّف على الأفكار الفلسفية ومهارات التفكير والاستدلال المنطقي.": "Philosophical ideas, thinking skills and logical reasoning.",
-  "علم النفس والاجتماع": "Psychology and Sociology",
-  "فهم السلوك الإنساني والعلاقات والظواهر الاجتماعية.": "Human behaviour, relationships and social phenomena.",
   "الإحصاء": "Statistics",
   "تنظيم البيانات وقراءتها وتحليلها وحل المسائل الإحصائية.": "Organising, reading and analysing data, and solving statistics problems.",
   "اللغة العربية": "Arabic Language",
