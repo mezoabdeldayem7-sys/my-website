@@ -511,9 +511,9 @@ function mountContent(container) {
 function mountTeachers(container) {
   container.innerHTML = `
     <section class="card">
-      <div class="toolbar"><div><h2 style="margin:0">المدرسون والسناتر</h2><div class="smallmuted">بيانات المدرسين والسناتر هنا هي اللي هتظهر في دليل الموقع لما نوصّله.</div></div></div>
+      <div class="toolbar"><div><h2 style="margin:0">المدرسون والسناتر</h2><div class="smallmuted">المدخلات اللي حالتها «ظاهر» بتظهر للطلاب في الدليل العام.</div></div><a class="btn secondary" href="teachers.html" target="_blank" rel="noopener">افتح دليل الطلاب ↗</a></div>
       <div class="tabs"><button class="tab active" data-ttab="teachers" type="button">المدرسون</button><button class="tab" data-ttab="centers" type="button">السناتر</button></div>
-      <div class="notice">«ظاهر» معناها إن المدرس أو السنتر متاح للنشر، و«مخفي» إنه مسودة عندك.</div>
+      <div class="notice">«ظاهر» ينشر بيانات التواصل في الدليل العام. انشر فقط بيانات التواصل المسموح تعرضها للطلاب. «مخفي» يفضل في اللوحة.</div>
     </section>
     <div id="tt-teachers-host"></div>
     <div id="tt-centers-host" style="display:none"></div>`;
@@ -569,7 +569,7 @@ function mountTeachers(container) {
       { key: "address", label: "العنوان", full: true },
       { key: "status", label: "الحالة", type: "select", opts: [{ v: "hidden", t: "مخفي" }, { v: "published", t: "ظاهر" }], def: "hidden" },
       { key: "sort_order", label: "الترتيب", type: "number", def: 0 },
-      { key: "notes", label: "ملاحظات", type: "textarea", full: true }
+      { key: "notes", label: "ملاحظات داخلية", type: "textarea", full: true }
     ],
     rowHtml: it => `<div style="background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px">
       <div class="ad-head"><h3 style="margin:0;font-size:15px">${esc(it.name)}</h3>${rowBadge(it.status)}
