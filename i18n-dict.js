@@ -53,7 +53,6 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
   "تنظيم البيانات وقراءتها وتحليلها وحل المسائل الإحصائية.": "Organising, reading and analysing data, and solving statistics problems.",
   "اللغة العربية": "Arabic Language",
   "النحو والبلاغة والأدب والنصوص والقراءة.": "Grammar, rhetoric, literature, texts and reading.",
-  "اللغة الإنجليزية": "English Language",
   "القواعد والكلمات والقراءة والترجمة والتدريبات.": "Grammar, vocabulary, reading, translation and practice.",
   "القرآن الكريم": "The Holy Quran",
   "دخول المصحف ←": "Open the Quran →",
