@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<meta name="description" content="سورة الطور: تيسير تفسير النسفي، بين يدي السورة، ثم موضوعات السورة.">
+<title>امتحان تدريبي — التفسير والقرآن | المواد الشرعية</title>
+<style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--gold);font-size:18px;text-decoration:none}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
+.top-link:hover{background:var(--gold);color:#111}
+.progress-wrap{height:3px;background:#222b38}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
+.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
+.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"📖";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
+.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:720px;color:var(--muted);margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
+.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+.nav-list{display:grid;gap:5px}
+.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
+.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
+.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px;line-height:1.85}
+.content{min-width:0}
+.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:15px;box-shadow:0 8px 25px #0002}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
+h2.section-title{font-size:22px;margin:0;color:var(--gold2);line-height:1.5}
+.lesson-section p{color:#d5dce7;margin:10px 0}
+.subhead{display:inline-block;margin:16px 0 10px;padding:6px 14px;border-radius:10px;background:#e8bd4c1a;border:1px solid #80682d;color:var(--gold2);font-weight:bold;font-size:15px}
+.points{list-style:none;padding:0;margin:12px 0}
+.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.points li:before{content:"✳";position:absolute;right:13px;color:var(--gold);font-weight:bold}
+.goals{list-style:none;padding:0;margin:12px 0;counter-reset:g}
+.goals li{position:relative;counter-increment:g;margin:9px 0;padding:11px 44px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.goals li:before{content:counter(g, arabic-indic) "-";position:absolute;right:14px;color:var(--gold);font-weight:bold}
+.verse-block{margin:14px 0;padding:20px 18px;border-radius:16px;background:linear-gradient(160deg,#101a26,#0a1017);border:1px solid #80682d;box-shadow:inset 0 0 40px #e8bd4c0a}
+.verse-block .basmala{text-align:center;color:var(--gold2);font-size:clamp(17px,3vw,21px);margin:0 0 14px;font-weight:bold}
+.verse-block p{display:block;margin:8px 0;text-align:center;color:var(--gold2);font-size:clamp(18px,3.2vw,24px);line-height:2.15;font-family:"Traditional Arabic",Tahoma,Arial,sans-serif}
+.verse-block p .vnum{display:inline-grid;place-items:center;min-width:26px;height:26px;margin:0 6px;border:1px solid #80682d;border-radius:50%;font-size:12px;color:var(--gold);vertical-align:middle;font-family:Tahoma,Arial,sans-serif}
+.q{color:var(--gold2);font-weight:bold}
+.fn{list-style:none;padding:0;margin:10px 0 0;border-top:1px dashed #3a4761;padding-top:12px}
+.fn li{margin:8px 0;color:var(--muted);font-size:13.5px;line-height:1.85}
+.fn li b{color:var(--gold)}
+.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
+.callout strong{color:var(--gold2)}
+.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode .goals li{color:#344052}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .callout{color:#574719}
+body.light-mode .verse-block{background:linear-gradient(160deg,#fdf8ea,#fbf4e0);border-color:#c9ab63}
+body.light-mode .verse-block p,body.light-mode .verse-block .basmala{color:#7a5a10}
+body.light-mode .q{color:#7a5a10}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:600px){
+.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link{padding:7px 9px;font-size:11px}
+.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.hero-card:after{font-size:75px}
+.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-title{font-size:19px!important}
+.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}
+.verse-block{padding:15px 10px}.points li,.goals li{padding:10px 34px 10px 11px;font-size:14.5px}
+}
+
+.ayat{margin:0;padding:24px 20px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:23px;line-height:2.45;text-align:justify;text-align-last:center;color:var(--text)}
+.ayat .vend{white-space:nowrap}
+.ayat .vnum{display:inline-grid;place-items:center;min-width:28px;height:28px;margin:0 6px;border:1px solid #80682d;border-radius:50%;font-size:12px;color:var(--gold);vertical-align:middle;font-family:Tahoma,Arial,sans-serif}
+#munaqasha .q{font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.06em;line-height:2.1}
+body.light-mode .ayat{background:#fff;border-color:#d8dee9;color:#1b2431}
+@media(max-width:600px){.ayat{padding:16px 13px;font-size:19px;line-height:2.3}}
+.q{font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+html[data-lang="en"] .goals li:before{content:counter(g) "-";right:auto;left:14px}
+html[data-lang="en"] .goals li{padding:11px 13px 11px 44px}
+html[data-lang="en"] .points li{padding:11px 13px 11px 38px}
+html[data-lang="en"] .points li:before{right:auto;left:13px}
+p.ayat-en{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75;color:var(--muted);background:rgba(255,255,255,.025);border-left:2px solid var(--gold);padding:10px 14px;border-radius:8px;margin:8px 0 20px}
+p.ayat-en .vn{color:var(--gold);font-weight:700;margin-right:6px;font-size:12px}
+p.ayat-en .src{display:block;margin-top:6px;font-size:11px;opacity:.65;font-style:italic}
+</style>
+<style>
+.vend{white-space:nowrap}
+.vend .vnum{margin-right:6px}
+
+/* ===== كروت الموضوعات ===== */
+.topics-view{margin-bottom:15px}
+.topics-head{margin:0 0 14px;padding:2px 2px 0}
+.topics-head h2{margin:0 0 6px;font-size:24px;color:var(--gold2)}
+.topics-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.topic-card{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 14px;text-decoration:none;color:var(--text);transition:.18s;box-shadow:0 8px 25px #0002}
+.topic-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 12px 30px #0004}
+.topic-num{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:11px;background:#e8bd4c18;color:var(--gold);font-weight:bold;font-size:14px}
+.topic-name{font-size:14.5px;line-height:1.55;font-weight:bold}
+.topic-back{display:none;align-items:center;gap:8px;margin-bottom:14px;padding:10px 18px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--gold);text-decoration:none;font-size:13.5px;font-weight:bold;width:max-content}
+.topic-back:hover{border-color:var(--gold)}
+body.js-cards .lesson-section{display:none}
+body.js-cards .lesson-section.active{display:block}
+body.js-cards.topic-mode .topics-view{display:none}
+body.js-cards.topic-mode .topic-back{display:inline-flex}
+
+body.js-cards .sidebar{display:none}
+body.js-cards .layout{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){.topics-grid{grid-template-columns:1fr}.topics-head h2{font-size:21px}}
+</style><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Scheherazade+New:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+.start-hw{text-align:center;margin:26px 0 8px}
+.hw-btn{display:inline-block;padding:13px 30px;border-radius:14px;background:linear-gradient(135deg,#43c98b,#2ea06c);color:#06251a;font-weight:800;font-size:15px;border:0;cursor:pointer;box-shadow:0 10px 24px #43c98b33}
+.hw-btn:hover{filter:brightness(1.08)}
+</style>
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="سورة الطور | التفسير">
+<meta property="og:description" content="سورة الطور: تيسير تفسير النسفي، بين يدي السورة، ثم موضوعات السورة.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/tafsir-tur.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مذكرة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سورة الطور | التفسير">
+<meta name="twitter:description" content="سورة الطور: تيسير تفسير النسفي، بين يدي السورة، ثم موضوعات السورة.">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">🚀 مذكرة</a><div class="top-actions"><a class="top-link" href="tafsir.html">← التفسير</a><a class="top-link" href="quran.html">← القرآن</a><a class="top-link" href="index.html">⌂ الرئيسية</a></div></div></div>
+<header class="hero"><div class="hero-card"><span class="eyebrow">📖 المواد الشرعية · امتحان تدريبي</span><h1>امتحان تدريبي <span>التفسير والقرآن</span></h1><p>ورقتان على شكل الورقة الامتحانية: التفسير (جزء الذاريات) والقرآن الكريم (مقرر الحفظ). نماذج تدريبية من عندي، لا أسئلة رسمية ولا مسرَّبة.</p><div class="hero-meta"><span class="meta-chip">التفسير: ٥ سور</span><span class="meta-chip">القرآن: البقرة ١٠٦–٢٨٦</span><span class="meta-chip">٣٠ درجة لكل ورقة</span></div></div></header>
+<div class="layout"><aside class="sidebar">
+<h2>محتوى الصفحة</h2>
+<nav class="nav-list" id="navList">
+<a href="#intro">قبل الامتحان</a>
+<a href="#tafsir">الورقة الأولى: التفسير</a>
+<a href="#quran">الورقة الثانية: القرآن الكريم</a>
+<a href="#key-tafsir">نموذج إجابة التفسير</a>
+<a href="#key-quran">نموذج إجابة القرآن</a>
+</nav>
+</aside>
+<main class="content"><section class="lesson-section" id="intro">
+<div class="section-heading"><div class="section-number">١</div><h2 class="section-title">قبل الامتحان</h2></div>
+<div class="subhead">اقرأ هذا قبل أن تبدأ</div>
+<ul class="points">
+<li>هذه <b>نماذج تدريبية من عندي</b>، مبنية على شكل الورقة الامتحانية المعتاد في المواد الشرعية بالأزهر، وليست أوراقًا رسمية ولا أسئلة مسرَّبة.</li>
+<li>الأسئلة كلها من المنهج المقرر: سور جزء الذاريات الخمس (الذاريات، الطور، النجم، القمر، الرحمن) في التفسير، ومقرر الحفظ (سورة البقرة من الآية ١٠٦ إلى آخر السورة) في القرآن الكريم.</li>
+<li>الإجابات في آخر الصفحة، وكل ما هو استنباط مني مكتوب عليه ذلك؛ وما ورد في الكتاب نُقل بنصه.</li>
+<li>الزمن المقترح لكل ورقة: ساعتان، والدرجة: ٣٠.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="tafsir">
+<div class="section-heading"><div class="section-number">٢</div><h2 class="section-title">الورقة الأولى — التفسير</h2></div>
+<div class="subhead">الورقة الأولى — التفسير (٣٠ درجة)</div>
+<ul class="points">
+<li><b>السؤال الأول (٦):</b> اشرح المفردات الآتية كما في الكتاب: ﴿فَالْحَامِلَاتِ وِقْرًا﴾ — ﴿سِدْرَةِ الْمُنْتَهَى﴾ — ﴿مُدْهَامَّتَانِ﴾ — ﴿الدَّعّ﴾ في ﴿يَوْمَ يُدَعُّونَ﴾ — ﴿هَشِيمِ الْمُحْتَظِرِ﴾ — ﴿اللَّمَم﴾.</li>
+<li><b>السؤال الثاني (٦):</b> اذكر أوجه الإعراب في: ﴿حِكْمَةٌ بَالِغَةٌ﴾ — ﴿خُشَّعًا أَبْصَارُهُمْ﴾ — ﴿الرَّحْمَنُ عَلَّمَ الْقُرْآنَ﴾ — ﴿وَالَّذِينَ آمَنُوا﴾ في آية الطور — ﴿كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ﴾ — ﴿مُتَّكِئِينَ عَلَى فُرُشٍ﴾.</li>
+<li><b>السؤال الثالث (٤):</b> بيّن السر البلاغي في: ﴿أَمْ تَأْمُرُهُمْ أَحْلَامُهُم بِهَذَا﴾ — ﴿كَأَنَّهُمْ أَعْجَازُ نَخْلٍ مُّنقَعِرٍ﴾ — ﴿أَلَكُمُ الذَّكَرُ وَلَهُ الْأُنثَى﴾ — ﴿كَأَنَّهُمْ لُؤْلُؤٌ مَّكْنُونٌ﴾.</li>
+<li><b>السؤال الرابع (٤):</b> اذكر وجوه القراءات في: ﴿مِّثْلَ مَا أَنَّكُمْ تَنطِقُونَ﴾ — ﴿وَالرَّيْحَانُ﴾ — ﴿نُّكُرٍ﴾ — ﴿وَاتَّبَعَتْهُمْ ذُرِّيَّتُهُمْ﴾.</li>
+<li><b>السؤال الخامس (٤):</b> اذكر أربعة من الدروس المستفادة من سورة القمر.</li>
+<li><b>السؤال السادس (٤):</b> بمَ أقسم الله في مطلع سورة النجم؟ واذكر ثلاثة من أغراض سورة الطور.</li>
+<li><b>السؤال السابع (٢):</b> ما الحكمة من تكرار ﴿فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ﴾ في سورة الرحمن؟</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="quran">
+<div class="section-heading"><div class="section-number">٣</div><h2 class="section-title">الورقة الثانية — القرآن الكريم</h2></div>
+<div class="subhead">الورقة الثانية — القرآن الكريم، مقرر الحفظ (٣٠ درجة)</div>
+<ul class="points">
+<li><b>السؤال الأول (٦):</b> اكتب من قوله تعالى: ﴿مَا نَنسَخْ مِنْ آيَةٍ﴾ إلى قوله: ﴿وَمَا لَكُم مِّن دُونِ اللَّهِ مِن وَلِيٍّ وَلَا نَصِيرٍ﴾.</li>
+<li><b>السؤال الثاني (٦):</b> أكمل: ﴿وَدَّ كَثِيرٌ مِّنْ أَهْلِ الْكِتَابِ ...﴾ إلى آخر الآية.</li>
+<li><b>السؤال الثالث (٦):</b> اكتب من قوله تعالى: ﴿لَّيْسَ عَلَيْكَ هُدَاهُمْ﴾ إلى قوله: ﴿وَمَا تُنفِقُوا مِنْ خَيْرٍ فَإِنَّ اللَّهَ بِهِ عَلِيمٌ﴾.</li>
+<li><b>السؤال الرابع (٤):</b> اكتب الآية التي فيها الأمر بتقوى اليوم الذي يُرجَع فيه إلى الله، وبيّن ما تدل عليه.</li>
+<li><b>السؤال الخامس (٤):</b> اذكر ثلاث فوائد من مقرر الحفظ في سورة البقرة (من الآية ١٠٦ إلى آخرها).</li>
+<li><b>السؤال السادس (٤):</b> ما الحكمة من تقسيم المقرر على شهور العام الدراسي، وكيف تراجع ما حفظته في يناير ومايو؟</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="key-tafsir">
+<div class="section-heading"><div class="section-number">✎</div><h2 class="section-title">نموذج إجابة الورقة الأولى (التفسير)</h2></div>
+<div class="subhead">الإجابات من عندي، مستخرجة من كلام النسفي في الكتاب</div>
+<ul class="points">
+<li><b>س١:</b> ﴿فالحاملات وقرًا﴾: <b>السحاب؛ لأنها تحمل المطر</b>، و«وقرًا» أي ثقلًا من الماء. ﴿سدرة المنتهى﴾: <b>شجرة نَبِق في السماء السابعة عن يمين العرش</b> عند الجمهور، والمنتهى موضع الانتهاء. ﴿مدهآمتان﴾: <b>سوداوان من شدة الخضرة</b>. ﴿الدَّعّ﴾: <b>الدفع العنيف</b>، يدفعون إلى النار على وجوههم. ﴿هشيم المحتظر﴾: <b>الشجر اليابس المنهشم المتكسر</b> الذي يجمعه صاحب الحظيرة لماشيته. ﴿اللمم﴾: <b>صغائر الذنوب</b>، كالنظرة واللمسة والقبلة والغمزة.</li>
+<li><b>س٢:</b> ﴿حكمة بالغة﴾: <b>حكمةٌ بالرفع بدل من «ما»، أو خبر لمبتدأ محذوف تقديره «هو»</b>. ﴿خشعًا أبصارهم﴾: <b>حال من الخارجين</b>، و«أبصارهم» فاعل للصفة المشبهة، ويجوز أن يكون في «خشعًا» ضمير هم وتقع «أبصارهم» بدلًا عنه. ﴿الرحمن علم القرآن﴾: <b>«الرحمن» مبتدأ، وهذه الأفعال مع ضمائرها أخبار مترادفة</b>، وخلت من العاطف لمجيئها على نمط التعداد. ﴿والذين آمنوا﴾: <b>مبتدأ، و«ألحقنا بهم ذريتهم» خبره</b>. ﴿كل شيء خلقناه بقدر﴾: <b>«كلَّ» منصوب بفعل مضمر يفسره الظاهر</b>، تقديره: خلقنا كل شيء. ﴿متكئين على فرش﴾: <b>نصب على المدح للخائفين أو حال منهم</b>؛ لأن ﴿ولمن خاف﴾ في معنى الجمع.</li>
+<li><b>س٣:</b> ﴿أم تأمرهم أحلامهم بهذا﴾: <b>تهكّم بهم</b>. ﴿كأنهم أعجاز نخل منقعر﴾: <b>تشبيه مرسل</b>؛ شُبِّهوا بأصول النخل بلا فروع. ﴿ألكم الذكر وله الأنثى﴾: <b>استفهام تكذيبي</b> (من أنواع الإنكاري). ﴿كأنهم لؤلؤ مكنون﴾: <b>تشبيه مرسل مجمل</b>.</li>
+<li><b>س٤:</b> ﴿مثل ما أنكم تنطقون﴾: <b>قرأ بالرفع حمزة والكسائي وعاصم في رواية شعبة</b> على أنها صفة للحق، أي حقٌّ مثلُ نطقكم، وقرأ غيرهم بالنصب. ﴿والريحان﴾: <b>قرأ حمزة والكسائي بالجر</b>، وقرأ ابن كثير ونافع وأبو عمرو وعاصم بالرفع. ﴿نُكُر﴾: <b>قرأ ابن كثير بالتخفيف بسكون الكاف</b>، والباقون بضمها. ﴿واتبعتهم ذريتهم﴾: <b>قرأ أبو عمرو «وأتبعناهم ذريتهم»</b>.</li>
+<li><b>س٥:</b> اليقين في إجابة الله لدعاء عباده؛ وأن القرآن والعمل بأوامر الله نجاة في الدنيا والآخرة؛ ووجوب الاتعاظ بالقرآن والإسراع بالتوبة؛ وفضل القرآن وضرورة تعهده وتطبيق أوامره؛ وأن مشيئة الله نافذة ولكل شيء عاقبة.</li>
+<li><b>س٦:</b> أقسم <b>بالنجم إذا هوى</b> (بالثريا أو جنس النجوم إذا غرب). وأغراض سورة الطور: التهديد بتوقيع العذاب على المكذبين، ومقابلة وعيد المكذبين بوعد المتقين وصفة نعيمهم، وتسلية النبي ﷺ وإبطال أقوالهم فيه، وتحدّي المشركين بالإتيان بمثل القرآن، وإبطال تعدد الآلهة، وأمر النبي ﷺ بالصبر والشكر.</li>
+<li><b>س٧:</b> تكررت <b>إحدى وثلاثين مرة</b> لتذكير الجن والإنس بالنعم كي يشكروا الله شكرًا جزيلًا؛ والخطاب للثقلين.</li>
+</ul>
+
+</section>
+<section class="lesson-section" id="key-quran">
+<div class="section-heading"><div class="section-number">✎</div><h2 class="section-title">نموذج إجابة الورقة الثانية (القرآن الكريم)</h2></div>
+<div class="subhead">الضبط والمقابلة على صفحة المقطع من قسم القرآن</div>
+<ul class="points">
+<li><b>س١:</b> الآيات ١٠٦–١٠٧ من سورة البقرة. راجع نصها في صفحة <a href="quran-memorization-1.html">المقطع الأول</a> وقابل كتابتك عليها حرفًا بحرف.</li>
+<li><b>س٢:</b> آية ١٠٩: ﴿وَدَّ كَثِيرٌ مِّنْ أَهْلِ الْكِتَابِ لَوْ يَرُدُّونَكُم مِّن بَعْدِ إِيمَانِكُمْ كُفَّارًا حَسَدًا مِّنْ عِندِ أَنفُسِهِم مِّن بَعْدِ مَا تَبَيَّنَ لَهُمُ الْحَقُّ فَاعْفُوا وَاصْفَحُوا حَتَّى يَأْتِيَ اللَّهُ بِأَمْرِهِ إِنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ﴾.</li>
+<li><b>س٣:</b> الآيتان ٢٧٢–٢٧٣. راجع نصهما في صفحة <a href="quran-memorization-5.html">المقطع الخامس</a>.</li>
+<li><b>س٤:</b> ﴿وَاتَّقُوا يَوْمًا تُرْجَعُونَ فِيهِ إِلَى اللَّهِ ثُمَّ تُوَفَّى كُلُّ نَفْسٍ مَّا كَسَبَتْ وَهُمْ لَا يُظْلَمُونَ﴾ (٢٨١)، وتدل على <b>حتمية الرجوع إلى الله والحساب والجزاء بالعدل</b>.</li>
+<li><b>س٥:</b> إقامة الصلاة وإيتاء الزكاة (١١٠)؛ والتحذير من الربا وعاقبته (٢٧٥–٢٧٩)؛ والإنفاق في سبيل الله وأنه لا يضيع (٢٧٢–٢٧٤).</li>
+<li><b>س٦:</b> التقسيم على الشهور لتثبيت الحفظ وتيسير المراجعة، والمراجعة في يناير ومايو تكون بجمع المقاطع السابقة: يبدأ الطالب من أول المقرر ويقف عند كل مقطع اختباريًّا لنفسه، ثم يعيد ما تعثّر فيه قبل الانتقال.</li>
+</ul>
+
+</section>
+<div class="src"><b>المصدر:</b> تيسير تفسير النسفي للمقرر من جزء الذاريات (وزارة التربية والتعليم الأزهرية ١٤٤٨هـ/٢٠٢٦-٢٠٢٧م) ومقرر الحفظ لسورة البقرة، مع نماذج تدريبية من عندي.</div>
+</main></div>
+</body>
+</html>
