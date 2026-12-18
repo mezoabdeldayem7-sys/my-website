@@ -15,6 +15,30 @@
   var scope = (location.pathname.split("/").pop() || "").replace(/\.html?$/i, "");
   if (!/question-bank$/.test(scope)) return;
 
+  var BANK_LABEL = {
+    "adab-question-bank": "بنك أسئلة الأدب",
+    "arabic-question-bank": "بنوك أسئلة اللغة العربية",
+    "balagha-question-bank": "بنك أسئلة البلاغة",
+    "biology-question-bank": "بنك أسئلة الأحياء",
+    "chemistry-question-bank": "بنك أسئلة الكيمياء",
+    "english-question-bank": "بنك أسئلة الإنجليزية",
+    "fiqh-question-bank": "بنك أسئلة الفقه",
+    "french-question-bank": "بنك أسئلة الفرنسية",
+    "geography-question-bank": "بنك أسئلة الجغرافيا",
+    "hadith-question-bank": "بنك أسئلة الحديث",
+    "history-question-bank": "بنك أسئلة التاريخ",
+    "inshaa-question-bank": "بنك أسئلة الإنشاء",
+    "mirath-question-bank": "بنك أسئلة الميراث",
+    "mutalaa-question-bank": "بنك أسئلة المطالعة",
+    "nahw-question-bank": "بنك أسئلة النحو",
+    "question-bank": "بنك أسئلة الفيزياء",
+    "sarf-question-bank": "بنك أسئلة الصرف",
+    "statistics-question-bank": "بنك أسئلة الإحصاء",
+    "tafsir-question-bank": "بنك أسئلة التفسير",
+    "tawheed-question-bank": "بنك أسئلة التوحيد"
+  };
+  var bankName = BANK_LABEL[scope] || "بنك الأسئلة";
+
   var root = document.documentElement;
   try { root.style.visibility = "hidden"; } catch (e) {}
 
@@ -177,7 +201,7 @@
       var formOpen = true;
       if (req && req.status === "new") {
         statusBox = '<div class="mzk-status"><b>طلبك تحت المراجعة</b><br>' + statusText("new") +
-          '<br><span style="color:#9fb0c4;font-size:12.5px">' + (isBundleReq ? "باقة كل البنوك" : "البنك ده") +
+          '<br><span style="color:#9fb0c4;font-size:12.5px">' + (isBundleReq ? "باقة كل البنوك" : esc(bankName)) +
           ' · الرقم اللي حوّلت منه: ' + esc(req.sender_number) +
           ' · السعر: ' + ar(req.price_egp) + ' جنيه</span></div>';
         formOpen = false;
@@ -193,13 +217,13 @@
       wrap.className = "mzk-lock";
       wrap.innerHTML = '<div class="mzk-lock-card">' +
         '<div class="mzk-lock-ico">' + ICON + "</div>" +
-        "<h1>افتح بنك الأسئلة</h1>" +
+        "<h1>افتح " + esc(bankName) + "</h1>" +
         '<p class="mzk-sub">حوّل المبلغ على الرقم اللي تحت، وبعدها ابعت الطلب مع صورة التحويل.</p>' +
         '<div class="mzk-price"><span class="mzk-chip">البنك ده: ' + ar(price) + " جنيه</span>" +
         '<span class="mzk-chip">كل البنوك: ' + ar(bundlePrice) + " جنيه</span></div>" +
         (formOpen ?
           '<div class="mzk-plan" id="mzk-plan">' +
-          '<label class="on"><input type="radio" name="mzk-plan" value="one" checked><span>البنك ده بس</span>' +
+          '<label class="on"><input type="radio" name="mzk-plan" value="one" checked><span>' + esc(bankName) + "</span>" +
           '<span class="mzk-plan-price">' + ar(price) + " جنيه · " + (months >= 12 ? "سنة" : ar(months) + " شهر") + "</span></label>" +
           '<label><input type="radio" name="mzk-plan" value="bundle"><span>كل البنوك (باقة كاملة)</span>' +
           '<span class="mzk-plan-price">' + ar(bundlePrice) + " جنيه · " + (bmonths >= 12 ? "سنة" : ar(bmonths) + " شهر") + "</span></label>" +
