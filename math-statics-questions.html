@@ -1,107 +1,188 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <script src="guard.js"></script>
-    <script src="i18n.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090c12">
-<title>بنك أسئلة الاستاتيكا · الرياضيات</title>
-<meta name="description" content="أسئلة على وحدات الاستاتيكا التلاتة بإجاباتها.">
-<style>
-:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
-a{color:inherit;text-decoration:none}
-header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
-.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
-.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
-.home-link:hover{color:var(--gold)}
-.wrap{width:min(1160px,92%);margin:auto}
-.hero{padding:64px 0 40px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
-.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+<!doctype html><html lang="ar" dir="rtl"><head>
+    <script src="guard.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e14"><meta name="description" content="بنك أسئلة الاستاتيكا: أسئلة على العزوم والقوى المستوية والازدواجات بإجاباتها المشروحة."><title>بنك أسئلة الاستاتيكا · الرياضيات</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="print-watermark.css"><script src="i18n.js"></script><style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--gold);font-size:18px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link,.theme-fallback{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
+.progress-wrap{height:3px;background:#222b38}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
+.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
+.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"⚡";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
+.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
 .hero h1 span{color:var(--gold)}
-.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
-.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
-.section{padding:34px 0 60px}
-.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
-.section h2 span{color:var(--gold)}
-.section>p.sub{color:var(--muted);margin:0 0 26px}
-.chapters-list{display:grid;gap:14px}
-.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
-.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
-.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
-.chapter-body{flex:1;min-width:0}
-.chapter-body h3{margin:0 0 5px;font-size:18px}
-.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
-.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
-.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
-.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.tool-card h3{margin:0;font-size:17px}
-.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
-.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
-.tool-card.soon{opacity:.6;border-style:dashed}
-.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
-.lesson-row+.lesson-row{margin-top:12px}
-.lesson-info{flex:1;min-width:220px}
-.lesson-info h3{margin:0 0 4px;font-size:17px}
-.lesson-info p{margin:0;color:var(--muted);font-size:13px}
-.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
-.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
-footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
-@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
-.hero-actions{margin-top:18px}
+.hero p{max-width:720px;color:var(--muted);margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
+.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+.nav-list{display:grid;gap:5px}
+.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
+.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
+.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px}
+.content{min-width:0}
+.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:17px;box-shadow:0 8px 25px #0002}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
+h2.section-title{font-size:22px;margin:0;color:var(--gold2)}
+.lesson-section p{color:#d5dce7;margin:10px 0}
+.points{list-style:none;padding:0;margin:12px 0}
+.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.points li:before{content:"✓";position:absolute;right:13px;color:var(--gold);font-weight:bold}
+.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:#3b3014;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
+.callout strong{color:var(--gold2)}
+.formula{margin:16px 0;padding:19px;text-align:center;border-radius:14px;background:#090e17;border:1px solid #80682d}
+.formula .eq{font-size:clamp(23px,4vw,31px);font-weight:800;color:var(--gold2);direction:ltr;unicode-bidi:isolate}
+.formula small{display:block;color:var(--muted);margin-top:6px}
+.example{margin-top:15px;padding:17px;border-radius:13px;background:var(--panel2);border-right:4px solid var(--gold)}
+.example h3{margin:0 0 8px;color:var(--gold2);font-size:17px}
+.solution{padding:10px 13px;margin-top:10px;background:#ffffff08;border-radius:9px;color:#dce4ef}
+.answer{color:var(--gold2);font-weight:bold}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:450px}
+th,td{padding:12px;border:1px solid var(--line);text-align:center}
+th{background:#e8bd4c18;color:var(--gold2)}
+td{color:#d9e0eb}
+.quiz-intro{color:var(--muted);font-size:14px}
+.question{padding:17px;margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:13px}
+.question h3{font-size:16px;margin:0 0 12px}
+.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;margin:7px 0;border:1px solid #293548;border-radius:9px;cursor:pointer;color:#dbe2ec}
+.option:hover{border-color:#9c7c32;background:#e8bd4c0b}
+.option input{margin-top:7px;accent-color:var(--gold)}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:11px 19px;font-weight:bold;cursor:pointer}
+.primary-btn{background:var(--gold);color:#16120a}
+.secondary-btn{background:#273244;color:#eef2f7}
+#quiz-result{display:none;margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--line);background:#ffffff08}
+#quiz-result strong{color:var(--gold2)}
+.quiz-feedback{font-size:13px;color:var(--muted);margin-top:10px}
+.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode td,body.light-mode .option{color:#344052}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .formula{background:#f8f8f5}
+body.light-mode .example{background:#f7f8fa}
+body.light-mode .callout{color:#574719}
+body.light-mode .option{border-color:#d9dee7}
+body.light-mode .secondary-btn{background:#e2e7ef;color:#17202d}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:600px){.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link,.theme-fallback{padding:7px 9px;font-size:11px}.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-heading{align-items:flex-start}.section-title{font-size:19px!important}.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}.hero-card:after{font-size:75px}.formula{padding:14px}}
 
-/* الوضع الفاتح - متوافق مع theme.js */
-body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
-body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
-body.light-mode .note{background:rgba(166,124,13,.09)}
-body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
-body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
-body.light-mode .chapter-card:hover .chapter-link,
-body.light-mode .lesson-nav a:hover{color:#17130a}
 
-.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
-.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary::before{content:"▸ ";color:var(--gold)}
-.qa[open] summary::before{content:"▾ "}
-.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
-.qa-a b{color:var(--gold)}
-.lesson-link,.lesson-link-alt{font-size:12.5px;border:1px solid var(--border);color:var(--gold);padding:7px 12px;border-radius:10px;white-space:nowrap;font-weight:700}.lesson-link-alt{color:var(--muted)}.lesson-link:hover,.lesson-link-alt:hover{background:var(--gold);color:#17130a}</style>
-<link rel="stylesheet" href="print-watermark.css">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta property="og:type" content="website">
-<meta property="og:title" content="بنك أسئلة الاستاتيكا · الرياضيات">
-<meta property="og:description" content="أسئلة الاستاتيكا بإجاباتها">
-<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
-<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/math-statics-questions.html">
-<meta property="og:locale" content="ar_AR">
-<meta property="og:site_name" content="مذكرة">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="بنك أسئلة الاستاتيكا · الرياضيات">
-<meta name="twitter:description" content="أسئلة الاستاتيكا بإجاباتها">
-<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
-    <link rel="stylesheet" href="site-fixes.css">
-</head>
-<body>
-<header>
-  <a class="brand" href="index.html"><span class="brand-mark">📐</span> الرياضيات</a>
-  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
-</header>
-<main class="wrap">
-<section class="hero"><a class="back-link" href="math-statics.html">→ رجوع لقسم الاستاتيكا</a><span class="eyebrow">📝 أسئلة · الاستاتيكا</span><h1>بنك أسئلة <span>الاستاتيكا</span></h1><p>أسئلة على وحدات الاستاتيكا التلاتة بإجاباتها. دوس على السؤال تشوف الحل.</p></section><section class="section"><section class="body-sec"><h2>الوحدة الأولى: العزوم</h2><details class="qa"><summary>١) أوجد عزم القوة ف = ٤ص + ٣ع بالنسبة لنقطة الأصل إذا كانت تؤثر في النقطة (٢، ١).</summary><div class="qa-a"><b>الإجابة:</b> ف = (٤، ٠)، ر = (٢، ١)، جـ = (٢ × ٠ − ١ × ٤) ك = −٤ ك، ومعياره ٤ وحدات عزم.</div></details><details class="qa"><summary>٢) قوة ٨٠ نيوتن تؤثر في نقطة تبعد ٢ متر عن مركز العزم، والزاوية بين القوة والذراع ٤٥°. أوجد العزم.</summary><div class="qa-a"><b>الإجابة:</b> |جـ| = ٨٠ × ٢ × جا ٤٥ = ٨٠ جذر ٢ ≈ ١١٣.١ نيوتن.متر.</div></details><details class="qa"><summary>٣) قوة ١٠٠ نيوتن تؤثر أفقياً في نقطة ترتفع ٣ متر عن النقطة و. أوجد عزمها بالنسبة لـ و.</summary><div class="qa-a"><b>الإجابة:</b> القوة أفقية فذراعها المسافة الرأسية ٣ متر: العزم = ١٠٠ × ٣ = ٣٠٠ نيوتن.متر.</div></details><details class="qa"><summary>٤) ما معنى أن عزم القوة سالب؟</summary><div class="qa-a"><b>الإجابة:</b> أن القوة تعمل على الدوران في اتجاه عقارب الساعة حول مركز العزم.</div></details></section><section class="body-sec"><h2>الوحدة الثانية: القوى المستوية</h2><details class="qa"><summary>١) قوتان متوازيتان في نفس الاتجاه ١٠، ١٥ نيوتن والمسافة بينهما ٥٠ سم. أوجد المحصلة وموضعها.</summary><div class="qa-a"><b>الإجابة:</b> جـ = ٢٥ نيوتن، و أج = (١٥ ÷ ٢٥) × ٥٠ = ٣٠ سم من القوة ١٠ نيوتن.</div></details><details class="qa"><summary>٢) قوتان متوازيتان متضادتان ٢٥، ٤٥ نيوتن والمسافة بينهما ٦٠ سم. أوجد المحصلة.</summary><div class="qa-a"><b>الإجابة:</b> جـ = ٢٠ نيوتن في اتجاه ٤٥ نيوتن، وتقع خارج المسافة من ناحية ٤٥ على بعد ل حيث ٤٥ × ٦٠ = ٢٠ × ل ∴ ل = ١٣٥ سم من نقطة تأثير القوة ٢٥.</div></details><details class="qa"><summary>٣) لوح منتظم طوله ٦ متر ووزنه ١٢٠ نيوتن يرتكز على حاملين عند طرفيه، وعليه ثقل ٦٠ نيوتن عند منتصفه. أوجد ردّي الفعل.</summary><div class="qa-a"><b>الإجابة:</b> المجموع = ١٨٠ نيوتن، وبالتماثل ح أ = ح ب = ٩٠ نيوتن.</div></details><details class="qa"><summary>٤) في المسألة السابقة، لو تحرك الثقل ليصبح على بعد ١.٥ متر من أ. أوجد ردّي الفعل.</summary><div class="qa-a"><b>الإجابة:</b> العزوم حول ب: ٦ ح أ = ١٢٠ × ٣ + ٦٠ × ٤.٥ = ٣٦٠ + ٢٧٠ = ٦٣٠ ∴ ح أ = ١٠٥ نيوتن، ح ب = ١٨٠ − ١٠٥ = ٧٥ نيوتن.</div></details><details class="qa"><summary>٥) اذكر شرطي الاتزان الاستاتيكي.</summary><div class="qa-a"><b>الإجابة:</b> انعدام محصلة القوى، وانعدام مجموع العزوم بالنسبة لأي نقطة.</div></details></section><section class="body-sec"><h2>الوحدة الثالثة: الازدواجات</h2><details class="qa"><summary>١) قوتان ٢٥ نيوتن والمسافة العمودية بينهما ٤٠ سم. أوجد عزم الازدواج.</summary><div class="qa-a"><b>الإجابة:</b> |جـ| = ٢٥ × ٠.٤ = ١٠ نيوتن.متر.</div></details><details class="qa"><summary>٢) لماذا لا يتحرك الجسم الواقع تحت تأثير ازدواج حركة انتقالية؟</summary><div class="qa-a"><b>الإجابة:</b> لأن محصلة قوتي الازدواج = صفر، فينتج عنه دوران فقط.</div></details><details class="qa"><summary>٣) قضيب عليه قوى: ٢٠ نيوتن لأعلى عند أ، ٨ و١٢ نيوتن لأسفل على بعد ٥ سم و١٠ سم من أ. أثبت أنه يكافئ ازدواجاً وأوجد عزمه.</summary><div class="qa-a"><b>الإجابة:</b> المحصلة = ٢٠ − ٨ − ١٢ = صفر، والعزوم حول أ = −(٨ × ٥ + ١٢ × ١٠) = −١٦٠ نيوتن.سم، إذن يكافئ ازدواجاً عزمه ١٦٠ نيوتن.سم.</div></details><details class="qa"><summary>٤) ما الفرق بين مجموعة متزنة ومجموعة تكافئ ازدواجاً؟</summary><div class="qa-a"><b>الإجابة:</b> المتزنة مجموع عزومها = صفر، والمكافئة للازدواج مجموع عزومها ≠ صفر مع انعدام المحصلة.</div></details><details class="qa"><summary>٥) اذكر قاعدة المثلث لعزم الازدواج.</summary><div class="qa-a"><b>الإجابة:</b> ثلاث قوى مستوية غير متلاقية تمثل أضلاع مثلث في ترتيب دوري تكافئ ازدواجاً عزمه = ٢ × مساحة المثلث × مقدار القوة الممثل لوحدة الأطوال.</div></details></section></section>
-</main>
-<footer>منهج الرياضيات للصف الثالث الثانوي</footer>
+.m{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.solution p{unicode-bidi:plaintext;text-align:right}
+td{unicode-bidi:plaintext}
+.points li{unicode-bidi:plaintext}
+.formula small{unicode-bidi:plaintext}
+.td{unicode-bidi:normal;direction:rtl}
+.solution p{unicode-bidi:normal;direction:rtl;text-align:right}
+.example p{direction:rtl}
+
+.fig{margin:16px 0;padding:14px;border-radius:14px;background:#090e17;border:1px solid var(--line);text-align:center}
+.fig svg{width:100%;max-width:420px;height:auto}
+.fig img{width:100%;max-width:520px;height:auto;display:block;margin:auto;border-radius:10px;background:#fff}
+.fig figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+body.light-mode .fig{background:#f8f8f5}
+@media(max-width:600px){table{min-width:0}th,td{padding:8px 6px;font-size:13px}.table-wrap{overflow-x:visible}}
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.lesson-tile-wrap{display:flex;flex-direction:column;gap:7px}
+.lesson-tile-wrap a.tile-sum{display:block;padding:9px 12px;border:1px dashed var(--line);border-radius:11px;text-align:center;text-decoration:none;color:var(--muted);font-size:13px;background:var(--panel2)}
+.lesson-tile-wrap a.tile-sum:hover{color:var(--gold2);border-color:#80682d}
+.chapter-grid a.lesson-tile{display:block;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none}
+.chapter-grid a.lesson-tile:hover{border-color:#80682d}
+.lesson-tile b{display:block;color:var(--gold2);font-size:13px;margin-bottom:6px}
+.lesson-tile strong{display:block;font-size:16px;margin-bottom:6px}
+.lesson-tile span{color:var(--muted);font-size:13px}
+.mindmap-wrap{background:#090e17;border:1px solid var(--line);border-radius:16px;padding:14px}
+.mmap-center{margin:0 auto 18px;max-width:520px;text-align:center;padding:20px 16px;border-radius:18px;background:linear-gradient(135deg,#3a2f12,#1a1409);border:1px solid #80682d}
+.mmap-center b{display:block;color:var(--gold2);font-size:19px;margin-bottom:4px}
+.mmap-center span{display:block;color:#e6d9b4;font-size:14px}
+.mmap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mmap-branch{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px}
+.mmap-branch h4{margin:0 0 8px;color:var(--gold2);font-size:15px}
+.mmap-branch ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:13px;line-height:1.85}
+.mmap-branch li{unicode-bidi:plaintext}
+details.sol{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel2)}
+details.sol summary{cursor:pointer;color:var(--gold2);font-weight:700}
+details.sol[open] summary{margin-bottom:8px}
+.chapter-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.mmap-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.lesson-section h3{color:var(--gold2)}.lesson-section summary{min-height:44px;align-content:center}.top-actions{flex-wrap:wrap;justify-content:flex-end}.top-link,.tile-sum{min-height:44px;align-content:center}.formula .eq{font-size:clamp(19px,5vw,28px);overflow-wrap:anywhere}.cta-row{display:flex;gap:10px;flex-wrap:wrap}.cta-row .top-link{font-weight:bold}.lesson-section a:not([class]){text-underline-offset:3px}.lesson-section .fig img{background:#fff}.fig img{max-height:330px;object-fit:contain}.law{margin-block:12px}.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px}.units div{padding:9px;border:1px solid var(--line);border-radius:8px}.units bdi{display:block;color:var(--muted)}body.light-mode{--gold2:#614b0e}body.light-mode .mmap-center b{color:#ffdf83}body.light-mode .formula{background:#fff}body.light-mode .callout{background:#fff9e8;color:#3d2d0a}</style>    <link rel="stylesheet" href="site-fixes.css">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/chemistry-question-bank.html">
+</head><body>
+<header class="topbar"><div class="topbar-inner"><div class="brand">= الاستاتيكا</div><div class="top-actions"><a class="top-link" href="math-statics.html">الاستاتيكا</a><a class="top-link" href="math-exams.html">الاختبارات</a></div></div><div class="progress-wrap"><div class="progress-bar" id="readingProgress"></div></div></header>
+<section class="hero"><div class="hero-card"><span class="eyebrow">= الاستاتيكا · بنك الأسئلة</span><h1>بنك أسئلة <span>الاستاتيكا</span></h1><p>أسئلة على وحدات الاستاتيكا الثلاث — العزوم، والقوى المستوية، والازدواجات — بإجابة مشروحة لكل سؤال. الأسئلة الحالية تدريبية من شرح الموقع، وأسئلة أوراق الامتحانات الرسمية هتتضاف هنا بنفس التنسيق.</p><div class="hero-meta"><span class="meta-chip">١٤ سؤالًا</span><span class="meta-chip">٣ وحدات</span><span class="meta-chip">إجابة مشروحة لكل سؤال</span><span class="meta-chip">تدريبي</span></div></div></section>
+<div class="layout"><aside class="sidebar" aria-label="محتويات الصفحة"><h2>المحتويات</h2><nav class="nav-list"><a href="#s1">١ · العزوم <span class="nav-count">(٤ سؤال)</span></a><a href="#s2">٢ · القوى المستوية <span class="nav-count">(٥ سؤال)</span></a><a href="#s3">٣ · الازدواجات <span class="nav-count">(٥ سؤال)</span></a></nav><div class="sidebar-note">الأسئلة هنا تدريبية من شرح الاستاتيكا على الموقع. أسئلة أوراق الامتحانات الرسمية (بالسنة والدور) هتتضاف في نفس الصفحة لما الأوراق تيجي، ومش هيتكتب سؤال من غير مصدره.</div></aside><main class="content">
+<section class="lesson-section" id="s1"><div class="section-heading"><span class="section-number">١</span><h2 class="section-title">الوحدة الأولى: العزوم</h2></div>
+<fieldset class="question"><legend>١. أوجد عزم القوة ف = ٤ص + ٣ع بالنسبة لنقطة الأصل إذا كانت تؤثر في النقطة (٢، ١).</legend><details class="sol"><summary>شوف الإجابة</summary><p>ف = (٤، ٠)، ر = (٢، ١)، جـ = (٢ × ٠ − ١ × ٤) ك = −٤ ك، ومعياره ٤ وحدات عزم.</p><p class="q-src">تدريبي · من شرح الاستاتيكا على الموقع</p></details></fieldset>
+<fieldset class="question"><legend>٢. قوة ٨٠ نيوتن تؤثر في نقطة تبعد ٢ متر عن مركز العزم، والزاوية بين القوة والذراع ٤٥°. أوجد العزم.</legend><details class="sol"><summary>شوف الإجابة</summary><p>|جـ| = ٨٠ × ٢ × جا ٤٥ = ٨٠ جذر ٢ ≈ ١١٣.١ نيوتن.متر.</p><p class="q-src">تدريبي · من شرح الاستاتيكا على الموقع</p></details></fieldset>
+<fieldset class="question"><legend>٣. قوة ١٠٠ نيوتن تؤثر أفقياً في نقطة ترتفع ٣ متر عن النقطة و. أوجد عزمها بالنسبة لـ و.</legend><details class="sol"><summary>شوف الإجابة</summary><p>القوة أفقية فذراعها المسافة الرأسية ٣ متر: العزم = ١٠٠ × ٣ = ٣٠٠ نيوتن.متر.</p><p class="q-src">تدريبي · من شرح الاستاتيكا على الموقع</p></details></fieldset>
+<fieldset class="question"><legend>٤. ما معنى أن عزم القوة سالب؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>أن القوة تعمل على الدوران في اتجاه عقارب الساعة حول مركز العزم.</p><p class="q-src">تدريبي · من شرح الاستاتيكا على الموقع</p></details></fieldset>
+</section>
+<section class="lesson-section" id="s2"><div class="section-heading"><span class="section-number">٢</span><h2 class="section-title">الوحدة الثانية: القوى المستوية</h2></div>
+<fieldset class="question"><legend>١. قوتان متوازيتان في نفس الاتجاه ١٠، ١٥ نيوتن والمسافة بينهما ٥٠ سم. أوجد المحصلة وموضعها.</legend><details class="sol"><summary>شوف الإجابة</summary><p>جـ = ٢٥ نيوتن، و أج = (١٥ ÷ ٢٥) × ٥٠ = ٣٠ سم من القوة ١٠ نيوتن.</p><p class="q-src">تدريبي · من شرح الاستاتيكا على الموقع</p></details></fieldset>
+<fieldset class="question"><legend>٢. قوتان متوازيتان متضادتان ٢٥، ٤٥ نيوتن والمسافة بينهما ٦٠ سم. أوجد المحصلة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>جـ = ٢٠ نيوتن في اتجاه ٤٥ نيوتن، وتقع خارج المسافة من ناحية ٤٥ على بعد ل حيث ٤٥ × ٦٠ = ٢٠ × ل ∴ ل = ١٣٥ سم من نقطة تأثير القوة ٢٥.</p><p class="q-src">تدريبي · من شرح الاستاتيكا على الموقع</p></details></fieldset>
+<fieldset class="question"><legend>٣. لوح منتظم طوله ٦ متر ووزنه ١٢٠ نيوتن يرتكز على حاملين عند طرفيه، وعليه ثقل ٦٠ نيوتن عند منتصفه. أوجد ردّي الفعل.</legend><details class="sol"><summary>شوف الإجابة</summary><p>المجموع = ١٨٠ نيوتن، وبالتماثل ح أ = ح ب = ٩٠ نيوتن.</p><p class="q-src">تدريبي · من شرح الاستاتيكا على الموقع</p></details></fieldset>
+<fieldset class="question"><legend>٤. في المسألة السابقة، لو تحرك الثقل ليصبح على بعد ١.٥ متر من أ. أوجد ردّي الفعل.</legend><details class="sol"><summary>شوف الإجابة</summary><p>العزوم حول ب: ٦ ح أ = ١٢٠ × ٣ + ٦٠ × ٤.٥ = ٣٦٠ + ٢٧٠ = ٦٣٠ ∴ ح أ = ١٠٥ نيوتن، ح ب = ١٨٠ − ١٠٥ = ٧٥ نيوتن.</p><p class="q-src">تدريبي · من شرح الاستاتيكا على الموقع</p></details></fieldset>
+<fieldset class="question"><legend>٥. اذكر شرطي الاتزان الاستاتيكي.</legend><details class="sol"><summary>شوف الإجابة</summary><p>انعدام محصلة القوى، وانعدام مجموع العزوم بالنسبة لأي نقطة.</p><p class="q-src">تدريبي · من شرح الاستاتيكا على الموقع</p></details></fieldset>
+</section>
+<section class="lesson-section" id="s3"><div class="section-heading"><span class="section-number">٣</span><h2 class="section-title">الوحدة الثالثة: الازدواجات</h2></div>
+<fieldset class="question"><legend>١. قوتان ٢٥ نيوتن والمسافة العمودية بينهما ٤٠ سم. أوجد عزم الازدواج.</legend><details class="sol"><summary>شوف الإجابة</summary><p>|جـ| = ٢٥ × ٠.٤ = ١٠ نيوتن.متر.</p><p class="q-src">تدريبي · من شرح الاستاتيكا على الموقع</p></details></fieldset>
+<fieldset class="question"><legend>٢. لماذا لا يتحرك الجسم الواقع تحت تأثير ازدواج حركة انتقالية؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>لأن محصلة قوتي الازدواج = صفر، فينتج عنه دوران فقط.</p><p class="q-src">تدريبي · من شرح الاستاتيكا على الموقع</p></details></fieldset>
+<fieldset class="question"><legend>٣. قضيب عليه قوى: ٢٠ نيوتن لأعلى عند أ، ٨ و١٢ نيوتن لأسفل على بعد ٥ سم و١٠ سم من أ. أثبت أنه يكافئ ازدواجاً وأوجد عزمه.</legend><details class="sol"><summary>شوف الإجابة</summary><p>المحصلة = ٢٠ − ٨ − ١٢ = صفر، والعزوم حول أ = −(٨ × ٥ + ١٢ × ١٠) = −١٦٠ نيوتن.سم، إذن يكافئ ازدواجاً عزمه ١٦٠ نيوتن.سم.</p><p class="q-src">تدريبي · من شرح الاستاتيكا على الموقع</p></details></fieldset>
+<fieldset class="question"><legend>٤. ما الفرق بين مجموعة متزنة ومجموعة تكافئ ازدواجاً؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>المتزنة مجموع عزومها = صفر، والمكافئة للازدواج مجموع عزومها ≠ صفر مع انعدام المحصلة.</p><p class="q-src">تدريبي · من شرح الاستاتيكا على الموقع</p></details></fieldset>
+<fieldset class="question"><legend>٥. اذكر قاعدة المثلث لعزم الازدواج.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ثلاث قوى مستوية غير متلاقية تمثل أضلاع مثلث في ترتيب دوري تكافئ ازدواجاً عزمه = ٢ × مساحة المثلث × مقدار القوة الممثل لوحدة الأطوال.</p><p class="q-src">تدريبي · من شرح الاستاتيكا على الموقع</p></details></fieldset>
+</section>
+</main></div><footer class="footer">منهج الرياضيات للصف الثالث الثانوي</footer>
+<style>.nav-count{color:#8d97a8;font-size:11px}.q-src{margin:6px 0 0;font-size:11px;color:#8d97a8}.hero-card:after{content:"=";transform:rotate(9deg)}</style>
+<script src="theme.js"></script>
+<script>
+const progressBar=document.getElementById('readingProgress');
+function updateReadingProgress(){
+  const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+  const percent=scrollable>0?(window.scrollY/scrollable)*100:0;
+  progressBar.style.width=Math.min(100,Math.max(0,percent))+'%';
+}
+window.addEventListener('scroll',updateReadingProgress,{passive:true});
+window.addEventListener('resize',updateReadingProgress);
+updateReadingProgress();
+const navLinks=[...document.querySelectorAll('#lessonNav a')];
+const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+      }
+    });
+  },{rootMargin:'-20% 0px -65% 0px'});
+  sections.forEach(section=>observer.observe(section));
+}
+</script>
+
+<script>
+document.querySelectorAll('button.checkQuiz').forEach(function(b){
+  b.addEventListener('click',function(){
+    var sec=b.closest('section');
+    var qs=[].slice.call(sec.querySelectorAll('fieldset.question'));
+    var ans=qs.map(function(q){return q.querySelector('input:checked')}).filter(Boolean);
+    var right=ans.filter(function(a){return a.dataset.correct==='yes'}).length;
+    var st=sec.querySelector('.qStatus');
+    if(st){st.textContent='صح: '+right+' من '+qs.length+' · لم تجب: '+(qs.length-ans.length);}
+  });
+});
+</script>
+
+<script type="module" src="visitor-tracker.js"></script>
 <script src="progress.js"></script>
 <script src="site-analytics.js" defer></script>
-<script src="theme.js"></script>
-<script src="lesson-tools.js"></script>
-<script type="module" src="visitor-tracker.js"></script>
 </body>
 </html>
