@@ -94,7 +94,13 @@
     ".mzk-lock-card .mzk-sub{margin:0 0 16px;font-size:13.5px;line-height:1.8;color:#aeb9c9;text-align:center}",
     ".mzk-price{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}",
     ".mzk-chip{font-size:12.5px;color:#f2e3b6;background:rgba(233,196,106,.10);border:1px solid rgba(233,196,106,.28);border-radius:9px;padding:6px 11px}",
-    ".mzk-pay{background:#0c1219;border:1px solid rgba(174,185,201,.18);border-radius:14px;padding:12px 14px;margin:0 0 14px}",
+    ".mzk-plan{display:grid;gap:8px;margin:0 0 14px}",
+".mzk-plan label{display:flex;align-items:center;gap:10px;background:#0c1219;border:1px solid rgba(174,185,201,.2);",
+    "border-radius:12px;padding:11px 13px;cursor:pointer;font-size:13.5px;color:#dfe6ef}",
+".mzk-plan label.on{border-color:#e9c46a;background:rgba(233,196,106,.08)}",
+".mzk-plan input{accent-color:#e9c46a;width:16px;height:16px}",
+".mzk-plan .mzk-plan-price{margin-inline-start:auto;color:#ffdf83;font-weight:700}",
+".mzk-pay{background:#0c1219;border:1px solid rgba(174,185,201,.18);border-radius:14px;padding:12px 14px;margin:0 0 14px}",
     ".mzk-pay-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-size:13.5px;color:#d6dee9}",
     ".mzk-pay-row+.mzk-pay-row{border-top:1px dashed rgba(174,185,201,.16)}",
     ".mzk-pay-num{direction:ltr;font-family:monospace;font-size:15px;color:#ffdf83;letter-spacing:.6px}",
@@ -146,9 +152,13 @@
       root.className = (root.className ? root.className + " " : "") + "mzk-lock-on";
 
       var req = info && info.request;
-      var price = info && info.price != null ? info.price : 100;
+      var price = info && info.price != null ? info.price : 60;
       var days = info && info.days != null ? info.days : 365;
+      var bundlePrice = info && info.bundle_price != null ? info.bundle_price : 200;
+      var bundleDays = info && info.bundle_days != null ? info.bundle_days : 365;
       var months = Math.max(1, Math.round(days / 30));
+      var bmonths = Math.max(1, Math.round(bundleDays / 30));
+      var isBundleReq = !!(req && req.scope === '*');
 
       var payRows = "";
       if (info && info.vodafone) {
@@ -167,7 +177,8 @@
       var formOpen = true;
       if (req && req.status === "new") {
         statusBox = '<div class="mzk-status"><b>طلبك تحت المراجعة</b><br>' + statusText("new") +
-          '<br><span style="color:#9fb0c4;font-size:12.5px">الرقم اللي حوّلت منه: ' + esc(req.sender_number) +
+          '<br><span style="color:#9fb0c4;font-size:12.5px">' + (isBundleReq ? "باقة كل البنوك" : "البنك ده") +
+          ' · الرقم اللي حوّلت منه: ' + esc(req.sender_number) +
           ' · السعر: ' + ar(req.price_egp) + ' جنيه</span></div>';
         formOpen = false;
       } else if (req && req.status === "approved") {
@@ -184,8 +195,15 @@
         '<div class="mzk-lock-ico">' + ICON + "</div>" +
         "<h1>افتح بنك الأسئلة</h1>" +
         '<p class="mzk-sub">حوّل المبلغ على الرقم اللي تحت، وبعدها ابعت الطلب مع صورة التحويل.</p>' +
-        '<div class="mzk-price"><span class="mzk-chip">السعر: ' + ar(price) + " جنيه</span>" +
-        '<span class="mzk-chip">المدة: ' + (months >= 12 ? "سنة" : ar(months) + " شهر") + "</span></div>" +
+        '<div class="mzk-price"><span class="mzk-chip">البنك ده: ' + ar(price) + " جنيه</span>" +
+        '<span class="mzk-chip">كل البنوك: ' + ar(bundlePrice) + " جنيه</span></div>" +
+        (formOpen ?
+          '<div class="mzk-plan" id="mzk-plan">' +
+          '<label class="on"><input type="radio" name="mzk-plan" value="one" checked><span>البنك ده بس</span>' +
+          '<span class="mzk-plan-price">' + ar(price) + " جنيه · " + (months >= 12 ? "سنة" : ar(months) + " شهر") + "</span></label>" +
+          '<label><input type="radio" name="mzk-plan" value="bundle"><span>كل البنوك (باقة كاملة)</span>' +
+          '<span class="mzk-plan-price">' + ar(bundlePrice) + " جنيه · " + (bmonths >= 12 ? "سنة" : ar(bmonths) + " شهر") + "</span></label>" +
+          "</div>" : "") +
         '<div class="mzk-pay">' + payRows + "</div>" +
         (info && info.note ? '<p class="mzk-note">' + esc(info.note) + "</p>" : "") +
         statusBox +
@@ -215,6 +233,13 @@
         msg.style.color = ok ? "#7ee2b8" : "#ff9b9b";
       }
 
+      wrap.querySelectorAll('#mzk-plan input').forEach(function (r) {
+        r.addEventListener("change", function () {
+          wrap.querySelectorAll("#mzk-plan label").forEach(function (l) { l.classList.remove("on"); });
+          if (r.checked && r.parentNode) r.parentNode.classList.add("on");
+        });
+      });
+
       wrap.querySelectorAll("[data-copy]").forEach(function (b) {
         b.addEventListener("click", function () {
           var v = b.getAttribute("data-copy") || "";
@@ -234,6 +259,8 @@
       var payBtn = wrap.querySelector("#mzk-pay-btn");
       if (payBtn) {
         payBtn.addEventListener("click", function () {
+          var planEl = wrap.querySelector('input[name="mzk-plan"]:checked');
+          var wantBundle = !!(planEl && planEl.value === "bundle");
           var sender = (wrap.querySelector("#mzk-sender").value || "").trim();
           var fileInput = wrap.querySelector("#mzk-proof");
           var file = fileInput && fileInput.files && fileInput.files[0];
@@ -249,7 +276,7 @@
             if (!up.ok) { payBtn.disabled = false; say("مش قادر أرفع الصورة. جرّب تاني."); return; }
             say("بنبعت الطلب…", true);
             return call("/rest/v1/rpc/submit_payment_request", s.access_token, {
-              p_scope: scope, p_sender: sender, p_path: up.path
+              p_scope: scope, p_sender: sender, p_path: up.path, p_bundle: wantBundle
             }).then(function (res) {
               payBtn.disabled = false;
               if (!res) { say("مش قادر أوصل للسيرفر. جرّب تاني."); return; }

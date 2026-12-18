@@ -1637,14 +1637,16 @@ function mountPayments(container) {
         <label class="smallmuted">فودافون كاش<input id="${p}-vodafone" type="text" dir="ltr" placeholder="010xxxxxxxx"></label>
         <label class="smallmuted">إنستاباي<input id="${p}-instapay" type="text" dir="ltr" placeholder="name@instapay"></label>
         <label class="smallmuted">سطر توضيحي للطالب<input id="${p}-pnote" type="text" placeholder="مثال: بعد التحويل ابعت الطلب هنا"></label>
+        <label class="smallmuted">سعر الباقة الكاملة (جنيه)<input id="${p}-bundle-price" type="number" min="0" step="10" value="200"></label>
+        <label class="smallmuted">مدة الباقة (يوم)<input id="${p}-bundle-days" type="number" min="1" max="3650" value="365"></label>
       </div>
-      <button class="btn" id="${p}-save-nums" type="button">حفظ الأرقام</button>
+      <button class="btn" id="${p}-save-nums" type="button">حفظ الأرقام والأسعار</button>
       <div id="${p}-nums-msg" style="margin-top:10px"></div>
     </section>
 
     <section class="card">
       <div class="toolbar">
-        <div><h2 style="margin:0">سعر كل بنك</h2><div class="smallmuted">السعر بالجنيه ومدة الفتح بالأيام. الافتراضي ١٠٠ جنيه / ٣٦٥ يوم.</div></div>
+        <div><h2 style="margin:0">سعر كل بنك</h2><div class="smallmuted">السعر بالجنيه ومدة الفتح بالأيام. الافتراضي ٦٠ جنيه / ٣٦٥ يوم، والباقة الكاملة ٢٠٠ جنيه.</div></div>
         <button class="btn secondary" id="${p}-prefresh" type="button">تحديث</button>
       </div>
       <div id="${p}-prices"><div class="smallmuted">بتحميل…</div></div>
@@ -1750,6 +1752,8 @@ function mountPayments(container) {
       $(`${p}-vodafone`).value = d.vodafone || "";
       $(`${p}-instapay`).value = d.instapay || "";
       $(`${p}-pnote`).value = d.note || "";
+      $(`${p}-bundle-price`).value = d.bundle_price == null ? 200 : d.bundle_price;
+      $(`${p}-bundle-days`).value = d.bundle_days == null ? 365 : d.bundle_days;
     } catch (e) { note(`${p}-nums-msg`, describe(e), "error"); }
   }
 
@@ -1766,7 +1770,7 @@ function mountPayments(container) {
           return `<div style="border:1px solid var(--line);border-radius:10px;padding:10px">
             <div style="margin-bottom:6px">${esc(label)}</div>
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-              <input type="number" min="0" step="10" value="${Number(row.price_egp == null ? 100 : row.price_egp)}" data-price="${esc(scope)}" style="width:80px" title="السعر بالجنيه">
+              <input type="number" min="0" step="10" value="${Number(row.price_egp == null ? 60 : row.price_egp)}" data-price="${esc(scope)}" style="width:80px" title="السعر بالجنيه">
               <span class="smallmuted">جنيه</span>
               <input type="number" min="1" max="3650" value="${Number(row.duration_days == null ? 365 : row.duration_days)}" data-days="${esc(scope)}" style="width:80px" title="المدة بالأيام">
               <span class="smallmuted">يوم</span>
@@ -1804,7 +1808,11 @@ function mountPayments(container) {
         p_note: $(`${p}-pnote`).value.trim() || null
       });
       if (error) throw error;
-      note(`${p}-nums-msg`, "اتحفظت الأرقام.", "success");
+      const bp = Number($(`${p}-bundle-price`).value || 200);
+      const bd = Number($(`${p}-bundle-days`).value || 365);
+      const bres = await sb.rpc("admin_set_bundle_price", { p_price: bp, p_days: bd });
+      if (bres.error) throw bres.error;
+      note(`${p}-nums-msg`, "اتحفظت الأرقام والأسعار.", "success");
       toast("اتحفظت أرقام التحويل");
       logAction("تعديل أرقام الدفع", "", "");
     } catch (e) { note(`${p}-nums-msg`, describe(e), "error"); }
