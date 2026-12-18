@@ -33,6 +33,10 @@
     ".qgrid > .bank-items{display:contents}",
     ".iq-opts-static .iq-opt{cursor:default}",
     ".iq-na{margin:10px 0 0;font-size:13px;opacity:.7;font-style:italic}",
+    ".iq-prop{margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;line-height:1.7}",
+    ".iq-prop b{font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(232,189,76,.14);border:1px solid rgba(232,189,76,.5);color:#e8bd4c;white-space:nowrap}",
+    ".iq-prop span{opacity:.7}",
+    "body.light-mode .iq-prop b{color:#8a6400;border-color:rgba(138,100,0,.45);background:rgba(138,100,0,.1)}",
     ".iq-show{margin-top:6px;border:1px solid rgba(128,128,128,.4);border-radius:11px;padding:10px 16px;background:transparent;color:#b8860b;font-weight:700;cursor:pointer;font-size:14px}"
   ].join("");
 
@@ -64,9 +68,23 @@
     return box;
   }
 
+  /* شارة «إجابة مقترحة» — بتظهر في الصفوف اللي كلاسها bank-prop بس */
+  function propNote() {
+    var wrap = document.createElement("p");
+    wrap.className = "iq-prop";
+    var tag = document.createElement("b");
+    tag.textContent = "إجابة مقترحة";
+    var note = document.createElement("span");
+    note.textContent = "مش إجابة رسمية من الوزارة";
+    wrap.appendChild(tag);
+    wrap.appendChild(note);
+    return wrap;
+  }
+
   function build(d) {
     var sum = d.querySelector("summary");
     if (!sum) return;
+    var isProp = d.classList.contains("bank-prop");
 
     var ul = d.querySelector("ul.bank-opts");
     var ansP = d.querySelector(".bank-ans");
@@ -104,6 +122,7 @@
     head.appendChild(tEl);
     head.appendChild(sEl);
     card.appendChild(head);
+    if (isProp) card.appendChild(propNote());
 
     var box = document.createElement("div");
     box.className = "iq-ans";
@@ -130,14 +149,16 @@
     var lis = [].slice.call(ul.querySelectorAll("li"));
     var correct = -1;
     lis.forEach(function (li, i) { if (li.classList.contains("ok")) correct = i; });
+    /* صف مقترح من غير علامة ok: بيتعرض للقراءة بس بدل ما «صحح» يطلع غلط دايمًا */
+    var readOnly = isProp && correct < 0;
 
     var opts = document.createElement("div");
-    opts.className = "iq-opts";
+    opts.className = readOnly ? "iq-opts iq-opts-static" : "iq-opts";
     var name = "iq" + (Math.random().toString(36).slice(2, 8));
 
     lis.forEach(function (li, i) {
       var lab = document.createElement("label");
-      lab.className = "iq-opt";
+      lab.className = readOnly ? "iq-opt iq-opt-static" : "iq-opt";
 
       var letNode = li.querySelector(".l");
       var letter = letNode ? letNode.textContent.trim() : "";
@@ -155,14 +176,15 @@
       txEl.innerHTML = copy.innerHTML.trim();
       setDir(txEl, copy.textContent);
 
-      var inp = document.createElement("input");
-      inp.type = "radio";
-      inp.name = name;
-      inp.value = String(i);
-
       lab.appendChild(lEl);
       lab.appendChild(txEl);
-      lab.appendChild(inp);
+      if (!readOnly) {
+        var inp = document.createElement("input");
+        inp.type = "radio";
+        inp.name = name;
+        inp.value = String(i);
+        lab.appendChild(inp);
+      }
       opts.appendChild(lab);
     });
 
@@ -199,9 +221,14 @@
     });
 
     card.appendChild(opts);
-    card.appendChild(btn);
-    card.appendChild(fb);
-    card.appendChild(box);
+    if (readOnly) {
+      box.hidden = false;
+      card.appendChild(box);
+    } else {
+      card.appendChild(btn);
+      card.appendChild(fb);
+      card.appendChild(box);
+    }
     d.parentNode.replaceChild(card, d);
   }
 
@@ -262,6 +289,8 @@
 
   function runPlain() {
     [].slice.call(document.querySelectorAll(".bank-items details.qa")).forEach(function (d) {
+      /* صف «إجابة مقترحة» بيتعامل في build() — إلا لو ناقصه li.ok */
+      if (d.classList.contains("bank-prop")) return;
       if (!d.querySelector(".bank-na")) return;
       var sum = d.querySelector("summary");
       if (sum) buildPlain(d, sum);
