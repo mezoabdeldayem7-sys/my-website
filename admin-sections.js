@@ -1095,7 +1095,7 @@ function mountUsers(container) {
         r.phone ? `<span class="st-chip st-chip-phone" dir="ltr">${esc(r.phone)}</span>` : '<span class="st-chip warn">مفيش رقم موبايل</span>',
         r.governorate ? `<span class="st-chip">${esc(r.governorate)}</span>` : "",
         r.school ? `<span class="st-chip">${esc(r.school)}</span>` : "",
-        r.track ? `<span class="st-chip">${esc(TRACK_LABEL[r.track] || r.track)}</span>` : '<span class="st-chip warn">مفيش شعبة</span>'""
+        r.track ? `<span class="st-chip">${esc(TRACK_LABEL[r.track] || r.track)}</span>` : '<span class="st-chip warn">مفيش شعبة</span>',
       ].filter(Boolean).join("");
       return `<article class="st-card">
         <div class="st-top">
@@ -1852,10 +1852,32 @@ function mountPayments(container) {
   return { load: loadRequests };
 }
 
+async function currentSession() {
+  /* بنجيب الجلسة من supabase-js، ولو مش موجودة بنستخدم جلسة الموقع نفسها */
+  try {
+    const r = await sb.auth.getSession();
+    const s = r && r.data && r.data.session;
+    if (s && s.user) return s;
+  } catch (e) { /* بنكمل بالبديل */ }
+  try {
+    const raw = localStorage.getItem("mzk.auth.v1");
+    const site = raw ? JSON.parse(raw) : null;
+    if (site && site.access_token) {
+      const r2 = await sb.auth.setSession({ access_token: site.access_token, refresh_token: site.refresh_token || "" });
+      const s2 = r2 && r2.data && r2.data.session;
+      if (s2 && s2.user) return s2;
+    }
+  } catch (e) { /* مفيش جلسة */ }
+  return null;
+}
+
 async function boot() {
   try {
-    const { data: { session } } = await sb.auth.getSession();
-    if (!session || !session.user) return;
+    const session = await currentSession();
+    if (!session || !session.user) {
+      if (!booted) setTimeout(function () { if (!booted) boot(); }, 1500);
+      return;
+    }
     const { data, error } = await sb.from("admin_users").select("user_id").eq("user_id", session.user.id).maybeSingle();
     if (error || !data) return;
     state.user = session.user;
@@ -1901,10 +1923,24 @@ async function boot() {
       });
     }, 9000);
     enhanceOverview();
-  } catch (e) { /* لسه مش داخل */ }
+  } catch (e) {
+    try { console.error("admin boot failed:", e); } catch (err) {}
+    const host = document.getElementById("section-overview");
+    if (host && !document.getElementById("bootError")) {
+      const box = document.createElement("div");
+      box.id = "bootError";
+      box.className = "notice error";
+      box.textContent = "حصلت مشكلة في تحميل الأقسام: " + ((e && (e.message || e)) || "خطأ غير معروف");
+      host.insertBefore(box, host.firstChild);
+    }
+  }
 }
 
 boot();
+/* لو الصفحة اتفتحت قبل ما الجلسة تجهز (زي الموبايل)، بنحاول تاني */
+setTimeout(function () { if (!booted) boot(); }, 2500);
+setTimeout(function () { if (!booted) boot(); }, 6000);
+document.addEventListener("visibilitychange", function () { if (!document.hidden && !booted) boot(); });
 sb.auth.onAuthStateChange(ev => {
   if (ev === "SIGNED_IN" || ev === "TOKEN_REFRESHED") setTimeout(boot, 0);
   if (ev === "SIGNED_OUT") setTimeout(() => location.reload(), 50);
