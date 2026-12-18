@@ -216,3 +216,142 @@
 
   window.BankInteractive = { run: run };
 })();
+
+/* ==========================================================
+   البنوك اللي بجافاسكريبت قديم: fieldset.question + radio + details.sol
+   (الأحياء والكيمياء) — بنحوّلها لنفس شكل الكارت: اختيار + «صحح» + الإجابة
+   ========================================================== */
+(function () {
+  "use strict";
+
+  var AR_LETTERS = ["أ", "ب", "ج", "د", "هـ", "و"];
+
+  function cleanNum(t) {
+    var m = String(t || "").trim().match(/^([٠-٩0-9]+\s*[.\-])\s*([\s\S]*)$/);
+    return m ? { num: m[1], text: m[2] } : { num: "", text: String(t || "").trim() };
+  }
+
+  function buildFieldset(fs) {
+    var legend = fs.querySelector("legend");
+    var labels = [].slice.call(fs.querySelectorAll("label.option"));
+    if (!legend || !labels.length) return;
+
+    var q = cleanNum(legend.textContent);
+    var card = document.createElement("div");
+    card.className = "iq-card";
+
+    var head = document.createElement("div");
+    head.className = "iq-q";
+    var nEl = document.createElement("span");
+    nEl.className = "iq-n";
+    nEl.textContent = q.num;
+    var tEl = document.createElement("span");
+    tEl.className = "iq-t";
+    tEl.setAttribute("dir", "auto");
+    tEl.style.unicodeBidi = "isolate";
+    tEl.textContent = q.text;
+    head.appendChild(nEl);
+    head.appendChild(tEl);
+    card.appendChild(head);
+
+    var opts = document.createElement("div");
+    opts.className = "iq-opts";
+    var name = "iqf" + Math.random().toString(36).slice(2, 8);
+    var correct = -1;
+
+    labels.forEach(function (lab, i) {
+      var inp0 = lab.querySelector("input");
+      if (inp0 && inp0.getAttribute("data-correct") === "yes") correct = i;
+      var txt = (lab.querySelector("span") ? lab.querySelector("span").textContent : lab.textContent) || "";
+
+      var box = document.createElement("label");
+      box.className = "iq-opt";
+      var lEl = document.createElement("span");
+      lEl.className = "iq-l";
+      lEl.textContent = AR_LETTERS[i] || String(i + 1);
+      var txEl = document.createElement("span");
+      txEl.className = "iq-tx";
+      txEl.setAttribute("dir", "auto");
+      txEl.style.unicodeBidi = "isolate";
+      txEl.textContent = txt.trim();
+      var inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = name;
+      inp.value = String(i);
+      box.appendChild(lEl);
+      box.appendChild(txEl);
+      box.appendChild(inp);
+      opts.appendChild(box);
+    });
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "iq-check";
+    btn.textContent = "صحح";
+
+    var fb = document.createElement("div");
+    fb.className = "iq-fb";
+
+    var sol = fs.querySelector("details.sol");
+    var ansBox = document.createElement("div");
+    ansBox.className = "iq-ans";
+    ansBox.hidden = true;
+    if (sol) {
+      var p = document.createElement("p");
+      p.setAttribute("dir", "auto");
+      p.innerHTML = sol.innerHTML.replace(/<summary[\s\S]*?<\/summary>/i, "");
+      ansBox.appendChild(p);
+    }
+
+    btn.addEventListener("click", function () {
+      var sel = opts.querySelector("input:checked");
+      if (!sel) {
+        fb.className = "iq-fb bad";
+        fb.textContent = "اختار إجابة الأول.";
+        return;
+      }
+      var pick = parseInt(sel.value, 10);
+      var all = [].slice.call(opts.querySelectorAll(".iq-opt"));
+      all.forEach(function (l, i) {
+        l.classList.remove("ok", "bad");
+        if (i === correct) l.classList.add("ok");
+        else if (i === pick) l.classList.add("bad");
+      });
+      if (pick === correct) {
+        fb.className = "iq-fb good";
+        fb.textContent = "✓ صح";
+      } else {
+        fb.className = "iq-fb bad";
+        fb.textContent = "✗ غلط — الإجابة الصح معلّمة بالأخضر";
+      }
+      ansBox.hidden = false;
+    });
+
+    card.appendChild(opts);
+    card.appendChild(btn);
+    card.appendChild(fb);
+    card.appendChild(ansBox);
+
+    var holder = fs.closest(".bank-items") || fs.parentNode;
+    fs.parentNode.replaceChild(card, fs);
+
+    if (holder) {
+      [].slice.call(holder.querySelectorAll("button.checkQuiz")).forEach(function (b) {
+        if (!b.dataset.iqHidden) { b.dataset.iqHidden = "1"; b.style.display = "none"; }
+      });
+      [].slice.call(holder.querySelectorAll("p.qStatus")).forEach(function (b) {
+        if (!b.dataset.iqHidden) { b.dataset.iqHidden = "1"; b.style.display = "none"; }
+      });
+    }
+  }
+
+  function runFields() {
+    [].slice.call(document.querySelectorAll("fieldset.question")).forEach(buildFieldset);
+  }
+
+  document.addEventListener("bankItemsReady", runFields);
+  window.addEventListener("load", runFields);
+  setTimeout(runFields, 1200);
+  if (document.readyState !== "loading") runFields();
+  else document.addEventListener("DOMContentLoaded", runFields);
+})();
