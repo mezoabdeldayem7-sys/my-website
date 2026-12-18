@@ -30,6 +30,7 @@
     ".iq-ans{margin-top:10px;padding:12px 14px;border-radius:11px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.3);font-size:14px;line-height:1.9}",
     ".iq-ans[hidden]{display:none}",
     ".iq-ans p{margin:6px 0}",
+    ".qgrid > .bank-items{display:contents}",
     ".iq-opts-static .iq-opt{cursor:default}",
     ".iq-na{margin:10px 0 0;font-size:13px;opacity:.7;font-style:italic}",
     ".iq-show{margin-top:6px;border:1px solid rgba(128,128,128,.4);border-radius:11px;padding:10px 16px;background:transparent;color:#b8860b;font-weight:700;cursor:pointer;font-size:14px}"
