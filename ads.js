@@ -597,7 +597,16 @@
 
   function closeSlot(placement) {
     sessionSet("site-ad-slot-closed:" + placement, "1");
-    if (placement === "floating") sessionSet("site-floating-ad-dismissed", "1");
+    if (placement === "floating") {
+      sessionSet("site-floating-ad-dismissed", "1");
+      var floating = document.getElementById("site-floating-ad");
+      if (floating) {
+        if (floating.__timer) clearInterval(floating.__timer);
+        if (floating.parentNode) floating.parentNode.removeChild(floating);
+        else floating.remove();
+      }
+      return;
+    }
     removeSlot(placement);
   }
 
