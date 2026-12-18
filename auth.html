@@ -189,6 +189,17 @@ header{padding:0 14px;min-height:64px}
           <p class="hint">رقم مصري ١١ رقم، يبدأ ٠١٠ أو ٠١١ أو ٠١٢ أو ٠١٥.</p>
         </div>
         <div class="field">
+          <label for="signTrack">شعبتك</label>
+          <select id="signTrack" name="track" required>
+            <option value="">اختار شعبتك</option>
+            <option value="sci_general">علمي عام</option>
+            <option value="lit_general">أدبي عام</option>
+            <option value="sci_azhar">علمي أزهر</option>
+            <option value="lit_azhar">أدبي أزهر</option>
+          </select>
+          <p class="hint">هيظهرلك مواد شعبتك بس في الصفحة الرئيسية، وتقدر تغيّرها من حسابي في أي وقت.</p>
+        </div>
+        <div class="field">
           <label for="signPass">كلمة السر</label>
           <div class="pass-wrap">
             <input id="signPass" name="password" type="password" dir="ltr" autocomplete="new-password" placeholder="٦ حروف أو أرقام على الأقل" required>
@@ -379,17 +390,32 @@ header{padding:0 14px;min-height:64px}
     var name = $("signName").value.trim();
     var email = $("signEmail").value.trim();
     var phone = validPhone($("signPhone").value);
+    var track = ($("signTrack") && $("signTrack").value) || "";
     var pass = $("signPass").value;
     var pass2 = $("signPass2").value;
     if (!validEmail(email)) return say("اكتب إيميل صح، زي name@example.com");
     if (!phone) return say("اكتب رقم موبايل صح، زي 01012345678");
+    if (!track) return say("اختار شعبتك الأول.");
     if (pass.length < 6) return say("كلمة السر لازم ٦ حروف أو أرقام على الأقل.");
     if (pass !== pass2) return say("كلمتين السر مش زي بعض.");
     busy($("btnSignup"), true, "بنعمل الحساب…");
     A.signUp(email, pass, name).then(function (result) {
       busy($("btnSignup"), false);
       if (result && result.session) {
+        var saveTrack = function (token) {
+          return fetch("https://zfxxvxoysxfmpyywtwpv.supabase.co/rest/v1/rpc/set_my_track", {
+            method: "POST",
+            headers: {
+              apikey: "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp",
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + token
+            },
+            body: JSON.stringify({ p_track: track })
+          });
+        };
         A.profile.save({ phone: phone }).then(function () {
+          return saveTrack(result.session.access_token);
+        }).then(function () {
           afterSignIn();
         }, function () {
           try { localStorage.setItem("mzk.pendingPhone", phone); } catch (e) {}
@@ -399,6 +425,7 @@ header{padding:0 14px;min-height:64px}
         return;
       }
       try { localStorage.setItem("mzk.pendingPhone", phone); } catch (e) {}
+      try { localStorage.setItem("mzk.pendingTrack", track); } catch (e) {}
       $("formSignup").reset();
       show("login");
       $("loginEmail").value = email;
