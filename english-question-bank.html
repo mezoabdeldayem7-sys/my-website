@@ -159,7 +159,19 @@ body.light-mode .ayah-inline{color:#8a6807}
 .bank-expl{color:var(--muted);font-size:14px;margin:6px 0 0}
 .sect-count{color:var(--muted);font-size:13px;font-weight:400}
 </style>
-</head><body><header>
+<style id="iq-style">
+.iq-opts{display:grid;gap:8px;margin:10px 0}
+.iq-opt{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line,#2a3444);border-radius:11px;background:rgba(255,255,255,.02);cursor:pointer;font-size:15px;line-height:1.7}
+.iq-opt input{margin-top:6px;accent-color:#e8bd4c;flex:none}
+.iq-opt.ok{border-color:#2f7a4d;background:rgba(47,122,77,.16)}
+.iq-opt.bad{border-color:#a33;background:rgba(170,51,51,.14)}
+.iq-check{margin-top:6px;border:0;border-radius:11px;padding:11px 20px;font-weight:700;background:#e8bd4c;color:#16120a;cursor:pointer;font-size:15px}
+.iq-fb{margin-top:10px;font-size:14px;font-weight:700}
+.iq-fb.good{color:#43c98b}.iq-fb.bad{color:#ff7373}
+.iq-ans{margin-top:10px;padding:12px 14px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line,#2a3444);font-size:14px;line-height:1.9}
+.iq-ans[hidden]{display:none}
+.iq-show{margin-top:6px;border:1px solid var(--line,#2a3444);border-radius:11px;padding:10px 16px;background:transparent;color:#e8bd4c;font-weight:700;cursor:pointer;font-size:14px}
+</style></head><body><header>
   <a class="brand" href="index.html"><span class="brand-mark">🌐</span> اللغة الإنجليزية</a>
   <nav><a class="home-link" href="index.html">⌂ الرئيسية</a><a class="home-link" href="english.html">اللغة الإنجليزية</a></nav>
 </header>
@@ -170,4 +182,59 @@ body.light-mode .ayah-inline{color:#8a6807}
 <p class="meta-line">١٢٠ سؤالًا على مفردات وحدات المنهج، مقسّمة على الترم الأول والثاني والوحدات الإسلامية. اضغط على السؤال تفتح الإجابة والتوضيح.</p>
 </section><section class="section lesson-ar"><h2>المحتويات</h2><div class="bank-items" data-section="english-1"><p class="bank-loading" style="color:var(--muted);font-size:14px">بنجهّز الأسئلة…</p></div></section></main>
 <footer>اللغة الإنجليزية — الصف الثالث الثانوي</footer>
-<script src="progress.js"></script><script src="site-analytics.js" defer></script><script src="theme.js"></script><script src="lesson-tools.js"></script><script type="module" src="visitor-tracker.js"></script></body></html>
+<script src="progress.js"></script><script src="site-analytics.js" defer></script><script src="theme.js"></script><script src="lesson-tools.js"></script><script type="module" src="visitor-tracker.js"></script><script id="iq-script">
+(function(){
+  var n=0;
+  function build(d){
+    var ul=d.querySelector('ul.bank-opts');
+    var ansP=d.querySelector('.bank-ans');
+    var explP=d.querySelector('.bank-expl');
+    var body=d.querySelector('.qa-a');
+    if(!body) return;
+    if(!ul){
+      if(ansP){ ansP.hidden=true; if(explP) explP.hidden=true;
+        var b=document.createElement('button'); b.type='button'; b.className='iq-show'; b.textContent='شوف الإجابة';
+        var box=document.createElement('div'); box.className='iq-ans'; box.hidden=true;
+        box.appendChild(ansP.cloneNode(true)); if(explP) box.appendChild(explP.cloneNode(true));
+        b.addEventListener('click',function(){ box.hidden=!box.hidden; b.textContent=box.hidden?'شوف الإجابة':'اخفي الإجابة'; });
+        body.appendChild(b); body.appendChild(box);
+        ansP.remove(); if(explP) explP.remove();
+      }
+      return;
+    }
+    var lis=[].slice.call(ul.querySelectorAll('li'));
+    var correct=-1; lis.forEach(function(li,i){ if(li.classList.contains('ok')) correct=i; });
+    var wrap=document.createElement('div');
+    var opts=document.createElement('div'); opts.className='iq-opts';
+    var name='q'+(++n);
+    lis.forEach(function(li,i){
+      var lab=document.createElement('label'); lab.className='iq-opt';
+      var inp=document.createElement('input'); inp.type='radio'; inp.name=name; inp.value=i;
+      var sp=document.createElement('span'); sp.innerHTML=li.innerHTML;
+      lab.appendChild(inp); lab.appendChild(sp); opts.appendChild(lab);
+    });
+    var btn=document.createElement('button'); btn.type='button'; btn.className='iq-check'; btn.textContent='صحح';
+    var fb=document.createElement('div'); fb.className='iq-fb';
+    var box=document.createElement('div'); box.className='iq-ans'; box.hidden=true;
+    if(ansP) box.appendChild(ansP.cloneNode(true));
+    if(explP) box.appendChild(explP.cloneNode(true));
+    btn.addEventListener('click',function(){
+      var sel=opts.querySelector('input:checked');
+      if(!sel){ fb.className='iq-fb bad'; fb.textContent='اختار إجابة الأول.'; return; }
+      var pick=parseInt(sel.value,10);
+      var labs=[].slice.call(opts.querySelectorAll('.iq-opt'));
+      labs.forEach(function(l,i){ l.classList.remove('ok','bad'); if(i===correct) l.classList.add('ok'); else if(i===pick) l.classList.add('bad'); });
+      if(pick===correct){ fb.className='iq-fb good'; fb.textContent='✓ صح'; }
+      else { fb.className='iq-fb bad'; fb.textContent='✗ غلط — الإجابة الصح معلّمة بالأخضر'; }
+      box.hidden=false;
+    });
+    wrap.appendChild(opts); wrap.appendChild(btn); wrap.appendChild(fb); wrap.appendChild(box);
+    ul.parentNode.removeChild(ul);
+    if(ansP) ansP.remove(); if(explP) explP.remove();
+    body.appendChild(wrap);
+  }
+  function run(){ [].slice.call(document.querySelectorAll('.bank-items details.qa')).forEach(build); }
+  document.addEventListener('bankItemsReady',run);
+  if(document.readyState!=='loading') run(); else document.addEventListener('DOMContentLoaded',run);
+})();
+</script></body></html>
