@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090c12">
 <title>قصة الأيام — طه حسين (عام) — الصف الثالث الثانوي</title>
-<meta name="description" content="قصة الأيام لطه حسين للصف الثالث الثانوي (عام): المداخل، والجزء الأول، والجزء الثاني، وأسئلة عامة.">
+<meta name="description" content="قصة الأيام لطه حسين للصف الثالث الثانوي (عام): المداخل الضرورية، وفصول الجزء الأول والجزء الثاني، وأسئلة عامة على القصة.">
 <style>
 :root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -55,52 +55,101 @@ header{min-height:76px;display:flex;align-items:center;justify-content:space-bet
 .back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
 footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
 @media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
-.hero-actions{margin-top:18px}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
 
 /* الوضع الفاتح - متوافق مع theme.js */
 body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
 body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
 body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
 body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
-body.light-mode .chapter-card:hover .chapter-link{color:#17130a}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
 
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+.ayah{display:block;margin:16px 0;padding:14px 16px 12px;border:1px solid var(--border);border-inline-start:4px solid var(--gold);background:rgba(231,189,69,.06);border-radius:14px;font-size:19px;line-height:2.3;color:var(--text);word-break:break-word;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+.ayah .ref{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.ayah-inline{color:var(--gold-2);font-weight:700;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.05em}
+body.light-mode .ayah{background:rgba(166,124,13,.07)}
+body.light-mode .ayah-inline{color:#8a6807}
 .src{margin:30px 0 6px;padding:14px 16px;border:1px dashed var(--border);border-radius:14px;background:var(--surface);font-size:13px;color:var(--muted);line-height:1.95}
 .src b{color:var(--gold)}
 .src span{display:block;margin-top:4px}
-.lesson-link,.lesson-link-alt{font-size:12.5px;border:1px solid var(--border);color:var(--gold);padding:7px 12px;border-radius:10px;white-space:nowrap;font-weight:700}
-.lesson-link-alt{color:var(--muted)}
-.lesson-link:hover,.lesson-link-alt:hover{background:var(--gold);color:#17130a}
-.aam-note{border:1px dashed var(--border);background:var(--surface);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:14px;margin:0 0 22px}
-.aam-note b{color:var(--gold)}
-@media(max-width:560px){
-.chapter-card{flex-wrap:wrap;row-gap:10px}
-.chapter-num{order:1}
-.chapter-link{order:2;margin-inline-start:auto;font-size:13px;padding:8px 12px}
-.chapter-body{order:3;flex:1 1 100%}
-.chapter-body h3{font-size:17px}
-.chapter-body p{font-size:13.5px}
-}
-@media(max-width:520px){.src{font-size:12px}.hero{padding:44px 0 26px}.chapter-card{padding:15px 16px;gap:12px}.chapter-num{width:40px;height:40px;flex:0 0 40px;font-size:16px}.chapter-body h3{font-size:16.5px}.chapter-link{font-size:13px;padding:8px 11px}.lesson-row{padding:13px 15px}}
+.book-table-wrap{overflow-x:auto}
+@media(max-width:520px){.ayah{font-size:17px;padding:12px 13px;line-height:2.2}.src{font-size:12px}}
+.chapter-card.soon{opacity:.55;border-style:dashed}
+.chapter-card.soon .chapter-link{border-style:dashed}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="print-watermark.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="قصة الأيام — طه حسين (عام) — الصف الثالث الثانوي">
-<meta property="og:description" content="قصة الأيام لطه حسين للصف الثالث الثانوي (عام): المداخل، والجزء الأول، والجزء الثاني، وأسئلة عامة.">
+<meta property="og:description" content="قصة الأيام لطه حسين للصف الثالث الثانوي (عام): المداخل الضرورية، وفصول الجزء الأول والجزء الثاني، وأسئلة عامة على القصة.">
 <meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
 <meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/arabic-aam-qissa.html">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="مذكرة">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="قصة الأيام — طه حسين (عام) — الصف الثالث الثانوي">
-<meta name="twitter:description" content="قصة الأيام لطه حسين للصف الثالث الثانوي (عام): المداخل، والجزء الأول، والجزء الثاني، وأسئلة عامة.">
+<meta name="twitter:description" content="قصة الأيام لطه حسين للصف الثالث الثانوي (عام): المداخل الضرورية، وفصول الجزء الأول والجزء الثاني، وأسئلة عامة على القصة.">
 <meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
     <link rel="stylesheet" href="site-fixes.css">
 </head><body>
 <header>
   <a class="brand" href="index.html"><span class="brand-mark">📚</span> اللغة العربية (عام)</a>
-  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a> <a class="home-link" href="arabic-aam.html">قسم العربي (عام)</a></nav>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a> <a class="home-link" href="arabic-aam.html">قسم العربي (عام)</a> <a class="home-link" href="arabic-aam-qissa.html">قصة الأيام</a></nav>
 </header>
 <main class="wrap">
 <section class="hero">
@@ -109,47 +158,42 @@ body.light-mode .chapter-card:hover .chapter-link{color:#17130a}
 <h1>قصة <span>الأيام</span></h1>
 <p>قصة «الأيام» لعميد الأدب العربي طه حسين، المقرَّرة على الصف الثالث الثانوي: المداخل الضرورية، والجزء الأول أحد عشر فصلًا، والجزء الثاني أحد عشر فصلًا، وأسئلة عامة على القصة.</p>
 <div class="stats"><span class="stat">الجزء الأول <b>١١ فصلًا</b></span><span class="stat">الجزء الثاني <b>١١ فصلًا</b></span><span class="stat">المداخل <b>٤</b></span></div></section>
-<section class="section" style="padding-bottom:0"><p class="aam-note">المحتوى لسه مش منشور: الصفحة دي فيها <b>فهرس فصول القصة</b> بس، بأسماء الفصول زي ما هي في الكتاب. شرح كل فصل وأسئلته هيتبنوا في المرحلة الجاية.</p></section>
-<section class="section">
-<h2>مداخل <span>ضرورية</span></h2>
-<div class="lesson-row"><div class="lesson-info"><h3>فن السيرة الذاتية</h3><p>مدخل للقصة: فن السيرة الذاتية، وأسلوب طه حسين، والأسس التربوية لتدريسها.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>طه حسين: خصائص أسلوبية</h3><p>مدخل للقصة: فن السيرة الذاتية، وأسلوب طه حسين، والأسس التربوية لتدريسها.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>الأسس التربوية لتدريس «الأيام»</h3><p>مدخل للقصة: فن السيرة الذاتية، وأسلوب طه حسين، والأسس التربوية لتدريسها.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>كلمة المؤلف</h3><p>مدخل للقصة: فن السيرة الذاتية، وأسلوب طه حسين، والأسس التربوية لتدريسها.</p></div><span class="pill">قريباً</span></div>
+<section class="section"><h2>مداخل <span>ضرورية</span></h2>
+<div class="lesson-row"><div class="lesson-info"><h3>مدخل 1 — فن السيرة الذاتية</h3><p>مدخل للقصة: ما السيرة الذاتية، ودوافع كتابتها، ولماذا تُكتب في صورة رواية.</p></div><a class="chapter-link" href="arabic-aam-qissa-m1.html">افتح</a></div>
+<div class="lesson-row"><div class="lesson-info"><h3>مدخل 2 — طه حسين: خصائص أسلوبية</h3><p>مدخل للقصة: أسلوب طه حسين، وضمير الغائب، والموسيقى، والعالم الذي يُرسم بالسمع.</p></div><a class="chapter-link" href="arabic-aam-qissa-m2.html">افتح</a></div>
+<div class="lesson-row"><div class="lesson-info"><h3>مدخل 3 — الأسس التربوية لتدريس «الأيام»</h3><p>مدخل للقصة: الكتاب ذو الموضوع الواحد، ومعايير اختيار «الأيام»، وأخطاء شائعة في تدريسه.</p></div><a class="chapter-link" href="arabic-aam-qissa-m3.html">افتح</a></div>
+<div class="lesson-row"><div class="lesson-info"><h3>مدخل 4 — كلمة المؤلف</h3><p>كلمة طه حسين التي قدّم بها كتابه: كيف أملاه، وكيف نُشر، وإلى من أهداه.</p></div><a class="chapter-link" href="arabic-aam-qissa-m4.html">افتح</a></div>
 </section>
-<section class="section">
-<h2>الجزء <span>الأول</span></h2>
-<div class="lesson-row"><div class="lesson-info"><h3>خيالات الطفولة</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>ذاكرة صبي</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>أسرتي</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>مرارة الفشل</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>الشيخ الصغير</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>سعادة لا تدوم</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>الاستعداد للأزهر</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>العلم بين مكانتين</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>سهام القدر</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>بشرى صادقة</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>بين أب وابنته</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
+<section class="section"><h2>الجزء <span>الأول</span></h2>
+<div class="lesson-row"><div class="lesson-info"><h3>1 — خيالات الطفولة</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>2 — ذاكرة صبي</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>3 — أسرتي</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>4 — مرارة الفشل</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>5 — الشيخ الصغير</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>6 — سعادة لا تدوم</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>7 — الاستعداد للأزهر</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>8 — العلم بين مكانتين</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>9 — سهام القدر</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>10 — بشرى صادقة</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>11 — بين أب وابنته</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
 </section>
-<section class="section">
-<h2>الجزء <span>الثاني</span></h2>
-<div class="lesson-row"><div class="lesson-info"><h3>من البيت إلى الأزهر</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>حب الصبي للأزهر</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>وحدة الصبي في غرفته</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>الحاج علي وشباب الأزهر</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>الإمام محمد عبده والأزهر</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>انتساب الصبي للأزهر</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>قسوة الوحدة</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>فرحة الصبي</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>تغير حياة الصبي</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>تمرد الصبي</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
-<div class="lesson-row"><div class="lesson-info"><h3>إقبال الصبي على الأدب</h3><p>أحداث الفصل وشرحه وأسئلته.</p></div><span class="pill">قريباً</span></div>
+<section class="section"><h2>الجزء <span>الثاني</span></h2>
+<div class="lesson-row"><div class="lesson-info"><h3>1 — من البيت إلى الأزهر</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>2 — حب الصبي للأزهر</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>3 — وحدة الصبي في غرفته</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>4 — الحاج علي وشباب الأزهر</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>5 — الإمام محمد عبده والأزهر</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>6 — انتساب الصبي للأزهر</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>7 — قسوة الوحدة</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>8 — فرحة الصبي</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>9 — تغير حياة الصبي</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>10 — تمرد الصبي</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
+<div class="lesson-row"><div class="lesson-info"><h3>11 — إقبال الصبي على الأدب</h3><p>أحداث الفصل، وشخصياته، ومواقفه المهمة، وأسئلته بإجاباتها.</p></div><span class="pill">قريباً</span></div>
 </section>
-<section class="section">
-<h2>أسئلة <span>عامة</span></h2>
-<div class="lesson-row"><div class="lesson-info"><h3>أسئلة عامة على القصة</h3><p>أسئلة على القصة كلها زي ما هي في آخر الكتاب.</p></div><span class="pill">قريباً</span></div>
+<section class="section"><h2>أسئلة <span>عامة</span></h2>
+<div class="lesson-row"><div class="lesson-info"><h3>أسئلة عامة على القصة</h3><p>أسئلة على القصة كلها بإجاباتها.</p></div><span class="pill">قريباً</span></div>
 </section>
-<p class="src"><b>المصدر:</b> كتاب اللغة العربية — الصف الثالث الثانوي، وزارة التربية والتعليم والتعليم الفني، طبعة ٢٠٢٦/٢٠٢٧ (فهرس الكتاب)، وقصة «الأيام» لطه حسين المقرَّرة على الصف. الفهرس مكتوب زي ما هو في الكتاب، من غير أرقام صفحات.</p>
+<div class="lesson-nav"><a href="arabic-aam.html">→ قسم العربي (عام)</a><a href="index.html">→ الرئيسية</a></div>
 </main>
 <footer>اللغة العربية — الصف الثالث الثانوي (عام)</footer>
 <script src="progress.js"></script>
