@@ -1,0 +1,218 @@
+/* ==========================================================
+   بنوك الأسئلة — الشكل التفاعلي الموحد لكل البنوك
+   بيشتغل على أي .bank-items details.qa بعد ما bank-data.js يرسم الأسئلة
+   اختيار من متعدد: اختار → «صحح» → أخضر/أحمر
+   مقالي: «شوف الإجابة» / «اخفي الإجابة»
+   النصوص بتتظبط dir=auto عشان العربي والإنجليزي والفرنساوي يظهروا صح
+   ========================================================== */
+(function () {
+  "use strict";
+
+  if (window.__MZK_BANK_INTERACTIVE__) return;
+  window.__MZK_BANK_INTERACTIVE__ = true;
+
+  var CSS = [
+    ".iq-card{padding:15px;margin:14px 0;background:rgba(128,128,128,.06);border:1px solid rgba(128,128,128,.28);border-radius:13px}",
+    ".iq-q{font-size:16px;font-weight:700;margin-bottom:10px;line-height:1.9;display:block}",
+    ".iq-q .iq-n{color:#e8bd4c;margin-inline-end:6px}",
+    ".iq-q .iq-t{unicode-bidi:isolate}",
+    ".iq-q .iq-src{display:block;font-weight:400;font-size:12px;opacity:.65;margin-top:4px}",
+    ".iq-opts{display:grid;gap:8px;margin:10px 0}",
+    ".iq-opt{display:flex;gap:10px;align-items:center;padding:11px 13px;border:1px solid rgba(128,128,128,.4);border-radius:11px;background:rgba(128,128,128,.05);cursor:pointer;font-size:15px;line-height:1.7}",
+    ".iq-opt input{margin:0;accent-color:#e8bd4c;flex:none;order:3}",
+    ".iq-l{flex:none;font-weight:700;color:#e8bd4c}",
+    ".iq-tx{flex:1;unicode-bidi:isolate;text-align:start}",
+    ".iq-opt.ok{border-color:#2f7a4d;background:rgba(47,122,77,.14)}",
+    ".iq-opt.bad{border-color:#a33;background:rgba(170,51,51,.12)}",
+    ".iq-check{margin-top:6px;border:0;border-radius:11px;padding:11px 20px;font-weight:700;background:#e8bd4c;color:#16120a;cursor:pointer;font-size:15px}",
+    ".iq-fb{margin-top:10px;font-size:14px;font-weight:700}",
+    ".iq-fb.good{color:#2f7a4d}.iq-fb.bad{color:#c0392b}",
+    ".iq-ans{margin-top:10px;padding:12px 14px;border-radius:11px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.3);font-size:14px;line-height:1.9}",
+    ".iq-ans[hidden]{display:none}",
+    ".iq-ans p{margin:6px 0}",
+    ".iq-show{margin-top:6px;border:1px solid rgba(128,128,128,.4);border-radius:11px;padding:10px 16px;background:transparent;color:#b8860b;font-weight:700;cursor:pointer;font-size:14px}"
+  ].join("");
+
+  function injectStyle() {
+    if (document.getElementById("iq-style2")) return;
+    var st = document.createElement("style");
+    st.id = "iq-style2";
+    st.textContent = CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function isLatinOnly(text) {
+    var t = String(text || "");
+    if (/[\u0600-\u06FF]/.test(t)) return false;
+    return /[A-Za-zÀ-ÿ]/.test(t);
+  }
+
+  function setDir(el, text) {
+    el.setAttribute("dir", isLatinOnly(text) ? "ltr" : "auto");
+    el.style.unicodeBidi = "isolate";
+  }
+
+  function cloneBlock(el) {
+    if (!el) return null;
+    var box = document.createElement("p");
+    box.className = el.className;
+    box.innerHTML = el.innerHTML;
+    setDir(box, el.textContent);
+    return box;
+  }
+
+  function build(d) {
+    var sum = d.querySelector("summary");
+    if (!sum) return;
+
+    var ul = d.querySelector("ul.bank-opts");
+    var ansP = d.querySelector(".bank-ans");
+    var explP = d.querySelector(".bank-expl");
+
+    var card = document.createElement("div");
+    card.className = "iq-card";
+
+    var head = document.createElement("div");
+    head.className = "iq-q";
+
+    var src = sum.querySelector("span");
+    var raw = sum.cloneNode(true);
+    if (src && raw.querySelector("span")) raw.querySelector("span").remove();
+
+    var txt = raw.textContent.trim();
+    var m = txt.match(/^([٠-٩0-9]+\s*[.\-])\s*([\s\S]*)$/);
+    var num = m ? m[1] : "";
+    var bodyTxt = m ? m[2] : txt;
+
+    var nEl = document.createElement("span");
+    nEl.className = "iq-n";
+    nEl.textContent = num;
+
+    var tEl = document.createElement("span");
+    tEl.className = "iq-t";
+    tEl.textContent = bodyTxt;
+    setDir(tEl, bodyTxt);
+
+    var sEl = document.createElement("span");
+    sEl.className = "iq-src";
+    if (src) sEl.innerHTML = src.innerHTML;
+
+    head.appendChild(nEl);
+    head.appendChild(tEl);
+    head.appendChild(sEl);
+    card.appendChild(head);
+
+    var box = document.createElement("div");
+    box.className = "iq-ans";
+    box.hidden = true;
+    var a1 = cloneBlock(ansP), a2 = cloneBlock(explP);
+    if (a1) box.appendChild(a1);
+    if (a2) box.appendChild(a2);
+
+    if (!ul) {
+      var bShow = document.createElement("button");
+      bShow.type = "button";
+      bShow.className = "iq-show";
+      bShow.textContent = "شوف الإجابة";
+      bShow.addEventListener("click", function () {
+        box.hidden = !box.hidden;
+        bShow.textContent = box.hidden ? "شوف الإجابة" : "اخفي الإجابة";
+      });
+      card.appendChild(bShow);
+      card.appendChild(box);
+      d.parentNode.replaceChild(card, d);
+      return;
+    }
+
+    var lis = [].slice.call(ul.querySelectorAll("li"));
+    var correct = -1;
+    lis.forEach(function (li, i) { if (li.classList.contains("ok")) correct = i; });
+
+    var opts = document.createElement("div");
+    opts.className = "iq-opts";
+    var name = "iq" + (Math.random().toString(36).slice(2, 8));
+
+    lis.forEach(function (li, i) {
+      var lab = document.createElement("label");
+      lab.className = "iq-opt";
+
+      var letNode = li.querySelector(".l");
+      var letter = letNode ? letNode.textContent.trim() : "";
+
+      var copy = li.cloneNode(true);
+      var l2 = copy.querySelector(".l");
+      if (l2) l2.remove();
+
+      var lEl = document.createElement("span");
+      lEl.className = "iq-l";
+      lEl.textContent = letter;
+
+      var txEl = document.createElement("span");
+      txEl.className = "iq-tx";
+      txEl.innerHTML = copy.innerHTML.trim();
+      setDir(txEl, copy.textContent);
+
+      var inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = name;
+      inp.value = String(i);
+
+      lab.appendChild(lEl);
+      lab.appendChild(txEl);
+      lab.appendChild(inp);
+      opts.appendChild(lab);
+    });
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "iq-check";
+    btn.textContent = "صحح";
+
+    var fb = document.createElement("div");
+    fb.className = "iq-fb";
+
+    btn.addEventListener("click", function () {
+      var sel = opts.querySelector("input:checked");
+      if (!sel) {
+        fb.className = "iq-fb bad";
+        fb.textContent = "اختار إجابة الأول.";
+        return;
+      }
+      var pick = parseInt(sel.value, 10);
+      var labs = [].slice.call(opts.querySelectorAll(".iq-opt"));
+      labs.forEach(function (l, i) {
+        l.classList.remove("ok", "bad");
+        if (i === correct) l.classList.add("ok");
+        else if (i === pick) l.classList.add("bad");
+      });
+      if (pick === correct) {
+        fb.className = "iq-fb good";
+        fb.textContent = "✓ صح";
+      } else {
+        fb.className = "iq-fb bad";
+        fb.textContent = "✗ غلط — الإجابة الصح معلّمة بالأخضر";
+      }
+      box.hidden = false;
+    });
+
+    card.appendChild(opts);
+    card.appendChild(btn);
+    card.appendChild(fb);
+    card.appendChild(box);
+    d.parentNode.replaceChild(card, d);
+  }
+
+  function run() {
+    injectStyle();
+    [].slice.call(document.querySelectorAll(".bank-items details.qa")).forEach(build);
+  }
+
+  document.addEventListener("bankItemsReady", run);
+  if (document.readyState !== "loading") run();
+  else document.addEventListener("DOMContentLoaded", run);
+
+  window.addEventListener("load", run);
+  setTimeout(run, 1200);
+
+  window.BankInteractive = { run: run };
+})();

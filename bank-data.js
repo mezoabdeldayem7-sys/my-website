@@ -80,3 +80,14 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
 })();
+
+/* الشكل التفاعلي الموحد لكل البنوك (اختيار + صحح + شوف الإجابة) */
+(function () {
+  if (window.__MZK_BANK_INTERACTIVE_LOADER__) return;
+  window.__MZK_BANK_INTERACTIVE_LOADER__ = true;
+  if (document.querySelector('script[src*="bank-interactive.js"]')) return;
+  var s = document.createElement("script");
+  s.src = "bank-interactive.js?v=1";
+  s.async = false;
+  (document.head || document.documentElement).appendChild(s);
+})();
