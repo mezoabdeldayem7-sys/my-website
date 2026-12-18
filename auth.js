@@ -164,6 +164,8 @@
 
   // فحص خفيف: مرة كل ٥ دقايق في نفس المتصفح
   function guard() {
+    // لو حارس الصفحات (guard.js) شغّال، هو اللي بيتعامل مع المحظور على كل الصفحات
+    if (document.querySelector('script[src*="guard.js"]')) return;
     var session = readSession();
     if (!session) return;
     var last = 0;
