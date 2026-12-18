@@ -427,7 +427,7 @@ body.light-mode .dash-dot{stroke:#fff}
               <input id="adId" type="hidden">
               <div class="grid">
                 <div><label for="title">عنوان الإعلان *</label><input id="title" maxlength="100" required><div class="count-hint" id="titleCount">0 / 100</div></div>
-                <div><label for="placement">مكان الظهور</label><select id="placement"><option value="home-top">أعلى الصفحة الرئيسية</option><option value="home-middle">وسط الصفحة الرئيسية</option><option value="home-bottom">أسفل الصفحة الرئيسية</option><option value="all-pages">كل الصفحات (داخل المحتوى)</option><option value="floating">إعلان عائم ثابت فوق الصفحات</option><option value="interstitial">شاشة البداية (بتظهر أول ما الموقع يفتح وتتقفل بزر ×)</option></select></div>
+                <div><label for="placement">مكان الظهور</label><select id="placement"><option value="home-top">أعلى الصفحة الرئيسية</option><option value="home-middle">وسط الصفحة الرئيسية</option><option value="home-bottom">أسفل الصفحة الرئيسية</option><option value="home-cards">الرئيسية — بين كروت المواد (بعد الصف الثاني)</option><option value="subject-card">داخل/جنب كارت مادة واحدة في الرئيسية</option><option value="all-pages">كل الصفحات (داخل المحتوى)</option><option value="lesson-top">أعلى صفحة الدرس (تحت العنوان)</option><option value="lesson-bottom">آخر صفحة الدرس (قبل الفوتر)</option><option value="index-after-5">صفحات الفهرس وقوائم الدروس (بعد كل ٥ دروس)</option><option value="exams-top">أعلى صفحة الاختبارات</option><option value="bank-sections">بنوك الأسئلة (بين الأقسام)</option><option value="sidebar">شريط جانبي ثابت (كمبيوتر فقط)</option><option value="floating">إعلان عائم ثابت فوق الصفحات</option><option value="interstitial">شاشة البداية (بتظهر أول ما الموقع يفتح وتتقفل بزر ×)</option></select></div><div id="subjectWrap" class="hidden"><label for="subjectPick">المادة (لإعلان كارت مادة واحدة)</label><select id="subjectPick"><option value="physics">الفيزياء</option><option value="chemistry">الكيمياء</option><option value="biology">الأحياء</option><option value="geology">الجيولوجيا</option><option value="math">الرياضيات</option><option value="history">التاريخ</option><option value="geography">الجغرافيا</option><option value="statistics">الإحصاء</option><option value="english">اللغة الإنجليزية</option><option value="arabic">اللغة العربية (أزهر)</option><option value="arabic-aam">اللغة العربية (عام)</option><option value="french">الفرنساوي</option><option value="quran">القرآن الكريم</option><option value="tafsir">التفسير</option><option value="mirath">الميراث (الفرائض)</option><option value="hadith">الحديث</option><option value="tawheed">التوحيد</option><option value="fiqh">الفقه</option></select></div>
                 <div class="full"><label for="description">وصف الإعلان</label><textarea id="description" maxlength="500"></textarea><div class="count-hint" id="descCount">0 / 500</div></div>
                 <div class="full smallmuted">الإعلان العائم يظل ثابتًا أثناء التمرير والتنقل بين صفحات الموقع، ويمكن للزائر إغلاقه بزر ×.</div>
                 <div class="full">
@@ -461,7 +461,7 @@ body.light-mode .dash-dot{stroke:#fff}
           <div class="toolbar"><div><h2 style="margin:0">الإعلانات الحالية</h2><div class="smallmuted">ابحث أو فلتر، ثم عدّل أو أوقف أو احذف أو عاين.</div></div><button id="refreshBtn" class="btn secondary" type="button">تحديث القائمة</button></div>
           <div class="list-toolbar">
             <input id="adSearch" type="search" placeholder="ابحث بالعنوان أو الوصف أو الرابط...">
-            <select id="filterPlacement"><option value="all">كل أماكن الظهور</option><option value="home-top">أعلى الرئيسية</option><option value="home-middle">وسط الرئيسية</option><option value="home-bottom">أسفل الرئيسية</option><option value="all-pages">كل الصفحات</option><option value="floating">عائم</option><option value="interstitial">شاشة البداية</option></select>
+            <select id="filterPlacement"><option value="all">كل أماكن الظهور</option><option value="home-top">أعلى الرئيسية</option><option value="home-middle">وسط الرئيسية</option><option value="home-bottom">أسفل الرئيسية</option><option value="home-cards">بين كروت المواد</option><option value="subject-card">كارت مادة واحدة</option><option value="all-pages">كل الصفحات</option><option value="lesson-top">أعلى الدرس</option><option value="lesson-bottom">آخر الدرس</option><option value="index-after-5">الفهرس (بعد كل ٥)</option><option value="exams-top">أعلى الاختبارات</option><option value="bank-sections">بين أقسام البنك</option><option value="sidebar">شريط جانبي</option><option value="floating">عائم</option><option value="interstitial">شاشة البداية</option></select>
             <select id="filterStatus"><option value="all">كل الحالات</option><option value="visible">ظاهر الآن</option><option value="published">منشور</option><option value="draft">مسودة</option><option value="paused">موقوف</option></select>
             <select id="sortBy"><option value="newest">الأحدث أولًا</option><option value="oldest">الأقدم أولًا</option><option value="title">أبجديًا بالعنوان</option></select>
             <button id="clearFilters" class="btn secondary" type="button">مسح الفلاتر</button>
@@ -596,13 +596,53 @@ const $ = id => document.getElementById(id);
 /* ===== أدوات مساعدة جديدة (إحصائيات، فلترة، معاينة، مظهر) ===== */
 const PLACEMENTS = {
   "home-top":"أعلى الصفحة الرئيسية","home-middle":"وسط الصفحة الرئيسية",
-  "home-bottom":"أسفل الصفحة الرئيسية","all-pages":"كل الصفحات (داخل المحتوى)",
+  "home-bottom":"أسفل الصفحة الرئيسية",
+  "home-cards":"الرئيسية — بين كروت المواد (بعد الصف الثاني)",
+  "subject-card":"داخل/جنب كارت مادة واحدة",
+  "all-pages":"كل الصفحات (داخل المحتوى)",
+  "lesson-top":"أعلى صفحة الدرس (تحت العنوان)",
+  "lesson-bottom":"آخر صفحة الدرس (قبل الفوتر)",
+  "index-after-5":"صفحات الفهرس وقوائم الدروس (بعد كل ٥ دروس)",
+  "exams-top":"أعلى صفحة الاختبارات",
+  "bank-sections":"بنوك الأسئلة (بين الأقسام)",
+  "sidebar":"شريط جانبي ثابت (كمبيوتر فقط)",
   "floating":"إعلان عائم",
   "interstitial":"شاشة البداية"
 };
 const adFilters = { q:"", placement:"all", status:"all", sort:"newest" };
 
-function placementLabel(value) { return PLACEMENTS[value] || "مكان غير محدد"; }
+const SUBJECT_LABELS = {
+  "physics":"الفيزياء","chemistry":"الكيمياء","biology":"الأحياء","geology":"الجيولوجيا",
+  "math":"الرياضيات","history":"التاريخ","geography":"الجغرافيا","statistics":"الإحصاء",
+  "english":"اللغة الإنجليزية","arabic":"اللغة العربية (أزهر)","arabic-aam":"اللغة العربية (عام)",
+  "french":"الفرنساوي","quran":"القرآن الكريم","tafsir":"التفسير","mirath":"الميراث (الفرائض)",
+  "hadith":"الحديث","tawheed":"التوحيد","fiqh":"الفقه"
+};
+
+function placementLabel(value) {
+  const raw = String(value || "");
+  if (raw.indexOf("subject-card:") === 0) {
+    const key = raw.slice("subject-card:".length);
+    return "كارت مادة: " + (SUBJECT_LABELS[key] || key);
+  }
+  return PLACEMENTS[raw] || "مكان غير محدد";
+}
+
+/* المادة بتتحفظ جوه نفس عمود placement: subject-card:physics */
+function placementForSave() {
+  const base = $("placement").value;
+  if (base !== "subject-card") return base;
+  const pick = $("subjectPick");
+  const key = pick ? pick.value : "";
+  return key ? "subject-card:" + key : "subject-card";
+}
+
+function syncSubjectPicker() {
+  const wrap = $("subjectWrap");
+  if (!wrap) return;
+  const isSubject = $("placement").value === "subject-card";
+  wrap.classList.toggle("hidden", !isSubject);
+}
 
 function setText(id, value) { const el = $(id); if (el) el.textContent = value; }
 
@@ -1113,7 +1153,7 @@ function getFormData() {
     description: $("description").value.trim(),
     image_url: currentImageUrl,
     link_url: linkUrl,
-    placement: $("placement").value,
+    placement: placementForSave(),
     start_at: start || null,
     end_at: end || null,
     status: $("status").value,
@@ -1166,6 +1206,7 @@ $("adForm").addEventListener("submit", async event => {
 function resetForm() {
   $("adForm").reset();
   $("adId").value = "";
+  syncSubjectPicker();
   currentImageUrl = "";
   selectedImageFile = null;
   clearImageSelection();
@@ -1189,7 +1230,14 @@ function matchesFilters(ad) {
       .join(" ").toLowerCase();
     if (!haystack.includes(query)) return false;
   }
-  if (adFilters.placement !== "all" && (ad.placement || "") !== adFilters.placement) return false;
+  if (adFilters.placement !== "all") {
+    const actual = String(ad.placement || "");
+    const wanted = adFilters.placement;
+    const ok = wanted === "subject-card"
+      ? actual.indexOf("subject-card") === 0
+      : actual === wanted;
+    if (!ok) return false;
+  }
   if (adFilters.status !== "all") {
     if (adFilters.status === "visible") {
       if (!adVisibility(ad).visible) return false;
@@ -1313,7 +1361,7 @@ function currentFormData() {
     description: $("description").value.trim(),
     image_url: image && image.classList.contains("visible") ? (image.getAttribute("src") || "") : "",
     link_url: $("linkUrl").value.trim(),
-    placement: $("placement").value,
+    placement: placementForSave(),
     start_at: $("startAt").value,
     end_at: $("endAt").value,
     status: $("status").value,
@@ -1408,7 +1456,14 @@ function editAd(id) {
   $("description").value = data.description || "";
   showCurrentImage(data.image_url || "");
   $("linkUrl").value = data.link_url || "";
-  $("placement").value = data.placement || "home-top";
+  const rawPlacement = String(data.placement || "home-top");
+  if (rawPlacement.indexOf("subject-card:") === 0) {
+    $("placement").value = "subject-card";
+    $("subjectPick").value = rawPlacement.slice("subject-card:".length);
+  } else {
+    $("placement").value = rawPlacement;
+  }
+  syncSubjectPicker();
   $("startAt").value = String(data.start_at || "").slice(0, 10);
   $("endAt").value = String(data.end_at || "").slice(0, 10);
   $("status").value = data.status || "draft";
@@ -1457,6 +1512,7 @@ $("adSearch").addEventListener("input", () => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => { adFilters.q = $("adSearch").value; renderAds(); }, 120);
 });
+$("placement").addEventListener("change", syncSubjectPicker);
 $("filterPlacement").addEventListener("change", event => { adFilters.placement = event.target.value; renderAds(); });
 $("filterStatus").addEventListener("change", event => { adFilters.status = event.target.value; renderAds(); });
 $("sortBy").addEventListener("change", event => { adFilters.sort = event.target.value; renderAds(); });
@@ -1479,7 +1535,7 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !$("previewModal").classList.contains("hidden")) closePreview();
 });
 
-["title", "description", "linkUrl", "startAt", "endAt", "placement", "status", "active"].forEach(id => {
+["title", "description", "linkUrl", "startAt", "endAt", "placement", "subjectPick", "status", "active"].forEach(id => {
   const element = $(id);
   if (!element) return;
   element.addEventListener("input", updateLivePreview);
