@@ -1,8 +1,8 @@
 /* ==========================================================
  قفل بنوك الأسئلة — مذكرة
  بيتحمّل بعد guard.js في صفحات البنوك. بيتأكد إن الطالب فاتح
- البنك (بكود أو فتح يدوي)، ولو مش فاتح بيغطي الصفحة بصندوق
- إدخال الكود. المفتاح هنا هو المفتاح العام (publishable) بس.
+ البنك (دفع أو كود)، ولو مش فاتح بيوري صفحة طلب الدفع.
+ المفتاح هنا هو المفتاح العام (publishable) بس.
  ========================================================== */
 (function () {
   "use strict";
@@ -30,6 +30,16 @@
     } catch (e) { return null; }
   }
 
+  function uidFromToken(token) {
+    try {
+      var p = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      var json = decodeURIComponent(atob(p).split("").map(function (c) {
+        return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(""));
+      return JSON.parse(json).sub || null;
+    } catch (e) { return null; }
+  }
+
   function call(path, token, body) {
     var ctrl = null, timer = null;
     var opts = { method: "POST", headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" } };
@@ -38,7 +48,7 @@
     if (typeof AbortController === "function") {
       ctrl = new AbortController();
       opts.signal = ctrl.signal;
-      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 8000);
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 12000);
     }
     return fetch(SUPABASE_URL + path, opts).then(function (res) {
       if (timer) clearTimeout(timer);
@@ -50,92 +60,254 @@
     }, function () { if (timer) clearTimeout(timer); return null; });
   }
 
+  function uploadProof(token, file) {
+    var uid = uidFromToken(token);
+    if (!uid) return Promise.resolve({ ok: false, path: null });
+    var ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+    var path = uid + "/" + scope + "-" + Date.now() + "." + ext;
+    var url = SUPABASE_URL + "/storage/v1/object/payment-proofs/" + path.split("/").map(encodeURIComponent).join("/");
+    return fetch(url, {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: "Bearer " + token,
+        "Content-Type": file.type || "image/jpeg",
+        "x-upsert": "false"
+      },
+      body: file
+    }).then(function (res) {
+      return { ok: res.ok, path: res.ok ? path : null };
+    }, function () { return { ok: false, path: null }; });
+  }
+
   var CSS = [
     "html.mzk-lock-on,html.mzk-lock-on body{background:#080b11!important;overflow:hidden!important}",
     "html.mzk-lock-on body{visibility:hidden!important}",
-    ".mzk-lock{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;",
-    "padding:20px;background:#080b11;direction:rtl;visibility:visible!important;",
+    ".mzk-lock{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-start;justify-content:center;",
+    "padding:24px 18px;background:#080b11;direction:rtl;visibility:visible!important;overflow:auto;",
     "font-family:Cairo,Tajawal,system-ui,-apple-system,'Segoe UI',sans-serif}",
-    ".mzk-lock-card{width:min(520px,100%);box-sizing:border-box;background:#111824;text-align:center;",
-    "border:1px solid rgba(233,196,106,.22);border-radius:22px;padding:32px 24px 26px;box-shadow:0 26px 70px rgba(0,0,0,.55)}",
-    ".mzk-lock-ico{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;",
+    ".mzk-lock-card{width:min(560px,100%);box-sizing:border-box;background:#111824;text-align:right;",
+    "border:1px solid rgba(233,196,106,.22);border-radius:22px;padding:26px 22px 22px;box-shadow:0 26px 70px rgba(0,0,0,.55);margin:auto}",
+    ".mzk-lock-ico{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;",
     "justify-content:center;background:rgba(233,196,106,.10);border:1px solid rgba(233,196,106,.30)}",
-    ".mzk-lock-card h1{margin:0 0 8px;font-size:23px;color:#e9c46a;font-weight:800}",
-    ".mzk-lock-card p{margin:0 0 18px;font-size:14px;line-height:1.9;color:#aeb9c9}",
-    ".mzk-lock-in{display:flex;gap:8px;flex-wrap:wrap}",
-    ".mzk-lock-in input{flex:1 1 190px;min-width:0;background:#0c1219;color:#f4f6fa;border:1px solid rgba(174,185,201,.28);",
-    "border-radius:12px;padding:13px 14px;font-family:inherit;font-size:16px;letter-spacing:2px;text-align:center;outline:none}",
-    ".mzk-lock-in input:focus{border-color:#e9c46a;box-shadow:0 0 0 3px rgba(233,196,106,.12)}",
-    ".mzk-lock-btn{flex:0 0 auto;font-family:inherit;font-size:14px;font-weight:700;color:#1a1206;background:#e9c46a;",
-    "border:0;border-radius:12px;padding:13px 24px;cursor:pointer}",
-    ".mzk-lock-btn:hover{background:#f0d489}.mzk-lock-btn[disabled]{opacity:.6;cursor:progress}",
-    ".mzk-lock-msg{margin-top:12px;font-size:13px;line-height:1.8;min-height:20px}",
-    ".mzk-lock-wa{margin-top:16px;font-size:12.5px;color:#aeb9c9}",
-    ".mzk-lock-wa a{color:#e9c46a;text-decoration:none;border-bottom:1px dashed rgba(233,196,106,.55)}"
+    ".mzk-lock-card h1{margin:0 0 6px;font-size:21px;color:#e9c46a;font-weight:800;text-align:center}",
+    ".mzk-lock-card .mzk-sub{margin:0 0 16px;font-size:13.5px;line-height:1.8;color:#aeb9c9;text-align:center}",
+    ".mzk-price{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}",
+    ".mzk-chip{font-size:12.5px;color:#f2e3b6;background:rgba(233,196,106,.10);border:1px solid rgba(233,196,106,.28);border-radius:9px;padding:6px 11px}",
+    ".mzk-pay{background:#0c1219;border:1px solid rgba(174,185,201,.18);border-radius:14px;padding:12px 14px;margin:0 0 14px}",
+    ".mzk-pay-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-size:13.5px;color:#d6dee9}",
+    ".mzk-pay-row+.mzk-pay-row{border-top:1px dashed rgba(174,185,201,.16)}",
+    ".mzk-pay-num{direction:ltr;font-family:monospace;font-size:15px;color:#ffdf83;letter-spacing:.6px}",
+    ".mzk-copy{font-family:inherit;font-size:11.5px;color:#1a1206;background:#e9c46a;border:0;border-radius:8px;padding:5px 9px;cursor:pointer}",
+    ".mzk-note{font-size:12.5px;color:#aeb9c9;line-height:1.8;margin:0 0 14px}",
+    ".mzk-field{margin:0 0 12px}",
+    ".mzk-field label{display:block;font-size:12.5px;color:#aeb9c9;margin:0 0 6px}",
+    ".mzk-in{width:100%;box-sizing:border-box;background:#0c1219;color:#f4f6fa;border:1px solid rgba(174,185,201,.28);",
+    "border-radius:12px;padding:12px 14px;font-family:inherit;font-size:15px;outline:none}",
+    ".mzk-in:focus{border-color:#e9c46a;box-shadow:0 0 0 3px rgba(233,196,106,.12)}",
+    ".mzk-file{width:100%;box-sizing:border-box;background:#0c1219;color:#c9d3e0;border:1px dashed rgba(174,185,201,.35);",
+    "border-radius:12px;padding:11px 12px;font-family:inherit;font-size:13px}",
+    ".mzk-btn{width:100%;font-family:inherit;font-size:15px;font-weight:800;color:#1a1206;background:#e9c46a;",
+    "border:0;border-radius:12px;padding:14px;cursor:pointer;margin-top:4px}",
+    ".mzk-btn:hover{background:#f0d489}.mzk-btn[disabled]{opacity:.6;cursor:progress}",
+    ".mzk-msg{margin-top:11px;font-size:13px;line-height:1.8;min-height:20px}",
+    ".mzk-status{background:rgba(233,196,106,.08);border:1px solid rgba(233,196,106,.28);border-radius:14px;",
+    "padding:14px;margin:0 0 14px;font-size:13.5px;line-height:1.9;color:#e8eef7}",
+    ".mzk-status b{color:#ffdf83}",
+    ".mzk-support{margin-top:14px;font-size:12.5px;color:#aeb9c9;text-align:center;line-height:1.9}",
+    ".mzk-support a{color:#e9c46a;text-decoration:none;border-bottom:1px dashed rgba(233,196,106,.55)}",
+    ".mzk-alt{margin-top:12px;text-align:center;font-size:12.5px}",
+    ".mzk-alt button{background:none;border:0;color:#9fb0c4;font-family:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline}",
+    ".mzk-code{margin-top:12px;display:none}",
+    ".mzk-code.on{display:block}"
   ].join("");
 
-  var ICON = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e9c46a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path><circle cx="12" cy="15" r="1.2"></circle></svg>';
+  var ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e9c46a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"></rect><path d="M2.5 10.5h19"></path><path d="M6 14.5h4"></path></svg>';
 
-  function renderLock() {
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+
+  function statusText(st) {
+    if (st === "new") return "طلبك وصل وبيتراجع. البنك هيفتح على حسابك أول ما الدفع يتأكد.";
+    if (st === "approved") return "طلبك اتقبل والبنك اتفتح على حسابك. حدّث الصفحة.";
+    if (st === "rejected") return "الطلب ده اترفض.";
+    return "";
+  }
+
+  function render(info, session) {
     var paint = function () {
       var style = document.createElement("style");
       style.textContent = CSS;
       (document.head || root).appendChild(style);
       root.className = (root.className ? root.className + " " : "") + "mzk-lock-on";
 
+      var req = info && info.request;
+      var price = info && info.price != null ? info.price : 100;
+      var days = info && info.days != null ? info.days : 365;
+      var months = Math.max(1, Math.round(days / 30));
+
+      var payRows = "";
+      if (info && info.vodafone) {
+        payRows += '<div class="mzk-pay-row"><span>فودافون كاش</span><span class="mzk-pay-num">' + esc(info.vodafone) +
+          '</span><button class="mzk-copy" type="button" data-copy="' + esc(info.vodafone) + '">نسخ</button></div>';
+      }
+      if (info && info.instapay) {
+        payRows += '<div class="mzk-pay-row"><span>إنستاباي</span><span class="mzk-pay-num">' + esc(info.instapay) +
+          '</span><button class="mzk-copy" type="button" data-copy="' + esc(info.instapay) + '">نسخ</button></div>';
+      }
+      if (!payRows) {
+        payRows = '<div class="mzk-pay-row"><span>أرقام الدفع هتظهر هنا قريب. كلم الدعم على واتساب.</span></div>';
+      }
+
+      var statusBox = "";
+      var formOpen = true;
+      if (req && req.status === "new") {
+        statusBox = '<div class="mzk-status"><b>طلبك تحت المراجعة</b><br>' + statusText("new") +
+          '<br><span style="color:#9fb0c4;font-size:12.5px">الرقم اللي حوّلت منه: ' + esc(req.sender_number) +
+          ' · السعر: ' + ar(req.price_egp) + ' جنيه</span></div>';
+        formOpen = false;
+      } else if (req && req.status === "approved") {
+        statusBox = '<div class="mzk-status"><b>تم تأكيد الدفع ✓</b><br>' + statusText("approved") + '</div>';
+        formOpen = false;
+      } else if (req && req.status === "rejected") {
+        statusBox = '<div class="mzk-status"><b>الطلب اترفض</b><br>' + statusText("rejected") +
+          (req.note ? '<br>السبب: ' + esc(req.note) : '') + '<br>تقدر تبعت طلب جديد من تحت.</div>';
+      }
+
       var wrap = document.createElement("div");
       wrap.className = "mzk-lock";
       wrap.innerHTML = '<div class="mzk-lock-card">' +
         '<div class="mzk-lock-ico">' + ICON + "</div>" +
         "<h1>افتح بنك الأسئلة</h1>" +
-        "<p>اكتب الكود اللي وصلك بعد الدفع، والبنك هيفتح على حسابك لمدة سنة.</p>" +
-        '<div class="mzk-lock-in"><input id="mzk-lock-code" type="text" inputmode="text" autocomplete="off" ' +
-        'placeholder="اكتب الكود" maxlength="24" dir="ltr"></div>' +
-        '<div style="margin-top:10px"><button class="mzk-lock-btn" id="mzk-lock-go" type="button">تأكيد الكود</button></div>' +
-        '<div class="mzk-lock-msg" id="mzk-lock-msg"></div>' +
-        '<div class="mzk-lock-wa">الكود بيوصلك بعد الدفع. للتواصل <a href="' + WA + '" target="_blank" rel="noopener">واتساب</a></div>' +
+        '<p class="mzk-sub">حوّل المبلغ على الرقم اللي تحت، وبعدها ابعت الطلب مع صورة التحويل.</p>' +
+        '<div class="mzk-price"><span class="mzk-chip">السعر: ' + ar(price) + " جنيه</span>" +
+        '<span class="mzk-chip">المدة: ' + (months >= 12 ? "سنة" : ar(months) + " شهر") + "</span></div>" +
+        '<div class="mzk-pay">' + payRows + "</div>" +
+        (info && info.note ? '<p class="mzk-note">' + esc(info.note) + "</p>" : "") +
+        statusBox +
+        (formOpen ?
+          '<div class="mzk-field"><label for="mzk-sender">الرقم اللي حوّلت منه</label>' +
+          '<input class="mzk-in" id="mzk-sender" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="off"></div>' +
+          '<div class="mzk-field"><label for="mzk-proof">صورة تأكيد التحويل</label>' +
+          '<input class="mzk-file" id="mzk-proof" type="file" accept="image/*"></div>' +
+          '<button class="mzk-btn" id="mzk-pay-btn" type="button">ادفع الطلب</button>' +
+          '<div class="mzk-msg" id="mzk-msg"></div>'
+          : '<div class="mzk-msg" id="mzk-msg"></div>') +
+        '<div class="mzk-support">لو البنك ماتفتحش خلال ٢٤ ساعة كلم الدعم على ' +
+        '<a href="' + WA + '" target="_blank" rel="noopener">واتساب</a></div>' +
+        '<div class="mzk-alt"><button type="button" id="mzk-code-toggle">عندك كود اشتراك؟ اكتبه من هنا</button></div>' +
+        '<div class="mzk-code" id="mzk-code-box">' +
+        '<div class="mzk-field"><label for="mzk-code">كود الاشتراك</label>' +
+        '<input class="mzk-in" id="mzk-code" type="text" dir="ltr" maxlength="24" placeholder="اكتب الكود" autocomplete="off"></div>' +
+        '<button class="mzk-btn" id="mzk-code-btn" type="button" style="background:#2a3342;color:#e8eef7">تأكيد الكود</button>' +
+        '<div class="mzk-msg" id="mzk-code-msg"></div></div>' +
         "</div>";
       root.appendChild(wrap);
 
-      var input = wrap.querySelector("#mzk-lock-code");
-      var btn = wrap.querySelector("#mzk-lock-go");
-      var msg = wrap.querySelector("#mzk-lock-msg");
-
+      var msg = wrap.querySelector("#mzk-msg");
       function say(text, ok) {
+        if (!msg) return;
         msg.textContent = text || "";
         msg.style.color = ok ? "#7ee2b8" : "#ff9b9b";
       }
 
-      function submit() {
-        var code = (input.value || "").trim();
-        if (!code) { say("اكتب الكود الأول."); return; }
-        var s = readSession();
-        if (!s) { location.href = "auth.html"; return; }
-        btn.disabled = true;
-        say("بنراجع الكود…", true);
-        call("/rest/v1/rpc/redeem_access_code", s.access_token, { p_code: code }).then(function (res) {
-          btn.disabled = false;
-          if (!res) { say("مش قادر أوصل للسيرفر. جرّب تاني."); return; }
-          if (res.status === 401) { location.href = "auth.html"; return; }
-          var d = res.data || {};
-          if (res.ok && d.ok) {
-            say("تمام ✅ البنك اتفتح. بنحمّل الأسئلة…", true);
-            setTimeout(function () { location.reload(); }, 600);
-            return;
-          }
-          var err = d.error || "";
-          if (err === "not_found") say("الكود مش صح. اتأكد من الحروف وجرّب تاني.");
-          else if (err === "used") say("الكود ده مستخدم على حساب تاني.");
-          else if (err === "revoked") say("الكود ده ملغي. كلّمنا على واتساب لو محتاج مساعدة.");
-          else if (err === "code_expired") say("الكود ده انتهت صلاحيته.");
-          else if (err === "banned") say("حسابك موقوف على مذكرة.");
-          else say("مش قادر أفتح الكود دلوقتي. جرّب تاني.");
+      wrap.querySelectorAll("[data-copy]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var v = b.getAttribute("data-copy") || "";
+          try {
+            if (navigator.clipboard) navigator.clipboard.writeText(v);
+            else {
+              var t = document.createElement("textarea");
+              t.value = v; document.body.appendChild(t); t.select();
+              document.execCommand("copy"); t.remove();
+            }
+            b.textContent = "اتنسخ";
+            setTimeout(function () { b.textContent = "نسخ"; }, 1500);
+          } catch (e) {}
+        });
+      });
+
+      var payBtn = wrap.querySelector("#mzk-pay-btn");
+      if (payBtn) {
+        payBtn.addEventListener("click", function () {
+          var sender = (wrap.querySelector("#mzk-sender").value || "").trim();
+          var fileInput = wrap.querySelector("#mzk-proof");
+          var file = fileInput && fileInput.files && fileInput.files[0];
+          if (sender.replace(/\D/g, "").length < 8) { say("اكتب الرقم اللي حوّلت منه صح."); return; }
+          if (!file) { say("ارفع صورة تأكيد التحويل."); return; }
+          if (file.size > 6 * 1024 * 1024) { say("الصورة كبيرة أوي. خليها أقل من ٦ ميجا."); return; }
+
+          payBtn.disabled = true;
+          say("بنرفع الصورة…", true);
+          var s = readSession();
+          if (!s) { location.href = "auth.html"; return; }
+          uploadProof(s.access_token, file).then(function (up) {
+            if (!up.ok) { payBtn.disabled = false; say("مش قادر أرفع الصورة. جرّب تاني."); return; }
+            say("بنبعت الطلب…", true);
+            return call("/rest/v1/rpc/submit_payment_request", s.access_token, {
+              p_scope: scope, p_sender: sender, p_path: up.path
+            }).then(function (res) {
+              payBtn.disabled = false;
+              if (!res) { say("مش قادر أوصل للسيرفر. جرّب تاني."); return; }
+              if (res.status === 401) { location.href = "auth.html"; return; }
+              var d = res.data || {};
+              if (res.ok && d.ok) {
+                say("تمام ✓ طلبك وصل. البنك هيفتح أول ما الدفع يتأكد.", true);
+                setTimeout(function () { location.reload(); }, 1400);
+                return;
+              }
+              var err = d.error || "";
+              if (err === "pending") say("عندك طلب مستني المراجعة بالفعل.");
+              else if (err === "bad_number") say("اكتب الرقم اللي حوّلت منه صح.");
+              else if (err === "banned") say("حسابك موقوف على مذكرة.");
+              else if (err === "not_logged_in") location.href = "auth.html";
+              else say("مش قادر أبعت الطلب دلوقتي. جرّب تاني.");
+            });
+          });
         });
       }
 
-      btn.addEventListener("click", submit);
-      input.addEventListener("keydown", function (e) { if (e.key === "Enter") submit(); });
-      setTimeout(function () { try { input.focus(); } catch (e) {} }, 80);
+      var toggle = wrap.querySelector("#mzk-code-toggle");
+      var codeBox = wrap.querySelector("#mzk-code-box");
+      if (toggle && codeBox) {
+        toggle.addEventListener("click", function () { codeBox.classList.toggle("on"); });
+        var codeMsg = wrap.querySelector("#mzk-code-msg");
+        function sayCode(text, ok) {
+          codeMsg.textContent = text || "";
+          codeMsg.style.color = ok ? "#7ee2b8" : "#ff9b9b";
+        }
+        var codeBtn = wrap.querySelector("#mzk-code-btn");
+        var input = wrap.querySelector("#mzk-code");
+        function submitCode() {
+          var code = (input.value || "").trim();
+          if (!code) { sayCode("اكتب الكود الأول."); return; }
+          var s = readSession();
+          if (!s) { location.href = "auth.html"; return; }
+          codeBtn.disabled = true;
+          sayCode("بنراجع الكود…", true);
+          call("/rest/v1/rpc/redeem_access_code", s.access_token, { p_code: code }).then(function (res) {
+            codeBtn.disabled = false;
+            if (!res) { sayCode("مش قادر أوصل للسيرفر. جرّب تاني."); return; }
+            if (res.status === 401) { location.href = "auth.html"; return; }
+            var d = res.data || {};
+            if (res.ok && d.ok) { sayCode("تمام ✓ البنك اتفتح. بنحمّل الأسئلة…", true); setTimeout(function () { location.reload(); }, 700); return; }
+            var err = d.error || "";
+            if (err === "not_found") sayCode("الكود مش صح. اتأكد من الحروف وجرّب تاني.");
+            else if (err === "used") sayCode("الكود ده مستخدم على حساب تاني.");
+            else if (err === "revoked") sayCode("الكود ده ملغي. كلّمنا على واتساب لو محتاج مساعدة.");
+            else if (err === "code_expired") sayCode("الكود ده انتهت صلاحيته.");
+            else if (err === "banned") sayCode("حسابك موقوف على مذكرة.");
+            else sayCode("مش قادر أفتح الكود دلوقتي. جرّب تاني.");
+          });
+        }
+        codeBtn.addEventListener("click", submitCode);
+        input.addEventListener("keydown", function (e) { if (e.key === "Enter") submitCode(); });
+      }
+
       reveal();
     };
 
@@ -152,7 +324,11 @@
       if (res.status === 401) { reveal(); return; }
       var d = res.data || {};
       if (d.paid === false || d.active === true) { reveal(); return; }
-      renderLock();
+
+      call("/rest/v1/rpc/get_bank_payment_info", s.access_token, { p_scope: scope }).then(function (info) {
+        var infoData = (info && info.ok && info.data) ? info.data : null;
+        render(infoData, s);
+      }, function () { render(null, s); });
     });
   }
 
