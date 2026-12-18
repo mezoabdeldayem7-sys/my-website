@@ -1612,6 +1612,213 @@ function mountCodes(container) {
   return { load: loadCodes };
 }
 
+function mountPayments(container) {
+  const p = "pm";
+  const statusOptions = [["", "الكل"], ["new", "جديد"], ["approved", "مقبول"], ["rejected", "مرفوض"]];
+
+  container.innerHTML = `
+    <section class="card">
+      <div class="toolbar">
+        <div><h2 style="margin:0">طلبات الدفع</h2><div class="smallmuted">كل طالب حوّل ورفع صورة التحويل. «تأكيد» بيفتح البنك على حسابه على طول.</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select id="${p}-filter" style="max-width:150px">
+            ${statusOptions.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}
+          </select>
+          <button class="btn secondary" id="${p}-refresh" type="button">تحديث</button>
+        </div>
+      </div>
+      <div id="${p}-list"><div class="smallmuted">بتحميل…</div></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 4px">أرقام التحويل</h2>
+      <div class="smallmuted" style="margin-bottom:12px">الأرقام اللي بتظهر للطالب في صفحة الدفع.</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px">
+        <label class="smallmuted">فودافون كاش<input id="${p}-vodafone" type="text" dir="ltr" placeholder="010xxxxxxxx"></label>
+        <label class="smallmuted">إنستاباي<input id="${p}-instapay" type="text" dir="ltr" placeholder="name@instapay"></label>
+        <label class="smallmuted">سطر توضيحي للطالب<input id="${p}-pnote" type="text" placeholder="مثال: بعد التحويل ابعت الطلب هنا"></label>
+      </div>
+      <button class="btn" id="${p}-save-nums" type="button">حفظ الأرقام</button>
+      <div id="${p}-nums-msg" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div><h2 style="margin:0">سعر كل بنك</h2><div class="smallmuted">السعر بالجنيه ومدة الفتح بالأيام. الافتراضي ١٠٠ جنيه / ٣٦٥ يوم.</div></div>
+        <button class="btn secondary" id="${p}-prefresh" type="button">تحديث</button>
+      </div>
+      <div id="${p}-prices"><div class="smallmuted">بتحميل…</div></div>
+    </section>`;
+
+  function fmtDT(v) {
+    if (!v) return "—";
+    try {
+      return new Date(v).toLocaleString("ar-EG", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return "—"; }
+  }
+  function statusBadge(st) {
+    if (st === "approved") return { text: "مقبول", cls: "ok" };
+    if (st === "rejected") return { text: "مرفوض", cls: "bad" };
+    return { text: "جديد", cls: "" };
+  }
+
+  async function loadRequests() {
+    const host = $(`${p}-list`);
+    host.innerHTML = '<div class="smallmuted">بتحميل…</div>';
+    try {
+      const st = ($(`${p}-filter`) || {}).value || "";
+      const { data, error } = await sb.rpc("admin_list_payment_requests", { p_status: st || null });
+      if (error) throw error;
+      const rows = data || [];
+      if (!rows.length) { host.innerHTML = '<div class="notice">مفيش طلبات في القسم ده.</div>'; return; }
+      host.innerHTML = rows.map(r => {
+        const badge = statusBadge(r.status);
+        return `<article class="st-card">
+          <div class="st-top">
+            <div>
+              <div class="st-name">${esc(r.name || "من غير اسم")}</div>
+              <div class="st-mail" dir="ltr">${esc(r.email || "—")}</div>
+            </div>
+            <span class="st-badge ${badge.cls}">${badge.text}</span>
+          </div>
+          <div class="st-meta">
+            <span class="st-chip">${esc(bankLabel(r.scope))}</span>
+            <span class="st-chip">${num(r.price_egp)} جنيه</span>
+            <span class="st-chip" dir="ltr">حوّل من: ${esc(r.sender_number)}</span>
+            <span class="st-chip">${fmtDT(r.created_at)}</span>
+          </div>
+          ${r.note ? `<div class="smallmuted" style="margin:6px 0">سبب الرفض: ${esc(r.note)}</div>` : ""}
+          <div class="st-foot" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            ${r.proof_path ? `<button class="st-btn" data-proof="${esc(r.proof_path)}" type="button">عرض صورة التحويل</button>` : '<span class="smallmuted">مفيش صورة</span>'}
+            ${r.status !== "approved" ? `<button class="st-btn ok" data-approve="${r.id}" type="button">تأكيد وفتح البنك</button>` : ""}
+            ${r.status !== "rejected" ? `<button class="st-btn danger" data-reject="${r.id}" type="button">رفض</button>` : ""}
+          </div>
+        </article>`;
+      }).join("");
+
+      host.querySelectorAll("[data-approve]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("تأكيد الدفع وفتح البنك للطالب؟")) return;
+          btn.disabled = true;
+          try {
+            const { data, error } = await sb.rpc("admin_approve_payment", { p_id: Number(btn.dataset.approve) });
+            if (error) throw error;
+            if (data && data.ok === false) throw new Error(data.error || "failed");
+            toast("اتفتح البنك للطالب");
+            logAction("تأكيد دفع", "", "طلب #" + btn.dataset.approve);
+            await loadRequests();
+          } catch (e) { btn.disabled = false; toast(describe(e), "error"); }
+        });
+      });
+
+      host.querySelectorAll("[data-reject]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const reason = prompt("سبب الرفض (هيظهر للطالب):", "");
+          if (reason === null) return;
+          btn.disabled = true;
+          try {
+            const { data, error } = await sb.rpc("admin_reject_payment", { p_id: Number(btn.dataset.reject), p_reason: reason || null });
+            if (error) throw error;
+            if (data && data.ok === false) throw new Error(data.error || "failed");
+            toast("اترفض الطلب");
+            logAction("رفض دفع", "", "طلب #" + btn.dataset.reject);
+            await loadRequests();
+          } catch (e) { btn.disabled = false; toast(describe(e), "error"); }
+        });
+      });
+
+      host.querySelectorAll("[data-proof]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          btn.disabled = true;
+          try {
+            const { data, error } = await sb.storage.from("payment-proofs").createSignedUrl(btn.dataset.proof, 600);
+            if (error) throw error;
+            if (!data || !data.signedUrl) throw new Error("مفيش لينك");
+            window.open(data.signedUrl, "_blank", "noopener");
+          } catch (e) { toast("مش قادر أفتح الصورة: " + describe(e), "error"); }
+          btn.disabled = false;
+        });
+      });
+    } catch (e) { host.innerHTML = `<div class="notice error">${esc(describe(e))}</div>`; }
+  }
+
+  async function loadNumbers() {
+    try {
+      const { data, error } = await sb.rpc("get_bank_payment_info", { p_scope: "question-bank" });
+      if (error) throw error;
+      const d = data || {};
+      $(`${p}-vodafone`).value = d.vodafone || "";
+      $(`${p}-instapay`).value = d.instapay || "";
+      $(`${p}-pnote`).value = d.note || "";
+    } catch (e) { note(`${p}-nums-msg`, describe(e), "error"); }
+  }
+
+  async function loadPrices() {
+    const host = $(`${p}-prices`);
+    try {
+      const { data, error } = await sb.rpc("admin_list_bank_prices");
+      if (error) throw error;
+      const map = {};
+      (data || []).forEach(r => { map[r.scope] = r; });
+      host.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">` +
+        BANKS.filter(b => b[0] !== "*").map(([scope, label]) => {
+          const row = map[scope] || {};
+          return `<div style="border:1px solid var(--line);border-radius:10px;padding:10px">
+            <div style="margin-bottom:6px">${esc(label)}</div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <input type="number" min="0" step="10" value="${Number(row.price_egp == null ? 100 : row.price_egp)}" data-price="${esc(scope)}" style="width:80px" title="السعر بالجنيه">
+              <span class="smallmuted">جنيه</span>
+              <input type="number" min="1" max="3650" value="${Number(row.duration_days == null ? 365 : row.duration_days)}" data-days="${esc(scope)}" style="width:80px" title="المدة بالأيام">
+              <span class="smallmuted">يوم</span>
+              <button class="st-btn" data-saveprice="${esc(scope)}" type="button">حفظ</button>
+            </div>
+          </div>`;
+        }).join("") + `</div>`;
+
+      host.querySelectorAll("[data-saveprice]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const scope = btn.dataset.saveprice;
+          const price = Number(host.querySelector(`[data-price="${scope}"]`).value || 0);
+          const days = Number(host.querySelector(`[data-days="${scope}"]`).value || 365);
+          btn.disabled = true;
+          try {
+            const { error } = await sb.rpc("admin_set_bank_price", { p_scope: scope, p_price: price, p_days: days });
+            if (error) throw error;
+            toast("اتحفظ السعر");
+            logAction("تعديل سعر", bankLabel(scope), price + " جنيه / " + days + " يوم");
+          } catch (e) { toast(describe(e), "error"); }
+          btn.disabled = false;
+        });
+      });
+    } catch (e) { host.innerHTML = `<div class="notice error">${esc(describe(e))}</div>`; }
+  }
+
+  $(`${p}-save-nums`).addEventListener("click", async () => {
+    const btn = $(`${p}-save-nums`);
+    btn.disabled = true;
+    note(`${p}-nums-msg`, "بنحفظ…");
+    try {
+      const { error } = await sb.rpc("admin_set_payment_numbers", {
+        p_vodafone: $(`${p}-vodafone`).value.trim() || null,
+        p_instapay: $(`${p}-instapay`).value.trim() || null,
+        p_note: $(`${p}-pnote`).value.trim() || null
+      });
+      if (error) throw error;
+      note(`${p}-nums-msg`, "اتحفظت الأرقام.", "success");
+      toast("اتحفظت أرقام التحويل");
+      logAction("تعديل أرقام الدفع", "", "");
+    } catch (e) { note(`${p}-nums-msg`, describe(e), "error"); }
+    btn.disabled = false;
+  });
+
+  $(`${p}-refresh`).addEventListener("click", loadRequests);
+  $(`${p}-filter`).addEventListener("change", loadRequests);
+  $(`${p}-prefresh`).addEventListener("click", loadPrices);
+
+  loadRequests(); loadNumbers(); loadPrices();
+  return { load: loadRequests };
+}
+
 async function boot() {
   try {
     const { data: { session } } = await sb.auth.getSession();
@@ -1629,7 +1836,8 @@ async function boot() {
       ["section-settings", mountSettings],
       ["section-security", mountSecurity],
       ["section-users", mountUsers],
-      ["section-codes", mountCodes]
+      ["section-codes", mountCodes],
+      ["section-payments", mountPayments]
     ];
     const loaders = {};
     targets.forEach(([id, fn]) => {
