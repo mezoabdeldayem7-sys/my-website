@@ -1351,7 +1351,7 @@ const BANKS = [
   ["mirath-question-bank", "الميراث"],
   ["mutalaa-question-bank", "المطالعة"],
   ["nahw-question-bank", "النحو"],
-  ["question-bank", "بنك الأسئلة (العام)"],
+  ["question-bank", "بنك أسئلة الفيزياء"],
   ["sarf-question-bank", "الصرف"],
   ["statistics-question-bank", "الإحصاء"],
   ["tafsir-question-bank", "التفسير"],
