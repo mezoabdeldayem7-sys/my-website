@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <script src="guard.js"></script>
-    <script src="bank-lock.js"></script>
+    <script src="bank-lock.js"></script><script src="bank-data.js"></script>
     <script src="i18n.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -179,15 +179,12 @@ body.light-mode .qz-opt.wrong{background:rgba(255,115,115,.14)}
   <a class="brand" href="index.html"><span class="brand-mark">📖</span> التفسير</a>
   <nav><a class="home-link" href="index.html">⌂ الرئيسية</a><a class="home-link" href="tafsir.html">التفسير</a><a class="home-link" href="tafsir-exam.html">امتحان تدريبي</a></nav>
 </header>
-<main class="wrap">
-<section class="lesson-hero">
+<main class="wrap"><section class="lesson-hero">
 <a class="back-link" href="tafsir.html">→ رجوع لـقسم التفسير</a>
 <span class="eyebrow">بنك الأسئلة · التفسير</span>
 <h1>بنك أسئلة <span>التفسير</span></h1>
 <p class="meta-line">١٣٥ سؤالًا من أوراق امتحانات رسمية على سور جزء الذاريات (الذاريات، الطور، النجم، القمر، الرحمن)، مع الإجابة والتوضيح ومصدر كل سؤال.</p>
-</section>
-
-<section class="section lesson-ar">
+</section><section class="section lesson-ar">
 <div class="note" style="margin-bottom:22px">
 <b>عن البنك:</b> كل سؤال هنا منقول من ورقة امتحان حقيقية: بوكليت قطاع المعاهد الأزهرية التجريبي ٢٠٢٦ (علمي وأدبي)، وامتحانات الشهادة الثانوية الأزهرية الدور الأول ٢٠٢٠ و٢٠٢١ و٢٠٢٢ و٢٠٢٣ و٢٠٢٤ و٢٠٢٥ و٢٠٢٦. ولا سؤال واحد مؤلَّف، ونص كل آية في الأسئلة والإجابات مطابق لنص المصحف على الموقع. الإجابات نموذجية من كلام النسفي في صفحات السور على الموقع، إلا الأسئلة اللي نُشر معها نموذج إجابة رسمي فمكتوب عليها.
 </div>
@@ -201,310 +198,21 @@ body.light-mode .qz-opt.wrong{background:rgba(255,115,115,.14)}
 <li><a href="#s0">📚 أسئلة بين السور وأسئلة عامة <span class="sect-count">(٤ سؤالًا)</span></a></li>
 <li><a href="#quiz">🎯 اختبر نفسك <span class="sect-count">(اختبار سريع)</span></a></li>
 </ul>
-</section>
-
-<section class="body-sec quiz-sec" id="quiz">
-<h2>🎯 اختبر نفسك</h2>
-<p>٣٤ سؤال اختيار من متعدد من البنك. اختر الإجابة وهتعرف صح ولا غلط في الحال، والنتيجة تتحسب تحت.</p>
-<div class="quiz-score" id="quiz-score">النتيجة: <b>٠</b> من <b>١٢</b></div>
-
-<div class="qz" data-ok="1"><p class="qz-q">١. «ذَرْوًا» في قوله تعالى: ﴿وَٱلذَّٰرِيَٰتِ ذَرْوًۭا﴾ — إعرابها:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) مفعول به</button>
-<button type="button" class="qz-opt" data-i="1">ب) مفعول مطلق</button>
-<button type="button" class="qz-opt" data-i="2">ج) مفعول لأجله</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="1"><p class="qz-q">٢. معنى (لِّلْمُوقِنِينَ) في قوله تعالى: ﴿وَفِى ٱلْأَرْضِ ءَايَٰتٌۭ لِّلْمُوقِنِينَ﴾:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) الموحِّدين</button>
-<button type="button" class="qz-opt" data-i="1">ب) المصدِّقين</button>
-<button type="button" class="qz-opt" data-i="2">ج) المتدبِّرين</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="2"><p class="qz-q">٣. الأمر في قوله تعالى: ﴿ٱصْلَوْهَا فَٱصْبِرُوٓا۟ أَوْ لَا تَصْبِرُوا۟ سَوَآءٌ عَلَيْكُمْ ۖ إِنَّمَا تُجْزَوْنَ مَا كُنتُمْ تَعْمَلُونَ﴾ لـ:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) الترجيح</button>
-<button type="button" class="qz-opt" data-i="1">ب) التأكيد</button>
-<button type="button" class="qz-opt" data-i="2">ج) التسوية</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="0"><p class="qz-q">٤. إسناد الأمر إلى الأحلام في قوله تعالى: ﴿أَمْ تَأْمُرُهُمْ أَحْلَٰمُهُم بِهَٰذَآ ۚ أَمْ هُمْ قَوْمٌۭ طَاغُونَ﴾ — هذا:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) مجاز</button>
-<button type="button" class="qz-opt" data-i="1">ب) استعارة</button>
-<button type="button" class="qz-opt" data-i="2">ج) كناية</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="2"><p class="qz-q">٥. عبّر بقوله (لَهُمْ) في قوله تعالى: ﴿وَيَطُوفُ عَلَيْهِمْ غِلْمَانٌۭ لَّهُمْ كَأَنَّهُمْ لُؤْلُؤٌۭ مَّكْنُونٌۭ﴾ لأنهم:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) مملوكون لهم</button>
-<button type="button" class="qz-opt" data-i="1">ب) مخصوصون بهم</button>
-<button type="button" class="qz-opt" data-i="2">ج) كلاهما صحيح</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="1"><p class="qz-q">٦. معنى الدَّعّ في قوله تعالى: ﴿يَوْمَ يُدَعُّونَ إِلَىٰ نَارِ جَهَنَّمَ دَعًّا﴾:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) النداء</button>
-<button type="button" class="qz-opt" data-i="1">ب) الدفع العنيف</button>
-<button type="button" class="qz-opt" data-i="2">ج) التضرع</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="2"><p class="qz-q">٧. معنى (مَّكْنُونٌ) في قوله تعالى: ﴿وَيَطُوفُ عَلَيْهِمْ غِلْمَانٌۭ لَّهُمْ كَأَنَّهُمْ لُؤْلُؤٌۭ مَّكْنُونٌۭ﴾:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) معلوم</button>
-<button type="button" class="qz-opt" data-i="1">ب) مجهول</button>
-<button type="button" class="qz-opt" data-i="2">ج) مخزون</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="0"><p class="qz-q">٨. نزلت سورة الطور:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) بعد سورة نوح</button>
-<button type="button" class="qz-opt" data-i="1">ب) قبل سورة نوح</button>
-<button type="button" class="qz-opt" data-i="2">ج) بعد سورة المؤمنون</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="2"><p class="qz-q">٩. «النهي عن تزكية المرء نفسه» مما يُستفاد من سورة:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) الذاريات</button>
-<button type="button" class="qz-opt" data-i="1">ب) الطور</button>
-<button type="button" class="qz-opt" data-i="2">ج) النجم</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="2"><p class="qz-q">١٠. نزلت سورة (النجم) بعد سورة:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) الطور</button>
-<button type="button" class="qz-opt" data-i="1">ب) القمر</button>
-<button type="button" class="qz-opt" data-i="2">ج) الإخلاص</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="2"><p class="qz-q">١١. «الزُّبُرِ» في قوله تعالى: ﴿وَكُلُّ شَىْءٍۢ فَعَلُوهُ فِى ٱلزُّبُرِ﴾:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) صحف إبراهيم عليه السلام</button>
-<button type="button" class="qz-opt" data-i="1">ب) الألواح</button>
-<button type="button" class="qz-opt" data-i="2">ج) دواوين الحفظة</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="0"><p class="qz-q">١٢. «مُّسْتَطَرٌ» في قوله تعالى: ﴿وَكُلُّ صَغِيرٍۢ وَكَبِيرٍۢ مُّسْتَطَرٌ﴾ أي:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) مسطور في اللوح</button>
-<button type="button" class="qz-opt" data-i="1">ب) متكبِّر</button>
-<button type="button" class="qz-opt" data-i="2">ج) أخبرت به الرسل</button>
-</div><p class="qz-fb"></p></div>
-</section>
-<section class="body-sec" id="s51"><h2>🌬️ سورة الذاريات</h2>
-<details class="qa"><summary>١. قال تعالى: ﴿فَرَاغَ إِلَىٰٓ أَهْلِهِۦ فَجَآءَ بِعِجْلٍۢ سَمِينٍۢ﴾ ﴿فَقَرَّبَهُۥٓ إِلَيْهِمْ قَالَ أَلَا تَأْكُلُونَ﴾ ﴿فَأَوْجَسَ مِنْهُمْ خِيفَةًۭ ۖ قَالُوا۟ لَا تَخَفْ ۖ وَبَشَّرُوهُ بِغُلَٰمٍ عَلِيمٍۢ﴾<br>ما معنى (فَرَاغَ) و(فَأَوْجَسَ)؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> «فَرَاغَ»: مال وذهب إلى أهله في خفاء وسرعة. «فَأَوْجَسَ»: أضمر في نفسه وأحسَّ خيفةً؛ والوَجْس هو الصوت الخفي.</p><p class="bank-expl"><b>ليه:</b> الكتاب يفرّق بين «راغ» أي عدل ومال في سرعة، وبين «أوجس» أي وقع في نفسه خوف لم يُظهره.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٣ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٢. ما الغرض من الاستفهام في قوله تعالى: ﴿فَقَرَّبَهُۥٓ إِلَيْهِمْ قَالَ أَلَا تَأْكُلُونَ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> العرض والحثّ على الأكل؛ ففيه لطف بالضيف وتقريب له، وليس استفهامًا حقيقيًا.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٣ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٣. لِمَ أوجس إبراهيمُ عليه السلام منهم خيفة؟ وما الذي وقع في نفسه على قول ابن عباس؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> خاف لأنهم لم يأكلوا؛ فعادة الضيف أن يأكل، فلمّا لم يأكلوا ظنّ أنهم جاءوا بما يُخاف. وعلى قول ابن عباس: وقع في نفسه أنهم ملائكة أُرسلوا بعذاب قوم لوط.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٣ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٤. يجوز أن يُراد بـ«المقسمات» في قوله تعالى: ﴿فَٱلْمُقَسِّمَٰتِ أَمْرًا﴾ الرياحُ لا غير.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ✗ خطأ</p><p class="bank-expl"><b>ليه:</b> المراد بها في الأصل الملائكة الموكَّلة بتقسيم الأمور (الأرزاق والأمطار وغيرها)، ويجوز أن يراد بها الرياح؛ فلا يصحّ قصرها على الرياح فقط.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٤ · سؤال صح أو خطأ</p></div></details>
-<details class="qa"><summary>٥. المبشَّر به في قوله تعالى: ﴿فَأَوْجَسَ مِنْهُمْ خِيفَةًۭ ۖ قَالُوا۟ لَا تَخَفْ ۖ وَبَشَّرُوهُ بِغُلَٰمٍ عَلِيمٍۢ﴾ هو إسحاق عليه السلام عند الجمهور.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ✓ صحيح</p><p class="bank-expl"><b>ليه:</b> الجمهور على أنه إسحاق عليه السلام، وذهب بعضهم إلى أنه إسماعيل.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٤ · سؤال صح أو خطأ</p></div></details>
-<details class="qa"><summary>٦. «اليوم» في قوله تعالى: ﴿فَإِنَّ لِلَّذِينَ ظَلَمُوا۟ ذَنُوبًۭا مِّثْلَ ذَنُوبِ أَصْحَٰبِهِمْ فَلَا يَسْتَعْجِلُونِ﴾ أي يوم أُحُد أو يوم الخندق.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ✗ خطأ</p><p class="bank-expl"><b>ليه:</b> المراد يوم القيامة؛ وهو اليوم الذي وُعدوا به للجزاء والحساب.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٤ · سؤال صح أو خطأ</p></div></details>
-<details class="qa"><summary>٧. قرأ «مَثَل» بالرفع في قوله تعالى: ﴿فَوَرَبِّ ٱلسَّمَآءِ وَٱلْأَرْضِ إِنَّهُۥ لَحَقٌّۭ مِّثْلَ مَآ أَنَّكُمْ تَنطِقُونَ﴾ حمزةُ والكسائي.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ✓ صحيح</p><p class="bank-expl"><b>ليه:</b> قرأها بالرفع حمزة والكسائي وعاصم في رواية شعبة (صفةً للحق)، والباقون بالنصب. وردت القراءتان في صفحة سورة الذاريات على الموقع بنفس التفصيل.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٤ · سؤال صح أو خطأ</p></div></details>
-<details class="qa"><summary>٨. في قوله تعالى: «وَهُوَ مُلِيمٌ» — من قوله: ﴿فَأَخَذْنَٰهُ وَجُنُودَهُۥ فَنَبَذْنَٰهُمْ فِى ٱلْيَمِّ ۖ فَٱنظُرْ كَيْفَ كَانَ عَٰقِبَةُ ٱلظَّٰلِمِينَ﴾ — استعارةٌ تصريحية.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ✗ خطأ</p><p class="bank-expl"><b>ليه:</b> في «مُليم» مجازٌ عقلي: أُطلق اسم الفاعل على اسم المفعول، أي: مُلام على طغيانه. وأما «فتولّى بركنه» فهي الاستعارة التصريحية (استعار الركن للجنود). الكتاب نصّ على أن «فتولى بركنه» استعارة تصريحية، وأن «وهو مليم» مجاز عقلي.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٤ · سؤال صح أو خطأ</p></div></details>
-<details class="qa"><summary>٩. ما إعراب قوله تعالى: ﴿وَفِى مُوسَىٰٓ إِذْ أَرْسَلْنَٰهُ إِلَىٰ فِرْعَوْنَ بِسُلْطَٰنٍۢ مُّبِينٍۢ﴾؟ وما معنى (بِسُلْطَانٍ مُّبِينٍ)؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> «وفي موسى» جار ومجرور خبر لمبتدأ محذوف تقديره «آية»، أي: وفي موسى آية، والجملة معطوفة على ﴿وَفِى ٱلْأَرْضِ ءَايَٰتٌۭ لِّلْمُوقِنِينَ﴾ وما بعدها. و«سلطان مبين»: حجة واضحة ظاهرة (البرهان).</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٠. ما السر البلاغي في قوله تعالى: «فَتَوَلَّىٰ بِرُكْنِهِ»؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> استعارة تصريحية؛ استعار «الرُّكن» للجنود والأتباع، والمعنى: تولّى بجنوده.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١١. علِّل: جاءت (الخراصون) في قوله تعالى: ﴿قُتِلَ ٱلْخَرَّٰصُونَ﴾ بصيغة المبالغة.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> للدلالة على كثرة كذبهم وافترائهم على رسول الله ﷺ.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٨ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٢. علِّل: قد يُراد بقوله تعالى ﴿وَٱلذَّٰرِيَٰتِ ذَرْوًۭا﴾ ﴿فَٱلْحَٰمِلَٰتِ وِقْرًۭا﴾ ﴿فَٱلْجَٰرِيَٰتِ يُسْرًۭا﴾ ﴿فَٱلْمُقَسِّمَٰتِ أَمْرًا﴾ الرياحُ لا غير.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> لأن الأوصاف الأربعة تصدُق على الرياح: فهي تذرو التراب والسحاب، وتحمل السحاب الموقَر بالمطر، وتجري في الجو يُسرًا، وتُفرِّق الأمطار فتُقسّمها.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٨ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٣. «ذَرْوًا» في قوله تعالى: ﴿وَٱلذَّٰرِيَٰتِ ذَرْوًۭا﴾ — إعرابها:</summary><div class="qa-a"><ul class="bank-opts"><li class=""><span class="l">أ)</span> مفعول به</li><li class="ok"><span class="l">ب)</span> مفعول مطلق</li><li class=""><span class="l">ج)</span> مفعول لأجله</li></ul><p class="bank-ans"><b>الإجابة:</b> ب) مفعول مطلق</p><p class="bank-expl"><b>ليه:</b> «ذروًا» مصدر مؤكِّد لعامله (الذاريات) منصوب على المفعولية المطلقة.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٤ — الدور الأول (أدبي) — ص ٢ · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>١٤. معنى (لِّلْمُوقِنِينَ) في قوله تعالى: ﴿وَفِى ٱلْأَرْضِ ءَايَٰتٌۭ لِّلْمُوقِنِينَ﴾:</summary><div class="qa-a"><ul class="bank-opts"><li class=""><span class="l">أ)</span> الموحِّدين</li><li class="ok"><span class="l">ب)</span> المصدِّقين</li><li class=""><span class="l">ج)</span> المتدبِّرين</li></ul><p class="bank-ans"><b>الإجابة:</b> ب) المصدِّقين</p><p class="bank-expl"><b>ليه:</b> الموقِن هو المصدِّق تصديقًا جازمًا، والآيات في الأرض دلالات للمصدقين.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٤ — الدور الأول (أدبي) — ص ٢ · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>١٥. ما المقصود بـ﴿بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلذَّٰرِيَٰتِ ذَرْوًۭا﴾ و﴿فَٱلْحَٰمِلَٰتِ وِقْرًۭا﴾؟ وعلِّل لما تذكر.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> «الذاريات»: الرياح؛ لأنها تذرو التراب وغيره. و«الحاملات»: السحاب؛ لأنها تحمل المطر، و«وِقْرًا» أي ثقلًا من الماء.</p><p class="bank-expl"><b>ليه:</b> التعليل: لأن الوصف يناسب الرياح والسحاب، ويؤيده أن ﴿فَٱلْجَٰرِيَٰتِ﴾ الفلك و﴿فَٱلْمُقَسِّمَٰتِ أَمْرًا﴾ الملائكة، ويجوز أن يراد بها الرياح كلها.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢١-٢٠٢٢ — الدور الأول (أدبي) — ص ١٠٠-١٠١ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٦. ما نوع (ما) في ﴿إِنَّمَا تُوعَدُونَ﴾؟ وما معنى ﴿تُوعَدُونَ﴾ على ذلك؟ وما الموعود؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> «ما» موصولة، أي: الذي تُوعدونه، أو مصدرية، أي: وعدُكم. والموعود البعث.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٧. بِمَ تفسّر وصف الوعد بالصدق في ﴿لَصَادِقٌ﴾؟ وما المقصود بالقول في ﴿إِنَّكُمْ لَفِى قَوْلٍۢ مُّخْتَلِفٍۢ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> وصف الوعد بالصدق مبالغة، كقولهم: عيشة راضية، أي ذات رضا. والقول المختلف: قولهم في الرسول ﷺ ساحر وشاعر ومجنون، وفي القرآن سحر وشعر وأساطير الأولين.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال مقالي</p></div></details>
-<div class="qz" data-ok="0"><p class="qz-q">١. الضمير في ﴿مَن كَانَ فِيهَا﴾ من قوله تعالى ﴿فَأَخْرَجْنَا مَن كَانَ فِيهَا مِنَ ٱلْمُؤْمِنِينَ﴾ يعود إلى:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) القرية</button>
-<button type="button" class="qz-opt" data-i="1">ب) القصة</button>
-<button type="button" class="qz-opt" data-i="2">ج) القبيلة</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="1"><p class="qz-q">٢. المقصود بـ﴿مِنَ ٱلْمُؤْمِنِينَ﴾ ومن آمن به في ﴿فَأَخْرَجْنَا مَن كَانَ فِيهَا مِنَ ٱلْمُؤْمِنِينَ﴾:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) نوح عليه السلام</button>
-<button type="button" class="qz-opt" data-i="1">ب) لوط عليه السلام</button>
-<button type="button" class="qz-opt" data-i="2">ج) إبراهيم عليه السلام</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="2"><p class="qz-q">٣. ﴿فَمَا وَجَدْنَا فِيهَا غَيْرَ بَيْتٍۢ مِّنَ ٱلْمُسْلِمِينَ﴾ يدل على أن الإيمان والإسلام:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) متغايران</button>
-<button type="button" class="qz-opt" data-i="1">ب) متشابهان</button>
-<button type="button" class="qz-opt" data-i="2">ج) واحد</button>
-</div><p class="qz-fb"></p></div>
-<details class="qa"><summary>١٨. «الرزق» في قوله تعالى ﴿وَفِى ٱلسَّمَآءِ رِزْقُكُمْ وَمَا تُوعَدُونَ﴾ هو المطر. (صح أو خطأ مع التعليل)</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> صح. «رزقكم» أي المطر؛ لأنه سبب الأقوات، وعن الحسن أنه كان إذا رأى السحاب قال: فيه والله رزقكم، ولكنكم تحرمونه بخطاياكم.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢١-٢٠٢٢ — الدور الأول (أدبي) — ص ١٠٠-١٠١ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٩. ﴿مُّسَوَّمَةً عِندَ رَبِّكَ لِلْمُسْرِفِينَ﴾ أي: سهام مسرفين كما سهام عادين. (صح أو خطأ مع التصويب)</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> خطأ. «مسوَّمة» أي مُعلَّمة، من السومة وهي العلامة، على كل حجر اسم من يُهلك به. وأما «للمسرفين» فهم قوم لوط، سمّاهم مسرفين كما سمّى عادًا عادين.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢١-٢٠٢٢ — الدور الأول (أدبي) — ص ١٠٠-١٠١ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٢٠. ﴿فَتَوَلَّىٰ بِرُكْنِهِ﴾ مجاز عقلي. (صح أو خطأ مع التعليل)</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> خطأ، هي استعارة تصريحية؛ استعار الركن للجنود، والركن ما يركن إليه الإنسان من مال وجند.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢١-٢٠٢٢ — الدور الأول (أدبي) — ص ١٠٠-١٠١ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٢١. إذا كان قوله ﴿وَفِى مُوسَىٰٓ﴾ معطوفًا على ﴿وَفِى ٱلْأَرْضِ ءَايَٰتٌۭ لِّلْمُوقِنِينَ﴾ فما المعنى على ذلك؟ وما نظيره؟ وما معنى ﴿بِرُكْنِهِ﴾؟ وما السلطان؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> المعنى: وجعلنا في موسى آية، ونظيره قول الشاعر: «علفتها تبناً وماءً بارداً»، أي وسقيتها ماءً. و«بركنه»: بما يتقوى به من جنوده وملكه. والسلطان: الحجة الظاهرة، وهي اليد والعصا.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٠-٢٠٢١ — الدور الأول (أدبي) — ص ١٠٢-١٠٣ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٢٢. علِّل: يجوز أن يُراد بالذاريات وما عطف عليها الرياح لا غير.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> لأن كل الأوصاف تناسب الرياح: فهي تذرو التراب، وتحمل السحاب المثقَل بالماء، وتجري جريًا سهلًا، وتقسم المطر بأمر الله.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٠-٢٠٢١ — الدور الأول (أدبي) — ص ١٠٢-١٠٣ · سؤال مقالي</p></div></details>
-<div class="qz" data-ok="1"><p class="qz-q">٤. «ذَرْوًا» في قوله تعالى ﴿بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلذَّٰرِيَٰتِ ذَرْوًۭا﴾ — إعرابها:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) مفعول به</button>
-<button type="button" class="qz-opt" data-i="1">ب) مفعول مطلق</button>
-<button type="button" class="qz-opt" data-i="2">ج) مفعول لأجله</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="1"><p class="qz-q">٥. معنى (لِّلْمُوقِنِينَ) في قوله تعالى ﴿وَفِى ٱلْأَرْضِ ءَايَٰتٌۭ لِّلْمُوقِنِينَ﴾:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) الموحِّدين</button>
-<button type="button" class="qz-opt" data-i="1">ب) المصدِّقين</button>
-<button type="button" class="qz-opt" data-i="2">ج) المتدبِّرين</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="2"><p class="qz-q">٦. معنى ﴿فَصَكَّتْ وَجْهَهَا﴾:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) لطمت وجهها ببسط يديها فقط</button>
-<button type="button" class="qz-opt" data-i="1">ب) ضربت بأطراف أصابعها جبهتها فقط</button>
-<button type="button" class="qz-opt" data-i="2">ج) كلاهما صحيح</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="0"><p class="qz-q">٧. المقصود بالقوم المجرمين في قوله تعالى ﴿قَالُوا إِنَّا أُرْسِلْنَا إِلَىٰ قَوْمٍ مُّجْرِمِينَ﴾ هم قوم:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) لوط</button>
-<button type="button" class="qz-opt" data-i="1">ب) صالح</button>
-<button type="button" class="qz-opt" data-i="2">ج) نوح</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="1"><p class="qz-q">٨. الاستفهام في قوله تعالى ﴿هَلْ أَتَىٰكَ حَدِيثُ ضَيْفِ إِبْرَٰهِيمَ ٱلْمُكْرَمِينَ﴾ لـ:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) التعجب</button>
-<button type="button" class="qz-opt" data-i="1">ب) التشويق</button>
-<button type="button" class="qz-opt" data-i="2">ج) التقرير</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="0"><p class="qz-q">٩. (ما) في قوله تعالى ﴿كَانُوا۟ قَلِيلًۭا مِّنَ ٱلَّيْلِ مَا يَهْجَعُونَ﴾ (الذاريات ١٧) لا يجوز أن تكون:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) مصدرية</button>
-<button type="button" class="qz-opt" data-i="1">ب) مزيدة للتوكيد</button>
-<button type="button" class="qz-opt" data-i="2">ج) نافية</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="1"><p class="qz-q">١٠. قوله تعالى ﴿فَتَوَلَّىٰ بِرُكْنِهِۦ وَقَالَ سَٰحِرٌ أَوْ مَجْنُونٌۭ﴾ — «فَتَوَلَّىٰ بِرُكْنِهِ»:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) كناية</button>
-<button type="button" class="qz-opt" data-i="1">ب) استعارة</button>
-<button type="button" class="qz-opt" data-i="2">ج) تشبيه</button>
-</div><p class="qz-fb"></p></div>
-<details class="qa"><summary>٢٣. ما معنى كلا من: ﴿ٱلدِّينَ﴾ و﴿لَوَٰقِعٌ﴾ في قوله تعالى ﴿وَإِنَّ ٱلدِّينَ لَوَٰقِعٌۭ﴾، و﴿ٱلْحُبُكِ﴾ في قوله تعالى ﴿وَٱلسَّمَآءِ ذَاتِ ٱلْحُبُكِ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ﴿ٱلدِّينَ﴾: الجزاء على الأعمال. و﴿لَوَٰقِعٌ﴾: كائن نازل بهم. و﴿ٱلْحُبُكِ﴾: الطرائق الحسنة، جمع حبيكة كطريقة وطرق.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦ · سؤال مقالي</p></div></details>
-</section>
-<section class="body-sec" id="s52"><h2>⛰️ سورة الطور</h2>
-<details class="qa"><summary>١. ما معنى قوله تعالى: ﴿وَٱلَّذِينَ ءَامَنُوا۟ وَٱتَّبَعَتْهُمْ ذُرِّيَّتُهُم بِإِيمَٰنٍ أَلْحَقْنَا بِهِمْ ذُرِّيَّتَهُمْ وَمَآ أَلَتْنَٰهُم مِّنْ عَمَلِهِم مِّن شَىْءٍۢ ۚ كُلُّ ٱمْرِئٍۭ بِمَا كَسَبَ رَهِينٌۭ﴾ — في «أَلْحَقْنَا بِهِمْ ذُرِّيَّتَهُمْ»؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> جمعناهم مع آبائهم في الجنة، وألحقنا الأولاد بمنازل الآباء وإن كانوا دونهم في العمل؛ إكرامًا لهم وتكميلًا لسرورهم.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٣ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٢. ما نوع (مِن) الثانية في قوله تعالى: ﴿وَٱلَّذِينَ ءَامَنُوا۟ وَٱتَّبَعَتْهُمْ ذُرِّيَّتُهُم بِإِيمَٰنٍ أَلْحَقْنَا بِهِمْ ذُرِّيَّتَهُمْ وَمَآ أَلَتْنَٰهُم مِّنْ عَمَلِهِم مِّن شَىْءٍۢ ۚ كُلُّ ٱمْرِئٍۭ بِمَا كَسَبَ رَهِينٌۭ﴾؟ وما الصورة البلاغية في ﴿وَيَطُوفُ عَلَيْهِمْ غِلْمَانٌۭ لَّهُمْ كَأَنَّهُمْ لُؤْلُؤٌۭ مَّكْنُونٌۭ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> «من» الثانية زائدة للتوكيد (والأولى متعلقة بـ«أَلَتْنَا»). والصورة البلاغية: تشبيه مرسل مجمل؛ شُبِّه الغلمان باللؤلؤ المكنون في الصفاء وحسن المنظر.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٣ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٣. الواو في قوله تعالى: ﴿وَٱلْبَيْتِ ٱلْمَعْمُورِ﴾ للقسم.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ✓ صحيح</p><p class="bank-expl"><b>ليه:</b> الواو حرف قسم، و«البيت المعمور» مقسَمٌ به، وهو الكعبة أو بيت في السماء السابعة.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٣ · سؤال صح أو خطأ</p></div></details>
-<details class="qa"><summary>٤. «المَغْرَم» في قوله تعالى: ﴿أَمْ تَسْـَٔلُهُمْ أَجْرًۭا فَهُم مِّن مَّغْرَمٍۢ مُّثْقَلُونَ﴾ أن يلتزم الإنسان الدَّين الذي عليه.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ✓ صحيح</p><p class="bank-expl"><b>ليه:</b> المغرَم: ما يلزم الإنسان من الدَّين والغُرم، والمعنى: فهم من ثقل الغُرم مُثقَلون.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٣ · سؤال صح أو خطأ</p></div></details>
-<details class="qa"><summary>٥. العذاب واقع بالكفار لا محالة.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ✓ صحيح</p><p class="bank-expl"><b>ليه:</b> لقوله تعالى: ﴿إِنَّ عَذَابَ رَبِّكَ لَوَٰقِعٌۭ﴾؛ فهو واقع بهم لا شك فيه.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٣ · سؤال صح أو خطأ</p></div></details>
-<details class="qa"><summary>٦. الأمر في قوله تعالى: ﴿ٱصْلَوْهَا فَٱصْبِرُوٓا۟ أَوْ لَا تَصْبِرُوا۟ سَوَآءٌ عَلَيْكُمْ ۖ إِنَّمَا تُجْزَوْنَ مَا كُنتُمْ تَعْمَلُونَ﴾ لـ:</summary><div class="qa-a"><ul class="bank-opts"><li class=""><span class="l">أ)</span> الترجيح</li><li class=""><span class="l">ب)</span> التأكيد</li><li class="ok"><span class="l">ج)</span> التسوية</li></ul><p class="bank-ans"><b>الإجابة:</b> ج) التسوية</p><p class="bank-expl"><b>ليه:</b> المعنى: سواءٌ عليكم الصبر وعدمه؛ فالأمر هنا للتسوية لا للطلب.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٣ · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>٧. إسناد الأمر إلى الأحلام في قوله تعالى: ﴿أَمْ تَأْمُرُهُمْ أَحْلَٰمُهُم بِهَٰذَآ ۚ أَمْ هُمْ قَوْمٌۭ طَاغُونَ﴾ — هذا:</summary><div class="qa-a"><ul class="bank-opts"><li class="ok"><span class="l">أ)</span> مجاز</li><li class=""><span class="l">ب)</span> استعارة</li><li class=""><span class="l">ج)</span> كناية</li></ul><p class="bank-ans"><b>الإجابة:</b> أ) مجاز</p><p class="bank-expl"><b>ليه:</b> مجاز عقلي؛ أسند الأمر إلى الأحلام (وهم لا يأمرون) تهكُّمًا بهم.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٣ · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>٨. ما القراءة الأخرى في قوله تعالى: ﴿وَٱلَّذِينَ ءَامَنُوا۟ وَٱتَّبَعَتْهُمْ ذُرِّيَّتُهُم بِإِيمَٰنٍ أَلْحَقْنَا بِهِمْ ذُرِّيَّتَهُمْ وَمَآ أَلَتْنَٰهُم مِّنْ عَمَلِهِم مِّن شَىْءٍۢ ۚ كُلُّ ٱمْرِئٍۭ بِمَا كَسَبَ رَهِينٌۭ﴾ — في «وَاتَّبَعَتْهُمْ»؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> قرأ أبو عمرو: «وَأَتْبَعْنَاهُمْ ذُرِّيَّتَهُمْ» بنون الفاعل، أي: ألحقنا الذرية بآبائها.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٥ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٩. ما معنى (رَهِينٌ) في قوله تعالى: ﴿وَٱلَّذِينَ ءَامَنُوا۟ وَٱتَّبَعَتْهُمْ ذُرِّيَّتُهُم بِإِيمَٰنٍ أَلْحَقْنَا بِهِمْ ذُرِّيَّتَهُمْ وَمَآ أَلَتْنَٰهُم مِّنْ عَمَلِهِم مِّن شَىْءٍۢ ۚ كُلُّ ٱمْرِئٍۭ بِمَا كَسَبَ رَهِينٌۭ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> مرهونٌ بعمله، محبوسٌ به يُجزى بما كسب؛ فلا يحمل أحدٌ عن أحد.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٥ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٠. عبّر بقوله (لَهُمْ) في قوله تعالى: ﴿وَيَطُوفُ عَلَيْهِمْ غِلْمَانٌۭ لَّهُمْ كَأَنَّهُمْ لُؤْلُؤٌۭ مَّكْنُونٌۭ﴾ لأنهم:</summary><div class="qa-a"><ul class="bank-opts"><li class=""><span class="l">أ)</span> مملوكون لهم</li><li class=""><span class="l">ب)</span> مخصوصون بهم</li><li class="ok"><span class="l">ج)</span> كلاهما صحيح</li></ul><p class="bank-ans"><b>الإجابة:</b> ج) كلاهما صحيح</p><p class="bank-expl"><b>ليه:</b> اللام تفيد الملك والاختصاص معًا؛ فالغلمان مملوكون لهم ومخصوصون بخدمتهم.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٦ · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>١١. معنى الدَّعّ في قوله تعالى: ﴿يَوْمَ يُدَعُّونَ إِلَىٰ نَارِ جَهَنَّمَ دَعًّا﴾:</summary><div class="qa-a"><ul class="bank-opts"><li class=""><span class="l">أ)</span> النداء</li><li class="ok"><span class="l">ب)</span> الدفع العنيف</li><li class=""><span class="l">ج)</span> التضرع</li></ul><p class="bank-ans"><b>الإجابة:</b> ب) الدفع العنيف</p><p class="bank-expl"><b>ليه:</b> الدَّعّ: الدفع الشديد إلى النار، يُدفعون إليها على وجوههم.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٦ · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>١٢. معنى (مَّكْنُونٌ) في قوله تعالى: ﴿وَيَطُوفُ عَلَيْهِمْ غِلْمَانٌۭ لَّهُمْ كَأَنَّهُمْ لُؤْلُؤٌۭ مَّكْنُونٌۭ﴾:</summary><div class="qa-a"><ul class="bank-opts"><li class=""><span class="l">أ)</span> معلوم</li><li class=""><span class="l">ب)</span> مجهول</li><li class="ok"><span class="l">ج)</span> مخزون</li></ul><p class="bank-ans"><b>الإجابة:</b> ج) مخزون</p><p class="bank-expl"><b>ليه:</b> اللؤلؤ المكنون: المخزون المصون في صدفه، لا تمسّه الأيدي.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٦ · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>١٣. في سورة الطور قسمان أساسيان، اذكرهما إجمالًا.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> القسم الأول: في ذكر العذاب والنعيم ووصف أهل الجنة وأهل النار، من أول السورة إلى قوله تعالى: «إِنَّهُ هُوَ الْبَرُّ الرَّحِيمُ». والقسم الثاني: في إلزام الكافرين بالحجة ومجاملتهم بالتي هي أحسن في صدق النبوة وإثبات الألوهية، من قوله تعالى: ﴿فَذَكِّرْ فَمَآ أَنتَ بِنِعْمَتِ رَبِّكَ بِكَاهِنٍۢ وَلَا مَجْنُونٍ﴾ إلى آخر السورة.</p><p class="bank-expl"><b>ليه:</b> هذا جوابٌ منشور مع ورقة الامتحان نفسها.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٥ — الدور الأول (علمي) — السؤال الأول · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٤. نزلت سورة الطور:</summary><div class="qa-a"><ul class="bank-opts"><li class="ok"><span class="l">أ)</span> بعد سورة نوح</li><li class=""><span class="l">ب)</span> قبل سورة نوح</li><li class=""><span class="l">ج)</span> بعد سورة المؤمنون</li></ul><p class="bank-ans"><b>الإجابة:</b> أ) بعد سورة نوح</p><p class="bank-expl"><b>ليه:</b> وهي السورة التي تلي سورة نوح في ترتيب النزول.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٦ — الدور الأول (علمي) — السؤال الأول · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>١٥. معنى (كِسَفًا) في قوله تعالى: ﴿وَإِن يَرَوْا۟ كِسْفًۭا مِّنَ ٱلسَّمَآءِ سَاقِطًۭا يَقُولُوا۟ سَحَابٌۭ مَّرْكُومٌۭ﴾:</summary><div class="qa-a"><ul class="bank-opts"><li class=""><span class="l">أ)</span> كسوف الشمس</li><li class="ok"><span class="l">ب)</span> القطعة</li><li class=""><span class="l">ج)</span> الرياح</li></ul><p class="bank-ans"><b>الإجابة:</b> ب) القطعة</p><p class="bank-expl"><b>ليه:</b> الكِسْف: القطعة من الشيء؛ والمعنى: لو رأوا قطعة من السماء ساقطة قالوا: سحاب مركوم.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٦ — الدور الأول (علمي) — السؤال الثالث · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>١٦. إعراب (من) في قوله تعالى: ﴿وَٱلَّذِينَ ءَامَنُوا۟ وَٱتَّبَعَتْهُمْ ذُرِّيَّتُهُم بِإِيمَٰنٍ أَلْحَقْنَا بِهِمْ ذُرِّيَّتَهُمْ وَمَآ أَلَتْنَٰهُم مِّنْ عَمَلِهِم مِّن شَىْءٍۢ ۚ كُلُّ ٱمْرِئٍۭ بِمَا كَسَبَ رَهِينٌۭ﴾ — في «وَمَا أَلَتْنَاهُم مِّنْ عَمَلِهِم مِّن شَيْءٍ»:</summary><div class="qa-a"><ul class="bank-opts"><li class=""><span class="l">أ)</span> زائدة</li><li class=""><span class="l">ب)</span> موصولة</li><li class="ok"><span class="l">ج)</span> متعلقة بـ«أَلَتْنَاهُم»</li></ul><p class="bank-ans"><b>الإجابة:</b> ج) متعلقة بـ«أَلَتْنَاهُم»</p><p class="bank-expl"><b>ليه:</b> «من» الأولى متعلقة بالفعل «أَلَتْنَا» (أي: ما نقصناهم من عملهم من شيء)، والثانية زائدة للتوكيد.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٦ — الدور الأول (علمي) — السؤال الثالث · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>١٧. لماذا نُكِّر لفظ (كتاب) في ﴿وَكِتَٰبٍۢ مَّسْطُورٍۢ﴾ مع أنه القرآن الكريم؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> لأنه كتاب مخصوص من بين سائر الكتب، وقيل: هو اللوح المحفوظ، أو التوراة.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢١-٢٠٢٢ — الدور الأول (أدبي) — ص ١٠٠-١٠١ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٨. ما المقصود بـ(الطور - رَقّ - السقف المرفوع)؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> الطور: الجبل الذي كلّم الله عليه موسى عليه السلام. و«رَقّ»: الصحيفة، أو الجلد الذي يُكتب فيه. والسقف المرفوع: السماء، أو العرش.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٩. ما الذي تفيده الواو في ﴿وَٱلطُّورِ﴾؟ وما الذي تفيده في البواقي؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> الواو الأولى للقسم، والباقي للعطف، وجواب القسم ﴿إِنَّ عَذَابَ رَبِّكَ لَوَٰقِعٌۭ﴾.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٢٠. ما إعراب ﴿فَٰكِهِينَ﴾ في ﴿فَٰكِهِينَ بِمَآ ءَاتَىٰهُمْ رَبُّهُمْ وَوَقَىٰهُمْ رَبُّهُمْ عَذَابَ ٱلْجَحِيمِ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> حال من الضمير المستكن في الجار والمجرور ﴿فِى جَنَّٰتٍ وَنَعِيمٍ﴾.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٢١. علامَ عطف قوله ﴿وَوَقَىٰهُمْ رَبُّهُمْ عَذَابَ ٱلْجَحِيمِ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> معطوف على ﴿ءَاتَىٰهُمْ﴾، والمعنى: فاكهين بما آتاهم وبما وقاهم عذاب الجحيم.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال مقالي</p></div></details>
-<div class="qz" data-ok="0"><p class="qz-q">١. إعراب ﴿مُتَّكِـِٔينَ﴾ في ﴿مُتَّكِـِٔينَ عَلَىٰ سُرُرٍۢ مَّصْفُوفَةٍۢ ۖ وَزَوَّجْنَٰهُم بِحُورٍ عِينٍۢ﴾:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) حال</button>
-<button type="button" class="qz-opt" data-i="1">ب) ظرف</button>
-<button type="button" class="qz-opt" data-i="2">ج) صفة</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="2"><p class="qz-q">٢. مفرد ﴿سُرُرٍ﴾ في ﴿مُتَّكِـِٔينَ عَلَىٰ سُرُرٍۢ مَّصْفُوفَةٍۢ ۖ وَزَوَّجْنَٰهُم بِحُورٍ عِينٍۢ﴾:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) سِرّ</button>
-<button type="button" class="qz-opt" data-i="1">ب) سُرّة</button>
-<button type="button" class="qz-opt" data-i="2">ج) سرير</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="0"><p class="qz-q">٣. الذي قرأ ﴿وَٱتَّبَعَتْهُمْ ذُرِّيَّتُهُم﴾ (الطور ٢١) بالنون — «وأتبعناهم ذريتهم» — هو:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) أبو عمرو</button>
-<button type="button" class="qz-opt" data-i="1">ب) حمزة والكسائي</button>
-<button type="button" class="qz-opt" data-i="2">ج) ابن كثير ونافع</button>
-</div><p class="qz-fb"></p></div>
-<details class="qa"><summary>٢٢. ما الوجه الإعرابي لـ﴿بِأَعْيُنِنَا﴾ في قوله تعالى ﴿تَجْرِى بِأَعْيُنِنَا جَزَآءًۭ لِّمَن كَانَ كُفِرَ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> الجار والمجرور في محل نصب حال، أي: تجري محفوظة بحفظنا ورعايتنا.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال مقالي</p></div></details>
-</section>
-<section class="body-sec" id="s53"><h2>⭐ سورة النجم</h2>
-<details class="qa"><summary>١. نُصبت «النَّزْلة» نصبَ الظرف الذي هو مرة، فبِمَ تُعلَّل ذلك؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> لأنها مصدر وقع موقع الظرف (في نزلةٍ أخرى)، فانتُصب على الظرفية؛ أي: رآه في مرة أخرى من النزول.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٩ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٢. ما رأي الجمهور في قوله تعالى: ﴿عِندَ سِدْرَةِ ٱلْمُنتَهَىٰ﴾؟ وما المعاني الواردة في كلمة (المنتهى)؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> الجمهور: أنها شجرة في السماء السابعة عند يمين العرش. والمنتهى: الموضع الذي ينتهي إليه كل ما يصعد من الأرض وينزل من السماء، وينتهي إليه علم الملائكة وغيرهم، ولا يعلم أحدٌ ما وراءها.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٩ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٣. ما معنى قوله تعالى: ﴿مَا زَاغَ ٱلْبَصَرُ وَمَا طَغَىٰ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ما مال بصر النبي ﷺ عمّا رآه من العجائب، ولا تجاوز ما أُمر برؤيته؛ فلم يعدل عن الحق ولم يتجاوز الحد.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٩ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٤. من المقصود في قوله تعالى: ﴿ثُمَّ دَنَا فَتَدَلَّىٰ﴾؟ وممن دنا؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> المقصود جبريل عليه السلام عند الجمهور، دنا من النبي ﷺ ثم تدلّى أي زاد في القرب، وقيل: النبي ﷺ دنا من ربه.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٥. على مَن يعود الضمير في قوله تعالى: ﴿فَأَوْحَىٰٓ إِلَىٰ عَبْدِهِۦ مَآ أَوْحَىٰ﴾ في «إِلَىٰ عَبْدِهِ»؟ ولماذا لم يجرِ له ذكر؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> يعود على النبي ﷺ؛ ولم يُذكر تشريفًا له وتعظيمًا، ولبيان أنه عبد الله المصطفى، وليعلم أن الوحي إنما يكون إلى عبد.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٦. ما السر البلاغي في قوله تعالى: ﴿فَأَوْحَىٰٓ إِلَىٰ عَبْدِهِۦ مَآ أَوْحَىٰ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> الإبهام للتفخيم والتعظيم؛ فإبهام الموحى به يدل على عظمته وتشوّق السامع لمعرفته.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٧. بِمَ تفسّر: الاستثناء في قوله تعالى: ﴿ٱلَّذِينَ يَجْتَنِبُونَ كَبَٰٓئِرَ ٱلْإِثْمِ وَٱلْفَوَٰحِشَ إِلَّا ٱللَّمَمَ ۚ إِنَّ رَبَّكَ وَٰسِعُ ٱلْمَغْفِرَةِ ۚ هُوَ أَعْلَمُ بِكُمْ إِذْ أَنشَأَكُم مِّنَ ٱلْأَرْضِ وَإِذْ أَنتُمْ أَجِنَّةٌۭ فِى بُطُونِ أُمَّهَٰتِكُمْ ۖ فَلَا تُزَكُّوٓا۟ أَنفُسَكُمْ ۖ هُوَ أَعْلَمُ بِمَنِ ٱتَّقَىٰٓ﴾ منقطع؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> لأن «اللَّمَم» ليس من جنس الكبائر التي يجتنبونها، فاستثناؤه منقطع؛ والمعنى: لكن صغائر الذنوب لا يؤاخذون بها.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٨ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٨. بِمَ تفسّر: «وَالْمُؤْتَفِكَةَ» في قوله تعالى: ﴿وَٱلْمُؤْتَفِكَةَ أَهْوَىٰ﴾ منصوبة بـ(أهوى)؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> منصوبة على المفعولية بـ«أهوى»؛ أي: أهواها الله فجعلها منقلبة عالية ثم ساقطة، وهي قرى قوم لوط.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٨ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٩. بِمَ تفسّر: الإبهام في قوله تعالى: ﴿فَغَشَّىٰهَا مَا غَشَّىٰ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> للتهويل والتعظيم؛ فإبهام ما غشّاها يدل على فظاعة الأمر وعظمه، وأنه شيء لا يحيط به الوصف.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٨ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٠. «النهي عن تزكية المرء نفسه» مما يُستفاد من سورة:</summary><div class="qa-a"><ul class="bank-opts"><li class=""><span class="l">أ)</span> الذاريات</li><li class=""><span class="l">ب)</span> الطور</li><li class="ok"><span class="l">ج)</span> النجم</li></ul><p class="bank-ans"><b>الإجابة:</b> ج) النجم</p><p class="bank-expl"><b>ليه:</b> لقوله تعالى: ﴿ٱلَّذِينَ يَجْتَنِبُونَ كَبَٰٓئِرَ ٱلْإِثْمِ وَٱلْفَوَٰحِشَ إِلَّا ٱللَّمَمَ ۚ إِنَّ رَبَّكَ وَٰسِعُ ٱلْمَغْفِرَةِ ۚ هُوَ أَعْلَمُ بِكُمْ إِذْ أَنشَأَكُم مِّنَ ٱلْأَرْضِ وَإِذْ أَنتُمْ أَجِنَّةٌۭ فِى بُطُونِ أُمَّهَٰتِكُمْ ۖ فَلَا تُزَكُّوٓا۟ أَنفُسَكُمْ ۖ هُوَ أَعْلَمُ بِمَنِ ٱتَّقَىٰٓ﴾؛ ففيها النهي عن تزكية النفس.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٦ · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>١١. نزلت سورة (النجم) بعد سورة:</summary><div class="qa-a"><ul class="bank-opts"><li class=""><span class="l">أ)</span> الطور</li><li class=""><span class="l">ب)</span> القمر</li><li class="ok"><span class="l">ج)</span> الإخلاص</li></ul><p class="bank-ans"><b>الإجابة:</b> ج) الإخلاص</p><p class="bank-expl"><b>ليه:</b> ترتيب النزول: نزلت سورة النجم بعد سورة الإخلاص.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٦ · سؤال اختيار من متعدد</p></div></details>
-<div class="qz" data-ok="2"><p class="qz-q">١. معنى ﴿مِرَّةٍ﴾ في ﴿ذُو مِرَّةٍۢ فَٱسْتَوَىٰ﴾:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) قوة وشدة</button>
-<button type="button" class="qz-opt" data-i="1">ب) عظمة وكبرياء</button>
-<button type="button" class="qz-opt" data-i="2">ج) منظر حسن</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="2"><p class="qz-q">٢. المقصود بـ﴿ٱلْأُفُقِ ٱلْأَعْلَىٰ﴾:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) السماء الدنيا</button>
-<button type="button" class="qz-opt" data-i="1">ب) مطلع القمر</button>
-<button type="button" class="qz-opt" data-i="2">ج) مطلع الشمس</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="1"><p class="qz-q">٣. اللات اسم لصنم كان لـ:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) مطفان</button>
-<button type="button" class="qz-opt" data-i="1">ب) ثقيف</button>
-<button type="button" class="qz-opt" data-i="2">ج) هزيل وخزاعة</button>
-</div><p class="qz-fb"></p></div>
-<details class="qa"><summary>١٢. من المقصود بـ(الرائي) و(المرئي) في ﴿وَلَقَدْ رَءَاهُ نَزْلَةً أُخْرَىٰ﴾؟ ولِمَ نُصب ﴿نَزْلَةً﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> الرائي محمد ﷺ، والمرئي جبريل عليه السلام. ونُصبت «نزلة» نصبَ الظرف الذي هو «مرة»؛ لأن الفَعْلة اسم للمرة من الفعل فكانت في حكمها.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٢-٢٠٢٣ — الدور الأول (أدبي) — ص ٩٨-٩٩ · سؤال مقالي</p></div></details>
-<div class="qz" data-ok="0"><p class="qz-q">٤. ﴿ٱلنَّشْأَةَ ٱلْأُخْرَىٰ﴾ في ﴿وَأَنَّ عَلَيْهِ ٱلنَّشْأَةَ ٱلْأُخْرَىٰ﴾ يُقصد بها:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) الإحياء بعد الموت</button>
-<button type="button" class="qz-opt" data-i="1">ب) الموت بعد الإحياء</button>
-<button type="button" class="qz-opt" data-i="2">ج) الإحياء بعد النوم</button>
-</div><p class="qz-fb"></p></div>
-<details class="qa"><summary>١٣. «أبهم الله ما أوحى إلى نبيه ﷺ في قوله ﴿فَأَوْحَىٰٓ إِلَىٰ عَبْدِهِۦ مَآ أَوْحَىٰ﴾ للتشويق.» (صح أو خطأ مع التعليل)</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> خطأ؛ أبهمه تعظيمًا للموحى به وتهويلًا لشأنه، لا تشويقًا.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٤. «المدح إذا كان على سبيل الاعتراف بالنعمة فهو جائز.» (صح أو خطأ مع التعليل)</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> صح؛ فالاعتراف بالنعمة مدح لها وللمنعم، وليس تزكية للنفس.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٥. «في قوله تعالى ﴿أَمْ لِلْإِنسَٰنِ مَا تَمَنَّىٰ﴾ استفهام تقريري.» (صح أو خطأ مع التصويب)</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> خطأ؛ هو استفهام إنكاري، أي: ليس للإنسان ما يتمناه من غير عمل.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٦. «معنى ﴿كَهَشِيمِ الْمُحْتَظِرِ﴾ الشجر اليابس المتكسِّر.» (صح أو خطأ)</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> صح؛ الهشيم ما يبس وتكسّر من الشجر، والمحتظِر هو الذي يعمل حظيرة على ماشيته.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال صح أو خطأ</p></div></details>
-<details class="qa"><summary>١٧. ما الوجه الإعرابي لقوله تعالى ﴿وَٱلْمُؤْتَفِكَةَ أَهْوَىٰ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ﴿وَٱلْمُؤْتَفِكَةَ﴾ مفعول به لـ﴿أَهْوَىٰ﴾ منصوب، والمعنى: أهواها الله فجعلها سفلى.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٨. ما الوجه الإعرابي لقوله تعالى ﴿مَا ضَلَّ صَاحِبُكُمْ وَمَا غَوَىٰ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> جملة جواب القسم، لا محل لها من الإعراب؛ لأنها جواب ﴿وَٱلنَّجْمِ إِذَا هَوَىٰ﴾.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال مقالي</p></div></details>
-<div class="qz" data-ok="2"><p class="qz-q">٥. حرف التاء إذا وقع بعد زاي ساكنة:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) أُدغم في الزاي</button>
-<button type="button" class="qz-opt" data-i="1">ب) أُدغم الزاي فيه</button>
-<button type="button" class="qz-opt" data-i="2">ج) أُبدل دالًا</button>
-</div><p class="qz-fb"></p></div>
-<details class="qa"><summary>١٩. ما السر البلاغي في قوله تعالى ﴿أَفَرَءَيْتَ ٱلَّذِى تَوَلَّىٰ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> استعارة تصريحية؛ استعار التولي بمعنى الإدبار والإعراض لعدم الدخول في الإيمان.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٧ · سؤال مقالي</p></div></details>
-</section>
-<section class="body-sec" id="s54"><h2>🌙 سورة القمر</h2>
-<details class="qa"><summary>١. على مَن يعود الضمير في قوله تعالى: ﴿وَلَقَدْ جَآءَهُم مِّنَ ٱلْأَنۢبَآءِ مَا فِيهِ مُزْدَجَرٌ﴾ في «جَاءَهُم»؟ وما المراد بـ«الْأَنبَاءِ»؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> يعود على كفار قريش المكذِّبين. والأنباء: أخبار الأمم المكذبة من قبل: نوح وعاد وثمود ولوط وآل فرعون.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٩ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٢. ما معنى (مُزْدَجَرٌ) في قوله تعالى: ﴿وَلَقَدْ جَآءَهُم مِّنَ ٱلْأَنۢبَآءِ مَا فِيهِ مُزْدَجَرٌ﴾؟ وما أصله؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> مُزْدَجَر: اسم مفعول من الازدجار، وأصله «مُزْتَجَر» من الزَّجْر وهو المنع والردع؛ أُبدلت التاء دالًا بعد الزاي الساكنة.</p><p class="bank-expl"><b>ليه:</b> قاعدة الإبدال هذه هي نفسها التي جاءت في سؤال امتحان ٢٠٢٤ عن كلمة «مُزْدَجَر».</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٩ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٣. «الزُّبُرِ» في قوله تعالى: ﴿وَكُلُّ شَىْءٍۢ فَعَلُوهُ فِى ٱلزُّبُرِ﴾:</summary><div class="qa-a"><ul class="bank-opts"><li class=""><span class="l">أ)</span> صحف إبراهيم عليه السلام</li><li class=""><span class="l">ب)</span> الألواح</li><li class="ok"><span class="l">ج)</span> دواوين الحفظة</li></ul><p class="bank-ans"><b>الإجابة:</b> ج) دواوين الحفظة</p><p class="bank-expl"><b>ليه:</b> الزُّبُر: الكتب التي تكتبها الملائكة وتُحفظ فيها أعمال العباد.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٩ · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>٤. «مُّسْتَطَرٌ» في قوله تعالى: ﴿وَكُلُّ صَغِيرٍۢ وَكَبِيرٍۢ مُّسْتَطَرٌ﴾ أي:</summary><div class="qa-a"><ul class="bank-opts"><li class="ok"><span class="l">أ)</span> مسطور في اللوح</li><li class=""><span class="l">ب)</span> متكبِّر</li><li class=""><span class="l">ج)</span> أخبرت به الرسل</li></ul><p class="bank-ans"><b>الإجابة:</b> أ) مسطور في اللوح</p><p class="bank-expl"><b>ليه:</b> مستطر: مكتوب مسطور، لا يغادر صغيرة ولا كبيرة.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٩ · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>٥. مفرد (دُسُر) في قوله تعالى: ﴿وَحَمَلْنَٰهُ عَلَىٰ ذَاتِ أَلْوَٰحٍۢ وَدُسُرٍۢ﴾:</summary><div class="qa-a"><ul class="bank-opts"><li class="ok"><span class="l">أ)</span> دِسار</li><li class=""><span class="l">ب)</span> داسر</li><li class=""><span class="l">ج)</span> دوسار</li></ul><p class="bank-ans"><b>الإجابة:</b> أ) دِسار</p><p class="bank-expl"><b>ليه:</b> الدُّسُر جمع دِسار، وهو المسمار الذي تُشدّ به ألواح السفينة.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٩ · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>٦. «نُكُرٍ» في قوله تعالى: ﴿فَتَوَلَّ عَنْهُمْ ۘ يَوْمَ يَدْعُ ٱلدَّاعِ إِلَىٰ شَىْءٍۢ نُّكُرٍ﴾:</summary><div class="qa-a"><ul class="bank-opts"><li class=""><span class="l">أ)</span> منكر تألفه النفوس</li><li class=""><span class="l">ب)</span> منكر مألوف تنكره النفوس</li><li class="ok"><span class="l">ج)</span> منكر فظيع تنكره النفوس</li></ul><p class="bank-ans"><b>الإجابة:</b> ج) منكر فظيع تنكره النفوس</p><p class="bank-expl"><b>ليه:</b> النُّكُر: الأمر الفظيع الشديد الذي تنكره النفوس وتنفر منه.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٩ · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>٧. «ما» في قوله تعالى: ﴿حِكْمَةٌۢ بَٰلِغَةٌۭ ۖ فَمَا تُغْنِ ٱلنُّذُرُ﴾:</summary><div class="qa-a"><ul class="bank-opts"><li class="ok"><span class="l">أ)</span> نافية</li><li class=""><span class="l">ب)</span> ناهية</li><li class=""><span class="l">ج)</span> موصولة</li></ul><p class="bank-ans"><b>الإجابة:</b> أ) نافية</p><p class="bank-expl"><b>ليه:</b> «فما تُغني النُّذُر»: ما نافية، والمعنى: لا تنفعهم النُّذُر.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٩ · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>٨. «حكمةٌ» في قوله تعالى: ﴿حِكْمَةٌۢ بَٰلِغَةٌۭ ۖ فَمَا تُغْنِ ٱلنُّذُرُ﴾:</summary><div class="qa-a"><ul class="bank-opts"><li class=""><span class="l">أ)</span> مفعول به</li><li class=""><span class="l">ب)</span> حال</li><li class="ok"><span class="l">ج)</span> بدل</li></ul><p class="bank-ans"><b>الإجابة:</b> ج) بدل</p><p class="bank-expl"><b>ليه:</b> «حكمةٌ بالغة» بدل من «ما» في قوله «مِنَ الْأَنبَاءِ مَا فِيهِ مُزْدَجَرٌ»، أو خبر لمبتدأ محذوف.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — أدبي — ص ٩ · سؤال اختيار من متعدد</p></div></details>
-<div class="qz" data-ok="0"><p class="qz-q">١. نُصب (كل) في ﴿إِنَّا كُلَّ شَىْءٍ خَلَقْنَٰهُ بِقَدَرٍۢ﴾ بفعل مضمر تقديره:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) خلقنا</button>
-<button type="button" class="qz-opt" data-i="1">ب) أنشأنا</button>
-<button type="button" class="qz-opt" data-i="2">ج) قدرنا</button>
-</div><p class="qz-fb"></p></div>
-<details class="qa"><summary>٩. ما الذي قاله ابن مسعود في ﴿وَٱنشَقَّ ٱلْقَمَرُ﴾؟ وعلى من يعود الضمير في ﴿يَرَوْا۟﴾؟ وما المعاني الواردة في ﴿سِحْرٌ مُّسْتَمِرٌّ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> قال ابن مسعود: انشق القمر بمكة حتى صار فرقتين. والضمير في «يروا» لأهل مكة. و«سحر مستمر»: محكم قوي من المِرّة وهي القوة، أو دائم مطّرد، أو مارٍ ذاهب يزول ولا يبقى.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٠-٢٠٢١ — الدور الأول (أدبي) — ص ١٠٢-١٠٣ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٠. ما معنى ﴿مُّهْطِعِينَ إِلَى ٱلدَّاعِ﴾؟ وما إعراب ﴿خُشَّعًا﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> مهطعين: مسرعين مادي أعناقهم إليه. و«خشعًا» حال من الخارجين، وهو فعل للأبصار، و«أبصارهم» فاعل للصفة المشبهة العاملة عمل الفعل.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٠-٢٠٢١ — الدور الأول (أدبي) — ص ١٠٢-١٠٣ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١١. بم تفسر: التكرار الوارد في قوله تعالى ﴿فَذُوقُوا۟ عَذَابِى وَنُذُرِ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> تكرار الآية في السورة ليَجد السامع عند استماع كل نبأ من أنباء الأولين ادِّكارًا واتعاظًا، ويستأنف تنبُّهًا واستيقاظًا إذا سمع الحث على ذلك.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٥ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٢. معنى ﴿ٱلْمُحْتَظِرِ﴾ في قوله تعالى ﴿إِنَّآ أَرْسَلْنَا عَلَيْهِمْ صَيْحَةًۭ وَٰحِدَةًۭ فَكَانُوا۟ كَهَشِيمِ ٱلْمُحْتَظِرِ﴾: الشجر اليابس المتكسر. (صح أو خطأ)</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> خطأ. الهشيم هو الشجر اليابس المنهشم المتكسر، وأما المحتظر فهو الذي يعمل الحظيرة.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦ · سؤال صح أو خطأ</p></div></details>
-<details class="qa"><summary>١٣. وضح معاني المفردات الآتية: ﴿صَرْصَرًۭا﴾ - ﴿نَحْسٍۢ﴾ - ﴿مُّسْتَمِرٍّۢ﴾ - ﴿مُّنقَعِرٍۢ﴾ (القمر ١٩-٢٠).</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ﴿صَرْصَرًۭا﴾: باردة، أو: شديدة الصوت. و﴿نَحْسٍۢ مُّسْتَمِرٍّۢ﴾: دائم الشر؛ لأنه استمر عليهم حتى أهلكهم. و﴿مُّنقَعِرٍۢ﴾: منقلع عن مغارسه، أي: أصول نخل منقلعة.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢١-٢٠٢٢ — الدور الأول (أدبي) — ص ١٠٠ · سؤال مقالي</p></div></details>
-</section>
-<section class="body-sec" id="s55"><h2>🌊 سورة الرحمن</h2>
-<details class="qa"><summary>١. ما الأكمام كما فهمت من قوله تعالى: ﴿فِيهَا فَٰكِهَةٌۭ وَٱلنَّخْلُ ذَاتُ ٱلْأَكْمَامِ﴾؟ وما مفردها؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> الأكمام: أوعية الطَّلْع التي تغطي ثمر النخلة وتكنُّه. ومفردها: كِمّ (بكسر الكاف).</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٤ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٢. ما المراد بـ«الْعَصْفِ» في قوله تعالى: ﴿وَٱلْحَبُّ ذُو ٱلْعَصْفِ وَٱلرَّيْحَانُ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> العَصْف: ورق الزرع (التبن) الذي تعصفه الريح، وهو علف الأنعام.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٤ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٣. ما الريحان؟ ومَن الذي قرأ «وَالرَّيْحَانُ» بالجر وبالرفع؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> الريحان: الرزق (وقيل: النبات ذو الرائحة الطيبة). قرأ بالجر حمزة والكسائي، وقرأ بالرفع ابن كثير ونافع وأبو عمرو وعاصم.</p><p class="bank-expl"><b>ليه:</b> وردت القراءتان في صفحة سورة الرحمن على الموقع.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٤ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٤. السر البلاغي في قوله تعالى: ﴿وَلَهُ ٱلْجَوَارِ ٱلْمُنشَـَٔاتُ فِى ٱلْبَحْرِ كَٱلْأَعْلَٰمِ﴾ استعارةٌ تصريحية.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ✗ خطأ</p><p class="bank-expl"><b>ليه:</b> الصورة تشبيه مرسل؛ شُبِّهت السفن الكبار بالجبال العظيمة (الأعلام).</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٤ · سؤال صح أو خطأ</p></div></details>
-<details class="qa"><summary>٥. «الثَّقَلَانِ» في قوله تعالى: ﴿سَنَفْرُغُ لَكُمْ أَيُّهَ ٱلثَّقَلَانِ﴾ هما الإنس والجن.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ✓ صحيح</p><p class="bank-expl"><b>ليه:</b> الثقلان: الإنس والجن، سُمّيا ثقلين لعظمهما وكثرة أتباعهما.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٥ · سؤال صح أو خطأ</p></div></details>
-<details class="qa"><summary>٦. معنى (النَّوَاصِي) في قوله تعالى: ﴿يُعْرَفُ ٱلْمُجْرِمُونَ بِسِيمَٰهُمْ فَيُؤْخَذُ بِٱلنَّوَٰصِى وَٱلْأَقْدَامِ﴾ أي: مؤخرة الرأس.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ✗ خطأ</p><p class="bank-expl"><b>ليه:</b> الناصية: مقدمة الرأس (شعر الجبهة)؛ والمعنى: يُؤخذ المجرمون بنواصيهم وأقدامهم. نصّ الكتاب على أن النواصي مقدمة الرأس.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٥ · سؤال صح أو خطأ</p></div></details>
-<details class="qa"><summary>٧. معنى (بَرْزَخ) في قوله تعالى: ﴿بَيْنَهُمَا بَرْزَخٌۭ لَّا يَبْغِيَانِ﴾ أي: القبر.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ✗ خطأ</p><p class="bank-expl"><b>ليه:</b> البرزخ هنا: الحاجز بين البحرين؛ فلا يبغي أحدهما على الآخر ولا يختلطان.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٥ · سؤال صح أو خطأ</p></div></details>
-<div class="qz" data-ok="0"><p class="qz-q">١. ﴿أَلَّا تَطْغَوْا۟ فِى ٱلْمِيزَانِ﴾ جملة ......... لقوله ﴿وَوَضَعَ ٱلْمِيزَانَ﴾:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) تعليلية</button>
-<button type="button" class="qz-opt" data-i="1">ب) توضيحية</button>
-<button type="button" class="qz-opt" data-i="2">ج) مستأنفة</button>
-</div><p class="qz-fb"></p></div>
-<div class="qz" data-ok="0"><p class="qz-q">٢. السر البلاغي في ﴿وَٱلنَّجْمُ وَٱلشَّجَرُ يَسْجُدَانِ﴾ على الرأي القائل بأن «النجم» نجوم السماء:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) استعارة مكنية</button>
-<button type="button" class="qz-opt" data-i="1">ب) كناية</button>
-<button type="button" class="qz-opt" data-i="2">ج) استعارة تصريحية</button>
-</div><p class="qz-fb"></p></div>
-<details class="qa"><summary>٨. علِّل: صحة إعراب ﴿وَٱلنَّجْمُ وَٱلشَّجَرُ يَسْجُدَانِ﴾ و﴿ٱلشَّمْسُ وَٱلْقَمَرُ بِحُسْبَانٍۢ﴾ خبرين عن ﴿ٱلرَّحْمَٰنُ﴾ مع عدم وجود رابط لفظي.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> لأن الرابط بين المبتدأ والخبر معنوي؛ فالشمس والقمر والنجم والشجر من مخلوقاته الدالة على وحدانيته، فاتصلت الجملتان بالرحمن بالوصل المعنوي لا اللفظي.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٩. ما المراد بالجنتين في ﴿وَلِمَنْ خَافَ مَقَامَ رَبِّهِۦ جَنَّتَانِ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> جنة الإنس وجنة الجن؛ لأن الخطاب للثقلين، فلكل خائف منكما جنتان.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٠-٢٠٢١ — الدور الأول (أدبي) — ص ١٠٢-١٠٣ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٠. لماذا تكرر ﴿فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ﴾ في السورة؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> تكررت إحدى وثلاثين مرة لتذكير الجن والإنس بالنعم كي يشكروا الله شكرًا جزيلًا، والمخاطب بها الثقلان بدلالة «الأنام».</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٠-٢٠٢١ — الدور الأول (أدبي) — ص ١٠٢-١٠٣ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١١. أكمل: في قوله تعالى ﴿ذَوَاتَآ أَفْنَانٍ﴾ أفنان أي ......... جمع فَنَن، أو بمعنى ......... جمع فَنّ.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> أغصان جمع فَنَن، أو ألوان جمع فَنّ.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٢-٢٠٢٣ — الدور الأول (أدبي) — ص ٩٨-٩٩ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٢. أكمل: (النجم) في قوله تعالى ﴿وَٱلنَّجْمُ وَٱلشَّجَرُ يَسْجُدَانِ﴾ يجوز أن يراد به ......... أو .........</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> النبات الذي ينجم من الأرض لا ساق له، أو نجوم السماء.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٢-٢٠٢٣ — الدور الأول (أدبي) — ص ٩٨-٩٩ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٣. أكمل: معنى (الفخار) في قوله تعالى ﴿خَلَقَ ٱلْإِنسَٰنَ مِن صَلْصَٰلٍۢ كَٱلْفَخَّارِ﴾ أي ......... وهو .........</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> أي الطين المطبوخ المحرق بالنار، وهو الصلصال.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٢-٢٠٢٣ — الدور الأول (أدبي) — ص ٩٨-٩٩ · سؤال مقالي</p></div></details>
-<div class="qz" data-ok="0"><p class="qz-q">٣. الرمان والتمر ليسا من الفواكه عند:</p><div class="qz-opts">
-<button type="button" class="qz-opt" data-i="0">أ) أبي حنيفة</button>
-<button type="button" class="qz-opt" data-i="1">ب) الحسن</button>
-<button type="button" class="qz-opt" data-i="2">ج) ابن عباس</button>
-</div><p class="qz-fb"></p></div>
-<details class="qa"><summary>١٤. صوِّب: «الطمث» في قوله تعالى ﴿لَمْ يَطْمِثْهُنَّ إِنسٌ قَبْلَهُمْ وَلَا جَانٌّ﴾ بمعنى النظر.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> الصواب: الطمث هو الجماع والمسيس، لا النظر؛ والمعنى: لم يمسسهن أحد قبلهم.</p><p class="bank-expl"><b>ليه:</b> وأما «قاصرات الطرف» فمعناها: نساء قصرن أبصارهن على أزواجهن.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٥. صوِّب: ﴿أَفْتَرَىٰ﴾ جمع فَنّ.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> الصواب: جمع «فَنّ» هو «أفنان»، وأما ﴿أَفْتَرَىٰ﴾ فمن الافتراء، أي: اختلق الكذب.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٦. صوِّب: معنى ﴿وَلَهُ ٱلْجَوَارِ﴾ في قوله تعالى ﴿وَلَهُ ٱلْجَوَارِ ٱلْمُنشَـَٔاتُ فِى ٱلْبَحْرِ كَٱلْأَعْلَٰمِ﴾ الحور العين.</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> الصواب: الجوار هي السفن، جمع جارية.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٧. «الصلصال» في قوله تعالى ﴿خَلَقَ ٱلْإِنسَٰنَ مِن صَلْصَٰلٍۢ كَٱلْفَخَّارِ﴾ هو الطين المطبوخ بالنار. (صح أو خطأ)</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> صح؛ الصلصال الطين اليابس الذي يُصلصل، وشبّهه بالفخار وهو الطين المطبوخ المحرق.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٣-٢٠٢٤ — الدور الأول (أدبي) — ص ٩٦-٩٧ · سؤال صح أو خطأ</p></div></details>
-<details class="qa"><summary>١٨. قال تعالى ﴿كُلُّ مَنْ عَلَيْهَا فَانٍۢ﴾ ﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو ٱلْجَلَٰلِ وَٱلْإِكْرَامِ﴾ — ما معنى ﴿ذُو ٱلْجَلَٰلِ﴾؟ وما إعرابها؟ وكيف تكون النعمة في الفناء؟ وما قول يحيى بن معاذ في ذلك؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ﴿ذُو ٱلْجَلَٰلِ﴾: ذو العظمة والسلطان، وإعرابها: صفة للوجه. والنعمة في الفناء: باعتبار أن المؤمنين به يصلون إلى النعيم الدائم في الجنة. وقال يحيى بن معاذ: «حبذا الموت، فهو الذي يقرب الحبيب إلى الحبيب».</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٠-٢٠٢١ — الدور الأول (أدبي) — ص ١٠٣ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>١٩. قال تعالى ﴿يَخْرُجُ مِنْهُمَا ٱللُّؤْلُؤُ وَٱلْمَرْجَانُ﴾ — ما معنى ﴿ٱللُّؤْلُؤُ﴾ و﴿ٱلْمَرْجَانُ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> ﴿ٱللُّؤْلُؤُ﴾: كبار الدُّرّ. و﴿ٱلْمَرْجَانُ﴾: صغار الدُّرّ.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٠-٢٠٢١ — الدور الأول (أدبي) — ص ١٠٣ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٢٠. قال تعالى ﴿يَخْرُجُ مِنْهُمَا ٱللُّؤْلُؤُ وَٱلْمَرْجَانُ﴾ — ولم قال: ﴿مِنْهُمَا﴾ واللؤلؤ والمرجان إنما يخرجان من الملح فقط؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> لأن البحرين لما التقيا وصارا كالشيء الواحد جاز أن يُقال: يخرجان منهما؛ كما يُقال: يخرجان من البحر، ولا يخرجان من جميع البحر ولكن من بعضه. وقيل: لا يخرجان إلا من ملتقى الملح العذب.</p><p class="bank-src">المصدر: امتحان التفسير ٢٠٢٠-٢٠٢١ — الدور الأول (أدبي) — ص ١٠٣ · سؤال مقالي</p></div></details>
-</section>
-<section class="body-sec" id="s0"><h2>📚 أسئلة بين السور وأسئلة عامة</h2>
-<details class="qa"><summary>١. «بِكَاهِنٍ» في قوله تعالى: ﴿فَذَكِّرْ فَمَآ أَنتَ بِنِعْمَتِ رَبِّكَ بِكَاهِنٍۢ وَلَا مَجْنُونٍ﴾ — إعرابها:</summary><div class="qa-a"><ul class="bank-opts"><li class=""><span class="l">أ)</span> في موضع نصب على الحال</li><li class="ok"><span class="l">ب)</span> خبر ما</li><li class=""><span class="l">ج)</span> مبتدأ مؤخر</li></ul><p class="bank-ans"><b>الإجابة:</b> ب) خبر ما</p><p class="bank-expl"><b>ليه:</b> «ما» نافية تعمل عمل «ليس»، و«أنت» اسمها، و«بكاهن» خبرها، والباء زائدة.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٦ · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>٢. في قوله تعالى: ﴿وَأَنَّهُۥ هُوَ أَضْحَكَ وَأَبْكَىٰ﴾ و﴿وَأَنَّهُۥ هُوَ أَمَاتَ وَأَحْيَا﴾:</summary><div class="qa-a"><ul class="bank-opts"><li class=""><span class="l">أ)</span> طباق سلب</li><li class="ok"><span class="l">ب)</span> طباق إيجاب</li><li class=""><span class="l">ج)</span> مقابلة</li></ul><p class="bank-ans"><b>الإجابة:</b> ب) طباق إيجاب</p><p class="bank-expl"><b>ليه:</b> الطباق بين «أضحك» و«أبكى»، و«أمات» و«أحيا»؛ وهو طباق إيجاب لأن الكلمتين مثبتتان.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٦ · سؤال اختيار من متعدد</p></div></details>
-<details class="qa"><summary>٣. بِمَ تفسّر: وصف يونس عليه السلام في قوله تعالى: ﴿فَٱلْتَقَمَهُ ٱلْحُوتُ وَهُوَ مُلِيمٌۭ﴾ بما وُصف به فرعون في قوله تعالى: ﴿فَأَخَذْنَٰهُ وَجُنُودَهُۥ فَنَبَذْنَٰهُمْ فِى ٱلْيَمِّ ۖ فَٱنظُرْ كَيْفَ كَانَ عَٰقِبَةُ ٱلظَّٰلِمِينَ﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> اشتركا في لفظ «مُليم» الدال على اللوم؛ ففرعون ملامٌ على كفره وطغيانه، ويونس عليه السلام ملامٌ على خروجه من قريته قبل إذن ربه (ترك الأولى). وفي اللفظ مجازٌ عقلي بإطلاق اسم الفاعل على المفعول.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٦ · سؤال مقالي</p></div></details>
-<details class="qa"><summary>٤. ما الغرض من القسم في قوله تعالى: ﴿وَٱلذَّٰرِيَٰتِ ذَرْوًۭا﴾؟</summary><div class="qa-a"><p class="bank-ans"><b>الإجابة:</b> تعظيم المقسم به، وتأكيد المقسم عليه؛ وهو صدق الوعد بالبعث والجزاء: ﴿إِنَّمَا تُوعَدُونَ لَصَادِقٌۭ﴾ ﴿وَإِنَّ ٱلدِّينَ لَوَٰقِعٌۭ﴾.</p><p class="bank-src">المصدر: بوكليت الأزهر التجريبي ٢٠٢٦ — علمي — ص ٦ · سؤال مقالي</p></div></details>
-</section>
-
-<div class="src"><b>المصادر:</b>
+</section><section class="body-sec quiz-sec" id="quiz"><h2>🎯 اختبر نفسك</h2><div class="bank-items" data-section="quiz"><p class="bank-loading" style="color:var(--muted);font-size:14px">بنجهّز الأسئلة…</p></div></section><section class="body-sec" id="s51"><h2>🌬️ سورة الذاريات</h2><div class="bank-items" data-section="s51"><p class="bank-loading" style="color:var(--muted);font-size:14px">بنجهّز الأسئلة…</p></div></section><section class="body-sec" id="s52"><h2>⛰️ سورة الطور</h2><div class="bank-items" data-section="s52"><p class="bank-loading" style="color:var(--muted);font-size:14px">بنجهّز الأسئلة…</p></div></section><section class="body-sec" id="s53"><h2>⭐ سورة النجم</h2><div class="bank-items" data-section="s53"><p class="bank-loading" style="color:var(--muted);font-size:14px">بنجهّز الأسئلة…</p></div></section><section class="body-sec" id="s54"><h2>🌙 سورة القمر</h2><div class="bank-items" data-section="s54"><p class="bank-loading" style="color:var(--muted);font-size:14px">بنجهّز الأسئلة…</p></div></section><section class="body-sec" id="s55"><h2>🌊 سورة الرحمن</h2><div class="bank-items" data-section="s55"><p class="bank-loading" style="color:var(--muted);font-size:14px">بنجهّز الأسئلة…</p></div></section><section class="body-sec" id="s0"><h2>📚 أسئلة بين السور وأسئلة عامة</h2><div class="bank-items" data-section="s0"><p class="bank-loading" style="color:var(--muted);font-size:14px">بنجهّز الأسئلة…</p></div></section><div class="src"><b>المصادر:</b>
 <span>١) بوكليت قطاع المعاهد الأزهرية التجريبي للشهادة الثانوية الأزهرية ١٤٤٧هـ / ٢٠٢٥-٢٠٢٦م — مادة التفسير، القسم العلمي (١٢ صفحة): <a href="https://azhar.eg/exams/booklet-2026/shary/sc/2.pdf" target="_blank" rel="noopener">azhar.eg/exams/booklet-2026/shary/sc/2.pdf</a></span>
 <span>٢) نفس البوكليت — القسم الأدبي: <a href="https://azhar.eg/exams/booklet-2026/shary/adaby/2.pdf" target="_blank" rel="noopener">azhar.eg/exams/booklet-2026/shary/adaby/2.pdf</a></span>
 <span>٣) امتحان التفسير — الثانوية الأزهرية ٢٠٢٦، الدور الأول (علمي): <a href="https://www.dostor.org/5619973" target="_blank" rel="noopener">الدستور</a> و<a href="https://www.kashqol.com/262685" target="_blank" rel="noopener">كشكول</a></span>
 <span>٤) امتحان التفسير — الثانوية الأزهرية ٢٠٢٥، الدور الأول (علمي): <a href="https://shbabbek.com/show/254011" target="_blank" rel="noopener">شبابيك</a></span>
 <span>٥) امتحان التفسير — الثانوية الأزهرية ٢٠٢٤، الدور الأول (أدبي): <a href="https://shbabbek.com/show/238590" target="_blank" rel="noopener">شبابيك</a></span>
 <span>ونص الآيات في كل سؤال مضبوط على الرسم العثماني من صفحة <a href="mushaf.html">المصحف</a> على الموقع.</span>
-</div>
-</main>
+</div></main>
 <script>
-(function(){
+function initQuiz(){
+  if (window.__quizInit) return;
   var items=[].slice.call(document.querySelectorAll('#quiz .qz'));
+  if (!items.length) return;
+  window.__quizInit = true;
+
   var score=0, done={};
   var box=document.getElementById('quiz-score');
   function paint(){
@@ -532,6 +240,9 @@ body.light-mode .qz-opt.wrong{background:rgba(255,115,115,.14)}
     });
   });
   paint();
-})();
+
+}
+initQuiz();
+document.addEventListener('bankItemsReady', initQuiz);
 </script>
 <script src="progress.js"></script><script src="site-analytics.js" defer></script><script src="theme.js"></script><script src="lesson-tools.js"></script><script type="module" src="visitor-tracker.js"></script></body></html>
