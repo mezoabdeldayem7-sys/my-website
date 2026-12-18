@@ -1043,7 +1043,7 @@ function mountUsers(container) {
         <button class="btn secondary" id="${p}-refresh" type="button">تحديث</button>
       </div>
       <div class="list-toolbar" style="grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr)">
-        <input id="${p}-search" type="search" placeholder="ابحث بالاسم أو الإيميل…" autocomplete="off">
+        <input id="${p}-search" type="search" placeholder="ابحث بالاسم أو الإيميل أو الموبايل…" autocomplete="off">
         <select id="${p}-filter">
           <option value="all">كل الحسابات</option>
           <option value="active">النشطة بس</option>
@@ -1073,7 +1073,7 @@ function mountUsers(container) {
     const shown = rows.filter(r => {
       if (filter !== "all" && (r.status || "active") !== filter) return false;
       if (!q) return true;
-      return ((r.full_name || "") + " " + (r.email || "")).toLowerCase().includes(q);
+      return ((r.full_name || "") + " " + (r.email || "") + " " + (r.phone || "")).toLowerCase().includes(q);
     });
 
     $(`${p}-cAll`).textContent = num(rows.length);
@@ -1092,10 +1092,10 @@ function mountUsers(container) {
     list.innerHTML = shown.map(r => {
       const banned = r.status === "banned";
       const chips = [
+        r.phone ? `<span class="st-chip st-chip-phone" dir="ltr">${esc(r.phone)}</span>` : '<span class="st-chip warn">مفيش رقم موبايل</span>',
         r.governorate ? `<span class="st-chip">${esc(r.governorate)}</span>` : "",
         r.school ? `<span class="st-chip">${esc(r.school)}</span>` : "",
-        r.track ? `<span class="st-chip">${esc(r.track)}</span>` : "",
-        r.phone ? `<span class="st-chip" dir="ltr">${esc(r.phone)}</span>` : ""
+        r.track ? `<span class="st-chip">${esc(r.track)}</span>` : ""
       ].filter(Boolean).join("");
       return `<article class="st-card">
         <div class="st-top">
@@ -1107,7 +1107,9 @@ function mountUsers(container) {
         </div>
         <div class="st-meta">${chips || '<span class="st-chip">مفيش بيانات إضافية</span>'}</div>
         <div class="st-foot">
-          <div class="smallmuted">اتسجل: ${fmtDate(r.created_at)}${r.last_sign_in_at ? " · آخر دخول: " + fmtDate(r.last_sign_in_at) : ""}</div>
+          <div class="smallmuted">اتسجل: ${fmtDate(r.created_at)}${r.last_sign_in_at ? " · آخر دخول: " + fmtDate(r.last_sign_in_at) : " · لسه ما دخلش"}</div>
+          <div class="smallmuted">${r.exams_taken ? `امتحانات: ${num(r.exams_taken)} · آخر درجة: ${num(r.last_exam_score)}/${num(r.last_exam_total)}` : "مفيش امتحانات محلولة"}</div>
+          <button class="st-btn" data-pass="${esc(r.id)}" type="button">كلمة السر</button>
           <button class="st-btn ${banned ? "ok" : "danger"}" data-id="${esc(r.id)}" data-act="${banned ? "unban" : "ban"}" type="button">${banned ? "فك الحظر" : "حظر الحساب"}</button>
         </div>
       </article>`;
@@ -1118,6 +1120,107 @@ function mountUsers(container) {
         changeStatus(btn.dataset.id, btn.dataset.act === "ban" ? "banned" : "active", btn);
       });
     });
+
+    list.querySelectorAll("[data-pass]").forEach(btn => {
+      btn.addEventListener("click", () => openPasswordModal(btn.dataset.pass));
+    });
+  }
+
+  // ---------- تغيير كلمة سر طالب من لوحة الأدمن ----------
+  function genPassword() {
+    const chars = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let out = "";
+    const buf = (window.crypto && window.crypto.getRandomValues) ? window.crypto.getRandomValues(new Uint8Array(10)) : null;
+    for (let i = 0; i < 10; i++) {
+      const n = buf ? buf[i] % chars.length : Math.floor(Math.random() * chars.length);
+      out += chars.charAt(n);
+    }
+    return out;
+  }
+
+  function openPasswordModal(id) {
+    const student = rows.find(r => r.id === id) || {};
+    const who = student.email || student.full_name || "الطالب";
+    const back = document.createElement("div");
+    back.className = "modal";
+    back.innerHTML = `
+      <div class="modal-card" style="max-width:480px">
+        <div class="modal-head">
+          <h2>كلمة سر جديدة</h2>
+          <button class="icon-btn" type="button" data-x aria-label="إغلاق">✕</button>
+        </div>
+        <div class="modal-body">
+          <div id="pwStep1">
+            <p class="smallmuted" style="margin:0 0 12px">هتتغير كلمة سر <b dir="ltr">${esc(who)}</b> فورًا، وكل جلساته القديمة هتقفل.</p>
+            <label class="smallmuted" for="pwNew" style="display:block;margin-bottom:6px">كلمة السر الجديدة (٨ حروف أو أرقام على الأقل)</label>
+            <input id="pwNew" type="text" dir="ltr" autocomplete="new-password" placeholder="8+ حروف أو أرقام" style="margin-bottom:8px">
+            <button class="btn secondary small" type="button" data-gen>اقترح كلمة سر</button>
+            <div id="pwMsg" class="smallmuted" style="margin-top:10px"></div>
+            <div style="display:flex;gap:8px;margin-top:14px">
+              <button class="btn" type="button" data-save>حفظ كلمة السر</button>
+              <button class="btn secondary" type="button" data-x>إلغاء</button>
+            </div>
+          </div>
+          <div id="pwStep2" style="display:none">
+            <p style="margin:0 0 10px;color:var(--ok);font-weight:bold">اتغيرت كلمة السر</p>
+            <p class="smallmuted" style="margin:0 0 8px">دي كلمة السر الجديدة — هتظهر هنا مرة واحدة بس، انسخها وابعتها للطالب:</p>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input id="pwShown" type="text" dir="ltr" readonly>
+              <button class="btn secondary small" type="button" data-copy>نسخ</button>
+            </div>
+            <div style="margin-top:14px"><button class="btn secondary" type="button" data-x>تم</button></div>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(back);
+
+    const close = () => back.remove();
+    back.querySelectorAll("[data-x]").forEach(b => b.addEventListener("click", close));
+    back.addEventListener("click", e => { if (e.target === back) close(); });
+
+    const input = back.querySelector("#pwNew");
+    const msg = back.querySelector("#pwMsg");
+    const saveBtn = back.querySelector("[data-save]");
+
+    back.querySelector("[data-gen]").addEventListener("click", () => {
+      input.value = genPassword();
+      msg.textContent = "";
+    });
+
+    saveBtn.addEventListener("click", async () => {
+      const pw = input.value.trim();
+      if (pw.length < 8) {
+        msg.style.color = "var(--bad)";
+        msg.textContent = "كلمة السر لازم ٨ حروف أو أرقام على الأقل.";
+        return;
+      }
+      saveBtn.disabled = true;
+      msg.style.color = "var(--muted)";
+      msg.textContent = "بنحفظ…";
+      try {
+        const { error } = await sb.rpc("admin_set_student_password", { student_id: id, new_password: pw });
+        if (error) throw error;
+        back.querySelector("#pwStep1").style.display = "none";
+        back.querySelector("#pwStep2").style.display = "block";
+        back.querySelector("#pwShown").value = pw;
+        back.querySelector("[data-copy]").addEventListener("click", async () => {
+          try { await navigator.clipboard.writeText(pw); toast("اتنسخت"); }
+          catch (e) { back.querySelector("#pwShown").select(); }
+        });
+        logAction("تغيير كلمة سر", who, null);
+      } catch (e) {
+        const m = String((e && (e.message || e.error_description)) || e);
+        msg.style.color = "var(--bad)";
+        if (/could not find the function|schema cache/i.test(m)) msg.textContent = "الدالة admin_set_student_password لسه مش موجودة على القاعدة.";
+        else if (/weak_password/.test(m)) msg.textContent = "كلمة السر قصيرة (٨ على الأقل).";
+        else if (/not_allowed_on_admin/.test(m)) msg.textContent = "مش مسموح تغيّر كلمة سر حساب أدمن من هنا.";
+        else if (/student_not_found/.test(m)) msg.textContent = "الحساب مش موجود.";
+        else msg.textContent = m;
+        saveBtn.disabled = false;
+      }
+    });
+
+    setTimeout(() => input.focus(), 50);
   }
 
   async function changeStatus(id, status, btn) {

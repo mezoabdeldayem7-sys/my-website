@@ -7396,7 +7396,7 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
 /* جزء الحساب: صفحة الدخول وإنشاء الحساب وصفحة حسابي */
 window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
   "مذكرة مجانية لطلاب تالتة ثانوي، عام وأزهر، وبياناتك محفوظة ومش بنشاركها مع حد.": "Mudhakkira is free for third-secondary students, general and Azhari, and your data is kept safe and never shared with anyone.",
-  "الحساب اختياري: الموقع كله مفتوح من غير تسجيل، والحساب هو المكان اللي تقدمك ودرجاتك هيتحفظوا فيه.": "An account is optional: the whole site is open without signing up, and your account is where your progress and scores will be saved.",
+  "الحساب مطلوب: الموقع كله محتاج حساب، والحساب هو المكان اللي تقدمك ودرجاتك هيتحفظوا فيه.": "An account is required: the whole site needs an account, and your account is where your progress and scores are saved.",
   "الحساب اختياري والموقع شغال عادي من غيره. لو عندك حساب ادخل، أو اعمل واحد في دقيقة.": "An account is optional and the site works fine without one. If you have an account, sign in, or create one in a minute.",
 
   "حساب مذكرة": "Mudhakkira account",

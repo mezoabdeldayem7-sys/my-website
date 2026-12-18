@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b11">
 <title>الحساب | مذكرة</title>
-<meta name="description" content="اعمل حساب على مذكرة بالإيميل وكلمة السر، أو سجّل دخولك. الحساب اختياري والموقع كله مفتوح من غير تسجيل.">
+<meta name="description" content="اعمل حساب على مذكرة بالإيميل وكلمة السر، أو سجّل دخولك. الحساب مطلوب لفتح أي صفحة على المنصة.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="robots" content="noindex,follow">
 <style>
@@ -116,9 +116,8 @@ header{padding:0 14px;min-height:64px}
 <body>
 
 <header>
-  <a class="brand" href="index.html"><span class="brand-mark">🚀</span> مذكرة</a>
+  <a class="brand" href="index.html"><img class="brand-mark" src="favicon.svg" alt="" style="background:none;object-fit:contain;display:block"> مذكرة</a>
   <nav>
-    <a class="home-link" href="index.html">⌂ الرئيسية</a>
     <a class="home-link" href="setting.html">⚙️ الإعدادات</a>
   </nav>
 </header>
@@ -131,7 +130,7 @@ header{padding:0 14px;min-height:64px}
   </div>
 
   <p class="trust"><b>🛡️</b><span class="trust-text">مذكرة مجانية لطلاب تالتة ثانوي، عام وأزهر، وبياناتك محفوظة ومش بنشاركها مع حد.</span></p>
-  <p class="trust-sub">الحساب اختياري: الموقع كله مفتوح من غير تسجيل، والحساب هو المكان اللي تقدمك ودرجاتك هيتحفظوا فيه.</p>
+  <p class="trust-sub">الحساب مطلوب: الموقع كله محتاج حساب، والحساب هو المكان اللي تقدمك ودرجاتك هيتحفظوا فيه.</p>
 
   <div class="auth-card">
 
@@ -179,6 +178,11 @@ header{padding:0 14px;min-height:64px}
         <div class="field">
           <label for="signEmail">الإيميل</label>
           <input id="signEmail" name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
+        </div>
+        <div class="field">
+          <label for="signPhone">رقم الموبايل</label>
+          <input id="signPhone" name="phone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="01xxxxxxxxx" required>
+          <p class="hint">رقم مصري ١١ رقم، يبدأ ٠١٠ أو ٠١١ أو ٠١٢ أو ٠١٥.</p>
         </div>
         <div class="field">
           <label for="signPass">كلمة السر</label>
@@ -301,16 +305,44 @@ header{padding:0 14px;min-height:64px}
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(value || "").trim());
   }
 
+  // أرقام عربية → إنجليزي، وبعدها نتأكد إنه رقم موبايل مصري صح
+  function normDigits(value) {
+    return String(value || "").replace(/[٠-٩]/g, function (d) {
+      return String("٠١٢٣٤٥٦٧٨٩".indexOf(d));
+    });
+  }
+
+  function validPhone(value) {
+    var v = normDigits(value).replace(/[\s\-()]/g, "");
+    if (v.indexOf("+20") === 0) v = "0" + v.slice(3);
+    else if (v.indexOf("0020") === 0) v = "0" + v.slice(4);
+    return /^01[0125]\d{8}$/.test(v) ? v : "";
+  }
+
   // بعد الدخول: نرجع للصفحة اللي كان فيها، وإلا نروح لصفحة حسابي
   function afterSignIn() {
-    var back = "";
-    try { back = sessionStorage.getItem("mzk.returnTo") || ""; } catch (e) {}
-    if (back && /^[\w./?=&%#-]+$/.test(back) && back.indexOf("auth.html") === -1) {
-      try { sessionStorage.removeItem("mzk.returnTo"); } catch (e) {}
-      location.href = back;
+    var go = function () {
+      var back = "";
+      try { back = sessionStorage.getItem("mzk.returnTo") || ""; } catch (e) {}
+      if (back && /^[\w./?=&%#-]+$/.test(back) && back.indexOf("auth.html") === -1) {
+        try { sessionStorage.removeItem("mzk.returnTo"); } catch (e) {}
+        location.href = back;
+        return;
+      }
+      location.href = "account.html";
+    };
+
+    // لو الرقم اتكتب في التسجيل وماحصلش حفظه وقتها، نحاول نحفظه دلوقتي
+    var pending = "";
+    try { pending = localStorage.getItem("mzk.pendingPhone") || ""; } catch (e) {}
+    if (pending) {
+      A.profile.save({ phone: pending }).then(function () {
+        try { localStorage.removeItem("mzk.pendingPhone"); } catch (e) {}
+        go();
+      }, go);
       return;
     }
-    location.href = "account.html";
+    go();
   }
 
   /* ---------- دخول ---------- */
@@ -341,15 +373,27 @@ header{padding:0 14px;min-height:64px}
     e.preventDefault();
     var name = $("signName").value.trim();
     var email = $("signEmail").value.trim();
+    var phone = validPhone($("signPhone").value);
     var pass = $("signPass").value;
     var pass2 = $("signPass2").value;
     if (!validEmail(email)) return say("اكتب إيميل صح، زي name@example.com");
+    if (!phone) return say("اكتب رقم موبايل صح، زي 01012345678");
     if (pass.length < 6) return say("كلمة السر لازم ٦ حروف أو أرقام على الأقل.");
     if (pass !== pass2) return say("كلمتين السر مش زي بعض.");
     busy($("btnSignup"), true, "بنعمل الحساب…");
     A.signUp(email, pass, name).then(function (result) {
       busy($("btnSignup"), false);
-      if (result && result.session) { afterSignIn(); return; }
+      if (result && result.session) {
+        A.profile.save({ phone: phone }).then(function () {
+          afterSignIn();
+        }, function () {
+          try { localStorage.setItem("mzk.pendingPhone", phone); } catch (e) {}
+          say("تم إنشاء الحساب ✅ بس الرقم ماحصلش حفظه. بنحاول تاني، ولو مفيش اكتبه في صفحة حسابي.", "ok");
+          setTimeout(afterSignIn, 1600);
+        });
+        return;
+      }
+      try { localStorage.setItem("mzk.pendingPhone", phone); } catch (e) {}
       $("formSignup").reset();
       show("login");
       $("loginEmail").value = email;
