@@ -23,6 +23,22 @@
 
   function boxes() { return [].slice.call(document.querySelectorAll(".bank-items")); }
 
+  /* الأقسام الجديدة (data-hide-empty) تفضل مخفية لحد ما أسئلتها تنزل */
+  function tidyEmpty() {
+    [].slice.call(document.querySelectorAll(".bank-items[data-hide-empty]")).forEach(function (b) {
+      var empty = !b.children.length ||
+        (b.children.length === 1 && b.firstElementChild.classList.contains("bank-loading"));
+      var head = b.previousElementSibling;
+      if (head && (/^H[1-6]$/.test(head.tagName) || String(head.className || "").indexOf("section-heading") > -1)) {
+        head.style.display = empty ? "none" : "";
+      }
+      var wrap = b.closest ? b.closest("section") : null;
+      if (wrap && wrap.querySelectorAll(".bank-items").length === 1) {
+        wrap.style.display = empty ? "none" : "";
+      }
+    });
+  }
+
   function clearLoading() {
     boxes().forEach(function (b) {
       var l = b.querySelector(".bank-loading");
@@ -49,12 +65,13 @@
       if (list.length) { b.innerHTML = list.join(""); painted += list.length; }
       else { b.innerHTML = ""; }
     });
+    tidyEmpty();
     return painted;
   }
 
   function run() {
     var s = readSession();
-    if (!s) { clearLoading(); return; }
+    if (!s) { clearLoading(); tidyEmpty(); return; }
 
     fetch(SUPABASE_URL + "/rest/v1/rpc/get_bank_items", {
       method: "POST",
@@ -77,8 +94,13 @@
     }).catch(function () { fail(); });
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
-  else run();
+  function boot() { tidyEmpty(); run(); }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  window.addEventListener("load", tidyEmpty);
+  setTimeout(tidyEmpty, 1200);
+  setTimeout(tidyEmpty, 2600);
 })();
 
 /* الشكل التفاعلي الموحد لكل البنوك (اختيار + صحح + شوف الإجابة) */
