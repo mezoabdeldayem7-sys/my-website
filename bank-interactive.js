@@ -421,3 +421,75 @@
   if (document.readyState !== "loading") runFields();
   else document.addEventListener("DOMContentLoaded", runFields);
 })();
+
+/* بنك الفيزياء: كروت qcard الجاهزة (اختيار + زر تحقق + إظهار الحل) — نربطها بعد ما تتزرع في الصفحة */
+(function () {
+  "use strict";
+  var LET = ["أ", "ب", "ج", "د"];
+
+  function runQcards() {
+    var cards = document.querySelectorAll('article.qcard[data-type="mcq"]');
+    if (!cards.length) return;
+    var A = null;
+    try { A = (typeof ANSWERS !== "undefined") ? ANSWERS : null; } catch (e) { A = null; }
+    if (!A) return;
+
+    [].slice.call(cards).forEach(function (card) {
+      if (card.dataset.iqBound) return;
+      var btn = card.querySelector(".check");
+      var verdict = card.querySelector(".verdict");
+      if (!btn || !verdict) return;
+      card.dataset.iqBound = "1";
+      var n = card.dataset.n;
+      var opts = [].slice.call(card.querySelectorAll(".opt"));
+      var picked = null;
+      opts.forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (card.dataset.locked) return;
+          opts.forEach(function (x) { x.classList.remove("sel"); });
+          b.classList.add("sel");
+          picked = Number(b.dataset.k);
+          btn.disabled = false;
+        });
+      });
+      btn.addEventListener("click", function () {
+        if (picked === null || card.dataset.locked) return;
+        var right = A[n];
+        if (right === undefined) return;
+        card.dataset.locked = "1";
+        opts.forEach(function (b) {
+          var k = Number(b.dataset.k);
+          if (k === right) b.classList.add("right");
+          else if (k === picked) b.classList.add("wrong");
+        });
+        if (picked === right) {
+          verdict.textContent = "إجابة صحيحة ✓";
+          verdict.className = "verdict ok";
+        } else {
+          verdict.textContent = "إجابة غير صحيحة ✗ — الصحيح: " + LET[right];
+          verdict.className = "verdict no";
+        }
+        btn.disabled = true;
+      });
+    });
+
+    [].slice.call(document.querySelectorAll(".reveal")).forEach(function (b) {
+      if (b.dataset.iqBound) return;
+      b.dataset.iqBound = "1";
+      b.addEventListener("click", function () {
+        var sol = b.nextElementSibling;
+        if (!sol) return;
+        var open = !sol.hidden;
+        sol.hidden = open;
+        b.textContent = open ? "إظهار الحل النموذجي" : "إخفاء الحل النموذجي";
+      });
+    });
+  }
+
+  document.addEventListener("bankItemsReady", runQcards);
+  window.addEventListener("load", runQcards);
+  setTimeout(runQcards, 1200);
+  setTimeout(runQcards, 2500);
+  if (document.readyState !== "loading") runQcards();
+  else document.addEventListener("DOMContentLoaded", runQcards);
+})();
