@@ -1,7 +1,12 @@
 /*!
  * ads.js — محرك الإعلانات الموحد لمنصة مذاكرة
- * يقرأ الإعلانات من Supabase ويعرض كل الأماكن (home-top / home-middle /
- * home-bottom / all-pages / floating) على كل صفحات الموقع.
+ * يقرأ الإعلانات من Supabase ويعرض كل الأماكن على كل صفحات الموقع:
+ *   الرئيسية: home-top / home-middle / home-bottom / home-cards / subject-card:<مادة>
+ *   صفحات الدروس: lesson-top / lesson-bottom
+ *   صفحات الفهرس وقوائم الدروس: index-after-5
+ *   الاختبارات: exams-top
+ *   بنوك الأسئلة: bank-sections
+ *   كل الصفحات: all-pages / sidebar (كمبيوتر فقط) / floating
  *
  * قواعد ثابتة:
  *  - لا يعطّل الصفحة أبدًا: أي خطأ أو بطء في الشبكة = لا إعلانات، بدون أثر.
@@ -40,8 +45,16 @@
     debug: window.SITE_ADS_DEBUG === true
   };
 
-  var HOME_PLACEMENTS = ["home-top", "home-middle", "home-bottom"];
-  var ALL_PLACEMENTS = ["home-top", "home-middle", "home-bottom", "all-pages", "floating"];
+  var HOME_PLACEMENTS = ["home-top", "home-middle", "home-bottom", "home-cards"];
+  var ALL_PLACEMENTS = [
+    "home-top", "home-middle", "home-bottom", "home-cards", "subject-card",
+    "all-pages", "lesson-top", "lesson-bottom", "index-after-5",
+    "exams-top", "bank-sections", "sidebar", "floating"
+  ];
+  // إعلان كارت مادة واحدة بيتخزن في نفس عمود placement بالشكل: subject-card:physics
+  var SUBJECT_PREFIX = "subject-card:";
+  // أقصى عدد مساحات لنفس المكان المتكرر في الصفحة الواحدة
+  var MAX_REPEAT_SLOTS = 3;
 
   /* ---------------- أدوات صغيرة ---------------- */
 
@@ -278,6 +291,52 @@
       "#site-floating-ad .site-ad-copy{padding:10px 13px 12px;align-items:flex-start}",
       "#site-floating-ad .site-ad-copy h3{margin:0 0 5px;font-size:16px}",
       "#site-floating-ad .site-ad-copy p{font-size:13px;-webkit-line-clamp:3}",
+      /* الأماكن الجديدة: مساحات بين عناصر الشبكة والقوائم */
+      ".site-ads-slot[data-ad-slot=home-cards],.site-ads-slot[data-ad-slot=index-after-5]{",
+      "  grid-column:1/-1;max-width:none;padding:0;margin:16px 0;",
+      "}",
+      ".site-ads-slot[data-ad-slot=index-after-5]{flex:0 0 100%;width:100%}",
+      ".site-ads-slot[data-ad-slot=lesson-top]{margin-top:16px}",
+      ".site-ads-slot[data-ad-slot=lesson-bottom]{margin-top:28px;margin-bottom:28px}",
+      ".site-ads-slot[data-ad-slot=exams-top]{margin-top:18px}",
+      ".site-ads-slot[data-ad-slot=bank-sections]{margin:26px auto}",
+      ".site-ads-slot[data-ad-slot=subject-card]{",
+      "  max-width:none;padding:0;margin:12px 0 0;width:100%;flex:0 0 auto;",
+      "}",
+      ".site-ads-slot[data-ad-slot=subject-card] .site-ad-card{border-radius:13px}",
+      ".site-ads-slot[data-ad-slot=subject-card] .site-ad-link{grid-template-columns:minmax(0,1fr)}",
+      ".site-ads-slot[data-ad-slot=subject-card] .site-ad-media{order:-1}",
+      ".site-ads-slot[data-ad-slot=subject-card] .site-ad-media img{height:96px;min-height:0;max-height:96px}",
+      ".site-ads-slot[data-ad-slot=subject-card] .site-ad-copy{padding:8px 11px 10px}",
+      ".site-ads-slot[data-ad-slot=subject-card] .site-ad-copy h3{font-size:14px;margin-bottom:3px}",
+      ".site-ads-slot[data-ad-slot=subject-card] .site-ad-copy p{font-size:12px;-webkit-line-clamp:2}",
+      ".site-ads-slot[data-ad-slot=subject-card] .site-ad-tag{font-size:10px;margin-bottom:4px}",
+      ".site-ads-slot[data-ad-slot=subject-card] .site-ad-close{width:26px;height:26px;font-size:16px}",
+
+      /* الشريط الجانبي الثابت (كمبيوتر فقط) */
+      "#site-ads-sidebar{",
+      "  position:fixed;left:8px;top:92px;z-index:9990;",
+      "  width:calc(var(--site-ads-sidebar-w,190px) - 16px);",
+      "  direction:rtl;text-align:right;font-family:inherit;",
+      "}",
+      "#site-ads-sidebar .site-ads-slot{margin:0;padding:0;max-width:none;width:100%}",
+      "#site-ads-sidebar .site-ad-link{grid-template-columns:minmax(0,1fr)}",
+      "#site-ads-sidebar .site-ad-media{order:-1}",
+      "#site-ads-sidebar .site-ad-media img{height:auto;min-height:0;max-height:190px}",
+      "#site-ads-sidebar .site-ad-copy{padding:10px 12px 12px}",
+      "#site-ads-sidebar .site-ad-copy h3{font-size:14px;margin-bottom:4px}",
+      "#site-ads-sidebar .site-ad-copy p{font-size:12px;line-height:1.7;-webkit-line-clamp:4}",
+      "#site-ads-sidebar .site-ad-tag{font-size:10px;margin-bottom:5px}",
+      "html.site-ads-sidebar-on{padding-left:var(--site-ads-sidebar-w,190px);transition:padding-left .3s ease}",
+      "@media (max-width:1100px){",
+      "  #site-ads-sidebar{display:none!important}",
+      "  html.site-ads-sidebar-on{padding-left:0!important}",
+      "}",
+      "@media print{",
+      "  #site-ads-sidebar{display:none!important}",
+      "  html.site-ads-sidebar-on{padding-left:0!important}",
+      "}",
+
       "@media (max-width:680px){",
       "  #site-floating-ad{right:12px;left:12px;bottom:10px;top:auto;width:auto;max-height:34vh}",
       "  #site-floating-ad .site-ad-media img{max-height:22vh}",
@@ -520,6 +579,92 @@
     return slot;
   }
 
+  /* ---------------- نوع الصفحة ----------------
+   * كل مكان جديد بيظهر في نوع الصفحة اللي يخصه بس، ومش بيظهر خالص
+   * في صفحة تانية (زي sidebar على الموبايل أو bank-sections في درس). */
+
+  function bareName() {
+    return pageFile().replace(/\.html?$/i, "");
+  }
+
+  function isExamPage() {
+    var name = bareName();
+    if (name === "exams" || name === "exam") return true;
+    if (/^exam-ch\d+$/.test(name)) return true;
+    if (/(^|-)exams$/.test(name)) return true;
+    if (/-exam(-\d+)?$/.test(name)) return true;
+    return false;
+  }
+
+  function isBankPage() {
+    var name = bareName();
+    return /(^|-)question-bank$/.test(name) || /-bank$/.test(name);
+  }
+
+  // صفحات تفاعلية واسعة (معامل ومصحف): الشريط الجانبي بيعطّل مساحتها
+  function isLabPage() {
+    var name = bareName();
+    return name === "lab" || name === "lap" || name === "lab-modern" ||
+      name === "biology-lab" || name === "mushaf";
+  }
+
+  function hasLessonMarkup() {
+    var root = findMain() || document.body;
+    if (!root) return false;
+    if (root.querySelector(".lesson-hero")) return true;
+    if (root.querySelector("[data-lesson-lang]")) return true;
+    if (root.querySelectorAll(".body-sec").length >= 2) return true;
+    if (root.querySelectorAll(".lesson-section").length >= 2) return true;
+    return false;
+  }
+
+  function looksLikeLessonName() {
+    return /(-l\d+$|-l\d+-(summary|map|questions)$|-explained$|-summary$|^lesson\d+$|^ch\d+$|^unit\d+$)/.test(bareName());
+  }
+
+  function isLessonPage() {
+    if (isHomePage() || isExamPage() || isBankPage()) return false;
+    if (hasLessonMarkup()) return true;
+    return looksLikeLessonName();
+  }
+
+  // حاويات قوائم الدروس: عنصر فيه ٥ عناصر أو أكتر، كل واحد فيهم فيه لينك صفحة
+  function listContainers() {
+    var root = findMain() || document.body;
+    if (!root) return [];
+    var found = [];
+    var nodes = root.querySelectorAll("div, ul, ol, section, article");
+    for (var i = 0; i < nodes.length; i += 1) {
+      var node = nodes[i];
+      if (node.closest("nav")) continue;
+      var kids = node.children;
+      if (kids.length < 5) continue;
+      var count = 0;
+      for (var j = 0; j < kids.length; j += 1) {
+        if (kids[j].querySelector('a[href$=".html"], a[href*=".html#"], a[href*=".html?"]')) count += 1;
+      }
+      if (count >= 5) found.push({ node: node, count: count });
+    }
+    found.sort(function (a, b) { return b.count - a.count; });
+    return found;
+  }
+
+  function isListPage() {
+    if (isHomePage() || isExamPage() || isBankPage() || isLessonPage()) return false;
+    return listContainers().length > 0;
+  }
+
+  function pageKind() {
+    if (isHomePage()) return "home";
+    if (isExamPage()) return "exams";
+    if (isBankPage()) return "bank";
+    if (isLessonPage()) return "lesson";
+    if (isListPage()) return "list";
+    return "other";
+  }
+
+  /* ---------------- مكان كل مساحة في الصفحة ---------------- */
+
   function placeSlot(slot, placement) {
     var main = findMain();
     var footer = document.querySelector("footer");
@@ -562,16 +707,81 @@
       return;
     }
 
-    // home-bottom
+    /* بين كروت المواد في الرئيسية: بعد الصف الثاني من الكروت */
+    if (placement === "home-cards") {
+      var grid = document.querySelector(".subject-cards") ||
+        document.querySelector("#subjects .cards");
+      if (grid) {
+        var cols = gridColumns(grid);
+        var after = grid.children[Math.min(2 * cols, grid.children.length) - 1];
+        if (after && after.nextSibling) grid.insertBefore(slot, after.nextSibling);
+        else grid.appendChild(slot);
+        return;
+      }
+      // مفيش شبكة كروت في الصفحة: يرجع لسلوك أسفل الصفحة
+    }
+
+    /* أعلى صفحة الدرس: تحت العنوان مباشرة */
+    if (placement === "lesson-top") {
+      if (!main) {
+        (document.body || document.documentElement).insertBefore(slot, document.body.firstChild);
+        return;
+      }
+      var head = main.firstElementChild;
+      var isTitle = head && (head.tagName === "H1" || head.tagName === "HEADER" ||
+        head.classList.contains("lesson-hero") || head.classList.contains("hero") ||
+        !!head.querySelector("h1"));
+      if (isTitle) main.insertBefore(slot, head.nextSibling);
+      else main.insertBefore(slot, main.firstChild);
+      return;
+    }
+
+    /* آخر صفحة الدرس: قبل الفوتر */
+    if (placement === "lesson-bottom") {
+      if (main) { main.appendChild(slot); return; }
+      if (footer && footer.parentNode) { footer.parentNode.insertBefore(slot, footer); return; }
+      (document.body || document.documentElement).appendChild(slot);
+      return;
+    }
+
+    /* أعلى صفحة الاختبارات: أول المحتوى تحت العنوان */
+    if (placement === "exams-top") {
+      if (main) { main.insertBefore(slot, main.firstChild); return; }
+      if (footer && footer.parentNode) { footer.parentNode.insertBefore(slot, footer); return; }
+      (document.body || document.documentElement).appendChild(slot);
+      return;
+    }
+
+    // home-bottom (وباقي الأماكن اللي ملهاش موضع خاص)
     if (footer && footer.parentNode) footer.parentNode.insertBefore(slot, footer);
     else if (main) main.appendChild(slot);
     else (document.body || document.documentElement).appendChild(slot);
   }
 
+  function gridColumns(grid) {
+    var count = 1;
+    try {
+      var cols = window.getComputedStyle(grid).gridTemplateColumns || "";
+      var parts = cols.split(/\s+/).filter(Boolean);
+      if (parts.length) count = parts.length;
+    } catch (e) {}
+    return Math.max(1, count);
+  }
+
+  /* ---------------- المساحات ---------------- */
+
+  function slotsOf(placement) {
+    var nodes = document.querySelectorAll('[data-ad-slot="' + placement + '"]');
+    var out = [];
+    for (var i = 0; i < nodes.length; i += 1) out.push(nodes[i]);
+    var legacy = document.getElementById("ads-" + placement);
+    if (legacy && out.indexOf(legacy) === -1) out.push(legacy);
+    return out;
+  }
+
   function existingSlot(placement) {
-    var byData = document.querySelector('[data-ad-slot="' + placement + '"]');
-    if (byData) return byData;
-    return document.getElementById("ads-" + placement);
+    var list = slotsOf(placement);
+    return list.length ? list[0] : null;
   }
 
   function getSlot(placement) {
@@ -588,11 +798,13 @@
   }
 
   function removeSlot(placement) {
-    var slot = existingSlot(placement);
-    if (!slot) return;
-    if (slot.__timer) clearInterval(slot.__timer);
-    if (slot.parentNode) slot.parentNode.removeChild(slot);
-    else slot.remove();
+    var list = slotsOf(placement);
+    for (var i = 0; i < list.length; i += 1) {
+      var slot = list[i];
+      if (slot.__timer) clearInterval(slot.__timer);
+      if (slot.parentNode) slot.parentNode.removeChild(slot);
+      else slot.remove();
+    }
   }
 
   function closeSlot(placement) {
@@ -605,6 +817,10 @@
         if (floating.parentNode) floating.parentNode.removeChild(floating);
         else floating.remove();
       }
+      return;
+    }
+    if (placement === "sidebar") {
+      removeSidebar();
       return;
     }
     removeSlot(placement);
@@ -633,24 +849,30 @@
     scheduleToneRefresh();
   }
 
-  function mount(placement, ads) {
-    var slot = getSlot(placement);
-    if (!slot) return;
+  function rotateSlot(slot, placement) {
+    if (!slot.__ads || slot.__ads.length < 2) return;
+    if (slot.__timer) clearInterval(slot.__timer);
+    slot.__timer = setInterval(function () {
+      if (document.hidden) return;
+      var box = slot.getBoundingClientRect();
+      if (box.bottom < -40 || box.top > (window.innerHeight || 0) + 40) return;
+      slot.__index = (slot.__index + 1) % slot.__ads.length;
+      paint(slot, placement, slot.__ads[slot.__index], true);
+    }, CFG.rotate);
+  }
 
+  function mountSlot(slot, placement, ads) {
+    if (!slot) return;
     slot.__ads = ads.slice();
     slot.__index = 0;
     paint(slot, placement, slot.__ads[0], false);
+    rotateSlot(slot, placement);
+  }
 
-    if (slot.__ads.length > 1) {
-      if (slot.__timer) clearInterval(slot.__timer);
-      slot.__timer = setInterval(function () {
-        if (document.hidden) return;
-        var box = slot.getBoundingClientRect();
-        if (box.bottom < -40 || box.top > (window.innerHeight || 0) + 40) return;
-        slot.__index = (slot.__index + 1) % slot.__ads.length;
-        paint(slot, placement, slot.__ads[slot.__index], true);
-      }, CFG.rotate);
-    }
+  function mount(placement, ads) {
+    var slot = getSlot(placement);
+    if (!slot) return;
+    mountSlot(slot, placement, ads);
   }
 
   // على الشاشات الصغيرة: لو في إعلان داخل الصفحة ظاهر فعلاً،
@@ -670,23 +892,188 @@
     var slot = document.createElement("aside");
     slot.id = "site-floating-ad";
     slot.setAttribute("aria-label", "إعلان عائم");
-    slot.__ads = ads.slice();
-    slot.__index = 0;
     document.body.appendChild(slot);
-    paint(slot, "floating", slot.__ads[0], false);
+    mountSlot(slot, "floating", ads);
+  }
 
-    if (slot.__ads.length > 1) {
-      slot.__timer = setInterval(function () {
-        if (document.hidden) return;
-        slot.__index = (slot.__index + 1) % slot.__ads.length;
-        paint(slot, "floating", slot.__ads[slot.__index], true);
-      }, CFG.rotate);
+  /* ---------------- إعلان داخل كارت مادة واحدة ----------------
+   * الإعلان بيتحدد في لوحة الأدمن بمادة واحدة (فيزياء، كيمياء، أحياء ...)،
+   * وبيظهر جنب كارت المادة دي في الصفحة الرئيسية بس. */
+
+  function subjectKeyOf(placement) {
+    var raw = String(placement || "");
+    if (raw.indexOf(SUBJECT_PREFIX) !== 0) return "";
+    var key = raw.slice(SUBJECT_PREFIX.length).trim().toLowerCase();
+    return /^[a-z0-9-]{2,40}$/.test(key) ? key : "";
+  }
+
+  function findSubjectCard(key) {
+    if (!key) return null;
+    var link = document.querySelector('.subject-card a[href="' + key + '.html"], .subject-card a[href$="/' + key + '.html"]');
+    if (link) {
+      var card = link.closest ? link.closest(".subject-card") : null;
+      if (card) return card;
     }
+    var cards = document.querySelectorAll(".subject-card");
+    for (var i = 0; i < cards.length; i += 1) {
+      if (String(cards[i].getAttribute("data-subject") || "").toLowerCase() === key) return cards[i];
+    }
+    return null;
+  }
+
+  function mountSubjectCards(ads) {
+    removeSlot("subject-card");
+    var byKey = {};
+    for (var i = 0; i < ads.length; i += 1) {
+      var key = subjectKeyOf(ads[i].placement);
+      if (!key) continue;
+      if (!byKey[key]) byKey[key] = [];
+      byKey[key].push(ads[i]);
+    }
+
+    Object.keys(byKey).forEach(function (key) {
+      var card = findSubjectCard(key);
+      if (!card || !card.parentNode) return;
+      var slot = makeSlot("subject-card");
+      slot.setAttribute("data-ad-subject", key);
+      // جوه الكارت نفسه: مبيغيّرش ترتيب صفوف الكروت
+      card.appendChild(slot);
+      mountSlot(slot, "subject-card", byKey[key]);
+    });
+  }
+
+  /* ---------------- الأماكن المتكررة ---------------- */
+
+  // صفحات الفهرس: مساحة بعد كل ٥ دروس (بحد أقصى ٣ مساحات في الصفحة)
+  function mountIndexAfter5(ads) {
+    removeSlot("index-after-5");
+    var containers = listContainers();
+    if (!containers.length) return;
+
+    var made = 0;
+    for (var c = 0; c < containers.length && made < MAX_REPEAT_SLOTS; c += 1) {
+      var container = containers[c].node;
+      var kids = [].slice.call(container.children);
+      for (var k = 4; k < kids.length && made < MAX_REPEAT_SLOTS; k += 5) {
+        var after = kids[k];
+        if (!after || !after.parentNode) continue;
+        var slot = makeSlot("index-after-5");
+        made += 1;
+        slot.setAttribute("data-ad-slot-index", String(made));
+        after.parentNode.insertBefore(slot, after.nextSibling);
+        mountSlot(slot, "index-after-5", ads);
+      }
+    }
+  }
+
+  // أقسام الصفحة المباشرة (بنوك الأسئلة): بعد أول قسم وبعد كل قسمين
+  function topSections(root) {
+    if (!root) return [];
+    var all = root.querySelectorAll("section");
+    var out = [];
+    for (var i = 0; i < all.length; i += 1) {
+      var section = all[i];
+      if (section.parentElement && section.parentElement.closest("section")) continue;
+      out.push(section);
+    }
+    return out;
+  }
+
+  function mountBankSections(ads) {
+    removeSlot("bank-sections");
+    var main = findMain();
+    if (!main) return;
+    var sections = topSections(main);
+    if (!sections.length) return;
+
+    var made = 0;
+    for (var i = 0; i < sections.length && made < MAX_REPEAT_SLOTS; i += 1) {
+      if (i !== 0 && i % 2 !== 0) continue;
+      var section = sections[i];
+      if (!section.parentNode) continue;
+      var slot = makeSlot("bank-sections");
+      made += 1;
+      slot.setAttribute("data-ad-slot-index", String(made));
+      section.parentNode.insertBefore(slot, section.nextSibling);
+      mountSlot(slot, "bank-sections", ads);
+    }
+  }
+
+  /* ---------------- الشريط الجانبي (كمبيوتر فقط) ---------------- */
+
+  function sidebarAllowed() {
+    if ((window.innerWidth || document.documentElement.clientWidth || 0) < 1101) return false;
+    if (isLabPage()) return false;
+    if (document.documentElement.hasAttribute("data-no-sidebar-ads")) return false;
+    return true;
+  }
+
+  function sidebarWidth() {
+    var width = window.innerWidth || 0;
+    if (width >= 1600) return 200;
+    if (width >= 1300) return 184;
+    return 168;
+  }
+
+  function removeSidebar() {
+    var rail = document.getElementById("site-ads-sidebar");
+    if (rail) {
+      var slot = rail.querySelector(".site-ads-slot");
+      if (slot && slot.__timer) clearInterval(slot.__timer);
+      if (rail.parentNode) rail.parentNode.removeChild(rail);
+      else rail.remove();
+    }
+    document.documentElement.classList.remove("site-ads-sidebar-on");
+    document.documentElement.style.removeProperty("--site-ads-sidebar-w");
+  }
+
+  function mountSidebar(ads) {
+    if (!sidebarAllowed()) {
+      removeSidebar();
+      return;
+    }
+    var rail = document.getElementById("site-ads-sidebar");
+    var slot;
+    if (!rail) {
+      rail = document.createElement("aside");
+      rail.id = "site-ads-sidebar";
+      rail.setAttribute("aria-label", "إعلان جانبي");
+      slot = makeSlot("sidebar");
+      rail.appendChild(slot);
+      document.body.appendChild(rail);
+    } else {
+      slot = rail.querySelector(".site-ads-slot") || makeSlot("sidebar");
+      if (!slot.parentNode) rail.appendChild(slot);
+    }
+
+    document.documentElement.style.setProperty("--site-ads-sidebar-w", sidebarWidth() + "px");
+    document.documentElement.classList.add("site-ads-sidebar-on");
+
+    mountSlot(slot, "sidebar", ads);
   }
 
   /* ---------------- التشغيل ---------------- */
 
   var started = false;
+
+  function wantedPlacements() {
+    var kind = pageKind();
+    var list;
+
+    if (kind === "home") {
+      list = ["home-top", "home-middle", "home-bottom", "home-cards", "subject-card"];
+    } else {
+      list = ["all-pages"];
+      if (kind === "lesson") list = list.concat(["lesson-top", "lesson-bottom"]);
+      else if (kind === "exams") list.push("exams-top");
+      else if (kind === "bank") list.push("bank-sections");
+      else if (kind === "list") list.push("index-after-5");
+    }
+
+    list.push("sidebar");
+    list.push("floating");
+    return list;
+  }
 
   function start(rows) {
     if (started) return;
@@ -704,31 +1091,51 @@
       return priorityOf(b) - priorityOf(a);
     });
 
-    var wanted = isHomePage() ? HOME_PLACEMENTS : ["all-pages"];
-    var wantedWithFloating = wanted.concat(["floating"]);
+    var wanted = wantedPlacements();
 
     ALL_PLACEMENTS.forEach(function (placement) {
+      if (placement === "subject-card") {
+        var cardAds = live.filter(function (ad) { return !!subjectKeyOf(ad.placement); });
+        if (wanted.indexOf("subject-card") === -1 || !cardAds.length || slotClosed("subject-card")) {
+          if (slotsOf("subject-card").length) removeSlot("subject-card");
+          return;
+        }
+        mountSubjectCards(cardAds);
+        return;
+      }
+
       var list = live.filter(function (ad) { return String(ad.placement || "") === placement; });
-      var needed = wantedWithFloating.indexOf(placement) !== -1;
+      var needed = wanted.indexOf(placement) !== -1;
 
       if (!needed || !list.length || slotClosed(placement)) {
         // لا شيء ليُعرض: نزيل أي مساحة محفوظة أو هيكل محجوز حتى لا يبقى فراغ
-        if (existingSlot(placement)) removeSlot(placement);
+        if (placement === "sidebar") removeSidebar();
+        else if (slotsOf(placement).length) removeSlot(placement);
         return;
       }
 
       if (placement === "floating") {
         if (!suppressFloatingOnSmallScreen()) mountFloating(list);
-      } else {
-        mount(placement, list);
+        return;
       }
+      if (placement === "sidebar") { mountSidebar(list); return; }
+      if (placement === "index-after-5") { mountIndexAfter5(list); return; }
+      if (placement === "bank-sections") { mountBankSections(list); return; }
+
+      mount(placement, list);
     });
   }
 
   function cleanup() {
     ALL_PLACEMENTS.forEach(function (placement) {
-      var slot = existingSlot(placement);
-      if (slot && slot.getAttribute("data-state") === "loading") removeSlot(placement);
+      if (placement === "sidebar") return; // الشريط بيتحجز بس لما الإعلان يوصل
+      var slots = slotsOf(placement);
+      for (var i = 0; i < slots.length; i += 1) {
+        if (slots[i].getAttribute("data-state") === "loading") {
+          removeSlot(placement);
+          return;
+        }
+      }
     });
   }
 
@@ -738,7 +1145,8 @@
       const settings = await runtime.settingsReady;
       if (runtime.underMaintenance(settings) || settings?.ads_enabled === false) {
         ALL_PLACEMENTS.forEach(function (placement) {
-          if (existingSlot(placement)) removeSlot(placement);
+          if (placement === "sidebar") removeSidebar();
+          else if (slotsOf(placement).length) removeSlot(placement);
         });
         return;
       }
@@ -757,7 +1165,15 @@
     }
 
     // حجز مساحة الأماكن المطلوبة قبل وصول الإعلانات، لمنع القفزة في الصفحة
-    var reserve = isHomePage() ? HOME_PLACEMENTS : ["all-pages"];
+    var kind = pageKind();
+    var reserve;
+    if (kind === "home") {
+      reserve = HOME_PLACEMENTS.slice();
+    } else {
+      reserve = ["all-pages"];
+      if (kind === "lesson") reserve = reserve.concat(["lesson-top", "lesson-bottom"]);
+      else if (kind === "exams") reserve.push("exams-top");
+    }
     reserve.forEach(function (placement) {
       if (slotClosed(placement)) return;
       getSlot(placement);
@@ -800,7 +1216,7 @@
   }
 
   window.SiteAds = {
-    version: "1.0.0",
+    version: "1.1.0",
     isLightPage: pageIsLight,
     refresh: function () {
       started = false;
@@ -815,7 +1231,6 @@
     load();
   }
 })();
-
 
 /* ============================================================
    عدّاد المشاهدات والإحصائيات (مدموج جوه ads.js)
