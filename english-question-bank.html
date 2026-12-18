@@ -171,7 +171,7 @@ body.light-mode .ayah-inline{color:#8a6807}
 .iq-ans{margin-top:10px;padding:12px 14px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line,#2a3444);font-size:14px;line-height:1.9}
 .iq-ans[hidden]{display:none}
 .iq-show{margin-top:6px;border:1px solid var(--line,#2a3444);border-radius:11px;padding:10px 16px;background:transparent;color:#e8bd4c;font-weight:700;cursor:pointer;font-size:14px}
-</style></head><body><header>
+</style><style id='iq-style2'>.iq-card{padding:15px;margin:14px 0;background:var(--panel2,#0e141e);border:1px solid var(--line,#283243);border-radius:13px}.iq-q{font-size:16px;font-weight:700;margin-bottom:10px;line-height:1.8}</style></head><body><header>
   <a class="brand" href="index.html"><span class="brand-mark">🌐</span> اللغة الإنجليزية</a>
   <nav><a class="home-link" href="index.html">⌂ الرئيسية</a><a class="home-link" href="english.html">اللغة الإنجليزية</a></nav>
 </header>
@@ -186,25 +186,27 @@ body.light-mode .ayah-inline{color:#8a6807}
 (function(){
   var n=0;
   function build(d){
+    var sum=d.querySelector('summary');
     var ul=d.querySelector('ul.bank-opts');
     var ansP=d.querySelector('.bank-ans');
     var explP=d.querySelector('.bank-expl');
     var body=d.querySelector('.qa-a');
-    if(!body) return;
+    if(!sum||!body) return;
+    var card=document.createElement('div'); card.className='iq-card';
+    var head=document.createElement('div'); head.className='iq-q'; head.innerHTML=sum.innerHTML;
+    card.appendChild(head);
     if(!ul){
-      if(ansP){ ansP.hidden=true; if(explP) explP.hidden=true;
-        var b=document.createElement('button'); b.type='button'; b.className='iq-show'; b.textContent='شوف الإجابة';
-        var box=document.createElement('div'); box.className='iq-ans'; box.hidden=true;
-        box.appendChild(ansP.cloneNode(true)); if(explP) box.appendChild(explP.cloneNode(true));
-        b.addEventListener('click',function(){ box.hidden=!box.hidden; b.textContent=box.hidden?'شوف الإجابة':'اخفي الإجابة'; });
-        body.appendChild(b); body.appendChild(box);
-        ansP.remove(); if(explP) explP.remove();
-      }
+      var box=document.createElement('div'); box.className='iq-ans'; box.hidden=true;
+      if(ansP) box.appendChild(ansP.cloneNode(true));
+      if(explP) box.appendChild(explP.cloneNode(true));
+      var b=document.createElement('button'); b.type='button'; b.className='iq-show'; b.textContent='شوف الإجابة';
+      b.addEventListener('click',function(){ box.hidden=!box.hidden; b.textContent=box.hidden?'شوف الإجابة':'اخفي الإجابة'; });
+      card.appendChild(b); card.appendChild(box);
+      d.parentNode.replaceChild(card,d);
       return;
     }
     var lis=[].slice.call(ul.querySelectorAll('li'));
     var correct=-1; lis.forEach(function(li,i){ if(li.classList.contains('ok')) correct=i; });
-    var wrap=document.createElement('div');
     var opts=document.createElement('div'); opts.className='iq-opts';
     var name='q'+(++n);
     lis.forEach(function(li,i){
@@ -228,10 +230,8 @@ body.light-mode .ayah-inline{color:#8a6807}
       else { fb.className='iq-fb bad'; fb.textContent='✗ غلط — الإجابة الصح معلّمة بالأخضر'; }
       box.hidden=false;
     });
-    wrap.appendChild(opts); wrap.appendChild(btn); wrap.appendChild(fb); wrap.appendChild(box);
-    ul.parentNode.removeChild(ul);
-    if(ansP) ansP.remove(); if(explP) explP.remove();
-    body.appendChild(wrap);
+    card.appendChild(opts); card.appendChild(btn); card.appendChild(fb); card.appendChild(box);
+    d.parentNode.replaceChild(card,d);
   }
   function run(){ [].slice.call(document.querySelectorAll('.bank-items details.qa')).forEach(build); }
   document.addEventListener('bankItemsReady',run);
