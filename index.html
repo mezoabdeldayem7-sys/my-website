@@ -172,6 +172,30 @@ body.light-mode .welcome-backdrop{background:rgba(23,32,51,.32)}
 .welcome-btn:hover{filter:brightness(1.06)}
 .welcome-foot{margin:10px 0 0;text-align:center;color:var(--muted);font-size:12.5px}
 @media(max-width:650px){.welcome-card{padding:20px 16px 16px;border-radius:20px}.welcome-card h2{font-size:20px}.welcome-list li{font-size:13.5px}.welcome-btn{padding:12px 16px;font-size:15px}}
+
+/* ===== قسم الدعم والتواصل ===== */
+.support-grid{display:grid;gap:16px;max-width:720px;margin:0 auto}
+.support-card{display:flex;align-items:flex-start;gap:16px;padding:20px 22px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,var(--panel2),var(--panel));transition:transform .22s,border-color .22s,box-shadow .22s}
+body.light-mode .support-card{border-color:rgba(167,123,32,.26);box-shadow:0 10px 28px rgba(35,45,65,.07)}
+.support-card:hover{transform:translateY(-3px);border-color:rgba(233,196,106,.55);box-shadow:var(--shadow)}
+.support-icon{flex:0 0 56px;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.34);color:#25d366}
+.support-icon svg{width:30px;height:30px;display:block}
+body.light-mode .support-icon{background:rgba(37,211,102,.13);border-color:rgba(23,150,73,.32);color:#128c4a}
+.support-body{flex:1;min-width:0}
+.support-title{display:block;font-weight:800;font-size:18px;color:var(--text);line-height:1.5;margin-bottom:4px}
+.support-desc{display:block;color:var(--muted);font-size:14px;line-height:1.85}
+.support-cta{display:flex;width:fit-content;align-items:center;gap:6px;margin-top:11px;margin-inline-end:auto;color:var(--gold);font-weight:bold;font-size:14px}
+.support-soon{display:none;align-items:center;width:fit-content;margin-top:11px;margin-inline-end:auto;font-size:12px;font-weight:bold;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:3px 11px;background:rgba(174,185,201,.12)}
+.support-card[href="#"]{cursor:default}
+.support-card[href="#"]:hover{transform:none;border-color:var(--border);box-shadow:none}
+.support-card[href="#"] .support-cta{display:none}
+.support-card[href="#"] .support-soon{display:flex}
+@media(max-width:650px){
+.support-card{padding:16px;gap:13px}
+.support-icon{flex-basis:48px;width:48px;height:48px;border-radius:15px}
+.support-icon svg{width:26px;height:26px}
+.support-title{font-size:16px}
+}
 </style>
 <link rel="stylesheet" href="print-watermark.css">
 <style media="print">
@@ -496,6 +520,34 @@ img{max-width:100% !important}
 </div>
 </section>
 <br>
+<br>
+<!-- ===== قسم الدعم والتواصل =====
+     عشان تضيف قناة جديدة: انسخ <a class="support-card"> ... </a> بالكامل وغيّر الأيقونة والعنوان والوصف واللينك.
+     عشان تضيف مجموعة جديدة (زي «تابعنا»): انسخ <div class="support-group"> بالكامل. -->
+<section class="section section-alt" id="support">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow" data-i18n-en="Talk to us">تواصل معنا</span>
+<h2 data-i18n-html-en="Support &amp; <span>contact</span>">الدعم <span>والتواصل</span></h2>
+</div>
+<div class="support-grid">
+<!-- ⬇️ كارت دعم واتساب (اللينك جوه href تحت) -->
+<a class="support-card" href="https://wa.me/201098714097" target="_blank" rel="noopener">
+<span class="support-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.298.347-.497.115-.198.057-.371-.018-.52-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+<span class="support-body">
+<span class="support-title" data-i18n-en="WhatsApp support">دعم واتساب</span>
+<span class="support-desc" data-i18n-en="If you have a question or a problem, message us on WhatsApp and we will help you.">لو عندك سؤال أو مشكلة، ابعتلنا على واتساب وهنساعدك.</span>
+<span class="support-cta" data-i18n-en="Message us on WhatsApp ←">كلّمنا على واتساب ←</span>
+<span class="support-soon" data-i18n-en="Link coming soon">اللينك قريبًا</span>
+</span>
+</a>
+</div>
+</div>
+</section>
+<script>
+/* الكروت اللي لسه لينكها # متعملش حاجة لما تتضغط */
+document.querySelectorAll('.support-card[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
+</script>
 <section class="section">
 <div class="container">
 <div class="callout">
