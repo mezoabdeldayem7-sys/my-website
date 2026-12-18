@@ -137,12 +137,11 @@ header{padding:0 14px;min-height:64px}
     <!-- بيانات الحساب -->
     <div class="card">
       <h2>بيانات الحساب</h2>
-      <p class="sub">الاسم والإيميل للعرض بس ومش بيتعدلوا. الباقي تقدر تغيره في أي وقت.</p>
+      <p class="sub">الاسم بس هو اللي تقدر تعدّله. الباقي للعرض، ولو محتاج تغيير أي حاجة كلّمنا.</p>
       <form id="formProfile" novalidate>
         <div class="field">
           <label for="pName">الاسم</label>
-          <input id="pName" type="text" disabled>
-          <p class="locked">الاسم ثابت، لو محتاج تغيّره كلّمنا.</p>
+          <input id="pName" type="text" maxlength="80" autocomplete="name" placeholder="اسمك">
         </div>
         <div class="field">
           <label for="pEmail">الإيميل</label>
@@ -153,31 +152,27 @@ header{padding:0 14px;min-height:64px}
         <div class="row">
           <div class="field">
             <label for="pPhone">رقم الموبايل</label>
-            <input id="pPhone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" maxlength="15" placeholder="01xxxxxxxxx">
+            <input id="pPhone" type="tel" dir="ltr" readonly placeholder="—">
           </div>
           <div class="field">
             <label for="pGov">المحافظة</label>
-            <select id="pGov">
-              <option value="">اختار المحافظة</option>
-            </select>
+            <input id="pGov" type="text" readonly placeholder="—">
           </div>
         </div>
 
-        <div class="field">
-          <label for="pSchool">المدرسة</label>
-          <input id="pSchool" type="text" maxlength="80" placeholder="اسم مدرستك">
+        <div class="row">
+          <div class="field">
+            <label for="pSchool">المدرسة</label>
+            <input id="pSchool" type="text" readonly placeholder="—">
+          </div>
+          <div class="field">
+            <label for="pTrack">الشعبة</label>
+            <input id="pTrack" type="text" readonly placeholder="—">
+            <p class="locked">الشعبة بتتحدد وقت إنشاء الحساب. لو غلطت فيها كلّمنا على واتساب.</p>
+          </div>
         </div>
 
-        <div class="field">
-          <label for="pTrack">الشعبة</label>
-          <select id="pTrack">
-            <option value="">اختار الشعبة</option>
-            <option value="علمي">علمي</option>
-            <option value="أدبي">أدبي</option>
-          </select>
-        </div>
-
-        <button class="btn btn-primary" type="submit" id="btnSave">حفظ التعديلات</button>
+        <button class="btn btn-primary" type="submit" id="btnSave">حفظ الاسم</button>
       </form>
     </div>
 
@@ -227,14 +222,7 @@ header{padding:0 14px;min-height:64px}
 
   var GOVS = ["القاهرة","الجيزة","الإسكندرية","الدقهلية","الشرقية","القليوبية","المنوفية","الغربية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","شمال سيناء","جنوب سيناء","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح"];
 
-  function fillGovs() {
-    var sel = $("pGov");
-    GOVS.forEach(function (g) {
-      var o = document.createElement("option");
-      o.value = g; o.textContent = g;
-      sel.appendChild(o);
-    });
-  }
+  var TRACK_LABEL = { sci_general: "علمي عام", lit_general: "أدبي عام", sci_azhar: "علمي أزهر", lit_azhar: "أدبي أزهر" };
 
   function say(el, text, kind) {
     if (!text) { el.className = "msg"; el.textContent = ""; return; }
@@ -264,12 +252,12 @@ header{padding:0 14px;min-height:64px}
 
   function paint(user, profile) {
     var name = (user && user.user_metadata && user.user_metadata.full_name) || (profile && profile.full_name) || "";
-    $("pName").value = name || "—";
+    $("pName").value = name || "";
     $("pEmail").value = (user && user.email) || "";
     $("pPhone").value = (profile && profile.phone) || "";
     $("pGov").value = (profile && profile.governorate) || "";
     $("pSchool").value = (profile && profile.school) || "";
-    $("pTrack").value = (profile && profile.track) || "";
+    $("pTrack").value = (profile && profile.track && TRACK_LABEL[profile.track]) || "مش محددة";
   }
 
   function load() {
@@ -280,58 +268,41 @@ header{padding:0 14px;min-height:64px}
     });
   }
 
-  /* ---------- حفظ البيانات ---------- */
+  /* ---------- حفظ الاسم ---------- */
   $("formProfile").addEventListener("submit", function (e) {
     e.preventDefault();
     var msg = $("msgProfile");
-    var email = $("pEmail").value.trim();
-    var phone = $("pPhone").value.trim();
-    var gov = $("pGov").value;
-    var school = $("pSchool").value.trim();
-    var track = $("pTrack").value;
+    var name = ($("pName").value || "").trim();
+    if (name.length < 2) return say(msg, "اكتب اسمك (حرفين على الأقل).");
+    if (name.length > 80) return say(msg, "الاسم طويل أوي.");
 
-    if (!validEmail(email)) return say(msg, "اكتب إيميل صح، زي name@example.com");
-    if (phone && !/^0?1[0-9]{8,10}$/.test(phone.replace(/[\s-]/g, ""))) return say(msg, "رقم الموبايل يبقى زي 01012345678.");
-    if (school && school.length < 2) return say(msg, "اكتب اسم المدرسة صح.");
+    var sess = null;
+    try { sess = JSON.parse(localStorage.getItem("mzk.auth.v1") || "null"); } catch (err) {}
+    if (!sess || !sess.access_token) return say(msg, "لازم تسجل دخول تاني.", "err");
 
     busy($("btnSave"), true, "بنحفظ…");
-
-    var emailChanged = current && current.user && email && email !== current.user.email;
-
-    // ١) بيانات الحساب بتتحفظ الأول ولوحدها — تغيير الإيميل بعدها ومش بيوقفها لو فشل
-    A.profile.save({ phone: phone || null, governorate: gov || null, school: school || null, track: track || null })
-      .then(function () {
-        if (!emailChanged) return { email: "same" };
-        return A.profile.changeEmail(email).then(function () {
-          return { email: "changed" };
-        }, function (err) {
-          return { email: "failed", err: err };
-        });
-      })
-      .then(function (res) {
+    fetch("https://zfxxvxoysxfmpyywtwpv.supabase.co/rest/v1/rpc/save_my_name", {
+      method: "POST",
+      headers: {
+        apikey: "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp",
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + sess.access_token
+      },
+      body: JSON.stringify({ p_name: name })
+    }).then(function (res) { return res.json().then(function (d) { return { ok: res.ok, d: d }; }); })
+      .then(function (r) {
         busy($("btnSave"), false);
-        if (res.email === "changed") {
-          say(msg, "تم حفظ بياناتك ✅ وبعتنالك لينك تأكيد على الإيميل الجديد، افتحه عشان التغيير يتم.", "ok");
-          if (current && current.user) current.user.email = email;
-        } else if (res.email === "failed") {
-          var t = String((res.err && (res.err.message || res.err.code)) || "");
-          if (/rate|too many|only request this after|email_send|over_email/i.test(t)) {
-            say(msg, "تم حفظ بياناتك ✅ لكن الإيميل ماتغيرش (خدمة إرسال الإيميل مشغولة دلوقتي). جرّب تاني بعد شوية، أو كلّمنا على واتساب لو محتاج تغيّره.", "ok");
-          } else {
-            say(msg, "تم حفظ بياناتك ✅ لكن الإيميل ماتغيرش. كلّمنا على واتساب لو محتاج تغيّره.", "ok");
+        if (r.ok && r.d && r.d.ok) {
+          if (current && current.user) {
+            current.user.user_metadata = current.user.user_metadata || {};
+            current.user.user_metadata.full_name = r.d.full_name;
           }
+          say(msg, "تم حفظ اسمك ✅", "ok");
         } else {
-          say(msg, "تم حفظ بياناتك ✅", "ok");
+          say(msg, "مش قادر أحفظ الاسم دلوقتي. جرّب تاني.", "err");
         }
-        return load();
       })
-      .catch(function (err) {
-      busy($("btnSave"), false);
-      var text = String((err && err.message) || "");
-      if (/already|registered|exists/i.test(text)) say(msg, "الإيميل ده مستخدم في حساب تاني.");
-      else if (err && err.status === 0) say(msg, "مش قادر أوصل للسيرفر. اتأكد من النت وجرّب تاني.");
-      else say(msg, "مش قادر أحفظ التعديلات دلوقتي. جرّب تاني بعد شوية.");
-    });
+      .catch(function () { busy($("btnSave"), false); say(msg, "مش قادر أوصل للسيرفر. جرّب تاني.", "err"); });
   });
 
   /* ---------- تغيير كلمة السر ---------- */
@@ -358,7 +329,6 @@ header{padding:0 14px;min-height:64px}
 
   /* ---------- التشغيل ---------- */
   function boot() {
-    fillGovs();
     if (!A) {
       $("guestCard").hidden = false;
       return;

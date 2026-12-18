@@ -1095,7 +1095,7 @@ function mountUsers(container) {
         r.phone ? `<span class="st-chip st-chip-phone" dir="ltr">${esc(r.phone)}</span>` : '<span class="st-chip warn">مفيش رقم موبايل</span>',
         r.governorate ? `<span class="st-chip">${esc(r.governorate)}</span>` : "",
         r.school ? `<span class="st-chip">${esc(r.school)}</span>` : "",
-        r.track ? `<span class="st-chip">${esc(r.track)}</span>` : ""
+        r.track ? `<span class="st-chip">${esc(TRACK_LABEL[r.track] || r.track)}</span>` : '<span class="st-chip warn">مفيش شعبة</span>'""
       ].filter(Boolean).join("");
       return `<article class="st-card">
         <div class="st-top">
@@ -1109,6 +1109,10 @@ function mountUsers(container) {
         <div class="st-foot">
           <div class="smallmuted">اتسجل: ${fmtDate(r.created_at)}${r.last_sign_in_at ? " · آخر دخول: " + fmtDate(r.last_sign_in_at) : " · لسه ما دخلش"}</div>
           <div class="smallmuted">${r.exams_taken ? `امتحانات: ${num(r.exams_taken)} · آخر درجة: ${num(r.last_exam_score)}/${num(r.last_exam_total)}` : "مفيش امتحانات محلولة"}</div>
+          <select data-track="${esc(r.id)}" style="max-width:150px">
+            ${TRACK_OPTIONS.map(([v, l]) => `<option value="${v}" ${r.track === v ? "selected" : ""}>${l}</option>`).join("")}
+          </select>
+          <button class="st-btn" data-savetrack="${esc(r.id)}" type="button">حفظ الشعبة</button>
           <button class="st-btn" data-pass="${esc(r.id)}" type="button">كلمة السر</button>
           <button class="st-btn ${banned ? "ok" : "danger"}" data-id="${esc(r.id)}" data-act="${banned ? "unban" : "ban"}" type="button">${banned ? "فك الحظر" : "حظر الحساب"}</button>
         </div>
@@ -1118,6 +1122,24 @@ function mountUsers(container) {
     list.querySelectorAll("[data-act]").forEach(btn => {
       btn.addEventListener("click", () => {
         changeStatus(btn.dataset.id, btn.dataset.act === "ban" ? "banned" : "active", btn);
+      });
+    });
+
+    list.querySelectorAll("[data-savetrack]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const id = btn.dataset.savetrack;
+        const sel = list.querySelector(`[data-track="${id}"]`);
+        const val = sel ? sel.value : "";
+        if (!val) return;
+        btn.disabled = true;
+        try {
+          const { data, error } = await sb.rpc("admin_set_student_track", { p_user_id: id, p_track: val });
+          if (error) throw error;
+          if (data && data.ok === false) throw new Error(data.error || "failed");
+          toast("اتغيرت الشعبة");
+          logAction("تغيير شعبة", "", TRACK_LABEL[val] || val);
+          await load();
+        } catch (e) { btn.disabled = false; toast(describe(e), "error"); }
       });
     });
 
@@ -1334,6 +1356,9 @@ async function enhanceOverview() {
 let booted = false;
 
 /* =================  أكواد الاشتراك  ================= */
+const TRACK_LABEL = { sci_general: "علمي عام", lit_general: "أدبي عام", sci_azhar: "علمي أزهر", lit_azhar: "أدبي أزهر" };
+const TRACK_OPTIONS = [["sci_general", "علمي عام"], ["lit_general", "أدبي عام"], ["sci_azhar", "علمي أزهر"], ["lit_azhar", "أدبي أزهر"]];
+
 const BANKS = [
   ["*", "كل البنوك"],
   ["adab-question-bank", "الأدب"],
