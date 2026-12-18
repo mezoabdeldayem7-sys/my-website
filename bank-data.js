@@ -70,6 +70,7 @@
       return res.json();
     }).then(function (rows) {
       if (!rows) return;
+      if (!Array.isArray(rows)) { fail(); return; }
       clearLoading();
       fill(rows);
       try { document.dispatchEvent(new CustomEvent("bankItemsReady")); } catch (e) {}
