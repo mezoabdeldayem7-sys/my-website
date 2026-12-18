@@ -30,6 +30,8 @@
     ".iq-ans{margin-top:10px;padding:12px 14px;border-radius:11px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.3);font-size:14px;line-height:1.9}",
     ".iq-ans[hidden]{display:none}",
     ".iq-ans p{margin:6px 0}",
+    ".iq-opts-static .iq-opt{cursor:default}",
+    ".iq-na{margin:10px 0 0;font-size:13px;opacity:.7;font-style:italic}",
     ".iq-show{margin-top:6px;border:1px solid rgba(128,128,128,.4);border-radius:11px;padding:10px 16px;background:transparent;color:#b8860b;font-weight:700;cursor:pointer;font-size:14px}"
   ].join("");
 
@@ -202,8 +204,72 @@
     d.parentNode.replaceChild(card, d);
   }
 
+
+  /* سؤال من غير إجابة نموذجية: يتعرض كامل بالاختيارات، من غير «صحح» ومن غير تلوين */
+  function buildPlain(d, sum) {
+    var card = document.createElement("div");
+    card.className = "iq-card iq-card-plain";
+    var head = document.createElement("div");
+    head.className = "iq-q";
+    var src = sum.querySelector("span");
+    var raw = sum.cloneNode(true);
+    if (src && raw.querySelector("span")) raw.querySelector("span").remove();
+    var txt = raw.textContent.trim();
+    var m = txt.match(/^([\u0660-\u06690-9]+\s*[.\-])\s*([\s\S]*)$/);
+    var nEl = document.createElement("span");
+    nEl.className = "iq-n";
+    nEl.textContent = m ? m[1] : "";
+    var tEl = document.createElement("span");
+    tEl.className = "iq-t";
+    tEl.textContent = m ? m[2] : txt;
+    setDir(tEl, m ? m[2] : txt);
+    head.appendChild(nEl); head.appendChild(tEl);
+    var sEl = document.createElement("span");
+    sEl.className = "iq-src";
+    if (src) sEl.innerHTML = src.innerHTML;
+    head.appendChild(sEl);
+    card.appendChild(head);
+    var ul = d.querySelector("ul.bank-opts");
+    if (ul) {
+      var opts = document.createElement("div");
+      opts.className = "iq-opts iq-opts-static";
+      [].slice.call(ul.querySelectorAll("li")).forEach(function (li, i) {
+        var row = document.createElement("div");
+        row.className = "iq-opt iq-opt-static";
+        var letNode = li.querySelector(".l");
+        var lEl = document.createElement("span");
+        lEl.className = "iq-l";
+        lEl.textContent = letNode ? letNode.textContent.trim() : String(i + 1);
+        var copy = li.cloneNode(true);
+        var l2 = copy.querySelector(".l");
+        if (l2) l2.remove();
+        var txEl = document.createElement("span");
+        txEl.className = "iq-tx";
+        txEl.innerHTML = copy.innerHTML.trim();
+        setDir(txEl, copy.textContent);
+        row.appendChild(lEl); row.appendChild(txEl);
+        opts.appendChild(row);
+      });
+      card.appendChild(opts);
+    }
+    var na = document.createElement("p");
+    na.className = "iq-na";
+    na.textContent = "\u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d\u0629";
+    card.appendChild(na);
+    d.parentNode.replaceChild(card, d);
+  }
+
+  function runPlain() {
+    [].slice.call(document.querySelectorAll(".bank-items details.qa")).forEach(function (d) {
+      if (!d.querySelector(".bank-na")) return;
+      var sum = d.querySelector("summary");
+      if (sum) buildPlain(d, sum);
+    });
+  }
+
   function run() {
     injectStyle();
+    runPlain();
     [].slice.call(document.querySelectorAll(".bank-items details.qa")).forEach(build);
   }
 
