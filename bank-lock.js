@@ -17,6 +17,7 @@
 
   var BANK_LABEL = {
     "adab-question-bank": "بنك أسئلة الأدب",
+    "arabic-aam-question-bank": "بنك أسئلة العربي (عام)",
     "arabic-question-bank": "بنوك أسئلة اللغة العربية",
     "balagha-question-bank": "بنك أسئلة البلاغة",
     "biology-question-bank": "بنك أسئلة الأحياء",
