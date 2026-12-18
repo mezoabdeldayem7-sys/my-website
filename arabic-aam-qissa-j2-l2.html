@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="guard.js"></script>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>حب الصبي للأزهر — قصة الأيام (عام)</title>
+<meta name="description" content="الجزء الثاني من قصة الأيام، الفصل الثاني: أحداث الفصل، وشخصياته، ودلالاته، وأسئلته بإجاباتها.">
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+.ayah{display:block;margin:16px 0;padding:14px 16px 12px;border:1px solid var(--border);border-inline-start:4px solid var(--gold);background:rgba(231,189,69,.06);border-radius:14px;font-size:19px;line-height:2.3;color:var(--text);word-break:break-word;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+.ayah .ref{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.ayah-inline{color:var(--gold-2);font-weight:700;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.05em}
+body.light-mode .ayah{background:rgba(166,124,13,.07)}
+body.light-mode .ayah-inline{color:#8a6807}
+.src{margin:30px 0 6px;padding:14px 16px;border:1px dashed var(--border);border-radius:14px;background:var(--surface);font-size:13px;color:var(--muted);line-height:1.95}
+.src b{color:var(--gold)}
+.src span{display:block;margin-top:4px}
+.book-table-wrap{overflow-x:auto}
+@media(max-width:520px){.ayah{font-size:17px;padding:12px 13px;line-height:2.2}.src{font-size:12px}}
+.chapter-card.soon{opacity:.55;border-style:dashed}
+.chapter-card.soon .chapter-link{border-style:dashed}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حب الصبي للأزهر — قصة الأيام (عام)">
+<meta property="og:description" content="الجزء الثاني من قصة الأيام، الفصل الثاني: أحداث الفصل، وشخصياته، ودلالاته، وأسئلته بإجاباتها.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/arabic-aam-qissa-j2-l2.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مذكرة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حب الصبي للأزهر — قصة الأيام (عام)">
+<meta name="twitter:description" content="الجزء الثاني من قصة الأيام، الفصل الثاني: أحداث الفصل، وشخصياته، ودلالاته، وأسئلته بإجاباتها.">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+    <link rel="stylesheet" href="site-fixes.css">
+</head><body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">📚</span> اللغة العربية (عام)</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a> <a class="home-link" href="arabic-aam.html">قسم العربي (عام)</a> <a class="home-link" href="arabic-aam-qissa.html">قصة الأيام</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero">
+<a class="back-link" href="arabic-aam-qissa.html">→ رجوع لفهرس قصة الأيام</a>
+<span class="eyebrow">القصة: الأيام — طه حسين · الجزء الثاني · الفصل ٢</span>
+<h1>حب الصبي للأزهر</h1>
+<p class="meta-line">الجزء الثاني، الفصل الثاني: نسيم الصحن، ودرس الحديث وأصول الفقه، و«العلم بحر لا ساحل له».</p>
+</section>
+<section class="section lesson-ar" data-lesson-lang="ar">
+<p class="intro">هذا الفصل أحب أطوار حياته إلى الصبي: صحن الأزهر عند الفجر، ونسيمه الذي يشبه قبلة أمه، ودروس يسمعها ولا يفهمها فيزداد إجلالًا للعلم وأهل العلم.</p>
+
+<section class="body-sec">
+<h2>أحداث الفصل</h2>
+<p>كان هذا الطور أحب أطوار حياته تلك إليه وآثرها عنده. كان أحب إليه من طوره ذاك في غرفته التي كان يشعر فيها بالغربة شعورًا قاسيًا؛ لأنه لا يعرفها ولا يعرف مما اشتملت عليه من الأثاث والمتاع إلا أقله وأدناه إليه، فهو لا يعيش فيها كما كان يعيش في بيته الريفي وفي غرفاته التي لم يكن يجهل منها شيئًا، وإنما كان يعيش فيها غريبًا عن الناس وغريبًا عن الأشياء، وضيقًا حتى بذلك الهواء الثقيل الذي كان يتنفسه فلا يجد فيه راحة ولا حياة، وإنما كان يجد فيه ألمًا وثقلًا.</p>
+<p>وكان أحب إليه من طوره الثاني في طريقه بين البيت والأزهر؛ فقد كان في ذلك الطور مشرّدًا مفرّق النفس مضطرب الخطى ممتلئ القلب بهذه الحيرة المضلّة الباهظة التي تفسد على المرء أمره وتجعله يتقدم أمامه لا على غير هدى في طريقه المادية وحدها — فقد كان ذلك محتومًا عليه — بل على غير هدى في طريقه المعنوية أيضًا؛ فقد كان مصروفًا عن نفسه بما يرتفع حوله من الأصوات وما يضطرب حوله من الحركات. وقد كان مستحييًا في نفسه من اضطراب خطاه وعجزه من أن يلائم بين مشيته الضالة الحائرة الهادئة ومشية صاحبه المهتدية العارمة العنيفة.</p>
+<p>فأما في طوره الثالث هذا فقد كان يجد راحة وأمنًا وطمأنينة واستقرارًا. كان هذا النسيم الذي يترقرق في صحن الأزهر حين تُصلى الفجر يتلقى وجهه بالتحية فيملأ قلبه أمنًا وأملًا. وما كان يشبه وقع هذا النسيم على جبهته التي كانت تندى بالعرق من سرعة ما سعى، إلا بتلك القبلات التي كانت أمه تضعها على جبهته بين حين وحين في أثناء إقامته في الريف، حين يقرئها آيات من القرآن أو يمتعها بقصة مما قرأ في الكتب أثناء عبثه في الكتّاب، أو حين كان يخرج ضعيفًا شاحبًا من خلوته التي كان يتوسل فيها إلى الله أن يقضي هذه الحاجة أو تلك من حاجات الأسرة.</p>
+<p>كانت تلك القبلات تنعش قلبه وتشيع في نفسه أمنًا وأملًا وحنانًا، وكان ذلك النسيم الذي كان يتلقاه في صحن الأزهر يشيع في نفسه هذا كله ويرده إلى الراحة بعد التعب، وإلى الهدوء بعد الاضطراب، وإلى الابتسام بعد العبوس. ومع ذلك فلم يكن يعلم من أمر الأزهر شيئًا، ولم يكن يعرف مما يحتويه الأزهر شيئًا؛ وإنما كان يكفيه أن تمسّ قدميه الحافيتين أرض هذا الصحن، وأن يمسّ وجهه نسيم هذا الصحن، وأن تعود إليه نفسه. وإذا هو يشعر أنه في وطنه وبين أهله: لا يحس غربة ولا يجد ألمًا، وإنما هي نفسه تتفتح من جميع أنحائها وقلبه يتشوق من جميع أقطاره ليتلقى... ليتلقى ماذا؟ ليتلقى شيئًا لم يكن يعرفه، ولكنه كان يحبه ويدفع إليه دفعًا، طالما سمع اسمه وأراد أن يعرف ما وراء هذا الاسم، وهو العلم.</p>
+<p>وكان يشعر شعورًا غامضًا ولكنه قوي بأن هذا العلم لا حدّ له، وبأن الناس قد ينفقون حياتهم كلها ولا يبلغون منه إلا أيسره. وكان يريد أن ينفق حياته كلها وأن يبلغ من هذا العلم أكثر ما يستطيع أن يبلغ. وكان قد سمع من أبيه الشيخ ومن أصحابه الذين كانوا يجالسونه من أهل العلم أن «العلم بحر لا ساحل له»، فلم يأخذ هذا الكلام على أنه تشبيه أو تجوّز، وإنما أخذه على أنه الحق كل الحق.</p>
+<p>وأقبل إلى القاهرة وإلى الأزهر يريد أن يلقي نفسه في هذا البحر، فيشرب منه ما شاء الله له أن يشرب، ثم يموت فيه غرقًا. وأي موت أحب إلى الرجل النبيل من هذا الموت الذي يأتيه من العلم، ويأتيه وهو غرق في العلم؟</p>
+<p>كانت هذه الخواطر كلها تثور في نفسه الناشئة فجأة، فتملؤها وتملكها وتنسيها تلك الغرفة الموحشة وتلك الطريق المضطربة الملتوية؛ بل تنسيها الريف ولذات الريف، وتشعرها بأنها لم تكن مخطئة ولا غالية حين كانت تتحرق شوقًا إلى الأزهر وضيقًا بالريف.</p>
+<p>وكان الصبي يسعى أمامه مع صاحبه حتى يقطع الصحن ويصعد هذه الدرجة اليسيرة التي يبتدئ بها الأزهر نفسه؛ فيمتلئ قلبه خشوعًا وخضوعًا، وتمتلئ نفسه إكبارًا وإجلالًا. ويخفف الخطو على هذه الحجر المبسوطة البالية التي كانت تنفرج أحيانًا عما تحتها من الأرض، كأنها تريد أن تهب لأقدام الساعين عليها شيئًا من البركة بلمس هذه الأرض المطهّرة.</p>
+<p>وكان الصبي يحب الأزهر في هذه اللحظة: حين ينفتل المصلون من صلاة الفجر وينصرفون وفي عيونهم النعاس، ليتحلقوا حول هذا العمود أو ذاك، وينتظروا هذا الأستاذ أو ذاك؛ فيسمعوا منه درس الحديث أو درس التفسير أو درس الأصول أو درس التوحيد. كان الأزهر في هذه اللحظة هادئًا لا ينعقد فيه ذلك الدوي الغريب الذي كان يملؤه منذ تطلع الشمس إلى أن تُصلى العشاء؛ وإنما كنت تسمع فيه أحاديث يتهامس بها أصحابه، وربما سمعت فتى يتلو القرآن في صوت هادئ معتدل، وربما مررت إلى جانب مصلٍّ لم يدرك الجماعة أو أدركها ولكنه مضى في التنفل بعد أن أدى الفريضة. وربما سمعت أستاذًا هنا أو هناك يبدأ درسه بهذا الصوت الفاتر، صوت الذي استيقظ من نومه فأدى صلاته ولم يطعم بعد شيئًا يبعث في جسمه النشاط والقوة؛ فهو يقول في صوت هادئ حلو منكسر بعض الشيء: «بسم الله الرحمن الرحيم. الحمد لله رب العالمين. والصلاة والسلام على أشرف المرسلين سيدنا محمد وعلى آله وصحبه أجمعين. قال المؤلف رحمه الله تعالى ونفعنا بعلمه آمين».</p>
+<p>والطلاب يسمعون لهذا الصوت في هدوء وفتور يشبهان هدوء الشيخ وفتوره. وما أكثر ما كان الصبي يوازن في نفسه بين أصوات الشيوخ حين ينطقون بهذه الصيغة في درس الفجر، وأصواتهم حين ينطقون بها في درس الظهر! فأما أصوات الفجر فكانت فاترة حلوة فيها بقية من نوم، وأما أصوات الظهر فكانت قوية عنيفة ممتلئة فيها شيء من كسل أيضًا، تصور امتلاء البطون بما كانت تمتلئ به من طعام الأزهريين في ذلك الوقت الذي كان الأزهريون يعيشون فيه على الفول والمخلل وما يشبه الفول والمخلل من ألوان الطعام. وكان في أصوات الفجر دعاء للمؤلفين يشبه الاستعطاف، وكان في أصوات الظهر هجوم على المؤلفين يوشك أن يكون عدوانًا؛ وكانت هذه الموازنة تعجب الصبي وتثير في نفسه لذة ومتاعًا.</p>
+<p>وكان يسعى مع صاحبه حتى يرقى هاتين الدرجتين اللتين يبتدئ بهما الليوان؛ وهناك إلى جانب عمود من هذه الأعمدة المباركة قد شُدّ إليه كرسي بسلسلة غليظة، يُجلسه صاحبه ويقول له: انتظر هنا، فستسمع درسًا في الحديث، فإذا فرغت من درسي فسأعود إليك.</p>
+<p>وكان درس صاحبه في أصول الفقه، وكان أستاذ صاحبه الشيخ راضي رحمه الله، وكان الكتاب الذي يدرّسه كتاب «التحرير» للكمال بن الهمام. وكان الصبي يسمع هذه الألفاظ كلها فيمتلئ لها قلبه رهبًا ورغبًا ومهابة وإجلالًا: أصول الفقه — ما عسى أن يكون هذا العلم؟ الشيخ راضي — من عسى أن يكون هذا الشيخ؟ التحرير — ما معنى هذه الكلمة؟ الكمال بن الهمام — ما أعظم هذين الاسمين! حقًّا إن العلم بحر لا ساحل له، والخير كل الخير للرجل الذكي أن يغرق فيه.</p>
+<p>وكان إجلال الصبي لهذا الدرس خاصة يزداد ويعظم من يوم إلى يوم حين كان يسمع أخاه ورفاقه يطالعون الدرس قبل حضوره، فيقرءون كلامًا غريبًا ولكنه حلو الموقع في النفس. كان الصبي يسمعه فيتحرق شوقًا إلى أن تتقدم به السن ستة أعوام أو سبعة ليستطيع أن يفهمه وأن يحل ألغازه ويفك رموزه، ويتصرف فيه كما كان يتصرف فيه أولئك الشبان البارعون، ويجادل فيه أساتذته كما كان يجادل فيه أولئك الشبان؛ ولكنه الآن مضطر إلى أن يسمع ولا يفهم. وما كان أكثر ما يقع في نفسه هذه الجملة أو تلك لعله يجد وراءها شيئًا فلا يظفر بطائل؛ ولا يزيده ذلك إلا إكبارًا للعلم وإجلالًا للعلماء، وإصغارًا لنفسه، واستعدادًا للعمل والجد.</p>
+<p>وقد سمع جملة بعينها شهد الله أنها أرقته غير ليلة من لياليه، ونقّصت عليه حياته غير يوم من أيامه، ولعلها أن تكون قد صرفته عن غير درس من دروسه اليسيرة؛ فقد كان يفهم دروسه الأولى في غير مشقة، وكان ذلك يغريه بالانصراف عن حديث الشيخ إلى التفكير في بعض ما سمع من أولئك الشبان الأذكياء. وكانت هذه الجملة التي ملأت نفسه وقلبه غريبة في حقيقة الأمر؛ وقعت على أذنه وهو في أول النوم وآخر اليقظة فردّته إلى اليقظة ليله كله، وهي: «والحق هدم الهدم». ما معنى هذا الكلام؟ كيف يهدم الهدم؟ وما عسى أن يكون هذا الهدم؟ وكيف يكون الهدم حقًّا؟ وجعلت هذه الجملة تدور في رأسه كما يدور هذيان الحمى في رأس المريض، حتى صُرف عنها ذات يوم بإشكال من إشكالات الكفراوي أقبل عليه ففهمه وجادل فيه، وأحسّ أنه بدأ يشرب من ذلك البحر الذي لا ساحل له وهو بحر العلم.</p>
+<p>وكان الصبي يجلس إلى جانب ذلك العمود، يعبث بتلك السلسلة، ويسمع للشيخ وهو يلقي دروسه في الحديث؛ فيفهم عنه في وضوح وجلاء، ولا ينكر منه إلا تلك الأسماء التي كانت تتساقط على الطلبة يتبع بعضها بعضًا، تسبقها كلمة «حدثنا» وتفصل بينها كلمة «عن». وكان الصبي لا يفهم معنى لهذه الأسماء ولا لتتابعها ولا لهذه «العنعنة» المملة، وكان يتمنى أن تنقطع هذه العنعنة وأن يصل الشيخ إلى الحديث؛ فإذا وصل إليه سمعه الصبي ملقيًا إليه نفسه كلها فحفظه وفهمه، وأعرض عن تفسير الشيخ لأنه كان يذكره بما كان يسمع في الريف من إمام المسجد، ومن ذلك الشيخ الذي كان يعلّمه أوليات الفقه.</p>
+<p>وبينما كان الشيخ يفضي في دروسه كان الأزهر يستيقظ شيئًا فشيئًا، كأنما كانت تنبهه أصوات أولئك الشيوخ الذين كانوا يلقون دروسهم؛ وما كان يثور بينهم وبين طلابهم من حوار يبلغ العنف أحيانًا. فهؤلاء الطلاب يقبلون، وهذه الأصوات ترتفع، وهذا الدوي يتعقد، وهؤلاء الشيوخ ترتفع أصواتهم لتبلغ آذان التلاميذ، بل هؤلاء الشيوخ يضطرون أن ينطقوا بهذه الصيغة التي تؤذن بانتهاء الدرس وهي: «والله أعلم»؛ لأن الطلاب قد أقبلوا ينتظرون درس الفقه من شيخ غير هذا الشيخ أو من الشيخ نفسه، فلابد من أن ينتهي درس الفجر ليبدأ درس الصبح.</p>
+<p>هنالك كان يُقبل على الصبي صاحبه، فيأخذه بيده في غير كلام ويجذبه في غير رفق، ويمضي إلى مجلس آخر فيضعه فيه كما يضع المتاع وينصرف عنه. وقد فهم الصبي أنه قد نُقل إلى درس الفقه، وأنه سيسمع هذا الدرس وسيفرغ منه، وسينصرف الشيخ ويتفرق الطلاب، ويبقى هو في مكانه لا يتحول عنه حتى يعود إليه صاحبه من سيدنا الحسين حيث كان يسمع درس الفقه الذي كان يلقيه الشيخ بخيت رحمه الله.</p>
+<p>وكان الشيخ بخيت يحب الإطالة في الدرس، وكان طلابه يلحون عليه في الجدال، فلم يكن يقطع درسه حتى يرتفع الضحى؛ وهنالك يعود إلى الصبي صاحبه فيأخذه بيده في غير كلام ويجذبه في غير رفق، ويمضي به حتى يخرجه من الأزهر وحتى يرده إلى طوره الثاني فيقطع به الطريق بين الأزهر والبيت، ثم إلى طوره الأول فيلقيه في مكانه من الغرفة على ذلك البساط القديم الذي ألقي على حصير بالٍ عتيق. ومنذ ذلك الوقت يتهيأ الصبي لاستقبال حظه من العذاب.</p>
+</section>
+
+<section class="body-sec">
+<h2>الشخصيات</h2>
+<ul>
+<li><b>الصبي:</b> يحب الأزهر حبًّا ينسيه غربته وغرفته، ويسمع ما لا يفهم فيزداد إجلالًا للعلم، وتؤرقه جملة «والحق هدم الهدم».</li>
+<li><b>صاحبه (قائده):</b> يأخذه بيده في غير كلام ويجذبه في غير رفق، يضعه في مجالس الدرس كما يضع المتاع، ويتركه وحده حتى يعود.</li>
+<li><b>الشيخ راضي:</b> أستاذ صاحبه في أصول الفقه، يدرس كتاب «التحرير» للكمال بن الهمام.</li>
+<li><b>الشيخ بخيت:</b> يلقي درس الفقه عند سيدنا الحسين، ويحب الإطالة في الدرس وجدال الطلاب حتى يرتفع الضحى.</li>
+<li><b>شيخ الحديث:</b> يلقي دروسه ويسرد الأسماء بـ«حدثنا» و«عن»، ويفهم الصبي الحديث نفسه دون شرحه.</li>
+<li><b>الشبان الأذكياء (رفاق أخيه):</b> يطالعون الدروس قبل حضورها، ويجادلون الأساتذة، ويحلّون الألغاز، وكان الصبي يتشوق أن يصير مثلهم.</li>
+<li><b>الكفراوي:</b> صاحب «الإشكال» الذي صرف الصبي عن جملة «والحق هدم الهدم».</li>
+</ul>
+</section>
+
+<section class="body-sec">
+<h2>مواقف ودلالات</h2>
+<ul>
+<li><b>الأطوار الثلاثة:</b> الغرفة (غربة وألم)، والطريق (حيرة وتشرد)، وصحن الأزهر (راحة وأمن وطمأنينة)؛ وهو ترتيب يبين أين كان الصبي يجد نفسه.</li>
+<li><b>نسيم الصحن وقبلات الأم:</b> تشبيه يربط بين أمن الطفولة في الريف وأمن الأزهر؛ فكلاهما كان يعيد إليه نفسه ويشيع في قلبه الأمل والحنان.</li>
+<li><b>«العلم بحر لا ساحل له»:</b> لم يأخذها الصبي تشبيهًا، بل حقًّا؛ وأراد أن ينفق حياته كلها فيه ويموت غرقًا في العلم.</li>
+<li><b>الحجر البالية:</b> يخفف خطوه عليها كأنها تهب البركة لأقدام الساعين؛ صورة تدل على إجلاله المكان.</li>
+<li><b>أصوات الفجر والظهر:</b> موازنة طريفة: صوت الفجر فاتر حلو فيه بقية نوم ودعاء للمؤلفين يشبه الاستعطاف، وصوت الظهر قوي عنيف فيه كسل وهجوم على المؤلفين يكاد يكون عدوانًا.</li>
+<li><b>«والحق هدم الهدم»:</b> جملة لم يفهمها فظلت تدور في رأسه كدوران هذيان الحمى، وأرّقته ليالي، حتى صُرف عنها بإشكال فهمه وجادل فيه؛ فبدأ يشعر أنه يشرب من بحر العلم.</li>
+<li><b>«العنعنة»:</b> لم يفهم أسماء الرواة ولا تتابعها بـ«حدثنا» و«عن»، فكان يتمنى أن تنقطع ليصل إلى الحديث نفسه؛ فإذا وصل إليه حفظه وفهمه وأعرض عن التفسير لأنه يذكره بإمام مسجد قريته.</li>
+<li><b>طريقة القائد:</b> يأخذه ويجذبه ويضعه «كما يضع المتاع»؛ فالصبي في الأزهر تابع لا يملك من أمره شيئًا، ثم يعود إلى غرفته «يتهيأ لاستقبال حظه من العذاب».</li>
+</ul>
+</section>
+
+<section class="body-sec">
+<h2>أسئلة على الفصل</h2>
+<details class="qa"><summary>س١. «وقد كان مستحييًا في نفسه من اضطراب خطاه وعجزه من أن يلائم بين مشيته الضالة الحائرة الهادئة ومشية صاحبه المهتدية العارمة العنيفة». يُعزى اضطراب خطى الصبي وحيرة مشيته إلى: (أ) ... (ب) طول الطريق واضطرابه (ج) عجزه البصري.</summary><div class="qa-a"><b>(ج) عجزه البصري</b>؛ فهو لا يرى الطريق فيمشي في غير هدى، ويحتاج إلى قائد ينحرف به يمينًا وشمالًا، فكان يستحي من اضطراب خطاه أمام مشية صاحبه الواثقة.</div></details>
+<details class="qa"><summary>س٢. هات مما قرأت من هذا الفصل ما يدل على شغف الصبي بالقراءة والكتب منذ صغره.</summary><div class="qa-a">أنه كان في الريف يمتع أمه بقصة مما قرأ في الكتب أثناء عبثه في الكتّاب، وأنه كان يسمع أخاه ورفاقه يطالعون درس أصول الفقه قبل حضوره فيتحرق شوقًا إلى أن يفهمه ويحل ألغازه، وأنه كان يقرأ في الكتب حتى ينسى نفسه.</div></details>
+<details class="qa"><summary>س٣. «وأقبل إلى القاهرة وإلى الأزهر يريد أن يلقي نفسه في هذا البحر فيشرب منه ما شاء الله». بيّن الجمال في هذه العبارة.</summary><div class="qa-a">فيها استعارة للعلم بالبحر الذي لا ساحل له، وتصوير لشدة شوقه إليه بأنه يريد أن يلقي نفسه فيه ويشرب منه ثم يموت غرقًا؛ وهي صورة تجمع بين الحب والاندفاع والاستعداد لبذل الحياة كلها في طلب العلم.</div></details>
+<details class="qa"><summary>س٤. لماذا شبه الصبي النسيم الذي يترقرق في صحن الأزهر بقبلات الأم؟</summary><div class="qa-a">لأن قبلات أمه كانت تنعش قلبه وتشيع في نفسه أمنًا وأملًا وحنانًا، وكذلك كان نسيم الصحن يرده إلى الراحة بعد التعب، وإلى الهدوء بعد الاضطراب، وإلى الابتسام بعد العبوس؛ فكلاهما كان يعيد إليه نفسه.</div></details>
+<details class="qa"><summary>س٥. بمَ تستدل مما قرأت على تقدير الصبي للأزهر وولعه به؟</summary><div class="qa-a">بأنه كان أحب أطوار حياته إليه، وكان يشعر فيه أنه في وطنه وبين أهله، ويخفف خطوه على حجره إجلالًا، ويمتلئ قلبه خشوعًا وخضوعًا وإكبارًا حين يصعد درجاته، ويتمنى أن ينفق حياته في العلم ويموت غرقًا فيه.</div></details>
+<details class="qa"><summary>س٦. «إن العلم بحر لا ساحل له». علام يدل هذا التعبير في نفس الصبي؟</summary><div class="qa-a">يدل على أنه أخذ العبارة على أنها الحق كل الحق لا تشبيهًا؛ فآمن بأن العلم لا حدّ له، وأن الناس ينفقون حياتهم ولا يبلغون إلا أيسره، فازداد إكبارًا للعلم وإجلالًا للعلماء وإصغارًا لنفسه واستعدادًا للعمل والجد.</div></details>
+<details class="qa"><summary>س٧. لماذا أنكر الصبي أسلوب العنعنة الذي كان يتبعه الشيوخ في دروسهم؟</summary><div class="qa-a">لأنه لم يكن يفهم أسماء الرواة ولا تتابعها بـ«حدثنا» و«عن»، فكانت عنده «عنعنة» مملة يتمنى أن تنقطع ليصل الشيخ إلى الحديث نفسه؛ فإذا وصل إليه حفظه وفهمه.</div></details>
+<details class="qa"><summary>س٨. ما الجملة التي أرّقت الصبي؟ ولماذا؟</summary><div class="qa-a">جملة «والحق هدم الهدم»؛ لأنه لم يفهم معناها: كيف يهدم الهدم؟ وما هذا الهدم؟ وكيف يكون الهدم حقًّا؟ فظلت تدور في رأسه كدوران هذيان الحمى، حتى صُرف عنها بإشكال من إشكالات الكفراوي فهمه وجادل فيه.</div></details>
+</section>
+<div class="lesson-nav"><a href="arabic-aam-qissa-j2-l1.html">→ الفصل الأول: من البيت إلى الأزهر</a><a href="arabic-aam-qissa-j2-l3.html">→ الفصل الثالث: وحدة الصبي في غرفته</a><a href="arabic-aam-qissa.html">→ فهرس القصة</a></div>
+</section>
+</main>
+<footer>اللغة العربية — الصف الثالث الثانوي (عام)</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>
