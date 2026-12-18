@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="guard.js"></script>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>بشرى صادقة — قصة الأيام (عام)</title>
+<meta name="description" content="الفصل العاشر من الجزء الأول في قصة الأيام: أحداث الفصل، وشخصياته، ودلالاته، وأسئلته بإجاباتها.">
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+.ayah{display:block;margin:16px 0;padding:14px 16px 12px;border:1px solid var(--border);border-inline-start:4px solid var(--gold);background:rgba(231,189,69,.06);border-radius:14px;font-size:19px;line-height:2.3;color:var(--text);word-break:break-word;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+.ayah .ref{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.ayah-inline{color:var(--gold-2);font-weight:700;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.05em}
+body.light-mode .ayah{background:rgba(166,124,13,.07)}
+body.light-mode .ayah-inline{color:#8a6807}
+.src{margin:30px 0 6px;padding:14px 16px;border:1px dashed var(--border);border-radius:14px;background:var(--surface);font-size:13px;color:var(--muted);line-height:1.95}
+.src b{color:var(--gold)}
+.src span{display:block;margin-top:4px}
+.book-table-wrap{overflow-x:auto}
+@media(max-width:520px){.ayah{font-size:17px;padding:12px 13px;line-height:2.2}.src{font-size:12px}}
+.chapter-card.soon{opacity:.55;border-style:dashed}
+.chapter-card.soon .chapter-link{border-style:dashed}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="بشرى صادقة — قصة الأيام (عام)">
+<meta property="og:description" content="الفصل العاشر من الجزء الأول في قصة الأيام: أحداث الفصل، وشخصياته، ودلالاته، وأسئلته بإجاباتها.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/arabic-aam-qissa-j1-l10.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مذكرة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="بشرى صادقة — قصة الأيام (عام)">
+<meta name="twitter:description" content="الفصل العاشر من الجزء الأول في قصة الأيام: أحداث الفصل، وشخصياته، ودلالاته، وأسئلته بإجاباتها.">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+    <link rel="stylesheet" href="site-fixes.css">
+</head><body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">📚</span> اللغة العربية (عام)</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a> <a class="home-link" href="arabic-aam.html">قسم العربي (عام)</a> <a class="home-link" href="arabic-aam-qissa.html">قصة الأيام</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero">
+<a class="back-link" href="arabic-aam-qissa.html">→ رجوع لفهرس قصة الأيام</a>
+<span class="eyebrow">القصة: الأيام — طه حسين · الجزء الأول · الفصل ١٠</span>
+<h1>بشرى صادقة</h1>
+<p class="meta-line">الفصل العاشر: وعد الأب بالسفر إلى الأزهر، وليلة الرحيل، وأول يوم في القاهرة.</p>
+</section>
+<section class="section lesson-ar" data-lesson-lang="ar">
+<p class="intro">في هذا الفصل يصدق وعد الأب أخيرًا: يسافر الصبي إلى القاهرة ليصبح مجاورًا في الأزهر، فيودّع بيته وأمه بحزن مكتوم، ويجد في أول يوم له بالأزهر ما لم يكن يتوقعه.</p>
+
+<section class="body-sec">
+<h2>أحداث الفصل</h2>
+<p>قال الشيخ لابنه آخر النهار في يوم من أيام الخريف: «أما في هذه المرة فستذهب إلى القاهرة مع أخيك، وستصبح مجاورًا، وستجتهد في طلب العلم؛ وأنا أرجو أن أعيش حتى أرى أخاك قاضيًا وأراك من علماء الأزهر، قد جلست إلى أحد أعمدته ومن حولك حلقة واسعة بعيدة المدى».</p>
+<p>قال الشيخ ذلك لابنه، ولم يكد الصبي يصدّق هذا الوعد أو يكذّبه؛ فكثيرًا ما قال له أبوه مثل هذا الكلام، وكثيرًا ما وعده أخوه الأزهري مثل هذا الوعد. ثم سافر الأزهري إلى القاهرة، ولبث الصبي في المدينة يتردد بين البيت والكتّاب والمحكمة ومجالس الشيوخ.</p>
+<p>وفي الحق أنه لم يفهم لماذا صدّق وعد أبيه في هذه السنة؛ فقد رأى نفسه يتأهب للسفر، ثم رأى نفسه في المحطة ولما تشرق الشمس، ورأى نفسه جالسًا القرفصاء منكس الرأس كئيبًا محزونًا، ويسمع أكبر إخوته ينهره في لطف قائلًا له: لا تنكس رأسك هكذا، ولا تأخذ هذا الوجه الحزين فتحزن أخاك. ويسمع أباه يشجعه في لطف قائلًا: ماذا يحزنك؟ ألست رجلًا؟ ألست قادرًا على أن تفارق أمك؟ أم أنت تريد أن تلعب؟ ألم يكفك هذا اللعب الطويل؟</p>
+<p>شهد الله ما كان الصبي حزينًا لفراق أمه، وما كان حزينًا لأنه لن يلعب؛ إنما كان يذكر هذا الذي ينام هنالك من وراء النيل. كان يذكره، وكان يذكر أنه كثيرًا ما فكّر في أنه سيكون معهما في القاهرة تلميذًا في مدرسة الطب. كان يذكر هذا كله فيحزن؛ ولكنه لم يقل شيئًا ولم يظهر حزنًا، وإنما تكلّف الابتسام. ولو قد أرسل نفسه مع طبيعتها لبكى ولأبكى من حوله أباه وأخويه.</p>
+<p>وانطلق القطار ومضت ساعات، ورأى صاحبنا نفسه في القاهرة بين جماعة من المجاورين قد أقبلوا إلى أخيه فحيّوه وأكلوا ما كان قد احتمله لهم من طعام.</p>
+<p>وانقضى هذا اليوم، وكان يوم الجمعة، وإذا الصبي يرى نفسه في الأزهر للصلاة، وإذا هو يسمع الخطيب شيخًا ضخم الصوت عاليه فخم الراءات والقافات؛ لا فرق بينه وبين خطيب المدينة إلا في هذا. فأما الخطبة فهي ما كان تعوّد أن يسمع في المدينة، وأما الحديث فهو هو، وأما النعت فهو هو، وأما الصلاة فهي هي: ليست أطول من صلاة المدينة ولا أقصر.</p>
+<p>وعاد الصبي إلى بيته — أو قل إلى حجرة أخيه — خائب الظن بعض الشيء. وسأله أخوه: ما رأيك في تجويد القرآن ودرس القراءات؟ قال الصبي: لست في حاجة إلى شيء من هذا؛ فأما التجويد فأنا أتقنه، وأما القراءات فلست في حاجة إليها. وهل درست أنت القراءات؟ أليس يكفيني أن أكون مثلك؟ إنما أنا في حاجة إلى العلم؛ أريد أن أدرس الفقه والنحو والمنطق والتوحيد. قال أخوه: حسبك! يكفي أن تدرس الفقه والنحو في هذه السنة.</p>
+<p>وكان يوم السبت، فاستيقظ الصبي مع الفجر وتوضأ وصلى، ونهض أخوه فتوضأ وصلى كذلك، ثم قال له: ستذهب معي الآن إلى مسجد كذا، وستحضر درسًا ليس لك وإنما هو لي؛ حتى إذا فرغنا من هذا الدرس ذهبت بك إلى الأزهر فالتتمست لك شيخًا من أصحابنا تختلف إليه وتأخذ عنه مبادئ العلم. قال الصبي: وما هذا الدرس الذي سأحضره؟ قال أخوه ضاحكًا: هو درس الفقه، وهو ابن عابدين على الدرّ. قال ذلك يملأ به فمه. قال الصبي: ومن الشيخ؟ قال أخوه: هو الشيخ...</p>
+<p>وكان الصبي قد سمع اسم الشيخ ألف مرة ومرة؛ فقد كان أبوه يذكر هذا الاسم ويفتخر بأنه عرف الشيخ حين كان قاضيًا للإقليم، وكانت أمه تذكر هذا الاسم وتذكر أنها عرفت امرأته فتاة هوجاء جلفة تتكلف زي أهل المدينة وما هي من زي أهل المدن في شيء. وكان أبو الصبي يسأل ابنه الأزهري كلما عاد من القاهرة عن الشيخ ودروسه وعدد طلابه.</p>
+<p>وكان ابنه الأزهري يحدثه عن الشيخ ومكانته في المحكمة العليا وحلقته التي تُعدّ بالمئات. وكان أبو الصبي يلحّ على ابنه الأزهري في أن يقرأ كما كان يقرأ الشيخ، فيحاول الفتى تقليده فيضحك أبوه في إعجاب وإكبار. وكان أبو الصبي يسأل ابنه: أيعرقك الشيخ؟ فيجيب الفتى: وكيف لا! وأنا ورفاقي من أخص تلاميذه وأثرهم عنده؛ نحضر درسه العام ثم نحضر عليه درسًا خاصًّا في بيته، وكثيرًا ما نتغدى لنتعلّم معه بعد ذلك في كتبه الكثيرة التي يؤلفها. ثم يمضي الفتى في وصف بيت الشيخ وحجرة استقباله ودار كتبه، وأبوه يسمع ذلك معجبًا، حتى إذا خرج إلى أصحابه قصّ عليهم ما سمع من ابنه في شيء من التيه والفخار.</p>
+</section>
+
+<section class="body-sec">
+<h2>الشخصيات</h2>
+<ul>
+<li><b>الشيخ (الأب):</b> يبشّر ابنه بالسفر إلى الأزهر ويتمنى أن يعيش حتى يرى أخاه قاضيًا ويراه من علماء الأزهر، ويشجعه عند الرحيل، وهو معجب بشيخ الأزهر إعجابًا يبلغ الفخار أمام أصحابه.</li>
+<li><b>الصبي:</b> يصدّق الوعد هذه المرة، ويحزن سرًّا على أخيه الميت الذي كان سيصير معه تلميذًا في مدرسة الطب، ثم يُخيب ظنه في أول يوم بالأزهر.</li>
+<li><b>الأخ الأزهري:</b> يصطحبه إلى القاهرة، ويستقبله المجاورون في بيته، ويأخذه إلى درس الفقه ثم إلى شيخ يدرّس عليه.</li>
+<li><b>الأخ الأكبر:</b> ينهر الصبي في لطف ألا ينكس رأسه ولا يُظهر الحزن حتى لا يحزن أخاه.</li>
+<li><b>المجاورون:</b> جماعة من طلاب الأزهر يأتون إلى أخيه فيحيّونه ويأكلون من الطعام الذي حمله معه.</li>
+<li><b>خطيب الأزهر:</b> شيخ ضخم الصوت عاليه فخم الراءات والقافات، لا يختلف عن خطيب المدينة إلا في ذلك.</li>
+<li><b>شيخ الفقه:</b> الشيخ الذي كان أبوه يفتخر بمعرفته، وله مكانة في المحكمة العليا وحلقة تُعدّ بالمئات، وتلاميذه يحضرون درسه العام ثم درسًا خاصًّا في بيته.</li>
+</ul>
+</section>
+
+<section class="body-sec">
+<h2>مواقف ودلالات</h2>
+<ul>
+<li><b>الوعد الذي يصدُق:</b> كثيرًا ما وعد الأب ابنه بمثل هذا، فلم يصدّقه الصبي هذه المرة إلا بعد أن رأى نفسه يتأهب ويرى المحطة؛ وهو تحول حقيقي في حياته.</li>
+<li><b>حزن الرحيل:</b> ليس حزنًا على فراق أمه ولا على اللعب، وإنما على أخيه الميت؛ فكان يتخيل أنه سيكون معهما في القاهرة تلميذًا في مدرسة الطب.</li>
+<li><b>كتمان الحزن:</b> تكلّف الابتسام ولو أرسل نفسه لبكى وأبكى أباه وأخويه؛ وهو دليل على نضجه المبكر ومراعاة شعور أهله.</li>
+<li><b>أمنية الأب:</b> أن يرى أخاه قاضيًا ويرى ابنه من علماء الأزهر «قد جلست إلى أحد أعمدته ومن حولك حلقة واسعة بعيدة المدى» — صورة المكانة التي كان يحلم بها للعلم.</li>
+<li><b>أول يوم بالأزهر:</b> الخطبة والحديث والنعت والصلاة كلها كما تعوّد في المدينة، لا فرق إلا في صوت الخطيب؛ فخرج خائب الظن.</li>
+<li><b>طموح الصبي:</b> لا يريد تجويد القرآن ولا القراءات، بل «العلم»: الفقه والنحو والمنطق والتوحيد؛ فيكتفي أخوه بأن يدرس الفقه والنحو هذه السنة.</li>
+<li><b>هيبة الشيخ:</b> اسمه حاضر في البيت قبل أن يراه الصبي: أبوه يفتخر بمعرفته، وأمه تذكر امرأته، وأخوه يصف حلقته بالمئات وبيته ومكتبته، والأب يضحك معجبًا حين يقلّد ابنه صوت الشيخ.</li>
+<li><b>بداية الطريق:</b> أول خطوة عملية: حضور درس الفقه («ابن عابدين على الدرّ») ثم اختيار شيخ يدرس عليه مبادئ العلم.</li>
+</ul>
+</section>
+
+<section class="body-sec">
+<h2>أسئلة على الفصل</h2>
+<details class="qa"><summary>س١. ما الذي كان يُحزن الصبي وهو يتأهب للسفر إلى الأزهر؟</summary><div class="qa-a">كان يذكر أخاه الشاب الميت «الذي ينام هنالك من وراء النيل»، ويتذكر أنه كثيرًا ما فكّر في أنه سيكون معهما في القاهرة تلميذًا في مدرسة الطب؛ فكان يحزن على فقد هذا الحلم، لا على فراق أمه ولا على اللعب.</div></details>
+<details class="qa"><summary>س٢. ماذا أراد الصبي أن يدرس في أول سنة له في الأزهر؟ وبمَ نصحه أخوه عندئذ؟</summary><div class="qa-a">أراد أن يدرس «العلم»: الفقه والنحو والمنطق والتوحيد، ورفض تجويد القرآن والقراءات لأنه يتقن التجويد ولا يحتاج القراءات. فنصحه أخوه بأن يكفيه أن يدرس الفقه والنحو في هذه السنة.</div></details>
+<details class="qa"><summary>س٣. لماذا كان الصبي مبتهجًا بالذهاب إلى شيخه في الفقه والنحو؟</summary><div class="qa-a">لأنه كان يريد العلم لا مظاهر التلاوة؛ وقد سمع اسم الشيخ ألف مرة في بيته: أبوه يفتخر بمعرفته، وأخوه يصف حلقته التي تُعدّ بالمئات ومكانته في المحكمة العليا وبيته ومكتبته؛ فكانت نفسه متعلقة بأن يبدأ على يديه دراسة العلم الحقيقية.</div></details>
+<details class="qa"><summary>س٤. بمَ بشّر الشيخ ابنه في آخر النهار؟ وما أمنيته؟</summary><div class="qa-a">بشّره بأنه سيذهب هذه المرة إلى القاهرة مع أخيه، ويصبح مجاورًا، ويجتهد في طلب العلم؛ وأمنيته أن يعيش حتى يرى أخاه قاضيًا ويرى ابنه من علماء الأزهر، جالسًا إلى أحد أعمدة الأزهر وحوله حلقة واسعة بعيدة المدى.</div></details>
+<details class="qa"><summary>س٥. كيف كان موقف الصبي من وعد أبيه هذه المرة؟</summary><div class="qa-a">لم يكد يصدّق الوعد أو يكذّبه؛ لأن أباه كثيرًا ما قال له مثل هذا الكلام وأخوه كثيرًا ما وعده بمثله. لكنه هذه المرة رأى نفسه يتأهب ويرى المحطة، فعرف أن الوعد صادق.</div></details>
+<details class="qa"><summary>س٦. كيف استقبله الأزهر في أول يوم؟</summary><div class="qa-a">سمع خطيبًا ضخم الصوت فخم الراءات والقافات، فلم يجد فرقًا بينه وبين خطيب المدينة إلا في ذلك؛ فالخطبة والحديث والنعت والصلاة كما تعوّد، ليست أطول ولا أقصر؛ فعاد إلى حجرة أخيه خائب الظن بعض الشيء.</div></details>
+<details class="qa"><summary>س٧. كيف صوّر الفصل هيبة شيخ الأزهر في نفس الأسرة؟</summary><div class="qa-a">بأن أباه يذكر اسمه ويفتخر بأنه عرفه قاضيًا، وأمه تذكر أنه عرف امرأته، وأخاه يصف حلقته التي تُعدّ بالمئات ومكانته في المحكمة العليا ودار كتبه، وأباه يسأل كل مرة عن دروسه وعدد طلابه ويضحك معجبًا حين يقلّد ابنه صوته، ثم يقصّ ذلك على أصحابه في تيه وفخار.</div></details>
+<details class="qa"><summary>س٨. لماذا تكلّف الصبي الابتسام عند الرحيل؟</summary><div class="qa-a">لأنه لو أرسل نفسه مع طبيعتها لبكى وأبكى من حوله أباه وأخويه؛ فكتم حزنه احترامًا لشعورهم، مع أنه كان في قلبه موجوعًا لذكر أخيه الميت.</div></details>
+</section>
+<div class="lesson-nav"><a href="arabic-aam-qissa-j1-l9.html">→ الفصل التاسع: سهام القدر</a><a href="arabic-aam-qissa-j1-l11.html">→ الفصل الحادي عشر: بين أب وابنته</a><a href="arabic-aam-qissa.html">→ فهرس القصة</a></div>
+</section>
+</main>
+<footer>اللغة العربية — الصف الثالث الثانوي (عام)</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>
