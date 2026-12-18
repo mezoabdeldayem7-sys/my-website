@@ -136,7 +136,7 @@ header{padding:0 14px;min-height:64px}
     <!-- بيانات الحساب -->
     <div class="card">
       <h2>بيانات الحساب</h2>
-      <p class="sub">الاسم للعرض بس ومش بيتعدل. الباقي تقدر تغيره في أي وقت.</p>
+      <p class="sub">الاسم والإيميل للعرض بس ومش بيتعدلوا. الباقي تقدر تغيره في أي وقت.</p>
       <form id="formProfile" novalidate>
         <div class="field">
           <label for="pName">الاسم</label>
@@ -145,8 +145,8 @@ header{padding:0 14px;min-height:64px}
         </div>
         <div class="field">
           <label for="pEmail">الإيميل</label>
-          <input id="pEmail" type="email" dir="ltr" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
-          <p class="hint">لو غيّرت الإيميل، هيوصلك لينك تأكيد على الإيميل الجديد وتفضل داخل بحسابك لحد ما تأكده.</p>
+          <input id="pEmail" type="email" dir="ltr" autocomplete="email" inputmode="email" placeholder="name@example.com" readonly>
+          <p class="locked">لو محتاج تغيّر إيميلك كلّمنا على <a href="https://wa.me/201098714097" target="_blank" rel="noopener">واتساب</a>.</p>
         </div>
 
         <div class="row">
