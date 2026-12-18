@@ -379,16 +379,28 @@
           if (!s) throw new Error("no session");
           return currentUser(s).then(function (user) {
             if (!user) throw new Error("no session");
-            var body = {};
+            var data = {};
             ["phone", "governorate", "school", "track"].forEach(function (key) {
-              if (fields && fields[key] !== undefined) body[key] = fields[key];
+              if (fields && fields[key] !== undefined) data[key] = fields[key];
             });
-            return api("/rest/v1/profiles?id=eq." + encodeURIComponent(user.id), {
-              method: "PATCH", token: s.access_token, body: body, prefer: "return=representation"
-            }).then(function (rows) {
-              // مفيش صف في profiles؟ يبقى الحفظ ماحصلش، منقولش للطالب "تم"
-              if (!rows || !rows.length) throw new Error("no profile row");
-              return rows[0];
+
+            // الدالة على السيرفر: بتعمل صف البروفايل لو مش موجود، وبتحدّث الحقول المبعوتة بس
+            return api("/rest/v1/rpc/save_my_profile", {
+              method: "POST", token: s.access_token, body: { p_data: data }
+            }).then(function (row) {
+              if (row && row.id) return row;
+              throw new Error("no profile row");
+            }, function (err) {
+              // لو الدالة لسه مش موجودة على القاعدة، نرجع للطريقة القديمة عشان الموقع مايقفش
+              var text = String((err && (err.message || err.code)) || "");
+              if (!/could not find the function|schema cache|PGRST202/i.test(text)) throw err;
+              return api("/rest/v1/profiles?id=eq." + encodeURIComponent(user.id), {
+                method: "PATCH", token: s.access_token, body: data, prefer: "return=representation"
+              }).then(function (rows) {
+                // مفيش صف في profiles؟ يبقى الحفظ ماحصلش، منقولش للطالب "تم"
+                if (!rows || !rows.length) throw new Error("no profile row");
+                return rows[0];
+              });
             });
           });
         });
