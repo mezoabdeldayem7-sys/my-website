@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="guard.js"></script>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>سهام القدر — قصة الأيام (عام)</title>
+<meta name="description" content="الفصل التاسع من الجزء الأول في قصة الأيام: أحداث الفصل، وشخصياته، ودلالاته، وأسئلته بإجاباتها.">
+<style>
+:root{--bg:#090c12;--surface:#121722;--surface-2:#171f2c;--text:#f5f5f5;--muted:#aab2c0;--gold:#e7bd45;--gold-2:#f5d777;--border:rgba(231,189,69,.2);--shadow:0 18px 45px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(231,189,69,.12),transparent 42%),var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(9,12,18,.9);backdrop-filter:blur(12px);z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:20px}
+.home-link{color:var(--muted);font-size:15px;border:1px solid var(--border);background:var(--surface);padding:9px 14px;border-radius:12px}
+.home-link:hover{color:var(--gold)}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(231,189,69,.07);color:var(--gold);padding:7px 13px;border-radius:999px;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:16px 0 10px;line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 18px;font-size:14px;color:var(--muted)}
+.stat b{color:var(--gold);font-size:17px;margin-inline-start:6px}
+.section{padding:34px 0 60px}
+.section h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.section h2 span{color:var(--gold)}
+.section>p.sub{color:var(--muted);margin:0 0 26px}
+.chapters-list{display:grid;gap:14px}
+.chapter-card{display:flex;align-items:center;gap:16px;border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:.2s}
+.chapter-card:hover{transform:translateY(-3px);border-color:rgba(231,189,69,.45)}
+.chapter-num{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;background:rgba(231,189,69,.12);color:var(--gold);font-weight:800;font-size:18px;border:1px solid var(--border)}
+.chapter-body{flex:1;min-width:0}
+.chapter-body h3{margin:0 0 5px;font-size:18px}
+.chapter-body p{margin:0;color:var(--muted);font-size:13.5px}
+.chapter-link{color:var(--gold);font-size:14px;font-weight:700;white-space:nowrap;border:1px solid var(--border);padding:9px 14px;border-radius:12px}
+.chapter-card:hover .chapter-link{background:var(--gold);color:#17130a}
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tool-card h3{margin:0;font-size:17px}
+.tool-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tool-card a,.tool-card span{color:var(--gold);font-size:14px;font-weight:700}
+.tool-card.soon{opacity:.6;border-style:dashed}
+.lesson-row{display:flex;align-items:center;gap:14px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:15px 18px;flex-wrap:wrap}
+.lesson-row+.lesson-row{margin-top:12px}
+.lesson-info{flex:1;min-width:220px}
+.lesson-info h3{margin:0 0 4px;font-size:17px}
+.lesson-info p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:12.5px;border:1px dashed var(--border);color:var(--muted);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.back-link{display:inline-block;color:var(--gold);font-size:14px;margin-bottom:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+
+.lesson-hero{padding:44px 0 20px}
+.lesson-hero h1{font-size:clamp(24px,3.6vw,36px);margin:10px 0 8px}
+.lesson-hero h1 span{color:var(--gold)}
+.meta-line{color:var(--muted);font-size:14px;margin:0 0 14px}
+.intro{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;color:var(--text);font-size:15.5px;margin:0}
+.body-sec{border:1px solid var(--border);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.body-sec h2{margin:0 0 12px;font-size:19px;color:var(--gold)}
+.body-sec p{margin:0 0 10px;font-size:15.5px}
+.body-sec ul{margin:0 0 10px;padding-inline-start:22px}
+.body-sec li{margin-bottom:8px;font-size:15.5px}
+.note{border-inline-start:3px solid var(--gold);background:rgba(231,189,69,.07);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:15px;color:var(--text)}
+.lesson-nav{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.lesson-nav a{border:1px solid var(--border);background:var(--surface);color:var(--gold);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.lesson-nav a:hover{background:var(--gold);color:#17130a}
+.print-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 16px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sum-list{list-style:none;padding:0;margin:0}
+.sum-list li{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:15.5px;display:flex;gap:10px}
+.sum-list li b{color:var(--gold);flex:0 0 auto}
+@media print{header,.lesson-nav,.print-btn,footer{display:none}body{background:#fff;color:#111}.body-sec,.sum-list li,.intro{background:#fff;border-color:#ccc}.body-sec h2{color:#111}.note{background:#f7f7f7}}
+
+/* الوضع الفاتح - متوافق مع theme.js */
+body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
+body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
+body.light-mode .note{background:rgba(166,124,13,.09)}
+body.light-mode .eyebrow{background:rgba(166,124,13,.09)}
+body.light-mode .chapter-num{background:rgba(166,124,13,.12)}
+body.light-mode .chapter-card:hover .chapter-link,
+body.light-mode .lesson-nav a:hover{color:#17130a}
+:root{--fig-ink:#eef2f8;--fig-mut:#a7b0be;--fig-panel:#1a2230;--fig-edge:rgba(231,189,69,.34)}
+.light-mode{--fig-ink:#151a24;--fig-mut:#59616e;--fig-panel:#f6f8fb;--fig-edge:rgba(166,124,13,.32)}
+.fig{margin:28px 0;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2)}
+.fig svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+
+.sub-h{font-size:15.5px;color:var(--gold);margin:16px 0 6px;font-weight:700}
+.book-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.book-table th,.book-table td{border:1px solid var(--border);padding:9px 11px;text-align:start;vertical-align:top}
+.book-table th{background:rgba(231,189,69,.10);color:var(--gold);font-weight:700}
+.book-fig{margin:24px 0;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.book-fig img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px}
+.book-fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig-credit{display:block;margin-top:7px;font-size:11px;line-height:1.7;opacity:.8}
+.fig-credit a{color:inherit;text-decoration:underline}
+.credits{margin-top:26px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.9}
+.credits h3{margin:0 0 8px;font-size:15px;color:var(--gold)}
+.credits ul{margin:8px 0 0;padding-inline-start:20px}
+.credits li{margin-bottom:4px;word-break:break-word}
+.credits a{color:inherit}
+body.light-mode .book-table th{background:rgba(166,124,13,.10)}
+@media print{.book-fig{background:#fff;border-color:#ccc;page-break-inside:avoid}}
+@media(max-width:520px){.book-table{table-layout:fixed;width:100%}.book-table th,.book-table td{overflow-wrap:anywhere;word-break:break-word;font-size:12.5px;padding:6px 4px}}
+
+.qa{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.qa summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--gold)}
+.qa[open] summary::before{content:"▾ "}
+.qa-a{margin-top:8px;color:var(--text);font-size:14.5px;line-height:1.9}
+.qa-a b{color:var(--gold)}
+
+@media print{.note,.qa-a{color:#111}.note{background:#f4f4f4}}
+
+.ayah{display:block;margin:16px 0;padding:14px 16px 12px;border:1px solid var(--border);border-inline-start:4px solid var(--gold);background:rgba(231,189,69,.06);border-radius:14px;font-size:19px;line-height:2.3;color:var(--text);word-break:break-word;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif}
+.ayah .ref{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.ayah-inline{color:var(--gold-2);font-weight:700;font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',Tahoma,Arial,sans-serif;font-size:1.05em}
+body.light-mode .ayah{background:rgba(166,124,13,.07)}
+body.light-mode .ayah-inline{color:#8a6807}
+.src{margin:30px 0 6px;padding:14px 16px;border:1px dashed var(--border);border-radius:14px;background:var(--surface);font-size:13px;color:var(--muted);line-height:1.95}
+.src b{color:var(--gold)}
+.src span{display:block;margin-top:4px}
+.book-table-wrap{overflow-x:auto}
+@media(max-width:520px){.ayah{font-size:17px;padding:12px 13px;line-height:2.2}.src{font-size:12px}}
+.chapter-card.soon{opacity:.55;border-style:dashed}
+.chapter-card.soon .chapter-link{border-style:dashed}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="سهام القدر — قصة الأيام (عام)">
+<meta property="og:description" content="الفصل التاسع من الجزء الأول في قصة الأيام: أحداث الفصل، وشخصياته، ودلالاته، وأسئلته بإجاباتها.">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/arabic-aam-qissa-j1-l9.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مذكرة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سهام القدر — قصة الأيام (عام)">
+<meta name="twitter:description" content="الفصل التاسع من الجزء الأول في قصة الأيام: أحداث الفصل، وشخصياته، ودلالاته، وأسئلته بإجاباتها.">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
+    <link rel="stylesheet" href="site-fixes.css">
+</head><body>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark">📚</span> اللغة العربية (عام)</a>
+  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a> <a class="home-link" href="arabic-aam.html">قسم العربي (عام)</a> <a class="home-link" href="arabic-aam-qissa.html">قصة الأيام</a></nav>
+</header>
+<main class="wrap">
+<section class="lesson-hero">
+<a class="back-link" href="arabic-aam-qissa.html">→ رجوع لفهرس قصة الأيام</a>
+<span class="eyebrow">القصة: الأيام — طه حسين · الجزء الأول · الفصل ٩</span>
+<h1>سهام القدر</h1>
+<p class="meta-line">الفصل التاسع: موت الأخت الصغرى، ثم موت الأخ الشاب في وباء الكوليرا.</p>
+</section>
+<section class="section lesson-ar" data-lesson-lang="ar">
+<p class="intro">أطول فصول الجزء الأول وأثقلها: يذوق فيه الصبي الألم الحقيقي لأول مرة، بموت أخته الصغرى قبل العيد، ثم بموت أخيه الشاب في وباء الكوليرا، فتتغير نفسه تغيرًا تامًّا.</p>
+
+<section class="body-sec">
+<h2>أحداث الفصل</h2>
+<p>اتصلت أيام الصبي بين البيت والكتّاب والمحكمة والمسجد وبيت المفتش ومجالس العلماء وحلقات الذكر؛ لا هي بالحلوة ولا هي بالمرة، ولكنها تحلو حينًا وتمرّ حينًا آخر، وتمضي فيما بين ذلك فاترة سخيفة. حتى كان يوم من الأيام ذاق الصبي فيه الألم حقًّا، وعرف منذ ذلك اليوم أن تلك الآلام التي كان يشقى بها ويكره من أجلها الحياة لم تكن شيئًا، وأن الدهر قادر على أن يؤلم الناس ويؤذيهم ويحبّب إليهم الحياة ويهوّن من أمرها على دفعة واحدة.</p>
+<p>كانت للصبي أخت هي صغرى أبناء الأسرة، كانت في الرابعة من عمرها؛ خفيفة الروح طلقة الوجه فصيحة اللسان عذبة الحديث قوية الخيال، وكانت لهو الأسرة كله. كانت تخلو إلى نفسها ساعات طوالًا في لهو وعبث، تجلس إلى الحائط فتتحدث إليه كما تتحدث أمها إلى زائرتها، وتبعث في كل اللعب التي كانت بين يديها روحًا قوية وتسبغ عليها شخصية: فهذه اللعبة امرأة، وهذه اللعبة رجل، وهذه اللعبة فتى، وهذه اللعبة فتاة. والطفلة بين هؤلاء الأشخاص جميعًا تذهب وتجوع وتصل بينها الأحاديث، مرة في لهو وعبث، وأخرى في غيظ وغضب، ومرة ثالثة في هدوء واطمئنان. وكانت الأسرة كلها تجد لذة قوية في الاستماع إلى هذه الأحاديث والنظر إلى هذه الألوان من اللعب، دون أن ترى الطفلة أو تسمع أو تحسّ أن أحدًا يراها.</p>
+<p>فما هي إلا أن أقبلت بوادر عيد الأضحى في سنة من السنين، وأخذت أم الصبي تستعد لهذا العيد: تهيئ له الدار وتعدّ له الخبز وألوان الفطير؛ وأخذ إخوة الصبي يستعدون لهذا العيد، يختلف كبارهم إلى الخياط حينًا وإلى الحذّاء حينًا آخر، ويلهو صغارهم بهذه الحركة الطارئة على الدار. فنظر صبيّنا إلى أولئك وهؤلاء في شيء من الفلسفة كان قد تعوّده؛ فلم يكن في حاجة إلى أن يختلف إلى خياط أو حذّاء، وما كان ميلًا إلى اللهو بمثل هذه الحركات الطارئة، وإنما كان يخلو إلى نفسه ويعيش في عالم من الخيال يستمده من هذه القصص والكتب المختلفة التي كان يقرؤها فيسرف في قراءتها.</p>
+<p>أقبلت بوادر هذا العيد، وأصبحت الطفلة ذات يوم في شيء من الفتور والهمود لم يكد يلتفت إليه أحد. والأطفال في القرى ومدن الأقاليم معرضون لهذا النوع من الإهمال، ولا سيما إذا كانت الأسرة كثيرة العدد وربة البيت كثيرة العمل. ولنساء القرى ومدن الأقاليم فلسفة آثمة وعلم ليس أقل منها إثمًا: يشكو الطفل وقلّما تعنى به أمه، وأي طفل لا يشكو؟ إنما هو يوم وليلة ثم يفيق ويُبلّ من مرضه؛ فإن عنيت به أمه فهي تزدرئ الطبيب أو تجهله، وهي تعتمد على هذا العلم الآثم: علم النساء وأشباه النساء.</p>
+<p>وعلى هذا النحو فقد صبيّنا عينيه: أصابه الرمد فأُهمل أيامًا، ثم دُعي الحلاق فعالجه علاجًا ذهب بعينيه. وعلى هذا النحو فقدت هذه الطفلة الحياة: ظلت فاترة هامدة محمومة يومًا ويومًا ويومًا، وهي ملقاة على فراشها في ناحية من نواحي الدار، تعنى بها أمها أو أختها من حين إلى حين، تدفع إليها شيئًا من الغذاء — الله يعلم أكان جيدًا أم رديئًا — والحركة متصلة في البيت: يهيأ الخبز والفطير في ناحية، وتُنظّف المنظرة وحجرة الاستقبال في ناحية أخرى، والصبيان في لهوهم وعبثهم، والشبان في ثيابهم وأحذيتهم، والشيخ يغدو ويروح ويجلس إلى أصحابه آخر النهار وأول الليل.</p>
+<p>حتى إذا كان عصر اليوم الرابع وقف هذا كله فجأة، وعرفت أم الصبي أن شبحًا مخيفًا يحلّق على هذه الدار. ولم يكن الموت قد دخل هذه الدار من قبل، ولم تكن هذه الأم الحنون قد ذاقت لذع الألم الصحيح. نعم! كانت في عملها وإذا الطفلة تصيح صياحًا منكرًا، فتدع أمها كل شيء وتسرع إليها، والصياح يتصل ويزداد؛ فتدع أخوات الطفلة كل شيء ويسرعن إليها، والصياح يتصل ويشتد، والطفلة تتلوى وتضطرب بين ذراعي أمها، فيدع الشيخ أصحابه ويسرع إليها، والصياح يتصل ويشتد، والطفلة ترتعد ارتعادًا منكرًا ويتقبض وجهها ويتصبب العرق عليه، فينصرف الصبيان والشبان عما هم فيه من لهو وحديث ويسرعون إليها. ولكن الصياح لا يزداد إلا شدة، وإذا هذه الأسرة كلها واجمة مبهوتة محيطة بالطفلة لا تدري ماذا تصنع، ويتصل ذلك ساعة وساعة.</p>
+<p>فأما الشيخ فقد أخذه الضعف الذي يأخذ الرجال في مثل هذه الحال، فانصرف مهمهمًا بصلوات وآيات من القرآن يتوسل بها إلى الله. وأما الشبان والصبيان فيتسللون في شيء من الوجوم، لا يكادون ينسون ما كانوا فيه من لهو وحديث ولا يكادون يستأنفونه. وأمهم جالسة واجمة تحدّق في ابنتها وتسقيها ألوانًا من الدواء، والصياح متصل مشتد، والاضطراب مستمر متزايد.</p>
+<p>ما كنت أحسب أنه في الأطفال، وما يتجاوزوا الرابعة، قوة تعدل هذه القوة! وتأتي ساعة العشاء وقد مُدّت المائدة مدّتها كبرى أخوات الصبي، وأقبل الشيخ وبنوه فجلسوا إليها، ولكن صياح الطفلة متصل فلا تُمَدّ يد إلى طعام، وإنما يتفرقون جميعًا وتُرفع المائدة كما مُدّت. والطفلة تصيح وتضطرب، وأمها تحدّق فيها حينًا وتبسط يدها إلى السماء حينًا آخر، وقد كشفت عن رأسها وما كان من عادتها أن تفعل؛ ولكن أبواب السماء كانت قد أُغلقت في ذلك اليوم، فقد سبق القضاء بما لا بد منه. فيستطيع الشيخ أن يتلو القرآن، وتستطيع هذه الأم أن تتضرع. ومن غريب الأمر أن أحدًا من هؤلاء الناس جميعًا لم يفكر في الطبيب.</p>
+<p>وأخذ الليل، وأخذ صياح الفتاة يهدأ، وأخذ صوتها يخفت، وأخذ اضطرابها يخف؛ وخُيّل إلى هذه الأم التعسة أن قد سمع الله لها ولزوجها، وأن الأزمة قد أخذت تنحل. وفي الحق أن الأزمة كانت قد أخذت تنحل، وأن الله كان قد رأف بهذه الطفلة، وأن خفوت الصوت وهدوء هذا الاضطراب كانا أثر هذه الرأفة. تنظر الأم إلى ابنتها فيخيل إليها أنها ستنام، ثم تنظر فإذا هدوء متصل لا صوت ولا حركة، وإنما هو نفس خفيف شديد الخفة يتردد بين شفتين مفتوحتين قليلًا، ثم ينقطع هذا النفس وإذا الطفلة قد فارقت الحياة.</p>
+<p>ماذا كانت علتها؟ كيف ذهبت بحياتها هذه العلة؟ الله وحده يعلم. وهنا يرتفع صياح آخر ويتصل ويشتد، واضطراب آخر يتصل ويشتد؛ ولكنه ليس صياح الطفلة ولا اضطرابها، وإنما هو صياح هذه الأم وقد رأت الموت، واضطرابها وقد أحست الثكل. وإذا الشبان والصبيان قد فزعوا إلى أمهم وسبقهم إليها الشيخ، وإذا هي في جزع وهلع ينطق لسانها بألفاظ لا صلة بينها، ويقطع الدمع صوتها تقطيعًا، وإذا هي تلطم خديها في عنف متصل، وزوجها ماثل أمامها لا ينطق لسانه بحرف وإنما تنهمر دموعه انهمارًا. وإذا الجارات والجيران قد سمعوا هذا الصياح فأقبلوا مسرعين. فأما الشيخ فينصرف إلى الرجال يتقبل عزاءهم في قوة وجلد، وأما الشبان والصبيان فيتفرقون في الدار قد قست قلوب بعضهم فلم يرقّ، ورقت قلوب بعضهم فسهر، وأما الأم ففيما هي فيه من جزع وهلع أمام ابنتها هامدة جامدة، تولول وتخمش وجهها وتصك صدرها، ومن حولها بناتها وجاراتها يصنعن صنيعها، يولولن ويخمشن الوجوه ويصككن الصدور حتى ينقضي الليل كله.</p>
+
+<p>وما أشدّ ذكر هذه الساعة التي أُقيل فيها بجنازة الطفلة ومضوا بها إلى حيث لا تعود! كان ذلك اليوم يوم الأضحى، وكانت الدار قد هُيّئت للعيد، وكانت الأضاحي قد أُعدّت. فياله من يوم! ويا لها من أضاحٍ! ويا نكرها من ساعة حين عاد الشيخ إلى داره مع الظهر وقد وارى ابنته في التراب!</p>
+<p>منذ ذلك اليوم اتصلت الأواصر بين الحزن وبين هذه الأسرة؛ فما هي إلا أشهر حتى فقد الشيخ أباه الهرم، وما هي إلا أشهر أخرى حتى فقدت أم الصبي أمها الفانية. وإنما هو حداد متصل وألم يقفو بعضه بعضًا، منه اللاذع ومنه الهادئ. حتى كان هذا اليوم المنكر الذي لم تعرف الأسرة يومًا مثله، والذي طبع حياتها بطابع من الحزن لم يفارقها، والذي ابيضّ له شعر الأبوين جميعًا، والذي قضى على هذه الأم أن تلبس السواد إلى آخر أيامها، وألا تذوق للفرح طعمًا، ولا تضحك إلا بكت إثر ضحكها، ولا تنام حتى تريق بعض الدموع، ولا تفيق من نومها حتى تريق دموعًا أخرى، ولا تطعم فاكهة حتى تطعم منها الفقراء والصبيان، ولا تبتسم لعيد، ولا تستقبل يوم سرور إلا وهي كارهة راغمة.</p>
+<p>كان ذلك في صيف منكر، وقد هبط وباء الكوليرا إلى مصر في تلك السنة، وكان وباء الكوليرا قد هبط إلى مصر ففتك بأهلها فتكًا ذريعًا: دمّر مدنًا وقرى، ومحا أسرًا كاملة. وكان سيدنا قد أكثر من الحجب وكتابة الحُجب، وكانت المدارس والكتاتيب قد أُقفلت، وكان الأطباء ورُسل مصلحة الصحة قد انبثّوا في الأرض ومعهم أدواتهم وخيامهم يحجزون فيها المرضى، وكان الهلع قد ملأ النفوس واستأثر بالقلوب، وكانت الحياة قد هانت على الناس، وكانت كل أسرة تتحدث بما أصاب الأسر الأخرى وتنتظر حظها من المصيبة. وكانت أم الصبي في هلع مستمر، وكانت تسأل نفسها ألف مرة في كل يوم: بمن تنزل النازلة من أبنائها وبناتها!</p>
+<p>وكان لها ابن في الثامنة عشرة، جميل المنظر رائع الطلعة نجيب، ذكي القلب؛ وكان أنجب الأسرة وأذاها وأرقها قلبًا وأصفاها طبعًا وأبرها بأمه وأرأفها بأبيه وأرفقها بصغار إخوته وأخواته، وكان مبتهجًا أبدًا. وكان قد ظفر بشهادة البكالوريا وانتسب إلى مدرسة الطب، وأخذ ينتظر آخر الصيف ليذهب إلى القاهرة. فلما كان هذا الوباء اتصل بطبيب المدينة وأخذ يرافقه ويقول: إنه يتمرّن على صناعته، حتى كان اليوم الذي أُصيب فيه.</p>
+<p>أقبل الشاب آخر هذا اليوم كعادته باسمًا، فلاطف أمه وداعبها وهدّأ من روعها وقال: لم تُصب المدينة اليوم بأكثر من عشرين إصابة وقد أخذت وطأة الوباء تخف. لكنه مع ذلك شكا من بعض الغثيان، وخرج إلى أبيه فجلس إليه وحدثه كعادته، ثم ذهب إلى أصحابه فرافقهم إلى حيث كان يذهب معهم في كل يوم عند شاطئ الإبراهيمية. فلما كان أول الليل عاد وقضى ساعة في ضحك وعبث مع إخوته. وفي هذه الليلة زعم لأهل البيت جميعًا أن في أكل الثوم وقاية من الكوليرا، وأكل الثوم وأخذ كبار إخوته وصغارهم بالأكل منه، وحاول أن يقنع أبويه بذلك فلم يوفق.</p>
+<p>وكانت الدار هادئة مغرقة في النوم كبارها وصغارها وحيوانها عندما انتصف الليل. ولكن صيحة غريبة ملأت هذا الجو الهادئ، فهبّ لها القوم جميعًا: فأما الشيخ وزوجته فكانا في هذا الدهليز المنبسط الذي تظله السماء يدعوان ابنهما باسمه، وأما الشبان من أهل الدار فكانوا يثبون من فراشهم مسرعين إلى حيث الصوت، وأما الصبيان فكانوا يجلسون يحكّون أعينهم بأيديهم يحاولون أن يتبينوا في شيء من الهلع من أين يأتي الصوت وماذا كانت الحركة الغريبة. وكان مصدر هذا كله صوت هذا الفتى وهو يعالج القيء؛ وكان قد قضى ساعة أو ساعتين يخرج من الحجرة على أطراف قدميه ويمضي إلى الخلاء ليقذف مجتهدًا ألا يوقظ أحدًا، حتى إذا بلغت العلة منه أقصاها لم يملك نفسه ولم يستطع أن يقذف في لطف، فسمع أبواه هذه الحشرجة ففزعا لها، وفزع معهما أهل الدار جميعًا.</p>
+<p>إذًا فقد أُصيب الشاب ووجد الوباء طريقه إلى الدار. عرفت أم الفتى بأي أبنائها تنزل النازلة. لقد كان الشيخ في تلك الليلة خليقًا بالإعجاب حقًّا: كان هادئًا رزينًا مروعًا مع ذلك، ولكنه يملك نفسه، وكان في صوته شيء يدل على أن قلبه مفطور، وعلى أنه مع ذلك جَلْد مستعد لاحتمال النازلة. آوى ابنه إلى حجرته وأمر بالفصل بينه وبين بقية إخوته، وخرج مسرعًا فدعا جارين من جيرانه، وما هي إلا ساعة حتى عاد ومعه الطبيب.</p>
+<p>وفي أثناء ذلك كانت أم الفتى مروعة جلدة مؤمنة تعنى بابنها؛ حتى إذا أمهله القيء خرجت إلى الدهليز فرقعت يدها ووجهها إلى السماء وفنيت في الدعاء والصلاة، حتى تسمع حشرجة القيء فتسرع إلى ابنها تُسنده إلى صدرها وتأخذ رأسه بين يديها، ولسانها مع ذلك لا يكف عن الدعاء والابتهال.</p>
+<p>ولم تستطع أن تحول بين الصبيان والشبان وبين المريض، فملأوا عليه الحجرة وأحاطوا به واجمين، وهو يداعب أمه كلما أمهله القيء ويعبث مع صغار إخوته. حتى إذا جاء الطبيب فوصف ما وصف وأمر بما أمر وانصرف على أن يعود مع الصبح، لزمت أم الفتى حجرة ابنها، وجلس الشيخ قريبًا من هذه الحجرة واجمًا لا يدعو ولا يصلي ولا يجيب أحدًا من الذين كانوا يتحدثون إليه.</p>
+<p>وأقبل الصبح بعد لأي، وأخذ الفتى يشكو ألمًا في ساقيه، وأقبلت إليه أخواته يدلكن له ساقيه، وهو يشكو صائحًا مرة وكاتمًا ألمه مرة أخرى، والقيء يجهده ويخلع في الوقت نفسه قلب أبويه. وقضت الأسرة كلها صياحًا لم تقضِ مثله قط: صباحًا واجمًا مظلمًا فيه شيء مفزع مروع. فأما خارج الدار فكان يزدحم بالناس أقبلوا إلى الشيخ يواسونه، وأما داخل الدار فكان مزدحمًا بالناس أقبلن يواسين أم الفتى. وكان الشيخ وزوجه عن أولئك وهؤلاء في شغل، وكان الطبيب يتردد بين ساعة وساعة.</p>
+<p>وكان الفتى قد طلب أن يُبرَق إلى أخيه الأزهري في القاهرة وإلى عمه في أعلى الإقليم، وكان يطلب الساعة من حين إلى حين ينظر فيها كأنه يتعجل الوقت، وكأنه يشفق أن يموت دون أن يرى أخاه الشاب وعمه الشيخ. يا لها من ساعة منكرة!</p>
+<p>انصرف الطبيب من الحجرة يائسًا، وكان قد أسرّ إلى رجلين من أقرب أصحاب الشيخ إليه بأن الفتى يُحتضر؛ فأقبل الرجلان حتى دخلا الحجرة على الفتى ومعه أمه، وظهرت في هذا اليوم لأول مرة في حياتها أمام الرجال.</p>
+<p>والفتى في سريره يتضور: يقف ثم يلقي بنفسه، ثم يجلس ثم يطلب الساعة، ثم يعالج القيء؛ وأمه واجمة، والرجلان يواسيانه وهو يجيبهما: «لست خيرًا من النبي، أليس النبي قد مات؟». ويدعو أباه يريد أن يواسيه فلا يجيبه الشيخ. وهو يقوم ويقعد ويلقي نفسه في السرير مرة ومن دون السرير مرة أخرى. وصبيّنا منزوٍ في ناحية من هذه الحجرة، واجم كئيب دهش يفزّع الحزن قلبه تمزيقًا.</p>
+<p>ثم ألقى نفسه على السرير وعجز عن الحركة، وأخذ يُثنّ أنينًا يخفت من حين إلى حين، وكان صوت هذا الأنين يبعد شيئًا فشيئًا. وإن الصبي لينسى كل شيء قبل أن ينسى هذه الأَنّة الأخيرة التي أرسلها الفتى.</p>
+<p>في هذه اللحظة نهضت أم الفتى وقد انتهى صبرها ووهى جلدها، فلم تكد تقف حتى هوت أو كادت، وأسندها الرجلان فتمالكت نفسها وخرجت من الحجرة مطرقة ساعية في هدوء؛ حتى إذا جاوزتها انبعثت من صدرها شكاة لا يذكرها الصبي إلا انخلع لها قلبه انخلاعًا. واضطرب الفتى قليلًا، ومرّت في جسمه رعدة تبعها سكوت الموت. وأقبل الرجلان إليه فهيّآه وعصباه وألقيا على وجهه لثامًا، وخرجا إلى الشيخ. ثم ذكرا أن الصبي منزوٍ في ناحية من نواحي الحجرة، فعاد أحدهما إليه فجذبه جذبًا وهو ذاهل حتى انتهى به إلى مكان بين الناس فوضعه فيه كما يوضع الشيء.</p>
+<p>وما هي إلا ساعة أو بعض ساعة حتى هُيّئ الفتى للدفن وخرج الرجال به على أعناقهم. فيا للقضاء! ما كادوا يبلغون به باب الدار حتى كان أول من لقي النعش هذا العم الشيخ الذي كان الفتى يتمهّل الموت دقائق ليراه.</p>
+<p>من ذلك اليوم استقر الحزن العميق في هذه الدار، وأصبح إظهار الابتهاج أو السرور بأي حادث من الحوادث شيئًا ينبغي أن يتجنبه الشبان والأطفال جميعًا.</p>
+<p>من ذلك اليوم تعوّد الشيخ ألا يجلس إلى غدائه ولا إلى عشائه حتى يذكر ابنه ويبكيه ساعة أو بعض ساعة، وأمامه امرأته تعيته على البكاء، ومن حوله أبناؤه وبناته يحاولون تعزية هذين الأبوين فلا يبلغون منهما شيئًا.</p>
+<p>ومن ذلك اليوم تعوّدت هذه الأسرة أن تعبر النيل إلى مقر الموتى من حين إلى حين، وكانت من قبل ذلك تعيب الذين يزورون الموتى.</p>
+<p>ومن ذلك اليوم تغيرت نفسية صبيّنا تغيرًا تامًّا، وعرف الله حقًّا، وحرص على أن يتقرب إليه بكل ألوان التقرّب: بالصدقة حينًا، وبالصلاة حينًا آخر، وبتلاوة القرآن مرة ثالثة. ولقد شهد الله ما كان يدفعه إلى ذلك خوف ولا إشفاق ولا إيثار للحياة؛ ولكنه كان يعلم أن أخاه الشاب كان من أبناء المدارس، وكان يقصّر في أداء واجباته الدينية، فكان الصبي يأتي ما يأتي من ضروب العبادة يريد أن يحطّ عن أخيه بعض السيئات. كان أخوه في الثامنة عشرة من عمره، وكان الصبي قد سمع من الشيوخ أن الصلاة والصوم فرض على الإنسان متى بلغ الخامسة عشرة، فقدّر الصبي في نفسه أن أخاه مدين لله بالصوم والصلاة ثلاثة أعوام كاملة؛ ففرض الصبي على نفسه ليصلّينّ الخمس في كل يوم مرتين: مرة لنفسه ومرة لأخيه، وليصومنّ من السنة شهرين: شهرًا لنفسه وشهرًا لأخيه، وليكتمنّ ذلك عن أهله جميعًا، وليجعلنّ ذلك عهدًا بينه وبين الله خاصة، وليطعمنّ فقيرًا أو يتيمًا مما تصل إليه يده من طعام أو فاكهة قبل أن يأخذ بحظه منه. وشهد الله لقد وفى الصبي بهذا العهد أشهرًا، وما غيّر سيرته هذه إلا حين ذهب إلى الأزهر.</p>
+<p>ومن ذلك اليوم عرف الصبي أرق الليل؛ فكم أنفق سواد الليل كاملًا يفكر في أخيه، أو يقرأ سورة الإخلاص ألف مرة ثم يهب ذلك كله لأخيه، أو ينظم شعرًا على نحو هذا الشعر الذي كان يقرؤه في كتب القصص يذكر فيه حزنه وألمه لفقد أخيه، معنيًّا بألا يفرغ من قصيدة حتى يصلي في آخرها على النبي واهبًا ثواب هذه الصلاة لأخيه.</p>
+<p>نعم! ومن ذلك اليوم عرف الصبي الأحلام المروعة؛ فقد كانت علة أخيه تتمثل له في كل ليلة، واستمرت الحال كذلك أعوامًا. ثم تقدمت به السن وعمل فيه الأزهر عمله، فأخذت علة أخيه تتمثل له من حين إلى حين، وأصبح فتى ورجلًا، وتقلبت به أطوار الحياة؛ وإنه لعلى ما هو عليه من وفاء لهذا الأخ، يذكره ويراه فيما يرى النائم مرة في الأسبوع على أقل تقدير.</p>
+<p>ولقد تعزّى عن هذا الفتى إخوته وأخواته، ونسيه من نسيه من أصحابه وأترابه، وأخذت ذكراه لا تزور أباه الشيخ إلا لمامًا؛ ولكن اثنين يذكرانه أبدًا وسيذكرانه أبدًا: أول الليل من كل يوم، هما: أمه وهذا الصبي.</p>
+</section>
+
+<section class="body-sec">
+<h2>الشخصيات</h2>
+<ul>
+<li><b>الصبي:</b> راوي الفصل، يشهد موت أخته الصغرى ثم موت أخيه الشاب، فتتغير نفسه تغيرًا تامًّا ويعرف الألم الحقيقي وأرق الليل والأحلام المروعة.</li>
+<li><b>الأخت الصغرى:</b> في الرابعة من عمرها، خفيفة الروح طلقة الوجه فصيحة اللسان عذبة الحديث قوية الخيال، لهو الأسرة كله، تموت بعد أيام من الفتور والهمود.</li>
+<li><b>الأخ الشاب:</b> في الثامنة عشرة، جميل المنظر نجيب ذكي القلب، أنجب الأسرة وأرقها قلبًا وأبرها بأمه، حصل على البكالوريا والتحق بمدرسة الطب، يموت بالكوليرا.</li>
+<li><b>الأم:</b> تنشغل بالعيد فيُهمل مرض الطفلة، ثم تصيح وتلطم عند موتها، وتُسند ابنها في مرضه وتدعو وتنخلع عند موته، وتعيش بعده في حداد دائم.</li>
+<li><b>الشيخ (الأب):</b> هادئ رزين متماسك عند المصيبة، يستدعي الطبيب ويأمر بفصل المريض، ثم يجلس واجمًا لا يدعو ولا يصلي، وبعد موت ابنه يبكي قبل كل غداء وعشاء.</li>
+<li><b>الطبيب ورجال الصحة:</b> يتردد بين ساعة وساعة، ثم ينصرف يائسًا ويسرّ إلى رجلين أن الفتى يُحتضر.</li>
+<li><b>العم:</b> أول من يلقى النعش عند باب الدار، وقد كان الفتى يتمهّل الموت دقائق ليراه.</li>
+<li><b>الرجال والجارات:</b> يواسون الشيخ وأم الفتى، ويشهدون لحظة الاحتضار، ويولولن مع الأم حتى ينقضي الليل.</li>
+</ul>
+</section>
+
+<section class="body-sec">
+<h2>مواقف ودلالات</h2>
+<ul>
+<li><b>«لم تكن شيئًا»:</b> الحكم الذي خرج به الصبي على آلامه السابقة بعد أن ذاق الألم الحقيقي؛ فالدهر قادر على أن يؤلم ويحبّب الحياة ويهوّنها في دفعة واحدة.</li>
+<li><b>وصف الأخت الصغرى:</b> طفلة تعيش في عالم من الخيال تسبغ على لعبها شخصيات وأحاديث، والأسرة تستمتع بمشاهدتها دون أن تشعر؛ وهو وصف يجعل فقدها أشد.</li>
+<li><b>إهمال مرضها:</b> فتور وهمود «لم يكد يلتفت إليه أحد» في زحمة الاستعداد للعيد، واعتماد على «علم النساء» وازدراء الطبيب؛ وعليه علّق الكاتب بأن الصبي فقد عينيه على النحو نفسه حين أُهمل الرمد ودُعي الحلاق.</li>
+<li><b>موت الأخت يوم الأضحى:</b> الدار مهيأة للعيد والأضاحي معدّة، والشيخ يعود ظهرًا وقد وارى ابنته في التراب؛ وهو تناقض قاسٍ بين فرح العيد والحزن.</li>
+<li><b>حزن متصل:</b> بعدها بأشهر يموت أبو الشيخ، ثم أم الأم؛ فالحداد لا ينقطع، ثم تأتي مصيبة الابن الشاب التي تطبع حياة الأسرة كلها.</li>
+<li><b>وباء الكوليرا:</b> يهبط مصر فيموت الناس وتموت أسر كاملة، وتُقفل المدارس والكتاتيب، وينتشر رجال الصحة بخيامهم، ويعيش الناس في هلع ينتظر كل بيت حظه من المصيبة.</li>
+<li><b>الأخ الشاب:</b> أنجب الأسرة وأرقها قلبًا، مؤنس لأمه، باشّ، يدرس الطب ويتمرّن مع طبيب المدينة، ويحاول أن يقنع أهله بأن الثوم وقاية — كل ذلك يجعله فقدًا لا يُعوّض.</li>
+<li><b>تماسك الأب:</b> يملك نفسه ويستدعي الطبيب ويفصل المريض عن إخوته، ثم يجلس واجمًا لا يجيب أحدًا؛ صورة الحزن الصامت.</li>
+<li><b>«لست خيرًا من النبي، أليس النبي قد مات؟»:</b> كلمة الفتى المحتضر؛ فيها تسليم وإيمان يواجه به الموت.</li>
+<li><b>أثر الموت في الصبي:</b> تقرّب إلى الله بالصدقة والصلاة وتلاوة القرآن، وصام وصلّى عن أخيه، وأهدى إليه ثواب سورة الإخلاص وأبيات الشعر، وكتم ذلك عن أهله وجعله عهدًا بينه وبين الله.</li>
+<li><b>الوفاء:</b> أخوه وأخواته تعزّوا ونسوه، وأبوه لا يذكره إلا لمامًا؛ أما أمه والصبي فيذكرانه أول الليل من كل يوم أبدًا.</li>
+</ul>
+</section>
+
+<section class="body-sec">
+<h2>أسئلة على الفصل</h2>
+<details class="qa"><summary>س١. بمَ وصف الصبي طفولة أخته الصغرى؟ ولمَ عدّها ضحية الإهمال؟</summary><div class="qa-a">وصفها بأنها كانت في الرابعة، خفيفة الروح طلقة الوجه فصيحة اللسان عذبة الحديث قوية الخيال، لهو الأسرة كله، تخلو إلى نفسها ساعات فتحكي للحائط وتمنح لعبها شخصيات. وعدّها ضحية الإهمال لأنها أصبحت في فتور وهمود «لم يكد يلتفت إليه أحد» في زحمة الاستعداد للعيد، واعتُمد في علاجها على «علم النساء» وازدراء الطبيب، فماتت كما ذهبت عينا الصبي قبل ذلك حين أُهمل الرمد ودُعي الحلاق.</div></details>
+<details class="qa"><summary>س٢. «عاد الشيخ وقد وارى ابنته في التراب.. منذ ذلك اليوم اتصلت الأواصر بين الحزن وبين هذه الأسرة». ماذا قصد الكاتب بهذه «الأواصر»؟</summary><div class="qa-a">قصد ارتباط الحزن بالأسرة وتلاحق المصائب: فبعد موت البنت بأشهر فقد الشيخ أباه الهرم، ثم فقدت الأم أمها، ثم كان موت الابن الشاب الذي طبع حياة الأسرة بطابع حزن دائم، وابيّضّ له شعر الأبوين، وقضى على الأم أن تلبس السواد آخر عمرها.</div></details>
+<details class="qa"><summary>س٣. ما اليوم الذي طبع الأسرة بطابع الحزن الدائم؟</summary><div class="qa-a">يوم موت الأخ الشاب في وباء الكوليرا؛ وهو اليوم الذي لم تعرف الأسرة يومًا مثله، والذي لم تفارقها بعده الفرحة، وقضى على الأم أن تلبس السواد إلى آخر أيامها.</div></details>
+<details class="qa"><summary>س٤. كيف فكّر الصبي في الإحسان إلى أخيه الشاب بعد وفاته؟</summary><div class="qa-a">حرص على التقرب إلى الله بالصدقة والصلاة وتلاوة القرآن، لا خوفًا ولا إيثارًا للحياة، وإنما ليعوّض عن تقصير أخيه في واجباته الدينية؛ فقدّر أن أخاه مدين بثلاثة أعوام من الصلاة والصوم، ففرض على نفسه أن يصلي الخمس مرتين كل يوم (مرة له ومرة لأخيه) ويصوم شهرين في السنة (شهرًا له وشهرًا لأخيه)، ويكتم ذلك عن أهله، ويطعم فقيرًا أو يتيمًا قبل أن يأخذ بحظه من طعامه أو فاكهته.</div></details>
+<details class="qa"><summary>س٥. «كانت علة أخيه تتمثل له في كل ليلة». اشرح ما قصده الكاتب بهذه العبارة.</summary><div class="qa-a">أن الصبي عرف بعد موت أخيه الأحلام المروعة، فكان يرى في نومه مرض أخيه وموته كل ليلة، واستمر ذلك أعوامًا، ثم صار يتمثل له من حين إلى حين بعد أن تقدمت به السن وعمل فيه الأزهر؛ وهو دليل على عمق الصدمة ورسوخ الحزن في نفسه.</div></details>
+<details class="qa"><summary>س٦. كيف كان موقف الأب من مصيبة ابنه؟ وكيف كان موقف الأم؟</summary><div class="qa-a">الأب ملك نفسه وبدا هادئًا رزينًا مروعًا، أوى ابنه إلى حجرته وأمر بالفصل بينه وبين إخوته واستدعى الطبيب، ثم جلس واجمًا لا يدعو ولا يصلي ولا يجيب أحدًا؛ وبعد الموت تعوّد ألا يجلس إلى غدائه أو عشائه حتى يذكر ابنه ويبكيه. والأم كانت مروعة جلدة مؤمنة تخدم ابنها وتدعو وتبتهل، وعند موته انبعثت من صدرها شكاة انخلع لها قلب الصبي، وعاشت بعده في حداد دائم.</div></details>
+<details class="qa"><summary>س٧. ما صورة المجتمع في زمن الوباء كما يصورها الفصل؟</summary><div class="qa-a">الهول والهلع يملأ النفوس، والحياة هانت على الناس، وكل أسرة تتحدث بما أصاب غيرها وتنتظر حظها، والمدارس والكتاتيب مقفلة، والأطباء ورجال الصحة منبثّون بخيامهم يحجزون المرضى، والناس يعتقدون في مثل أكل الثوم وقاية، وأم الصبي تسأل نفسها كل يوم: بمن تنزل النازلة من أبنائها وبناتها.</div></details>
+<details class="qa"><summary>س٨. لماذا كان موت الأخ أشد على الصبي من كل ما قبله؟</summary><div class="qa-a">لأنه كان أحب إخوته إليه وأقربهم إلى قلبه وأنجب الأسرة وأرقها قلبًا، ولأن الصبي شهد لحظة احتضاره وأمه تنخلع، وسمع أنّته الأخيرة، ورأى الرجال يضعونه «كما يوضع الشيء»، ثم خرج النعش فأول من لقيه العم الذي كان الفتى يتمهّل الموت دقائق ليراه.</div></details>
+</section>
+<div class="lesson-nav"><a href="arabic-aam-qissa-j1-l8.html">→ الفصل الثامن: العلم بين مكانتين</a><a href="arabic-aam-qissa-j1-l10.html">→ الفصل العاشر: بشرى صادقة</a><a href="arabic-aam-qissa.html">→ فهرس القصة</a></div>
+</section>
+</main>
+<footer>اللغة العربية — الصف الثالث الثانوي (عام)</footer>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+<script src="theme.js"></script>
+<script src="lesson-tools.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+</body>
+</html>
