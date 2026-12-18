@@ -1332,6 +1332,286 @@ async function enhanceOverview() {
 
 /* =================  التشغيل  ================= */
 let booted = false;
+
+/* =================  أكواد الاشتراك  ================= */
+const BANKS = [
+  ["*", "كل البنوك"],
+  ["adab-question-bank", "الأدب"],
+  ["arabic-question-bank", "اللغة العربية"],
+  ["balagha-question-bank", "البلاغة"],
+  ["biology-question-bank", "الأحياء"],
+  ["chemistry-question-bank", "الكيمياء"],
+  ["english-question-bank", "الإنجليزية"],
+  ["fiqh-question-bank", "الفقه"],
+  ["french-question-bank", "الفرنسية"],
+  ["geography-question-bank", "الجغرافيا"],
+  ["hadith-question-bank", "الحديث"],
+  ["history-question-bank", "التاريخ"],
+  ["inshaa-question-bank", "الإنشاء"],
+  ["mirath-question-bank", "الميراث"],
+  ["mutalaa-question-bank", "المطالعة"],
+  ["nahw-question-bank", "النحو"],
+  ["question-bank", "بنك الأسئلة (العام)"],
+  ["sarf-question-bank", "الصرف"],
+  ["statistics-question-bank", "الإحصاء"],
+  ["tafsir-question-bank", "التفسير"],
+  ["tawheed-question-bank", "التوحيد"]
+];
+
+function bankLabel(scope) {
+  const hit = BANKS.find(b => b[0] === scope);
+  if (hit) return hit[1];
+  return scope === "*" ? "كل البنوك" : scope;
+}
+
+function mountCodes(container) {
+  const p = "cd";
+  const scopeOptions = BANKS.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
+
+  container.innerHTML = `
+    <section class="card">
+      <div class="toolbar">
+        <div><h2 style="margin:0">توليد أكواد</h2><div class="smallmuted">كل كود بيتفتح على حساب واحد بس، ويفتح البنك لمدة المحددة من أول استخدام.</div></div>
+      </div>
+      <div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px">
+        <label class="smallmuted">عدد الأكواد<input id="${p}-count" type="number" min="1" max="200" value="10"></label>
+        <label class="smallmuted">البنك<select id="${p}-scope">${scopeOptions}</select></label>
+        <label class="smallmuted">مدة الفتح (يوم)<input id="${p}-days" type="number" min="1" max="3650" value="365"></label>
+        <label class="smallmuted">ملاحظة (اختياري)<input id="${p}-note" type="text" placeholder="مثال: دفعة ١٨ ديسمبر"></label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="${p}-gen" type="button">توليد</button>
+        <button class="btn secondary" id="${p}-copy" type="button" style="display:none">نسخ الأكواد</button>
+      </div>
+      <div id="${p}-msg" style="margin-top:10px"></div>
+      <textarea id="${p}-out" readonly dir="ltr" rows="6" style="display:none;margin-top:12px;font-family:monospace"></textarea>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 4px">فتح يدوي لحساب</h2>
+      <div class="smallmuted" style="margin-bottom:12px">لما حد يدفع ويقولك على طول، افتح له من غير كود.</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px">
+        <label class="smallmuted">إيميل الطالب<input id="${p}-m-email" type="email" dir="ltr" placeholder="student@example.com"></label>
+        <label class="smallmuted">البنك<select id="${p}-m-scope">${scopeOptions}</select></label>
+        <label class="smallmuted">مدة الفتح (يوم)<input id="${p}-m-days" type="number" min="1" max="3650" value="365"></label>
+      </div>
+      <button class="btn" id="${p}-grant" type="button">افتح للحساب</button>
+      <div id="${p}-gmsg" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div><h2 style="margin:0">البنوك مدفوع ولا مجاني</h2><div class="smallmuted">الافتراضي مدفوع. لو خليت البنك مجاني، كل الطلاب هيفتحوه من غير كود.</div></div>
+        <button class="btn secondary" id="${p}-brefresh" type="button">تحديث</button>
+      </div>
+      <div id="${p}-banks"><div class="smallmuted">بتحميل…</div></div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div><h2 style="margin:0">الأكواد</h2><div class="smallmuted">كل الأكواد اللي اتولدت وحالتها.</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="${p}-search" type="search" placeholder="ابحث بكود أو ملاحظة أو إيميل" style="max-width:240px">
+          <button class="btn secondary" id="${p}-refresh" type="button">تحديث</button>
+        </div>
+      </div>
+      <div id="${p}-list"><div class="smallmuted">بتحميل…</div></div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div><h2 style="margin:0">الفتح الحالي</h2><div class="smallmuted">مين عنده فتح دلوقتي (بكود أو يدوي) ولامتى.</div></div>
+        <button class="btn secondary" id="${p}-grefresh" type="button">تحديث</button>
+      </div>
+      <div id="${p}-grants"><div class="smallmuted">بتحميل…</div></div>
+    </section>`;
+
+  function fmtDate(v) {
+    if (!v) return "—";
+    try { return new Date(v).toLocaleDateString("ar-EG", { year: "numeric", month: "2-digit", day: "2-digit" }); }
+    catch (e) { return "—"; }
+  }
+
+  function codeState(r) {
+    if (r.revoked) return { text: "ملغي", cls: "bad" };
+    if (r.used_by_email) return { text: "مستخدم", cls: "ok" };
+    if (r.expires_at && new Date(r.expires_at) < new Date()) return { text: "منتهي", cls: "bad" };
+    return { text: "متاح", cls: "" };
+  }
+
+  async function loadCodes() {
+    const host = $(`${p}-list`);
+    host.innerHTML = '<div class="smallmuted">بتحميل…</div>';
+    try {
+      const q = ($(`${p}-search`).value || "").trim();
+      const { data, error } = await sb.rpc("admin_list_codes", { p_search: q || null });
+      if (error) throw error;
+      const rows = data || [];
+      if (!rows.length) { host.innerHTML = '<div class="notice">مفيش أكواد لسه. ولّد أول دفعة من فوق.</div>'; return; }
+      host.innerHTML = rows.map(r => {
+        const st = codeState(r);
+        return `<article class="st-card">
+          <div class="st-top">
+            <div>
+              <div class="st-name" dir="ltr" style="font-family:monospace;letter-spacing:1px">${esc(r.code)}</div>
+              <div class="st-mail">${esc(bankLabel(r.scope))}${r.note ? " · " + esc(r.note) : ""}</div>
+            </div>
+            <span class="st-badge ${st.cls}">${st.text}</span>
+          </div>
+          <div class="st-meta">
+            <span class="st-chip">اتعمل ${fmtDate(r.created_at)}</span>
+            <span class="st-chip">مدة الفتح ${num(r.grant_days)} يوم</span>
+            ${r.used_by_email ? `<span class="st-chip" dir="ltr">${esc(r.used_by_email)}</span>` : ""}
+            ${r.used_at ? `<span class="st-chip">اتستخدم ${fmtDate(r.used_at)}</span>` : ""}
+          </div>
+          <div class="st-foot">
+            <div class="smallmuted">${r.expires_at ? "صلاحية الكود لحد " + fmtDate(r.expires_at) : "الكود مفتوح للاستخدام"}</div>
+            ${r.revoked ? "" : `<button class="st-btn danger" data-revoke="${esc(r.code)}" type="button">إلغاء الكود</button>`}
+          </div>
+        </article>`;
+      }).join("");
+
+      host.querySelectorAll("[data-revoke]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("تلغي الكود ده؟")) return;
+          btn.disabled = true;
+          try {
+            const { error } = await sb.rpc("admin_revoke_code", { p_code: btn.dataset.revoke });
+            if (error) throw error;
+            toast("اتلغى الكود");
+            await loadCodes();
+          } catch (e) { btn.disabled = false; toast(describe(e), "error"); }
+        });
+      });
+    } catch (e) { host.innerHTML = `<div class="notice error">${esc(describe(e))}</div>`; }
+  }
+
+  async function loadBanks() {
+    const host = $(`${p}-banks`);
+    try {
+      const { data, error } = await sb.rpc("admin_list_bank_settings");
+      if (error) throw error;
+      const map = {};
+      (data || []).forEach(r => { map[r.scope] = r.is_paid; });
+      host.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">` +
+        BANKS.filter(b => b[0] !== "*").map(([scope, label]) => {
+          const paid = map[scope] !== false;
+          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px">
+            <span>${esc(label)}</span>
+            <button class="st-btn ${paid ? "danger" : "ok"}" data-bank="${esc(scope)}" data-paid="${paid ? "0" : "1"}" type="button">${paid ? "مدفوع" : "مجاني"}</button>
+          </div>`;
+        }).join("") + `</div>`;
+
+      host.querySelectorAll("[data-bank]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          btn.disabled = true;
+          try {
+            const { error } = await sb.rpc("admin_set_bank_paid", { p_scope: btn.dataset.bank, p_paid: btn.dataset.paid === "1" });
+            if (error) throw error;
+            toast("اتحدّث");
+            await loadBanks();
+          } catch (e) { btn.disabled = false; toast(describe(e), "error"); }
+        });
+      });
+    } catch (e) { host.innerHTML = `<div class="notice error">${esc(describe(e))}</div>`; }
+  }
+
+  async function loadGrants() {
+    const host = $(`${p}-grants`);
+    try {
+      const { data, error } = await sb.rpc("admin_list_grants", { p_search: null });
+      if (error) throw error;
+      const rows = data || [];
+      if (!rows.length) { host.innerHTML = '<div class="notice">مفيش حسابات مفتوحة لحد الآن.</div>'; return; }
+      host.innerHTML = rows.map(r => {
+        const active = r.ends_at && new Date(r.ends_at) > new Date();
+        return `<article class="st-card">
+          <div class="st-top">
+            <div>
+              <div class="st-name">${esc(r.user_name || "من غير اسم")}</div>
+              <div class="st-mail" dir="ltr">${esc(r.user_email || "—")}</div>
+            </div>
+            <span class="st-badge ${active ? "ok" : "bad"}">${active ? "مفتوح" : "منتهي"}</span>
+          </div>
+          <div class="st-meta">
+            <span class="st-chip">${esc(bankLabel(r.scope))}</span>
+            <span class="st-chip">${r.source === "manual" ? "فتح يدوي" : "بكود"}</span>
+            <span class="st-chip">لحد ${fmtDate(r.ends_at)}</span>
+          </div>
+        </article>`;
+      }).join("");
+    } catch (e) { host.innerHTML = `<div class="notice error">${esc(describe(e))}</div>`; }
+  }
+
+  async function load() {
+    await Promise.all([loadCodes(), loadBanks(), loadGrants()]);
+  }
+
+  $(`${p}-gen`).addEventListener("click", async () => {
+    const btn = $(`${p}-gen`);
+    const count = Number($(`${p}-count`).value || 1);
+    const days = Number($(`${p}-days`).value || 365);
+    const scope = $(`${p}-scope`).value;
+    const noteVal = ($(`${p}-note`).value || "").trim();
+    btn.disabled = true;
+    note(`${p}-msg`, "بنولّد…");
+    try {
+      const { data, error } = await sb.rpc("admin_generate_codes", { p_count: count, p_scope: scope, p_note: noteVal || null, p_days: days });
+      if (error) throw error;
+      const codes = data || [];
+      const out = $(`${p}-out`);
+      out.value = codes.join("\n");
+      out.style.display = "block";
+      $(`${p}-copy`).style.display = "inline-flex";
+      note(`${p}-msg`, `اتولّد ${num(codes.length)} كود لـ«${bankLabel(scope)}» لمدة ${num(days)} يوم.`, "success");
+      toast("اتولّدت الأكواد");
+      logAction("توليد أكواد", bankLabel(scope), `${codes.length} كود`);
+      await loadCodes();
+    } catch (e) { note(`${p}-msg`, describe(e), "error"); }
+    btn.disabled = false;
+  });
+
+  $(`${p}-copy`).addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($(`${p}-out`).value);
+      toast("اتنسخت");
+    } catch (e) { $(`${p}-out`).select(); }
+  });
+
+  $(`${p}-grant`).addEventListener("click", async () => {
+    const btn = $(`${p}-grant`);
+    const email = ($(`${p}-m-email`).value || "").trim();
+    const scope = $(`${p}-m-scope`).value;
+    const days = Number($(`${p}-m-days`).value || 365);
+    if (!email) { note(`${p}-gmsg`, "اكتب إيميل الطالب.", "error"); return; }
+    btn.disabled = true;
+    note(`${p}-gmsg`, "بنفتح…");
+    try {
+      const { data, error } = await sb.rpc("admin_grant_access", { p_email: email, p_scope: scope, p_days: days });
+      if (error) throw error;
+      if (data && data.ok === false) throw new Error(data.error || "failed");
+      note(`${p}-gmsg`, `اتفتح لـ${email} — ${bankLabel(scope)} لحد ${fmtDate(data && data.ends_at)}.`, "success");
+      toast("اتفتح الحساب");
+      logAction("فتح يدوي", email, bankLabel(scope));
+      $(`${p}-m-email`).value = "";
+      await loadGrants();
+    } catch (e) {
+      const m = String((e && e.message) || "");
+      if (/user_not_found/.test(m)) note(`${p}-gmsg`, "مفيش حساب بالإيميل ده.", "error");
+      else note(`${p}-gmsg`, describe(e), "error");
+    }
+    btn.disabled = false;
+  });
+
+  $(`${p}-refresh`).addEventListener("click", loadCodes);
+  $(`${p}-brefresh`).addEventListener("click", loadBanks);
+  $(`${p}-grefresh`).addEventListener("click", loadGrants);
+  $(`${p}-search`).addEventListener("input", () => { clearTimeout(loadCodes._t); loadCodes._t = setTimeout(loadCodes, 350); });
+
+  load();
+  return { load: loadCodes };
+}
+
 async function boot() {
   try {
     const { data: { session } } = await sb.auth.getSession();
@@ -1348,7 +1628,8 @@ async function boot() {
       ["section-quizzes", mountQuizzes],
       ["section-settings", mountSettings],
       ["section-security", mountSecurity],
-      ["section-users", mountUsers]
+      ["section-users", mountUsers],
+      ["section-codes", mountCodes]
     ];
     const loaders = {};
     targets.forEach(([id, fn]) => {
