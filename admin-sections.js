@@ -1053,11 +1053,31 @@ function mountUsers(container) {
       <div id="${p}-msg"></div>
       <div id="${p}-list" class="st-list"><div class="smallmuted">جارٍ التحميل…</div></div>
       <div class="actions" style="margin-top:14px"><button class="btn secondary" id="${p}-goSecurity" type="button">إدارة حسابات الأدمن</button></div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div><h2 style="margin:0">سجل الحسابات المحذوفة</h2><div class="smallmuted">كل حساب اتحذف، مين حذفه وإمتى — عشان متتلخبطش لو حساب اختفى.</div></div>
+        <button class="btn secondary" id="${p}-drefresh" type="button">تحديث</button>
+      </div>
+      <div id="${p}-deleted"><div class="smallmuted">بتحميل…</div></div>
     </section>`;
 
   let rows = [];
   let query = "";
   let typing = null;
+  const adminIds = new Set();
+
+  function fmtDT(v) {
+    if (!v) return "—";
+    try {
+      return new Date(v).toLocaleString("ar-EG", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return "—"; }
+  }
+
+  function canDelete(id) {
+    return !!id && id !== (state.user && state.user.id) && !adminIds.has(id);
+  }
 
   function fmtDate(v) {
     if (!v) return "—";
@@ -1115,6 +1135,7 @@ function mountUsers(container) {
           <button class="st-btn" data-savetrack="${esc(r.id)}" type="button">حفظ الشعبة</button>
           <button class="st-btn" data-pass="${esc(r.id)}" type="button">كلمة السر</button>
           <button class="st-btn ${banned ? "ok" : "danger"}" data-id="${esc(r.id)}" data-act="${banned ? "unban" : "ban"}" type="button">${banned ? "فك الحظر" : "حظر الحساب"}</button>
+          ${canDelete(r.id) ? `<button class="st-btn danger" data-del="${esc(r.id)}" type="button">حذف الحساب</button>` : ""}
         </div>
       </article>`;
     }).join("");
@@ -1145,6 +1166,10 @@ function mountUsers(container) {
 
     list.querySelectorAll("[data-pass]").forEach(btn => {
       btn.addEventListener("click", () => openPasswordModal(btn.dataset.pass));
+    });
+
+    list.querySelectorAll("[data-del]").forEach(btn => {
+      btn.addEventListener("click", () => openDeleteModal(btn.dataset.del));
     });
   }
 
@@ -1245,6 +1270,108 @@ function mountUsers(container) {
     setTimeout(() => input.focus(), 50);
   }
 
+  function openDeleteModal(id) {
+    const student = rows.find(r => r.id === id) || {};
+    const who = student.email || student.full_name || "الطالب";
+    const back = document.createElement("div");
+    back.className = "modal";
+    back.innerHTML = `
+      <div class="modal-card" style="max-width:500px">
+        <div class="modal-head">
+          <h2>حذف حساب نهائي</h2>
+          <button class="icon-btn" type="button" data-x aria-label="إغلاق">✕</button>
+        </div>
+        <div class="modal-body">
+          <p style="margin:0 0 10px">هتحذف حساب <b>${esc(student.full_name || "من غير اسم")}</b> <b dir="ltr">${esc(who)}</b> نهائي.</p>
+          <ul class="smallmuted" style="margin:0 0 12px;padding-inline-start:18px;line-height:2">
+            <li>البروفايل وبياناته</li>
+            <li>الفتح والاشتراكات اللي عليه</li>
+            <li>طلبات الدفع وصور التحويل</li>
+            <li>نتايج الامتحانات</li>
+            <li>حساب الدخول نفسه — مش هيقدر يدخل تاني</li>
+          </ul>
+          <div class="notice error" style="margin-bottom:12px">الحذف مالوش رجوع.</div>
+          <div id="delMsg" class="smallmuted" style="margin-bottom:10px"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" type="button" data-do style="background:#7a2c34">احذف نهائي</button>
+            <button class="btn secondary" type="button" data-x>إلغاء</button>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(back);
+
+    const close = () => back.remove();
+    back.querySelectorAll("[data-x]").forEach(b => b.addEventListener("click", close));
+    back.addEventListener("click", e => { if (e.target === back) close(); });
+
+    const msg = back.querySelector("#delMsg");
+    const go = back.querySelector("[data-do]");
+    go.addEventListener("click", async () => {
+      go.disabled = true;
+      go.textContent = "بنحذف…";
+      msg.style.color = "var(--muted)";
+      msg.textContent = "";
+      try {
+        const { data, error } = await sb.rpc("admin_delete_student", { p_user_id: id });
+        if (error) throw error;
+        if (data && data.ok === false) throw new Error(data.error || "failed");
+        const proofs = (data && Array.isArray(data.proofs)) ? data.proofs : [];
+        if (proofs.length) {
+          try { await sb.storage.from("payment-proofs").remove(proofs); } catch (e) { /* الصور هتتشال بعدين */ }
+        }
+        logAction("حذف حساب", who, "فتح: " + ((data && data.grants_removed) || 0) + " · طلبات: " + ((data && data.requests_removed) || 0));
+        toast("اتحذف الحساب");
+        close();
+        await load();
+        await loadDeleted();
+      } catch (e) {
+        const m = String((e && (e.message || e.error_description)) || e);
+        msg.style.color = "var(--bad)";
+        if (/could not find the function|schema cache/i.test(m)) msg.textContent = "دالة الحذف لسه مش موجودة على القاعدة — شغّل أمر SQL بتاع حذف الحساب.";
+        else if (/cannot_delete_self/.test(m)) msg.textContent = "مش مسموح تحذف حسابك أنت.";
+        else if (/cannot_delete_admin/.test(m)) msg.textContent = "مش مسموح تحذف حساب أدمن من هنا.";
+        else if (/student_not_found/.test(m)) msg.textContent = "الحساب مش موجود بالفعل.";
+        else msg.textContent = m;
+        go.disabled = false;
+        go.textContent = "احذف نهائي";
+      }
+    });
+  }
+
+  async function loadDeleted() {
+    const host = $(`${p}-deleted`);
+    if (!host) return;
+    try {
+      const { data, error } = await sb.rpc("admin_list_deleted_students", { p_limit: 50 });
+      if (error) throw error;
+      const list = Array.isArray(data) ? data : [];
+      if (!list.length) { host.innerHTML = '<div class="notice">مفيش حسابات اتحذفت لحد الآن.</div>'; return; }
+      host.innerHTML = list.map(d => `<article class="st-card">
+        <div class="st-top">
+          <div>
+            <div class="st-name">${esc(d.full_name || "من غير اسم")}</div>
+            <div class="st-mail" dir="ltr">${esc(d.email || "—")}</div>
+          </div>
+          <span class="st-badge bad">محذوف</span>
+        </div>
+        <div class="st-meta">
+          <span class="st-chip">اتحذف: ${fmtDT(d.deleted_at)}</span>
+          ${d.deleted_by_email ? `<span class="st-chip" dir="ltr">حذفه: ${esc(d.deleted_by_email)}</span>` : ""}
+          <span class="st-chip">فتح: ${num(d.grants_removed)}</span>
+          <span class="st-chip">طلبات: ${num(d.requests_removed)}</span>
+          <span class="st-chip">امتحانات: ${num(d.attempts_removed)}</span>
+        </div>
+      </article>`).join("");
+    } catch (e) {
+      const m = String((e && e.message) || "");
+      if (/could not find the function|schema cache|admin_list_deleted_students/i.test(m)) {
+        host.innerHTML = '<div class="notice">القسم ده محتاج أمر SQL بتاع حذف الحساب. شغّله في Supabase > SQL Editor وبعدها اضغط «تحديث».</div>';
+      } else {
+        host.innerHTML = `<div class="notice error">${esc(describe(e))}</div>`;
+      }
+    }
+  }
+
   async function changeStatus(id, status, btn) {
     const student = rows.find(r => r.id === id);
     const who = (student && (student.email || student.full_name)) || "الحساب";
@@ -1274,6 +1401,11 @@ function mountUsers(container) {
       const { data, error } = await sb.rpc("admin_list_students", { search_term: query.trim() || null });
       if (error) throw error;
       rows = Array.isArray(data) ? data : [];
+      try {
+        const a = await sb.from("admin_users").select("user_id");
+        adminIds.clear();
+        ((a && a.data) || []).forEach(x => adminIds.add(x.user_id));
+      } catch (e) { /* لو مش مقروء، الزرار بيتخفي بس للسيرفر */ }
       render();
     } catch (e) {
       const msg = (e && (e.message || e.details || e)) + "";
@@ -1292,13 +1424,15 @@ function mountUsers(container) {
     typing = setTimeout(load, 320);
   });
   $(`${p}-filter`).addEventListener("change", render);
-  $(`${p}-refresh`).addEventListener("click", load);
+  $(`${p}-refresh`).addEventListener("click", () => { load(); loadDeleted(); });
+  $(`${p}-drefresh`).addEventListener("click", loadDeleted);
   $(`${p}-goSecurity`).addEventListener("click", () => {
     const btn = document.querySelector('.nav-item[data-section="security"]');
     if (btn) btn.click();
   });
 
   load();
+  loadDeleted();
   return { load: load };
 }
 
