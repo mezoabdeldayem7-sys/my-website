@@ -227,7 +227,7 @@ header{padding:0 14px;min-height:64px}
   function say(el, text, kind) {
     if (!text) { el.className = "msg"; el.textContent = ""; return; }
     el.textContent = text;
-    el.className = "msg show " + (kind === "ok" ? "ok" : "err");
+    el.className = "msg show " + (kind === "ok" ? "ok". "err");
   }
 
   function busy(btn, on, label) {
@@ -243,7 +243,7 @@ header{padding:0 14px;min-height:64px}
       var input = $(btn.getAttribute("data-eye"));
       if (!input) return;
       var hidden = input.type === "password";
-      input.type = hidden ? "text" : "password";
+      input.type = hidden ? "text". "password";
       btn.classList.toggle("on", hidden);
     });
   });
