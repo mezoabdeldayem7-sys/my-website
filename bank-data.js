@@ -58,6 +58,12 @@
   var SEC_ORDER = { drills: 3, exam26: 1, exam26s: 2 };
   function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".charAt(+d); }); }
   function secLabel(sec) {
+    var MD = { "hn": "الحنفي", "sh": "الشافعي" };
+    var mm = /^(hn|sh)-(drills|exam26|exam26s)$/.exec(sec);
+    if (mm) {
+      if (mm[2] === "drills") return "أسئلة الدروس — المذهب " + MD[mm[1]];
+      return "بوكليت ٢٠٢٦ — " + (mm[2] === "exam26" ? "القسم العلمي" : "القسم الأدبي") + " (المذهب " + MD[mm[1]] + ")";
+    }
     if (sec === "drills") return "أسئلة الدروس";
     if (sec === "exam26") return "امتحان ٢٠٢٦ — القسم العلمي";
     if (sec === "exam26s") return "امتحان ٢٠٢٦ — القسم الأدبي";
@@ -68,6 +74,8 @@
     return sec;
   }
   function secRank(sec) {
+    var mr = /^(hn|sh)-(drills|exam26|exam26s)$/.exec(sec);
+    if (mr) return (mr[1] === "hn" ? 0 : 10) + (mr[2] === "drills" ? 3 : (mr[2] === "exam26" ? 1 : 2));
     if (SEC_ORDER[sec]) return SEC_ORDER[sec];
     var m = /^n26-(\d+)$/.exec(sec); if (m) return 10 + (+m[1]);
     m = /^s(\d+)$/.exec(sec); if (m) return 100 + (+m[1]);
