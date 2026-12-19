@@ -360,7 +360,7 @@
             function readFavs() {
                 try {
                     var list = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
-                    return Array.isArray(list) ? list. [];
+                    return Array.isArray(list) ? list : [];
                 } catch (e) {
                     return [];
                 }
@@ -385,7 +385,7 @@
                 if (!sample || !window.getSiteSize) return;
 
                 var size = window.getSiteSize();
-                var font = fontById(window.getSiteFont ? window.getSiteFont(). "default");
+                var font = fontById(window.getSiteFont ? window.getSiteFont() : "default");
 
                 sample.style.fontFamily = font.stack;
                 sample.style.fontSize = (size * 0.16) + "px";
@@ -410,7 +410,7 @@
                     button.style.fontFamily = font.stack;
                     button.textContent = window.SiteI18n && window.SiteI18n.lang() === "en" && font.en
                         ? font.en
-                       . font.label;
+                        : font.label;
                     button.addEventListener("click", function () {
                         if (window.setSiteFont) window.setSiteFont(font.id);
                         updateSample();
@@ -456,7 +456,7 @@
                     empty.className = "fav-empty";
                     empty.textContent = window.SiteI18n
                         ? window.SiteI18n.t("لسه مفيش دروس في المفضلة. افتح أي درس ودوس على ⭐ أضف للمفضلة.")
-                       . "لسه مفيش دروس في المفضلة. افتح أي درس ودوس على ⭐ أضف للمفضلة.";
+                        : "لسه مفيش دروس في المفضلة. افتح أي درس ودوس على ⭐ أضف للمفضلة.";
                     list.appendChild(empty);
                     return;
                 }
@@ -472,7 +472,7 @@
                     var remove = document.createElement("button");
                     remove.type = "button";
                     remove.className = "remove";
-                    remove.setAttribute("aria-label", window.SiteI18n ? window.SiteI18n.t("شيل من المفضلة"). "شيل من المفضلة");
+                    remove.setAttribute("aria-label", window.SiteI18n ? window.SiteI18n.t("شيل من المفضلة") : "شيل من المفضلة");
                     remove.textContent = "✕";
                     remove.addEventListener("click", function () {
                         var kept = readFavs().filter(function (fav) {

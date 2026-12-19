@@ -208,7 +208,7 @@ const ESSAY = {
 "48":[{"l":"المقاومة المكافئة R′","v":3.333,"u":"Ω"}],
 "49":[{"l":"(1) مقاومة سلك النحاس","v":0.4,"u":"Ω"},{"l":"(2) مقاومة سلك الحديد","v":0.072,"u":"Ω"},{"l":"(3) المقاومة الكلية","v":0.472,"u":"Ω"},{"l":"(4) فرق الجهد VB","v":1.51,"u":"V"}],
 "50":[{"l":"النسبة R1 / R2","v":1,"u":""}],
-"51":[{"l":"(1) الموصل الأكبر استهلاكًا للقدرة","p":["x","y","z"],"a":0},{"l":"(2) النسبة Nx. Ny. Nz","t":["15:20:24"]}],
+"51":[{"l":"(1) الموصل الأكبر استهلاكًا للقدرة","p":["x","y","z"],"a":0},{"l":"(2) النسبة Nx : Ny : Nz","t":["15:20:24"]}],
 "52":[{"l":"(1) النسبة Ry / Rx","v":2,"u":""},{"l":"(2) النسبة ℓy / Ay بالنسبة إلى ℓ / A","v":1.333,"u":""}],
 "53":[{"l":"المقاومة المكافئة R′ab","v":2,"u":"Ω"}],
 "54":[{"l":"المقاومة المكافئة R′xy","v":4.5,"u":"Ω"}],
@@ -262,7 +262,7 @@ document.querySelectorAll('.reveal').forEach(b => b.addEventListener('click', ()
   const sol = b.nextElementSibling;
   const open = !sol.hidden;
   sol.hidden = open;
-  b.textContent = open ? "إظهار الحل النموذجي". "إخفاء الحل النموذجي";
+  b.textContent = open ? "إظهار الحل النموذجي" : "إخفاء الحل النموذجي";
 }));
 
 document.querySelectorAll('.upload').forEach(box => {
@@ -327,7 +327,7 @@ document.querySelectorAll('.upload').forEach(box => {
     }
     t = t.replace(/^e/, '1e');
     const v = parseFloat(t);
-    return isFinite(v) ? v. null;
+    return isFinite(v) ? v : null;
   }
   function close(a, b){
     if(a === null) return false;
@@ -340,7 +340,7 @@ document.querySelectorAll('.upload').forEach(box => {
     } else {
       s = String(Math.round(v * 1000) / 1000);
     }
-    return u ? s + ' ' + u. s;
+    return u ? s + ' ' + u : s;
   }
 
   document.querySelectorAll('.upload').forEach(box => {
@@ -359,7 +359,7 @@ document.querySelectorAll('.upload').forEach(box => {
       row.className = 'ans-row';
       const lab = document.createElement('span');
       lab.className = 'ans-lab';
-      lab.textContent = it.l + (it.u ? '  (' + it.u + ')'. '');
+      lab.textContent = it.l + (it.u ? '  (' + it.u + ')' : '');
       row.appendChild(lab);
 
       if(it.d){
@@ -455,11 +455,11 @@ document.querySelectorAll('.fbtn').forEach(b => b.addEventListener('click', () =
   b.classList.add('on');
   const f = b.dataset.filter;
   document.querySelectorAll('.qcard').forEach(c => {
-    c.style.display = (f === 'all' || c.dataset.type === f) ? ''. 'none';
+    c.style.display = (f === 'all' || c.dataset.type === f) ? '' : 'none';
   });
   document.querySelectorAll('.section').forEach(s => {
     const any = [...s.querySelectorAll('.qcard')].some(c => c.style.display !== 'none');
-    s.style.display = any ? ''. 'none';
+    s.style.display = any ? '' : 'none';
   });
 }));
 

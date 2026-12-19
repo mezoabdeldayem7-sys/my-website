@@ -150,23 +150,23 @@ function drawArrow(ctx,x1,y1,x2,y2,color,w){
     document.getElementById('hV').textContent=st.h+' cm';
   }
   function calc(){
-    var fe = st.mode==='lensneg' ? -st.f. st.f;
+    var fe = st.mode==='lensneg' ? -st.f : st.f;
     var den = st.do - fe;
-    var di = Math.abs(den)<1e-6 ? Infinity. (fe*st.do)/den;
-    var m = isFinite(di)? -di/st.do. Infinity;
+    var di = Math.abs(den)<1e-6 ? Infinity : (fe*st.do)/den;
+    var m = isFinite(di)? -di/st.do : Infinity;
     return {fe:fe,di:di,m:m,hi:m*st.h};
   }
   function readouts(){
     var c=calc(), real=c.di>0;
-    document.getElementById('rDi').textContent = isFinite(c.di)? nf(c.di,1)+' cm'. '∞';
-    document.getElementById('rM').textContent = isFinite(c.m)? nf(c.m,2)+'×'. '∞';
-    document.getElementById('rHi').textContent = isFinite(c.hi)? nf(Math.abs(c.hi),1)+' cm'. '∞';
+    document.getElementById('rDi').textContent = isFinite(c.di)? nf(c.di,1)+' cm' : '∞';
+    document.getElementById('rM').textContent = isFinite(c.m)? nf(c.m,2)+'×' : '∞';
+    document.getElementById('rHi').textContent = isFinite(c.hi)? nf(Math.abs(c.hi),1)+' cm' : '∞';
     document.getElementById('rType').textContent = isFinite(c.di)
       ? (real?'حقيقية':'تقديرية')+' · '+(c.hi<0?'مقلوبة':'معتدلة')+' · '+(Math.abs(c.m)>1.02?'مكبّرة':(Math.abs(c.m)<0.98?'مصغّرة':'نفس الحجم'))
-     . 'مفيش صورة — الأشعة متوازية';
+      : 'مفيش صورة — الأشعة متوازية';
     document.getElementById('rChk').textContent = isFinite(c.di)
       ? '1/'+st.do+' + 1/'+nf(c.di,1)+' = '+nf(1/st.do+1/c.di,4)+'  |  1/'+nf(c.fe,0)+' = '+nf(1/c.fe,4)
-     . 'd0 = f';
+      : 'd0 = f';
   }
   function edge(ctx,x,y,dx,dy,color,w){
     var t=3000; ctx.strokeStyle=color; ctx.lineWidth=w||1.6;
@@ -177,7 +177,7 @@ function drawArrow(ctx,x1,y1,x2,y2,color,w){
     var ctx=dim.ctx,W=dim.w,H=dim.h,P=pal();
     ctx.clearRect(0,0,W,H); ctx.fillStyle=P.bg; ctx.fillRect(0,0,W,H); ctx.direction='ltr';
     var c=calc(), ax=H*0.56;
-    var di = isFinite(c.di)? c.di. 0;
+    var di = isFinite(c.di)? c.di : 0;
     var leftExt, rightExt;
     if(st.mode==='mirror'){
       leftExt  = Math.max(st.do, di>0?di:0, 1);
@@ -228,7 +228,7 @@ function drawArrow(ctx,x1,y1,x2,y2,color,w){
     ctx.lineWidth=1.6;
     if(st.mode==='mirror'){
       var R2=Math.abs(2*fs), Cx2=Lx-R2, dy=yo-ax;
-      var xm = R2>2 ? Cx2+Math.sqrt(Math.max(1,R2*R2-dy*dy)). Lx;
+      var xm = R2>2 ? Cx2+Math.sqrt(Math.max(1,R2*R2-dy*dy)) : Lx;
       ctx.strokeStyle=P.accent;
       ctx.beginPath();ctx.moveTo(xo,yo);ctx.lineTo(xm,yo);ctx.stroke();
       var Fx=Lx-fs, d1x=Fx-xm, d1y=ax-yo, l1=Math.hypot(d1x,d1y)||1;
@@ -260,14 +260,14 @@ function drawArrow(ctx,x1,y1,x2,y2,color,w){
     }
 
     if(isFinite(c.di) && Math.abs(c.di)>0.01){
-      var xi = st.mode==='mirror' ? Lx-c.di*s. Lx+c.di*s;
+      var xi = st.mode==='mirror' ? Lx-c.di*s : Lx+c.di*s;
       var yi = ax - c.hi*s;
       var virtual = c.di<0;
       ctx.setLineDash(virtual?[5,5]:[]);
       drawArrow(ctx,xi,ax,xi,yi,virtual?P.warn:P.bad,2.5);
       ctx.setLineDash([]);
       ctx.fillStyle=virtual?P.warn:P.bad;ctx.font='12px Arial';
-      ctx.textAlign = xi>W-30 ? 'right'. 'center';
+      ctx.textAlign = xi>W-30 ? 'right' : 'center';
       ctx.fillText('I',xi,yi+(c.hi<0?-8:15));
       if(virtual){
         ctx.strokeStyle=P.warn;ctx.lineWidth=1;ctx.setLineDash([3,4]);

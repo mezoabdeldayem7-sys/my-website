@@ -228,7 +228,7 @@ body.light-mode .fig{background:#f8f8f5}
       <div class="formula"><div class="eq">Iₜ = I₁ = I₂ = I₃</div><small>شدة التيار متساوية في جميع المقاومات، لأنه لا يحدث تفرع للتيار في مسار واحد</small></div>
       <div class="formula"><div class="eq">Vₜ = V₁ + V₂ + V₃</div><small>الجهد الكلي بين طرفي المجموعة = مجموع الجهود على المقاومات، ويتجزأ بينها بنفس نسب المقاومات</small></div>
       <div class="formula"><div class="eq">Rₜ = R₁ + R₂ + R₃</div><small>المقاومة الكلية = مجموع المقاومات</small></div>
-      <div class="formula"><div class="eq">V₁. V₂. V₃ = R₁. R₂. R₃</div><small>نسب الجهود المستفادة في كل مقاومة هي نفسها نسب المقاومات</small></div>
+      <div class="formula"><div class="eq">V₁ : V₂ : V₃ = R₁ : R₂ : R₃</div><small>نسب الجهود المستفادة في كل مقاومة هي نفسها نسب المقاومات</small></div>
       <p><strong>منين جت قاعدة المقاومة الكلية؟</strong> من قانون أوم على كل مقاومة: <span class="m">V₁ = I R₁</span> و<span class="m">V₂ = I R₂</span> و<span class="m">V₃ = I R₃</span>. وبما إن الجهد الكلي مجموعهم، يبقى <span class="m">I Rₜ = I R₁ + I R₂ + I R₃</span>، ونقسم الطرفين على <span class="m">I</span> (والتيار مش صفر) فنحصل على <span class="m">Rₜ = R₁ + R₂ + R₃</span>.</p>
       <div class="callout"><strong>خد بالك:</strong> المقاومة الكلية في التوالي <strong>أكبر</strong> من أكبر مقاومة في المجموعة، لأن الطريق بقى أطول والتيار بيعدي على عوائق أكتر.</div>
       <p><strong>التمثيل البياني:</strong> من قانون أوم <span class="m">V = I R</span>، ولو شدة التيار ثابتة فإن <span class="m">V ∝ R</span>. يعني العلاقة بين الجهد المستفاد في كل مقاومة وقيمة المقاومة نفسها خط مستقيم يمر بنقطة الأصل، وميله = شدة التيار الثابتة <span class="m">I</span>.</p>
@@ -242,7 +242,7 @@ body.light-mode .fig{background:#f8f8f5}
         <h3>مثال ١ (من الكتاب)</h3>
         <p>مقاومتان <span class="m">5 Ω</span> و<span class="m">10 Ω</span> موصلتان على التوالي. إذا كان فرق الجهد بين طرفي المقاومة الأولى <span class="m">V₁ = 100 V</span>، أوجد فرق الجهد بين طرفي المقاومة الثانية <span class="m">V₂</span>.</p>
         <div class="solution">
-          <p><strong>الحل:</strong> تذكر أن <span class="m">V₁. V₂ = R₁. R₂ = 1. 2</span>.</p>
+          <p><strong>الحل:</strong> تذكر أن <span class="m">V₁ : V₂ = R₁ : R₂ = 1 : 2</span>.</p>
           <p>يعني الجهد على الثانية ضعف الجهد على الأولى، لأن مقاومتها ضعف مقاومتها.</p>
           <p><span class="m">V₂ = 2 × 100 = <span class="answer">200 V</span></span></p>
         </div>
@@ -258,7 +258,7 @@ body.light-mode .fig{background:#f8f8f5}
           <p><span class="m">I = V₁ / R₁ = 4 / 10 = 0.4 A</span></p>
           <p><span class="m">V₂ = I × Rₜ = 0.4 × 35 = <span class="answer">14 V</span></span></p>
           <p><strong>الطريقة الثالثة (توزيع الجهد بالنسب):</strong> المقاومة <span class="m">10 Ω</span> عليها <span class="m">4 V</span>، يبقى كل <span class="m">5 Ω</span> عليها <span class="m">2 V</span>.</p>
-          <p><span class="m">V(100). V(50) = 2. 1</span> ⇒ <span class="m">V(50) = 2 V</span> ، و<span class="m">V(100). V(200) = 1. 2</span> ⇒ <span class="m">V(200) = 8 V</span></p>
+          <p><span class="m">V(100) : V(50) = 2 : 1</span> ⇒ <span class="m">V(50) = 2 V</span> ، و<span class="m">V(100) : V(200) = 1 : 2</span> ⇒ <span class="m">V(200) = 8 V</span></p>
           <p>∴ <span class="m">Vₜ = 2 + 4 + 8 = <span class="answer">14 V</span></span></p>
         </div>
       </div>
@@ -312,7 +312,7 @@ body.light-mode .fig{background:#f8f8f5}
       <div class="formula"><div class="eq">Vₜ = V₁ = V₂ = V₃</div><small>فرق الجهد متساوٍ في جميع المقاومات، لأنها موصولة بين نفس النقطتين</small></div>
       <div class="formula"><div class="eq">Iₜ = I₁ + I₂ + I₃</div><small>يتجزأ التيار الكلي على المقاومات حسب قيمة كل مقاومة</small></div>
       <div class="formula"><div class="eq">1/Rₜ = 1/R₁ + 1/R₂ + 1/R₃</div><small>مقلوب المقاومة الكلية يساوي مجموع مقلوبات المقاومات</small></div>
-      <div class="formula"><div class="eq">I₁. I₂. I₃ = 1/R₁. 1/R₂. 1/R₃</div><small>نسب شدة التيار عكس نسب المقاومات: المقاومة الأصغر بيعدي فيها تيار أكبر</small></div>
+      <div class="formula"><div class="eq">I₁ : I₂ : I₃ = 1/R₁ : 1/R₂ : 1/R₃</div><small>نسب شدة التيار عكس نسب المقاومات: المقاومة الأصغر بيعدي فيها تيار أكبر</small></div>
       <p><strong>منين جت القاعدة؟</strong> من قانون أوم على كل فرع: <span class="m">I₁ = V/R₁</span> و<span class="m">I₂ = V/R₂</span> و<span class="m">I₃ = V/R₃</span>. والتيار الكلي مجموعهم، يبقى <span class="m">V/Rₜ = V/R₁ + V/R₂ + V/R₃</span>، ونقسم على <span class="m">V</span> فنحصل على قاعدة المقلوبات.</p>
       <div class="callout"><strong>خد بالك:</strong> المقاومة الكلية في التوازي <strong>أصغر</strong> من أصغر مقاومة في المجموعة. وده منطقي: كل مقاومة إضافية بتفتح طريق جديد قدام التيار، فالمرور يبقى أسهل.</div>
       <div class="callout">في الشكل اللي في الكتاب، كل مقاومة موصول معاها <strong>أميتر على التوالي</strong> مع فرعها لقياس تيارها، وفولتميتر واحد على التوازي على المجموعة كلها. هتلاقي الفولتميتر بيقرا نفس القراءة على كل فرع، والأمبيرات بتختلف.</div>
@@ -635,7 +635,7 @@ body.light-mode .fig{background:#f8f8f5}
         <h3>مثال ١ (من الكتاب)</h3>
         <p>دائرة على شكل معين: فوق <span class="m">3 Ω</span> و<span class="m">6 Ω</span>، تحت <span class="m">6 Ω</span> و<span class="m">12 Ω</span>، وفي الوسط <span class="m">10 Ω</span>. احسب <span class="m">R</span> للمجموعة.</p>
         <div class="solution">
-          <p><strong>التحقق:</strong> المقاومة <span class="m">10 Ω</span> تُلغى ولا يمر تيار كهربي فيها، نظرًا لتساوي نسب المقاومات (فوق وتحت) بنسبة <span class="m">1. 2</span>، ولأن الـ<span class="m">10 Ω</span> غير متصلة بمخرج أو مدخل التيار.</p>
+          <p><strong>التحقق:</strong> المقاومة <span class="m">10 Ω</span> تُلغى ولا يمر تيار كهربي فيها، نظرًا لتساوي نسب المقاومات (فوق وتحت) بنسبة <span class="m">1 : 2</span>، ولأن الـ<span class="m">10 Ω</span> غير متصلة بمخرج أو مدخل التيار.</p>
           <p><strong>طريقة الحل الأولى (توالي ثم توازي):</strong></p>
           <p>الفرع العلوي: <span class="m">3 + 6 = 9 Ω</span> ، الفرع السفلي: <span class="m">6 + 12 = 18 Ω</span></p>
           <p><span class="m">R' = (9 × 18)/(9 + 18) = 162/27 = <span class="answer">6 Ω</span></span></p>
@@ -781,12 +781,12 @@ body.light-mode .fig{background:#f8f8f5}
       <div class="formula"><div class="eq">Rₜ = R₁ + R₂ + R₃</div><small>المقاومة الكلية في التوالي: مجموع المقاومات</small></div>
       <div class="formula"><div class="eq">Iₜ = I₁ = I₂ = I₃</div><small>التيار متساوٍ في كل مقاومات التوالي</small></div>
       <div class="formula"><div class="eq">Vₜ = V₁ + V₂ + V₃</div><small>الجهد الكلي في التوالي = مجموع الجهود</small></div>
-      <div class="formula"><div class="eq">V₁. V₂. V₃ = R₁. R₂. R₃</div><small>نسب الجهود في التوالي = نسب المقاومات</small></div>
+      <div class="formula"><div class="eq">V₁ : V₂ : V₃ = R₁ : R₂ : R₃</div><small>نسب الجهود في التوالي = نسب المقاومات</small></div>
       <div class="formula"><div class="eq">1/Rₜ = 1/R₁ + 1/R₂ + 1/R₃</div><small>المقاومة الكلية في التوازي: مجموع المقلوبات</small></div>
       <div class="formula"><div class="eq">Rₜ = R₁R₂ / (R₁ + R₂)</div><small>حالة مقاومتين فقط على التوازي (المضروب على المجموع)</small></div>
       <div class="formula"><div class="eq">Vₜ = V₁ = V₂ = V₃</div><small>الجهد متساوٍ في كل مقاومات التوازي</small></div>
       <div class="formula"><div class="eq">Iₜ = I₁ + I₂ + I₃</div><small>التيار الكلي في التوازي = مجموع تيارات الفروع</small></div>
-      <div class="formula"><div class="eq">I₁. I₂. I₃ = 1/R₁. 1/R₂. 1/R₃</div><small>نسب التيار في التوازي عكس نسب المقاومات</small></div>
+      <div class="formula"><div class="eq">I₁ : I₂ : I₃ = 1/R₁ : 1/R₂ : 1/R₃</div><small>نسب التيار في التوازي عكس نسب المقاومات</small></div>
       <div class="formula"><div class="eq">Rₜ = N R &nbsp;&nbsp;·&nbsp;&nbsp; Rₜ = R / N</div><small>مقاومات متساوية: التوالي = العدد × المقاومة، التوازي = المقاومة ÷ العدد</small></div>
       <div class="formula"><div class="eq">V = I R</div><small>قانون أوم، وهو أساس كل قواعد التوصيل</small></div>
     </section>
@@ -915,7 +915,7 @@ function gradeQuiz(){
     if(isCorrect) score++;
     const status=isCorrect
       ? '<span style="color:#43c98b;font-weight:bold">إجابة صحيحة ✓</span>'
-     . '<span style="color:#ff7373;font-weight:bold">'+(selected?'إجابة غير صحيحة ✗':'لم تتم الإجابة')+'</span>';
+      : '<span style="color:#ff7373;font-weight:bold">'+(selected?'إجابة غير صحيحة ✗':'لم تتم الإجابة')+'</span>';
     details+='<div style="margin-top:9px;padding-top:9px;border-top:1px solid #ffffff14">'+
       '<strong>سؤال '+(index+1)+':</strong> '+status+
       '<div class="quiz-feedback">'+correctAnswers[name].why+'</div></div>';

@@ -911,22 +911,22 @@ let shellLanguage = "ar";
 function openBranch(branch){
   if(!["electricity","mechanics","magnetism"].includes(branch)) return;
   document.getElementById("homeScreen").style.display = "none";
-  document.getElementById("electricityWorkspace").style.display = branch === "electricity" ? "block". "none";
-  document.getElementById("mechanicsWorkspace").style.display = branch === "mechanics" ? "block". "none";
-  document.getElementById("magnetismWorkspace").style.display = branch === "magnetism" ? "block". "none";
+  document.getElementById("electricityWorkspace").style.display = branch === "electricity" ? "block" : "none";
+  document.getElementById("mechanicsWorkspace").style.display = branch === "mechanics" ? "block" : "none";
+  document.getElementById("magnetismWorkspace").style.display = branch === "magnetism" ? "block" : "none";
   document.getElementById("homeScreen").setAttribute("aria-hidden","true");
   if(branch === "electricity") {
-    document.getElementById("workspaceTitle").textContent = shellLanguage === "ar" ? "⚡ معمل الكهرباء". "⚡ Electricity Lab";
-    document.getElementById("backHomeBtn").textContent = shellLanguage === "ar" ? "↩ العودة إلى فروع المعمل". "↩ Back to lab branches";
+    document.getElementById("workspaceTitle").textContent = shellLanguage === "ar" ? "⚡ معمل الكهرباء" : "⚡ Electricity Lab";
+    document.getElementById("backHomeBtn").textContent = shellLanguage === "ar" ? "↩ العودة إلى فروع المعمل" : "↩ Back to lab branches";
     requestAnimationFrame(()=>window.dispatchEvent(new Event("resize")));
   } else if(branch === "mechanics") {
-    document.getElementById("mechanicsTitle").textContent = shellLanguage === "ar" ? "⚙️ معمل الميكانيكا". "⚙️ Mechanics Lab";
-    document.getElementById("backMechanicsBtn").textContent = shellLanguage === "ar" ? "↩ العودة إلى فروع المعمل". "↩ Back to lab branches";
+    document.getElementById("mechanicsTitle").textContent = shellLanguage === "ar" ? "⚙️ معمل الميكانيكا" : "⚙️ Mechanics Lab";
+    document.getElementById("backMechanicsBtn").textContent = shellLanguage === "ar" ? "↩ العودة إلى فروع المعمل" : "↩ Back to lab branches";
     updateMechanicsLanguage();
     requestAnimationFrame(mechResizeCanvas);
   } else {
-    document.getElementById("magnetismTitle").textContent = shellLanguage === "ar" ? "🧲 معمل المغناطيسية". "🧲 Magnetism Lab";
-    document.getElementById("backMagnetismBtn").textContent = shellLanguage === "ar" ? "↩ العودة إلى فروع المعمل". "↩ Back to lab branches";
+    document.getElementById("magnetismTitle").textContent = shellLanguage === "ar" ? "🧲 معمل المغناطيسية" : "🧲 Magnetism Lab";
+    document.getElementById("backMagnetismBtn").textContent = shellLanguage === "ar" ? "↩ العودة إلى فروع المعمل" : "↩ Back to lab branches";
     requestAnimationFrame(magResize);
   }
 }
@@ -939,7 +939,7 @@ function showComingSoon(branch){
     astronomy:["الفلك","Astronomy"]
   };
   const name = names[branch] || ["هذا الفرع","This branch"];
-  alert(shellLanguage === "ar" ? `قسم ${name[0]} قيد التجهيز، وسيُضاف في المراحل القادمة.`. `${name[1]} is being prepared and will be added in a later stage.`);
+  alert(shellLanguage === "ar" ? `قسم ${name[0]} قيد التجهيز، وسيُضاف في المراحل القادمة.` : `${name[1]} is being prepared and will be added in a later stage.`);
 }
 function returnToBranches(){
   if(typeof mechStop==="function")mechStop();
@@ -954,19 +954,19 @@ document.getElementById("backHomeBtn").addEventListener("click",returnToBranches
 document.getElementById("backMechanicsBtn").addEventListener("click",returnToBranches);
 document.getElementById("backMagnetismBtn").addEventListener("click",returnToBranches);
 document.getElementById("languageBtn").addEventListener("click",()=>{
-  shellLanguage = shellLanguage === "ar" ? "en". "ar";
+  shellLanguage = shellLanguage === "ar" ? "en" : "ar";
   const english = shellLanguage === "en";
   document.documentElement.lang = shellLanguage;
-  document.documentElement.dir = english ? "ltr". "rtl";
-  document.getElementById("languageBtn").textContent = english ? "العربية". "English";
-  document.getElementById("shellBrand").textContent = english ? "⚛️ Virtual Physics Lab". "⚛️ المعمل الافتراضي للفيزياء";
-  document.getElementById("homeTitle").textContent = english ? "Explore physics in one virtual lab". "اكتشف فروع الفيزياء داخل معمل واحد";
-  document.getElementById("homeDescription").textContent = english ? "Choose a field to explore. The existing electricity lab is preserved, and other fields will be added gradually.". "اختر الفرع الذي تريد التجربة فيه. كل فرع فيه تجربة تفاعلية كاملة: تحكّم في المتغيرات، وشوف النتيجة والحسابات بتتغير معاك.";
+  document.documentElement.dir = english ? "ltr" : "rtl";
+  document.getElementById("languageBtn").textContent = english ? "العربية" : "English";
+  document.getElementById("shellBrand").textContent = english ? "⚛️ Virtual Physics Lab" : "⚛️ المعمل الافتراضي للفيزياء";
+  document.getElementById("homeTitle").textContent = english ? "Explore physics in one virtual lab" : "اكتشف فروع الفيزياء داخل معمل واحد";
+  document.getElementById("homeDescription").textContent = english ? "Choose a field to explore. The existing electricity lab is preserved, and other fields will be added gradually." : "اختر الفرع الذي تريد التجربة فيه. كل فرع فيه تجربة تفاعلية كاملة: تحكّم في المتغيرات، وشوف النتيجة والحسابات بتتغير معاك.";
   document.querySelectorAll("[data-ar][data-en]").forEach(el=>{el.textContent=el.dataset[shellLanguage];});
-  document.getElementById("workspaceTitle").textContent = english ? "⚡ Electricity Lab". "⚡ معمل الكهرباء";
-  document.getElementById("backHomeBtn").textContent = english ? "↩ Back to lab branches". "↩ العودة إلى فروع المعمل";
-  document.getElementById("mechanicsTitle").textContent = english ? "⚙️ Mechanics Lab". "⚙️ معمل الميكانيكا";
-  document.getElementById("backMechanicsBtn").textContent = english ? "↩ Back to lab branches". "↩ العودة إلى فروع المعمل";
+  document.getElementById("workspaceTitle").textContent = english ? "⚡ Electricity Lab" : "⚡ معمل الكهرباء";
+  document.getElementById("backHomeBtn").textContent = english ? "↩ Back to lab branches" : "↩ العودة إلى فروع المعمل";
+  document.getElementById("mechanicsTitle").textContent = english ? "⚙️ Mechanics Lab" : "⚙️ معمل الميكانيكا";
+  document.getElementById("backMechanicsBtn").textContent = english ? "↩ Back to lab branches" : "↩ العودة إلى فروع المعمل";
   updateMechanicsLanguage();
 });
 document.getElementById("themeBtn").addEventListener("click",()=>{
@@ -974,14 +974,14 @@ document.getElementById("themeBtn").addEventListener("click",()=>{
   document.body.classList.toggle("light-mode",light);
   try{localStorage.setItem("theme",light?"light":"dark");}catch(error){}
   document.getElementById("themeBtn").textContent = light
-    ? (shellLanguage==="ar" ? "🌙 الوضع الداكن". "🌙 Dark mode")
-   . (shellLanguage==="ar" ? "☀️ الوضع الفاتح". "☀️ Light mode");
+    ? (shellLanguage==="ar" ? "🌙 الوضع الداكن" : "🌙 Dark mode")
+    : (shellLanguage==="ar" ? "☀️ الوضع الفاتح" : "☀️ Light mode");
 });
 (function initShellTheme(){
   let saved="dark";
   try{saved=localStorage.getItem("theme")||"dark";}catch(error){}
   document.body.classList.toggle("light-mode",saved==="light");
-  document.getElementById("themeBtn").textContent = saved==="light" ? "🌙 الوضع الداكن". "☀️ الوضع الفاتح";
+  document.getElementById("themeBtn").textContent = saved==="light" ? "🌙 الوضع الداكن" : "☀️ الوضع الفاتح";
 })();
 
 
@@ -2315,7 +2315,7 @@ magBuildControls();
   switch:'<svg viewBox="0 0 40 40"><circle cx="11" cy="26" r="3.2" fill="#eac46e"/><circle cx="29" cy="26" r="3.2" fill="#eac46e"/><path d="M11 26 L27 15" stroke="#43e69b" stroke-width="3" stroke-linecap="round"/><path d="M5 26 H8 M32 26 H35" stroke="#c9d4e3" stroke-width="2" stroke-linecap="round"/></svg>'
  };
  let items=[],rotX=53,rotZ=-8,dragging=false,lastX=0,lastY=0;
- function updateScene(){scene.style.transform=`rotateX(${rotX}deg) rotateZ(${rotZ}deg) scale(${(viewport.classList.contains("is-2d") ? 0.9. 0.88)})`;}
+ function updateScene(){scene.style.transform=`rotateX(${rotX}deg) rotateZ(${rotZ}deg) scale(${(viewport.classList.contains("is-2d") ? 0.9 : 0.88)})`;}
  function slotFor(index){
   const mobile=viewport.clientWidth<560;
   const slots=mobile
