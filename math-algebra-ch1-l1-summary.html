@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <script src="guard.js"></script>
-    <script src="i18n.js"></script>
+ <script src="guard.js"></script>
+ <script src="i18n.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090c12">
@@ -69,18 +69,17 @@ header{min-height:76px;display:flex;align-items:center;justify-content:space-bet
 footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
 @media(min-width:900px){.h-sec-cols{column-count:2;column-gap:28px}.h-row{break-inside:avoid}.pl-list{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){
-  .body-sec{padding:18px 16px;border-radius:16px}
-  .h-name{font-size:15.5px}
-  .num-row{padding:9px 12px}
-  .num-label{font-size:14.5px}
-  .pt-list li{font-size:15px}
+ .body-sec{padding:18px 16px;border-radius:16px}
+ .h-name{font-size:15.5px}
+ .num-row{padding:9px 12px}
+ .num-label{font-size:14.5px}
+ .pt-list li{font-size:15px}
 }
 @media print{header,.tools-bar,.back-link,footer{display:none}body{background:#fff;color:#111}.body-sec,.num-row,.pt-list li,.pl-list li{background:#fff;border-color:#ccc;break-inside:avoid}.body-sec h2,.h-name,.num-val,.pt-ans{color:#111}.sec-num{background:#eee;border-color:#ccc;color:#111}}
 body.light-mode{--bg:#f4f5f7;--surface:#ffffff;--surface-2:#eceef3;--text:#17191e;--muted:#5c6470;--gold:#a67c0d;--gold-2:#8a6807;--border:rgba(166,124,13,.28);--shadow:0 18px 45px rgba(20,25,40,.08)}
 body.light-mode header{background:rgba(244,245,247,.92);border-bottom-color:rgba(166,124,13,.28)}
 body.light-mode .sec-num{background:rgba(166,124,13,.12)}
 body.light-mode .print-btn:hover{color:#17130a}
-
 
 .sm-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
 .sm-table th,.sm-table td{border:1px solid var(--border);padding:9px 11px;text-align:right;vertical-align:top}
@@ -111,15 +110,15 @@ body.light-mode .print-btn:hover{color:#17130a}
 <meta name="twitter:title" content="مختصر نظرية ذات الحدين · الجبر">
 <meta name="twitter:description" content="مختصر الدرس الأول من الوحدة الأولى">
 <meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
-    <link rel="stylesheet" href="site-fixes.css">
+ <link rel="stylesheet" href="site-fixes.css">
 </head>
 <body>
 <header>
-  <a class="brand" href="index.html"><span class="brand-mark">📐</span> الرياضيات</a>
-  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
+ <a class="brand" href="index.html"><span class="brand-mark">📐</span> الرياضيات</a>
+ <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
 </header>
 <main class="wrap">
-<section class="hero"><a class="back-link" href="math-algebra-ch1.html">→ رجوع للوحدة الأولى</a><span class="eyebrow">📐 مختصر درس · الوحدة الأولى</span><h1>مختصر: <span>نظرية ذات الحدين بأُس صحيح موجب</span></h1><p>الصيغة العامة والحد العام ومثلث باسكال في صفحة واحدة.</p></section><section class="section"><div class="body-sec"><h2><span class="sec-num">1</span>  الفكرة في سطر</h2><p>مفكوك (س + ص)ⁿ بيتكتب بمعاملات من مثلث باسكال، وأسس س بتنزل من ن لـ ٠ وأسس ص بتطلع من ٠ لـ ن، وعدد الحدود ن + ١.</p></div><div class="body-sec"><h2><span class="sec-num">2</span>  المعاملات من باسكال</h2><table class="book-table"><thead><tr><th>الصف</th><th>المعاملات</th><th>المفكوك</th></tr></thead><tbody><tr><td>١</td><td>١</td><td>(س+ص)¹</td></tr><tr><td>٢</td><td>١ ١</td><td>(س+ص)²</td></tr><tr><td>٣</td><td>١ ٢ ١</td><td>(س+ص)³</td></tr><tr><td>٤</td><td>١ ٣ ٣ ١</td><td>(س+ص)⁴</td></tr><tr><td>٥</td><td>١ ٤ ٦ ٤ ١</td><td>(س+ص)⁵</td></tr><tr><td>٦</td><td>١ ٥ ١٠ ١٠ ٥ ١</td><td>(س+ص)⁶</td></tr></tbody></table></div><div class="body-sec"><h2><span class="sec-num">3</span>  القوانين</h2><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">(س+ص)ⁿ = سⁿ + ن ق١ س<sup>ن−١</sup>ص + … + صⁿ</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">(س−ص)ⁿ = سⁿ − ن ق١ س<sup>ن−١</sup>ص + … + (−١)ⁿ صⁿ</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">(١+س)ⁿ = ١ + ن ق١ س + ن ق٢ س² + … + سⁿ</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">ح(ر+١) = ن ق ر س<sup>ن−ر</sup> ص<sup>ر</sup></p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">مجموع المعاملات = ٢ⁿ</p></div><div class="body-sec"><h2><span class="sec-num">4</span>  الحد العام والحدود الخاصة</h2><ul class="klist"><li><b>الحد رقم ك من النهاية</b> = الحد رقم (ن − ك + ١) من البداية.</li><li><b>الحد الخالي من س:</b> اكتب الحد العام، وبعدها ساوي أس س بالصفر وأوجد ر.</li><li><b>الحد الأوسط:</b> لو ن زوجي، رتبته (ن/٢) + ١. لو ن فردي، فيه حدان أوسطان رتبتهما (ن+١)/٢ و (ن+٣)/٢.</li><li><b>أكبر حد:</b> قارن كل حد باللي بعده بنسبة الحد الثاني ÷ الأول.</li></ul></div><div class="body-sec"><h2><span class="sec-num">5</span>  الجمع والطرح</h2><ul class="klist"><li><b>بالجمع:</b> الحدود الزوجية الرتبة تفضل، فالمقدار = ٢ × (مجموع الحدود الزوجية).</li><li><b>بالطرح:</b> الحدود الفردية الرتبة تفضل.</li></ul></div><div class="body-sec"><h2><span class="sec-num">6</span>  أخطاء شائعة</h2><ul class="klist"><li>نسيان إن الحد الأول معامله ١ ومش ن ق ٠ مكتوب.</li><li>تطبيق أس القوس على المعامل غلط: (٢س)³ = ٨س³ مش ٢س³.</li><li>عدّ الرتب من ١ ونسيان إن ر بيبدأ من ٠ في صيغة الحد العام.</li><li>نسيان الإشارة السالبة في (س − ص)ⁿ: الحدود الفردية الرتبة سالبة.</li></ul></div></section>
+<section class="hero"><a class="back-link" href="math-algebra-ch1.html">→ رجوع للوحدة الأولى</a><span class="eyebrow">📐 مختصر درس · الوحدة الأولى</span><h1>مختصر: <span>نظرية ذات الحدين بأُس صحيح موجب</span></h1><p>الصيغة العامة والحد العام ومثلث باسكال في صفحة واحدة.</p></section><section class="section"><div class="body-sec"><h2><span class="sec-num">1</span> الفكرة في سطر</h2><p>مفكوك (س + ص)ⁿ بيتكتب بمعاملات من مثلث باسكال، وأسس س بتنزل من ن لـ ٠ وأسس ص بتطلع من ٠ لـ ن، وعدد الحدود ن + ١.</p></div><div class="body-sec"><h2><span class="sec-num">2</span> المعاملات من باسكال</h2><table class="book-table"><thead><tr><th>الصف</th><th>المعاملات</th><th>المفكوك</th></tr></thead><tbody><tr><td>١</td><td>١</td><td>(س+ص)¹</td></tr><tr><td>٢</td><td>١ ١</td><td>(س+ص)²</td></tr><tr><td>٣</td><td>١ ٢ ١</td><td>(س+ص)³</td></tr><tr><td>٤</td><td>١ ٣ ٣ ١</td><td>(س+ص)⁴</td></tr><tr><td>٥</td><td>١ ٤ ٦ ٤ ١</td><td>(س+ص)⁵</td></tr><tr><td>٦</td><td>١ ٥ ١٠ ١٠ ٥ ١</td><td>(س+ص)⁶</td></tr></tbody></table></div><div class="body-sec"><h2><span class="sec-num">3</span> القوانين</h2><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">(س+ص)ⁿ = سⁿ + ن ق١ س<sup>ن−١</sup>ص + … + صⁿ</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">(س−ص)ⁿ = سⁿ − ن ق١ س<sup>ن−١</sup>ص + … + (−١)ⁿ صⁿ</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">(١+س)ⁿ = ١ + ن ق١ س + ن ق٢ س² + … + سⁿ</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">ح(ر+١) = ن ق ر س<sup>ن−ر</sup> ص<sup>ر</sup></p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">مجموع المعاملات = ٢ⁿ</p></div><div class="body-sec"><h2><span class="sec-num">4</span> الحد العام والحدود الخاصة</h2><ul class="klist"><li><b>الحد رقم ك من النهاية</b> = الحد رقم (ن − ك + ١) من البداية.</li><li><b>الحد الخالي من س:</b> اكتب الحد العام، وبعدها ساوي أس س بالصفر وأوجد ر.</li><li><b>الحد الأوسط:</b> لو ن زوجي، رتبته (ن/٢) + ١. لو ن فردي، فيه حدان أوسطان رتبتهما (ن+١)/٢ و (ن+٣)/٢.</li><li><b>أكبر حد:</b> قارن كل حد باللي بعده بنسبة الحد الثاني ÷ الأول.</li></ul></div><div class="body-sec"><h2><span class="sec-num">5</span> الجمع والطرح</h2><ul class="klist"><li><b>بالجمع:</b> الحدود الزوجية الرتبة تفضل، فالمقدار = ٢ × (مجموع الحدود الزوجية).</li><li><b>بالطرح:</b> الحدود الفردية الرتبة تفضل.</li></ul></div><div class="body-sec"><h2><span class="sec-num">6</span> أخطاء شائعة</h2><ul class="klist"><li>نسيان إن الحد الأول معامله ١ ومش ن ق ٠ مكتوب.</li><li>تطبيق أس القوس على المعامل غلط: (٢س)³ = ٨س³ مش ٢س³.</li><li>عدّ الرتب من ١ ونسيان إن ر بيبدأ من ٠ في صيغة الحد العام.</li><li>نسيان الإشارة السالبة في (س − ص)ⁿ: الحدود الفردية الرتبة سالبة.</li></ul></div></section>
 </main>
 <script src="progress.js"></script>
 <script src="site-analytics.js" defer></script>
