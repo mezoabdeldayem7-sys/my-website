@@ -633,8 +633,8 @@ function placementForSave() {
   const base = $("placement").value;
   if (base !== "subject-card") return base;
   const pick = $("subjectPick");
-  const key = pick ? pick.value. "";
-  return key ? "subject-card:" + key. "subject-card";
+  const key = pick ? pick.value : "";
+  return key ? "subject-card:" + key : "subject-card";
 }
 
 function syncSubjectPicker() {
@@ -698,7 +698,7 @@ function updateFormCounters() {
     const hint = $("linkHint");
     const value = link.value.trim();
     const bad = value && !/^https:\/\//i.test(value);
-    hint.textContent = bad ? "الرابط لازم يبدأ بـ https://". "يجب أن يبدأ بـ https://";
+    hint.textContent = bad ? "الرابط لازم يبدأ بـ https://" : "يجب أن يبدأ بـ https://";
     hint.classList.toggle("bad", Boolean(bad));
   }
 }
@@ -707,12 +707,12 @@ function updateFormCounters() {
 function applyAdminTheme(theme) {
   const isLight = theme === "light";
   document.body.classList.toggle("light-mode", isLight);
-  try { localStorage.setItem("theme", isLight ? "light". "dark"); } catch (error) {}
+  try { localStorage.setItem("theme", isLight ? "light" : "dark"); } catch (error) {}
   const button = $("themeToggle");
   if (button) {
-    button.textContent = isLight ? "☾". "☀";
-    button.title = isLight ? "الوضع الداكن". "الوضع الفاتح";
-    button.setAttribute("aria-label", isLight ? "تفعيل الوضع الداكن". "تفعيل الوضع الفاتح");
+    button.textContent = isLight ? "☾" : "☀";
+    button.title = isLight ? "الوضع الداكن" : "الوضع الفاتح";
+    button.setAttribute("aria-label", isLight ? "تفعيل الوضع الداكن" : "تفعيل الوضع الفاتح");
   }
 }
 (function initAdminTheme() {
@@ -770,7 +770,7 @@ let currentImageUrl = "";
 function message(id, text, type = "") {
   const element = $(id);
   element.textContent = text;
-  element.className = "notice" + (type ? " " + type. "");
+  element.className = "notice" + (type ? " " + type : "");
   element.classList.remove("hidden");
 }
 function clearMessage(id) {
@@ -793,7 +793,7 @@ function clearImageSelection() {
   }
   $("imageHelp").textContent = currentImageUrl
     ? "الصورة الحالية محفوظة. اختر صورة جديدة فقط إذا أردت استبدالها."
-   . "اختر صورة من جهازك (حتى 5 ميجابايت). سيتم رفعها إلى Supabase عند حفظ الإعلان.";
+    : "اختر صورة من جهازك (حتى 5 ميجابايت). سيتم رفعها إلى Supabase عند حفظ الإعلان.";
 }
 $("imageFile").addEventListener("change", () => {
   const file = $("imageFile").files?.[0] || null;
@@ -839,7 +839,7 @@ function showCurrentImage(url) {
 /* رفع الصورة إلى Storage وإرجاع رابطها العام */
 async function uploadAdImage(file) {
   const originalExt = (file.name.split(".").pop() || "jpg").toLowerCase();
-  const safeExt = /^[a-z0-9]{1,8}$/.test(originalExt) ? originalExt. "jpg";
+  const safeExt = /^[a-z0-9]{1,8}$/.test(originalExt) ? originalExt : "jpg";
   const path = `${crypto.randomUUID()}.${safeExt}`;
   const { error: uploadError } = await supabase.storage
     .from(AD_IMAGE_BUCKET)
@@ -902,7 +902,7 @@ function showDashboard(user) {
   openSection("overview");
   loadAds();
   loadVisitorStats();
-  setText("adminEmail", user && user.email ? "مسجّل الدخول: " + user.email. "");
+  setText("adminEmail", user && user.email ? "مسجّل الدخول: " + user.email : "");
 }
 function showLogin() {
   currentUser = null;
@@ -1025,7 +1025,7 @@ async function loadVisitorStats() {
     countElement.textContent = Number(data.total_visits || 0).toLocaleString("ar-EG");
     dateElement.textContent = data.last_visit
       ? new Date(data.last_visit).toLocaleString("ar-EG")
-     . "لم تُسجل زيارة بعد";
+      : "لم تُسجل زيارة بعد";
 
     statusElement.textContent = "متصل";
     message("visitorMessage", "تم تحديث إحصائيات الزوار بنجاح من Supabase.", "success");
@@ -1049,7 +1049,7 @@ function dvCairoToday() {
 function dvGroup(period) {
   const map = new Map();
   for (const r of dvRows) {
-    const key = period === "day" ? r.visit_date. period === "month" ? r.visit_date.slice(0,7). r.visit_date.slice(0,4);
+    const key = period === "day" ? r.visit_date : period === "month" ? r.visit_date.slice(0,7) : r.visit_date.slice(0,4);
     const o = map.get(key) || {key, unique_visitors:0, page_views:0};
     o.unique_visitors += r.unique_visitors; o.page_views += r.page_views;
     map.set(key, o);
@@ -1071,7 +1071,7 @@ function dvSeries(period) {
     }
   } else {
     const keys = [...map.keys()].sort();
-    const first = keys.length ? Number(keys[0]). y;
+    const first = keys.length ? Number(keys[0]) : y;
     for (let k = first; k <= y; k++) out.push(map.get(String(k)) || {key:String(k), unique_visitors:0, page_views:0});
   }
   return out;
@@ -1095,14 +1095,14 @@ function dvRender() {
   const step = Math.ceil(data.length / 10);
   data.forEach((p, i) => {
     const h = (H - padT - padB) * p[dvMetric] / max, x = padL + i*bw + bw*0.15, y = H - padB - h;
-    svg += `<rect class="bar" x="${x}" y="${y}" width="${bw*0.7}" height="${Math.max(h, p[dvMetric] ? 1.5. 0)}" rx="2"><title>${p.key}: ${p[dvMetric]}</title></rect>`;
+    svg += `<rect class="bar" x="${x}" y="${y}" width="${bw*0.7}" height="${Math.max(h, p[dvMetric] ? 1.5 : 0)}" rx="2"><title>${p.key}: ${p[dvMetric]}</title></rect>`;
     if (i % step === 0 || i === data.length - 1) {
-      const label = dvPeriod === "day" ? p.key.slice(5). p.key;
+      const label = dvPeriod === "day" ? p.key.slice(5) : p.key;
       svg += `<text x="${x + bw*0.35}" y="${H-padB+16}" text-anchor="middle">${label}</text>`;
     }
   });
   $("dvChart").innerHTML = svg + "</svg>";
-  $("dvColPeriod").textContent = dvPeriod === "day" ? "اليوم". dvPeriod === "month" ? "الشهر". "السنة";
+  $("dvColPeriod").textContent = dvPeriod === "day" ? "اليوم" : dvPeriod === "month" ? "الشهر" : "السنة";
   $("dvRows").innerHTML = data.slice().reverse().map(p => `<tr><td dir="ltr" style="text-align:right">${p.key}</td><td>${dvNum(p.unique_visitors)}</td><td>${dvNum(p.page_views)}</td></tr>`).join("");
 }
 async function loadDailyStats() {
@@ -1119,7 +1119,7 @@ async function loadDailyStats() {
   } catch (error) {
     dvRows = []; dvRender();
     const missing = /daily_visits|relation|schema cache/i.test(error.message || "");
-    message("dvMessage", missing ? "جدول daily_visits مش موجود. شغّل ملف SQL الجديد في Supabase الأول.". friendlyError(error), "error");
+    message("dvMessage", missing ? "جدول daily_visits مش موجود. شغّل ملف SQL الجديد في Supabase الأول." : friendlyError(error), "error");
   } finally {
     $("refreshDaily").disabled = false;
   }
@@ -1192,8 +1192,8 @@ $("adForm").addEventListener("submit", async event => {
     if (error) throw error;
 
     resetForm();
-    message("formMessage", id ? "تم تحديث الإعلان بنجاح.". "تمت إضافة الإعلان بنجاح.", "success");
-    showToast(id ? "تم تحديث الإعلان.". "تمت إضافة الإعلان.");
+    message("formMessage", id ? "تم تحديث الإعلان بنجاح." : "تمت إضافة الإعلان بنجاح.", "success");
+    showToast(id ? "تم تحديث الإعلان." : "تمت إضافة الإعلان.");
     await loadAds();
   } catch (error) {
     message("formMessage", friendlyError(error), "error");
@@ -1235,7 +1235,7 @@ function matchesFilters(ad) {
     const wanted = adFilters.placement;
     const ok = wanted === "subject-card"
       ? actual.indexOf("subject-card") === 0
-     . actual === wanted;
+      : actual === wanted;
     if (!ok) return false;
   }
   if (adFilters.status !== "all") {
@@ -1266,30 +1266,30 @@ function adCardHtml(data) {
   const isActive = data.active === true;
   const image = data.image_url
     ? `<img src="${escapeHtml(data.image_url)}" alt="" loading="lazy" onerror="this.parentNode.textContent='بدون صورة'">`
-   . "بدون صورة";
+    : "بدون صورة";
   const dates = (data.start_at || data.end_at)
-    ? `<span class="pill">${escapeHtml(formatDate(data.start_at))} ← ${escapeHtml(formatDate(data.end_at))}</span>`. "";
+    ? `<span class="pill">${escapeHtml(formatDate(data.start_at))} ← ${escapeHtml(formatDate(data.end_at))}</span>` : "";
   const views = typeof data.views === "number"
-    ? `<span class="pill">مشاهدات: ${data.views.toLocaleString("ar-EG")}</span>`. "";
+    ? `<span class="pill">مشاهدات: ${data.views.toLocaleString("ar-EG")}</span>` : "";
   return `<article class="ad">
     <div class="ad-thumb">${image}</div>
     <div class="ad-body">
       <div class="ad-head">
         <h3>${escapeHtml(data.title || "إعلان بدون عنوان")}</h3>
-        <span class="badge ${visibility.visible ? "visible". "hidden-badge"}">${visibility.visible ? "ظاهر الآن". "غير ظاهر"}</span>
+        <span class="badge ${visibility.visible ? "visible" : "hidden-badge"}">${visibility.visible ? "ظاهر الآن" : "غير ظاهر"}</span>
       </div>
       <p class="ad-desc">${escapeHtml(data.description || "لا يوجد وصف")}</p>
       <div class="preview-meta">
-        <span class="pill ${isPublished ? "on". "off"}">${isPublished ? "منشور". "مسودة"}</span>
-        <span class="pill ${isActive ? "on". "off"}">${isActive ? "مفعّل". "موقوف"}</span>
+        <span class="pill ${isPublished ? "on" : "off"}">${isPublished ? "منشور" : "مسودة"}</span>
+        <span class="pill ${isActive ? "on" : "off"}">${isActive ? "مفعّل" : "موقوف"}</span>
         <span class="pill">${escapeHtml(placementLabel(data.placement))}</span>
         ${dates}${views}
       </div>
-      ${visibility.visible ? "". `<p class="ad-reason">${escapeHtml(visibility.reason)}</p>`}
+      ${visibility.visible ? "" : `<p class="ad-reason">${escapeHtml(visibility.reason)}</p>`}
       <div class="ad-actions">
         <button class="btn small secondary" type="button" data-preview="${data.id}">معاينة</button>
         <button class="btn small secondary" type="button" data-edit="${data.id}">تعديل</button>
-        <button class="btn small secondary" type="button" data-toggle="${data.id}">${isActive ? "إيقاف". "تشغيل"}</button>
+        <button class="btn small secondary" type="button" data-toggle="${data.id}">${isActive ? "إيقاف" : "تشغيل"}</button>
         <button class="btn small danger" type="button" data-delete="${data.id}">حذف</button>
       </div>
     </div>
@@ -1337,7 +1337,7 @@ function renderAds() {
   host.querySelectorAll("[data-preview]").forEach(button =>
     button.addEventListener("click", () => {
       const data = adsCache.find(item => item.id === button.dataset.preview) || {};
-      openPreview(data, data.placement === "floating" ? "floating". "page");
+      openPreview(data, data.placement === "floating" ? "floating" : "page");
     })
   );
   host.querySelectorAll("[data-edit]").forEach(button =>
@@ -1359,7 +1359,7 @@ function currentFormData() {
   return {
     title: $("title").value.trim(),
     description: $("description").value.trim(),
-    image_url: image && image.classList.contains("visible") ? (image.getAttribute("src") || ""). "",
+    image_url: image && image.classList.contains("visible") ? (image.getAttribute("src") || "") : "",
     link_url: $("linkUrl").value.trim(),
     placement: placementForSave(),
     start_at: $("startAt").value,
@@ -1373,14 +1373,14 @@ function previewCardHtml(data) {
   const visibility = adVisibility(data);
   const image = data.image_url
     ? `<img class="pc-img" src="${escapeHtml(data.image_url)}" alt="">`
-   . `<div class="preview-ph">لا توجد صورة</div>`;
+    : `<div class="preview-ph">لا توجد صورة</div>`;
   const dates = (data.start_at || data.end_at)
-    ? `<span class="pill">${escapeHtml(formatDate(data.start_at))} ← ${escapeHtml(formatDate(data.end_at))}</span>`. "";
+    ? `<span class="pill">${escapeHtml(formatDate(data.start_at))} ← ${escapeHtml(formatDate(data.end_at))}</span>` : "";
   return `<div class="preview-card">${image}<div class="pc-body">
     <h3>${escapeHtml(data.title || "عنوان الإعلان")}</h3>
     <p>${escapeHtml(data.description || "وصف الإعلان يظهر هنا.")}</p>
     <div class="preview-meta">
-      <span class="badge ${visibility.visible ? "visible". "hidden-badge"}">${visibility.visible ? "ظاهر الآن". "غير ظاهر"}</span>
+      <span class="badge ${visibility.visible ? "visible" : "hidden-badge"}">${visibility.visible ? "ظاهر الآن" : "غير ظاهر"}</span>
       <span class="pill">${escapeHtml(placementLabel(data.placement))}</span>
       ${dates}
     </div>
@@ -1414,7 +1414,7 @@ function renderPreviewStage() {
   document.querySelectorAll("#previewModal .tab").forEach(tab =>
     tab.classList.toggle("active", tab.dataset.mode === previewState.mode)
   );
-  const image = data.image_url ? `<img src="${escapeHtml(data.image_url)}" alt="">`. "";
+  const image = data.image_url ? `<img src="${escapeHtml(data.image_url)}" alt="">` : "";
   const copy = `<div class="fa-copy"><h4>${escapeHtml(data.title || "عنوان الإعلان")}</h4><p>${escapeHtml(data.description || "وصف الإعلان")}</p></div>`;
 
   if (previewState.mode === "floating") {
@@ -1486,7 +1486,7 @@ async function toggleAd(id) {
 
     if (error) throw error;
     await loadAds();
-    showToast(ad.active ? "تم إيقاف الإعلان.". "تم تشغيل الإعلان.");
+    showToast(ad.active ? "تم إيقاف الإعلان." : "تم تشغيل الإعلان.");
   } catch (error) {
     showToast(friendlyError(error), "error");
   }
@@ -1524,7 +1524,7 @@ $("clearFilters").addEventListener("click", () => {
 
 $("openPreviewBtn").addEventListener("click", () => {
   const data = currentFormData();
-  openPreview(data, data.placement === "floating" ? "floating". "page");
+  openPreview(data, data.placement === "floating" ? "floating" : "page");
 });
 $("closePreview").addEventListener("click", closePreview);
 $("previewModal").addEventListener("click", event => { if (event.target === $("previewModal")) closePreview(); });
@@ -1546,7 +1546,7 @@ $("cancelEditBtn").addEventListener("click", () => setTimeout(updateLivePreview,
 
 $("refreshVisitsOverview").addEventListener("click", () => loadVisitorStats());
 $("themeToggle").addEventListener("click", () => {
-  applyAdminTheme(document.body.classList.contains("light-mode") ? "dark". "light");
+  applyAdminTheme(document.body.classList.contains("light-mode") ? "dark" : "light");
 });
 $("menuToggle").addEventListener("click", () => $("sidebarOverlay").classList.toggle("show"));
 $("sidebarOverlay").addEventListener("click", () => {
@@ -2020,7 +2020,7 @@ function fillStatRows(hostId, rows, mapper, colspan) {
   if (!host) return;
   host.innerHTML = rows.length
     ? rows.map(mapper).join("")
-   . `<tr><td colspan="${colspan || 3}" class="smallmuted">مفيش بيانات في الفترة دي لسه.</td></tr>`;
+    : `<tr><td colspan="${colspan || 3}" class="smallmuted">مفيش بيانات في الفترة دي لسه.</td></tr>`;
 }
 
 async function loadPageStats(days = pvDays) {
@@ -2045,7 +2045,7 @@ async function loadPageStats(days = pvDays) {
     const monthRows = month.data || [];
     const todayRow = (today.data && today.data[0]) || { visitors: 0, views: 0 };
     const sumViews = rows => rows.reduce((total, row) => total + Number(row.views || 0), 0);
-    const selected = pvDays === 30 ? monthRows. weekRows;
+    const selected = pvDays === 30 ? monthRows : weekRows;
 
     setText("pvTodayVisitors", pvNum(todayRow.visitors));
     setText("pvTodayViews", pvNum(todayRow.views));
@@ -2077,7 +2077,7 @@ async function loadAdPerf(days = apDays) {
   if (!currentUser || currentUser.id !== ADMIN_UID) return;
   apDays = Number(days) || 7;
   document.querySelectorAll("[data-apdays]").forEach(b => b.classList.toggle("active", Number(b.dataset.apdays) === apDays));
-  setText("apWindow", apDays === 30 ? "آخر ٣٠ يوم". "آخر ٧ أيام");
+  setText("apWindow", apDays === 30 ? "آخر ٣٠ يوم" : "آخر ٧ أيام");
   clearMessage("apMessage");
   $("apRows").innerHTML = '<tr><td colspan="4" class="smallmuted">جارٍ التحميل...</td></tr>';
   $("refreshAdPerf").disabled = true;
@@ -2182,11 +2182,11 @@ updateLivePreview();
     if (!el) return;
     var d = new Date();
     var hh = d.getHours(), mm = d.getMinutes(), ss = d.getSeconds();
-    var ap = hh < 12 ? "ص". "م";
+    var ap = hh < 12 ? "ص" : "م";
     var h12 = hh % 12 || 12;
     el.textContent = "آخر تحديث " + num(h12) + ":" + pad(mm) + ":" + pad(ss) + " " + ap;
   }
-  function pad(n) { return (n < 10 ? "0". "") + n; }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
 
   function drawChart(rows) {
     var host = $("dashChart");
@@ -2208,7 +2208,7 @@ updateLivePreview();
 
     var line = "", i;
     for (i = 0; i < data.length; i++) {
-      line += (i ? "L". "M") + X(i).toFixed(1) + " " + Y(data[i].v).toFixed(1) + " ";
+      line += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(data[i].v).toFixed(1) + " ";
     }
     var area = line + "L" + X(data.length - 1).toFixed(1) + " " + (H - PB) + " L" + PL + " " + (H - PB) + " Z";
 
@@ -2225,13 +2225,13 @@ updateLivePreview();
       if (i % 6 === 0 || i === data.length - 1) {
         var hh = data[i].t.getHours();
         xlab += '<text class="dash-axis" x="' + X(i).toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle">' +
-          num(hh % 12 || 12) + (hh < 12 ? "ص". "م") + "</text>";
+          num(hh % 12 || 12) + (hh < 12 ? "ص" : "م") + "</text>";
       }
     }
 
     var dots = "";
     for (i = 0; i < data.length; i++) {
-      dots += '<circle class="dash-dot" cx="' + X(i).toFixed(1) + '" cy="' + Y(data[i].v).toFixed(1) + '" r="' + (i === data.length - 1 ? 4. 2.2) + '"/>';
+      dots += '<circle class="dash-dot" cx="' + X(i).toFixed(1) + '" cy="' + Y(data[i].v).toFixed(1) + '" r="' + (i === data.length - 1 ? 4 : 2.2) + '"/>';
     }
 
     host.innerHTML =
@@ -2260,7 +2260,7 @@ updateLivePreview();
     host.innerHTML = list.map(function (r, i) {
       var pct = Math.max(3, Math.round((Number(r.views || 0) / max) * 100));
       return '<div class="dash-row" style="animation-delay:' + (i * 45) + 'ms">' +
-        '<div class="dash-rank' + (i === 0 ? " top". "") + '">' + num(i + 1) + "</div>" +
+        '<div class="dash-rank' + (i === 0 ? " top" : "") + '">' + num(i + 1) + "</div>" +
         '<div><div class="dash-label">' + escapeHtml(label(r.page)) + "</div>" +
           '<div class="dash-track"><div class="dash-fill" data-w="' + pct + '"></div></div></div>' +
         '<div class="dash-val">' + num(r.views) + " · " + num(r.visitors) + " زائر</div>" +
@@ -2278,7 +2278,7 @@ updateLivePreview();
     (ads || []).forEach(function (a) { titles[a.id] = a.title || ""; });
     var list = (stats || []).slice().sort(function (a, b) {
       var ea = !a.ad_id, eb = !b.ad_id;
-      if (ea !== eb) return ea ? 1. -1;
+      if (ea !== eb) return ea ? 1 : -1;
       var ca = Number(a.clicks || 0), cb = Number(b.clicks || 0);
       if (cb !== ca) return cb - ca;
       return Number(b.impressions || 0) - Number(a.impressions || 0);
@@ -2287,8 +2287,8 @@ updateLivePreview();
     host.innerHTML = list.map(function (r, i) {
       var clicks = Number(r.clicks || 0);
       var imp = Number(r.impressions || 0);
-      var name = r.ad_id ? (titles[r.ad_id] || r.ad_id || "إعلان محذوف"). "ظهور بدون إعلان محدّد";
-      var good = imp > 0 && (clicks * 100) / imp >= 3 ? " good". "";
+      var name = r.ad_id ? (titles[r.ad_id] || r.ad_id || "إعلان محذوف") : "ظهور بدون إعلان محدّد";
+      var good = imp > 0 && (clicks * 100) / imp >= 3 ? " good" : "";
       return '<div class="dash-adrow" style="animation-delay:' + (i * 45) + 'ms">' +
         '<div class="dash-adname">' + escapeHtml(name) + "</div>" +
         '<span class="dash-chip">' + num(imp) + " ظهور</span>" +
@@ -2299,7 +2299,7 @@ updateLivePreview();
   }
 
   function escapeHtml(s) {
-    return String(s == null ? "". s).replace(/[&<>"']/g, function (c) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
@@ -2311,7 +2311,7 @@ updateLivePreview();
 
   function load() {
     if (busy) return;
-    var sb = window.__sb || (typeof supabase !== "undefined" ? supabase. null);
+    var sb = window.__sb || (typeof supabase !== "undefined" ? supabase : null);
     if (!sb || !sb.rpc) return;
     busy = true;
 
@@ -2329,8 +2329,8 @@ updateLivePreview();
       var live = res[0] || {}, hourly = res[1] || {}, today = res[2] || {},
           pages = res[3] || {}, adsStats = res[4] || {}, ads = res[5] || {}, daily = res[6] || {};
 
-      var liveRow = !live.error && live.data && live.data[0] ? live.data[0]. null;
-      var todayRow = !today.error && today.data && today.data[0] ? today.data[0]. { visitors: 0, views: 0 };
+      var liveRow = !live.error && live.data && live.data[0] ? live.data[0] : null;
+      var todayRow = !today.error && today.data && today.data[0] ? today.data[0] : { visitors: 0, views: 0 };
 
       /* مصدر كروت النهاردة = daily_visits، نفس مصدر تاب «الإحصائيات والتقارير» بالظبط */
       var dvOk = false, dvToday = { u: 0, v: 0 };
@@ -2344,12 +2344,12 @@ updateLivePreview();
         });
         dvOk = true;
       }
-      var visitors = dvOk ? dvToday.u. Number(todayRow.visitors || 0);
-      var views = dvOk ? dvToday.v. Number(todayRow.views || 0);
+      var visitors = dvOk ? dvToday.u : Number(todayRow.visitors || 0);
+      var views = dvOk ? dvToday.v : Number(todayRow.views || 0);
 
       var vNote = $("dashViewsTodayNote"), sNote = $("dashVisitorsTodayNote");
-      if (vNote) vNote.textContent = dvOk ? "من daily_visits، نفس رقم تاب الإحصائيات". "daily_visits مش متاح، الرقم من سجل الأحداث";
-      if (sNote) sNote.textContent = dvOk ? "من daily_visits، نفس رقم تاب الإحصائيات". "daily_visits مش متاح، الرقم من سجل الأحداث";
+      if (vNote) vNote.textContent = dvOk ? "من daily_visits، نفس رقم تاب الإحصائيات" : "daily_visits مش متاح، الرقم من سجل الأحداث";
+      if (sNote) sNote.textContent = dvOk ? "من daily_visits، نفس رقم تاب الإحصائيات" : "daily_visits مش متاح، الرقم من سجل الأحداث";
 
       countTo($("dashViewsToday"), views);
       countTo($("dashVisitorsToday"), visitors);
@@ -2367,7 +2367,7 @@ updateLivePreview();
 
       var avgEl = $("dashAvg");
       if (avgEl) {
-        var avg = visitors ? (views / visitors). 0;
+        var avg = visitors ? (views / visitors) : 0;
         avgEl.textContent = (Math.round(avg * 10) / 10).toLocaleString("ar-EG", { minimumFractionDigits: 0, maximumFractionDigits: 1 });
         avgEl.setAttribute("data-v", "0");
       }
@@ -2378,7 +2378,7 @@ updateLivePreview();
       if (!pages.error && pages.data) drawTop(pages.data);
       else drawTop([]);
 
-      drawAds(!adsStats.error ? adsStats.data. [], !ads.error ? ads.data. []);
+      drawAds(!adsStats.error ? adsStats.data : [], !ads.error ? ads.data : []);
 
       stamp();
       busy = false;

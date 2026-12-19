@@ -283,7 +283,7 @@ header{padding:0 14px;min-height:64px}
   function say(text, kind) {
     if (!text) { msg.className = "msg"; msg.textContent = ""; return; }
     msg.textContent = text;
-    msg.className = "msg show " + (kind === "ok" ? "ok". "err");
+    msg.className = "msg show " + (kind === "ok" ? "ok" : "err");
   }
 
   var views = { login: $("viewLogin"), signup: $("viewSignup"), forgot: $("viewForgot"), reset: $("viewReset") };
@@ -292,7 +292,7 @@ header{padding:0 14px;min-height:64px}
   function show(name) {
     for (var k in views) if (views[k]) views[k].hidden = (k !== name);
     var tabbed = (name === "login" || name === "signup");
-    $("tabs").style.display = tabbed ? "". "none";
+    $("tabs").style.display = tabbed ? "" : "none";
     if (tabbed) {
       tabs.login.classList.toggle("active", name === "login");
       tabs.signup.classList.toggle("active", name === "signup");
@@ -306,7 +306,7 @@ header{padding:0 14px;min-height:64px}
       var input = $(btn.getAttribute("data-eye"));
       if (!input) return;
       var hidden = input.type === "password";
-      input.type = hidden ? "text". "password";
+      input.type = hidden ? "text" : "password";
       btn.classList.toggle("on", hidden);
     });
   });
@@ -332,7 +332,7 @@ header{padding:0 14px;min-height:64px}
     var v = normDigits(value).replace(/[\s\-()]/g, "");
     if (v.indexOf("+20") === 0) v = "0" + v.slice(3);
     else if (v.indexOf("0020") === 0) v = "0" + v.slice(4);
-    return /^01[0125]\d{8}$/.test(v) ? v. "";
+    return /^01[0125]\d{8}$/.test(v) ? v : "";
   }
 
   // بعد الدخول: نرجع للصفحة اللي كان فيها، وإلا نروح لصفحة حسابي
@@ -512,7 +512,7 @@ header{padding:0 14px;min-height:64px}
         say("حسابك موقوف على مذكرة، فمش هتقدر تدخل بيه. كلّم إدارة الموقع لو محتاج تعرف السبب.");
         return;
       }
-      show(mode === "signup" ? "signup". "login");
+      show(mode === "signup" ? "signup" : "login");
     });
   }
 
