@@ -89,16 +89,83 @@
 
   /* ---------------- الجلسة ---------------- */
 
-  // لو التوكن قرّب يخلص، بنجدده
+  /* ---------------- تجديد الجلسة ---------------- */
+
+  /* Supabase بيلغي الـ refresh token القديم مع كل تجديد، فلو أكتر من تاب
+     (أو الحارس guard.js) جدّدوا في نفس اللحظة، واحد بياخد "Already Used"
+     والطالب بيتطرد. الحل: قفل واحد في localStorage + قراءة الجلسة تاني
+     قبل ما نقرر إن الجلسة ماتت. */
+
+  var REFRESH_LOCK = "mzk.refresh.lock";
+  var LOCK_TTL = 12000;
+  var REFRESH_MARGIN = 5 * 60 * 1000; /* بنجدّد قبل الانتهاء بـ٥ دقايق */
+
+  function acquireLock() {
+    try {
+      var cur = localStorage.getItem(REFRESH_LOCK);
+      if (cur) {
+        var at = Number(String(cur).split("|")[0] || 0);
+        if (at && Date.now() - at < LOCK_TTL) return null;
+      }
+      var mine = Date.now() + "|" + Math.random().toString(36).slice(2);
+      localStorage.setItem(REFRESH_LOCK, mine);
+      return mine;
+    } catch (e) { return "nolock"; }
+  }
+
+  function releaseLock(mine) {
+    if (!mine || mine === "nolock") return;
+    try {
+      if (String(localStorage.getItem(REFRESH_LOCK)) === mine) localStorage.removeItem(REFRESH_LOCK);
+    } catch (e) {}
+  }
+
+  function usableSession(s) {
+    return !!(s && s.access_token && (!s.expires_at || s.expires_at > Date.now()));
+  }
+
+  function refreshShared(s, depth) {
+    depth = depth || 0;
+    var mine = acquireLock();
+    if (!mine) {
+      if (depth >= 8) return Promise.reject(new Error("refresh busy"));
+      return new Promise(function (r) { setTimeout(r, 350); }).then(function () {
+        var stored = readSession();
+        if (usableSession(stored) && stored.access_token !== s.access_token) return stored;
+        return refreshShared(s, depth + 1);
+      });
+    }
+    var raced = readSession();
+    if (usableSession(raced) && raced.access_token !== s.access_token) {
+      releaseLock(mine);
+      return Promise.resolve(raced);
+    }
+    return api("/auth/v1/token?grant_type=refresh_token", { body: { refresh_token: s.refresh_token } })
+      .then(function (data) { releaseLock(mine); return writeSession(data); },
+            function (err) {
+              releaseLock(mine);
+              var after = readSession();
+              if (after && after.refresh_token && after.refresh_token !== s.refresh_token) return after;
+              throw err;
+            });
+  }
+
+  /* لو التوكن قرّب يخلص، بنجدده */
   function fresh() {
     var s = readSession();
     if (!s) return Promise.resolve(null);
-    if (!s.expires_at || s.expires_at > Date.now()) return Promise.resolve(s);
+    if (!s.expires_at || s.expires_at - REFRESH_MARGIN > Date.now()) return Promise.resolve(s);
     if (!s.refresh_token) { clearSession(); return Promise.resolve(null); }
 
-    return api("/auth/v1/token?grant_type=refresh_token", { body: { refresh_token: s.refresh_token } })
-      .then(function (data) { return writeSession(data); })
-      .catch(function () { clearSession(); return null; });
+    return refreshShared(s).then(function (next) { return next || s; }, function () {
+      /* فشل التجديد: لو تاب تاني جدّد في نفس الوقت، نستخدم اللي كتبه.
+         ممنوع نمسح جلسة حد تاني جدّدها. */
+      var after = readSession();
+      if (after && after.refresh_token && after.refresh_token !== s.refresh_token) return after;
+      if (usableSession(after)) return after;
+      clearSession();
+      return null;
+    });
   }
 
   function currentUser(s) {

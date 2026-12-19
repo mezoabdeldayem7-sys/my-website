@@ -101,13 +101,69 @@
     });
   }
 
-  function refresh(session) {
+  /* ---------------- تجديد الجلسة (قفل واحد مع auth.js والتابات) ---------------- */
+
+  var REFRESH_LOCK = "mzk.refresh.lock";
+  var LOCK_TTL = 12000;
+  var REFRESH_MARGIN = 5 * 60 * 1000;
+
+  function acquireLock() {
+    try {
+      var cur = localStorage.getItem(REFRESH_LOCK);
+      if (cur) {
+        var at = Number(String(cur).split("|")[0] || 0);
+        if (at && Date.now() - at < LOCK_TTL) return null;
+      }
+      var mine = Date.now() + "|" + Math.random().toString(36).slice(2);
+      localStorage.setItem(REFRESH_LOCK, mine);
+      return mine;
+    } catch (e) { return "nolock"; }
+  }
+
+  function releaseLock(mine) {
+    if (!mine || mine === "nolock") return;
+    try {
+      if (String(localStorage.getItem(REFRESH_LOCK)) === mine) localStorage.removeItem(REFRESH_LOCK);
+    } catch (e) {}
+  }
+
+  function usable(s) {
+    return !!(s && s.access_token && (!s.expires_at || s.expires_at > Date.now()));
+  }
+
+  function refresh(session, depth) {
     if (!session || !session.refresh_token) return Promise.resolve(null);
+    depth = depth || 0;
+    var mine = acquireLock();
+    if (!mine) {
+      if (depth >= 8) return Promise.resolve(null);
+      return wait(350).then(function () {
+        var stored = readSession();
+        if (usable(stored) && stored.access_token !== session.access_token) return stored;
+        return refresh(session, depth + 1);
+      });
+    }
+    var raced = readSession();
+    if (usable(raced) && raced.access_token !== session.access_token) {
+      releaseLock(mine);
+      return Promise.resolve(raced);
+    }
     return call("/auth/v1/token?grant_type=refresh_token", null, { refresh_token: session.refresh_token })
       .then(function (res) {
+        releaseLock(mine);
         if (!res.ok) return null;
         return res.json().then(function (data) { return saveSession(data); });
-      }, function () { return null; });
+      }, function () {
+        releaseLock(mine);
+        return null;
+      });
+  }
+
+  /* لو التوكن قرّب يخلص، بنجدده قبل ما الصفحة تحتاجه */
+  function ensureFresh(session) {
+    if (!session || !session.expires_at) return Promise.resolve(session);
+    if (session.expires_at - REFRESH_MARGIN > Date.now()) return Promise.resolve(session);
+    return refresh(session).then(function (next) { return next || session; }, function () { return session; });
   }
 
   /* ---------------- قراءة حالة الحساب ---------------- */
@@ -143,14 +199,28 @@
   function check(session) {
     if (!session || !session.access_token) return Promise.resolve("signedout");
     return call("/rest/v1/rpc/my_account_status", session.access_token, {}).then(function (res) {
-      if (res.status === 401) {
-        return refresh(session).then(function (next) {
-          if (!next) return "signedout";
-          return call("/rest/v1/rpc/my_account_status", next.access_token, {})
-            .then(statusOf, function () { return null; });
-        }, function () { return null; });
+      if (res.status !== 401) return statusOf(res);
+
+      /* التوكن اترفض: يا إما تاب تاني جدّده (نستخدم الجديد فورًا)،
+         يا إما فعلاً محتاج تجديد */
+      var stored = readSession();
+      if (stored && stored.access_token && stored.access_token !== session.access_token) {
+        return call("/rest/v1/rpc/my_account_status", stored.access_token, {})
+          .then(statusOf, function () { return null; });
       }
-      return statusOf(res);
+      return refresh(session).then(function (next) {
+        if (!next) {
+          /* ممكن تاب تاني جدّد في اللحظة دي: قبل ما نقول الجلسة خلصت */
+          var after = readSession();
+          if (usable(after)) {
+            return call("/rest/v1/rpc/my_account_status", after.access_token, {})
+              .then(statusOf, function () { return null; });
+          }
+          return "signedout";
+        }
+        return call("/rest/v1/rpc/my_account_status", next.access_token, {})
+          .then(statusOf, function () { return null; });
+      }, function () { return null; });
     }, function () { return null; });
   }
 
@@ -326,10 +396,12 @@
     if (!session) { goAuth(); return; }
     waitingScreen();
     checking = true;
-    checkWithRetry(session).then(function (state) {
-      checking = false;
-      onResult(state, session);
-    }, function () {
+    ensureFresh(session).then(function (ready) {
+      return checkWithRetry(ready || session).then(function (state) {
+        checking = false;
+        onResult(state, ready || session);
+      });
+    }).catch(function () {
       checking = false;
       cantVerifyScreen();
     });
