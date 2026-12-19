@@ -348,9 +348,26 @@ header{padding:0 14px;min-height:64px}
         $("accountBody").hidden = false;
         // نعرض اللي عارفينه فورًا (الاسم والإيميل)، وبعدين نكمل بيانات الملف
         paint({ email: session.user && session.user.email, user_metadata: { full_name: session.user && session.user.full_name } }, null);
-        load().catch(function () {
+        load().catch(function (err) {
           $("accountBody").hidden = false;
-          say($("msgProfile"), "مش قادر أجيب بياناتك دلوقتي. حدّث الصفحة وجرّب تاني.");
+          var status = err && err.status;
+          var text = String((err && err.message) || "");
+          /* الجلسة خلصت أو التوكن مابقاش صالح: الأصح إننا نوديه يسجل دخول تاني
+             بدل ما نقوله «مش قادر أجيب بياناتك» وهو مش عارف يعمل إيه */
+          var code = String((err && err.code) || "");
+          var permissionProblem = code === "42501" || /permission denied/i.test(text);
+          if (!permissionProblem && (status === 401 || /no session/i.test(text))) {
+            try { sessionStorage.setItem("mzk.returnTo", "account.html"); } catch (e) {}
+            A.signOut().then(function () { location.replace("auth.html"); }, function () { location.replace("auth.html"); });
+            return;
+          }
+          /* محاولة تانية سريعة (نت متقطع) قبل ما نظهر رسالة الخطأ */
+          load().catch(function (err2) {
+            var st = (err2 && err2.status) || status;
+            var c2 = String((err2 && err2.code) || code);
+            var extra = (c2 || st) ? " (كود " + (c2 || st) + ")" : "";
+            say($("msgProfile"), "مش قادر أجيب بياناتك دلوقتي. حدّث الصفحة وجرّب تاني." + extra);
+          });
         });
       });
     });
