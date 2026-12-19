@@ -74,11 +74,30 @@
     wrap.className = "iq-prop";
     var tag = document.createElement("b");
     tag.textContent = "إجابة مقترحة";
-    var note = document.createElement("span");
-    note.textContent = "مش إجابة رسمية من الوزارة";
     wrap.appendChild(tag);
-    wrap.appendChild(note);
     return wrap;
+  }
+
+  /* شارة «إجابة من المفتاح الرسمي» — في أقسام الامتحانات والنماذج الاسترشادية
+     اللي إجابتها مش مقترحة (يعني من المفتاح). أقسام المنهج ما بتاخدهاش. */
+  function officialNote() {
+    var wrap = document.createElement("p");
+    wrap.className = "iq-prop iq-official";
+    var tag = document.createElement("b");
+    tag.textContent = "إجابة من المفتاح الرسمي";
+    wrap.appendChild(tag);
+    return wrap;
+  }
+
+  function isOfficialSection(d) {
+    var box = d.closest ? d.closest(".bank-items") : null;
+    if (!box) return false;
+    if (box.__mzkOfficial === undefined) {
+      var head = box.previousElementSibling;
+      var t = head ? (head.textContent || "") : "";
+      box.__mzkOfficial = /امتحان|نموذج استرشادي/.test(t);
+    }
+    return box.__mzkOfficial;
   }
 
   function build(d) {
@@ -123,6 +142,7 @@
     head.appendChild(sEl);
     card.appendChild(head);
     if (isProp) card.appendChild(propNote());
+    else if (isOfficialSection(d)) card.appendChild(officialNote());
 
     var box = document.createElement("div");
     box.className = "iq-ans";
