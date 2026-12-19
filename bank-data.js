@@ -100,7 +100,13 @@
     });
     if (allBox) {
       injectStyle();
-      var secs = Object.keys(bySection).sort(function (a, b) {
+      var claimed = {};
+      boxes().forEach(function (b) {
+        var k = b.getAttribute("data-section");
+        if (k && k !== "*") claimed[k] = 1;
+      });
+      var extra = allBox.hasAttribute("data-extra");
+      var secs = Object.keys(bySection).filter(function (s) { return !extra || !claimed[s]; }).sort(function (a, b) {
         var d = secRank(a) - secRank(b);
         return d !== 0 ? d : a.localeCompare(b);
       });
