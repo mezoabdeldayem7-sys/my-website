@@ -71,6 +71,8 @@
     if (m) return "نموذج ٢٠٢٦ — " + arNum(m[1]);
     m = /^s(\d+)$/.exec(sec);
     if (m) return "الوحدة " + arNum(m[1]);
+    m = /^q(\d{3})-(.+)$/.exec(sec);
+    if (m) return m[2];
     return sec;
   }
   function secRank(sec) {
@@ -79,6 +81,7 @@
     if (SEC_ORDER[sec]) return SEC_ORDER[sec];
     var m = /^n26-(\d+)$/.exec(sec); if (m) return 10 + (+m[1]);
     m = /^s(\d+)$/.exec(sec); if (m) return 100 + (+m[1]);
+    m = /^q(\d{3})-/.exec(sec); if (m) return 200 + (+m[1]);
     return 1000;
   }
   function injectStyle() {
