@@ -243,3 +243,13 @@ html body.light-mode .branch-card small,
 html body.light-mode .branch-card .meta {
   color: #c9d4e2;
 }
+
+/* جداول عريضة (زي جدول ٢٢ عمود في أحياء فصل ٧): تتلف أفقياً بدل ما تقص الصفحة على الموبايل */
+@media (max-width: 700px) {
+  table.sm-table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

@@ -516,6 +516,24 @@
     });
   }
 
+
+  /* أرقام الأقسام بتوصل من قاعدة البيانات بصفر لاتيني (0١) — نوحّدها للعربي (٠١) */
+  function fixSectionNumbers() {
+    var nodes = document.querySelectorAll(".section-number");
+    for (var i = 0; i < nodes.length; i += 1) {
+      var t = nodes[i].textContent || "";
+      var fixed = t.replace(/[0-9]/g, function (d) {
+        return String.fromCharCode(0x0660 + Number(d));
+      });
+      if (fixed !== t) nodes[i].textContent = fixed;
+    }
+  }
+
+  document.addEventListener("bankItemsReady", fixSectionNumbers);
+  window.addEventListener("load", fixSectionNumbers);
+  setTimeout(fixSectionNumbers, 1200);
+  setTimeout(fixSectionNumbers, 2600);
+
   document.addEventListener("bankItemsReady", runQcards);
   window.addEventListener("load", runQcards);
   setTimeout(runQcards, 1200);
