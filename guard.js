@@ -5,6 +5,11 @@
  - مفيش جلسة  → يودّي على auth.html ويرجّع لنفس الصفحة بعد الدخول
  - حساب موقوف → شاشة «حسابك موقوف» بدل الصفحة
  - حساب نشط   → يظهر الصفحة عادي
+ - أثناء الفحص → شاشة «بنتأكد من حسابك…»
+ - الفحص فشل  → شاشة «مش قادرين نتأكد من حسابك» بزر إعادة محاولة
+                (مابنفتحش الصفحة بالشك لحد ما نتأكد)
+ وبعد ما الصفحة تفتح، الحارس بيعيد الفحص كل دقيقة (وكمان لما
+ المستخدم يرجع للتاب) عشان الحظر ياخد مفعوله فورًا.
  المفتاح اللي هنا هو المفتاح العام (publishable) بس.
  ========================================================== */
 (function () {
@@ -16,11 +21,20 @@
   var SUPABASE_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
   var TIMEOUT = 8000;
 
+  var CHECK_EVERY = 60000;      /* فحص دوري كل دقيقة */
+  var TICK = 15000;             /* كل ما التايمر يصحى يشوف الدقيقة عدت ولا لأ */
+  var VISIBLE_MIN_GAP = 20000;  /* مش بنعيد الفحص عند الرجوع للتاب قبل ٢٠ ثانية */
+  var RETRY_DELAYS = [700, 1800, 3500]; /* محاولات إضافية لو الشبكة وقعت */
+
   var root = document.documentElement;
   try { root.style.visibility = "hidden"; } catch (e) {}
 
   function reveal() {
     try { root.style.visibility = ""; } catch (e) {}
+  }
+
+  function wait(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
   }
 
   /* ---------------- الجلسة ---------------- */
@@ -96,25 +110,63 @@
       }, function () { return null; });
   }
 
+  /* ---------------- قراءة حالة الحساب ---------------- */
+
+  /* بترجّع "banned" / "active" / null (يعني الفحص نفسه فشل) */
   function statusOf(res) {
-    if (!res.ok) return null;
+    if (!res || !res.ok) return null;
     return res.text().then(function (text) {
-      if (text.indexOf("banned") !== -1) return "banned";
+      var value = text;
+      try { value = JSON.parse(text); } catch (e) { value = text; }
+
+      var state = "";
+      if (typeof value === "string") {
+        state = value;
+      } else if (value && typeof value === "object") {
+        state = value.status || value.state || value.my_account_status || value.result || "";
+      }
+      state = String(state).trim().toLowerCase();
+
+      if (!state) {
+        /* شكل قديم أو غير معروف: بنقبل أي رد فيه كلمة الحظر */
+        var raw = String(text).toLowerCase();
+        if (raw.indexOf("banned") !== -1 || raw.indexOf("blocked") !== -1 || raw.indexOf("suspended") !== -1) return "banned";
+        return "active";
+      }
+      if (state === "banned" || state === "blocked" || state === "suspended") return "banned";
+      if (state.indexOf("banned") !== -1 || state.indexOf("suspended") !== -1) return "banned";
       return "active";
     }, function () { return null; });
   }
 
+  /* بترجّع "banned" / "active" / "signedout" / null (فشل مؤقت) */
   function check(session) {
+    if (!session || !session.access_token) return Promise.resolve("signedout");
     return call("/rest/v1/rpc/my_account_status", session.access_token, {}).then(function (res) {
       if (res.status === 401) {
         return refresh(session).then(function (next) {
-          if (!next) { clearSession(); goAuth(); return "redirect"; }
+          if (!next) return "signedout";
           return call("/rest/v1/rpc/my_account_status", next.access_token, {})
             .then(statusOf, function () { return null; });
-        });
+        }, function () { return null; });
       }
       return statusOf(res);
     }, function () { return null; });
+  }
+
+  function checkWithRetry(session) {
+    var attempt = 0;
+    function once() {
+      return check(session).then(function (state) {
+        if (state) return state;
+        if (attempt >= RETRY_DELAYS.length) return "error";
+        return wait(RETRY_DELAYS[attempt++]).then(once);
+      }, function () {
+        if (attempt >= RETRY_DELAYS.length) return "error";
+        return wait(RETRY_DELAYS[attempt++]).then(once);
+      });
+    }
+    return once();
   }
 
   /* ---------------- التحويل ---------------- */
@@ -128,9 +180,9 @@
     location.replace("auth.html");
   }
 
-  /* ---------------- شاشة الإيقاف ---------------- */
+  /* ---------------- شاشات الحارس ---------------- */
 
-  var BAN_CSS = [
+  var SCREEN_CSS = [
     "html.mzk-ban-on,html.mzk-ban-on body{background:#080b11!important;overflow:hidden!important}",
     "html.mzk-ban-on body{visibility:hidden!important}",
     ".mzk-ban-wrap{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;",
@@ -145,59 +197,176 @@
     ".mzk-ban-card p{margin:0 0 22px;font-size:14.5px;line-height:1.9;color:#aeb9c9}",
     ".mzk-ban-out{font-family:inherit;font-size:14px;font-weight:700;color:#1a1206;background:#e9c46a;",
     "border:0;border-radius:12px;padding:12px 26px;cursor:pointer;transition:.18s}",
-    ".mzk-ban-out:hover{background:#f0d489}"
+    ".mzk-ban-out:hover{background:#f0d489}",
+    ".mzk-ban-retry{font-family:inherit;font-size:14px;font-weight:700;color:#e9c46a;background:transparent;",
+    "border:1px solid rgba(233,196,106,.45);border-radius:12px;padding:12px 26px;cursor:pointer;margin-inline-end:10px}",
+    ".mzk-ban-retry:hover{background:rgba(233,196,106,.10)}",
+    ".mzk-spin{width:34px;height:34px;margin:0 auto;border-radius:50%;border:3px solid rgba(233,196,106,.22);",
+    "border-top-color:#e9c46a;animation:mzk-spin .9s linear infinite}",
+    "@keyframes mzk-spin{to{transform:rotate(360deg)}}"
   ].join("");
 
   var BAN_ICON = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e9c46a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path><path d="M12 14.5v2.2"></path></svg>';
 
-  function bannedScreen() {
+  var NET_ICON = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e9c46a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"></path><path d="M8.5 16.5a5 5 0 0 1 7 0"></path><path d="M5 13a10 10 0 0 1 14 0"></path><path d="M2 9.5a15 15 0 0 1 20 0"></path></svg>';
+
+  function clearScreen() {
+    var old = document.getElementById("mzk-guard-screen");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var style = document.getElementById("mzk-ban-style");
+    if (style && style.parentNode) style.parentNode.removeChild(style);
+    try {
+      root.className = String(root.className || "").replace(/\bmzk-ban-on\b/g, "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    } catch (e) {}
+  }
+
+  function paintScreen(html) {
     var paint = function () {
       try {
+        clearScreen();
         var style = document.createElement("style");
         style.id = "mzk-ban-style";
-        style.textContent = BAN_CSS;
+        style.textContent = SCREEN_CSS;
         (document.head || root).appendChild(style);
         root.className = (root.className ? root.className + " " : "") + "mzk-ban-on";
 
         var wrap = document.createElement("div");
         wrap.className = "mzk-ban-wrap";
+        wrap.id = "mzk-guard-screen";
         wrap.setAttribute("role", "alertdialog");
-        wrap.innerHTML = '<div class="mzk-ban-card">' +
-          '<div class="mzk-ban-ico">' + BAN_ICON + "</div>" +
-          "<h1>حسابك موقوف</h1>" +
-          "<p>حسابك موقوف على مذكرة، فمش هتقدر تفتح أي صفحة في الموقع. كلّم إدارة الموقع لو محتاج تعرف السبب.</p>" +
-          '<button type="button" class="mzk-ban-out" id="mzk-ban-out">تسجيل الخروج</button>' +
-          "</div>";
-
+        wrap.innerHTML = '<div class="mzk-ban-card">' + html + "</div>";
         root.appendChild(wrap);
-
-        var out = wrap.querySelector("#mzk-ban-out");
-        if (out) {
-          out.addEventListener("click", function () {
-            out.disabled = true;
-            clearSession();
-            try { sessionStorage.removeItem(RETURN_KEY); } catch (e) {}
-            location.replace("auth.html");
-          });
-        }
         reveal();
-      } catch (e) { reveal(); }
+        return wrap;
+      } catch (e) { reveal(); return null; }
     };
-    if (document.body) paint();
-    else document.addEventListener("DOMContentLoaded", paint);
+    if (document.body) return paint();
+    return null;
   }
 
-  /* ---------------- التشغيل ---------------- */
-
-  var session = readSession();
-  if (!session) {
-    goAuth();
-    return;
+  function waitingScreen() {
+    paintScreen(
+      '<div class="mzk-spin" aria-hidden="true"></div>' +
+      "<h1 style=\"margin-top:18px\">بنتأكد من حسابك…</h1>" +
+      "<p>استنى لحظة، مبنفتحش الصفحة غير بعد ما نتأكد إن حسابك شغّال.</p>"
+    );
   }
 
-  check(session).then(function (state) {
-    if (state === "banned") { bannedScreen(); return; }
-    if (state === "redirect") return;
+  function bannedScreen() {
+    var wrap = paintScreen(
+      '<div class="mzk-ban-ico">' + BAN_ICON + "</div>" +
+      "<h1>حسابك موقوف</h1>" +
+      "<p>حسابك موقوف على مذكرة، فمش هتقدر تفتح أي صفحة في الموقع. كلّم إدارة الموقع لو محتاج تعرف السبب.</p>" +
+      '<button type="button" class="mzk-ban-out" id="mzk-ban-out">تسجيل الخروج</button>'
+    );
+    if (!wrap) return;
+    var out = wrap.querySelector("#mzk-ban-out");
+    if (out) {
+      out.addEventListener("click", function () {
+        out.disabled = true;
+        clearSession();
+        try { sessionStorage.removeItem(RETURN_KEY); } catch (e) {}
+        location.replace("auth.html");
+      });
+    }
+  }
+
+  function cantVerifyScreen() {
+    var wrap = paintScreen(
+      '<div class="mzk-ban-ico">' + NET_ICON + "</div>" +
+      "<h1>مش قادرين نتأكد من حسابك</h1>" +
+      "<p>النت عندك واقع أو السيرفر مش بيرد دلوقتي. جرّب تاني، ولو المشكلة كملت كلّم إدارة الموقع.</p>" +
+      '<button type="button" class="mzk-ban-retry" id="mzk-retry">جرّب تاني</button>' +
+      '<button type="button" class="mzk-ban-out" id="mzk-cant-out">تسجيل الخروج</button>'
+    );
+    if (!wrap) return;
+    var retry = wrap.querySelector("#mzk-retry");
+    if (retry) {
+      retry.addEventListener("click", function () {
+        retry.disabled = true;
+        retry.textContent = "بنحاول…";
+        clearScreen();
+        run();
+      });
+    }
+    var out = wrap.querySelector("#mzk-cant-out");
+    if (out) {
+      out.addEventListener("click", function () {
+        out.disabled = true;
+        clearSession();
+        try { sessionStorage.removeItem(RETURN_KEY); } catch (e) {}
+        location.replace("auth.html");
+      });
+    }
+  }
+
+  /* ---------------- التشغيل والمتابعة ---------------- */
+
+  var checking = false;
+  var lastCheck = 0;
+  var watchStarted = false;
+
+  function revealPage() {
+    clearScreen();
     reveal();
-  }, function () { reveal(); });
+  }
+
+  function onResult(state, session) {
+    if (state === "banned") { bannedScreen(); return; }
+    if (state === "signedout") { clearSession(); goAuth(); return; }
+    if (state === "error") { cantVerifyScreen(); return; }
+    revealPage();
+    lastCheck = Date.now();
+    startWatch(session);
+  }
+
+  function run() {
+    if (checking) return;
+    var session = readSession();
+    if (!session) { goAuth(); return; }
+    waitingScreen();
+    checking = true;
+    checkWithRetry(session).then(function (state) {
+      checking = false;
+      onResult(state, session);
+    }, function () {
+      checking = false;
+      cantVerifyScreen();
+    });
+  }
+
+  /* فحص هادي بعد ما الصفحة تكون فتحت: مش بيقفل الصفحة لو الشبكة وقعت */
+  function silentCheck() {
+    if (checking) return;
+    var session = readSession();
+    if (!session) { clearSession(); goAuth(); return; }
+    checking = true;
+    lastCheck = Date.now();
+    check(session).then(function (state) {
+      checking = false;
+      if (state === "banned") { bannedScreen(); return; }
+      if (state === "signedout") { clearSession(); goAuth(); return; }
+    }, function () { checking = false; });
+  }
+
+  function onVisible() {
+    try { if (document.visibilityState === "hidden") return; } catch (e) {}
+    if (Date.now() - lastCheck < VISIBLE_MIN_GAP) return;
+    silentCheck();
+  }
+
+  function startWatch(session) {
+    if (watchStarted) return;
+    watchStarted = true;
+    setInterval(function () {
+      try { if (document.visibilityState === "hidden") return; } catch (e) {}
+      if (Date.now() - lastCheck < CHECK_EVERY - 5000) return;
+      silentCheck();
+    }, TICK);
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("pageshow", onVisible);
+    window.addEventListener("focus", onVisible);
+  }
+
+  run();
 })();
