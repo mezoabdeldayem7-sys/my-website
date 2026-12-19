@@ -89,13 +89,28 @@
     return wrap;
   }
 
+  /* عنوان القسم: أول h2/h3 قبله في نفس الحاوية (الصفحات مش كلها بنفس الشكل) */
+  function sectionHeadingOf(box) {
+    var el = box;
+    for (var up = 0; up < 6 && el; up += 1) {
+      var sib = el.previousElementSibling;
+      while (sib) {
+        if (/^H[1-6]$/.test(sib.tagName)) return sib.textContent || "";
+        var inner = sib.querySelector ? sib.querySelector("h2,h3") : null;
+        if (inner) return inner.textContent || "";
+        sib = sib.previousElementSibling;
+      }
+      el = el.parentElement;
+    }
+    return "";
+  }
+
   function isOfficialSection(d) {
     var box = d.closest ? d.closest(".bank-items") : null;
     if (!box) return false;
     if (box.__mzkOfficial === undefined) {
-      var head = box.previousElementSibling;
-      var t = head ? (head.textContent || "") : "";
-      box.__mzkOfficial = /امتحان|نموذج استرشادي/.test(t);
+      var t = sectionHeadingOf(box);
+      box.__mzkOfficial = /امتحان|نموذج استرشادي|نماذج استرشادية/.test(t);
     }
     return box.__mzkOfficial;
   }
