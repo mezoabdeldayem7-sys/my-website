@@ -53,6 +53,36 @@
     });
   }
 
+
+  /* ---- عرض كل الأقسام في صندوق واحد: data-section="*" ---- */
+  var SEC_ORDER = { drills: 3, exam26: 1, exam26s: 2 };
+  function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".charAt(+d); }); }
+  function secLabel(sec) {
+    if (sec === "drills") return "أسئلة الدروس";
+    if (sec === "exam26") return "امتحان ٢٠٢٦ — القسم العلمي";
+    if (sec === "exam26s") return "امتحان ٢٠٢٦ — القسم الأدبي";
+    var m = /^n26-(\d+)$/.exec(sec);
+    if (m) return "نموذج ٢٠٢٦ — " + arNum(m[1]);
+    m = /^s(\d+)$/.exec(sec);
+    if (m) return "الوحدة " + arNum(m[1]);
+    return sec;
+  }
+  function secRank(sec) {
+    if (SEC_ORDER[sec]) return SEC_ORDER[sec];
+    var m = /^n26-(\d+)$/.exec(sec); if (m) return 10 + (+m[1]);
+    m = /^s(\d+)$/.exec(sec); if (m) return 100 + (+m[1]);
+    return 1000;
+  }
+  function injectStyle() {
+    if (document.getElementById("bank-sect-style")) return;
+    var st = document.createElement("style");
+    st.id = "bank-sect-style";
+    st.textContent = ".bank-sect-title{font-size:clamp(18px,2.4vw,22px);margin:26px 0 10px;color:var(--text,#f5f5f5);border-inline-start:4px solid var(--gold,#e7bd45);padding-inline-start:10px}" +
+      ".bank-sect-title .sect-count{color:var(--muted,#aab2c0);font-size:13px;font-weight:400}" +
+      ".bank-sect-title:first-child{margin-top:0}";
+    (document.head || document.documentElement).appendChild(st);
+  }
+
   function fill(rows) {
     var bySection = {};
     rows.forEach(function (r) {
@@ -60,11 +90,30 @@
       (bySection[r.section] = bySection[r.section] || []).push(r.html);
     });
     var painted = 0;
+    var allBox = null;
     boxes().forEach(function (b) {
-      var list = bySection[b.getAttribute("data-section")] || [];
+      var key = b.getAttribute("data-section");
+      if (key === "*") { allBox = b; return; }
+      var list = bySection[key] || [];
       if (list.length) { b.innerHTML = list.join(""); painted += list.length; }
       else { b.innerHTML = ""; }
     });
+    if (allBox) {
+      injectStyle();
+      var secs = Object.keys(bySection).sort(function (a, b) {
+        var d = secRank(a) - secRank(b);
+        return d !== 0 ? d : a.localeCompare(b);
+      });
+      var out = "";
+      secs.forEach(function (sec) {
+        var list = bySection[sec];
+        if (!list || !list.length) return;
+        out += '<h3 class="bank-sect-title">' + secLabel(sec) +
+          ' <span class="sect-count">' + list.length + ' سؤال</span></h3>' + list.join("");
+        painted += list.length;
+      });
+      allBox.innerHTML = out;
+    }
     tidyEmpty();
     return painted;
   }
