@@ -272,11 +272,11 @@ function $(id){ return document.getElementById(id); }
 function toAr(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
 /* ---------- الإنجليزية ---------- */
 var EN_SURAHS = ["Al-Fatihah","Al-Baqarah","Al-Imran","An-Nisa","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Tawbah","Yunus","Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha","Al-Anbiya","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan","Ash-Shu'ara","An-Naml","Al-Qasas","Al-Ankabut","Ar-Rum","Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir","Fussilat","Ash-Shura","Az-Zukhruf","Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Adh-Dhariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadilah","Al-Hashr","Al-Mumtahanah","As-Saff","Al-Jumu'ah","Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij","Nuh","Al-Jinn","Al-Muzzammil","Al-Muddaththir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Nazi'at","Abasa","At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Inshiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Ghashiyah","Al-Fajr","Al-Balad","Ash-Shams","Al-Layl","Ad-Duha","Ash-Sharh","At-Tin","Al-Alaq","Al-Qadr","Al-Bayyinah","Al-Zalzalah","Al-Adiyat","Al-Qari'ah","At-Takathur","Al-Asr","Al-Humazah","Al-Fil","Quraysh","Al-Ma'un","Al-Kawthar","Al-Kafirun","An-Nasr","Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"];
-function isEn(){ try{ return (window.getSiteLang ? window.getSiteLang() : 'ar') === 'en'; }catch(e){ return false; } }
-function sName(s){ return isEn() ? (EN_SURAHS[s.n - 1] || s.name) : s.name; }
-function sPlace(p){ return isEn() ? (p === 'مدنية' ? 'Medinan' : 'Meccan') : p; }
+function isEn(){ try{ return (window.getSiteLang ? window.getSiteLang(). 'ar') === 'en'; }catch(e){ return false; } }
+function sName(s){ return isEn() ? (EN_SURAHS[s.n - 1] || s.name). s.name; }
+function sPlace(p){ return isEn() ? (p === 'مدنية' ? 'Medinan'. 'Meccan'). p; }
 function ayahLabel(n){
-  if(isEn()) return n + (n === 1 ? ' verse' : ' verses');
+  if(isEn()) return n + (n === 1 ? ' verse'. ' verses');
   if(n === 1) return 'آية واحدة';
   if(n === 2) return 'آيتان';
   if(n >= 3 && n <= 10) return toAr(n) + ' آيات';
@@ -313,7 +313,7 @@ function buildIndex(){
 
     var num = document.createElement('span');
     num.className = 'surah-num';
-    num.textContent = isEn() ? s.n : toAr(s.n);
+    num.textContent = isEn() ? s.n. toAr(s.n);
 
     var box = document.createElement('span');
     box.className = 'surah-txt';
@@ -334,14 +334,14 @@ function buildIndex(){
     cards.push(a);
   });
   grid.appendChild(frag);
-  $('searchCount').textContent = isEn() ? '114 surahs' : toAr(114) + ' سورة';
+  $('searchCount').textContent = isEn() ? '114 surahs'. toAr(114) + ' سورة';
 }
 
 /* ---------- البحث ---------- */
 function filterIndex(){
   var raw = $('searchInput').value;
   var q = norm(toEnDigits(raw)).replace(/^ال/, '');
-  var qNum = /^[0-9]+$/.test(q) ? +q : 0;
+  var qNum = /^[0-9]+$/.test(q) ? +q. 0;
   var shown = 0;
   cards.forEach(function(c){
     var ok = true;
@@ -353,10 +353,10 @@ function filterIndex(){
     c.hidden = !ok;
     if(ok) shown++;
   });
-  $('noResults').style.display = (q && shown === 0) ? 'block' : 'none';
+  $('noResults').style.display = (q && shown === 0) ? 'block'. 'none';
   $('searchCount').textContent = q
-    ? (isEn() ? shown + (shown === 1 ? ' result' : ' results') : toAr(shown) + ' نتيجة')
-    : (isEn() ? '114 surahs' : toAr(114) + ' سورة');
+    ? (isEn() ? shown + (shown === 1 ? ' result'. ' results'). toAr(shown) + ' نتيجة')
+   . (isEn() ? '114 surahs'. toAr(114) + ' سورة');
 }
 
 /* ---------- الموضع المحفوظ ---------- */
@@ -381,7 +381,7 @@ function refreshResume(){
     card.hidden = false;
     $('resumeSub').textContent = isEn()
       ? 'Surah ' + sName(s) + ' · ayah ' + (st.a || 1)
-      : 'سورة ' + s.name + ' · الآية ' + toAr(st.a || 1);
+     . 'سورة ' + s.name + ' · الآية ' + toAr(st.a || 1);
   }
   cards.forEach(function(c){
     c.classList.toggle('last', !!(st && +c.getAttribute('data-n') === st.s));
@@ -400,10 +400,10 @@ function renderSurah(n, restoreAyah){
   $('indexView').hidden = true;
   $('readView').hidden = false;
 
-  $('rbName').textContent = isEn() ? 'Surah ' + sName(s) : 'سورة ' + s.name;
+  $('rbName').textContent = isEn() ? 'Surah ' + sName(s). 'سورة ' + s.name;
   $('rbCount').textContent = ayahLabel(s.count) + ' · ' + sPlace(s.place);
-  $('shNum').textContent = isEn() ? s.n : toAr(s.n);
-  $('shName').textContent = isEn() ? 'Surah ' + sName(s) : 'سورة ' + s.name;
+  $('shNum').textContent = isEn() ? s.n. toAr(s.n);
+  $('shName').textContent = isEn() ? 'Surah ' + sName(s). 'سورة ' + s.name;
   $('shMeta').textContent = sPlace(s.place) + ' · ' + ayahLabel(s.count);
 
   var texts = s.ayahs;
@@ -417,14 +417,14 @@ function renderSurah(n, restoreAyah){
     }
   }
   $('basmala').textContent = basmala;
-  $('basmala').style.display = basmala ? 'block' : 'none';
+  $('basmala').style.display = basmala ? 'block'. 'none';
 
   var mushaf = $('mushaf');
   var frag = document.createDocumentFragment();
   texts.forEach(function(t, i){
     var cut = t.lastIndexOf(' ');
-    var head = cut > 0 ? t.slice(0, cut + 1) : '';
-    var tail = cut > 0 ? t.slice(cut + 1) : t;
+    var head = cut > 0 ? t.slice(0, cut + 1). '';
+    var tail = cut > 0 ? t.slice(cut + 1). t;
 
     var ay = document.createElement('span');
     ay.className = 'ayah';
@@ -448,22 +448,22 @@ function renderSurah(n, restoreAyah){
   mushaf.textContent = '';
   mushaf.appendChild(frag);
 
-  var prevS = n > 1 ? SURAHS[n - 2] : null;
-  var nextS = n < 114 ? SURAHS[n] : null;
+  var prevS = n > 1 ? SURAHS[n - 2]. null;
+  var nextS = n < 114 ? SURAHS[n]. null;
 
   $('btnPrev').disabled = !prevS;
   $('btnNext').disabled = !nextS;
   $('endPrev').disabled = !prevS;
   $('endNext').disabled = !nextS;
-  $('seMsg').textContent = isEn() ? 'End of Surah ' + sName(s) : 'انتهت سورة ' + s.name;
+  $('seMsg').textContent = isEn() ? 'End of Surah ' + sName(s). 'انتهت سورة ' + s.name;
   $('endPrev').textContent = prevS
-    ? (isEn() ? 'Previous: ' + sName(prevS) : 'السابقة: ' + prevS.name)
-    : (isEn() ? 'Previous surah' : 'السورة السابقة');
+    ? (isEn() ? 'Previous: ' + sName(prevS). 'السابقة: ' + prevS.name)
+   . (isEn() ? 'Previous surah'. 'السورة السابقة');
   $('endNext').textContent = nextS
-    ? (isEn() ? 'Next: ' + sName(nextS) : 'التالية: ' + nextS.name)
-    : (isEn() ? 'Next surah' : 'السورة التالية');
+    ? (isEn() ? 'Next: ' + sName(nextS). 'التالية: ' + nextS.name)
+   . (isEn() ? 'Next surah'. 'السورة التالية');
 
-  document.title = isEn() ? 'Surah ' + sName(s) + ' | Mushaf' : 'سورة ' + s.name + ' | المصحف';
+  document.title = isEn() ? 'Surah ' + sName(s) + ' | Mushaf'. 'سورة ' + s.name + ' | المصحف';
 
   if(restoreAyah && restoreAyah > 1){
     var target = mushaf.querySelector('.ayah[data-a="' + restoreAyah + '"]');
@@ -487,7 +487,7 @@ function showIndex(){
   document.body.classList.remove('reading');
   $('readView').hidden = true;
   $('indexView').hidden = false;
-  document.title = isEn() ? 'The Holy Quran | Mushaf' : 'القرآن الكريم | المصحف';
+  document.title = isEn() ? 'The Holy Quran | Mushaf'. 'القرآن الكريم | المصحف';
   window.scrollTo(0, 0);
   refreshResume();
 }
@@ -511,7 +511,7 @@ function route(initial){
 function visibleAyah(){
   var el = document.elementFromPoint(Math.min(window.innerWidth / 2, 300), 78);
   if(!el) return 1;
-  var holder = el.closest ? el.closest('[data-a]') : null;
+  var holder = el.closest ? el.closest('[data-a]'). null;
   if(!holder) return 1;
   return +holder.getAttribute('data-a') || 1;
 }
@@ -524,7 +524,7 @@ function updateProgress(){
   var bar = $('readProgress');
   var doc = document.documentElement;
   var max = doc.scrollHeight - window.innerHeight;
-  var p = max > 0 ? (window.scrollY / max) * 100 : 0;
+  var p = max > 0 ? (window.scrollY / max) * 100. 0;
   bar.style.width = Math.max(0, Math.min(100, p)) + '%';
 }
 

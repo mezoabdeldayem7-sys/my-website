@@ -703,7 +703,7 @@ function gradeQuiz(){
     if(isCorrect) score++;
     const status=isCorrect
       ? '<span style="color:#43c98b;font-weight:bold">إجابة صحيحة ✓</span>'
-      : '<span style="color:#ff7373;font-weight:bold">'+(selected?'إجابة غير صحيحة ✗':'لم تتم الإجابة')+'</span>';
+     . '<span style="color:#ff7373;font-weight:bold">'+(selected?'إجابة غير صحيحة ✗':'لم تتم الإجابة')+'</span>';
     details+='<div style="margin-top:9px;padding-top:9px;border-top:1px solid #ffffff14">'+
       '<strong>سؤال '+(index+1)+':</strong> '+status+
       '<div class="quiz-feedback">'+correctAnswers[name].why+'</div></div>';

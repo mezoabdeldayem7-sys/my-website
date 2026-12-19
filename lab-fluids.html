@@ -149,8 +149,8 @@ function drawArrow(ctx,x1,y1,x2,y2,color,w){
   function calc(){
     var V=Math.pow(st.a,3);
     var W=st.rho*V*g, Fmax=st.rf*V*g;
-    var sub = st.rho<=st.rf ? st.rho/st.rf : 1;
-    var Fb = st.rho<=st.rf ? W : Fmax;
+    var sub = st.rho<=st.rf ? st.rho/st.rf. 1;
+    var Fb = st.rho<=st.rf ? W. Fmax;
     return {V:V,W:W,Fb:Fb,Fmax:Fmax,sub:sub,p:st.rf*g*st.d};
   }
   function readouts(){
@@ -210,7 +210,7 @@ function drawArrow(ctx,x1,y1,x2,y2,color,w){
     var el=document.getElementById(id);
     el.addEventListener('input',function(){
       var v=parseFloat(el.value);
-      st[id]= (id==='a')? v/100 : v;
+      st[id]= (id==='a')? v/100. v;
       readouts(); draw();
     });
   });

@@ -162,7 +162,7 @@ function drawArrow(ctx,x1,y1,x2,y2,color,w){
   }
   function readouts(){
     var k=calc();
-    document.getElementById('rV').textContent=(st.r>=1e6? nf(st.r/1e6,2)+' ×10⁶ km' : nf(st.r,0)+' km');
+    document.getElementById('rV').textContent=(st.r>=1e6? nf(st.r/1e6,2)+' ×10⁶ km'. nf(st.r,0)+' km');
     document.getElementById('spV').textContent='×'+st.speed;
     document.getElementById('rSv').textContent=nf(k.v/1000,2)+' km/s';
     document.getElementById('rT').textContent=fmtT(k.T);
@@ -213,7 +213,7 @@ function drawArrow(ctx,x1,y1,x2,y2,color,w){
     ctx.fillText(BODIES[st.body].name, cx, cy+br+16);
     // scale note
     ctx.fillStyle=P.muted; ctx.font='10.5px Arial'; ctx.textAlign='left';
-    ctx.fillText('r = '+(st.r>=1e6? nf(st.r/1e6,2)+'e6 km' : nf(st.r,0)+' km'), 8, H-8);
+    ctx.fillText('r = '+(st.r>=1e6? nf(st.r/1e6,2)+'e6 km'. nf(st.r,0)+' km'), 8, H-8);
   }
   var rEl=document.getElementById('r');
   function applyBody(){
