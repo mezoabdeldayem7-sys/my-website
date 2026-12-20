@@ -1,13 +1,7 @@
 User-agent: *
 Allow: /
 
-# صفحات الحساب والإدارة مش للفهرسة
 Disallow: /admin.html
-Disallow: /account.html
-Disallow: /auth.html
-Disallow: /setting.html
-Disallow: /maintenance.html
-Disallow: /teachers.html
-Disallow: /logout.html
+Disallow: /biology-v2.html
 
 Sitemap: https://mezoabdeldayem7-sys.github.io/my-website/sitemap.xml

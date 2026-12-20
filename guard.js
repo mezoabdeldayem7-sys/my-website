@@ -15,15 +15,6 @@
 (function () {
   "use strict";
 
-  /* صفحة مفتوحة للقراءة: اللي بيكتب <script src="guard.js" data-access="public">
-     الصفحة بتتفتح للزائر من غير حساب، والحارس بيفضل شغال: لو فيه حساب
-     بيفحص الحظر، ولو مفيش حساب مبيحوّلش على تسجيل الدخول. */
-  var PUBLIC_MODE = false;
-  try {
-    var selfEl = document.currentScript || document.querySelector('script[src*="guard.js"]');
-    PUBLIC_MODE = !!(selfEl && selfEl.getAttribute("data-access") === "public");
-  } catch (e) {}
-
   var STORE = "mzk.auth.v1";
   var RETURN_KEY = "mzk.returnTo";
   var SUPABASE_URL = "https://zfxxvxoysxfmpyywtwpv.supabase.co";
@@ -36,7 +27,7 @@
   var RETRY_DELAYS = [700, 1800, 3500]; /* محاولات إضافية لو الشبكة وقعت */
 
   var root = document.documentElement;
-  if (!PUBLIC_MODE) { try { root.style.visibility = "hidden"; } catch (e) {} }
+  try { root.style.visibility = "hidden"; } catch (e) {}
 
   function reveal() {
     try { root.style.visibility = ""; } catch (e) {}
@@ -420,33 +411,14 @@
   function silentCheck() {
     if (checking) return;
     var session = readSession();
-    if (!session) { clearSession(); if (!PUBLIC_MODE) goAuth(); return; }
+    if (!session) { clearSession(); goAuth(); return; }
     checking = true;
     lastCheck = Date.now();
     check(session).then(function (state) {
       checking = false;
       if (state === "banned") { bannedScreen(); return; }
-      if (state === "signedout") { clearSession(); if (!PUBLIC_MODE) goAuth(); return; }
+      if (state === "signedout") { clearSession(); goAuth(); return; }
     }, function () { checking = false; });
-  }
-
-  /* ---------------- وضع الصفحات المفتوحة للقراءة ---------------- */
-
-  /* من غير حساب: الصفحة مفتوحة على طول. بحساب: بنتأكد إنه مش موقوف،
-     ولو الجلسة خلصت بنسيب الزائر يقرا بدل ما نحوله على تسجيل الدخول. */
-  function publicRun() {
-    revealPage();
-    var session = readSession();
-    if (!session) return;
-    ensureFresh(session).then(function (ready) {
-      return check(ready || session);
-    }).then(function (state) {
-      if (state === "banned") { bannedScreen(); return; }
-      if (state === "signedout") { clearSession(); return; }
-      if (state === "error" || !state) return;
-      lastCheck = Date.now();
-      startWatch(session);
-    }, function () {});
   }
 
   function onVisible() {
@@ -468,6 +440,5 @@
     window.addEventListener("focus", onVisible);
   }
 
-  if (PUBLIC_MODE) publicRun();
-  else run();
+  run();
 })();
