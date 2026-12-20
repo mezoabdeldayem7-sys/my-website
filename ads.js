@@ -45,14 +45,33 @@
     debug: window.SITE_ADS_DEBUG === true
   };
 
+  /* صفحات المواد: خانة فوق المحتوى وخانة تحته في كل صفحة مادة.
+   * نفس نمط الرئيسية: العنصر في الصفحة اسمه ads-<page>-top / ads-<page>-bottom
+   * والمكان المحفوظ في قاعدة البيانات اسمه <page>-top / <page>-bottom. */
+  var SUBJECT_PAGES = [
+    "math", "physics", "chemistry", "arabic", "english", "biology", "history",
+    "geography", "geology", "tafsir", "quran", "statistics", "fiqh", "hadith",
+    "tawheed", "mirath", "french", "nahw", "adab", "balagha", "inshaa",
+    "mutalaa", "sarf", "arabic-aam"
+  ];
+  var PAGE_PLACEMENTS = [];
+  for (var sp = 0; sp < SUBJECT_PAGES.length; sp += 1) {
+    PAGE_PLACEMENTS.push(SUBJECT_PAGES[sp] + "-top", SUBJECT_PAGES[sp] + "-bottom");
+  }
+
+  function isPagePlacement(placement) {
+    return PAGE_PLACEMENTS.indexOf(String(placement || "")) !== -1;
+  }
+
   var HOME_PLACEMENTS = ["home-top", "home-middle", "home-bottom", "home-cards"];
   var ALL_PLACEMENTS = [
     "home-top", "home-middle", "home-bottom", "home-cards", "subject-card",
     "all-pages", "lesson-top", "lesson-bottom", "index-after-5",
     "exams-top", "bank-sections", "sidebar", "floating"
-  ];
+  ].concat(PAGE_PLACEMENTS);
   // إعلان كارت مادة واحدة بيتخزن في نفس عمود placement بالشكل: subject-card:physics
   var SUBJECT_PREFIX = "subject-card:";
+
   // أقصى عدد مساحات لنفس المكان المتكرر في الصفحة الواحدة
   var MAX_REPEAT_SLOTS = 3;
 
@@ -298,6 +317,9 @@
       ".site-ads-slot[data-ad-slot=index-after-5]{flex:0 0 100%;width:100%}",
       ".site-ads-slot[data-ad-slot=lesson-top]{margin-top:16px}",
       ".site-ads-slot[data-ad-slot=lesson-bottom]{margin-top:28px;margin-bottom:28px}",
+      /* خانات صفحات المواد: بانر فوق المحتوى وبانر تحته */
+      ".site-ads-slot[data-ad-scope=subject-page]{max-width:min(1160px,92%);padding:0;margin:24px auto 20px}",
+      ".site-ads-slot[data-ad-scope=subject-page][data-ad-slot$='-bottom']{margin:36px auto 30px}",
       ".site-ads-slot[data-ad-slot=exams-top]{margin-top:18px}",
       ".site-ads-slot[data-ad-slot=bank-sections]{margin:26px auto}",
       ".site-ads-slot[data-ad-slot=subject-card]{",
@@ -335,6 +357,11 @@
       "@media print{",
       "  #site-ads-sidebar{display:none!important}",
       "  html.site-ads-sidebar-on{padding-left:0!important}",
+      "}",
+
+      "@media (max-width:760px){",
+      "  .site-ads-slot[data-ad-scope=subject-page]{margin:18px auto 14px}",
+      "  .site-ads-slot[data-ad-scope=subject-page][data-ad-slot$='-bottom']{margin:28px auto 22px}",
       "}",
 
       "@media (max-width:680px){",
@@ -752,6 +779,26 @@
       return;
     }
 
+    /* خانات صفحات المواد: فوق المحتوى (تحت عنوان الصفحة) أو تحت المحتوى (قبل الفوتر).
+     * العنصر موجود في الصفحة نفسها، وده احتياطي لو الصفحة ناقصها العنصر. */
+    if (isPagePlacement(placement)) {
+      var host = findMain();
+      if (!host) {
+        (document.body || document.documentElement).appendChild(slot);
+        return;
+      }
+      if (/-top$/.test(placement)) {
+        var lead = host.firstElementChild;
+        var leadIsHead = lead && (lead.classList.contains("hero") ||
+          lead.classList.contains("lesson-hero") || lead.tagName === "HEADER" || lead.tagName === "H1");
+        if (leadIsHead && lead.nextSibling) host.insertBefore(slot, lead.nextSibling);
+        else host.insertBefore(slot, host.firstChild);
+      } else {
+        host.appendChild(slot);
+      }
+      return;
+    }
+
     // home-bottom (وباقي الأماكن اللي ملهاش موضع خاص)
     if (footer && footer.parentNode) footer.parentNode.insertBefore(slot, footer);
     else if (main) main.appendChild(slot);
@@ -790,10 +837,12 @@
       slot.classList.add("site-ads-slot");
       if (!slot.getAttribute("data-ad-slot")) slot.setAttribute("data-ad-slot", placement);
       if (!slot.getAttribute("data-state")) slot.setAttribute("data-state", "loading");
-      return slot;
+    } else {
+      slot = makeSlot(placement);
+      placeSlot(slot, placement);
     }
-    slot = makeSlot(placement);
-    placeSlot(slot, placement);
+    // خانات صفحات المواد ليها مسافاتها الخاصة (شكل بانر فوق/تحت المحتوى)
+    if (isPagePlacement(placement)) slot.setAttribute("data-ad-scope", "subject-page");
     return slot;
   }
 
@@ -1068,6 +1117,12 @@
       else if (kind === "exams") list.push("exams-top");
       else if (kind === "bank") list.push("bank-sections");
       else if (kind === "list") list.push("index-after-5");
+    }
+
+    // صفحة مادة: خانتين بس بتاعتها (فوق المحتوى وتحت المحتوى)
+    var page = bareName();
+    if (SUBJECT_PAGES.indexOf(page) !== -1) {
+      list.push(page + "-top", page + "-bottom");
     }
 
     list.push("sidebar");

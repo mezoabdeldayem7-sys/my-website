@@ -427,7 +427,7 @@ body.light-mode .dash-dot{stroke:#fff}
               <input id="adId" type="hidden">
               <div class="grid">
                 <div><label for="title">عنوان الإعلان *</label><input id="title" maxlength="100" required><div class="count-hint" id="titleCount">0 / 100</div></div>
-                <div><label for="placement">مكان الظهور</label><select id="placement"><option value="home-top">أعلى الصفحة الرئيسية</option><option value="home-middle">وسط الصفحة الرئيسية</option><option value="home-bottom">أسفل الصفحة الرئيسية</option><option value="home-cards">الرئيسية — بين كروت المواد (بعد الصف الثاني)</option><option value="subject-card">داخل/جنب كارت مادة واحدة في الرئيسية</option><option value="all-pages">كل الصفحات (داخل المحتوى)</option><option value="lesson-top">أعلى صفحة الدرس (تحت العنوان)</option><option value="lesson-bottom">آخر صفحة الدرس (قبل الفوتر)</option><option value="index-after-5">صفحات الفهرس وقوائم الدروس (بعد كل ٥ دروس)</option><option value="exams-top">أعلى صفحة الاختبارات</option><option value="bank-sections">بنوك الأسئلة (بين الأقسام)</option><option value="sidebar">شريط جانبي ثابت (كمبيوتر فقط)</option><option value="floating">إعلان عائم ثابت فوق الصفحات</option><option value="interstitial">شاشة البداية (بتظهر أول ما الموقع يفتح وتتقفل بزر ×)</option></select></div><div id="subjectWrap" class="hidden"><label for="subjectPick">المادة (لإعلان كارت مادة واحدة)</label><select id="subjectPick"><option value="physics">الفيزياء</option><option value="chemistry">الكيمياء</option><option value="biology">الأحياء</option><option value="geology">الجيولوجيا</option><option value="math">الرياضيات</option><option value="history">التاريخ</option><option value="geography">الجغرافيا</option><option value="statistics">الإحصاء</option><option value="english">اللغة الإنجليزية</option><option value="arabic">اللغة العربية (أزهر)</option><option value="arabic-aam">اللغة العربية (عام)</option><option value="french">الفرنساوي</option><option value="quran">القرآن الكريم</option><option value="tafsir">التفسير</option><option value="mirath">الميراث (الفرائض)</option><option value="hadith">الحديث</option><option value="tawheed">التوحيد</option><option value="fiqh">الفقه</option></select></div>
+                <div><label for="placement">مكان الظهور</label><select id="placement"><option value="home-top">أعلى الصفحة الرئيسية</option><option value="home-middle">وسط الصفحة الرئيسية</option><option value="home-bottom">أسفل الصفحة الرئيسية</option><option value="home-cards">الرئيسية — بين كروت المواد (بعد الصف الثاني)</option><option value="subject-card">داخل/جنب كارت مادة واحدة في الرئيسية</option><option value="all-pages">كل الصفحات (داخل المحتوى)</option><option value="lesson-top">أعلى صفحة الدرس (تحت العنوان)</option><option value="lesson-bottom">آخر صفحة الدرس (قبل الفوتر)</option><option value="index-after-5">صفحات الفهرس وقوائم الدروس (بعد كل ٥ دروس)</option><option value="exams-top">أعلى صفحة الاختبارات</option><option value="bank-sections">بنوك الأسئلة (بين الأقسام)</option><option value="sidebar">شريط جانبي ثابت (كمبيوتر فقط)</option><option value="floating">إعلان عائم ثابت فوق الصفحات</option><option value="interstitial">شاشة البداية (بتظهر أول ما الموقع يفتح وتتقفل بزر ×)</option></select></div><div id="subjectWrap" class="hidden"><label for="subjectPick">المادة (لإعلان كارت مادة واحدة)</label><select id="subjectPick"><option value="physics">الفيزياء</option><option value="chemistry">الكيمياء</option><option value="biology">الأحياء</option><option value="geology">الجيولوجيا</option><option value="math">الرياضيات</option><option value="history">التاريخ</option><option value="geography">الجغرافيا</option><option value="statistics">الإحصاء</option><option value="english">اللغة الإنجليزية</option><option value="arabic">اللغة العربية (أزهر)</option><option value="arabic-aam">اللغة العربية (عام)</option><option value="french">الفرنساوي</option><option value="quran">القرآن الكريم</option><option value="tafsir">التفسير</option><option value="mirath">الميراث (الفرائض)</option><option value="hadith">الحديث</option><option value="tawheed">التوحيد</option><option value="fiqh">الفقه</option></select></div><div id="pageSlotHint" class="hidden smallmuted">خانة بانر في صفحة مادة: صورة (صورة المدرس مثلًا) + العنوان «برعاية …» + الوصف (رقم التليفون أو سطر قصير، اختياري) + الرابط اختياري. الخانة مش بتظهر خالص في الصفحة لو مفيش محتوى.</div>
                 <div class="full"><label for="description">وصف الإعلان</label><textarea id="description" maxlength="500"></textarea><div class="count-hint" id="descCount">0 / 500</div></div>
                 <div class="full smallmuted">الإعلان العائم يظل ثابتًا أثناء التمرير والتنقل بين صفحات الموقع، ويمكن للزائر إغلاقه بزر ×.</div>
                 <div class="full">
@@ -611,6 +611,52 @@ const PLACEMENTS = {
 };
 const adFilters = { q:"", placement:"all", status:"all", sort:"newest" };
 
+/* صفحات المواد: خانة فوق المحتوى وخانة تحته في كل صفحة مادة.
+   الأسماء هنا هي نفس الأسماء اللي ads.js بيدور عليها: <page>-top / <page>-bottom */
+const SUBJECT_PAGES = {
+  "math":"الرياضيات", "physics":"الفيزياء", "chemistry":"الكيمياء",
+  "arabic":"اللغة العربية (أزهر)", "english":"اللغة الإنجليزية", "biology":"الأحياء",
+  "history":"التاريخ", "geography":"الجغرافيا", "geology":"الجيولوجيا",
+  "tafsir":"التفسير", "quran":"القرآن الكريم", "statistics":"الإحصاء",
+  "fiqh":"الفقه", "hadith":"الحديث", "tawheed":"التوحيد",
+  "mirath":"الميراث (الفرائض)", "french":"الفرنساوي", "nahw":"النحو",
+  "adab":"الأدب", "balagha":"البلاغة", "inshaa":"الإنشاء",
+  "mutalaa":"المطالعة", "sarf":"الصرف", "arabic-aam":"اللغة العربية (عام)"
+};
+Object.keys(SUBJECT_PAGES).forEach(key => {
+  PLACEMENTS[key + "-top"] = "فوق محتوى صفحة " + SUBJECT_PAGES[key];
+  PLACEMENTS[key + "-bottom"] = "تحت محتوى صفحة " + SUBJECT_PAGES[key];
+});
+
+function isPageSlotPlacement(value) {
+  const raw = String(value || "");
+  return Object.keys(SUBJECT_PAGES).some(key => raw === key + "-top" || raw === key + "-bottom");
+}
+
+/* تضيف خانات صفحات المواد لقوائم الاختيار مرة واحدة عند فتح اللوحة */
+function appendPageSlotOptions(select, topLabel, bottomLabel) {
+  if (!select || select.querySelector("optgroup[data-page-slots]")) return;
+  [["top", topLabel], ["bottom", bottomLabel]].forEach(([where, label]) => {
+    const group = document.createElement("optgroup");
+    group.setAttribute("data-page-slots", where);
+    group.label = label;
+    Object.keys(SUBJECT_PAGES).forEach(key => {
+      const option = document.createElement("option");
+      option.value = key + "-" + where;
+      option.textContent = SUBJECT_PAGES[key];
+      group.appendChild(option);
+    });
+    select.appendChild(group);
+  });
+}
+
+function fillSubjectPagePlacements() {
+  appendPageSlotOptions($("placement"),
+    "خانة فوق المحتوى — صفحات المواد", "خانة تحت المحتوى — صفحات المواد");
+  appendPageSlotOptions($("filterPlacement"),
+    "فوق المحتوى — صفحات المواد", "تحت المحتوى — صفحات المواد");
+}
+
 const SUBJECT_LABELS = {
   "physics":"الفيزياء","chemistry":"الكيمياء","biology":"الأحياء","geology":"الجيولوجيا",
   "math":"الرياضيات","history":"التاريخ","geography":"الجغرافيا","statistics":"الإحصاء",
@@ -642,7 +688,11 @@ function syncSubjectPicker() {
   if (!wrap) return;
   const isSubject = $("placement").value === "subject-card";
   wrap.classList.toggle("hidden", !isSubject);
+  const hint = $("pageSlotHint");
+  if (hint) hint.classList.toggle("hidden", !isPageSlotPlacement($("placement").value));
 }
+
+try { fillSubjectPagePlacements(); } catch (error) { /* القائمة القديمة تكفي لو حصل خطأ */ }
 
 function setText(id, value) { const el = $(id); if (el) el.textContent = value; }
 
@@ -836,8 +886,54 @@ function showCurrentImage(url) {
   clearImageSelection();
 }
 
+/* تصغير صورة الإعلان قبل رفعها (أقصى بُعد 1400px) عشان الصفحة تفتح أسرع.
+   أي مشكلة في المتصفح أو في الصورة: نرفع الملف الأصلي زي ما هو، من غير أي أثر. */
+function prepareAdImage(file) {
+  return new Promise(resolve => {
+    try {
+      if (!file || !/^image\//.test(file.type || "") || /gif|svg/.test(file.type || "")) {
+        return resolve(file);
+      }
+      const url = URL.createObjectURL(file);
+      const image = new Image();
+      let settled = false;
+      const done = value => {
+        if (settled) return;
+        settled = true;
+        try { URL.revokeObjectURL(url); } catch (error) {}
+        resolve(value || file);
+      };
+      image.onerror = () => done(file);
+      image.onload = () => {
+        try {
+          const maxSide = 1400;
+          const biggest = Math.max(image.naturalWidth, image.naturalHeight);
+          const scale = biggest ? Math.min(1, maxSide / biggest) : 1;
+          if (scale >= 0.95 && file.size <= 320 * 1024) return done(file);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+          canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+          const keepAlpha = /png|webp/.test(file.type || "");
+          canvas.toBlob(blob => {
+            if (!blob || blob.size >= file.size) return done(file);
+            const ext = keepAlpha ? "png" : "jpg";
+            done(new File([blob], "ad." + ext, {
+              type: blob.type || (keepAlpha ? "image/png" : "image/jpeg")
+            }));
+          }, keepAlpha ? "image/png" : "image/jpeg", keepAlpha ? undefined : 0.86);
+        } catch (error) { done(file); }
+      };
+      image.src = url;
+    } catch (error) {
+      resolve(file);
+    }
+  });
+}
+
 /* رفع الصورة إلى Storage وإرجاع رابطها العام */
 async function uploadAdImage(file) {
+  file = await prepareAdImage(file);
   const originalExt = (file.name.split(".").pop() || "jpg").toLowerCase();
   const safeExt = /^[a-z0-9]{1,8}$/.test(originalExt) ? originalExt : "jpg";
   const path = `${crypto.randomUUID()}.${safeExt}`;
