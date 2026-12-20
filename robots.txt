@@ -1,7 +1,13 @@
 User-agent: *
 Allow: /
 
-Disallow: /admin.html
-Disallow: /biology-v2.html
+# صفحات مش للفهرسة (حساب/إدارة/صيانة/تحويلات)
+Disallow: /my-website/admin.html
+Disallow: /my-website/auth.html
+Disallow: /my-website/logout.html
+Disallow: /my-website/account.html
+Disallow: /my-website/maintenance.html
+Disallow: /my-website/404.html
+Disallow: /my-website/biology-v2.html
 
 Sitemap: https://mezoabdeldayem7-sys.github.io/my-website/sitemap.xml
