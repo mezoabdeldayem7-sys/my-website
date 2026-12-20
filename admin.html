@@ -328,7 +328,31 @@ body.light-mode .dash-dot{stroke:#fff}
         <input id="password" type="password" autocomplete="current-password" required>
         <div class="actions"><button class="btn" id="loginBtn" type="submit">تسجيل الدخول</button></div>
       </form>
+      <div style="margin-top:12px;text-align:center">
+        <button type="button" id="forgotBtn" style="background:none;border:0;color:#e8bd4c;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline">نسيت كلمة المرور؟</button>
+      </div>
+      <div id="resetPanel" class="hidden" style="margin-top:14px;padding-top:12px;border-top:1px solid #283243">
+        <label for="resetEmail">بريد حساب المسؤول</label>
+        <input id="resetEmail" type="email" dir="ltr" autocomplete="username" placeholder="admin@example.com">
+        <div class="actions"><button class="btn secondary" id="resetSendBtn" type="button">ابعت رابط إعادة التعيين</button></div>
+        <div id="resetMessage" class="notice hidden" role="status"></div>
+      </div>
       <div id="loginMessage" class="notice hidden" role="status"></div>
+    </section>
+
+    <section id="recoveryView" class="card login hidden">
+      <span class="brand-mark">م</span>
+      <h2>كلمة مرور جديدة</h2>
+      <p class="smallmuted">اكتب كلمة المرور الجديدة مرتين. لازم ٨ حروف أو أرقام على الأقل.</p>
+      <label for="newPass">كلمة المرور الجديدة</label>
+      <input id="newPass" type="password" autocomplete="new-password" minlength="8">
+      <label for="newPass2">تأكيد كلمة المرور</label>
+      <input id="newPass2" type="password" autocomplete="new-password" minlength="8">
+      <div class="actions"><button class="btn" id="savePassBtn" type="button">احفظ كلمة المرور</button></div>
+      <div style="margin-top:12px;text-align:center">
+        <button type="button" id="recoveryBack" style="background:none;border:0;color:#e8bd4c;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline">رجوع لتسجيل الدخول</button>
+      </div>
+      <div id="recoveryMessage" class="notice hidden" role="status"></div>
     </section>
 
     <main id="dashboard" class="hidden">
@@ -1035,8 +1059,15 @@ async function handleSession(session) {
 }
 
 /* استعادة جلسة الدخول عند فتح الصفحة */
+const recoveryHash = new URLSearchParams((location.hash || "").replace(/^#/, ""));
+const recoveryError = recoveryHash.get("error_code") || recoveryHash.get("error") || "";
+const isRecoveryLink = recoveryHash.get("type") === "recovery" ||
+  /type=recovery/.test(location.hash || "") || /type=recovery/.test(location.search || "") ||
+  /otp_expired|access_denied/.test(recoveryError);
 const { data: sessionResult, error: sessionError } = await supabase.auth.getSession();
-if (sessionError) {
+if (isRecoveryLink) {
+  showRecovery();
+} else if (sessionError) {
   showLogin();
   message("loginMessage", friendlyError(sessionError), "error");
 } else {
@@ -1045,10 +1076,110 @@ if (sessionError) {
 
 /* متابعة تسجيل الدخول والخروج */
 supabase.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    showRecovery();
+    return;
+  }
   if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "TOKEN_REFRESHED") {
     setTimeout(() => handleSession(session), 0);
   }
 });
+
+/* MZK_RESET_V1 — استرجاع كلمة مرور المسؤول */
+function showRecovery() {
+  loginView.classList.add("hidden");
+  dashboard.classList.add("hidden");
+  logoutBtn.classList.add("hidden");
+  const rv = $("recoveryView");
+  if (rv) rv.classList.remove("hidden");
+  setConnection("رابط إعادة تعيين كلمة المرور");
+  const back = $("recoveryBack");
+  if (back && !back.dataset.wired) {
+    back.dataset.wired = "1";
+    back.addEventListener("click", () => {
+      const r = $("recoveryView");
+      if (r) r.classList.add("hidden");
+      clearMessage("recoveryMessage");
+      showLogin();
+    });
+  }
+  if (/otp_expired|access_denied/.test(recoveryHash.get("error_code") || recoveryHash.get("error") || "")) {
+    message("recoveryMessage", "الرابط ده انتهت صلاحيته أو اتستخدم قبل كده. اطلب رابط جديد من صفحة الدخول.", "error");
+  }
+}
+
+const forgotBtn = $("forgotBtn");
+const resetPanel = $("resetPanel");
+if (forgotBtn && resetPanel) {
+  forgotBtn.addEventListener("click", () => {
+    resetPanel.classList.toggle("hidden");
+    if (!resetPanel.classList.contains("hidden")) {
+      const re = $("resetEmail");
+      if (re && !re.value) re.value = ($("email").value || "").trim();
+      if (re) re.focus();
+    }
+  });
+}
+
+if ($("resetSendBtn")) {
+  $("resetSendBtn").addEventListener("click", async () => {
+    const btn = $("resetSendBtn");
+    const email = (($("resetEmail") && $("resetEmail").value) || ($("email") && $("email").value) || "").trim();
+    clearMessage("resetMessage");
+    if (!email || email.indexOf("@") < 1) {
+      message("resetMessage", "اكتب بريد حساب المسؤول الأول.", "error");
+      return;
+    }
+    const oldLabel = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "بنبعت...";
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: location.origin + location.pathname
+      });
+      if (error) throw error;
+      message("resetMessage", "لو البريد ده مسجل عندنا هيوصلك رابط إعادة التعيين خلال دقيقة. راجع الوارد والسبام كمان.", "success");
+    } catch (error) {
+      message("resetMessage", friendlyError(error), "error");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = oldLabel;
+    }
+  });
+}
+
+if ($("savePassBtn")) {
+  $("savePassBtn").addEventListener("click", async () => {
+    const btn = $("savePassBtn");
+    const p1 = $("newPass").value;
+    const p2 = $("newPass2").value;
+    clearMessage("recoveryMessage");
+    if (p1.length < 8) {
+      message("recoveryMessage", "كلمة المرور لازم ٨ حروف أو أرقام على الأقل.", "error");
+      return;
+    }
+    if (p1 !== p2) {
+      message("recoveryMessage", "كلمتين المرور مش زي بعض.", "error");
+      return;
+    }
+    const oldLabel = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "بنحفظ...";
+    try {
+      const { error } = await supabase.auth.updateUser({ password: p1 });
+      if (error) throw error;
+      await supabase.auth.signOut();
+      const rv = $("recoveryView");
+      if (rv) rv.classList.add("hidden");
+      showLogin();
+      message("loginMessage", "اتغيرت كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.", "success");
+    } catch (error) {
+      message("recoveryMessage", friendlyError(error), "error");
+      btn.disabled = false;
+      btn.textContent = oldLabel;
+    }
+  });
+}
 
 $("loginForm").addEventListener("submit", async event => {
   event.preventDefault();

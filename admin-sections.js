@@ -1147,6 +1147,8 @@ function mountUsers(container) {
         <div class="st-foot">
           <div class="smallmuted">اتسجل: ${fmtDate(r.created_at)}${r.last_sign_in_at ? " · آخر دخول: " + fmtDate(r.last_sign_in_at) : " · لسه ما دخلش"}</div>
           <div class="smallmuted">${r.exams_taken ? `امتحانات: ${num(r.exams_taken)} · آخر درجة: ${num(r.last_exam_score)}/${num(r.last_exam_total)}` : "مفيش امتحانات محلولة"}</div>
+          <input data-nameinput="${esc(r.id)}" type="text" value="${esc(r.full_name || "")}" placeholder="اسم الطالب" aria-label="اسم الطالب" style="max-width:170px">
+          <button class="st-btn" data-savename="${esc(r.id)}" type="button">حفظ الاسم</button>
           <select data-track="${esc(r.id)}" style="max-width:150px">
             ${TRACK_OPTIONS.map(([v, l]) => `<option value="${v}" ${r.track === v ? "selected" : ""}>${l}</option>`).join("")}
           </select>
@@ -1185,6 +1187,36 @@ function mountUsers(container) {
 
     list.querySelectorAll("[data-results]").forEach(btn => {
       btn.addEventListener("click", () => openResults(btn.dataset.results, btn.dataset.name));
+    });
+
+    list.querySelectorAll("[data-savename]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const id = btn.dataset.savename;
+        const inp = list.querySelector(`[data-nameinput="${id}"]`);
+        const val = inp ? inp.value.trim() : "";
+        if (val.length < 2) { toast("اكتب اسم صحيح (حرفين على الأقل)", "error"); return; }
+        btn.disabled = true;
+        const oldLabel = btn.textContent;
+        btn.textContent = "…";
+        try {
+          const { data, error } = await sb.rpc("admin_set_student_name", { p_user_id: id, p_full_name: val });
+          if (error) throw error;
+          if (data && data.ok === false) throw new Error(data.error || "failed");
+          toast("اتحفظ الاسم");
+          logAction("تعديل اسم الطالب", val, null);
+          await load();
+        } catch (e) {
+          const m = String((e && (e.message || e.error_description)) || e);
+          if (/could not find the function|schema cache/i.test(m)) toast("دالة تعديل الاسم لسه مش موجودة على القاعدة.", "error");
+          else if (/bad_name/.test(m)) toast("الاسم قصير أوي.", "error");
+          else if (/name_too_long/.test(m)) toast("الاسم طويل أوي (٦٠ حرف كحد أقصى).", "error");
+          else if (/admin_account/.test(m)) toast("مش مسموح تعدّل اسم حساب أدمن من هنا.", "error");
+          else toast(describe(e), "error");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = oldLabel;
+        }
+      });
     });
 
     list.querySelectorAll("[data-pass]").forEach(btn => {
