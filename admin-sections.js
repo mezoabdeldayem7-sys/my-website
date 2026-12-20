@@ -1514,7 +1514,8 @@ const BANKS = [
   ["sarf-question-bank", "الصرف"],
   ["statistics-question-bank", "الإحصاء"],
   ["tafsir-question-bank", "التفسير"],
-  ["tawheed-question-bank", "التوحيد"]
+  ["tawheed-question-bank", "التوحيد"],
+  ["nusus-appendix", "ملحق تدريبات النصوص"]
 ];
 
 function bankLabel(scope) {
@@ -1654,7 +1655,7 @@ function mountCodes(container) {
       (data || []).forEach(r => { map[r.scope] = r.is_paid; });
       host.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">` +
         BANKS.filter(b => b[0] !== "*").map(([scope, label]) => {
-          const paid = map[scope] !== false;
+          const paid = scope === "nusus-appendix" ? map[scope] === true : map[scope] !== false;
           return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px">
             <span>${esc(label)}</span>
             <button class="st-btn ${paid ? "danger" : "ok"}" data-bank="${esc(scope)}" data-paid="${paid ? "0" : "1"}" type="button">${paid ? "مدفوع" : "مجاني"}</button>

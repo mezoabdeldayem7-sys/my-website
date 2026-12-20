@@ -12,8 +12,12 @@
   var SUPABASE_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
   var WA = "https://wa.me/201098714097";
 
-  var scope = (location.pathname.split("/").pop() || "").replace(/\.html?$/i, "");
-  if (!/question-bank$/.test(scope)) return;
+  var scriptEl = document.currentScript || document.querySelector('script[src*="bank-lock.js"]');
+  var scope = (scriptEl && scriptEl.getAttribute("data-scope")) ||
+    (location.pathname.split("/").pop() || "").replace(/\.html?$/i, "");
+  var SECTION_SCOPE = "nusus-appendix";   /* ملحق تدريبات النصوص: قفل القسم جوه الصفحة، مش الصفحة كلها */
+  var sectionMode = scope === SECTION_SCOPE;
+  if (!sectionMode && !/question-bank$/.test(scope)) return;
 
   var BANK_LABEL = {
     "adab-question-bank": "بنك أسئلة الأدب",
@@ -36,12 +40,13 @@
     "sarf-question-bank": "بنك أسئلة الصرف",
     "statistics-question-bank": "بنك أسئلة الإحصاء",
     "tafsir-question-bank": "بنك أسئلة التفسير",
-    "tawheed-question-bank": "بنك أسئلة التوحيد"
+    "tawheed-question-bank": "بنك أسئلة التوحيد",
+    "nusus-appendix": "ملحق تدريبات النصوص"
   };
   var bankName = BANK_LABEL[scope] || "بنك الأسئلة";
 
   var root = document.documentElement;
-  try { root.style.visibility = "hidden"; } catch (e) {}
+  if (!sectionMode) { try { root.style.visibility = "hidden"; } catch (e) {} }
 
   function reveal() { try { root.style.visibility = ""; } catch (e) {} }
 
@@ -149,6 +154,8 @@
     ".mzk-support a{color:#e9c46a;text-decoration:none;border-bottom:1px dashed rgba(233,196,106,.55)}",
     ".mzk-alt{margin-top:12px;text-align:center;font-size:12.5px}",
     ".mzk-alt button{background:none;border:0;color:#9fb0c4;font-family:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline}",
+    ".mzk-lock-inline{position:static;inset:auto;display:block;background:transparent;padding:0;margin:8px 0 0;overflow:visible}",
+    ".mzk-lock-inline .mzk-lock-card{margin:0 auto;max-width:620px;background:transparent;border:0;box-shadow:none;padding:4px 0 0}",
     ".mzk-code{margin-top:12px;display:none}",
     ".mzk-code.on{display:block}"
   ].join("");
@@ -169,12 +176,12 @@
     return "";
   }
 
-  function render(info, session) {
+  function render(info, session, mount) {
     var paint = function () {
       var style = document.createElement("style");
       style.textContent = CSS;
       (document.head || root).appendChild(style);
-      root.className = (root.className ? root.className + " " : "") + "mzk-lock-on";
+      if (!mount) root.className = (root.className ? root.className + " " : "") + "mzk-lock-on";
 
       var req = info && info.request;
       var price = info && info.price != null ? info.price : 60;
@@ -215,7 +222,7 @@
       }
 
       var wrap = document.createElement("div");
-      wrap.className = "mzk-lock";
+      wrap.className = "mzk-lock" + (mount ? " mzk-lock-inline" : "");
       wrap.innerHTML = '<div class="mzk-lock-card">' +
         '<div class="mzk-lock-ico">' + ICON + "</div>" +
         "<h1>افتح " + esc(bankName) + "</h1>" +
@@ -249,7 +256,7 @@
         '<button class="mzk-btn" id="mzk-code-btn" type="button" style="background:#2a3342;color:#e8eef7">تأكيد الكود</button>' +
         '<div class="mzk-msg" id="mzk-code-msg"></div></div>' +
         "</div>";
-      root.appendChild(wrap);
+      (mount || root).appendChild(wrap);
 
       var msg = wrap.querySelector("#mzk-msg");
       function say(text, ok) {
@@ -367,7 +374,45 @@
     else document.addEventListener("DOMContentLoaded", paint);
   }
 
+  /* ---------- وضع الملحق: نقفل قسم #l19 بس، وباقي صفحة النصوص بيفضل مفتوح ---------- */
+  function appendixBody(sec) {
+    var kids = [];
+    for (var i = 0; i < sec.children.length; i++) {
+      var el = sec.children[i];
+      if (/^H2$/.test(el.tagName)) continue;   /* عنوان الملحق بيفضل ظاهر */
+      kids.push(el);
+    }
+    return kids;
+  }
+  function hideAppendix(sec) {
+    appendixBody(sec).forEach(function (el) { el.style.display = "none"; });
+  }
+  function lockAppendix(info, s) {
+    var sec = document.getElementById("l19");
+    if (!sec) { reveal(); return; }
+    hideAppendix(sec);
+    var mount = document.createElement("div");
+    mount.id = "mzk-appendix-lock";
+    sec.appendChild(mount);
+    render(info, s, mount);
+  }
+  function gateAppendix() {
+    var sec = document.getElementById("l19");
+    if (!sec) return;                          /* مفيش قسم؟ الصفحة تفضل زي ما هي */
+    var s = readSession();
+    if (!s) { hideAppendix(sec); return; }     /* الحارس بيرجّعه لتسجيل الدخول */
+    call("/rest/v1/rpc/my_access", s.access_token, { p_scope: scope }).then(function (res) {
+      if (!res || res.status === 401) { reveal(); return; }   /* مشكلة شبكة؟ منقفلش على الطالب */
+      var d = res.data || {};
+      if (d.paid === false || d.active === true) { reveal(); return; }
+      call("/rest/v1/rpc/get_bank_payment_info", s.access_token, { p_scope: scope }).then(function (info) {
+        lockAppendix((info && info.ok && info.data) ? info.data : null, s);
+      }, function () { lockAppendix(null, s); });
+    });
+  }
+
   function run() {
+    if (sectionMode) { gateAppendix(); return; }
     var s = readSession();
     if (!s) { reveal(); return; }   // الحارس بيتعامل مع اللي مش مسجل
 
