@@ -335,17 +335,11 @@ header{padding:0 14px;min-height:64px}
     return /^01[0125]\d{8}$/.test(v) ? v : "";
   }
 
-  // بعد الدخول: نرجع للصفحة اللي كان فيها، وإلا نروح لصفحة حسابي
+  // بعد الدخول أو إنشاء الحساب: نروح للصفحة الرئيسية على طول
   function afterSignIn() {
     var go = function () {
-      var back = "";
-      try { back = sessionStorage.getItem("mzk.returnTo") || ""; } catch (e) {}
-      if (back && /^[\w./?=&%#-]+$/.test(back) && back.indexOf("auth.html") === -1) {
-        try { sessionStorage.removeItem("mzk.returnTo"); } catch (e) {}
-        location.href = back;
-        return;
-      }
-      location.href = "account.html";
+      try { sessionStorage.removeItem("mzk.returnTo"); } catch (e) {}
+      location.href = "index.html";
     };
 
     // لو الرقم اتكتب في التسجيل وماحصلش حفظه وقتها، نحاول نحفظه دلوقتي
@@ -470,7 +464,7 @@ header{padding:0 14px;min-height:64px}
       busy($("btnReset"), false);
       $("formReset").reset();
       say("كلمة السر اتغيرت ✅ بنوديك لحسابك…", "ok");
-      setTimeout(function () { location.href = "account.html"; }, 1200);
+      setTimeout(function () { location.href = "index.html"; }, 1200);
     }).catch(function () {
       busy($("btnReset"), false);
       say("مش قادر أحفظ كلمة السر. افتح لينك الاستعادة تاني من الإيميل وجرّب.");
@@ -505,7 +499,7 @@ header{padding:0 14px;min-height:64px}
         say("افتح لينك الاستعادة اللي وصلك على الإيميل عشان تكتب كلمة سر جديدة.", "ok");
         return;
       }
-      if (A.session()) { location.replace("account.html"); return; }
+      if (A.session()) { location.replace("index.html"); return; }
       if (mode === "forgot") { show("forgot"); return; }
       if (mode === "banned") {
         show("login");
