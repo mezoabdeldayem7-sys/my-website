@@ -169,6 +169,139 @@
   }
   function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
 
+  /* ---------- النسخة العامة: الزائر بيشوف اسم البنك وعدده ونوعه وزر «افتح البنك» ---------- */
+
+  var PUB_CSS = [
+    ".mzk-pub{max-width:820px;margin:28px auto 50px;padding:0 18px;direction:rtl;box-sizing:border-box;",
+    "font-family:Cairo,Tajawal,system-ui,-apple-system,'Segoe UI',sans-serif}",
+    ".mzk-pub-card{background:#111824;border:1px solid rgba(233,196,106,.22);border-radius:22px;",
+    "padding:30px 24px;text-align:center;box-shadow:0 22px 60px #0006}",
+    ".mzk-pub-ico{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;",
+    "justify-content:center;background:rgba(233,196,106,.10);border:1px solid rgba(233,196,106,.30)}",
+    ".mzk-pub-card h2{margin:0 0 10px;font-size:23px;line-height:1.45;color:#e9c46a;font-weight:800}",
+    ".mzk-pub-card .mzk-pub-text{margin:0 auto 16px;max-width:640px;font-size:14.5px;line-height:1.95;color:#aeb9c9}",
+    ".mzk-pub-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 20px;padding:0}",
+    ".mzk-pub-list li{font-size:13px;color:#f2e3b6;background:rgba(233,196,106,.10);",
+    "border:1px solid rgba(233,196,106,.28);border-radius:10px;padding:7px 12px}",
+    ".mzk-pub-btn{font-family:inherit;font-size:16px;font-weight:800;color:#1a1206;background:#e9c46a;",
+    "border:0;border-radius:14px;padding:15px 34px;cursor:pointer;transition:.18s}",
+    ".mzk-pub-btn:hover{background:#f0d489}",
+    ".mzk-pub-note{margin:14px 0 0;font-size:12.5px;color:#8d99ab;line-height:1.9}"
+  ].join("");
+
+  function pubStyle() {
+    if (document.getElementById("mzk-pub-style")) return;
+    var st = document.createElement("style");
+    st.id = "mzk-pub-style";
+    st.textContent = PUB_CSS;
+    (document.head || root).appendChild(st);
+  }
+
+  function openBank() {
+    try {
+      sessionStorage.setItem("mzk.returnTo", location.pathname.split("/").pop() + (location.search || ""));
+    } catch (e) {}
+    location.href = "auth.html";
+  }
+
+  function publicCard(opts) {
+    opts = opts || {};
+    var chips = opts.chips || [];
+    var list = chips.length ? '<ul class="mzk-pub-list">' + chips.map(function (c) {
+      return "<li>" + esc(c) + "</li>";
+    }).join("") + "</ul>" : "";
+    var hTag = opts.h1 ? "h1" : "h2";
+    var wrap = document.createElement("section");
+    wrap.className = "mzk-pub";
+    wrap.id = "mzk-public";
+    wrap.innerHTML = '<div class="mzk-pub-card">' +
+      '<div class="mzk-pub-ico">' + ICON + "</div>" +
+      "<" + hTag + ">افتح " + esc(opts.title || bankName) + "</" + hTag + ">" +
+      (opts.text ? '<p class="mzk-pub-text">' + esc(opts.text) + "</p>" : "") +
+      list +
+      '<button class="mzk-pub-btn" type="button" id="mzk-pub-open">' + esc(opts.button || "افتح البنك") + "</button>" +
+      '<p class="mzk-pub-note">الأسئلة والإجابات مش ظاهرة للزائر. سجّل دخولك وارجع لنفس الصفحة، ولو البنك مدفوع هتلاقي طريقة الدفع فيها.</p>' +
+      "</div>";
+    var btn = wrap.querySelector("#mzk-pub-open");
+    if (btn) btn.addEventListener("click", openBank);
+    return wrap;
+  }
+
+  function metaDesc() {
+    var m = document.querySelector('meta[name="description"]');
+    return m ? String(m.getAttribute("content") || "").replace(/\s+/g, " ").trim() : "";
+  }
+
+  /* الصفحة العامة: بنسيب الهيدر والعنوان (اسم البنك وعدده ونوعه) والفوتر،
+     وبنشيل أي حاجة فيها أسئلة أو أدوات، وبنحط كارت الفتح. */
+  function publicPreview() {
+    reveal();
+    var go = function () {
+      try { paintPublic(); } catch (e) { try { console.error("mzk public preview:", e); } catch (x) {} }
+    };
+    if (document.body) go();
+    else document.addEventListener("DOMContentLoaded", go);
+  }
+
+  var STOP_CLASS = /\b(main|body|layout|content|wrap|container)\b/;
+
+  /* بنخفي صناديق الأسئلة بس، ونسيب عنوان البنك ووصفه وأقسامه زي ما هي. */
+  function hideQuestions() {
+    [".toolbar", ".sidebar", ".cta-row", ".checkQuiz", ".qStatus", ".filters", ".quiz-filters", "#qlist", ".exambar"].forEach(function (sel) {
+      [].forEach.call(document.querySelectorAll(sel), function (el) { el.style.display = "none"; });
+    });
+    [].forEach.call(document.querySelectorAll(".bank-items"), function (bi) {
+      var box = bi;
+      while (box.parentElement && !/^(MAIN|BODY)$/.test(box.parentElement.tagName) &&
+        !STOP_CLASS.test(String(box.parentElement.className || ""))) {
+        box = box.parentElement;
+      }
+      box.style.display = "none";
+      /* عنوان فوقه على طول ومفيش تحته حاجة بعد ما اتقفل؟ يتشال معاه */
+      var prev = box.previousElementSibling;
+      if (prev && /^(H2|H3)$/.test(prev.tagName)) prev.style.display = "none";
+    });
+  }
+
+  function visible(el) {
+    if (!el) return false;
+    var p = el;
+    while (p && p !== document.body) {
+      if (p.style && p.style.display === "none") return false;
+      p = p.parentElement;
+    }
+    return true;
+  }
+
+  function paintPublic() {
+    pubStyle();
+    hideQuestions();
+
+    var hasHeading = visible(document.querySelector("h1"));
+    var chips = [].map.call(document.querySelectorAll(".hero-meta .meta-chip"), function (el) {
+      return String(el.textContent || "").replace(/\s+/g, " ").trim();
+    }).filter(Boolean);
+    var heroP = document.querySelector(".hero-card p");
+    var text = heroP ? String(heroP.textContent || "").replace(/\s+/g, " ").trim() : "";
+    if (!text) text = metaDesc();
+
+    var card = publicCard({
+      title: bankName,
+      text: hasHeading ? "" : text,
+      chips: hasHeading ? [] : chips,
+      h1: !hasHeading
+    });
+
+    var host = document.querySelector(".layout") || document.querySelector("main") ||
+      document.querySelector(".wrap") || document.body;
+    var foot = document.querySelector("footer");
+    if (host === document.body && foot && foot.parentNode === document.body) {
+      document.body.insertBefore(card, foot);
+    } else {
+      host.appendChild(card);
+    }
+  }
+
   function statusText(st) {
     if (st === "new") return "طلبك وصل وبيتراجع. البنك هيفتح على حسابك أول ما الدفع يتأكد.";
     if (st === "approved") return "طلبك اتقبل والبنك اتفتح على حسابك. حدّث الصفحة.";
@@ -400,7 +533,15 @@
     var sec = document.getElementById("l19");
     if (!sec) return;                          /* مفيش قسم؟ الصفحة تفضل زي ما هي */
     var s = readSession();
-    if (!s) { hideAppendix(sec); return; }     /* الحارس بيرجّعه لتسجيل الدخول */
+    if (!s) {                              /* زائر: الملحق مقفول بكارت فتح، وباقي الدرس مفتوح */
+      hideAppendix(sec);
+      reveal();
+      pubStyle();
+      var mount = document.createElement("div");
+      sec.appendChild(mount);
+      mount.appendChild(publicCard({ title: "ملحق تدريبات النصوص", button: "افتح الملحق" }));
+      return;
+    }
     call("/rest/v1/rpc/my_access", s.access_token, { p_scope: scope }).then(function (res) {
       if (!res || res.status === 401) { reveal(); return; }   /* مشكلة شبكة؟ منقفلش على الطالب */
       var d = res.data || {};
@@ -414,7 +555,7 @@
   function run() {
     if (sectionMode) { gateAppendix(); return; }
     var s = readSession();
-    if (!s) { reveal(); return; }   // الحارس بيتعامل مع اللي مش مسجل
+    if (!s) { publicPreview(); return; }   /* زائر: اسم البنك وعدده ونوعه وزر الفتح */
 
     call("/rest/v1/rpc/my_access", s.access_token, { p_scope: scope }).then(function (res) {
       if (!res) { reveal(); return; }            // مشكلة شبكة؟ منقفلش الموقع على الطالب
