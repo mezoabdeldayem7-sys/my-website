@@ -497,7 +497,6 @@
     if (!cards.length) return;
     var A = null;
     try { A = (typeof ANSWERS !== "undefined") ? ANSWERS : null; } catch (e) { A = null; }
-    if (!A) return;
 
     [].slice.call(cards).forEach(function (card) {
       if (card.dataset.iqBound) return;
@@ -519,8 +518,11 @@
       });
       btn.addEventListener("click", function () {
         if (picked === null || card.dataset.locked) return;
-        var right = A[n];
-        if (right === undefined) return;
+        /* الإجابة الصحيحة: من الكارت نفسه (data-answer) لو موجودة، وإلا من خريطة الصفحة القديمة */
+        var right = (card.dataset.answer !== undefined && card.dataset.answer !== "")
+          ? Number(card.dataset.answer)
+          : (A ? A[n] : undefined);
+        if (right === undefined || isNaN(right)) return;
         card.dataset.locked = "1";
         opts.forEach(function (b) {
           var k = Number(b.dataset.k);

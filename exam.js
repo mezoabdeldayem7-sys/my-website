@@ -2,6 +2,53 @@
   "use strict";
   var D = window.EXAM_DATA;
   var KEY = "examBest_v1";
+
+  /* ---------- تسجيل نتيجة الطالب في قاعدة البيانات ---------- */
+  var SB_URL = "https://zfxxvxoysxfmpyywtwpv.supabase.co";
+  var SB_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
+  var SESSION_KEY = "mzk.auth.v1";
+  var SUBJECT_BY_PREFIX = {
+    exam: "الفيزياء", chemistry: "الكيمياء", biology: "الأحياء", geology: "الجيولوجيا",
+    math: "الرياضيات", statistics: "الإحصاء", geography: "الجغرافيا", history: "التاريخ",
+    english: "الإنجليزية", french: "الفرنسية", arabic: "اللغة العربية", aam: "اللغة العربية (عام)",
+    nahw: "النحو", sarf: "الصرف", balagha: "البلاغة", adab: "الأدب", inshaa: "الإنشاء",
+    mutalaa: "المطالعة", tafsir: "التفسير", quran: "القرآن الكريم", fiqh: "الفقه",
+    hadith: "الحديث", tawheed: "التوحيد", mirath: "الميراث"
+  };
+
+  function examPageCode() {
+    return (location.pathname.split("/").pop() || "").replace(/\.html?$/i, "");
+  }
+  function examSubject(code) {
+    var prefix = String(code).split("-")[0];
+    return SUBJECT_BY_PREFIX[prefix] || prefix;
+  }
+  function saveAttempt(score, total, used) {
+    try {
+      var raw = localStorage.getItem(SESSION_KEY);
+      var s = raw ? JSON.parse(raw) : null;
+      if (!s || !s.access_token) return;
+      var code = examPageCode();
+      var title = (document.title || "").split("|")[0].trim();
+      fetch(SB_URL + "/rest/v1/rpc/log_exam_attempt", {
+        method: "POST",
+        headers: {
+          "apikey": SB_KEY,
+          "Authorization": "Bearer " + s.access_token,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          p_code: code,
+          p_title: title,
+          p_subject: examSubject(code),
+          p_chapter: D.ch == null ? "" : String(D.ch),
+          p_score: score,
+          p_total: total,
+          p_used: used
+        })
+      }).catch(function () {});
+    } catch (e) {}
+  }
   var qs = D.qs;
   var n = qs.length;
   var answers = new Array(n).fill(null);
@@ -116,6 +163,7 @@
     var pct = Math.round((score / n) * 100);
     var used = Math.min(D.minutes * 60, Math.round((Date.now() - startedAt) / 1000));
     lastScore = { score: score, pct: pct, used: used };
+    saveAttempt(score, n, used);
 
     var best = readBest();
     var prev = best[D.ch] || null;

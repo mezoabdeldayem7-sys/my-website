@@ -404,3 +404,17 @@
     }).catch(loadAdsEngine);
 
 })();
+
+/* ظهور المحتوى: بيقرا من اللوحة الصفحات اللي اتخفت ويقفلها/يشيل لينكها */
+(function () {
+  try {
+    var f = (location.pathname.split("/").pop() || "").toLowerCase();
+    if (f === "admin.html" || f === "maintenance.html" || f === "auth.html") return;
+    if (window.__mzkContentVis) return;
+    window.__mzkContentVis = 1;
+    var s = document.createElement("script");
+    s.src = "content-visibility.js?v=1";
+    s.defer = true;
+    (document.head || document.documentElement).appendChild(s);
+  } catch (e) {}
+})();

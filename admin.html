@@ -297,7 +297,7 @@ body.light-mode .dash-dot{stroke:#fff}
       <button class="nav-item" data-section="payments"><span>◈</span> طلبات الدفع</button>
       <button class="nav-item" data-section="ads"><span>▣</span> الإعلانات</button>
       <button class="nav-item" data-section="teachers"><span>✧</span> المدرسون والسناتر</button>
-      <button class="nav-item" data-section="quizzes"><span>☷</span> الاختبارات والأسئلة</button>
+      <button class="nav-item" data-section="banks"><span>▤</span> بنوك الأسئلة</button>
       <button class="nav-item" data-section="reports"><span>▥</span> الإحصائيات والتقارير</button>
       <button class="nav-item" data-section="settings"><span>⚙</span> إعدادات الموقع</button>
       <button class="nav-item" data-section="security"><span>◇</span> الصلاحيات والأمان</button>
@@ -476,7 +476,7 @@ body.light-mode .dash-dot{stroke:#fff}
       <section class="dashboard-section hidden" id="section-codes"></section>
       <section class="dashboard-section hidden" id="section-payments"></section>
       <section class="dashboard-section hidden" id="section-teachers"><section class="card future-card"><div class="future-icon">✧</div><h2>المدرسون والسناتر</h2><p>إضافة ملفات المدرسين والسناتر، وتعديل بيانات التواصل والتخصصات، وإدارة ظهورهم في دليل الموقع.</p><span class="future-tag">هيكل القسم جاهز — الوظائف قيد التطوير</span></section></section>
-      <section class="dashboard-section hidden" id="section-quizzes"><section class="card future-card"><div class="future-icon">☷</div><h2>الاختبارات والأسئلة</h2><p>إدارة بنوك الأسئلة والاختبارات، وتحديد الدرجات والإجابات الصحيحة والتفسيرات، ومراجعة نتائج الطلاب.</p><span class="future-tag">هيكل القسم جاهز — الوظائف قيد التطوير</span></section></section>
+      <section class="dashboard-section hidden" id="section-banks"><section class="card future-card"><div class="future-icon">☷</div><h2>الاختبارات والأسئلة</h2><p>إدارة بنوك الأسئلة والاختبارات، وتحديد الدرجات والإجابات الصحيحة والتفسيرات، ومراجعة نتائج الطلاب.</p><span class="future-tag">هيكل القسم جاهز — الوظائف قيد التطوير</span></section></section>
       <section class="dashboard-section hidden" id="section-reports">
         <section class="card">
           <div class="toolbar"><div><h2 style="margin:0">مركز إحصائيات الزوار</h2><div class="smallmuted">الزوار والمشاهدات باليوم والشهر والسنة (بتوقيت القاهرة).</div></div><button id="refreshDaily" class="btn secondary" type="button">تحديث</button></div>
@@ -774,7 +774,7 @@ function applyAdminTheme(theme) {
 
 const sectionTitles = {
   dash:"لوحة القيادة",overview:"الرئيسية",content:"المواد والدروس",users:"إدارة الطلاب",ads:"الإعلانات",
-  teachers:"المدرسون والسناتر",quizzes:"الاختبارات والأسئلة",
+  teachers:"المدرسون والسناتر",banks:"بنوك الأسئلة",quizzes:"الاختبارات والأسئلة",
   reports:"الإحصائيات والتقارير",settings:"إعدادات الموقع",security:"الصلاحيات والأمان"
 };
 
@@ -2503,6 +2503,8 @@ updateLivePreview();
 </script>
 
 <!-- أقسام اللوحة الجديدة: المواد والدروس، المدرسون والسناتر، الاختبارات، الإعدادات، الصلاحيات، المستخدمون -->
-<script type="module" src="admin-sections.js?v=12"></script>
+<script src="admin-banks.js?v=1"></script>
+<script src="admin-content.js?v=1"></script>
+<script type="module" src="admin-sections.js?v=13"></script>
 </body>
 </html>

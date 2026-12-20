@@ -1061,6 +1061,24 @@ function mountUsers(container) {
         <button class="btn secondary" id="${p}-drefresh" type="button">تحديث</button>
       </div>
       <div id="${p}-deleted"><div class="smallmuted">بتحميل…</div></div>
+    </section>
+
+    <section class="card" id="${p}-examCard">
+      <div class="toolbar">
+        <div><h2 style="margin:0">نتائج الامتحانات</h2><div class="smallmuted">كل امتحان اتسلّم على الموقع: عدد المحاولات والطلاب ومتوسط النتيجة. اضغط «النتائج» جنب أي طالب لعرض درجاته.</div></div>
+        <button class="btn secondary" id="${p}-examRefresh" type="button">تحديث</button>
+      </div>
+      <div id="${p}-examMsg"></div>
+      <div class="vtable-box"><table class="vtable"><thead><tr><th>الامتحان</th><th>المادة</th><th>محاولات</th><th>طلاب</th><th>المتوسط</th></tr></thead><tbody id="${p}-examRows"></tbody></table></div>
+    </section>
+
+    <section class="card" id="${p}-resultsCard" style="margin-top:16px;display:none">
+      <div class="toolbar">
+        <div><h2 style="margin:0" id="${p}-resultsTitle">نتائج الطالب</h2><div class="smallmuted" id="${p}-resultsSub"></div></div>
+        <button class="btn secondary" id="${p}-resultsClose" type="button">إغلاق</button>
+      </div>
+      <div id="${p}-resultsMsg"></div>
+      <div class="vtable-box"><table class="vtable"><thead><tr><th>التاريخ</th><th>الامتحان</th><th>المادة</th><th>الدرجة</th><th>النسبة</th><th>الوقت</th></tr></thead><tbody id="${p}-resultsRows"></tbody></table></div>
     </section>`;
 
   let rows = [];
@@ -1133,6 +1151,7 @@ function mountUsers(container) {
             ${TRACK_OPTIONS.map(([v, l]) => `<option value="${v}" ${r.track === v ? "selected" : ""}>${l}</option>`).join("")}
           </select>
           <button class="st-btn" data-savetrack="${esc(r.id)}" type="button">حفظ الشعبة</button>
+          <button class="st-btn" data-results="${esc(r.id)}" data-name="${esc(r.full_name || r.email || "")}" type="button">النتائج</button>
           <button class="st-btn" data-pass="${esc(r.id)}" type="button">كلمة السر</button>
           <button class="st-btn ${banned ? "ok" : "danger"}" data-id="${esc(r.id)}" data-act="${banned ? "unban" : "ban"}" type="button">${banned ? "فك الحظر" : "حظر الحساب"}</button>
           ${canDelete(r.id) ? `<button class="st-btn danger" data-del="${esc(r.id)}" type="button">حذف الحساب</button>` : ""}
@@ -1164,6 +1183,10 @@ function mountUsers(container) {
       });
     });
 
+    list.querySelectorAll("[data-results]").forEach(btn => {
+      btn.addEventListener("click", () => openResults(btn.dataset.results, btn.dataset.name));
+    });
+
     list.querySelectorAll("[data-pass]").forEach(btn => {
       btn.addEventListener("click", () => openPasswordModal(btn.dataset.pass));
     });
@@ -1171,6 +1194,65 @@ function mountUsers(container) {
     list.querySelectorAll("[data-del]").forEach(btn => {
       btn.addEventListener("click", () => openDeleteModal(btn.dataset.del));
     });
+  }
+
+  function fmtMin(sec) {
+    if (!sec) return "—";
+    const m = Math.round(Number(sec) / 60);
+    return m + " د";
+  }
+
+  async function loadExamOverview() {
+    const tbody = $(`${p}-examRows`);
+    if (!tbody) return;
+    note(`${p}-examMsg`, "");
+    try {
+      const { data, error } = await sb.rpc("admin_exam_overview");
+      if (error) throw error;
+      const rows = data || [];
+      if (!rows.length) { tbody.innerHTML = '<tr><td colspan="5">مفيش امتحانات متسجلة لحد الآن.</td></tr>'; return; }
+      tbody.innerHTML = rows.map(r => `<tr>
+        <td>${esc(r.exam_title || r.exam_code || "—")}</td>
+        <td>${esc(r.subject || "—")}</td>
+        <td>${num(r.n)}</td>
+        <td>${num(r.students)}</td>
+        <td>${r.avg_pct == null ? "—" : num(r.avg_pct) + "%"}</td>
+      </tr>`).join("");
+    } catch (e) {
+      tbody.innerHTML = '<tr><td colspan="5">مش قادر أقرا نتائج الامتحانات.</td></tr>';
+      note(`${p}-examMsg`, describe(e), "error");
+    }
+  }
+
+  async function openResults(userId, name) {
+    const card = $(`${p}-resultsCard`);
+    const tbody = $(`${p}-resultsRows`);
+    card.style.display = "";
+    $(`${p}-resultsTitle`).textContent = "نتائج " + (name || "الطالب");
+    $(`${p}-resultsSub`).textContent = "آخر ١٠٠ محاولة";
+    tbody.innerHTML = '<tr><td colspan="6">بتحميل…</td></tr>';
+    note(`${p}-resultsMsg`, "");
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
+    try {
+      const { data, error } = await sb.rpc("admin_student_exams", { p_user_id: userId });
+      if (error) throw error;
+      const rows = data || [];
+      if (!rows.length) { tbody.innerHTML = '<tr><td colspan="6">الطالب ده لسه ما سلّمش أي امتحان.</td></tr>'; return; }
+      const done = rows.length;
+      const avg = Math.round(rows.reduce((a, r) => a + (r.pct || 0), 0) / done);
+      $(`${p}-resultsSub`).textContent = "امتحانات: " + num(done) + " · المتوسط: " + num(avg) + "%";
+      tbody.innerHTML = rows.map(r => `<tr>
+        <td>${fmtDT(r.created_at)}</td>
+        <td>${esc(r.exam_title || r.exam_code || "—")}</td>
+        <td>${esc(r.subject || "—")}</td>
+        <td>${num(r.score)}/${num(r.total)}</td>
+        <td>${r.pct == null ? "—" : num(r.pct) + "%"}</td>
+        <td>${fmtMin(r.used_seconds)}</td>
+      </tr>`).join("");
+    } catch (e) {
+      tbody.innerHTML = '<tr><td colspan="6">مش قادر أقرا النتائج.</td></tr>';
+      note(`${p}-resultsMsg`, describe(e), "error");
+    }
   }
 
   // ---------- تغيير كلمة سر طالب من لوحة الأدمن ----------
@@ -1394,6 +1476,10 @@ function mountUsers(container) {
       btn.textContent = status === "banned" ? "حظر الحساب" : "فك الحظر";
     }
   }
+
+  $(`${p}-examRefresh`).addEventListener("click", loadExamOverview);
+  $(`${p}-resultsClose`).addEventListener("click", () => { $(`${p}-resultsCard`).style.display = "none"; });
+  loadExamOverview();
 
   async function load() {
     clearNote(`${p}-msg`);
@@ -2020,9 +2106,15 @@ async function boot() {
     booted = true;
     state.ready = true;
     const targets = [
-      ["section-content", mountContent],
+      ["section-content", function (el) {
+        if (typeof window.mountContentTab === "function") return window.mountContentTab(el, { sb: sb, toast: toast });
+        return mountContent(el);
+      }],
       ["section-teachers", mountTeachers],
-      ["section-quizzes", mountQuizzes],
+      ["section-banks", function (el) {
+        if (typeof window.mountBanks === "function") return window.mountBanks(el, { sb: sb, toast: toast });
+        return null;
+      }],
       ["section-settings", mountSettings],
       ["section-security", mountSecurity],
       ["section-users", mountUsers],
