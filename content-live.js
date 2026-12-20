@@ -18,6 +18,38 @@ const normLink = (u) => {
   } catch (e) { return ""; }
 };
 
+/* الشعبة في لوحة الأدمن: الأربع شعب + «الاتنين» (يعني الأربعة كلهم) */
+const TRACK_MAP = {
+  sci_general: ["sci_general"],
+  lit_general: ["lit_general"],
+  sci_azhar: ["sci_azhar"],
+  lit_azhar: ["lit_azhar"],
+  both: ["sci_general", "lit_general", "sci_azhar", "lit_azhar"],
+  /* قيم قديمة من النظام الثلاثي */
+  sci: ["sci_general", "sci_azhar"],
+  lit: ["lit_general", "lit_azhar"]
+};
+const tracksOf = (v) => {
+  const raw = String(v || "both").trim().toLowerCase();
+  if (!raw || raw === "both" || raw === "all") return TRACK_MAP.both.slice();
+  if (TRACK_MAP[raw]) return TRACK_MAP[raw].slice();
+  const out = [];
+  raw.split(/[\s,]+/).filter(Boolean).forEach(p => {
+    (TRACK_MAP[p] || []).forEach(t => { if (out.indexOf(t) === -1) out.push(t); });
+  });
+  return out.length ? out : TRACK_MAP.both.slice();
+};
+const systemOf = (tracks) => {
+  const hasGen = tracks.some(t => t.indexOf("_general") !== -1);
+  const hasAzh = tracks.some(t => t.indexOf("_azhar") !== -1);
+  return hasGen && hasAzh ? "both" : (hasAzh ? "azhar" : "general");
+};
+const branchOf = (tracks) => {
+  const hasSci = tracks.some(t => t.indexOf("sci_") === 0);
+  const hasLit = tracks.some(t => t.indexOf("lit_") === 0);
+  return hasSci && hasLit ? "both" : (hasSci ? "sci" : "lit");
+};
+
 (async function () {
   const grid = document.querySelector("#subjects .subject-cards");
   if (!grid || underMaintenance(await settingsReady)) return;
@@ -46,7 +78,11 @@ const normLink = (u) => {
       if (!title || !href || !hrefKey || existing.has(title) || existingLinks.has(hrefKey)) return;
       const card = document.createElement("article");
       card.className = "card subject-card";
-      card.dataset.track = s.track || "both";
+      const tracks = tracksOf(s.track);
+      card.dataset.tracks = tracks.join(" ");
+      card.dataset.track = tracks.length === 4 ? "both" : (tracks[0].indexOf("sci_") === 0 ? "sci" : "lit");
+      card.dataset.system = systemOf(tracks);
+      card.dataset.branch = branchOf(tracks);
       card.innerHTML =
         '<div class="card-icon">📘</div>' +
         "<h3>" + esc(title) + "</h3>" +

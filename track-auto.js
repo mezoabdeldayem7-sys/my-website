@@ -1,7 +1,7 @@
 /* ==========================================================
  شعبة الطالب — مذكرة
- بتقرا شعبة الحساب من البروفايل وتوري مواده بس في الرئيسية،
- والفلتر بيفضل ظاهر ومتظبط على شعبته (ولو دوس «الكل» يشوف كل حاجة).
+ بتقرا شعبة الحساب من البروفايل وتوري مواد شعبته بس في الرئيسية.
+ مفيش فلتر في الصفحة: الطالب مش بيقدر يختار شعبة تانية من الشاشة.
  الكروت اللي بتتضاف من لوحة الأدمن (content-live.js) بتتفلتر برضه.
  لو مفيش شعبة (أو مفيش حساب) الصفحة بتفضل زي ما هي: كل المواد.
  ========================================================== */
@@ -13,8 +13,7 @@
   var SUPABASE_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
   var VALID = ["sci_general", "lit_general", "sci_azhar", "lit_azhar"];
 
-  var CURRENT = "";      /* شعبة الطالب */
-  var RELEASED = false;  /* الطالب دوس على فلتر بنفسه → نسيب الفلتر العادي هو اللي يشتغل */
+  var CURRENT = "";
 
   function readSession() {
     try {
@@ -35,32 +34,19 @@
     } catch (e) { return null; }
   }
 
-  function groupOf(track) {
-    return track.indexOf("lit_") === 0 ? "lit" : "sci";
-  }
-
-  function markButtons(track) {
-    var group = groupOf(track);
-    document.querySelectorAll(".track-btn").forEach(function (btn) {
-      btn.classList.toggle("active", btn.getAttribute("data-filter") === group);
-    });
-  }
-
   function filterCards() {
-    if (!CURRENT || RELEASED) return;
-    var group = groupOf(CURRENT);
+    if (!CURRENT) return;
     document.querySelectorAll(".subject-card").forEach(function (card) {
       var list = (card.getAttribute("data-tracks") || "").trim();
       if (list) {
-        /* كروت الموقع: شعبة الطالب بالظبط (عام/أزهر) */
+        /* كروت الموقع: شعبة الطالب بالظبط (علمي/أدبي × عام/أزهر) */
         card.hidden = list.split(/\s+/).indexOf(CURRENT) === -1;
         return;
       }
-      /* كروت لوحة الإدارة: عندها علمي/أدبي بس */
+      /* كروت لوحة الأدمن اللي بالنظام الثلاثي القديم */
       var t = (card.getAttribute("data-track") || "both").trim();
-      card.hidden = !(t === "both" || t === group);
+      card.hidden = !(t === "both" || (t === "sci" && CURRENT.indexOf("sci_") === 0) || (t === "lit" && CURRENT.indexOf("lit_") === 0));
     });
-    markButtons(CURRENT);
   }
 
   function apply(track) {
@@ -68,13 +54,7 @@
     CURRENT = track;
     filterCards();
 
-    document.querySelectorAll(".track-btn").forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
-        if (e.isTrusted) { RELEASED = true; return; }   /* الطالب اختار بنفسه */
-        setTimeout(filterCards, 0);                     /* كروت اتضافت لوحدها → نرجّع فلتر شعبته */
-      });
-    });
-
+    /* كروت لوحة الأدمن بتوصل بعدين → نعيد الفلترة أول ما تتضاف */
     var grid = document.querySelector("#subjects .subject-cards");
     if (grid && typeof MutationObserver === "function") {
       new MutationObserver(function () { filterCards(); }).observe(grid, { childList: true });

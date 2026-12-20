@@ -10,7 +10,7 @@ const sb = createClient(SB_URL, SB_KEY);
 const $ = id => document.getElementById(id);
 
 const SQL_HINT = "القسم ده محتاج جداول جديدة في Supabase. شغّل ملف admin-panel.sql في SQL Editor > New query > Run، وبعدها اضغط «تحديث».";
-const TRACKS = { sci: "علمي", lit: "أدبي", both: "الكل" };
+const TRACKS = { sci_general: "علمي عام", lit_general: "أدبي عام", sci_azhar: "علمي أزهر", lit_azhar: "أدبي أزهر", both: "الاتنين (كل الشعب)", sci: "علمي", lit: "أدبي" };
 const CSTATUS = { published: "منشور", soon: "قريباً", draft: "مسودة" };
 const VSTATUS = { published: "ظاهر", hidden: "مخفي" };
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -291,7 +291,16 @@ function mountContent(container) {
           <div class="full"><label for="f-${p}-title">الاسم *</label><input id="f-${p}-title" required></div>
           <div><label for="f-${p}-page_url">رابط صفحة الشرح</label><input id="f-${p}-page_url" type="text" placeholder="physics.html"></div>
           <div><label for="f-${p}-summary_url">رابط صفحة المختصر</label><input id="f-${p}-summary_url" type="text" placeholder="lesson1-summary.html"></div>
-          <div><label for="f-${p}-track">المسار</label><select id="f-${p}-track"><option value="both">الكل</option><option value="sci">علمي</option><option value="lit">أدبي</option></select></div>
+          <div class="full"><label>الشعبة</label>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+              <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="f-${p}-t-sci_general" value="sci_general"> علمي عام</label>
+              <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="f-${p}-t-sci_azhar" value="sci_azhar"> علمي أزهر</label>
+              <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="f-${p}-t-lit_general" value="lit_general"> أدبي عام</label>
+              <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="f-${p}-t-lit_azhar" value="lit_azhar"> أدبي أزهر</label>
+              <button class="btn secondary" type="button" id="f-${p}-t-all" style="padding:4px 12px">الكل</button>
+            </div>
+            <div class="smallmuted" id="f-${p}-t-hint">اختار شعبة واحدة أو أكتر.</div>
+          </div>
           <div><label for="f-${p}-status">الحالة</label><select id="f-${p}-status"><option value="draft">مسودة</option><option value="published">منشور</option><option value="soon">قريباً</option></select></div>
           <div><label for="f-${p}-sort_order">الترتيب</label><input id="f-${p}-sort_order" type="number" value="0"></div>
           <div class="full"><label for="f-${p}-notes">ملاحظات</label><textarea id="f-${p}-notes" placeholder="ملاحظات داخلية مش بتظهر للزوار"></textarea></div>
@@ -412,6 +421,24 @@ function mountContent(container) {
     }
   }
 
+  const TRACK_BOXES = ["sci_general", "sci_azhar", "lit_general", "lit_azhar"];
+  const trackBoxesEl = () => TRACK_BOXES.map(t => $(`f-${p}-t-${t}`)).filter(Boolean);
+  function setTrackBoxes(value) {
+    const raw = String(value || "both").trim().toLowerCase();
+    let list;
+    if (!raw || raw === "both" || raw === "all") list = TRACK_BOXES.slice();
+    else if (raw === "sci") list = ["sci_general", "sci_azhar"];
+    else if (raw === "lit") list = ["lit_general", "lit_azhar"];
+    else list = raw.split(/[\s,]+/).filter(t => TRACK_BOXES.indexOf(t) !== -1);
+    if (!list.length) list = TRACK_BOXES.slice();
+    trackBoxesEl().forEach(b => { b.checked = list.indexOf(b.value) !== -1; });
+  }
+  function readTrackBoxes() {
+    const list = trackBoxesEl().filter(b => b.checked).map(b => b.value);
+    if (!list.length || list.length === TRACK_BOXES.length) return "both";
+    return list.join(" ");
+  }
+
   function openForm(item, presetKind, presetParent) {
     editing = item || null;
     const kind = item ? item.kind : (presetKind || "subject");
@@ -421,7 +448,7 @@ function mountContent(container) {
     $(`f-${p}-title`).value = item ? item.title || "" : "";
     $(`f-${p}-page_url`).value = item ? item.page_url || "" : "";
     $(`f-${p}-summary_url`).value = item ? item.summary_url || "" : "";
-    $(`f-${p}-track`).value = (item && item.track) || "both";
+    setTrackBoxes(item && item.track);
     $(`f-${p}-status`).value = (item && item.status) || "draft";
     $(`f-${p}-sort_order`).value = item ? (item.sort_order || 0) : 0;
     $(`f-${p}-notes`).value = item ? item.notes || "" : "";
@@ -462,6 +489,9 @@ function mountContent(container) {
       } catch (e) { btn.disabled = false; note(`${p}-msg`, describe(e), "error"); }
     }
   });
+  const allTracksBtn = $(`f-${p}-t-all`);
+  if (allTracksBtn) allTracksBtn.addEventListener("click", () => setTrackBoxes("both"));
+
   $(`${p}-form`).addEventListener("submit", async ev => {
     ev.preventDefault();
     const btn = $(`${p}-save`);
@@ -473,7 +503,7 @@ function mountContent(container) {
       title: $(`f-${p}-title`).value.trim(),
       page_url: $(`f-${p}-page_url`).value.trim() || null,
       summary_url: $(`f-${p}-summary_url`).value.trim() || null,
-      track: $(`f-${p}-track`).value,
+      track: readTrackBoxes(),
       status: $(`f-${p}-status`).value,
       sort_order: Number($(`f-${p}-sort_order`).value || 0),
       notes: $(`f-${p}-notes`).value.trim() || null,

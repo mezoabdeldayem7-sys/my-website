@@ -151,6 +151,7 @@ body.light-mode .tag-azhar{color:#5c6470;border-color:rgba(166,124,13,.35)}
 .track-filter{display:flex;justify-content:center;gap:10px;margin:0 0 26px;flex-wrap:wrap}
 .track-btn{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 26px;font:inherit;font-weight:bold;cursor:pointer;transition:.2s}
 .track-btn.active,.track-btn:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+@media(max-width:420px){.track-btn{padding:8px 15px;font-size:13.5px}.track-filter{gap:7px}}
 .subject-card[hidden]{display:none}
 /* ===== رسالة الترحيب (أول زيارة فقط) ===== */
 body.welcome-open{overflow:hidden}
@@ -317,67 +318,62 @@ img{max-width:100% !important}
 <h2 data-i18n-html-en="School <span>subjects</span>">المواد <span>الدراسية</span></h2>
 <p>اختار المادة اللي عايز تذاكرها، وهتلاقي محتواها متجمع في مكان واحد.</p>
 </div>
-<div class="track-filter" role="group" aria-label="تصفية المواد">
-<button type="button" class="track-btn active" data-filter="all">الكل</button>
-<button type="button" class="track-btn" data-filter="sci">علمي</button>
-<button type="button" class="track-btn" data-filter="lit">أدبي</button>
-</div>
 <div class="cards subject-cards">
-<article data-track="sci" data-tracks="sci_general sci_azhar" class="card subject-card">
+<article data-track="sci" data-tracks="sci_general sci_azhar" data-system="both" data-branch="sci" class="card subject-card">
   <div class="card-icon">⚛️</div>
   <h3>الفيزياء</h3>
   <p>شرح الدروس والقوانين والمسائل والتجارب التفاعلية.</p>
   <a class="card-link" href="physics.html">دخول قسم الفيزياء ←</a>
 </article>
-<article data-track="sci" data-tracks="sci_general sci_azhar" class="card subject-card">
+<article data-track="sci" data-tracks="sci_general sci_azhar" data-system="both" data-branch="sci" class="card subject-card">
   <div class="card-icon">🧪</div>
   <h3>الكيمياء</h3>
   <p>منهج الكيمياء 2027 مقسم أبواب ودروس، مع الشرح والمختصرات والخرائط الذهنية.</p>
   <a class="card-link" href="chemistry.html">دخول قسم الكيمياء ←</a>
 </article>
-<article data-track="sci" data-tracks="sci_general sci_azhar" class="card subject-card">
+<article data-track="sci" data-tracks="sci_general sci_azhar" data-system="both" data-branch="sci" class="card subject-card">
   <div class="card-icon">🧬</div>
   <h3>الأحياء</h3>
   <p>منهج الأحياء 2027 مقسم فصول ودروس، مع الشرح والمختصرات وتدريبات على كل درس.</p>
   <a class="card-link" href="biology.html">دخول قسم الأحياء ←</a>
 </article>
-<article data-track="sci" data-tracks="sci_general sci_azhar" class="card subject-card">
+<article data-track="sci" data-tracks="sci_general sci_azhar" data-system="both" data-branch="sci" class="card subject-card">
   <div class="card-icon">🌍</div>
   <h3>الجيولوجيا</h3>
   <p>التراكيب الجيولوجية والمعادن والصخور: دروس الجيولوجيا كلها في مكان واحد، مع الشرح والمختصرات والتدريبات.</p>
   <a class="card-link" href="geology.html">دخول قسم الجيولوجيا ←</a>
 </article>
-<article data-track="sci" data-tracks="sci_general sci_azhar" class="card subject-card">
+<article data-track="sci" data-tracks="sci_general sci_azhar" data-system="both" data-branch="sci" class="card subject-card">
   <div class="card-icon">📐</div>
   <h3>الرياضيات</h3>
   <p>منهج الرياضيات 2027: الجبر والهندسة الفراغية والتفاضل والتكامل والاستاتيكا والديناميكا، مع الشرح والمختصرات والخرائط الذهنية والقوانين والأسئلة.</p>
   <a class="card-link" href="math.html">دخول قسم الرياضيات ←</a>
 </article>
-<article data-track="lit" data-tracks="lit_general lit_azhar" class="card subject-card">
+<article data-track="lit" data-tracks="lit_general lit_azhar" data-system="both" data-branch="lit" class="card subject-card">
   <div class="card-icon">🏛️</div>
   <h3>التاريخ</h3>
   <p>شرح منهج تاريخ مصر والعرب الحديث والمعاصر، مع الفصول والصور والتدريبات.</p>
   <a class="card-link" href="history.html">دخول قسم التاريخ ←</a>
 </article>
-<article data-track="lit" data-tracks="lit_general lit_azhar" class="card subject-card">
+<article data-track="lit" data-tracks="lit_general lit_azhar" data-system="both" data-branch="lit" class="card subject-card">
   <div class="card-icon">🌍</div>
   <h3>الجغرافيا</h3>
   <p>الجغرافيا السياسية: الدولة ومقومات قوتها، والحدود السياسية والمشكلات السياسية، والتكتلات الاقتصادية والأحلاف العسكرية، والعلاقات الدولية.</p>
   <a class="card-link" href="geography.html">دخول قسم الجغرافيا ←</a>
 </article>
-<article data-track="lit" data-tracks="lit_general lit_azhar" class="card subject-card">
+<article data-track="lit" data-tracks="lit_general lit_azhar" data-system="both" data-branch="lit" class="card subject-card">
   <div class="card-icon">📊</div>
   <h3>الإحصاء</h3>
   <p>تنظيم البيانات وقراءتها وتحليلها وحل المسائل الإحصائية.</p>
   <a class="card-link" href="statistics.html">دخول قسم الإحصاء ←</a>
 </article>
-<article data-track="both" data-tracks="sci_general lit_general sci_azhar lit_azhar" class="card subject-card">
+<article data-track="both" data-tracks="sci_general lit_general sci_azhar lit_azhar" data-system="both" data-branch="both" class="card subject-card">
   <div class="card-icon">🌐</div>
   <h3>اللغة الإنجليزية</h3>
   <p>١٢ وحدة من كتاب الوزارة + ٦ وحدات Islamic لطلبة الأزهر — كل وحدة في صفحة واحدة.</p>
   <a class="card-link" href="english.html">دخول القسم ←</a>
 </article>
-<article data-track="both" data-tracks="sci_azhar lit_azhar" class="card subject-card">
+<article data-track="both" data-tracks="sci_azhar lit_azhar" data-system="azhar" data-branch="both" class="card subject-card">
   <div class="card-icon">📚</div>
   <h3>اللغة العربية <span class="tag-azhar">أزهر</span></h3>
   <p>مادة واحدة شاملة: النحو والصرف، والبلاغة، والأدب والنصوص، والمطالعة والإنشاء.</p>
@@ -389,7 +385,7 @@ img{max-width:100% !important}
   </ul>
   <a class="card-link" href="arabic.html">دخول قسم اللغة العربية ←</a>
 </article>
-<article data-track="both" data-tracks="sci_general lit_general" class="card subject-card">
+<article data-track="both" data-tracks="sci_general lit_general" data-system="general" data-branch="both" class="card subject-card">
   <div class="card-icon">📚</div>
   <h3>اللغة العربية <span class="tag-aam">عام</span></h3>
   <p>منهج الثانوية العامة: القراءة العربية، والأدب والنصوص، والبلاغة، والنحو، وقصة الأيام.</p>
@@ -402,44 +398,44 @@ img{max-width:100% !important}
   </ul>
   <a class="card-link" href="arabic-aam.html">دخول قسم العربي (عام) ←</a>
 </article>
-<article data-track="lit" data-tracks="lit_general lit_azhar" class="card subject-card">
+<article data-track="lit" data-tracks="lit_general lit_azhar" data-system="both" data-branch="lit" class="card subject-card">
   <div class="card-icon">🇫🇷</div>
   <h3>الفرنساوي</h3>
   <p>أربع وحدات من كتاب الوزارة (plus 3 — لغة ثانية): مفردات وقواعد وقراءة وتدريبات بإجاباتها، كل وحدة في صفحة واحدة.</p>
   <a class="card-link" href="french.html">دخول القسم ←</a>
 </article>
-<article data-track="both" data-tracks="sci_azhar lit_azhar" class="card subject-card">
+<article data-track="both" data-tracks="sci_azhar lit_azhar" data-system="azhar" data-branch="both" class="card subject-card">
   <div class="card-icon">📖</div>
   <h3>القرآن الكريم</h3>
   <p>فهرس الـ١١٤ سورة بالرسم العثماني، ومقرر الحفظ (البقرة ١٠٦ ← آخر السورة) مقسّم على شهور السنة الدراسية.</p>
   <a class="card-link" href="quran.html">دخول قسم القرآن ←</a>
 </article>
-<article data-track="both" data-tracks="sci_azhar lit_azhar" class="card subject-card">
+<article data-track="both" data-tracks="sci_azhar lit_azhar" data-system="azhar" data-branch="both" class="card subject-card">
   <div class="card-icon">☪️</div>
   <h3>التفسير</h3>
   <p>تيسير تفسير النسفي — جزء الذاريات: الموضوعات، وأوجه الإعراب، والقراءات، والصور البلاغية، والتدريبات.</p>
   <a class="card-link" href="tafsir.html">دخول قسم التفسير ←</a>
 </article>
-<article data-track="both" data-tracks="sci_azhar lit_azhar" class="card subject-card">
+<article data-track="both" data-tracks="sci_azhar lit_azhar" data-system="azhar" data-branch="both" class="card subject-card">
   <div class="card-icon">⚖️</div>
   <h3>الميراث (الفرائض)</h3>
   <p> — ١٣ درسًا من مدخل العلم إلى العصبات والحجب والعول والتخارج والرد ومقاسمة الجد وميراث الحمل والوصية الواجبة.</p>
   <a class="card-link" href="mirath.html">دخول قسم الميراث ←</a>
 </article>
 
-<article data-track="both" data-tracks="sci_azhar lit_azhar" class="card subject-card">
+<article data-track="both" data-tracks="sci_azhar lit_azhar" data-system="azhar" data-branch="both" class="card subject-card">
   <div class="card-icon">📖</div>
   <h3>الحديث</h3>
   <p> بشرح مختصر الزبيدي — ٣٠ حديثًا: نصُّ كل حديث وشرحُه.</p>
   <a class="card-link" href="hadith.html">دخول قسم الحديث ←</a>
 </article>
-<article data-track="both" data-tracks="sci_azhar lit_azhar" class="card subject-card">
+<article data-track="both" data-tracks="sci_azhar lit_azhar" data-system="azhar" data-branch="both" class="card subject-card">
   <div class="card-icon">✨</div>
   <h3>التوحيد</h3>
   <p>تيسير شرح جوهرة التوحيد — السمعيات: ٢٣ موضوعًا بشرحٍ مفصَّل.</p>
   <a class="card-link" href="tawheed.html">دخول قسم التوحيد ←</a>
 </article>
-<article data-track="both" data-tracks="sci_azhar lit_azhar" class="card subject-card">
+<article data-track="both" data-tracks="sci_azhar lit_azhar" data-system="azhar" data-branch="both" class="card subject-card">
   <div class="card-icon">⚖️</div>
   <h3>الفقه</h3>
   <p>المذهب الحنفي والمذهب الشافعي — كل باب بشرحه، من كتابَي الأزهر الشريف.</p>
@@ -574,16 +570,7 @@ document.querySelectorAll('.support-card[href="#"]').forEach(function(a){a.addEv
 <!-- الإعلانات تُدار الآن من محرك موحد داخل ads.js (يُحمّل مع theme.js) -->
 
 <script>
-document.querySelectorAll('.track-btn').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    var f=btn.dataset.filter;
-    document.querySelectorAll('.track-btn').forEach(function(b){b.classList.toggle('active',b===btn)});
-    document.querySelectorAll('.subject-card[data-track]').forEach(function(c){
-      var t=c.dataset.track;
-      c.hidden=!(f==='all'||t==='both'||t===f);
-    });
-  });
-});
+/* مفيش فلتر شعبة في الرئيسية: كل طالب بيشوف مواد شعبته بس (track-auto.js) */
 </script>
 <script src="theme.js"></script>
 <script src="progress.js"></script>
@@ -623,9 +610,9 @@ document.addEventListener('keydown',function(e){if(!modal.hidden&&e.key==='Escap
 if(startBtn) try{startBtn.focus({preventScroll:true})}catch(e){}
 })();
 </script>
-<script type="module" src="content-live.js?v=4"></script>
+<script type="module" src="content-live.js?v=5"></script>
 <script type="module" src="visitor-tracker.js"></script>
 <script src="site-analytics.js" defer></script>
-<script src="track-auto.js"></script>
+<script src="track-auto.js?v=3"></script>
 </body>
 </html>
