@@ -9,8 +9,10 @@
   var SUPABASE_URL = "https://zfxxvxoysxfmpyywtwpv.supabase.co";
   var SUPABASE_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
 
-  var scope = (location.pathname.split("/").pop() || "").replace(/\.html?$/i, "");
-  if (!/question-bank$/.test(scope)) return;
+  var scriptEl = document.currentScript || document.querySelector('script[src*="bank-data.js"]');
+  var scope = (scriptEl && scriptEl.getAttribute("data-scope")) ||
+    (location.pathname.split("/").pop() || "").replace(/\.html?$/i, "");
+  if (!/question-bank$/.test(scope) && scope !== "nusus-appendix") return;
 
   function readSession() {
     try {
@@ -126,7 +128,8 @@
         var list = bySection[sec];
         if (!list || !list.length) return;
         out += '<h3 class="bank-sect-title">' + secLabel(sec) +
-          ' <span class="sect-count">' + list.length + ' سؤال</span></h3>' + list.join("");
+          (allBox.hasAttribute("data-no-count") ? "" :
+            ' <span class="sect-count">' + list.length + ' سؤال</span>') + '</h3>' + list.join("");
         painted += list.length;
       });
       allBox.innerHTML = out;
