@@ -245,6 +245,7 @@
     try {
       var here = location.pathname.split("/").pop() || "index.html";
       here += location.search || "";
+      here += location.hash || "";
       if (here.indexOf("auth.html") === -1) sessionStorage.setItem(RETURN_KEY, here);
     } catch (e) {}
     location.replace("auth.html");

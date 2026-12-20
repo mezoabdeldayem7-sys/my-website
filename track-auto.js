@@ -32,11 +32,15 @@
 
   function apply(track) {
     if (VALID.indexOf(track) === -1) return;
-    var filterBar = document.querySelector(".track-filter");
-    if (filterBar) filterBar.style.display = "none";
+    var group = track.indexOf("lit_") === 0 ? "lit" : "sci";
+    /* الكروت: مواد شعبة الطالب بالظبط (عام/أزهر) */
     document.querySelectorAll(".subject-card[data-tracks]").forEach(function (card) {
       var list = (card.getAttribute("data-tracks") || "").split(/\s+/);
       card.hidden = list.indexOf(track) === -1;
+    });
+    /* الفلتر يفضل ظاهر ومتظبط على شعبته، ولو دوس «الكل» يشوف كل حاجة */
+    document.querySelectorAll(".track-btn").forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-filter") === group);
     });
   }
 

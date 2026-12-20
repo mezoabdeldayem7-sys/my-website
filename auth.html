@@ -64,6 +64,14 @@ font:inherit;font-size:15px;transition:.2s
 }
 .field input:focus{outline:none;border-color:rgba(233,196,106,.65);box-shadow:0 0 0 3px rgba(233,196,106,.12)}
 .field input[dir=ltr]{text-align:left}
+.field select{
+width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--field);color:var(--text);
+font:inherit;font-size:15px;transition:.2s;appearance:none;-webkit-appearance:none;-moz-appearance:none;cursor:pointer;
+background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23e9c46a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+background-repeat:no-repeat;background-position:left 14px center;background-size:16px;padding-left:40px
+}
+.field select:focus{outline:none;border-color:rgba(233,196,106,.65);box-shadow:0 0 0 3px rgba(233,196,106,.12)}
+.field select option{background:var(--field);color:var(--text)}
 .pass-wrap{position:relative}
 .pass-wrap input{padding-right:46px}
 .pass-eye{
@@ -110,6 +118,8 @@ header{padding:0 14px;min-height:64px}
 .auth-card{padding:18px 15px 20px;border-radius:18px}
 .trust{font-size:13.5px;padding:12px 13px}
 .tabs button{font-size:13.5px;padding:9px 6px}
+/* اللينكات تحت الفورم تحت بعض وفي النص عشان زر الوضع الليلي مايغطيهاش على الموبايل */
+.link-row{flex-direction:column;align-items:center;justify-content:center;gap:10px}
 }
 /* سطر دعم واتساب تحت الفورم */
 .auth-support{margin:14px 0 0;text-align:center;font-size:13px;color:var(--muted);line-height:1.9}
@@ -335,11 +345,23 @@ header{padding:0 14px;min-height:64px}
     return /^01[0125]\d{8}$/.test(v) ? v : "";
   }
 
-  // بعد الدخول أو إنشاء الحساب: نروح للصفحة الرئيسية على طول
+  // بعد الدخول أو إنشاء الحساب: نرجع للصفحة اللي كان بيحاول يفتحها، ولو مفيش نروح للرئيسية
+  function backTarget() {
+    var back = "";
+    try { back = sessionStorage.getItem("mzk.returnTo") || ""; } catch (e) { back = ""; }
+    try { sessionStorage.removeItem("mzk.returnTo"); } catch (e) {}
+    back = String(back || "").trim();
+    if (!back) return "index.html";
+    // أمان: صفحات الموقع بس (مفيش دومين تاني ولا // ولا شرطة في الأول)
+    if (/^[a-z][a-z0-9+.-]*:/i.test(back)) return "index.html";
+    if (back.indexOf("//") === 0 || back.charAt(0) === "/" || back.charAt(0) === "\\") return "index.html";
+    if (back.indexOf("auth.html") === 0) return "index.html";
+    return back;
+  }
+
   function afterSignIn() {
     var go = function () {
-      try { sessionStorage.removeItem("mzk.returnTo"); } catch (e) {}
-      location.href = "index.html";
+      location.href = backTarget();
     };
 
     // لو الرقم اتكتب في التسجيل وماحصلش حفظه وقتها، نحاول نحفظه دلوقتي
