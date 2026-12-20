@@ -121,8 +121,11 @@ header{padding:0 14px;min-height:64px}
 /* اللينكات تحت الفورم تحت بعض وفي النص عشان زر الوضع الليلي مايغطيهاش على الموبايل */
 .link-row{flex-direction:column;align-items:center;justify-content:center;gap:10px}
 }
-/* سطر دعم واتساب تحت الفورم */
-.auth-support{margin:14px 0 0;text-align:center;font-size:13px;color:var(--muted);line-height:1.9}
+/* وضع الإطار: صفحة الحساب بتتعرض جوّه الصفحة المقفولة (مفيش هيدر ولا فوتر) */
+html.mzk-embed header,html.mzk-embed footer{display:none}
+html.mzk-embed .auth-wrap{margin:14px auto 26px}
+
+/* سطر دعم واتساب تحت الفورم */.auth-support{margin:14px 0 0;text-align:center;font-size:13px;color:var(--muted);line-height:1.9}
 .auth-support a{color:var(--gold);font-weight:bold;border-bottom:1px dashed rgba(233,196,106,.45);padding-bottom:1px}
 .auth-support a:hover{border-bottom-style:solid}
 </style>
@@ -283,8 +286,34 @@ header{padding:0 14px;min-height:64px}
 <script src="theme.js"></script>
 <script type="module" src="visitor-tracker.js"></script>
 <script>
+/* لو الزائر جاي من صفحة مقفولة: عنوانها ووصفها بيفضلوا زي ما هما في التاب */
+(function () {
+  var t = "", d = "";
+  try {
+    t = sessionStorage.getItem("mzk.returnTitle") || "";
+    d = sessionStorage.getItem("mzk.returnDesc") || "";
+  } catch (e) {}
+  if (t) document.title = t;
+  if (d) {
+    var m = document.querySelector('meta[name="description"]');
+    if (!m) {
+      m = document.createElement("meta");
+      m.setAttribute("name", "description");
+      (document.head || document.documentElement).appendChild(m);
+    }
+    m.setAttribute("content", d);
+  }
+})();
 (function () {
   "use strict";
+
+  /* لو الصفحة دي شغالة جوّه صفحة تانية (الحارس بيعرضها جوّه الصفحة المقفولة)
+     بعد الدخول منعملش تحويل هنا، بل نقول للصفحة الأم تفتح نفسها */
+  var EMBED = false;
+  try { EMBED = window.top !== window.self; } catch (e) { EMBED = true; }
+  if (EMBED) {
+    try { document.documentElement.className += " mzk-embed"; } catch (e) {}
+  }
 
   var A = window.MzkAuth;
   var $ = function (id) { return document.getElementById(id); };
@@ -350,6 +379,8 @@ header{padding:0 14px;min-height:64px}
     var back = "";
     try { back = sessionStorage.getItem("mzk.returnTo") || ""; } catch (e) { back = ""; }
     try { sessionStorage.removeItem("mzk.returnTo"); } catch (e) {}
+    try { sessionStorage.removeItem("mzk.returnTitle"); } catch (e) {}
+    try { sessionStorage.removeItem("mzk.returnDesc"); } catch (e) {}
     back = String(back || "").trim();
     if (!back) return "index.html";
     // أمان: صفحات الموقع بس (مفيش دومين تاني ولا // ولا شرطة في الأول)
@@ -361,6 +392,10 @@ header{padding:0 14px;min-height:64px}
 
   function afterSignIn() {
     var go = function () {
+      if (EMBED) {
+        try { window.top.postMessage({ type: "mzk:authed" }, location.origin); } catch (e) {}
+        return;
+      }
       location.href = backTarget();
     };
 

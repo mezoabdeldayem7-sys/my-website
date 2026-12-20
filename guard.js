@@ -17,6 +17,8 @@
 
   var STORE = "mzk.auth.v1";
   var RETURN_KEY = "mzk.returnTo";
+  var TITLE_KEY = "mzk.returnTitle";
+  var DESC_KEY = "mzk.returnDesc";
   var SUPABASE_URL = "https://zfxxvxoysxfmpyywtwpv.supabase.co";
   var SUPABASE_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
   var TIMEOUT = 8000;
@@ -242,13 +244,33 @@
   /* ---------------- التحويل ---------------- */
 
   function goAuth() {
-    try {
-      var here = location.pathname.split("/").pop() || "index.html";
-      here += location.search || "";
-      here += location.hash || "";
-      if (here.indexOf("auth.html") === -1) sessionStorage.setItem(RETURN_KEY, here);
-    } catch (e) {}
-    location.replace("auth.html");
+    var sent = false;
+    var go = function () {
+      if (sent) return;
+      sent = true;
+      try {
+        var here = location.pathname.split("/").pop() || "index.html";
+        here += location.search || "";
+        here += location.hash || "";
+        if (here.indexOf("auth.html") === -1) {
+          sessionStorage.setItem(RETURN_KEY, here);
+          /* عنوان الصفحة ووصفها بيفضلوا في التاب على صفحة الحساب */
+          var t = document.title || "";
+          if (t) sessionStorage.setItem(TITLE_KEY, t); else sessionStorage.removeItem(TITLE_KEY);
+          var d = document.querySelector('meta[name="description"]');
+          var dv = (d && (d.getAttribute("content") || "")) || "";
+          if (dv) sessionStorage.setItem(DESC_KEY, dv); else sessionStorage.removeItem(DESC_KEY);
+        }
+      } catch (e) {}
+      location.replace("auth.html");
+    };
+    /* لازم نستنى الصفحة تتقرا الأول عشان نعرف عنوانها ووصفها (الصفحة مخفية في الوقت ده) */
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", go, { once: true });
+      setTimeout(go, 500);
+    } else {
+      go();
+    }
   }
 
   /* ---------------- شاشات الحارس ---------------- */
@@ -323,6 +345,47 @@
     );
   }
 
+  /* ---------------- شاشة الحساب جوه نفس الصفحة (مفيش تحويل) ---------------- */
+
+  var GATE_CSS = [
+    "html.mzk-ban-on,html.mzk-ban-on body{background:#080b11!important;overflow:hidden!important}",
+    "html.mzk-ban-on body{visibility:hidden!important}",
+    ".mzk-gate-wrap{position:fixed;inset:0;z-index:2147483647;background:#080b11;visibility:visible!important}",
+    ".mzk-gate-frame{display:block;width:100%;height:100%;border:0;background:#080b11;visibility:visible!important}"
+  ].join("");
+
+  function gateScreen() {
+    var paint = function () {
+      try {
+        if (document.getElementById("mzk-gate-screen")) { reveal(); return null; }
+        clearScreen();
+        var style = document.createElement("style");
+        style.id = "mzk-ban-style";
+        style.textContent = GATE_CSS;
+        (document.head || root).appendChild(style);
+        root.className = (root.className ? root.className + " " : "") + "mzk-ban-on";
+
+        var wrap = document.createElement("div");
+        wrap.className = "mzk-gate-wrap";
+        wrap.id = "mzk-gate-screen";
+
+        var frame = document.createElement("iframe");
+        frame.className = "mzk-gate-frame";
+        frame.setAttribute("title", "تسجيل الدخول — مذكرة");
+        frame.setAttribute("allow", "clipboard-write");
+        frame.onerror = function () { goAuth(); };
+        frame.src = "auth.html?embed=1";
+        wrap.appendChild(frame);
+        root.appendChild(wrap);
+        reveal();
+        return wrap;
+      } catch (e) { goAuth(); return null; }
+    };
+    if (document.body) return paint();
+    document.addEventListener("DOMContentLoaded", paint, { once: true });
+    return null;
+  }
+
   function bannedScreen() {
     var wrap = paintScreen(
       '<div class="mzk-ban-ico">' + BAN_ICON + "</div>" +
@@ -337,7 +400,7 @@
         out.disabled = true;
         clearSession();
         try { sessionStorage.removeItem(RETURN_KEY); } catch (e) {}
-        location.replace("auth.html");
+        gateScreen();
       });
     }
   }
@@ -366,7 +429,7 @@
         out.disabled = true;
         clearSession();
         try { sessionStorage.removeItem(RETURN_KEY); } catch (e) {}
-        location.replace("auth.html");
+        gateScreen();
       });
     }
   }
@@ -384,7 +447,7 @@
 
   function onResult(state, session) {
     if (state === "banned") { bannedScreen(); return; }
-    if (state === "signedout") { clearSession(); goAuth(); return; }
+    if (state === "signedout") { clearSession(); gateScreen(); return; }
     if (state === "error") { cantVerifyScreen(); return; }
     revealPage();
     lastCheck = Date.now();
@@ -394,7 +457,7 @@
   function run() {
     if (checking) return;
     var session = readSession();
-    if (!session) { goAuth(); return; }
+    if (!session) { gateScreen(); return; }
     waitingScreen();
     checking = true;
     ensureFresh(session).then(function (ready) {
@@ -412,13 +475,13 @@
   function silentCheck() {
     if (checking) return;
     var session = readSession();
-    if (!session) { clearSession(); goAuth(); return; }
+    if (!session) { clearSession(); gateScreen(); return; }
     checking = true;
     lastCheck = Date.now();
     check(session).then(function (state) {
       checking = false;
       if (state === "banned") { bannedScreen(); return; }
-      if (state === "signedout") { clearSession(); goAuth(); return; }
+      if (state === "signedout") { clearSession(); gateScreen(); return; }
     }, function () { checking = false; });
   }
 
@@ -440,6 +503,15 @@
     window.addEventListener("pageshow", onVisible);
     window.addEventListener("focus", onVisible);
   }
+
+  /* صفحة الحساب جوّه الصفحة بتقولنا إن الطالب دخل → نعيد تحميل الصفحة */
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin) return;
+    var d = e.data;
+    if (!d || typeof d !== "object" || d.type !== "mzk:authed") return;
+    try { clearScreen(); } catch (err) {}
+    location.reload();
+  });
 
   run();
 })();
