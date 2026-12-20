@@ -213,7 +213,7 @@
 
     function renderList() {
       var host = $("bk-list");
-      $("bk-count").textContent = "الأسئلة: " + arNum(state.total) + " — المعروض " + arNum(state.items.length);
+      $("bk-count").textContent = "الصفوف في الفلتر: " + arNum(state.total) + " — المعروض " + arNum(state.items.length);
       $("bk-hint").textContent = state.q ? 'بحث في: «' + state.q + "»" : "";
       $("bk-more").style.display = state.items.length < state.total ? "" : "none";
       if (!state.items.length) {
