@@ -277,116 +277,301 @@
     return null;
   }
 
-  /* ---------------- شريط الهيدر ---------------- */
+  /* ---------------- الشريط العلوي والقائمة (☰) ----------------
+     الشريط فيه اللوجو وزر القائمة بس. روابط التنقل الموجودة في
+     الصفحة وحسابي بيتحطوا جوه القائمة. مفيش أي زرار خروج في الشريط. */
 
-  var NAV_CSS = [
-    ".auth-nav{display:inline-flex;align-items:center;gap:7px;flex-wrap:nowrap;flex:0 0 auto}",
-    ".auth-nav-link,.auth-nav-out{",
-    "flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:13px;font-weight:700;line-height:1.2;",
-    "padding:8px 12px;border-radius:11px;border:1px solid rgba(233,196,106,.35);",
-    "background:rgba(233,196,106,.08);color:#e9c46a;text-decoration:none;white-space:nowrap;cursor:pointer;transition:.18s",
-    "}",
-    ".auth-nav-link:hover,.auth-nav-out:hover{background:rgba(233,196,106,.18)}",
-    ".auth-nav-out{background:transparent;color:#aeb9c9;border-color:rgba(174,185,201,.28)}",
-    ".auth-nav-out:hover{color:#e9c46a;border-color:rgba(233,196,106,.45)}",
-    ".auth-nav-name{white-space:nowrap}",
-    ".auth-nav-alt{display:none}",
-    "body.light-mode .auth-nav-link{color:#8a6410;border-color:rgba(138,100,16,.35);background:rgba(138,100,16,.07)}",
-    "body.light-mode .auth-nav-link:hover{background:rgba(138,100,16,.14)}",
-    "body.light-mode .auth-nav-out{color:#586579;border-color:rgba(88,101,121,.28)}",
-    "@media(max-width:480px){",
-    ".auth-nav{gap:5px}",
-    ".auth-nav-link,.auth-nav-out{font-size:11px;padding:6px 8px;border-radius:9px}",
-    ".auth-nav-name{display:none}",
-    ".auth-nav-alt{display:inline}",
-    "}"
+  var MENU_CSS = [
+    ".mzk-menu-btn{display:inline-flex;align-items:center;justify-content:center;",
+    "width:42px;height:42px;padding:0;flex:0 0 auto;border-radius:12px;",
+    "border:1px solid rgba(233,196,106,.35);background:rgba(233,196,106,.08);",
+    "color:#e9c46a;font-family:inherit;font-size:19px;line-height:1;cursor:pointer;transition:.18s}",
+    ".mzk-menu-btn:hover{background:rgba(233,196,106,.18)}",
+    ".mzk-menu-btn[aria-expanded=true]{background:rgba(233,196,106,.22)}",
+    "body.light-mode .mzk-menu-btn{color:#8a6410;border-color:rgba(138,100,16,.35);background:rgba(138,100,16,.07)}",
+    "body.light-mode .mzk-menu-btn:hover{background:rgba(138,100,16,.14)}",
+    ".mzk-menu-panel{position:fixed;z-index:99997;width:min(320px,92vw);max-height:72vh;overflow:auto;",
+    "box-sizing:border-box;padding:8px;border-radius:16px;",
+    "background:#111824;border:1px solid rgba(233,196,106,.28);box-shadow:0 22px 60px rgba(0,0,0,.5)}",
+    ".mzk-menu-panel[hidden]{display:none}",
+    ".mzk-menu-item{display:flex;align-items:center;gap:9px;padding:11px 13px;border-radius:11px;",
+    "font-family:inherit;font-size:14.5px;font-weight:700;color:#f4f6fa;text-decoration:none;line-height:1.4}",
+    ".mzk-menu-item:hover,.mzk-menu-item:focus-visible{background:rgba(233,196,106,.12);color:#e9c46a;outline:none}",
+    ".mzk-menu-account{color:#e9c46a}",
+    ".mzk-menu-sep{height:1px;margin:6px 8px;background:rgba(233,196,106,.18)}",
+    ".mzk-menu-who{margin-inline-start:auto;font-size:11.5px;font-weight:600;color:#aeb9c9;max-width:110px;",
+    "overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    "body.light-mode .mzk-menu-panel{background:#fff;border-color:rgba(167,123,32,.28);box-shadow:0 18px 45px rgba(35,45,65,.16)}",
+    "body.light-mode .mzk-menu-item{color:#172033}",
+    "body.light-mode .mzk-menu-item:hover,body.light-mode .mzk-menu-item:focus-visible{background:rgba(167,123,32,.10);color:#8a6410}",
+    "body.light-mode .mzk-menu-account{color:#8a6410}",
+    "@media(max-width:480px){.mzk-menu-btn{width:38px;height:38px;font-size:17px;border-radius:11px}}",
+    ".mzk-nav-group{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto}",
+    ".mzk-avatar{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 auto;",
+    "border-radius:50%;overflow:hidden;border:1px solid rgba(233,196,106,.45);background:rgba(233,196,106,.12);",
+    "color:#e9c46a;font-family:inherit;font-weight:800;font-size:16px;line-height:1;text-decoration:none}",
+    ".mzk-avatar:hover{border-color:rgba(233,196,106,.8)}",
+    ".mzk-avatar img{width:100%;height:100%;object-fit:cover;display:block}",
+    "body.light-mode .mzk-avatar{border-color:rgba(167,123,32,.45);background:rgba(167,123,32,.10);color:#8a6410}",
+    "@media(max-width:480px){.mzk-avatar{width:38px;height:38px;font-size:14px}}"
   ].join("");
 
   function addNavStyle() {
     if (document.getElementById("mzk-auth-nav-style")) return;
     var style = document.createElement("style");
     style.id = "mzk-auth-nav-style";
-    style.textContent = NAV_CSS;
+    style.textContent = MENU_CSS;
     (document.head || document.documentElement).appendChild(style);
   }
 
-  // مكان الزرار جوه الهيدر: أول حاوية مناسبة موجودة
-  function navHost() {
-    var header = document.querySelector("header");
-    if (!header) return null;
-    var selectors = [".nav-tools", ".top-actions", ".header-actions", "nav"];
-    for (var i = 0; i < selectors.length; i++) {
-      var found = header.querySelector(selectors[i]);
-      if (found) return found;
+  /* أول هيدر حقيقي في الصفحة (مش عنوان محتوى) */
+  function headerHost() {
+    var headers = document.querySelectorAll("header");
+    for (var i = 0; i < headers.length; i++) {
+      var h = headers[i];
+      if (h.querySelector(".nav-tools, .top-actions, .header-actions, nav a, .brand")) return h;
     }
-    return null; // هيدر من غير شريط تنقل (زي هيدر الدرس الكبير) — منحطش حاجة
+    return null;
   }
 
-  function buildNav() {
-    var host = navHost();
-    if (!host) return;
+  function navContainer(header) {
+    return header.querySelector(".nav-tools, .top-actions, .header-actions, nav");
+  }
 
-    addNavStyle();
-
-    var box = host.querySelector(".auth-nav");
-    if (!box) {
-      box = document.createElement("span");
-      box.className = "auth-nav";
-      host.appendChild(box);
+  /* روابط التنقل اللي كانت في الشريط — دي اللي بتتحول لعناصر القائمة */
+  function collectLinks(header) {
+    var out = [], seen = {};
+    var nodes = header.querySelectorAll("nav a, .top-actions a, .header-actions a, .nav-tools a");
+    for (var i = 0; i < nodes.length; i++) {
+      var a = nodes[i];
+      var href = a.getAttribute("href") || "";
+      var text = (a.textContent || "").replace(/\s+/g, " ").trim();
+      if (!href || !text) continue;
+      var key = href + "|" + text;
+      if (seen[key]) continue;
+      seen[key] = 1;
+      out.push({ href: href, text: text });
     }
+    return out;
+  }
+
+  function panelEl() {
+    var panel = document.getElementById("mzk-menu-panel");
+    if (panel) return panel;
+    panel = document.createElement("div");
+    panel.id = "mzk-menu-panel";
+    panel.className = "mzk-menu-panel";
+    panel.hidden = true;
+    (document.body || document.documentElement).appendChild(panel);
+    return panel;
+  }
+
+  function menuItem(href, text, extra) {
+    var a = document.createElement("a");
+    a.className = "mzk-menu-item" + (extra ? " " + extra : "");
+    a.href = href;
+    a.textContent = text;
+    return a;
+  }
+
+  function fillPanel(panel, header) {
+    panel.textContent = "";
 
     var session = readSession();
-    box.textContent = "";
+    var account = menuItem(session ? "account.html" : "auth.html", session ? "حسابي" : "دخول", "mzk-menu-account");
+    var name = (session && session.user && session.user.full_name) || "";
+    if (name) {
+      var who = document.createElement("span");
+      who.className = "mzk-menu-who";
+      who.setAttribute("data-no-i18n", "");
+      who.textContent = name;
+      account.appendChild(who);
+    }
+    panel.appendChild(account);
 
-    if (session) {
-      var who = document.createElement("a");
-      who.className = "auth-nav-link";
-      who.href = "account.html";
-      who.title = "حسابي";
-      var name = (session.user && session.user.full_name) || "";
-      if (name.length > 14) name = name.slice(0, 14) + "…";
-      var label = document.createElement("span");
-      label.className = "auth-nav-name";
-      label.textContent = name || "حسابي";
-      var alt = document.createElement("span");
-      alt.className = "auth-nav-alt";
-      alt.textContent = "حسابي";
-      who.appendChild(label);
-      who.appendChild(alt);
+    var links = collectLinks(header);
+    if (!links.length) {
+      links = [{ href: "index.html", text: "الرئيسية" }, { href: "setting.html", text: "الإعدادات" }];
+    }
 
-      var out = document.createElement("button");
-      out.type = "button";
-      out.className = "auth-nav-out";
-      out.textContent = "خروج";
-      out.addEventListener("click", function () {
-        out.disabled = true;
-        signOut().then(function () { buildNav(); });
-      });
+    var sep = document.createElement("div");
+    sep.className = "mzk-menu-sep";
+    panel.appendChild(sep);
 
-      box.appendChild(who);
-      box.appendChild(out);
+    for (var i = 0; i < links.length; i++) panel.appendChild(menuItem(links[i].href, links[i].text));
+  }
+
+  function closeMenu() {
+    var panel = document.getElementById("mzk-menu-panel");
+    if (panel) panel.hidden = true;
+    var btn = document.querySelector(".mzk-menu-btn");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  function openMenu(btn, header) {
+    var panel = panelEl();
+    fillPanel(panel, header);
+    var rect = header.getBoundingClientRect();
+    panel.style.top = Math.max(8, Math.round(rect.bottom + 6)) + "px";
+    var rtl = (document.documentElement.getAttribute("dir") || "rtl") !== "ltr";
+    panel.style.left = rtl ? "12px" : "";
+    panel.style.right = rtl ? "" : "12px";
+    panel.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+  }
+
+  /* ---------------- الصورة الشخصية (في الرئيسية بس) ---------------- */
+
+  var AVATAR_KEY = "mzk.avatar.v1";
+
+  function readAvatar() {
+    try { return localStorage.getItem(AVATAR_KEY) || ""; } catch (e) { return ""; }
+  }
+
+  function writeAvatar(url) {
+    try {
+      if (url) localStorage.setItem(AVATAR_KEY, url);
+      else localStorage.removeItem(AVATAR_KEY);
+    } catch (e) {}
+  }
+
+  function isHomePage() {
+    var file = (location.pathname.split("/").pop() || "").toLowerCase();
+    return file === "" || file === "index.html";
+  }
+
+  function avatarInitial(session) {
+    var name = (session && session.user && session.user.full_name) || "";
+    var mail = (session && session.user && session.user.email) || "";
+    var src = String(name || mail || "").trim();
+    return src ? src.charAt(0) : "؟";
+  }
+
+  function paintAvatar() {
+    var link = document.querySelector(".mzk-avatar");
+    if (!link) return;
+    var session = readSession();
+    var url = readAvatar();
+    var name = (session && session.user && session.user.full_name) || "";
+
+    link.textContent = "";
+    if (url) {
+      var img = document.createElement("img");
+      img.alt = "";
+      img.setAttribute("data-no-i18n", "");
+      img.src = url;
+      img.onerror = function () { writeAvatar(""); paintAvatar(); };
+      link.appendChild(img);
     } else {
-      var link = document.createElement("a");
-      link.className = "auth-nav-link";
-      link.href = "auth.html";
-      link.textContent = "دخول";
-      link.addEventListener("click", function () {
-        try {
-          var here = location.pathname.split("/").pop() + location.search;
-          if (here && here.indexOf("auth.html") === -1) sessionStorage.setItem(RETURN_KEY, here);
-        } catch (e) {}
-      });
-      box.appendChild(link);
+      var letter = document.createElement("span");
+      letter.setAttribute("data-no-i18n", "");
+      letter.textContent = avatarInitial(session);
+      link.appendChild(letter);
+    }
+    link.title = name ? (name + " · حسابي") : "حسابي";
+  }
+
+  /* دايرة الحساب جنب ☰ في الرئيسية بس */
+  function buildAvatar(header, btn) {
+    if (!isHomePage()) return;
+    var link = header.querySelector(".mzk-avatar");
+    if (!link) {
+      link = document.createElement("a");
+      link.className = "mzk-avatar";
+      link.href = "account.html";
+      link.setAttribute("aria-label", "حسابي");
+      var parent = (btn && btn.parentNode) || header;
+      if (btn && btn.parentNode) parent.insertBefore(link, btn.nextSibling);
+      else parent.appendChild(link);
+    }
+    paintAvatar();
+
+    if (!readAvatar()) {
+      var session = readSession();
+      if (session && window.MzkAuth && window.MzkAuth.profile) {
+        window.MzkAuth.profile.get().then(function (data) {
+          var url = data && data.profile && data.profile.avatar_url;
+          if (url) { writeAvatar(url); paintAvatar(); }
+        }, function () {});
+      }
     }
   }
+
+  /* الشريط: لوجو + ☰، والروابط القديمة بتتشال منه وتدخل القائمة */
+  function buildMenu() {
+    var header = headerHost();
+    if (!header) return;
+    addNavStyle();
+
+    var container = navContainer(header);
+
+    /* ☰ والصورة الشخصية في مجموعة واحدة على طرف الشريط */
+    var group = header.querySelector(".mzk-nav-group");
+    if (!group) {
+      group = document.createElement("div");
+      group.className = "mzk-nav-group";
+      if (container && container.parentNode) container.parentNode.insertBefore(group, container.nextSibling);
+      else header.appendChild(group);
+    }
+
+    var btn = group.querySelector(".mzk-menu-btn");
+
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mzk-menu-btn";
+      btn.textContent = "☰";
+      btn.setAttribute("aria-label", "القائمة");
+      btn.setAttribute("aria-haspopup", "true");
+      btn.setAttribute("aria-expanded", "false");
+      group.appendChild(btn);
+    }
+
+    var olds = header.querySelectorAll(".nav-tools, .top-actions, .header-actions, nav, .menu-btn, #menuBtn");
+    for (var i = 0; i < olds.length; i++) {
+      if (olds[i] === btn) continue;
+      olds[i].style.display = "none";
+    }
+
+    buildAvatar(header, btn);
+
+    if (!btn.getAttribute("data-mzk-ready")) {
+      btn.setAttribute("data-mzk-ready", "1");
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var panel = document.getElementById("mzk-menu-panel");
+        if (panel && !panel.hidden) closeMenu();
+        else openMenu(btn, header);
+      });
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var panel = document.getElementById("mzk-menu-panel");
+    if (!panel || panel.hidden) return;
+    if (panel.contains(e.target)) {
+      if (e.target.closest && e.target.closest("a")) closeMenu();
+      return;
+    }
+    closeMenu();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" || e.key === "Esc") closeMenu();
+  });
+
+  window.addEventListener("scroll", function () { closeMenu(); }, { passive: true });
+  window.addEventListener("resize", function () { closeMenu(); });
 
   /* ---------------- الواجهة العامة ---------------- */
 
   function signOut() {
     var s = readSession();
-    var done = function () { clearSession(); };
-    if (!s || !s.access_token) { done(); return Promise.resolve(); }
-    return api("/auth/v1/logout", { token: s.access_token }).then(done, done);
+    /* الجلسة بتتمسح محليًا على طول (زي حارس الصفحات) عشان الخروج
+       يحصل قبل أي تحويل، وبعدها بنبلّغ السيرفر يلغي التوكن */
+    clearSession();
+    if (!s || !s.access_token) return Promise.resolve();
+    return api("/auth/v1/logout", { token: s.access_token }).then(function () {}, function () {});
   }
 
   window.MzkAuth = {
@@ -480,6 +665,11 @@
       }
     },
     signOut: signOut,
+    avatar: {
+      get: readAvatar,
+      set: function (url) { writeAvatar(url); paintAvatar(); },
+      clear: function () { writeAvatar(""); paintAvatar(); }
+    },
     refresh: function () { return fresh(); },
     status: function () {
       return fresh().then(function (s) {
@@ -506,15 +696,12 @@
   /* ---------------- التشغيل ---------------- */
 
   function start() {
-    buildNav();
+    buildMenu();
     guard();
-    window.addEventListener("mzk:auth", buildNav);
+    // أي تغيير في الحساب (دخول/خروج) بيقفل القائمة، ومحتواها بيتحدّث أول ما تفتح
+    window.addEventListener("mzk:auth", closeMenu);
     window.addEventListener("storage", function (e) {
-      if (e.key === STORE) buildNav();
-    });
-    // لو الحساب اتغير من تاب تاني
-    document.addEventListener("visibilitychange", function () {
-      if (!document.hidden) buildNav();
+      if (e.key === STORE) closeMenu();
     });
   }
 

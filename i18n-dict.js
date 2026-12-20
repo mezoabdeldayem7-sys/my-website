@@ -7451,5 +7451,30 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
   "غيّرها من وقت للتاني، وخليها ٦ حروف أو أرقام على الأقل.": "Change it now and then, and keep it at least 6 characters.",
   "تغيير كلمة السر": "Change password",
   "بياناتك بتتحفظ على حسابك ومش بتظهر لأي طالب تاني.": "Your details are saved to your account and are not shown to any other student.",
-  "الاسم ثابت، لو محتاج تغيّره كلّمنا.": "The name is fixed. If you need to change it, contact us."
+  "الاسم ثابت، لو محتاج تغيّره كلّمنا.": "The name is fixed. If you need to change it, contact us.",
+
+  /* القائمة الجديدة وصفحة الخروج */
+  "القائمة": "Menu",
+  "تسجيل خروج": "Sign out",
+  "الخروج من الحساب": "Sign out",
+  "لو خلصت مذاكرة، سجّل خروجك من الحساب على الجهاز ده.": "If you have finished studying, sign out of your account on this device.",
+  "بنسجّل الخروج…": "Signing out…",
+  "خرجت من": "You are signed out of",
+  "حسابك": "your account",
+  "جلسة حسابك على الجهاز ده اتقفلت. تقدر ترجع للرئيسية، أو تدخل تاني في أي وقت.": "Your session on this device has ended. You can go back to the home page, or sign in again any time.",
+  "رجوع للرئيسية": "Back to home",
+  "الحساب مطلوب لفتح أي صفحة على مذكرة، فهتوصل لصفحة": "An account is required to open any page on Mudhakkira, so you will land on the sign-in page.",
+
+  /* الصورة الشخصية */
+  "الصورة الشخصية": "Profile picture",
+  "صورة صغيرة بتظهر في الشريط العلوي في الرئيسية، وبتفضل على حسابك.": "A small picture shown in the top bar on the home page, kept with your account.",
+  "اختيار صورة": "Choose a picture",
+  "JPG أو PNG، والصورة بتتصغّر تلقائي ٢٥٦×٢٥٦.": "JPG or PNG; the picture is resized to 256x256 automatically.",
+  "بنجهّز الصورة…": "Preparing the picture…",
+  "بنحفظ…": "Saving…",
+  "تم حفظ صورتك ✅": "Your picture was saved ✅",
+  "مش قادر أحفظ الصورة دلوقتي. جرّب تاني.": "Could not save the picture right now. Please try again.",
+  "مش قادر أقرا الصورة دي. جرّب صورة تانية.": "Could not read this picture. Please try another one.",
+  "الصورة كبيرة أوي، اختار صورة أصغر من ٨ ميجا.": "The picture is too large. Choose one under 8 MB.",
+  "اختار صورة JPG أو PNG.": "Choose a JPG or PNG picture."
 });
