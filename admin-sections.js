@@ -6,7 +6,10 @@ import { safeContentLink } from "./safe-content-link.js";
 
 const SB_URL = "https://zfxxvxoysxfmpyywtwpv.supabase.co";
 const SB_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
-const sb = createClient(SB_URL, SB_KEY);
+/* نفس العميل اللي admin.html عامله (window.__sb). عميلين على نفس مفتاح التخزين
+   بيجدّدوا الـ refresh token في نفس اللحظة، وواحد فيهم بياخد "Already Used"
+   فالجلسة بتضيع ولوحة الأدمن بتفصل. لو __sb مش موجود بنعمل عميل زي الأول. */
+const sb = window.__sb || createClient(SB_URL, SB_KEY);
 const $ = id => document.getElementById(id);
 
 const SQL_HINT = "القسم ده محتاج جداول جديدة في Supabase. شغّل ملف admin-panel.sql في SQL Editor > New query > Run، وبعدها اضغط «تحديث».";
@@ -2138,6 +2141,8 @@ function mountPayments(container) {
   return { load: loadRequests };
 }
 
+let siteFallbackTried = false;
+
 async function currentSession() {
   /* بنجيب الجلسة من supabase-js، ولو مش موجودة بنستخدم جلسة الموقع نفسها */
   try {
@@ -2145,6 +2150,11 @@ async function currentSession() {
     const s = r && r.data && r.data.session;
     if (s && s.user) return s;
   } catch (e) { /* بنكمل بالبديل */ }
+  /* البديل بيتجرّب مرة واحدة بس في تحميل الصفحة. لو جلسة الموقع مش حساب أدمن،
+     admin.html بيعملها خروج، ومن غير الشرط ده كنا بنعيد نفس المحاولة كل مرة
+     (دخول → خروج → ريفريش) في لوب مالوش نهاية. */
+  if (siteFallbackTried) return null;
+  siteFallbackTried = true;
   try {
     const raw = localStorage.getItem("mzk.auth.v1");
     const site = raw ? JSON.parse(raw) : null;
@@ -2235,5 +2245,8 @@ setTimeout(function () { if (!booted) boot(); }, 6000);
 document.addEventListener("visibilitychange", function () { if (!document.hidden && !booted) boot(); });
 sb.auth.onAuthStateChange(ev => {
   if (ev === "SIGNED_IN" || ev === "TOKEN_REFRESHED") setTimeout(boot, 0);
-  if (ev === "SIGNED_OUT") setTimeout(() => location.reload(), 50);
+  /* الريفريش بعد الخروج مقصود بس لو اللوحة كانت مفتوحة بحساب أدمن فعلاً.
+     أي خروج تلقائي (جلسة موقع مش أدمن، أو جلسة قديمة باظت) مش المفروض يعمل
+     ريفريش، وإلا الصفحة بتفضل تعيد تحميل نفسها لمالانهاية. */
+  if (ev === "SIGNED_OUT" && state.user) setTimeout(() => location.reload(), 50);
 });
