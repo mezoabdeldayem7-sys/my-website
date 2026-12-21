@@ -60,6 +60,7 @@ h1 span,.section-head h2 span{color:var(--gold)}
 .section-head h2{font-size:clamp(25px,4vw,34px);margin:7px 0}
 .section-head p{color:var(--muted);margin:0}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cards.cards-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{
 display:flex;flex-direction:column;min-height:255px;padding:23px;
 background:linear-gradient(145deg,var(--panel2),var(--panel));
@@ -99,7 +100,7 @@ body.light-mode .home-link,body.light-mode .theme-control{background:#fff;color:
 @media(max-width:600px){
 .header-inner{min-height:65px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}
 .home-link,.theme-control{padding:7px 10px;font-size:13px}
-.hero{padding:50px 0 35px}.cards{grid-template-columns:1fr}
+.hero{padding:50px 0 35px}.cards{grid-template-columns:1fr}.cards.cards-pair{grid-template-columns:1fr}
 .card{min-height:220px}.section{padding-bottom:50px}
 }
 .soon-pill{display:inline-block;padding:.45rem .9rem;border-radius:999px;border:1px dashed var(--border);color:var(--muted);font-size:.85rem}
@@ -107,14 +108,14 @@ body.light-mode .home-link,body.light-mode .theme-control{background:#fff;color:
 <link rel="stylesheet" href="print-watermark.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="التفسير | الصف الثالث الثانوي">
+<meta property="og:title" content="الميراث (الفرائض) — الصف الثالث الثانوي الأزهري">
 <meta property="og:description" content="قسم الميراث (الفرائض) للصف الثالث الثانوي الأزهري: كتاب «الوجيز في الميراث» — مدخل العلم وشروط الإرث وأسبابه وموانعه والفروض المقدرة وأحوال الورثة، ثم العصبات والحجب وأصول المسائل والعول والتخارج والرد ومقاسمة الجد وميراث الحمل والوصية الواجبة، ١٣ درسًا.">
 <meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
 <meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/mirath.html">>
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="مذكرة">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="التفسير | الصف الثالث الثانوي">
+<meta name="twitter:title" content="الميراث (الفرائض) — الصف الثالث الثانوي الأزهري">
 <meta name="twitter:description" content="قسم الميراث (الفرائض) للصف الثالث الثانوي الأزهري: كتاب «الوجيز في الميراث» — مدخل العلم وشروط الإرث وأسبابه وموانعه والفروض المقدرة وأحوال الورثة، ثم العصبات والحجب وأصول المسائل والعول والتخارج والرد ومقاسمة الجد وميراث الحمل والوصية الواجبة، ١٣ درسًا.">
 <meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.png">
     <link rel="stylesheet" href="site-fixes.css">
@@ -167,8 +168,7 @@ body.light-mode .home-link,body.light-mode .theme-control{background:#fff;color:
 </section>
 <section class="section">
 <div class="container">
-<div class="cards">
-<article class="card"><div class="card-top"><div class="card-icon">📝</div><h3>مختصرات<br>دروس الميراث</h3></div><p>١٣ مختصرًا، لكل درس صفحة، من غير أي إضافة من برّه الكتاب.</p><a class="card-link" href="mirath-summaries.html">افتح المختصرات ←</a></article>
+<div class="cards cards-pair">
 <article class="card"><div class="card-top"><div class="card-icon">❓</div><h3>بنك أسئلة الميراث</h3></div><p>٧٧ سؤالًا بإجاباتها وتوضيحها.</p><a class="card-link" href="mirath-question-bank.html">افتح البنك ←</a></article>
 <article class="card"><div class="card-top"><div class="card-icon">✓</div><h3>اختبارات الميراث</h3></div><p>اختبار على دروس ١–٤: التعريفات والشروط والأسباب والموانع والفروض.</p><a class="card-link" href="mirath-exams.html">ابدأ الاختبار ←</a></article>
 </div>
