@@ -42,6 +42,8 @@
     "fieldset.azhar-q legend .azhar-badge{font-size:10.5px;padding:1px 7px}",
     ".azhar-note{margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);font-size:13px;line-height:1.9;color:var(--muted)}",
     ".azhar-note b{color:" + ACCENT + "}",
+    ".azhar-fig{margin:10px 0;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:center}",
+    ".azhar-fig img{max-width:100%;max-height:320px;object-fit:contain;display:inline-block}",
     "body.light-mode .azhar-note{background:#eef7f5}"
   ].join("\n");
   document.head.appendChild(st);
@@ -81,6 +83,13 @@
       var lg = document.createElement("legend");
       lg.innerHTML = '<span class="azhar-badge">أزهر</span>' + ar(i + 1) + ". " + esc(q.text);
       fs.appendChild(lg);
+
+      if (q.img) {
+        var fig = document.createElement("div");
+        fig.className = "official-fig azhar-fig";
+        fig.innerHTML = '<img src="' + esc(q.img) + '" alt="شكل السؤال" loading="lazy">';
+        fs.appendChild(fig);
+      }
 
       if (q.opts && q.opts.length) {
         var opts = document.createElement("div");
