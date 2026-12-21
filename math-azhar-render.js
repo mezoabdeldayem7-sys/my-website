@@ -46,7 +46,7 @@
     ".azhar-note{margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);font-size:13px;line-height:1.9;color:var(--muted)}",
     ".azhar-note b{color:" + ACCENT + "}",
     ".azhar-fig{margin:10px 0;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:center}",
-    ".azhar-fig img{max-width:100%;max-height:320px;object-fit:contain;display:inline-block}",
+    ".azhar-fig img{max-width:100%;max-height:430px;object-fit:contain;display:inline-block}",
     "body.light-mode .azhar-note{background:#eef7f5}"
   ].join("\n");
   document.head.appendChild(st);
