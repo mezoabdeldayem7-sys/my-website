@@ -1043,7 +1043,9 @@ async function handleSession(session) {
 
     const allowed = await verifyAdmin(user);
     if (!allowed) {
-      await supabase.auth.signOut();
+      /* مفيش تسجيل خروج هنا: الخروج بيلغي الجلسة على السيرفر (وكل أجهزة صاحبها).
+         والجلسة اللي وصلت هنا ممكن تكون جلسة الطالب على الموقع نفسها (بديل
+         admin-sections)، فكنا بنطرده من الموقع كله لمجرد إنه فتح لينك الأدمن. */
       showLogin();
       message("loginMessage", "هذا الحساب غير موجود ضمن حسابات الإدارة المصرح بها.", "error");
       return;
