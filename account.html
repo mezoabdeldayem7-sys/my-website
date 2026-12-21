@@ -283,14 +283,6 @@ header{padding:0 14px;min-height:64px}
   var current = null;
 
   /* ---------- الصورة الشخصية ---------- */
-  var AVATAR_KEY = "mzk.avatar.v1";
-
-  function avatarCache(url) {
-    try {
-      if (url) localStorage.setItem(AVATAR_KEY, url);
-      else localStorage.removeItem(AVATAR_KEY);
-    } catch (e) {}
-  }
 
   function paintAvatar(url) {
     var pic = $("avatarPic");
@@ -352,10 +344,14 @@ header{padding:0 14px;min-height:64px}
     $("pSchool").value = (profile && profile.school) || "";
     $("pTrack").value = (profile && profile.track && TRACK_LABEL[profile.track]) || "مش محددة";
 
-    var cached = "";
-    try { cached = localStorage.getItem(AVATAR_KEY) || ""; } catch (e) {}
-    if (profile && profile.avatar_url) avatarCache(profile.avatar_url);
-    paintAvatar((profile && profile.avatar_url) || cached);
+    /* صورة الحساب اللي داخل بس: مفيش أي رجوع لكاش صورة حساب تاني
+       على نفس الجهاز. لو الحساب ملوش صورة، بتظهر أول حرف من اسمه. */
+    var url = (profile && profile.avatar_url) || "";
+    if (A && A.avatar) {
+      if (url) A.avatar.set(url);
+      else A.avatar.clear();
+    }
+    paintAvatar(url);
   }
 
   function load() {
@@ -470,7 +466,7 @@ header{padding:0 14px;min-height:64px}
           .then(function (r) {
             busy(avatarBtn, false);
             if (r.ok && r.d && r.d.ok) {
-              avatarCache(url);
+              if (A && A.avatar) A.avatar.set(url);
               paintAvatar(url);
               if (current && current.profile) current.profile.avatar_url = url;
               say(avatarMsg, "تم حفظ صورتك ✅", "ok");

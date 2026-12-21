@@ -14,6 +14,38 @@
   var STORE = "mzk.auth.v1";
   var RETURN_KEY = "mzk.returnTo";
 
+  /* آخر حساب اتفتح على المتصفح ده. لو حساب تاني دخل بعده، بنمسح
+     بيانات الجهاز اللي بتخص الحساب القديم قبل ما الجديد يبدأ،
+     عشان مفيش حساب يورث حاجة من اللي قبله. */
+  var LAST_UID = "mzk.lastUid.v1";
+  var DEVICE_DATA_KEYS = [
+    "study.done", "study.last", "bio.favs", "examBest_v1",
+    "quran-reader-v1", "summaryLesson"
+  ];
+
+  function wipeDeviceData() {
+    try {
+      for (var i = 0; i < DEVICE_DATA_KEYS.length; i++) {
+        localStorage.removeItem(DEVICE_DATA_KEYS[i]);
+      }
+      var kill = [], n = localStorage.length;
+      for (var j = 0; j < n; j++) {
+        var k = localStorage.key(j);
+        if (k && k.indexOf("qm_done_") === 0) kill.push(k);
+      }
+      for (var m = 0; m < kill.length; m++) localStorage.removeItem(kill[m]);
+    } catch (e) {}
+  }
+
+  function lastUid() {
+    try { return localStorage.getItem(LAST_UID) || ""; } catch (e) { return ""; }
+  }
+
+  function setLastUid(uid) {
+    if (!uid) return;
+    try { localStorage.setItem(LAST_UID, uid); } catch (e) {}
+  }
+
   /* ---------------- التخزين ---------------- */
 
   function readSession() {
@@ -29,6 +61,11 @@
   function writeSession(data) {
     if (!data || !data.access_token) return null;
     var user = data.user || (data.id ? data : {}) || {};
+    var uid = user.id || "";
+    var before = lastUid();
+    /* حساب مختلف عن اللي كان على الجهاز: بياناته القديمة بتتمسح الأول */
+    if (uid && before && before !== uid) wipeDeviceData();
+    setLastUid(uid);
     var s = {
       access_token: data.access_token,
       refresh_token: data.refresh_token || "",
@@ -420,19 +457,47 @@
     btn.setAttribute("aria-expanded", "true");
   }
 
-  /* ---------------- الصورة الشخصية (في الرئيسية بس) ---------------- */
+  /* ---------------- الصورة الشخصية (في الرئيسية بس) ----------------
+     كل صورة مربوطة بـ user id بتاع صاحبها جوه مفتاح واحد،
+     فحساب جديد أو حساب تاني على نفس المتصفح مايشوفش صورة غيره. */
 
-  var AVATAR_KEY = "mzk.avatar.v1";
+  var AVATAR_STORE = "mzk.avatars.v2";
+  var AVATAR_LEGACY = "mzk.avatar.v1"; /* مفتاح قديم على مستوى الجهاز — بيتشال */
 
-  function readAvatar() {
-    try { return localStorage.getItem(AVATAR_KEY) || ""; } catch (e) { return ""; }
+  function avatarMap() {
+    try {
+      var m = JSON.parse(localStorage.getItem(AVATAR_STORE) || "{}");
+      return (m && typeof m === "object") ? m : {};
+    } catch (e) { return {}; }
   }
 
-  function writeAvatar(url) {
-    try {
-      if (url) localStorage.setItem(AVATAR_KEY, url);
-      else localStorage.removeItem(AVATAR_KEY);
-    } catch (e) {}
+  function currentUid() {
+    var s = readSession();
+    return (s && s.user && s.user.id) || "";
+  }
+
+  function readAvatar(uid) {
+    uid = uid || currentUid();
+    if (!uid) return "";
+    return avatarMap()[uid] || "";
+  }
+
+  function writeAvatar(url, uid) {
+    uid = uid || currentUid();
+    if (!uid) return;
+    var m = avatarMap();
+    if (url) m[uid] = url;
+    else delete m[uid];
+    try { localStorage.setItem(AVATAR_STORE, JSON.stringify(m)); } catch (e) {}
+  }
+
+  function dropLegacyAvatar() {
+    try { localStorage.removeItem(AVATAR_LEGACY); } catch (e) {}
+  }
+
+  function clearAvatars() {
+    dropLegacyAvatar();
+    try { localStorage.removeItem(AVATAR_STORE); } catch (e) {}
   }
 
   function isHomePage() {
@@ -488,10 +553,11 @@
 
     if (!readAvatar()) {
       var session = readSession();
-      if (session && window.MzkAuth && window.MzkAuth.profile) {
+      var uid = (session && session.user && session.user.id) || "";
+      if (session && uid && window.MzkAuth && window.MzkAuth.profile) {
         window.MzkAuth.profile.get().then(function (data) {
           var url = data && data.profile && data.profile.avatar_url;
-          if (url) { writeAvatar(url); paintAvatar(); }
+          if (url && uid === currentUid()) { writeAvatar(url, uid); paintAvatar(); }
         }, function () {});
       }
     }
@@ -569,7 +635,15 @@
     var s = readSession();
     /* الجلسة بتتمسح محليًا على طول (زي حارس الصفحات) عشان الخروج
        يحصل قبل أي تحويل، وبعدها بنبلّغ السيرفر يلغي التوكن */
+    setLastUid(s && s.user && s.user.id);
     clearSession();
+    /* مفيش أي أثر للحساب يفضل على الجهاز بعد الخروج */
+    clearAvatars();
+    try { localStorage.removeItem("mzk.guard.v1"); } catch (e) {}
+    try { localStorage.removeItem("mzk.statusAt"); } catch (e) {}
+    try { localStorage.removeItem("mzk.pendingPhone"); } catch (e) {}
+    try { localStorage.removeItem("mzk.pendingTrack"); } catch (e) {}
+    try { localStorage.removeItem(REFRESH_LOCK); } catch (e) {}
     if (!s || !s.access_token) return Promise.resolve();
     return api("/auth/v1/logout", { token: s.access_token }).then(function () {}, function () {});
   }
@@ -696,6 +770,12 @@
   /* ---------------- التشغيل ---------------- */
 
   function start() {
+    /* مفتاح الصورة القديم كان على مستوى الجهاز (مش مربوط بحساب)
+       وكان بينقل صورة حساب لحساب تاني — بيتشال ومش بيتقرا تاني. */
+    dropLegacyAvatar();
+    /* لو الجهاز كان فاتح حساب قبل التحديث ده، بنسجّل صاحبه عشان
+       أي حساب تاني يدخل بعده يلاقي الجهاز فاضي. */
+    if (!lastUid()) setLastUid(currentUid());
     buildMenu();
     guard();
     // أي تغيير في الحساب (دخول/خروج) بيقفل القائمة، ومحتواها بيتحدّث أول ما تفتح
