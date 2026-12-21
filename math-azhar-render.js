@@ -20,6 +20,7 @@
   };
   var YEAR = "بوكليت أزهر تجريبي ٢٠٢٥/٢٠٢٦";
   var ACCENT = "#2ec4a6";
+  var EDIT = "#e0913a";
 
   function ar(n) {
     return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
@@ -39,6 +40,8 @@
     ".azhar-badge{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;border:1px solid " + ACCENT + ";color:" + ACCENT + ";background:rgba(46,196,166,.12);vertical-align:middle;margin-inline-end:6px}",
     ".azhar-year{font-size:12.5px;color:var(--muted)}",
     "fieldset.azhar-q{border-inline-start:4px solid " + ACCENT + "}",
+    ".azhar-edited{display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;border:1px solid " + EDIT + ";color:" + EDIT + ";background:rgba(224,145,58,.14);vertical-align:middle;margin-inline-start:6px}",
+    "fieldset.azhar-q legend .azhar-edited{font-size:10.5px;padding:1px 7px}",
     "fieldset.azhar-q legend .azhar-badge{font-size:10.5px;padding:1px 7px}",
     ".azhar-note{margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);font-size:13px;line-height:1.9;color:var(--muted)}",
     ".azhar-note b{color:" + ACCENT + "}",
@@ -72,7 +75,7 @@
 
     var note = document.createElement("p");
     note.className = "azhar-note";
-    note.innerHTML = "أسئلة من <b>بوكليت أزهر التجريبي ٢٠٢٥/٢٠٢٦</b> (بحتة وتطبيقية). البوكليت مش منشور بإجابات رسمية، فالإجابات هنا محسوبة ومراجَعة سؤال سؤال؛ الأسئلة اللي بياناتها مش واضحة في الأصل مش منشورة هنا.";
+    note.innerHTML = "أسئلة من <b>بوكليت أزهر التجريبي ٢٠٢٥/٢٠٢٦</b> (بحتة وتطبيقية). البوكليت مش منشور بإجابات رسمية، فالإجابات هنا محسوبة ومراجَعة سؤال سؤال. الأسئلة المعلَّمة بشارة <b>معدّل</b> (٧ أسئلة) كان في نصها المطبوع غموض بيمنع إجابة واحدة مؤكدة، فاتعدّل فيها أقل حاجة ممكنة (رقم أو اتجاه أو لفظ) وكل تعديل موضّح جوه الحل، ونصها الأصلي زي ما هو في البوكليت.";
     sec.appendChild(note);
 
     list.forEach(function (q, i) {
@@ -81,7 +84,7 @@
       fs.id = q.id;
 
       var lg = document.createElement("legend");
-      lg.innerHTML = '<span class="azhar-badge">أزهر</span>' + ar(i + 1) + ". " + esc(q.text);
+      lg.innerHTML = '<span class="azhar-badge">أزهر</span>' + (q.edited ? '<span class="azhar-edited">معدّل</span>' : "") + ar(i + 1) + ". " + esc(q.text);
       fs.appendChild(lg);
 
       if (q.img) {
@@ -115,6 +118,7 @@
         html += "<p><b>الإجابة:</b> " + esc(label) + "</p>";
         if (q.explain) html += "<p>" + esc(q.explain) + "</p>";
       }
+      if (q.edited) html += '<p class="q-src" style="color:' + EDIT + '">السؤال معدّل تعديل بسيط في المعطى أو الاختيارات عشان تبقى الإجابة واحدة مؤكدة.</p>';
       html += '<p class="q-src">' + esc(YEAR) + " · " + esc(q.exam) + " · ص " + ar(q.page) + "</p>";
       det.innerHTML += html;
       fs.appendChild(det);
