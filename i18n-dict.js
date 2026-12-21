@@ -677,7 +677,7 @@ window.__SITE_DICT = Object.assign(window.__SITE_DICT || {}, {
   "الإعدادات": "Settings",
   "الإعدادات ⚙️": "Settings ⚙️",
   "تصفية المواد": "Filter subjects",
-  "صورة صاحب الموقع": "Photo of the site owner",
+  "شعار مذكرة": "Mokakera logo",
 
   /* الصفحة الرئيسية */
   "مذكرة 🚀 | منصة مذاكرة": "Mudhakkira 🚀 | Study platform",

@@ -85,8 +85,8 @@ nav a:hover,nav a.active{color:var(--gold)}
 .feature span{color:var(--muted);font-size:14px}
 .about-box{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center;background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:30px}
 .profile-wrap{display:grid;place-items:center}
-.profile-image{width:180px;height:180px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 35px rgba(233,196,106,.13)}
-.profile-placeholder{width:180px;height:180px;border-radius:50%;border:1px dashed var(--gold);display:grid;place-items:center;font-size:58px;background:rgba(233,196,106,.06)}
+.profile-badge{width:180px;height:180px;border-radius:50%;border:3px solid var(--gold);background:radial-gradient(circle at 50% 35%,#1b2434,#0b0f17);display:grid;place-items:center;box-shadow:0 0 35px rgba(233,196,106,.13)}
+.profile-badge img{width:104px;height:104px;display:block}
 .about-copy h2{font-size:29px;margin:0 0 12px}
 .about-copy h2 span{color:var(--gold)}
 .about-copy p{color:var(--muted);margin:0;line-height:2}
@@ -236,7 +236,7 @@ body.welcome-open{overflow:visible !important}
 .about-box{background:#fff !important;border:1px solid #cfd6e0 !important;border-radius:3mm !important;padding:5mm !important;gap:6mm !important}
 .about-copy h2{font-size:15pt !important}
 .about-copy p{font-size:10pt !important;line-height:1.8 !important}
-.profile-image,.profile-placeholder{width:35mm !important;height:35mm !important}
+.profile-badge{width:35mm !important;height:35mm !important}
 .feature-strip{grid-template-columns:repeat(3,1fr) !important;gap:3mm !important;margin-top:4mm !important}
 .feature{background:#fff !important;border:1px solid #cfd6e0 !important;padding:3mm !important}
 .feature b{font-size:11pt !important}
@@ -496,8 +496,7 @@ img{max-width:100% !important}
 <div class="container">
 <div class="about-box">
 <div class="profile-wrap">
-<img src="profile.jpg" alt="صورة صاحب الموقع" class="profile-image" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" width="427" height="759">
-<div class="profile-placeholder" style="display:none">👨‍💻</div>
+<div class="profile-badge" role="img" aria-label="شعار مذكرة"><img src="favicon.svg" alt="" width="64" height="64"></div>
 </div>
 <div class="about-copy">
 <h2 data-i18n-html-en="The story of <span>the site</span>">حكاية <span>الموقع</span></h2>
