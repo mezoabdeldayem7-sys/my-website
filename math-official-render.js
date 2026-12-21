@@ -125,7 +125,9 @@
     h.push('<details class="sol"><summary>شوف الإجابة</summary>');
     if (q.opts && q.opts.length) {
       h.push("<p><b>الإجابة الرسمية:</b> " + esc(q.correct) + ") " + fmt(q.answerText) + "</p>");
-    } else {
+    } else if (q.answerText) {
+      h.push("<p><b>الإجابة النموذجية:</b> " + fmt(q.answerText) + "</p>");
+    } else if (!q.explain) {
       h.push("<p><b>سؤال مقالي</b> — الإجابة في ورقة الإجابة المخصصة.</p>");
     }
     if (q.explain) h.push("<p>" + fmt(q.explain) + "</p>");

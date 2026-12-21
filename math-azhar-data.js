@@ -22,7 +22,7 @@ window.MATH_AZHAR_2026 = {
     "٩/٧"
    ],
    "correct": "أ",
-   "answerText": "",
+   "answerText": "١٥/١١٢",
    "explain": "حساب: الحد الخالي من س عند ك=٨ ⟹ ٤٩٥/٢٥٦، والحد الأوسط ك=٦ ⟹ ٩٢٤/٦٤، النسبة = ١٥/١١٢ ✓",
    "img": "",
    "review": false
