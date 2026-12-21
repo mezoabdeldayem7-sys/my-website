@@ -30,6 +30,7 @@
     "fiqh-question-bank": "بنك أسئلة الفقه",
     "french-question-bank": "بنك أسئلة الفرنسية",
     "geography-question-bank": "بنك أسئلة الجغرافيا",
+    "geology-question-bank": "بنك أسئلة الجيولوجيا",
     "hadith-question-bank": "بنك أسئلة الحديث",
     "history-question-bank": "بنك أسئلة التاريخ",
     "inshaa-question-bank": "بنك أسئلة الإنشاء",
@@ -37,6 +38,7 @@
     "mutalaa-question-bank": "بنك أسئلة المطالعة",
     "nahw-question-bank": "بنك أسئلة النحو",
     "question-bank": "بنك أسئلة الفيزياء",
+    "quran-question-bank": "بنك أسئلة القرآن",
     "sarf-question-bank": "بنك أسئلة الصرف",
     "statistics-question-bank": "بنك أسئلة الإحصاء",
     "tafsir-question-bank": "بنك أسئلة التفسير",
@@ -44,9 +46,10 @@
     "nusus-appendix": "ملحق تدريبات النصوص"
   };
   var bankName = BANK_LABEL[scope] || "بنك الأسئلة";
+  try { window.__MZK_BANK_NAME__ = bankName; } catch (e) {}
 
   var root = document.documentElement;
-  if (!sectionMode) { try { root.style.visibility = "hidden"; } catch (e) {} }
+  /* الصفحة بتفضل ظاهرة: القفل بقى بانر بعد أول ٥ أسئلة، والأوفرلاي بقى احتياطي فقط */
 
   function reveal() { try { root.style.visibility = ""; } catch (e) {} }
 
@@ -176,7 +179,8 @@
     return "";
   }
 
-  function render(info, session, mount) {
+  function render(info, session, mount, opts) {
+    opts = opts || {};
     var paint = function () {
       var style = document.createElement("style");
       style.textContent = CSS;
@@ -367,6 +371,11 @@
         input.addEventListener("keydown", function (e) { if (e.key === "Enter") submitCode(); });
       }
 
+      var codeBoxEl = wrap.querySelector("#mzk-code-box");
+      if (opts.openCode && codeBoxEl) {
+        codeBoxEl.classList.add("on");
+        try { var ci = codeBoxEl.querySelector("#mzk-code"); if (ci) ci.focus(); } catch (e) {}
+      }
       reveal();
     };
 
@@ -414,19 +423,22 @@
   function run() {
     if (sectionMode) { gateAppendix(); return; }
     var s = readSession();
-    if (!s) { reveal(); return; }   // الحارس بيتعامل مع اللي مش مسجل
+    if (!s) { reveal(); window.__MZK_LOCK_STATE__ = Promise.resolve({ locked: false }); return; }
 
-    call("/rest/v1/rpc/my_access", s.access_token, { p_scope: scope }).then(function (res) {
-      if (!res) { reveal(); return; }            // مشكلة شبكة؟ منقفلش الموقع على الطالب
-      if (res.status === 401) { reveal(); return; }
+    /* بنسلّم حالة القفل لـbank-data.js: هو اللي بيرسم أول ٥ أسئلة + البانر،
+       ولو مفيش أسئلة معاينة بيرجع للأوفرلاي القديم (render) */
+    window.__MZK_LOCK_STATE__ = call("/rest/v1/rpc/my_access", s.access_token, { p_scope: scope }).then(function (res) {
+      if (!res || res.status === 401) { reveal(); return { locked: false }; }
       var d = res.data || {};
-      if (d.paid === false || d.active === true) { reveal(); return; }
+      if (d.paid === false || d.active === true) { reveal(); return { locked: false }; }
 
-      call("/rest/v1/rpc/get_bank_payment_info", s.access_token, { p_scope: scope }).then(function (info) {
+      return call("/rest/v1/rpc/get_bank_payment_info", s.access_token, { p_scope: scope }).then(function (info) {
         var infoData = (info && info.ok && info.data) ? info.data : null;
-        render(infoData, s);
-      }, function () { render(null, s); });
-    });
+        return { locked: true, info: infoData, render: function (o) { render(infoData, s, null, o); } };
+      }, function () {
+        return { locked: true, info: null, render: function (o) { render(null, s, null, o); } };
+      });
+    }, function () { reveal(); return { locked: false }; });
   }
 
   run();

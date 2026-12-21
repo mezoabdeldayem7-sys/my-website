@@ -138,28 +138,106 @@
     return painted;
   }
 
-  function run() {
-    var s = readSession();
-    if (!s) { clearLoading(); tidyEmpty(); return; }
+  /* ---------- أول ٥ أسئلة معاينة للبنك المقفول ---------- */
+  var TRIAL_COUNT = 5;
 
-    fetch(SUPABASE_URL + "/rest/v1/rpc/get_bank_items", {
+  function callRpc(token, path) {
+    return fetch(SUPABASE_URL + path, {
       method: "POST",
       headers: {
         apikey: SUPABASE_KEY,
         "Content-Type": "application/json",
-        Authorization: "Bearer " + s.access_token
+        Authorization: "Bearer " + token
       },
       body: JSON.stringify({ p_scope: scope })
     }).then(function (res) {
-      if (res.status === 401) { location.href = "auth.html"; return null; }
-      if (!res.ok) { fail(); return null; }
-      return res.json();
-    }).then(function (rows) {
-      if (!rows) return;
-      if (!Array.isArray(rows)) { fail(); return; }
-      clearLoading();
-      fill(rows);
-      try { document.dispatchEvent(new CustomEvent("bankItemsReady")); } catch (e) {}
+      if (res.status === 401) { location.href = "auth.html"; return { auth: true }; }
+      if (!res.ok) return { ok: false };
+      return res.json().then(function (d) { return { ok: true, rows: d }; }, function () { return { ok: false }; });
+    }, function () { return { ok: false }; });
+  }
+
+  /* يخفي أي صندوق فاضي هو وعنوانه (بعد ما نعرض ٥ أسئلة بس) */
+  function hideEmptyBoxes() {
+    boxes().forEach(function (b) {
+      if (b.children.length) return;
+      b.style.display = "none";
+      var head = b.previousElementSibling;
+      if (head && (/^H[1-6]$/.test(head.tagName) || String(head.className || "").indexOf("bank-sect-title") > -1)) {
+        head.style.display = "none";
+      }
+    });
+  }
+
+  function trialBanner(st, shown) {
+    var info = (st && st.info) || {};
+    var price = info.price == null ? 60 : info.price;
+    var bundle = info.bundle_price == null ? 200 : info.bundle_price;
+    var d = document.createElement("div");
+    d.id = "mzk-trial-banner";
+    d.setAttribute("dir", "rtl");
+    d.style.cssText = "margin:22px 0 46px;background:linear-gradient(180deg,#131b28,#0d1420);border:1px solid rgba(233,196,106,.35);border-radius:22px;padding:26px 20px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:inherit";
+    d.innerHTML =
+      '<div style="width:54px;height:54px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(233,196,106,.12);border:1px solid rgba(233,196,106,.35);font-size:24px">🔒</div>' +
+      '<h3 style="margin:0 0 8px;color:#e9c46a;font-size:20px">خلصت الأسئلة المجانية</h3>' +
+      '<p style="margin:0 0 14px;color:#aeb9c9;font-size:13.5px;line-height:1.9">جرّبت أول ' + arNum(shown) +
+      ' أسئلة من ' + (BANK_NAME_HINT || "البنك ده") + '. افتح البنك كامل وكمّل من غير حدود.</p>' +
+      '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 16px">' +
+      '<span style="font-size:12.5px;color:#f2e3b6;background:rgba(233,196,106,.10);border:1px solid rgba(233,196,106,.28);border-radius:9px;padding:6px 11px">البنك ده: ' + arNum(price) + ' جنيه</span>' +
+      '<span style="font-size:12.5px;color:#f2e3b6;background:rgba(233,196,106,.10);border:1px solid rgba(233,196,106,.28);border-radius:9px;padding:6px 11px">كل البنوك: ' + arNum(bundle) + ' جنيه</span></div>' +
+      '<button type="button" id="mzk-trial-cta" style="width:100%;max-width:340px;font-family:inherit;font-size:15px;font-weight:800;color:#1a1206;background:#e9c46a;border:0;border-radius:12px;padding:14px;cursor:pointer">افتح البنك كامل</button>' +
+      '<div style="margin-top:12px;font-size:12.5px;color:#9fb0c4">عندك كود اشتراك؟ <button type="button" id="mzk-trial-code" style="background:none;border:0;color:#e9c46a;font-family:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline">اكتبه من هنا</button></div>';
+
+    var cta = d.querySelector("#mzk-trial-cta");
+    if (cta) cta.addEventListener("click", function () { if (st && st.render) st.render(); });
+    var codeBtn = d.querySelector("#mzk-trial-code");
+    if (codeBtn) codeBtn.addEventListener("click", function () { if (st && st.render) st.render({ openCode: true }); });
+    return d;
+  }
+
+  var BANK_NAME_HINT = "";
+  try {
+    if (window.__MZK_BANK_NAME__) BANK_NAME_HINT = window.__MZK_BANK_NAME__;
+    else {
+      var nm = document.querySelector("h1");
+      if (nm && nm.innerText) BANK_NAME_HINT = nm.innerText.trim();
+    }
+  } catch (e) {}
+
+  function showTrial(st, rows) {
+    var list = rows.slice(0, TRIAL_COUNT);
+    clearLoading();
+    fill(list);
+    hideEmptyBoxes();
+    var host = null;
+    boxes().forEach(function (b) { if (b.children.length) host = b; });
+    if (host && host.parentNode) host.parentNode.insertBefore(trialBanner(st, list.length), host.nextSibling);
+    try { document.dispatchEvent(new CustomEvent("bankItemsReady")); } catch (e) {}
+  }
+
+  function run() {
+    var s = readSession();
+    if (!s) { clearLoading(); tidyEmpty(); return; }
+
+    var state = window.__MZK_LOCK_STATE__ || null;
+    var ready = state ? Promise.resolve(state) : Promise.resolve({ locked: false });
+
+    ready.then(function (st) {
+      if (st && st.locked) {
+        return callRpc(s.access_token, "/rest/v1/rpc/get_bank_trial").then(function (r) {
+          if (r && r.auth) return;
+          if (r && r.ok && Array.isArray(r.rows) && r.rows.length) { showTrial(st, r.rows); return; }
+          if (st.render) st.render();            /* مفيش معاينة؟ نرجع للأوفرلاي القديم */
+          else { clearLoading(); tidyEmpty(); }
+        });
+      }
+      return callRpc(s.access_token, "/rest/v1/rpc/get_bank_items").then(function (r) {
+        if (r && r.auth) return;
+        if (!r || !r.ok || !Array.isArray(r.rows)) { fail(); return; }
+        clearLoading();
+        fill(r.rows);
+        try { document.dispatchEvent(new CustomEvent("bankItemsReady")); } catch (e) {}
+      });
     }).catch(function () { fail(); });
   }
 

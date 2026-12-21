@@ -1645,6 +1645,7 @@ const BANKS = [
   ["*", "كل البنوك"],
   ["adab-question-bank", "الأدب"],
   ["arabic-question-bank", "اللغة العربية"],
+  ["arabic-aam-question-bank", "العربي (عام)"],
   ["balagha-question-bank", "البلاغة"],
   ["biology-question-bank", "الأحياء"],
   ["chemistry-question-bank", "الكيمياء"],
@@ -1652,6 +1653,7 @@ const BANKS = [
   ["fiqh-question-bank", "الفقه"],
   ["french-question-bank", "الفرنسية"],
   ["geography-question-bank", "الجغرافيا"],
+  ["geology-question-bank", "الجيولوجيا"],
   ["hadith-question-bank", "الحديث"],
   ["history-question-bank", "التاريخ"],
   ["inshaa-question-bank", "الإنشاء"],
@@ -1662,6 +1664,7 @@ const BANKS = [
   ["sarf-question-bank", "الصرف"],
   ["statistics-question-bank", "الإحصاء"],
   ["tafsir-question-bank", "التفسير"],
+  ["quran-question-bank", "القرآن"],
   ["tawheed-question-bank", "التوحيد"],
   ["nusus-appendix", "ملحق تدريبات النصوص"]
 ];
