@@ -154,15 +154,21 @@
     wrap.insertBefore(sec, wrap.firstChild);
   });
 
-  /* تحديث عدّادات الفروع والإجمالي */
-  var total = 0;
-  [].slice.call(document.querySelectorAll(".branch")).forEach(function (br) {
-    var n = br.querySelectorAll("fieldset.question").length;
-    total += n;
-    var tab = document.querySelector('.branch-tab[data-target="' + br.dataset.branch + '"] .tab-count');
-    if (tab) tab.textContent = ar(n);
-  });
-  [].slice.call(document.querySelectorAll(".hero-meta .meta-chip")).forEach(function (c) {
-    if (/سؤالًا/.test(c.textContent) && total) c.textContent = ar(total) + " سؤالًا";
-  });
+  /* تحديث عدّادات الفروع والإجمالي — بيتكرر بعد ما كل الأسئلة (الرسمية والأزهر) تترسم */
+  function recount() {
+    var total = 0;
+    [].slice.call(document.querySelectorAll(".branch")).forEach(function (br) {
+      var n = br.querySelectorAll("fieldset.question").length;
+      total += n;
+      var tab = document.querySelector('.branch-tab[data-target="' + br.dataset.branch + '"] .tab-count');
+      if (tab) tab.textContent = ar(n);
+    });
+    [].slice.call(document.querySelectorAll(".hero-meta .meta-chip")).forEach(function (c) {
+      if (/سؤالًا/.test(c.textContent) && total) c.textContent = ar(total) + " سؤالًا";
+    });
+  }
+  recount();
+  setTimeout(recount, 0);
+  setTimeout(recount, 400);
+  window.addEventListener("load", recount);
 })();
