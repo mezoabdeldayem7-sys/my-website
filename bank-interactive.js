@@ -159,6 +159,13 @@
     if (isProp) card.appendChild(propNote());
     else if (isOfficialSection(d)) card.appendChild(officialNote());
 
+    var figEl = d.querySelector("figure");
+    if (figEl) {
+      var f2 = figEl.cloneNode(true);
+      f2.style.maxWidth = "100%";
+      card.appendChild(f2);
+    }
+
     var box = document.createElement("div");
     box.className = "iq-ans";
     box.hidden = true;
