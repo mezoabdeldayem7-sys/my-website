@@ -347,6 +347,34 @@
     if (src) sEl.innerHTML = src.innerHTML;
     head.appendChild(sEl);
     card.appendChild(head);
+    var plainTxt = m ? m[2] : txt;
+    var PMAP = window.__MZK_BANK_FIGS__ || [];
+    for (var pi = 0; pi < PMAP.length; pi += 1) {
+      var pf = PMAP[pi];
+      if (pf && pf.match && plainTxt.indexOf(pf.match) !== -1) {
+        var pfig = document.createElement("figure");
+        pfig.className = "iq-fig";
+        pfig.style.cssText = "margin:12px 0 4px;text-align:center";
+        var pimg = document.createElement("img");
+        pimg.src = pf.img;
+        pimg.alt = pf.alt || "";
+        pimg.loading = "lazy";
+        pimg.style.cssText = "max-width:100%;height:auto;border-radius:10px;display:block;margin:auto";
+        pfig.appendChild(pimg);
+        var pcap = document.createElement("figcaption");
+        pcap.style.cssText = "font-size:13.5px;line-height:1.8;margin-top:8px;color:inherit";
+        pcap.textContent = pf.cap || "";
+        if (pf.src) {
+          var psrc = document.createElement("span");
+          psrc.style.cssText = "display:block;font-size:11.5px;opacity:.7;margin-top:4px";
+          psrc.textContent = pf.src;
+          pcap.appendChild(psrc);
+        }
+        pfig.appendChild(pcap);
+        card.appendChild(pfig);
+        break;
+      }
+    }
     var ul = d.querySelector("ul.bank-opts");
     if (ul) {
       var opts = document.createElement("div");
