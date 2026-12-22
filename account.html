@@ -241,7 +241,7 @@ header{padding:0 14px;min-height:64px}
 
 <footer>منصة مذكرة · للصف الثالث الثانوي</footer>
 
-<script src="auth.js"></script>
+<script src="auth.js?v=3"></script>
 <script src="site-analytics.js" defer></script>
 <script src="theme.js"></script>
 <script type="module" src="visitor-tracker.js"></script>
@@ -336,6 +336,13 @@ header{padding:0 14px;min-height:64px}
   }
 
   function paint(user, profile) {
+    /* لو الحساب اتغير والصفحة لسه بتعرض بيانات قديمة، منكتبش أي حاجة
+       على الحساب الجديد: صورة أو بيانات. */
+    var uid = (user && user.id) || "";
+    var sess = (A && A.session) ? A.session() : null;
+    var nowUid = (sess && sess.user && sess.user.id) || "";
+    if (uid && nowUid && uid !== nowUid) return;
+
     var name = (user && user.user_metadata && user.user_metadata.full_name) || (profile && profile.full_name) || "";
     $("pName").value = name || "";
     $("pEmail").value = (user && user.email) || "";

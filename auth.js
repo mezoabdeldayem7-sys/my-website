@@ -34,6 +34,8 @@
         if (k && k.indexOf("qm_done_") === 0) kill.push(k);
       }
       for (var m = 0; m < kill.length; m++) localStorage.removeItem(kill[m]);
+      /* صور الحسابات على الجهاز بتتشال كلها مع تبديل الحساب */
+      clearAvatars();
     } catch (e) {}
   }
 
@@ -66,6 +68,7 @@
     /* حساب مختلف عن اللي كان على الجهاز: بياناته القديمة بتتمسح الأول */
     if (uid && before && before !== uid) wipeDeviceData();
     setLastUid(uid);
+    pruneAvatars(uid);
     var s = {
       access_token: data.access_token,
       refresh_token: data.refresh_token || "",
@@ -415,7 +418,7 @@
     panel.textContent = "";
 
     var session = readSession();
-    var account = menuItem(session ? "account.html" : "auth.html", session ? "حسابي" : "دخول", "mzk-menu-account");
+    var account = menuItem(session ? "account.html?v=3" : "auth.html", session ? "حسابي" : "دخول", "mzk-menu-account");
     var name = (session && session.user && session.user.full_name) || "";
     if (name) {
       var who = document.createElement("span");
@@ -495,6 +498,33 @@
     try { localStorage.removeItem(AVATAR_LEGACY); } catch (e) {}
   }
 
+  /* الجهاز ميفضلش فيه غير صورة الحساب اللي داخل دلوقتي */
+  function pruneAvatars(uid) {
+    uid = uid || currentUid();
+    var m = avatarMap(), changed = false;
+    for (var k in m) {
+      if (!uid || k !== uid) { delete m[k]; changed = true; }
+    }
+    if (changed) { try { localStorage.setItem(AVATAR_STORE, JSON.stringify(m)); } catch (e) {} }
+  }
+
+  /* السيرفر هو الحقيقة: لو اللي متخزن على الجهاز مش هو اللي في بروفايل
+     الحساب اللي داخل دلوقتي، بنصلّحه فورًا. كده أي صورة قديمة أو موروثة
+     بتتشال أول ما الصفحة تفتح، حتى لو المتصفح كان محتفظ بنسخة قديمة. */
+  function syncAvatarFromServer() {
+    var s = readSession();
+    var uid = (s && s.user && s.user.id) || "";
+    if (!s || !uid || !window.MzkAuth || !window.MzkAuth.profile) return Promise.resolve();
+    return window.MzkAuth.profile.get().then(function (data) {
+      if (uid !== currentUid()) return;
+      var url = (data && data.profile && data.profile.avatar_url) || "";
+      if (url !== readAvatar(uid)) {
+        writeAvatar(url, uid);
+        paintAvatar();
+      }
+    }, function () {});
+  }
+
   function clearAvatars() {
     dropLegacyAvatar();
     try { localStorage.removeItem(AVATAR_STORE); } catch (e) {}
@@ -543,24 +573,15 @@
     if (!link) {
       link = document.createElement("a");
       link.className = "mzk-avatar";
-      link.href = "account.html";
+      link.href = "account.html?v=3";
       link.setAttribute("aria-label", "حسابي");
       var parent = (btn && btn.parentNode) || header;
       if (btn && btn.parentNode) parent.insertBefore(link, btn.nextSibling);
       else parent.appendChild(link);
     }
     paintAvatar();
-
-    if (!readAvatar()) {
-      var session = readSession();
-      var uid = (session && session.user && session.user.id) || "";
-      if (session && uid && window.MzkAuth && window.MzkAuth.profile) {
-        window.MzkAuth.profile.get().then(function (data) {
-          var url = data && data.profile && data.profile.avatar_url;
-          if (url && uid === currentUid()) { writeAvatar(url, uid); paintAvatar(); }
-        }, function () {});
-      }
-    }
+    /* مش بس لو مفيش صورة محلية: بنطابق مع السيرفر كل مرة */
+    syncAvatarFromServer();
   }
 
   /* الشريط: لوجو + ☰، والروابط القديمة بتتشال منه وتدخل القائمة */
@@ -776,6 +797,7 @@
     /* لو الجهاز كان فاتح حساب قبل التحديث ده، بنسجّل صاحبه عشان
        أي حساب تاني يدخل بعده يلاقي الجهاز فاضي. */
     if (!lastUid()) setLastUid(currentUid());
+    pruneAvatars();
     buildMenu();
     guard();
     // أي تغيير في الحساب (دخول/خروج) بيقفل القائمة، ومحتواها بيتحدّث أول ما تفتح

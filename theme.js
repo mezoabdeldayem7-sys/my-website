@@ -31,7 +31,7 @@
         if (document.querySelector('script[src*="auth.js"]')) return;
 
         const script = document.createElement("script");
-        script.src = "auth.js";
+        script.src = "auth.js?v=3";
         script.async = false;
         (document.head || document.documentElement).appendChild(script);
     }
