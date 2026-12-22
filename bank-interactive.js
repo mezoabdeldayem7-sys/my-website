@@ -6,6 +6,25 @@
    النصوص بتتظبط dir=auto عشان العربي والإنجليزي والفرنساوي يظهروا صح
    ========================================================== */
 (function () {
+  var FIGS = [
+    { match: "يمر مدار السرطان بمجموعة", img: "images/bank-figs/arab-world-tropic.png", alt: "خريطة الوطن العربي ومدار السرطان",
+      cap: "خريطة الوطن العربي: الدول العربية بالأصفر، وخط مدار السرطان بالأحمر المتقطع يمر على موريتانيا والجزائر وليبيا ومصر والسعودية وعُمان والإمارات.",
+      src: "المصدر: Natural Earth — ملكية عامة (Public Domain) — الأسماء العربية وخط المدار مضافان" },
+    { match: "تكتل اقتصادى بين شطرى الأمة العربية", img: "images/bank-figs/arab-world-tropic.png", alt: "خريطة الوطن العربي وحدوده البرية",
+      cap: "خريطة الوطن العربي بحدوده البرية: اتصال شطري الأمة العربية يمر عبر مصر وسيناء، والبحر الأحمر يفصل شبه الجزيرة العربية عن أفريقيا.",
+      src: "المصدر: Natural Earth — ملكية عامة (Public Domain) — الأسماء العربية مضافة" },
+    { match: "تمر دوائر العرض الرئيسيه فى دول", img: "images/bank-figs/world-latitudes-blocs.png", alt: "دوائر العرض الرئيسية والتكتلات الاقتصادية",
+      cap: "دوائر العرض الرئيسية والتكتلات الاقتصادية: خريطة العالم بدوائر العرض الخمس والتكتلات الاقتصادية الكبرى مظللة بالألوان.",
+      src: "المصدر: Natural Earth — ملكية عامة (Public Domain) — دوائر العرض والتظليل والأسماء مضافة" },
+    { match: "تنظيم العلاقات بين السلطات الثلاثة", img: "images/bank-figs/authorities-three-branches.jpg", alt: "السلطات الثلاث",
+      cap: "السلطات الثلاث: مخطط يوضّح العلاقة بين السلطة التنفيذية والتشريعية والقضائية والرقابة المتبادلة بينها.",
+      src: "المصدر: Wikimedia Commons — ملكية عامة (حكومة الولايات المتحدة)" },
+    { match: "الهرم السكاني الموضح أمامك", img: "images/bank-figs/population-pyramid.png", alt: "الهرم السكاني",
+      cap: "الهرم السكاني: توزيع السكان حسب السن والنوع في صورة هرم سكاني ملوّن (صورة توضيحية).",
+      src: "المصدر: Wikimedia Commons — Tweedle — CC BY-SA 4.0" }
+  ];
+  window.__MZK_BANK_FIGS__ = FIGS;
+
   "use strict";
 
   if (window.__MZK_BANK_INTERACTIVE__) return;
@@ -159,11 +178,40 @@
     if (isProp) card.appendChild(propNote());
     else if (isOfficialSection(d)) card.appendChild(officialNote());
 
+    var FIGMAP = window.__MZK_BANK_FIGS__ || [];
     var figEl = d.querySelector("figure");
+    var figData = null;
+    if (!figEl && FIGMAP.length) {
+      for (var fi = 0; fi < FIGMAP.length; fi += 1) {
+        var fm = FIGMAP[fi];
+        if (fm && fm.match && bodyTxt.indexOf(fm.match) !== -1) { figData = fm; break; }
+      }
+    }
     if (figEl) {
       var f2 = figEl.cloneNode(true);
       f2.style.maxWidth = "100%";
       card.appendChild(f2);
+    } else if (figData) {
+      var fig = document.createElement("figure");
+      fig.className = "iq-fig";
+      fig.style.cssText = "margin:12px 0 4px;text-align:center";
+      var img = document.createElement("img");
+      img.src = figData.img;
+      img.alt = figData.alt || "";
+      img.loading = "lazy";
+      img.style.cssText = "max-width:100%;height:auto;border-radius:10px;display:block;margin:auto";
+      fig.appendChild(img);
+      var cap = document.createElement("figcaption");
+      cap.style.cssText = "font-size:13.5px;line-height:1.8;margin-top:8px;color:inherit";
+      cap.textContent = figData.cap || "";
+      if (figData.src) {
+        var srcS = document.createElement("span");
+        srcS.style.cssText = "display:block;font-size:11.5px;opacity:.7;margin-top:4px";
+        srcS.textContent = figData.src;
+        cap.appendChild(srcS);
+      }
+      fig.appendChild(cap);
+      card.appendChild(fig);
     }
 
     var box = document.createElement("div");
