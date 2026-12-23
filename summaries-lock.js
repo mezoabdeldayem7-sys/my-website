@@ -251,8 +251,7 @@
       '<div class="mzk-lock-ico">' + ICON + "</div>" +
       "<h1>افتح " + esc(label) + "</h1>" +
       '<p class="mzk-sub">' + esc(label) + ' مدفوعة. حوّل المبلغ على الرقم اللي تحت، وبعدها ابعت الطلب مع صورة التحويل.</p>' +
-      '<div class="mzk-price"><span class="mzk-chip">' + esc(label) + ": " + ar(price) + " جنيه · " + period + "</span>" +
-      (opts.preview ? '<span class="mzk-chip mzk-prev">معاينة تصميم</span>' : "") + "</div>" +
+      '<div class="mzk-price"><span class="mzk-chip">' + esc(label) + ": " + ar(price) + " جنيه · " + period + "</span></div>" +
       '<div class="mzk-pay">' + payRows + "</div>" +
       (info && info.note ? '<p class="mzk-note">' + esc(info.note) + "</p>" : "") +
       statusBox +
@@ -405,7 +404,14 @@
   /* ---------- حالة الفتح لمادة معينة ---------- */
   var cache = {};
   function accessState(subject) {
-    if (PREVIEW) return Promise.resolve({ locked: true, info: null, preview: true });
+    if (PREVIEW) {
+      /* معاينة التصميم: بنقفل دايمًا، بس بنجيب أرقام الدفع والسعر الحقيقيين */
+      var s0 = readSession();
+      if (!s0) return Promise.resolve({ locked: true, info: null, preview: true });
+      return call("/rest/v1/rpc/get_bank_payment_info", s0.access_token, { p_scope: scopeOf(subject) }).then(function (info) {
+        return { locked: true, info: (info && info.ok && info.data) ? info.data : null, preview: true };
+      }, function () { return { locked: true, info: null, preview: true }; });
+    }
     if (cache[subject]) return cache[subject];
     var s = readSession();
     if (!s) return Promise.resolve({ locked: false, noSession: true });
