@@ -179,7 +179,7 @@
     ".mzk-alt button{background:none;border:0;color:#9fb0c4;font-family:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline}",
     ".mzk-code{margin-top:12px;display:none}",
     ".mzk-code.on{display:block}",
-    ".mzk-sum-flag{display:inline-flex;align-items:center;vertical-align:-2px;margin-inline-start:5px;opacity:.85;color:inherit;text-decoration:none}",
+    ".mzk-sum-flag{display:inline-flex;align-items:center;vertical-align:-2px;margin-inline-start:5px;color:#e9c46a;text-decoration:none}",
     "a.mzk-sum-locked{position:relative}"
   ].join("");
 
@@ -497,7 +497,7 @@
           a.setAttribute("title", labelOf(subject) + " مدفوعة — اضغط للدفع");
           var flag = document.createElement("span");
           flag.className = "mzk-sum-flag";
-          flag.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="9.5" rx="2.5"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>';
+          flag.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="9.5" rx="2.5"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>';
           a.appendChild(flag);
           a.addEventListener("click", function (ev) {
             ev.preventDefault();
@@ -507,7 +507,9 @@
       }, function () {});
     });
     if (PREVIEW && /[?&]lockmodal=1/.test(location.search) && subjects.length) {
-      setTimeout(function () { openModal(subjects[0], null, readSession(), { preview: true }); }, 300);
+      accessState(subjects[0]).then(function (st) {
+        openModal(subjects[0], st.info, readSession(), { preview: true });
+      });
     }
   }
 
