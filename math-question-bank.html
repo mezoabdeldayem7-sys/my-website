@@ -134,13 +134,13 @@ details.sol[open] summary{margin-bottom:8px}
 <meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/chemistry-question-bank.html">
 </head><body>
 <header class="topbar"><div class="topbar-inner"><div class="brand">📐 الرياضيات</div><div class="top-actions"><a class="top-link" href="math.html">الرياضيات</a><a class="top-link" href="math-exams.html">الاختبارات</a></div></div><div class="progress-wrap"><div class="progress-bar" id="readingProgress"></div></div></header>
-<section class="hero"><div class="hero-card"><span class="eyebrow">📐 الرياضيات · بنك الأسئلة</span><h1>بنك أسئلة <span>الرياضيات</span></h1><p>كل أسئلة الفروع الخمسة في بنك واحد. اختار الفرع اللي عايز تحل منه من الشريط اللي تحت، وتشوف أسئلته بس بإجابة مشروحة لكل سؤال.</p><div class="hero-meta"><span class="meta-chip">٥ فروع</span><span class="meta-chip">٤٩٠ سؤالًا</span><span class="meta-chip">إجابة مشروحة لكل سؤال</span><span class="meta-chip">تدريبي + رسمي</span></div></div></section>
+<section class="hero"><div class="hero-card"><span class="eyebrow">📐 الرياضيات · بنك الأسئلة</span><h1>بنك أسئلة <span>الرياضيات</span></h1><p>كل أسئلة الفروع الخمسة في بنك واحد. اختار الفرع اللي عايز تحل منه من الشريط اللي تحت، وتشوف أسئلته بس بإجابة مشروحة لكل سؤال.</p><div class="hero-meta"><span class="meta-chip" id="hero-branches">٥ فروع</span><span class="meta-chip" id="hero-total">٨٠٢ سؤالًا</span><span class="meta-chip">إجابة مشروحة لكل سؤال</span><span class="meta-chip">تدريبي + رسمي</span></div></div></section>
 <nav class="branch-tabs" aria-label="اختيار الفرع">
-<button type="button" class="branch-tab active" data-target="algebra">الجبر <span class="tab-count">٥٩</span></button>
-<button type="button" class="branch-tab" data-target="geometry">الهندسة الفراغية <span class="tab-count">٦٤</span></button>
-<button type="button" class="branch-tab" data-target="calculus">التفاضل والتكامل <span class="tab-count">١١٨</span></button>
-<button type="button" class="branch-tab" data-target="statics">الاستاتيكا <span class="tab-count">٥٣</span></button>
-<button type="button" class="branch-tab" data-target="dynamics">الديناميكا <span class="tab-count">٧٢</span></button>
+<button type="button" class="branch-tab active" data-target="algebra">الجبر <span class="tab-count">١١٦</span></button>
+<button type="button" class="branch-tab" data-target="geometry">الهندسة الفراغية <span class="tab-count">١٤٣</span></button>
+<button type="button" class="branch-tab" data-target="calculus">التفاضل والتكامل <span class="tab-count">٢٩٩</span></button>
+<button type="button" class="branch-tab" data-target="statics">الاستاتيكا <span class="tab-count">١١٦</span></button>
+<button type="button" class="branch-tab" data-target="dynamics">الديناميكا <span class="tab-count">١٢٨</span></button>
 </nav>
 
 <style>
@@ -949,5 +949,24 @@ document.querySelectorAll('button.checkQuiz').forEach(function(b){
   window.addEventListener('hashchange',function(){ var b=branchOf(location.hash); if(document.getElementById('branch-'+b)) show(b,false); });
 })();
 </script>
-<script src="img-zoom.js?v=1" defer></script></body>
+<script src="img-zoom.js?v=1" defer></script><script>
+/* أرقام البنك بتتحسب من الأسئلة نفسها — مش أرقام ثابتة */
+(function () {
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".charAt(+d); }); }
+  var branches = [].slice.call(document.querySelectorAll(".branch[data-branch]"));
+  if (!branches.length) return;
+  var total = 0;
+  branches.forEach(function (b) {
+    var n = b.querySelectorAll("fieldset.question").length;
+    total += n;
+    var tab = document.querySelector('.branch-tab[data-target="' + b.dataset.branch + '"] .tab-count');
+    if (tab) tab.textContent = ar(n);
+  });
+  var t = document.getElementById("hero-total");
+  if (t) t.textContent = ar(total) + " سؤال\u064Bا";
+  var c = document.getElementById("hero-branches");
+  if (c) c.textContent = ar(branches.length) + " فروع";
+})();
+</script>
+</body>
 </html>
