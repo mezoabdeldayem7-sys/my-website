@@ -22,6 +22,7 @@
   var bankPage = cfg.page || "";            /* بنك ثابت (صفحة HTML) بدل قاعدة البيانات */
   var branches = cfg.branches || null;      /* فروع البنك الثابت */
   var perBranch = cfg.perBranch || 0;
+  var allowEssay = !!cfg.essay;            /* الأسئلة المقالية تتحسب في الاختبار */
 
   function readSession() {
     try {
@@ -130,6 +131,7 @@
     var srcText = srcEl ? txt(srcEl) : "";
     if (srcText) model += '<div class="q-src" style="margin-top:6px;font-size:12.5px;color:var(--muted)">' + esc(srcText) + "</div>";
     if (!qText || !model) return null;
+    if (!allowEssay) return null;          /* الصفحات اللي مش مفعّلة فيها المقالي تفضل زي ما هي */
     return { q: qHtml || esc(qText), opts: [], model: model, explain: "", src: src };
   }
 
