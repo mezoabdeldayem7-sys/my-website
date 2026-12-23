@@ -18,7 +18,7 @@
     statics: "الاستاتيكا",
     dynamics: "الديناميكا"
   };
-  var YEAR = "بوكليت أزهر تجريبي ٢٠٢٥/٢٠٢٦";
+  var YEAR = "";
   var ACCENT = "#2ec4a6";
   var EDIT = "#e0913a";
 
@@ -70,13 +70,8 @@
     head.innerHTML =
       '<span class="azhar-badge">أزهر</span>' +
       '<h2>أسئلة بوكليت أزهر — ' + esc(BR[br] || br) + "</h2>" +
-      '<span class="azhar-year">' + esc(YEAR) + " · " + ar(list.length) + " سؤال</span>";
+      '<span class="azhar-year">' + ar(list.length) + " سؤال</span>";
     sec.appendChild(head);
-
-    var note = document.createElement("p");
-    note.className = "azhar-note";
-    note.innerHTML = "أسئلة من <b>بوكليت أزهر التجريبي ٢٠٢٥/٢٠٢٦</b> (بحتة وتطبيقية). البوكليت مش منشور بإجابات رسمية، فالإجابات هنا محسوبة ومراجَعة سؤال سؤال. الأسئلة المعلَّمة بشارة <b>معدّل</b> (٧ أسئلة) كان في نصها المطبوع غموض بيمنع إجابة واحدة مؤكدة، فاتعدّل فيها أقل حاجة ممكنة (رقم أو اتجاه أو لفظ) وكل تعديل موضّح جوه الحل، ونصها الأصلي زي ما هو في البوكليت.";
-    sec.appendChild(note);
 
     list.forEach(function (q, i) {
       var fs = document.createElement("fieldset");
@@ -119,7 +114,6 @@
         if (q.explain) html += "<p>" + esc(q.explain) + "</p>";
       }
       if (q.edited) html += '<p class="q-src" style="color:' + EDIT + '">السؤال معدّل تعديل بسيط في المعطى أو الاختيارات عشان تبقى الإجابة واحدة مؤكدة.</p>';
-      html += '<p class="q-src">' + esc(YEAR) + " · " + esc(q.exam) + " · ص " + ar(q.page) + "</p>";
       det.innerHTML += html;
       fs.appendChild(det);
       sec.appendChild(fs);

@@ -1,5 +1,5 @@
 /* ==========================================================
-   قسم «أوراق الامتحانات الرسمية ٢٠٢٢/٢٠٢٣ — دور أول»
+   قسم «أوراق الامتحانات الرسمية»
    بيقرا البيانات من math-official-data.js ويرسمها جوه كل فرع
    في math-question-bank.html بنفس شكل كروت الأسئلة الموجود.
    بيشتغل قبل سكريبت التنقل عشان الأقسام تدخل في قائمة المحتويات.
@@ -124,14 +124,13 @@
     }
     h.push('<details class="sol"><summary>شوف الإجابة</summary>');
     if (q.opts && q.opts.length) {
-      h.push("<p><b>الإجابة الرسمية:</b> " + esc(q.correct) + ") " + fmt(q.answerText) + "</p>");
+      h.push("<p><b>الإجابة:</b> " + esc(q.correct) + ") " + fmt(q.answerText) + "</p>");
     } else if (q.answerText) {
-      h.push("<p><b>الإجابة النموذجية:</b> " + fmt(q.answerText) + "</p>");
+      h.push("<p><b>الإجابة:</b> " + fmt(q.answerText) + "</p>");
     } else if (!q.explain) {
       h.push("<p><b>سؤال مقالي</b> — الإجابة في ورقة الإجابة المخصصة.</p>");
     }
     if (q.explain) h.push("<p>" + fmt(q.explain) + "</p>");
-    h.push('<p class="official-src">' + esc(q.paper) + " · النموذج (" + esc(q.model) + ") · مفتاح الوزارة " + esc(q.keyPage) + "</p>");
     h.push("</details></fieldset>");
     return h.join("");
   }
@@ -146,9 +145,7 @@
     sec.id = b + "-official";
     var html = [];
     html.push('<div class="section-heading"><span class="section-number">★</span>' +
-      '<h2 class="section-title">أوراق الامتحانات الرسمية ٢٠٢٢/٢٠٢٣ — دور أول</h2></div>');
-    html.push('<p class="official-note">' + ar(qs.length) + " سؤالًا من ورقة وزارة التربية والتعليم الرسمية (النموذج أ) بترتيبها في الورقة. " +
-      "الإجابة من <b>مفتاح الوزارة الرسمي</b>، والنص منسوخ من الورقة نفسها. الأسئلة اللي عليها «محتاج مراجعة» فيها اختلاف بين الورقة والمفتاح واتحفظت زي ما هي.</p>");
+      '<h2 class="section-title">أوراق الامتحانات الرسمية</h2></div>');
     qs.forEach(function (q, i) { html.push(card(q, i + 1)); });
     sec.innerHTML = html.join("");
     wrap.insertBefore(sec, wrap.firstChild);
