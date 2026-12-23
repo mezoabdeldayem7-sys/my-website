@@ -127,6 +127,7 @@
       if (b && /الإجابة/.test(txt(b))) b.remove();
       model = String(clone.innerHTML || "").trim();
     }
+    model = model.replace(/^\s*(?:<b>\s*)?الإجابة\s*:?\s*(?:<\/b>)?\s*/, "");
     var srcEl = det.querySelector(".q-src");
     var srcText = srcEl ? txt(srcEl) : "";
     if (srcText) model += '<div class="q-src" style="margin-top:6px;font-size:12.5px;color:var(--muted)">' + esc(srcText) + "</div>";
