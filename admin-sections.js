@@ -1066,13 +1066,14 @@ function mountUsers(container) {
   const p = "us";
   container.innerHTML = `
     <div class="stats-grid">
-      <article class="stat-card"><span>حسابات الطلاب</span><strong id="${p}-cAll">—</strong><small>كل الحسابات المسجلة على المنصة</small></article>
+      <article class="stat-card"><span>حسابات الطلاب</span><strong id="${p}-cAll">—</strong><small>الظاهرة في السجل</small></article>
       <article class="stat-card"><span>نشطة</span><strong id="${p}-cActive">—</strong><small>بتقدر تدخل وتستخدم حسابها</small></article>
       <article class="stat-card"><span>محظورة</span><strong id="${p}-cBanned">—</strong><small>موقوفة ومش بتفتح حسابها</small></article>
+      <article class="stat-card"><span>مش في السجل</span><strong id="${p}-cHidden">—</strong><small>اتشالت من القايمة بس — حساباتها شغالة عادي</small></article>
     </div>
     <section class="card">
       <div class="toolbar">
-        <div><h2 style="margin:0">إدارة الطلاب</h2><div class="smallmuted">ابحث بالاسم أو الإيميل، شوف بيانات كل حساب، واقفله لو محتاج.</div></div>
+        <div><h2 style="margin:0">إدارة الطلاب</h2><div class="smallmuted">ابحث بالاسم أو الإيميل، شوف بيانات كل حساب، واقفله لو محتاج. «حذف من السجل» بيشيل الحساب من القايمة دي بس — الحساب نفسه بيفضل شغال.</div></div>
         <button class="btn secondary" id="${p}-refresh" type="button">تحديث</button>
       </div>
       <div class="list-toolbar" style="grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr)">
@@ -1086,6 +1087,14 @@ function mountUsers(container) {
       <div id="${p}-msg"></div>
       <div id="${p}-list" class="st-list"><div class="smallmuted">جارٍ التحميل…</div></div>
       <div class="actions" style="margin-top:14px"><button class="btn secondary" id="${p}-goSecurity" type="button">إدارة حسابات الأدمن</button></div>
+    </section>
+
+    <section class="card" id="${p}-hiddenCard">
+      <div class="toolbar">
+        <div><h2 style="margin:0">حسابات مش في السجل</h2><div class="smallmuted">حسابات اتشالت من القايمة ومش بتتحسب في العدادات. الحساب نفسه شغال وبيدخل الموقع عادي — «رجّع للسجل» بيرجّعه للقايمة.</div></div>
+        <button class="btn secondary" id="${p}-hrefresh" type="button">تحديث</button>
+      </div>
+      <div id="${p}-hidden"><div class="smallmuted">بتحميل…</div></div>
     </section>
 
     <section class="card">
@@ -1118,6 +1127,10 @@ function mountUsers(container) {
   let query = "";
   let typing = null;
   const adminIds = new Set();
+  /* الحسابات اللي اتشالت من السجل: مش بتظهر في القايمة ولا في العدادات */
+  let hiddenRows = [];
+  let hiddenIds = new Set();
+  let hiddenOk = true;
 
   function fmtDT(v) {
     if (!v) return "—";
@@ -1141,18 +1154,23 @@ function mountUsers(container) {
     const list = $(`${p}-list`);
     const q = query.trim().toLowerCase();
 
-    const shown = rows.filter(r => {
+    /* الحسابات المش في السجل مبتدخلش القايمة ولا العدادات */
+    const inRegister = rows.filter(r => !hiddenIds.has(String(r.id)));
+
+    const shown = inRegister.filter(r => {
       if (filter !== "all" && (r.status || "active") !== filter) return false;
       if (!q) return true;
       return ((r.full_name || "") + " " + (r.email || "") + " " + (r.phone || "")).toLowerCase().includes(q);
     });
 
-    $(`${p}-cAll`).textContent = num(rows.length);
-    $(`${p}-cActive`).textContent = num(rows.filter(r => (r.status || "active") === "active").length);
-    $(`${p}-cBanned`).textContent = num(rows.filter(r => r.status === "banned").length);
+    $(`${p}-cAll`).textContent = num(inRegister.length);
+    $(`${p}-cActive`).textContent = num(inRegister.filter(r => (r.status || "active") === "active").length);
+    $(`${p}-cBanned`).textContent = num(inRegister.filter(r => r.status === "banned").length);
+    const cHidden = $(`${p}-cHidden`);
+    if (cHidden) cHidden.textContent = hiddenOk ? num(hiddenRows.length) : "—";
 
-    if (!rows.length) {
-      list.innerHTML = '<div class="notice">مفيش حسابات طلاب لحد الآن. أول ما طالب يعمل حساب على الموقع هيظهر هنا.</div>';
+    if (!inRegister.length) {
+      list.innerHTML = `<div class="notice">${rows.length ? "كل الحسابات اللي في القايمة اتشالت من السجل — موجودة تحت في «حسابات مش في السجل»." : "مفيش حسابات طلاب لحد الآن. أول ما طالب يعمل حساب على الموقع هيظهر هنا."}</div>`;
       return;
     }
     if (!shown.length) {
@@ -1189,6 +1207,7 @@ function mountUsers(container) {
           <button class="st-btn" data-results="${esc(r.id)}" data-name="${esc(r.full_name || r.email || "")}" type="button">النتائج</button>
           <button class="st-btn" data-pass="${esc(r.id)}" type="button">كلمة السر</button>
           <button class="st-btn ${banned ? "ok" : "danger"}" data-id="${esc(r.id)}" data-act="${banned ? "unban" : "ban"}" type="button">${banned ? "فك الحظر" : "حظر الحساب"}</button>
+          ${canDelete(r.id) ? `<button class="st-btn" data-hide="${esc(r.id)}" data-name="${esc(r.full_name || r.email || "")}" type="button">حذف من السجل</button>` : ""}
           ${canDelete(r.id) ? `<button class="st-btn danger" data-del="${esc(r.id)}" type="button">حذف الحساب</button>` : ""}
         </div>
       </article>`;
@@ -1258,6 +1277,111 @@ function mountUsers(container) {
 
     list.querySelectorAll("[data-del]").forEach(btn => {
       btn.addEventListener("click", () => openDeleteModal(btn.dataset.del));
+    });
+
+    list.querySelectorAll("[data-hide]").forEach(btn => {
+      btn.addEventListener("click", () => hideFromRegister(btn.dataset.hide, btn.dataset.name, btn));
+    });
+  }
+
+  /* ---------- حسابات مش في السجل ---------- */
+  async function hideFromRegister(id, name, btn) {
+    if (!id) return;
+    const who = name || "الحساب";
+    if (!confirm(`تشيل «${who}» من سجل حسابات الطلاب؟\n\nالحساب نفسه بيفضل موجود وشغال — بيدخل الموقع ويستخدمه عادي، ومش هيتوقف ومش هيتمسح.\nهيختفي من القايمة والعدادات، وتقدر ترجّعه في أي وقت من «حسابات مش في السجل».`)) return;
+    btn.disabled = true;
+    const old = btn.textContent;
+    btn.textContent = "…";
+    try {
+      const { data, error } = await sb.rpc("admin_hide_student", { p_user_id: id, p_hidden: true });
+      if (error) throw error;
+      if (data && data.ok === false) throw new Error(data.error || "failed");
+      logAction("حذف من السجل", who, null);
+      toast("اتشال من السجل — الحساب شغال زي ما هو");
+      await load();
+    } catch (e) {
+      const m = String((e && (e.message || e.error_description)) || e);
+      if (/could not find the function|schema cache/i.test(m)) toast("الميزة دي محتاجة أمر SQL واحد يتشغّل في سوبابيز مرة واحدة.", "error");
+      else if (/cannot_hide_admin/.test(m)) toast("مش مسموح تشيل حساب أدمن من السجل.", "error");
+      else if (/student_not_found/.test(m)) toast("الحساب مش موجود.", "error");
+      else toast(describe(e), "error");
+      btn.disabled = false;
+      btn.textContent = old;
+    }
+  }
+
+  async function restoreToRegister(id, name, btn) {
+    if (!id) return;
+    const who = name || "الحساب";
+    if (!confirm(`ترجّع «${who}» لسجل حسابات الطلاب؟\nهيرجع يظهر في القايمة والعدادات زي الأول.`)) return;
+    btn.disabled = true;
+    const old = btn.textContent;
+    btn.textContent = "…";
+    try {
+      const { data, error } = await sb.rpc("admin_hide_student", { p_user_id: id, p_hidden: false });
+      if (error) throw error;
+      if (data && data.ok === false) throw new Error(data.error || "failed");
+      logAction("رجّع للسجل", who, null);
+      toast("رجع للسجل");
+      await load();
+    } catch (e) {
+      const m = String((e && (e.message || e.error_description)) || e);
+      if (/could not find the function|schema cache/i.test(m)) toast("الميزة دي محتاجة أمر SQL واحد يتشغّل في سوبابيز مرة واحدة.", "error");
+      else if (/student_not_found/.test(m)) toast("الحساب مش موجود.", "error");
+      else toast(describe(e), "error");
+      btn.disabled = false;
+      btn.textContent = old;
+    }
+  }
+
+  async function loadHidden() {
+    const host = $(`${p}-hidden`);
+    if (!host) return;
+    try {
+      const { data, error } = await sb.rpc("admin_list_hidden_students");
+      if (error) throw error;
+      hiddenRows = Array.isArray(data) ? data : [];
+      hiddenIds = new Set(hiddenRows.map(r => String(r.id)));
+      hiddenOk = true;
+      renderHidden();
+    } catch (e) {
+      hiddenRows = [];
+      hiddenIds = new Set();
+      hiddenOk = false;
+      const m = String((e && (e.message || e.error_description)) || e);
+      host.innerHTML = /could not find the function|schema cache|admin_list_hidden_students/i.test(m)
+        ? '<div class="notice">القسم ده محتاج أمر SQL واحد يتشغّل في Supabase مرة واحدة (بيضيف عمود الحالة ودوال «حذف من السجل»). بعد ما يتشغّل، اضغط «تحديث» وهو يشتغل.</div>'
+        : `<div class="notice error">${esc(describe(e))}</div>`;
+    }
+  }
+
+  function renderHidden() {
+    const host = $(`${p}-hidden`);
+    if (!host) return;
+    if (!hiddenRows.length) {
+      host.innerHTML = '<div class="notice">مفيش حسابات مش في السجل دلوقتي.</div>';
+      return;
+    }
+    host.innerHTML = hiddenRows.map(r => `<article class="st-card">
+        <div class="st-top">
+          <div>
+            <div class="st-name">${esc(r.full_name || "من غير اسم")}</div>
+            <div class="st-mail" dir="ltr">${esc(r.email || "—")}</div>
+          </div>
+          <span class="st-badge">مش في السجل</span>
+        </div>
+        <div class="st-meta">
+          ${r.hidden_at ? `<span class="st-chip">اتشال: ${fmtDT(r.hidden_at)}</span>` : ""}
+          ${r.hidden_by ? `<span class="st-chip" dir="ltr">شاله: ${esc(r.hidden_by)}</span>` : ""}
+          <span class="st-chip">${r.status === "banned" ? "محظور" : "الحساب شغال"}</span>
+        </div>
+        <div class="st-foot">
+          <div class="smallmuted">اتسجل: ${fmtDate(r.created_at)}${r.last_sign_in_at ? " · آخر دخول: " + fmtDate(r.last_sign_in_at) : " · لسه ما دخلش"}</div>
+          <button class="st-btn ok" data-restore="${esc(r.id)}" data-name="${esc(r.full_name || r.email || "")}" type="button">رجّع للسجل</button>
+        </div>
+      </article>`).join("");
+    host.querySelectorAll("[data-restore]").forEach(btn => {
+      btn.addEventListener("click", () => restoreToRegister(btn.dataset.restore, btn.dataset.name, btn));
     });
   }
 
@@ -1548,6 +1672,7 @@ function mountUsers(container) {
 
   async function load() {
     clearNote(`${p}-msg`);
+    await loadHidden();
     try {
       const { data, error } = await sb.rpc("admin_list_students", { search_term: query.trim() || null });
       if (error) throw error;
@@ -1576,6 +1701,7 @@ function mountUsers(container) {
   });
   $(`${p}-filter`).addEventListener("change", render);
   $(`${p}-refresh`).addEventListener("click", () => { load(); loadDeleted(); });
+  $(`${p}-hrefresh`).addEventListener("click", loadHidden);
   $(`${p}-drefresh`).addEventListener("click", loadDeleted);
   $(`${p}-goSecurity`).addEventListener("click", () => {
     const btn = document.querySelector('.nav-item[data-section="security"]');
