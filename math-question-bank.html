@@ -1,5 +1,26 @@
 <!doctype html><html lang="ar" dir="rtl"><head>
-    <script src="guard.js"></script><script src="mzk-guard.js?v=1" defer></script><script src="bank-lock.js?v=5"></script><script>/* قفل بنك الرياضيات زي باقي البنوك */
+    <script src="guard.js"></script><script src="mzk-guard.js?v=1" defer></script><script src="bank-lock.js?v=5"></script><style>html.mzk-math-pending body{visibility:hidden!important}</style><script>/* قفل بنك الرياضيات زي باقي البنوك: بنخفي المحتوى لحد ما نعرف الطالب فاتح ولا لأ */
+(function(){
+  var root = document.documentElement;
+  root.classList.add("mzk-math-pending");
+  function unlock() { root.classList.remove("mzk-math-pending"); }
+  function hasSession() {
+    try {
+      var s = JSON.parse(localStorage.getItem("mzk.auth.v1") || "null");
+      return !!(s && s.access_token);
+    } catch (e) { return false; }
+  }
+  function boot() {
+    var st = window.__MZK_LOCK_STATE__;
+    if (!hasSession() || !st) { unlock(); return; }
+    st.then(function (s) {
+      if (s && s.locked && s.render) { s.render(); } else { unlock(); }
+    }, function () { unlock(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script><script>/* قفل بنك الرياضيات زي باقي البنوك */
 (function(){
   try { document.documentElement.style.visibility = "hidden"; } catch (e) {}
   function show() { try { document.documentElement.style.visibility = ""; } catch (e) {} }
