@@ -51,6 +51,10 @@
   }
   var qs = D.qs;
   var n = qs.length;
+  var isQa = function (q) { return !q.opts || !q.opts.length; };
+  var mcqN = 0;
+  for (var _i = 0; _i < n; _i++) if (!isQa(qs[_i])) mcqN++;
+  var essayN = n - mcqN;
   var answers = new Array(n).fill(null);
   var done = false;
   var submitted = false;
@@ -71,6 +75,8 @@
       review: "مراجعة الأسئلة", all: "كل الأسئلة", wrongOnly: "الأخطاء بس",
       your: "إجابتك", correct: "الإجابة الصح", noAnswer: "مكتبتش إجابة",
       explain: "التوضيح", retry: "إعادة المحاولة", back: "كل الاختبارات",
+      qaShow: "شوف الإجابة النموذجية", qaHide: "إخفاء الإجابة", qaLabel: "الإجابة النموذجية",
+      qaNone: "الإجابة النموذجية غير متاحة", qaBadge: "سؤال مقالي", qaOf: "سؤال مقالي",
       msgs: ["ابدأ بمذاكرة الباب تاني، وبعدها ارجع للاختبار.", "محتاج مراجعة للباب ده، راجع الأخطاء تحت.", "كويس، بس لسه فيه أخطاء تراجعها.", "ممتاز، الباب ده بقى في جيبك."]
     },
     en: {
@@ -83,6 +89,8 @@
       review: "Answer review", all: "All questions", wrongOnly: "Mistakes only",
       your: "Your answer", correct: "Correct answer", noAnswer: "No answer",
       explain: "Explanation", retry: "Try again", back: "All exams",
+      qaShow: "Show model answer", qaHide: "Hide answer", qaLabel: "Model answer",
+      qaNone: "Model answer not available", qaBadge: "Written question", qaOf: "written questions",
       msgs: ["Review the chapter again, then come back to the exam.", "This chapter needs another pass, check the mistakes below.", "Good, but there are still mistakes to review.", "Excellent, you have this chapter down."]
     }
   };
@@ -116,14 +124,31 @@
       html += '<article class="qcard" id="q' + i + '"><div class="qhead"><span class="qnum">' + (i + 1) + "</span>";
       html += '<div class="qtext">' + q.q + "</div></div>";
       if (q.fig) html += q.fig;
-      html += '<div class="opts">';
-      for (var j = 0; j < q.opts.length; j++) {
-        html += '<button type="button" class="opt" data-q="' + i + '" data-o="' + j + '"><span class="ol">' + "أبجد"[j] + '</span><span class="ot">' + q.opts[j] + "</span></button>";
+      if (isQa(q)) {
+        html += '<div class="opts"><button type="button" class="opt qa-btn" data-qa="' + i + '"><span class="ol">؟</span><span class="ot">' + t("qaShow") + "</span></button></div>";
+        html += '<div class="explain qa-ans" id="qaAns' + i + '" hidden><b>' + t("qaLabel") + ":</b> " + (q.model ? q.model : t("qaNone")) + "</div>";
+      } else {
+        html += '<div class="opts">';
+        for (var j = 0; j < q.opts.length; j++) {
+          html += '<button type="button" class="opt" data-q="' + i + '" data-o="' + j + '"><span class="ol">' + "أبجد"[j] + '</span><span class="ot">' + q.opts[j] + "</span></button>";
+        }
+        html += "</div>";
       }
-      html += "</div></article>";
+      html += "</article>";
     }
     box.innerHTML = html;
     box.addEventListener("click", function (e) {
+      var qb = e.target.closest(".qa-btn");
+      if (qb) {
+        var qi0 = qb.getAttribute("data-qa");
+        var ansEl = el("qaAns" + qi0);
+        if (ansEl) {
+          var show = ansEl.hidden;
+          ansEl.hidden = !show;
+          qb.querySelector(".ot").textContent = show ? t("qaHide") : t("qaShow");
+        }
+        return;
+      }
       var b = e.target.closest(".opt");
       if (!b || done) return;
       var qi = +b.getAttribute("data-q"), oi = +b.getAttribute("data-o");
@@ -136,10 +161,13 @@
   }
 
   function updateBar() {
-    var answered = answers.filter(function (a) { return a !== null; }).length;
+    var answered = 0;
+    for (var i = 0; i < n; i++) if (!isQa(qs[i]) && answers[i] !== null) answered++;
     el("barTimer").textContent = fmt(remaining);
     el("barTimer").classList.toggle("warn", remaining <= 60 && !done);
-    el("barNote").innerHTML = t("answered") + " <b>" + answered + "</b> " + t("of") + " <b>" + n + "</b>";
+    var note = t("answered") + " <b>" + answered + "</b> " + t("of") + " <b>" + mcqN + "</b>";
+    if (essayN > 0) note += " · " + essayN + " " + t("qaOf");
+    el("barNote").innerHTML = note;
   }
 
   function tick() {
@@ -151,7 +179,7 @@
 
   function grade() {
     var score = 0;
-    for (var i = 0; i < n; i++) if (answers[i] === qs[i].correct) score++;
+    for (var i = 0; i < n; i++) if (!isQa(qs[i]) && answers[i] === qs[i].correct) score++;
     return score;
   }
 
@@ -160,16 +188,16 @@
     done = true;
     clearInterval(timerId);
     var score = grade();
-    var pct = Math.round((score / n) * 100);
+    var pct = mcqN ? Math.round((score / mcqN) * 100) : 0;
     var used = Math.min(D.minutes * 60, Math.round((Date.now() - startedAt) / 1000));
     lastScore = { score: score, pct: pct, used: used };
-    saveAttempt(score, n, used);
+    saveAttempt(score, mcqN, used);
 
     var best = readBest();
     var prev = best[D.ch] || null;
     var isNew = !prev || pct > prev.pct || (pct === prev.pct && used < prev.used);
     if (isNew) {
-      best[D.ch] = { score: score, total: n, pct: pct, used: used, at: new Date().toISOString() };
+      best[D.ch] = { score: score, total: mcqN, pct: pct, used: used, at: new Date().toISOString() };
       writeBest(best);
     }
 
@@ -183,8 +211,9 @@
     res.innerHTML =
       "<h2>" + t("result") + "</h2>" +
       '<div class="score-row"><span class="score-big">' + pct + '%</span>' +
-      '<span class="score-sub">' + score + " " + t("of") + " " + n + " " + t("correctOf") + "</span></div>" +
+      '<span class="score-sub">' + score + " " + t("of") + " " + mcqN + " " + t("correctOf") + "</span></div>" +
       "<p>" + t("msgs")[tier] + "</p>" +
+      (essayN > 0 ? '<p class="best-line">' + essayN + " " + t("qaOf") + " — " + t("qaLabel") + " " + (lang() === "en" ? "below in the review." : "تحت في المراجعة.") + "</p>" : "") +
       '<p class="best-line">' + (auto ? t("timeUp") + " " : "") +
       t("usedTime") + ": " + fmt(used) + " · " +
       (prev ? (isNew ? t("newBest") : t("best") + ": " + prev.pct + "%") : t("firstTime")) + "</p>";
@@ -199,6 +228,18 @@
     var html = "";
     for (var i = 0; i < n; i++) {
       var q = qs[i];
+      if (isQa(q)) {
+        if (filter === "wrong") continue;
+        html += '<div class="rvcard"><div class="rvtop">' +
+          '<span class="badge">؟</span>' +
+          "<span dir=\"ltr\">" + (i + 1) + " / " + n + "</span></div>" +
+          '<div class="qtext">' + q.q + "</div>";
+        if (q.fig) html += q.fig;
+        html += '<div class="explain qa-ans"><b>' + t("qaLabel") + ":</b> " + (q.model ? q.model : t("qaNone")) + "</div>";
+        if (q.explain) html += '<div class="explain"><b>' + t("explain") + ":</b> " + q.explain + "</div>";
+        html += "</div>";
+        continue;
+      }
       var ok = answers[i] === q.correct;
       if (filter === "wrong" && ok) continue;
       html += '<div class="rvcard ' + (ok ? "ok" : "no") + '"><div class="rvtop">' +
@@ -230,7 +271,8 @@
     el("submitBtn").addEventListener("click", function () {
       if (done) return;
       if (submitted) { finish(false); return; }
-      var missing = answers.filter(function (a) { return a === null; }).length;
+      var missing = 0;
+      for (var i = 0; i < n; i++) if (!isQa(qs[i]) && answers[i] === null) missing++;
       if (missing > 0) {
         submitted = true;
         el("barNote").innerHTML = "<b>" + t("notAll") + "</b>";
