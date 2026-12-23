@@ -488,6 +488,9 @@
     head.appendChild(nEl);
     head.appendChild(tEl);
     card.appendChild(head);
+    var figs = [].slice.call(fs.querySelectorAll("figure"));
+    if (!figs.length) figs = [].slice.call(fs.querySelectorAll("img, svg"));
+    figs.forEach(function (n) { card.appendChild(n.cloneNode(true)); });
 
     var opts = document.createElement("div");
     opts.className = "iq-opts";
