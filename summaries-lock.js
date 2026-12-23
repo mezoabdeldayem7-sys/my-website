@@ -19,7 +19,7 @@
   var SUPABASE_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
   var WA = "https://wa.me/201098714097";
   var FALLBACK_PRICE = 20;
-  var FALLBACK_DAYS = 365;
+  var FALLBACK_DAYS = 30;
 
   var scriptEl = document.currentScript || document.querySelector('script[src*="summaries-lock.js"]');
   var mode = (scriptEl && scriptEl.getAttribute("data-mode")) || "page";
@@ -179,6 +179,11 @@
     ".mzk-alt button{background:none;border:0;color:#9fb0c4;font-family:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline}",
     ".mzk-code{margin-top:12px;display:none}",
     ".mzk-code.on{display:block}",
+    ".mzk-count{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;background:rgba(233,196,106,.10);border:1px solid rgba(233,196,106,.28);color:#f2e3b6;font-family:Cairo,Tajawal,system-ui,sans-serif;font-size:13px;padding:9px 14px;border-radius:12px;margin:12px auto;max-width:720px;direction:rtl;line-height:1.7}",
+    ".mzk-count b{color:#ffdf83}",
+    ".mzk-count span{color:#c8d2df}",
+    ".mzk-count.mzk-count-out{background:rgba(255,120,120,.10);border-color:rgba(255,120,120,.30)}",
+    ".mzk-count.mzk-count-out b{color:#ff9b9b}",
     ".mzk-sum-flag{display:inline-flex;align-items:center;vertical-align:-2px;margin-inline-start:5px;color:#e9c46a;text-decoration:none}",
     "a.mzk-sum-locked{position:relative}"
   ].join("");
@@ -193,6 +198,44 @@
     style.id = "mzk-sum-style";
     style.textContent = CSS;
     (document.head || root).appendChild(style);
+  }
+
+  /* ---------- العد التنازلي لمدة الاشتراك ---------- */
+  var END_PREFIX = "mzk.end.";
+  function rememberEnd(scope, endsAt) {
+    try { if (endsAt) localStorage.setItem(END_PREFIX + scope, String(endsAt)); } catch (e) {}
+  }
+  function storedEnd(scope) {
+    try { return localStorage.getItem(END_PREFIX + scope) || null; } catch (e) { return null; }
+  }
+  function daysLeft(endsAt) {
+    if (!endsAt) return null;
+    var ms = new Date(endsAt).getTime() - Date.now();
+    if (isNaN(ms)) return null;
+    return Math.max(0, Math.ceil(ms / 86400000));
+  }
+  function endDateText(endsAt) {
+    try {
+      var d = new Date(endsAt);
+      return ar(d.getDate()) + "/" + ar(d.getMonth() + 1) + "/" + ar(d.getFullYear());
+    } catch (e) { return ""; }
+  }
+  function showCountdown(endsAt, label) {
+    var d = daysLeft(endsAt);
+    if (d === null) return;
+    injectCss();
+    var el = document.getElementById("mzk-count");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "mzk-count";
+      var anchor = document.querySelector("header") || document.querySelector(".topbar") || (document.body ? document.body.firstElementChild : null);
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(el, anchor.nextSibling);
+      else (document.body || root).appendChild(el);
+    }
+    el.className = "mzk-count" + (d <= 0 ? " mzk-count-out" : "");
+    el.innerHTML = d > 0
+      ? "<b>" + esc(label) + " مفتوحة</b><span>· فاضل " + ar(d) + " يوم في الاشتراك</span>"
+      : "<b>الاشتراك خلص</b><span>· جدد الشهر من صفحة المختصرات</span>";
   }
 
   function statusText(st) {
@@ -213,7 +256,7 @@
     var price = info && info.price != null ? info.price : FALLBACK_PRICE;
     var days = info && info.days != null ? info.days : FALLBACK_DAYS;
     var months = Math.max(1, Math.round(days / 30));
-    var period = months >= 12 ? "سنة" : ar(months) + " شهر";
+    var period = months <= 1 ? "شهر" : ar(months) + " شهر";
 
     var payRows = "";
     if (info && info.vodafone) {
@@ -244,16 +287,24 @@
         (req.note ? '<br>السبب: ' + esc(req.note) : '') + '<br>تقدر تبعت طلب جديد من تحت.</div>';
     }
 
+    var expiredNote = "";
+    var leftDays = daysLeft(opts.endsAt);
+    if (leftDays !== null && leftDays <= 0) {
+      expiredNote = '<div class="mzk-status"><b>اشتراكك انتهى</b><br>خلص يوم ' + esc(endDateText(opts.endsAt)) +
+        '. جدد الشهر من هنا وافتح ' + esc(label) + ' تاني.</div>';
+    }
+
     var wrap = document.createElement("div");
     wrap.className = "mzk-lock" + (opts.modal ? " mzk-modal" : "");
     wrap.innerHTML = '<div class="mzk-lock-card">' +
       (opts.modal ? '<button class="mzk-close" type="button" aria-label="إغلاق">✕</button>' : "") +
       '<div class="mzk-lock-ico">' + ICON + "</div>" +
       "<h1>افتح " + esc(label) + "</h1>" +
-      '<p class="mzk-sub">' + esc(label) + ' مدفوعة. حوّل المبلغ على الرقم اللي تحت، وبعدها ابعت الطلب مع صورة التحويل.</p>' +
+      '<p class="mzk-sub">' + esc(label) + ' مدفوعة · الاشتراك ' + period + '. حوّل المبلغ على الرقم اللي تحت، وبعدها ابعت الطلب مع صورة التحويل.</p>' +
       '<div class="mzk-price"><span class="mzk-chip">' + esc(label) + ": " + ar(price) + " جنيه · " + period + "</span></div>" +
       '<div class="mzk-pay">' + payRows + "</div>" +
       (info && info.note ? '<p class="mzk-note">' + esc(info.note) + "</p>" : "") +
+      expiredNote +
       statusBox +
       (formOpen ?
         '<div class="mzk-field"><label for="mzk-sum-sender">الرقم اللي حوّلت منه</label>' +
@@ -419,11 +470,14 @@
     cache[subject] = call("/rest/v1/rpc/my_access", s.access_token, { p_scope: scope }).then(function (res) {
       if (!res || res.status === 401) return { locked: false };
       var d = res.data || {};
-      if (d.paid === false || d.active === true) return { locked: false };
+      var endsAt = d.ends_at || null;
+      if (endsAt) rememberEnd(scope, endsAt);
+      var known = endsAt || storedEnd(scope);
+      if (d.paid === false || d.active === true) return { locked: false, endsAt: known };
       return call("/rest/v1/rpc/get_bank_payment_info", s.access_token, { p_scope: scope }).then(function (info) {
-        return { locked: true, info: (info && info.ok && info.data) ? info.data : null };
+        return { locked: true, info: (info && info.ok && info.data) ? info.data : null, endsAt: known };
       }, function () {
-        return { locked: true, info: null };
+        return { locked: true, info: null, endsAt: known };
       });
     }, function () { return { locked: false }; });
     return cache[subject];
@@ -452,10 +506,10 @@
     if (!subject) { reveal(); return; }   /* صفحة مش معروفة؟ منقفلهاش */
 
     accessState(subject).then(function (st) {
-      if (!st.locked) { reveal(); return; }
+      if (!st.locked) { reveal(); if (st.endsAt) showCountdown(st.endsAt, labelOf(subject)); return; }
       injectCss();
       var mount = function () {
-        var el = buildCard(subject, st.info, readSession(), { preview: !!st.preview });
+        var el = buildCard(subject, st.info, readSession(), { preview: !!st.preview, endsAt: st.endsAt });
         (document.body || root).appendChild(el);
         reveal();  /* الأوفرلاي نفسه هو اللي ظاهر */
       };

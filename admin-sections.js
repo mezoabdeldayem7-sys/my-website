@@ -2486,7 +2486,7 @@ function mountCodes(container) {
       <div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px">
         <label class="smallmuted">عدد الأكواد<input id="${p}-count" type="number" min="1" max="200" value="10"></label>
         <label class="smallmuted">البنك<select id="${p}-scope">${scopeOptions}</select></label>
-        <label class="smallmuted">مدة الفتح (يوم)<input id="${p}-days" type="number" min="1" max="3650" value="365"></label>
+        <label class="smallmuted">مدة الفتح (يوم)<input id="${p}-days" type="number" min="1" max="3650" value="30"></label>
         <label class="smallmuted">ملاحظة (اختياري)<input id="${p}-note" type="text" placeholder="مثال: دفعة ١٨ ديسمبر"></label>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -2503,7 +2503,7 @@ function mountCodes(container) {
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px">
         <label class="smallmuted">إيميل الطالب<input id="${p}-m-email" type="email" dir="ltr" placeholder="student@example.com"></label>
         <label class="smallmuted">البنك<select id="${p}-m-scope">${scopeOptions}</select></label>
-        <label class="smallmuted">مدة الفتح (يوم)<input id="${p}-m-days" type="number" min="1" max="3650" value="365"></label>
+        <label class="smallmuted">مدة الفتح (يوم)<input id="${p}-m-days" type="number" min="1" max="3650" value="30"></label>
       </div>
       <button class="btn" id="${p}-grant" type="button">افتح للحساب</button>
       <div id="${p}-gmsg" style="margin-top:10px"></div>
@@ -2660,7 +2660,7 @@ function mountCodes(container) {
   $(`${p}-gen`).addEventListener("click", async () => {
     const btn = $(`${p}-gen`);
     const count = Number($(`${p}-count`).value || 1);
-    const days = Number($(`${p}-days`).value || 365);
+    const days = Number($(`${p}-days`).value || 30);
     const scope = $(`${p}-scope`).value;
     const noteVal = ($(`${p}-note`).value || "").trim();
     btn.disabled = true;
@@ -2692,7 +2692,7 @@ function mountCodes(container) {
     const btn = $(`${p}-grant`);
     const email = ($(`${p}-m-email`).value || "").trim();
     const scope = $(`${p}-m-scope`).value;
-    const days = Number($(`${p}-m-days`).value || 365);
+    const days = Number($(`${p}-m-days`).value || 30);
     if (!email) { note(`${p}-gmsg`, "اكتب إيميل الطالب.", "error"); return; }
     btn.disabled = true;
     note(`${p}-gmsg`, "بنفتح…");
@@ -2748,7 +2748,7 @@ function mountPayments(container) {
         <label class="smallmuted">إنستاباي<input id="${p}-instapay" type="text" dir="ltr" placeholder="name@instapay"></label>
         <label class="smallmuted">سطر توضيحي للطالب<input id="${p}-pnote" type="text" placeholder="مثال: بعد التحويل ابعت الطلب هنا"></label>
         <label class="smallmuted">سعر الباقة الكاملة (جنيه)<input id="${p}-bundle-price" type="number" min="0" step="10" value="200"></label>
-        <label class="smallmuted">مدة الباقة (يوم)<input id="${p}-bundle-days" type="number" min="1" max="3650" value="365"></label>
+        <label class="smallmuted">مدة الباقة (يوم)<input id="${p}-bundle-days" type="number" min="1" max="3650" value="30"></label>
       </div>
       <button class="btn" id="${p}-save-nums" type="button">حفظ الأرقام والأسعار</button>
       <div id="${p}-nums-msg" style="margin-top:10px"></div>
@@ -2756,7 +2756,7 @@ function mountPayments(container) {
 
     <section class="card">
       <div class="toolbar">
-        <div><h2 style="margin:0">سعر كل بنك</h2><div class="smallmuted">السعر بالجنيه ومدة الفتح بالأيام. الافتراضي ٦٠ جنيه / ٣٦٥ يوم، والباقة الكاملة ٢٠٠ جنيه.</div></div>
+        <div><h2 style="margin:0">سعر كل بنك</h2><div class="smallmuted">السعر بالجنيه ومدة الفتح بالأيام. المدة الافتراضية ٣٠ يوم (شهر)، والباقة الكاملة ٢٠٠ جنيه.</div></div>
         <button class="btn secondary" id="${p}-prefresh" type="button">تحديث</button>
       </div>
       <div id="${p}-prices"><div class="smallmuted">بتحميل…</div></div>
@@ -2863,7 +2863,7 @@ function mountPayments(container) {
       $(`${p}-instapay`).value = d.instapay || "";
       $(`${p}-pnote`).value = d.note || "";
       $(`${p}-bundle-price`).value = d.bundle_price == null ? 200 : d.bundle_price;
-      $(`${p}-bundle-days`).value = d.bundle_days == null ? 365 : d.bundle_days;
+      $(`${p}-bundle-days`).value = d.bundle_days == null ? 30 : d.bundle_days;
     } catch (e) { note(`${p}-nums-msg`, describe(e), "error"); }
   }
 
@@ -2882,7 +2882,7 @@ function mountPayments(container) {
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
               <input type="number" min="0" step="10" value="${Number(row.price_egp == null ? 60 : row.price_egp)}" data-price="${esc(scope)}" style="width:80px" title="السعر بالجنيه">
               <span class="smallmuted">جنيه</span>
-              <input type="number" min="1" max="3650" value="${Number(row.duration_days == null ? 365 : row.duration_days)}" data-days="${esc(scope)}" style="width:80px" title="المدة بالأيام">
+              <input type="number" min="1" max="3650" value="${Number(row.duration_days == null ? 30 : row.duration_days)}" data-days="${esc(scope)}" style="width:80px" title="المدة بالأيام">
               <span class="smallmuted">يوم</span>
               <button class="st-btn" data-saveprice="${esc(scope)}" type="button">حفظ</button>
             </div>
@@ -2893,7 +2893,7 @@ function mountPayments(container) {
         btn.addEventListener("click", async () => {
           const scope = btn.dataset.saveprice;
           const price = Number(host.querySelector(`[data-price="${scope}"]`).value || 0);
-          const days = Number(host.querySelector(`[data-days="${scope}"]`).value || 365);
+          const days = Number(host.querySelector(`[data-days="${scope}"]`).value || 30);
           btn.disabled = true;
           try {
             const { error } = await sb.rpc("admin_set_bank_price", { p_scope: scope, p_price: price, p_days: days });
@@ -2919,7 +2919,7 @@ function mountPayments(container) {
       });
       if (error) throw error;
       const bp = Number($(`${p}-bundle-price`).value || 200);
-      const bd = Number($(`${p}-bundle-days`).value || 365);
+      const bd = Number($(`${p}-bundle-days`).value || 30);
       const bres = await sb.rpc("admin_set_bundle_price", { p_price: bp, p_days: bd });
       if (bres.error) throw bres.error;
       note(`${p}-nums-msg`, "اتحفظت الأرقام والأسعار.", "success");

@@ -157,6 +157,11 @@
     ".mzk-support a{color:#e9c46a;text-decoration:none;border-bottom:1px dashed rgba(233,196,106,.55)}",
     ".mzk-alt{margin-top:12px;text-align:center;font-size:12.5px}",
     ".mzk-alt button{background:none;border:0;color:#9fb0c4;font-family:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline}",
+    ".mzk-count{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;background:rgba(233,196,106,.10);border:1px solid rgba(233,196,106,.28);color:#f2e3b6;font-family:Cairo,Tajawal,system-ui,sans-serif;font-size:13px;padding:9px 14px;border-radius:12px;margin:12px auto;max-width:720px;direction:rtl;line-height:1.7}",
+    ".mzk-count b{color:#ffdf83}",
+    ".mzk-count span{color:#c8d2df}",
+    ".mzk-count.mzk-count-out{background:rgba(255,120,120,.10);border-color:rgba(255,120,120,.30)}",
+    ".mzk-count.mzk-count-out b{color:#ff9b9b}",
     ".mzk-lock-inline{position:static;inset:auto;display:block;background:transparent;padding:0;margin:8px 0 0;overflow:visible}",
     ".mzk-lock-inline .mzk-lock-card{margin:0 auto;max-width:620px;background:transparent;border:0;box-shadow:none;padding:4px 0 0}",
     ".mzk-code{margin-top:12px;display:none}",
@@ -171,6 +176,44 @@
     });
   }
   function ar(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+
+  /* ---------- العد التنازلي لمدة الاشتراك ---------- */
+  var END_PREFIX = "mzk.end.";
+  var lastEndsAt = null;
+  function rememberEnd(sc, endsAt) {
+    try { if (endsAt) localStorage.setItem(END_PREFIX + sc, String(endsAt)); } catch (e) {}
+  }
+  function storedEnd(sc) {
+    try { return localStorage.getItem(END_PREFIX + sc) || null; } catch (e) { return null; }
+  }
+  function daysLeft(endsAt) {
+    if (!endsAt) return null;
+    var ms = new Date(endsAt).getTime() - Date.now();
+    if (isNaN(ms)) return null;
+    return Math.max(0, Math.ceil(ms / 86400000));
+  }
+  function endDateText(endsAt) {
+    try {
+      var d = new Date(endsAt);
+      return ar(d.getDate()) + "/" + ar(d.getMonth() + 1) + "/" + ar(d.getFullYear());
+    } catch (e) { return ""; }
+  }
+  function showCountdown(endsAt, label) {
+    var d = daysLeft(endsAt);
+    if (d === null) return;
+    var el = document.getElementById("mzk-count");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "mzk-count";
+      var anchorEl = document.querySelector("header") || document.querySelector(".topbar") || (document.body ? document.body.firstElementChild : null);
+      if (anchorEl && anchorEl.parentNode) anchorEl.parentNode.insertBefore(el, anchorEl.nextSibling);
+      else (document.body || root).appendChild(el);
+    }
+    el.className = "mzk-count" + (d <= 0 ? " mzk-count-out" : "");
+    el.innerHTML = d > 0
+      ? "<b>" + esc(label) + " مفتوح</b><span>· فاضل " + ar(d) + " يوم في الاشتراك</span>"
+      : "<b>الاشتراك خلص</b><span>· جدد الشهر</span>";
+  }
 
   function statusText(st) {
     if (st === "new") return "طلبك وصل وبيتراجع. البنك هيفتح على حسابك أول ما الدفع يتأكد.";
@@ -189,9 +232,9 @@
 
       var req = info && info.request;
       var price = info && info.price != null ? info.price : 60;
-      var days = info && info.days != null ? info.days : 365;
+      var days = info && info.days != null ? info.days : 30;
       var bundlePrice = info && info.bundle_price != null ? info.bundle_price : 200;
-      var bundleDays = info && info.bundle_days != null ? info.bundle_days : 365;
+      var bundleDays = info && info.bundle_days != null ? info.bundle_days : 30;
       var months = Math.max(1, Math.round(days / 30));
       var bmonths = Math.max(1, Math.round(bundleDays / 30));
       var isBundleReq = !!(req && req.scope === '*');
@@ -225,6 +268,13 @@
           (req.note ? '<br>السبب: ' + esc(req.note) : '') + '<br>تقدر تبعت طلب جديد من تحت.</div>';
       }
 
+      var expiredNote = "";
+      var leftDays = daysLeft(lastEndsAt);
+      if (leftDays !== null && leftDays <= 0) {
+        expiredNote = '<div class="mzk-status"><b>اشتراكك انتهى</b><br>خلص يوم ' + esc(endDateText(lastEndsAt)) +
+          '. جدد الشهر من هنا وافتح ' + esc(bankName) + ' تاني.</div>';
+      }
+
       var wrap = document.createElement("div");
       wrap.className = "mzk-lock" + (mount ? " mzk-lock-inline" : "");
       wrap.innerHTML = '<div class="mzk-lock-card">' +
@@ -236,12 +286,13 @@
         (formOpen ?
           '<div class="mzk-plan" id="mzk-plan">' +
           '<label class="on"><input type="radio" name="mzk-plan" value="one" checked><span>' + esc(bankName) + "</span>" +
-          '<span class="mzk-plan-price">' + ar(price) + " جنيه · " + (months >= 12 ? "سنة" : ar(months) + " شهر") + "</span></label>" +
+          '<span class="mzk-plan-price">' + ar(price) + " جنيه · " + (months <= 1 ? "شهر" : ar(months) + " شهر") + "</span></label>" +
           '<label><input type="radio" name="mzk-plan" value="bundle"><span>كل البنوك (باقة كاملة)</span>' +
-          '<span class="mzk-plan-price">' + ar(bundlePrice) + " جنيه · " + (bmonths >= 12 ? "سنة" : ar(bmonths) + " شهر") + "</span></label>" +
+          '<span class="mzk-plan-price">' + ar(bundlePrice) + " جنيه · " + (bmonths <= 1 ? "شهر" : ar(bmonths) + " شهر") + "</span></label>" +
           "</div>" : "") +
         '<div class="mzk-pay">' + payRows + "</div>" +
         (info && info.note ? '<p class="mzk-note">' + esc(info.note) + "</p>" : "") +
+        expiredNote +
         statusBox +
         (formOpen ?
           '<div class="mzk-field"><label for="mzk-sender">الرقم اللي حوّلت منه</label>' +
@@ -413,7 +464,8 @@
     call("/rest/v1/rpc/my_access", s.access_token, { p_scope: scope }).then(function (res) {
       if (!res || res.status === 401) { reveal(); return; }   /* مشكلة شبكة؟ منقفلش على الطالب */
       var d = res.data || {};
-      if (d.paid === false || d.active === true) { reveal(); return; }
+      if (d.ends_at) { rememberEnd(scope, d.ends_at); lastEndsAt = d.ends_at; }
+      if (d.paid === false || d.active === true) { reveal(); if (d.ends_at) showCountdown(d.ends_at, bankName); return; }
       call("/rest/v1/rpc/get_bank_payment_info", s.access_token, { p_scope: scope }).then(function (info) {
         lockAppendix((info && info.ok && info.data) ? info.data : null, s);
       }, function () { lockAppendix(null, s); });
@@ -430,7 +482,10 @@
     window.__MZK_LOCK_STATE__ = call("/rest/v1/rpc/my_access", s.access_token, { p_scope: scope }).then(function (res) {
       if (!res || res.status === 401) { reveal(); return { locked: false }; }
       var d = res.data || {};
-      if (d.paid === false || d.active === true) { reveal(); return { locked: false }; }
+      var endsAt = d.ends_at || null;
+      if (endsAt) rememberEnd(scope, endsAt);
+      lastEndsAt = endsAt || storedEnd(scope);
+      if (d.paid === false || d.active === true) { reveal(); if (endsAt) showCountdown(endsAt, bankName); return { locked: false }; }
 
       return call("/rest/v1/rpc/get_bank_payment_info", s.access_token, { p_scope: scope }).then(function (info) {
         var infoData = (info && info.ok && info.data) ? info.data : null;
