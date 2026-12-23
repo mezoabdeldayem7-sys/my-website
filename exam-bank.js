@@ -17,6 +17,11 @@
   var ch = cfg.ch || "bank-exam";
   var perQ = cfg.minutesPerQuestion || 1.2;
   var minMinutes = cfg.minMinutes || 10;
+  var pick = cfg.pick || 0;                 /* عدد الأسئلة في المحاولة (0 = كل الأسئلة) */
+  var picksBySection = cfg.picksBySection || null;
+  var bankPage = cfg.page || "";            /* بنك ثابت (صفحة HTML) بدل قاعدة البيانات */
+  var branches = cfg.branches || null;      /* فروع البنك الثابت */
+  var perBranch = cfg.perBranch || 0;
 
   function readSession() {
     try {
@@ -36,6 +41,18 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function stripNum(s) {
+    return String(s || "").replace(/^[\u0660-\u06690-9]+\s*[.\-]\s*/, "").trim();
+  }
+
   /* سؤال اختيار من متعدد بصيغة الاختبار السريع (div.qz) */
   function parseQz(html) {
     var d = document.createElement("div");
@@ -44,7 +61,7 @@
     if (!qz) return null;
     var qp = qz.querySelector(".qz-q");
     if (!qp) return null;
-    var q = txt(qp).replace(/^[\u0660-\u06690-9]+\s*[.\-]\s*/, "").trim();
+    var q = stripNum(txt(qp));
     if (!q) return null;
     var correct = parseInt(qz.getAttribute("data-ok"), 10);
     var opts = [].slice.call(qz.querySelectorAll(".qz-opt")).map(function (b) {
@@ -69,41 +86,51 @@
     var srcNode = qNode.querySelector("span");
     var src = srcNode ? txt(srcNode) : "";
     if (srcNode) srcNode.remove();
-    var q = txt(qNode).replace(/^[\u0660-\u06690-9]+\s*[.\-]\s*/, "").replace(/\s+/g, " ").trim();
-    if (!q) return null;
+    var qHtml = stripNum(String(qNode.innerHTML || ""));
+    var qText = stripNum(txt(qNode).replace(/\s+/g, " "));
 
     var ansEl = det.querySelector(".bank-ans");
-    var explEl = det.querySelector(".bank-expl");
-    var explain = txt(explEl).replace(/^ليه\s*:?\s*/, "").trim();
+    var ansText = txt(ansEl).replace(/^الإجابة\s*:?\s*/, "").trim();
 
-    var opts = [];
-    var correct = -1;
-    var ul = det.querySelector("ul.bank-opts");
-
-    if (ul) {
-      var lis = [].slice.call(ul.querySelectorAll("li"));
-      lis.forEach(function (li, i) {
-        if (li.classList.contains("ok")) correct = i;
-        var c = li.cloneNode(true);
-        var l = c.querySelector(".l");
-        if (l) l.remove();
-        opts.push(txt(c));
+    /* اختيار من متعدد مكتوب جوه نص السؤال: «أ) … · ب) … · ج) …» */
+    var marks = [], re = /(?:^|[\s·])([أ-د])\s*\)\s*/g, m;
+    while ((m = re.exec(qText))) marks.push({ i: m.index, letter: m[1], end: re.lastIndex });
+    if (marks.length >= 2 && marks.length <= 4 &&
+        marks.map(function (x) { return x.letter; }).join("") === "أبجد".slice(0, marks.length)) {
+      var opts = marks.map(function (mk, k) {
+        var e = (k + 1 < marks.length) ? marks[k + 1].i : qText.length;
+        return qText.slice(mk.end, e).replace(/^[\s·—]+/, "").replace(/[\s·—]+$/, "").trim();
       });
-    } else if (ansEl) {
-      var a = txt(ansEl).replace(/^الإجابة\s*:?\s*/, "").trim();
-      var head = a.slice(0, 12);
-      if (/^[✓✔]/.test(head) || /^صحيح/.test(head)) {
-        opts = ["صحيح", "خطأ"];
-        correct = 0;
-      } else if (/^[✗✘×]/.test(head) || /^خطأ/.test(head)) {
-        opts = ["صحيح", "خطأ"];
-        correct = 1;
+      var correct = -1;
+      var lm = /^([أ-د])\s*\)/.exec(ansText);
+      if (lm) correct = marks.map(function (x) { return x.letter; }).indexOf(lm[1]);
+      if (correct < 0) {
+        var body = ansText.replace(/^[^)]*\)\s*/, "").trim();
+        for (var k2 = 0; k2 < opts.length; k2++) {
+          if (body && opts[k2] && body.indexOf(opts[k2]) === 0) { correct = k2; break; }
+        }
       }
-      if (!explain && a) explain = a.replace(/^[✓✔✗✘×]\s*/, "").trim();
+      if (correct >= 0) {
+        var qOnly = qText.slice(0, marks[0].i).replace(/[\s·—]+$/, "").trim();
+        var explain = ansText.replace(/^[أ-د]\s*\)\s*/, "").trim();
+        return { q: esc(qOnly), opts: opts.map(esc), correct: correct, explain: esc(explain), src: src };
+      }
+      return null; /* سؤال بايظ: الإجابة مش من ضمن الاختيارات */
     }
 
-    if (correct < 0 || opts.length < 2 || opts.length > 4) return null;
-    return { q: esc(q), opts: opts.map(esc), correct: correct, explain: esc(explain), src: src };
+    /* سؤال مقالي: بيتعرض وبعده الإجابة النموذجية */
+    var model = "";
+    if (ansEl) {
+      var clone = ansEl.cloneNode(true);
+      var b = clone.querySelector("b");
+      if (b && /الإجابة/.test(txt(b))) b.remove();
+      model = String(clone.innerHTML || "").trim();
+    }
+    var srcEl = det.querySelector(".q-src");
+    var srcText = srcEl ? txt(srcEl) : "";
+    if (srcText) model += '<div class="q-src" style="margin-top:6px;font-size:12.5px;color:var(--muted)">' + esc(srcText) + "</div>";
+    if (!qText || !model) return null;
+    return { q: qHtml || esc(qText), opts: [], model: model, explain: "", src: src };
   }
 
   function fail(msg) {
@@ -113,15 +140,12 @@
     if (bar) bar.style.display = "none";
   }
 
-  function start(rows) {
-    var qs = [];
-    rows.forEach(function (r) {
-      if (!r || !r.html) return;
-      if (sections && sections.indexOf(r.section) === -1) return;
-      var q = parseRow(r.html, r.kind);
-      if (q) qs.push(q);
-    });
+  function pickN(list, n) {
+    if (!(n > 0) || list.length <= n) return list;
+    return shuffle(list.slice(0)).slice(0, n);
+  }
 
+  function startQs(qs) {
     if (!qs.length) {
       fail("الأسئلة مش متاحة دلوقتي. حدّث الصفحة وجرّب تاني.");
       return;
@@ -140,7 +164,76 @@
     document.body.appendChild(s);
   }
 
+  function start(rows) {
+    var pool = [];
+    rows.forEach(function (r) {
+      if (!r || !r.html) return;
+      if (sections && sections.indexOf(r.section) === -1) return;
+      var q = parseRow(r.html, r.kind);
+      if (q) { q.qSection = r.section; pool.push(q); }
+    });
+
+    var qs = pool;
+    if (picksBySection) {
+      qs = [];
+      Object.keys(picksBySection).forEach(function (sec) {
+        var inSec = pool.filter(function (q) { return q.qSection === sec; });
+        qs = qs.concat(pickN(inSec, picksBySection[sec]));
+      });
+      qs = shuffle(qs);
+    } else {
+      qs = pickN(pool, pick);
+    }
+    qs.forEach(function (q) { delete q.qSection; });
+    startQs(qs);
+  }
+
+  /* ---------- بنك ثابت (صفحة HTML فيها الأسئلة) ---------- */
+  function loadBankPage() {
+    return fetch(bankPage, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("page");
+      return r.text();
+    }).then(function (html) {
+      var d = document.createElement("div");
+      d.innerHTML = html;
+      var groups = [];
+      if (branches && branches.length) {
+        branches.forEach(function (b) {
+          var box = d.querySelector('[data-branch="' + b + '"]');
+          if (box) groups.push(box);
+        });
+      } else {
+        groups.push(d);
+      }
+      var out = [];
+      groups.forEach(function (box) {
+        var list = [];
+        [].slice.call(box.querySelectorAll("fieldset.question")).forEach(function (fs) {
+          var lg = fs.querySelector("legend");
+          if (!lg) return;
+          var qHtml = stripNum(String(lg.innerHTML || ""));
+          var sol = fs.querySelector("details.sol");
+          var pEl = sol ? sol.querySelector("p") : null;
+          var model = pEl ? String(pEl.innerHTML || "").trim() : (sol ? esc(txt(sol)) : "");
+          if (!qHtml || !model) return;
+          list.push({ q: qHtml, opts: [], model: model, explain: "", src: "" });
+        });
+        out = out.concat(pickN(list, perBranch));
+      });
+      return out;
+    });
+  }
+
   function run() {
+    if (bankPage) {
+      loadBankPage().then(function (qs) {
+        startQs(pickN(qs, pick));
+      }).catch(function () {
+        fail("مش قادر أحمّل أسئلة البنك دلوقتي. حدّث الصفحة وجرّب تاني.");
+      });
+      return;
+    }
+
     var sess = readSession();
     if (!sess) { fail("افتح البنك الأول عشان الاختبار يشتغل."); return; }
 
