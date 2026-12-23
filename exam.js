@@ -126,7 +126,7 @@
       if (q.fig) html += q.fig;
       if (isQa(q)) {
         html += '<div class="opts"><button type="button" class="opt qa-btn" data-qa="' + i + '"><span class="ol">؟</span><span class="ot">' + t("qaShow") + "</span></button></div>";
-        html += '<div class="explain qa-ans" id="qaAns' + i + '" hidden><b>' + t("qaLabel") + ":</b> " + (q.model ? q.model : t("qaNone")) + "</div>";
+        html += '<div class="explain qa-ans" id="qaAns' + i + '" hidden>' + (q.model ? "<b>" + t("qaLabel") + ":</b> " + q.model : t("qaNone")) + "</div>";
       } else {
         html += '<div class="opts">';
         for (var j = 0; j < q.opts.length; j++) {
@@ -240,7 +240,7 @@
           "<span dir=\"ltr\">" + (i + 1) + " / " + n + "</span></div>" +
           '<div class="qtext">' + q.q + "</div>";
         if (q.fig) html += q.fig;
-        html += '<div class="explain qa-ans"><b>' + t("qaLabel") + ":</b> " + (q.model ? q.model : t("qaNone")) + "</div>";
+        html += '<div class="explain qa-ans">' + (q.model ? "<b>" + t("qaLabel") + ":</b> " + q.model : t("qaNone")) + "</div>";
         if (q.explain) html += '<div class="explain"><b>' + t("explain") + ":</b> " + q.explain + "</div>";
         html += "</div>";
         continue;
