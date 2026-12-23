@@ -952,20 +952,26 @@ document.querySelectorAll('button.checkQuiz').forEach(function(b){
 <script src="img-zoom.js?v=1" defer></script><script>
 /* أرقام البنك بتتحسب من الأسئلة نفسها — مش أرقام ثابتة */
 (function () {
-  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".charAt(+d); }); }
-  var branches = [].slice.call(document.querySelectorAll(".branch[data-branch]"));
-  if (!branches.length) return;
-  var total = 0;
-  branches.forEach(function (b) {
-    var n = b.querySelectorAll("fieldset.question").length;
-    total += n;
-    var tab = document.querySelector('.branch-tab[data-target="' + b.dataset.branch + '"] .tab-count');
-    if (tab) tab.textContent = ar(n);
-  });
-  var t = document.getElementById("hero-total");
-  if (t) t.textContent = ar(total) + " سؤال\u064Bا";
-  var c = document.getElementById("hero-branches");
-  if (c) c.textContent = ar(branches.length) + " فروع";
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d); }); }
+  function sync() {
+    var branches = [].slice.call(document.querySelectorAll(".branch[data-branch]"));
+    if (!branches.length) return;
+    var total = 0;
+    branches.forEach(function (b) {
+      var n = b.querySelectorAll("fieldset.question").length;
+      total += n;
+      var tab = document.querySelector('.branch-tab[data-target="' + b.dataset.branch + '"] .tab-count');
+      if (tab) tab.textContent = ar(n);
+    });
+    var t = document.getElementById("hero-total");
+    if (t) t.textContent = ar(total) + " سؤال\u064Bا";
+    var c = document.getElementById("hero-branches");
+    if (c) c.textContent = ar(branches.length) + " فروع";
+  }
+  sync();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sync);
+  window.addEventListener("load", sync);
+  setTimeout(sync, 600);
 })();
 </script>
 </body>
