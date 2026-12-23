@@ -21,7 +21,25 @@
       src: "المصدر: Wikimedia Commons — ملكية عامة (حكومة الولايات المتحدة)" },
     { match: "الهرم السكاني الموضح أمامك", img: "images/bank-figs/population-pyramid.png", alt: "الهرم السكاني",
       cap: "الهرم السكاني: توزيع السكان حسب السن والنوع في صورة هرم سكاني ملوّن (صورة توضيحية).",
-      src: "المصدر: Wikimedia Commons — Tweedle — CC BY-SA 4.0" }
+      src: "المصدر: Wikimedia Commons — Tweedle — CC BY-SA 4.0" },
+    { match: "ادرس خريطة العالم السياسية قبل الحرب العالمية الأولى", img: "images/bank-figs/world-1914-vs-now.jpg", alt: "خريطة العالم 1914 وخريطة اليوم",
+      cap: "فوق: خريطة العالم السياسية سنة ١٩١٤ (قبل الحرب العالمية الأولى). تحت: خريطة العالم السياسية الحالية بعد تفكك الإمبراطوريات واستقلال الدول.",
+      src: "المصدر: Wikimedia Commons — World History Project/OER — CC BY 4.0 — وخريطة CIA World Factbook — ملكية عامة" },
+    { match: "بتحليلك لخريطة العالم السياسية قبل الحرب العالمية الأولى", img: "images/bank-figs/world-1914.jpg", alt: "خريطة العالم السياسية 1914",
+      cap: "خريطة العالم السياسية سنة ١٩١٤: الإمبراطوريات الاستعمارية (البريطانية والفرنسية والألمانية والعثمانية) قبل الحرب العالمية الأولى.",
+      src: "المصدر: Wikimedia Commons — World History Project/OER — CC BY 4.0" },
+    { match: "لاحظ خريطة العالم السياسية قبل الحرب العالمية الاولى", img: "images/bank-figs/world-1914.jpg", alt: "خريطة العالم السياسية 1914",
+      cap: "خريطة العالم السياسية سنة ١٩١٤: توزيع المستعمرات والدول قبل الحرب العالمية الأولى.",
+      src: "المصدر: Wikimedia Commons — World History Project/OER — CC BY 4.0" },
+    { match: "تم تقسيم الدول من قبل الدول الاستعمارية", img: "images/bank-figs/world-political.jpg", alt: "خريطة العالم السياسية الحالية",
+      cap: "خريطة العالم السياسية الحالية: الحدود التي رسمتها الدول الاستعمارية بعد الحرب العالمية الأولى، وبعضها قطع مناطق القبائل.",
+      src: "المصدر: Wikimedia Commons — CIA World Factbook — ملكية عامة" },
+    { match: "مشكلة سياسية نتجت عن تدخل", img: "images/bank-figs/world-political.jpg", alt: "خريطة العالم السياسية",
+      cap: "خريطة العالم السياسية الحالية بأسماء الدول، تساعد في تحديد موقع الدولة الجزيرة والمنطقة المتأثرة بالتدخل.",
+      src: "المصدر: Wikimedia Commons — CIA World Factbook — ملكية عامة" },
+    { match: "الدوله الفيدراليه التى يختفى", img: "images/bank-figs/world-political.jpg", alt: "خريطة العالم السياسية",
+      cap: "خريطة العالم السياسية الحالية: توزيع الدول الفيدرالية على القارات.",
+      src: "المصدر: Wikimedia Commons — CIA World Factbook — ملكية عامة" }
   ];
   window.__MZK_BANK_FIGS__ = FIGS;
 
