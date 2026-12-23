@@ -242,7 +242,7 @@ document.querySelectorAll('[data-type="mcq"]').forEach(card => {
   }));
   card.querySelector('.check').addEventListener('click', () => {
     if (picked === null || card.dataset.locked) return;
-    const right = ANSWERS[n];
+    const right = (card.dataset.answer !== undefined && card.dataset.answer !== "") ? Number(card.dataset.answer) : ANSWERS[n];
     card.dataset.locked = "1";
     opts.forEach(b => {
       const k = Number(b.dataset.k);
