@@ -1,0 +1,694 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+    <script src="guard.js"></script><script src="mzk-guard.js?v=1" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e14"><meta name="description" content="بنك أسئلة الرياضيات: أسئلة الفروع الخمسة — الجبر والهندسة الفراغية والتفاضل والتكامل والاستاتيكا والديناميكا — بإجاباتها المشروحة، مع اختيار الفرع."><title>بنك أسئلة الرياضيات · الرياضيات</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="print-watermark.css"><script src="i18n.js"></script><style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--gold);font-size:18px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link,.theme-fallback{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:11px;text-decoration:none;font-size:13px;cursor:pointer}
+.progress-wrap{height:3px;background:#222b38}
+.progress-bar{height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .1s}
+.hero{max-width:1280px;margin:30px auto 22px;padding:0 22px}
+.hero-card{position:relative;overflow:hidden;padding:38px;border:1px solid #59491f;border-radius:24px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"⚡";position:absolute;left:5%;top:5%;font-size:110px;color:#e8bd4c12;transform:rotate(-12deg)}
+.eyebrow{display:inline-block;padding:5px 12px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.35;margin:15px 0 8px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:720px;color:var(--muted);margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:7px 11px}
+.layout{max-width:1280px;margin:auto;padding:0 22px 55px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:82px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;max-height:calc(100vh - 100px);overflow:auto}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+.nav-list{display:grid;gap:5px}
+.nav-list a{padding:9px 11px;text-decoration:none;border-radius:9px;color:var(--muted);font-size:13px;border-right:2px solid transparent;transition:.2s}
+.nav-list a:hover,.nav-list a.active{background:#e8bd4c14;color:var(--gold2);border-right-color:var(--gold)}
+.sidebar-note{margin-top:16px;padding:12px;border-radius:12px;background:#e8bd4c0d;border:1px solid #6d592b;color:var(--muted);font-size:12px}
+.content{min-width:0}
+.lesson-section{scroll-margin-top:90px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:17px;box-shadow:0 8px 25px #0002}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.section-number{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8bd4c18;color:var(--gold);font-weight:bold}
+h2.section-title{font-size:22px;margin:0;color:var(--gold2)}
+.lesson-section p{color:#d5dce7;margin:10px 0}
+.points{list-style:none;padding:0;margin:12px 0}
+.points li{position:relative;margin:9px 0;padding:11px 38px 11px 13px;background:var(--panel2);border:1px solid #202b3b;border-radius:10px;color:#d9e0eb}
+.points li:before{content:"✓";position:absolute;right:13px;color:var(--gold);font-weight:bold}
+.callout{margin:15px 0;padding:15px 17px;border-radius:12px;background:#3b3014;background:linear-gradient(110deg,#3b301433,#e8bd4c0a);border:1px solid #78612c;color:#f1e4bd}
+.callout strong{color:var(--gold2)}
+.formula{margin:16px 0;padding:19px;text-align:center;border-radius:14px;background:#090e17;border:1px solid #80682d}
+.formula .eq{font-size:clamp(23px,4vw,31px);font-weight:800;color:var(--gold2);direction:ltr;unicode-bidi:isolate}
+.formula small{display:block;color:var(--muted);margin-top:6px}
+.example{margin-top:15px;padding:17px;border-radius:13px;background:var(--panel2);border-right:4px solid var(--gold)}
+.example h3{margin:0 0 8px;color:var(--gold2);font-size:17px}
+.solution{padding:10px 13px;margin-top:10px;background:#ffffff08;border-radius:9px;color:#dce4ef}
+.answer{color:var(--gold2);font-weight:bold}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:450px}
+th,td{padding:12px;border:1px solid var(--line);text-align:center}
+th{background:#e8bd4c18;color:var(--gold2)}
+td{color:#d9e0eb}
+.quiz-intro{color:var(--muted);font-size:14px}
+.question{padding:17px;margin:14px 0;background:var(--panel2);border:1px solid var(--line);border-radius:13px}
+.question h3{font-size:16px;margin:0 0 12px}
+.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;margin:7px 0;border:1px solid #293548;border-radius:9px;cursor:pointer;color:#dbe2ec}
+.option:hover{border-color:#9c7c32;background:#e8bd4c0b}
+.option input{margin-top:7px;accent-color:var(--gold)}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:11px 19px;font-weight:bold;cursor:pointer}
+.primary-btn{background:var(--gold);color:#16120a}
+.secondary-btn{background:#273244;color:#eef2f7}
+#quiz-result{display:none;margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--line);background:#ffffff08}
+#quiz-result strong{color:var(--gold2)}
+.quiz-feedback{font-size:13px;color:var(--muted);margin-top:10px}
+.back-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--gold);color:#17130a;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--shadow:0 12px 30px #26344a12;color:var(--text)}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .hero p,body.light-mode .lesson-section p,body.light-mode .points li,body.light-mode td,body.light-mode .option{color:#344052}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .formula{background:#f8f8f5}
+body.light-mode .example{background:#f7f8fa}
+body.light-mode .callout{color:#574719}
+body.light-mode .option{border-color:#d9dee7}
+body.light-mode .secondary-btn{background:#e2e7ef;color:#17202d}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-note{display:none}}
+@media(max-width:600px){.topbar-inner{padding:10px 13px}.brand{font-size:14px}.top-link,.theme-fallback{padding:7px 9px;font-size:11px}.hero{margin-top:16px;padding:0 13px}.hero-card{padding:24px 19px}.layout{padding:0 13px 35px}.lesson-section{padding:19px 16px}.section-heading{align-items:flex-start}.section-title{font-size:19px!important}.nav-list{grid-template-columns:1fr 1fr}.nav-list a{font-size:12px;padding:8px}.hero-card:after{font-size:75px}.formula{padding:14px}}
+
+
+.m{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.solution p{unicode-bidi:plaintext;text-align:right}
+td{unicode-bidi:plaintext}
+.points li{unicode-bidi:plaintext}
+.formula small{unicode-bidi:plaintext}
+.td{unicode-bidi:normal;direction:rtl}
+.solution p{unicode-bidi:normal;direction:rtl;text-align:right}
+.example p{direction:rtl}
+
+.fig{margin:16px 0;padding:14px;border-radius:14px;background:#090e17;border:1px solid var(--line);text-align:center}
+.fig svg{width:100%;max-width:420px;height:auto}
+.fig img{width:100%;max-width:520px;height:auto;display:block;margin:auto;border-radius:10px;background:#fff}
+.fig figcaption{color:var(--muted);font-size:12px;margin-top:8px}
+body.light-mode .fig{background:#f8f8f5}
+@media(max-width:600px){table{min-width:0}th,td{padding:8px 6px;font-size:13px}.table-wrap{overflow-x:visible}}
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.lesson-tile-wrap{display:flex;flex-direction:column;gap:7px}
+.lesson-tile-wrap a.tile-sum{display:block;padding:9px 12px;border:1px dashed var(--line);border-radius:11px;text-align:center;text-decoration:none;color:var(--muted);font-size:13px;background:var(--panel2)}
+.lesson-tile-wrap a.tile-sum:hover{color:var(--gold2);border-color:#80682d}
+.chapter-grid a.lesson-tile{display:block;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none}
+.chapter-grid a.lesson-tile:hover{border-color:#80682d}
+.lesson-tile b{display:block;color:var(--gold2);font-size:13px;margin-bottom:6px}
+.lesson-tile strong{display:block;font-size:16px;margin-bottom:6px}
+.lesson-tile span{color:var(--muted);font-size:13px}
+.mindmap-wrap{background:#090e17;border:1px solid var(--line);border-radius:16px;padding:14px}
+.mmap-center{margin:0 auto 18px;max-width:520px;text-align:center;padding:20px 16px;border-radius:18px;background:linear-gradient(135deg,#3a2f12,#1a1409);border:1px solid #80682d}
+.mmap-center b{display:block;color:var(--gold2);font-size:19px;margin-bottom:4px}
+.mmap-center span{display:block;color:#e6d9b4;font-size:14px}
+.mmap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mmap-branch{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px}
+.mmap-branch h4{margin:0 0 8px;color:var(--gold2);font-size:15px}
+.mmap-branch ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:13px;line-height:1.85}
+.mmap-branch li{unicode-bidi:plaintext}
+details.sol{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel2)}
+details.sol summary{cursor:pointer;color:var(--gold2);font-weight:700}
+details.sol[open] summary{margin-bottom:8px}
+.chapter-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.mmap-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.lesson-section h3{color:var(--gold2)}.lesson-section summary{min-height:44px;align-content:center}.top-actions{flex-wrap:wrap;justify-content:flex-end}.top-link,.tile-sum{min-height:44px;align-content:center}.formula .eq{font-size:clamp(19px,5vw,28px);overflow-wrap:anywhere}.cta-row{display:flex;gap:10px;flex-wrap:wrap}.cta-row .top-link{font-weight:bold}.lesson-section a:not([class]){text-underline-offset:3px}.lesson-section .fig img{background:#fff}.fig img{max-height:330px;object-fit:contain}.law{margin-block:12px}.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px}.units div{padding:9px;border:1px solid var(--line);border-radius:8px}.units bdi{display:block;color:var(--muted)}body.light-mode{--gold2:#614b0e}body.light-mode .mmap-center b{color:#ffdf83}body.light-mode .formula{background:#fff}body.light-mode .callout{background:#fff9e8;color:#3d2d0a}</style>    <link rel="stylesheet" href="site-fixes.css">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/chemistry-question-bank.html">
+</head><body>
+<header class="topbar"><div class="topbar-inner"><div class="brand">📐 الرياضيات</div><div class="top-actions"><a class="top-link" href="math.html">الرياضيات</a><a class="top-link" href="math-exams.html">الاختبارات</a></div></div><div class="progress-wrap"><div class="progress-bar" id="readingProgress"></div></div></header>
+<section class="hero"><div class="hero-card"><span class="eyebrow">📐 الرياضيات · بنك الأسئلة</span><h1>بنك أسئلة <span>الرياضيات</span></h1><p>كل أسئلة الفروع الخمسة في بنك واحد. اختار الفرع اللي عايز تحل منه من الشريط اللي تحت، وتشوف أسئلته بس بإجابة مشروحة لكل سؤال.</p><div class="hero-meta"><span class="meta-chip">٥ فروع</span><span class="meta-chip">٤٩٠ سؤالًا</span><span class="meta-chip">إجابة مشروحة لكل سؤال</span><span class="meta-chip">تدريبي + رسمي</span></div></div></section>
+<nav class="branch-tabs" aria-label="اختيار الفرع">
+<button type="button" class="branch-tab active" data-target="algebra">الجبر <span class="tab-count">٥٩</span></button>
+<button type="button" class="branch-tab" data-target="geometry">الهندسة الفراغية <span class="tab-count">٦٤</span></button>
+<button type="button" class="branch-tab" data-target="calculus">التفاضل والتكامل <span class="tab-count">١١٨</span></button>
+<button type="button" class="branch-tab" data-target="statics">الاستاتيكا <span class="tab-count">٥٣</span></button>
+<button type="button" class="branch-tab" data-target="dynamics">الديناميكا <span class="tab-count">٧٢</span></button>
+</nav>
+
+<style>
+.branch-tabs{position:sticky;top:52px;z-index:40;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:1280px;margin:0 auto;padding:12px 22px;background:linear-gradient(180deg,rgba(13,18,27,.96),rgba(13,18,27,.86));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.branch-tab{cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 15px;transition:.18s}
+.branch-tab:hover{border-color:var(--gold);color:var(--gold)}
+.branch-tab.active{background:var(--gold);color:#17130a;border-color:var(--gold)}
+.branch-tab .tab-count{font-size:11px;opacity:.75;margin-inline-start:5px}
+.branch[hidden]{display:none}
+body.light-mode .branch-tabs{background:rgba(244,245,247,.95)}
+</style>
+<div class="layout"><aside class="sidebar" aria-label="محتويات الصفحة"><h2>المحتويات</h2><nav class="nav-list" id="branchNav"></nav><div class="sidebar-note">الأسئلة هنا تدريبية من شرح الموقع. أسئلة أوراق الامتحانات الرسمية (بالسنة والدور) هتتضاف في نفس الصفحة لما الأوراق تيجي، ومش هيتكتب سؤال من غير مصدره.</div></aside><main class="content">
+<div class="branch" data-branch="algebra" id="branch-algebra" hidden>
+
+<section class="lesson-section" id="algebra-s1"><div class="section-heading"><span class="section-number">١</span><h2 class="section-title">الوحدة الأولى: نظرية ذات الحدين</h2></div>
+<fieldset class="question"><legend>١. اكتب مفكوك (س + ٢)⁵.</legend><details class="sol"><summary>شوف الإجابة</summary><p>س⁵ + ١٠س⁴ + ٤٠س³ + ٨٠س² + ٨٠س + ٣٢.</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد الحد الخالي من س في مفكوك (س² + ٢/س)⁶.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الحد العام = ٦ق ر ٢<sup>ر</sup> س<sup>١٢−٣ر</sup>، و ١٢ − ٣ر = ٠ إذن ر = ٤، والحد = ٦ق٤ × ٢⁴ = ٢٤٠.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد معامل س⁴ في مفكوك (٢س + ١)⁸.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٨ − ر = ٤ إذن ر = ٤، والمعامل = ٨ق٤ × ٢⁴ = ١١٢٠.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد أكبر حد في مفكوك (١ + ٢س)⁶ عندما س = ١.</legend><details class="sol"><summary>شوف الإجابة</summary><p>النسبة = ((٧ − ر) ÷ ر) × ٢، وأكبر من ١ لما ر ≤ ٤٫٦٧، إذن أكبر حد عند ر = ٤: ح₅ = ٦ق٤ × ٢⁴ = ٢٤٠.</p></details></fieldset>
+<fieldset class="question"><legend>٥. أوجد نسبة معامل الحد الخامس إلى معامل الحد الثالث في مفكوك (١ + س)⁹.</legend><details class="sol"><summary>شوف الإجابة</summary><p>معامل ح₅ ÷ معامل ح₃ = ١٢٦ ÷ ٣٦ = ٣٫٥.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أثبت أن مفكوك (س + ١/س)⁵ لا يحتوي على حد خالٍ من س.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الحد العام = ٥ق ر س<sup>٥−٢ر</sup>، و ٥ − ٢ر = ٠ إذن ر = ٢٫٥ وليس عددًا صحيحًا، فالمفكوك لا يحتوي على حد خالٍ من س.</p></details></fieldset>
+<fieldset class="question"><legend>٧. أوجد الحد السابع من النهاية في مفكوك (٢س − ١)¹².</legend><details class="sol"><summary>شوف الإجابة</summary><p>الحد السابع من النهاية = الحد السادس من البداية: ١٢ق٥ (٢س)⁷ (−١)⁵ = −٧٩٢ × ١٢٨ س⁷ = −١٠١٣٧٦ س⁷.</p></details></fieldset>
+<fieldset class="question"><legend>٨. إذا كان معامل الحد الثالث في مفكوك (١ + أ س)⁵ يساوي ٩٠، أوجد قيمة أ.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٥ق٢ أ² = ١٠أ² = ٩٠ إذن أ² = ٩، ومنها أ = ±٣.</p></details></fieldset>
+<fieldset class="question"><legend>٩. في مفكوك (س² + ١/٢س)¹² حسب أسس س التنازلية، النسبة بين الحد الخالي من س ومعامل الحد الأوسط = .......</legend><div class="opts"><span>أ) ١٥/١١٢</span><span>ب) ١١٢/١٥</span><span>ج) ٧/٩</span><span>د) ٩/٧</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> أ) ١٥/١١٢</p><p>الحد العام = ١٢ق ر (س²)١٢−ر (١/٢س)ر = ١٢ق ر (١/٢)ر س٢٤−٣ر. الحد الخالي من س عند ر = ٨: ١٢ق٨ × (١/٢)⁸ = ٤٩٥/٢٥٦. والحد الأوسط هو الحد السابع (ر = ٦): ١٢ق٦ × (١/٢)⁶ = ٩٢٤/٦٤. والنسبة = (٤٩٥/٢٥٦) ÷ (٩٢٤/٦٤) = ١٥/١١٢.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الأول (أ)</p></details></fieldset>
+<fieldset class="question"><legend>١٠. إذا كانت معاملات ثلاثة حدود متتالية من مفكوك (١ + س)ن هي ٣٥، ٢١، ٧ حسب أسس س التصاعدية، فإن قيمة رتب الحدود الثلاثة هي ......... ، ......... ، .........</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ٥ ، ٦ ، ٧</p><p>٢١/٣٥ = (ن − ر)/(ر + ١) ومنها ٥ن = ٨ر + ٣، و٧/٢١ = (ن − ر − ١)/(ر + ٢) ومنها ٣ن = ٤ر + ٥. بالحل: ر = ٤، ن = ٧، والمعاملات ٧ق٤ = ٣٥، ٧ق٥ = ٢١، ٧ق٦ = ٧، فهي الحدود الخامس والسادس والسابع.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الأول (ب)</p></details></fieldset>
+</section>
+<section class="lesson-section" id="algebra-s2"><div class="section-heading"><span class="section-number">٢</span><h2 class="section-title">الوحدة الثانية: الأعداد المركبة</h2></div>
+<fieldset class="question"><legend>١. اكتب العدد −١ + √٣ ت بالصورة المثلثية.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ل = √(١ + ٣) = ٢، والعدد في الربع الثاني بـ ه = ٢π/٣، إذن ع = ٢(جتا ٢π/٣ + ت جا ٢π/٣).</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد (١ + ت)⁶ بالصورة المثلثية.</legend><details class="sol"><summary>شوف الإجابة</summary><p>١ + ت = √٢(جتا π/٤ + ت جا π/٤)، إذن (١+ت)⁶ = (√٢)⁶(جتا ٦π/٤ + ت جا ٦π/٤) = ٨(جتا ٣π/٢ + ت جا ٣π/٢) = −٨ت.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد الجذرين التربيعيين للعدد ٨ − ٦ت.</legend><details class="sol"><summary>شوف الإجابة</summary><p>س² − ص² = ٨، ٢س ص = −٦، س² + ص² = ١٠، إذن س² = ٩ و ص² = ١، والإشارتان مختلفتان: ٣ − ت و −٣ + ت.</p></details></fieldset>
+<fieldset class="question"><legend>٤. حل في ك: س² − ٤س + ١٣ = ٠.</legend><details class="sol"><summary>شوف الإجابة</summary><p>س = (٤ ± √(١٦ − ٥٢)) ÷ ٢ = (٤ ± ٦ت) ÷ ٢ = ٢ ± ٣ت.</p></details></fieldset>
+<fieldset class="question"><legend>٥. أوجد الجذور التكعيبية للعدد −٨.</legend><details class="sol"><summary>شوف الإجابة</summary><p>−٨ = ٨(جتا π + ت جا π)، والجذور: ١ + √٣ ت، −٢، ١ − √٣ ت.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد قيمة ω^٢٠٢٥.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٢٠٢٥ = ٣ × ٦٧٥، إذن ω^٢٠٢٥ = (ω³)^٦٧٥ = ١.</p></details></fieldset>
+<fieldset class="question"><legend>٧. أوجد قيمة (١ + ω)⁶.</legend><details class="sol"><summary>شوف الإجابة</summary><p>١ + ω = −ω²، إذن (−ω²)⁶ = ω^١٢ = (ω³)⁴ = ١.</p></details></fieldset>
+<fieldset class="question"><legend>٨. أوجد قيمة (١ − ω + ω²)³.</legend><details class="sol"><summary>شوف الإجابة</summary><p>١ + ω² = −ω، إذن المقدار = (−ω − ω)³ = (−٢ω)³ = −٨ω³ = −٨.</p></details></fieldset>
+<fieldset class="question"><legend>٩. (١/ω + ١)(١ + ω − ٣/ω) = .......</legend><div class="opts"><span>أ) صفر</span><span>ب) ١</span><span>ج) ٢</span><span>د) ٤</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> د) ٤</p><p>بما أن ω³ = ١ فإن ١/ω = ω²، فـ(١/ω + ١) = (١ + ω)/ω = −ω²/ω = −ω. وأيضًا (١ + ω − ٣ω²) = −ω² − ٣ω² = −٤ω². والضرب = (−ω)(−٤ω²) = ٤ω³ = ٤.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الأول (أ)</p></details></fieldset>
+<fieldset class="question"><legend>١٠. ضع العدد ٨/(−١ − √٣ ت) على الصورة المثلثية ثم أوجد جذريه التربيعيان على الصورة الأسية.</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ٤(جتا ٢π/٣ + ت جا ٢π/٣)، والجذران التربيعيان: ٢ ه^(π/٣ ت) و ٢ ه^(٤π/٣ ت)</p><p>بالضرب في المرافق: ٨(−١ + √٣ ت) ÷ ((−١)² + ٣) = −٢ + ٢√٣ ت، ومعياره = √(٤ + ١٢) = ٤، وسعته ١٢٠° = ٢π/٣ (الربع الثاني). فالصورة المثلثية ٤(جتا ٢π/٣ + ت جا ٢π/٣). والجذران: معيارهما √٤ = ٢ وسعتاهما ٢π/٣ ÷ ٢ = π/٣، وπ/٣ + π = ٤π/٣، أي ٢ ه^(π/٣ ت) و ٢ ه^(٤π/٣ ت).</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الأول (ج)</p></details></fieldset>
+</section>
+<section class="lesson-section" id="algebra-drills"><div class="section-heading"><span class="section-number">د</span><h2 class="section-title">أسئلة الدروس</h2></div>
+<h3 class="grp">الجبر — نظرية ذات الحدين بأُس صحيح موجب</h3>
+<fieldset class="question"><legend>١. اكتب مفكوك (٣س + ص)⁵.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٢٤٣س⁵ + ٤٠٥س⁴ص + ٢٧٠س³ص² + ٩٠س²ص³ + ١٥س ص⁴ + ص⁵. المعاملات من الصف السادس في باسكال: ١، ٥، ١٠، ١٠، ٥، ١، ومضروبة في قوى ٣.</p></details></fieldset>
+<fieldset class="question"><legend>٢. اكتب مفكوك (٢س − ١)⁶.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٦٤س⁶ − ١٩٢س⁵ + ٢٤٠س⁴ − ١٦٠س³ + ٦٠س² − ١٢س + ١.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد معامل الحد السابع في مفكوك (س + ٢/س)⁹.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ح₇ = ٩ق٦ × س³ × (٢/س)⁶ = ٨٤ × ٦٤ × س⁻³ = ٥٣٧٦ س⁻³، فالمعامل ٥٣٧٦.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد الحد الخالي من س في مفكوك (س² + ١/س)⁹.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الحد العام = ٩ق ر س<sup>١٨−٢ر</sup> × س<sup>−ر</sup> = ٩ق ر س<sup>١٨−٣ر</sup>. عشان يبقى خالي من س نضع ١٨ − ٣ر = ٠، إذن ر = ٦، والحد = ٩ق٦ = ٨٤.</p></details></fieldset>
+<fieldset class="question"><legend>٥. أوجد الحد الأوسط في مفكوك (٢س + ١/(٢س))¹².</legend><details class="sol"><summary>شوف الإجابة</summary><p>ن = ١٢ زوجي، فعدد الحدود ١٣ والحد الأوسط رتبته ٧ (ر = ٦): ح₇ = ١٢ق٦ (٢س)⁶ (١/(٢س))⁶ = ٩٢٤ × ١ = ٩٢٤.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد في أبسط صورة (س + ٢)⁷ − (س − ٢)⁷.</legend><details class="sol"><summary>شوف الإجابة</summary><p>= ٢[٧ق١ س⁶(٢) + ٧ق٣ س⁴(٢)³ + ٧ق٥ س²(٢)⁵ + ٧ق٧(٢)⁷] = ٢[١٤س⁶ + ٢٨٠س⁴ + ٦٧٢س² + ١٢٨] = ٢٨س⁶ + ٥٦٠س⁴ + ١٣٤٤س² + ٢٥٦.</p></details></fieldset>
+<fieldset class="question"><legend>٧. إذا كان معامل الحد الرابع في مفكوك (١ + أ س)⁶ يساوي ١٦٠، أوجد قيمة أ.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ح₄ = ٦ق٣ (أس)³ = ٢٠ أ³ س³ = ١٦٠ س³، إذن أ³ = ٨، ومنها أ = ٢.</p></details></fieldset>
+<h3 class="grp">الجبر — إيجاد الحد المشتمل على سك من مفكوك ذات الحدين</h3>
+<fieldset class="question"><legend>١. أوجد الحد الخالي من س في مفكوك (س² + ١/س)⁹.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الحد العام = ٩ق ر س<sup>١٨−٣ر</sup>. نساوي الأس بالصفر: ر = ٦، فالحد هو ح₇ = ٩ق٦ = ٨٤.</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد معامل س⁵ في مفكوك (٢س + ١/(٢س))¹⁰.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الحد العام = ١٠ق ر ٢<sup>١٠−٢ر</sup> س<sup>١٠−٢ر</sup>. نساوي ١٠ − ٢ر = ٥، فنجد ر = ٢٫٥ وليس عددًا صحيحًا، إذن المفكوك لا يحتوي على حد فيه س⁵.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد الحد الخالي من س في مفكوك (س + ٢/س)⁸.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الحد العام = ٨ق ر ٢<sup>ر</sup> س<sup>٨−٢ر</sup>. نساوي ٨ − ٢ر = ٠، إذن ر = ٤، والحد = ٨ق٤ × ٢⁴ = ٧٠ × ١٦ = ١١٢٠.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد معامل س³ في مفكوك (٣س + ١)⁷.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الحد العام = ٧ق ر ٣<sup>٧−ر</sup> س<sup>٧−ر</sup>. نساوي ٧ − ر = ٣، إذن ر = ٤، والمعامل = ٧ق٤ × ٣³ = ٣٥ × ٢٧ = ٩٤٥.</p></details></fieldset>
+<fieldset class="question"><legend>٥. أثبت أن مفكوك (٢س + ١/(٢س))⁶ لا يشتمل على حد فيه س³.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الحد العام = ٦ق ر ٢<sup>٦−٢ر</sup> س<sup>٦−٢ر</sup>. نساوي ٦ − ٢ر = ٣، فنجد ر = ١٫٥ وليس عددًا صحيحًا، إذن لا يوجد حد فيه س³.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد الحد الخالي من س في مفكوك (٢س² − ١/س)⁶.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الحد العام = ٦ق ر ٢<sup>٦−ر</sup> (−١)<sup>ر</sup> س<sup>١٢−٣ر</sup>. نساوي ١٢ − ٣ر = ٠، إذن ر = ٤، والحد = ٦ق٤ × ٢² × ١ = ١٥ × ٤ = ٦٠.</p></details></fieldset>
+<fieldset class="question"><legend>٧. أوجد الحد المشتمل على س⁴ في مفكوك (س² + ٢)⁵.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الحد العام = ٥ق ر ٢<sup>ر</sup> س<sup>١٠−٢ر</sup>. نساوي ١٠ − ٢ر = ٤، إذن ر = ٣، والحد = ٥ق٣ × ٢³ س⁴ = ١٠ × ٨ س⁴ = ٨٠ س⁴.</p></details></fieldset>
+<h3 class="grp">الجبر — النسبة بين حدين متتاليين من مفكوك ذات الحدين</h3>
+<fieldset class="question"><legend>١. في مفكوك (٢س + ٣)⁶، أوجد نسبة معامل الحد الرابع إلى معامل الحد الثالث.</legend><details class="sol"><summary>شوف الإجابة</summary><p>= ((٦ − ٣ + ١) ÷ ٣) × (٣ ÷ ٢) = (٤ ÷ ٣) × (٣ ÷ ٢) = ٢.</p></details></fieldset>
+<fieldset class="question"><legend>٢. إذا كانت معاملات ثلاثة حدود متتالية في مفكوك (١ + س)ⁿ هي ١٥، ٢٠، ١٥، أوجد ن ورتب الحدود.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٢٠ ÷ ١٥ = ٤/٣ = (ن − ر + ١) ÷ ر، و ١٥ ÷ ٢٠ = ٣/٤ = (ن − ر) ÷ (ر + ١). بالحل: ن = ٦، ر = ٣، فالحدود هي ح₃، ح₄، ح₅ (١٥، ٢٠، ١٥).</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد أكبر حد في مفكوك (٢ + ٣س)⁸ عندما س = ١.</legend><details class="sol"><summary>شوف الإجابة</summary><p>النسبة = ((٩ − ر) ÷ ر) × (٣ ÷ ٢). أكبر من ١ لما ر ≤ ٥٫٤، وأصغر من ١ لما ر ≥ ٥٫٤، إذن أكبر حد عند ر = ٥: ح₆ = ٨ق٥ × ٢³ × ٣⁵ = ٥٦ × ٨ × ٢٤٣ = ١٠٨٨٦٤.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد نسبة معامل الحد الخامس إلى معامل الحد الرابع في مفكوك (١ + ٢س)⁷.</legend><details class="sol"><summary>شوف الإجابة</summary><p>= ((٧ − ٤ + ١) ÷ ٤) × (٢ ÷ ١) = ٢.</p></details></fieldset>
+<fieldset class="question"><legend>٥. إذا كانت معاملات ثلاثة حدود متتالية في مفكوك (١ + س)ⁿ هي ٥٦، ٧٠، ٥٦، أوجد ن.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٧٠ ÷ ٥٦ = ٥/٤ = (ن − ر + ١) ÷ ر، و ٥٦ ÷ ٧٠ = ٤/٥ = (ن − ر) ÷ (ر + ١). بالحل: ر = ٤، ن = ٨.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد أكبر حد في مفكوك (٣ + ٢س)⁹ عندما س = ١.</legend><details class="sol"><summary>شوف الإجابة</summary><p>النسبة = ((١٠ − ر) ÷ ر) × (٢ ÷ ٣)، وتساوي ١ عند ر = ٤، إذن الحد الرابع والخامس متساويان وأكبر ما في المفكوك: ح₄ = ح₅ = ٤٨٩٨٨٨.</p></details></fieldset>
+<h3 class="grp">الجبر — الصورة المثلثية للعدد المركب</h3>
+<fieldset class="question"><legend>١. اكتب العدد ١ + √٣ ت بالصورة المثلثية.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ل = ٢، والربع الأول، ه = π/٣، إذن ٢(جتا π/٣ + ت جا π/٣).</p></details></fieldset>
+<fieldset class="question"><legend>٢. اكتب العدد −١ + ت بالصورة المثلثية.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ل = √٢، والربع الثاني، ه = π − π/٤ = ٣π/٤، إذن √٢(جتا ٣π/٤ + ت جا ٣π/٤).</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد المقياس والسعة الأساسية للعدد −٢ − ٢ت.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ل = √٨ = ٢√٢، والربع الثالث، ه = −π + π/٤ = −٣π/٤.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد |٣ − ٤ت|.</legend><details class="sol"><summary>شوف الإجابة</summary><p>|٣ − ٤ت| = √(٩ + ١٦) = ٥.</p></details></fieldset>
+<fieldset class="question"><legend>٥. أوجد ٢(جتا ٣٠° + ت جا ٣٠°) × ٣(جتا ٦٠° + ت جا ٦٠°).</legend><details class="sol"><summary>شوف الإجابة</summary><p>= ٦(جتا ٩٠° + ت جا ٩٠°) = ٦ت.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد ٦(جتا ٩٠° + ت جا ٩٠°) ÷ ٢(جتا ٣٠° + ت جا ٣٠°).</legend><details class="sol"><summary>شوف الإجابة</summary><p>= ٣(جتا ٦٠° + ت جا ٦٠°).</p></details></fieldset>
+<fieldset class="question"><legend>٧. أوجد السعة الأساسية للعدد ١ − √٣ ت.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الربع الرابع، ه = ظا⁻¹(−√٣) = −π/٣.</p></details></fieldset>
+<h3 class="grp">الجبر — نظرية ديموافر</h3>
+<fieldset class="question"><legend>١. استخدم نظرية ديموافر لإيجاد (١ + ت)⁸.</legend><details class="sol"><summary>شوف الإجابة</summary><p>١ + ت = √٢(جتا π/٤ + ت جا π/٤)، إذن (١+ت)⁸ = (√٢)⁸(جتا ٢π + ت جا ٢π) = ١٦.</p></details></fieldset>
+<fieldset class="question"><legend>٢. عبر عن جا ٣ه بدلالة جا ه.</legend><details class="sol"><summary>شوف الإجابة</summary><p>من الجزء التخيلي في مفكوك (جتا ه + ت جا ه)³: جا ٣ه = ٣جا ه − ٤جا³ه.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد الجذور التكعيبية للعدد ٨.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٨ = ٨(جتا ٠ + ت جا ٠)، والجذور: ٢، ٢(جتا ٢π/٣ + ت جا ٢π/٣) = −١ + √٣ ت، و ٢(جتا ٤π/٣ + ت جا ٤π/٣) = −١ − √٣ ت.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد الجذرين التربيعيين للعدد ٥ − ١٢ت.</legend><details class="sol"><summary>شوف الإجابة</summary><p>س² − ص² = ٥ و ٢س ص = −١٢ و س² + ص² = ١٣، إذن س² = ٩ و ص² = ٤، والإشارتان مختلفتان: الجذران ٣ − ٢ت و −٣ + ٢ت.</p></details></fieldset>
+<fieldset class="question"><legend>٥. حل في ك: س² + ٤س + ١٣ = ٠.</legend><details class="sol"><summary>شوف الإجابة</summary><p>س = (−٤ ± √(١٦ − ٥٢)) ÷ ٢ = (−٤ ± ٦ت) ÷ ٢ = −٢ ± ٣ت.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد الجذور الرابعة للعدد ١٦.</legend><details class="sol"><summary>شوف الإجابة</summary><p>١٦ = ١٦(جتا ٠ + ت جا ٠)، والجذور مقياسها ٢ وزواياها ٠، π/٢، π، ٣π/٢: ٢، ٢ت، −٢، −٢ت.</p></details></fieldset>
+<h3 class="grp">الجبر — الجذور التكعيبية للواحد الصحيح</h3>
+<fieldset class="question"><legend>١. أوجد قيمة ω^١٠٠.</legend><details class="sol"><summary>شوف الإجابة</summary><p>١٠٠ ÷ ٣ = ٣٣ والباقي ١، إذن ω^١٠٠ = ω.</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد قيمة (١ + ω²)⁴.</legend><details class="sol"><summary>شوف الإجابة</summary><p>١ + ω² = −ω، إذن (−ω)⁴ = ω⁴ = ω.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أثبت أن (٢ + ٢ω + ٢ω²)⁵ = ٠.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٢(١ + ω + ω²) = ٢ × ٠ = ٠، وأي قوة للصفر بصفر.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد قيمة ω² + ω⁴ + ω⁶.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ω² + ω + ١ = ٠ لأن ω⁴ = ω و ω⁶ = ١.</p></details></fieldset>
+<fieldset class="question"><legend>٥. إذا كان ω جذرًا تكعيبيًا للواحد الصحيح، أثبت أن (١ − ω)⁶ = ١.</legend><details class="sol"><summary>شوف الإجابة</summary><p>من ١ + ω + ω² = ٠ نجد ١ − ω = −(ω + ω²) = −ω(١ + ω) = −ω(−ω²) = ω³ = ١، إذن (١ − ω)⁶ = ١.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد الجذور التكعيبية للعدد ٢٧.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٢٧ = ٣³، والجذور: ٣، ٣ω، ٣ω²، يعني ٣، −٣/٢ + (٣√٣/٢)ت، −٣/٢ − (٣√٣/٢)ت.</p></details></fieldset>
+</section>
+
+</div>
+<div class="branch" data-branch="geometry" id="branch-geometry" hidden>
+
+<section class="lesson-section" id="geometry-s1"><div class="section-heading"><span class="section-number">١</span><h2 class="section-title">الوحدة الثالثة: الهندسة والقياس في ثلاثة أبعاد</h2></div>
+<fieldset class="question"><legend>١. أوجد البعد بين النقطتين أ(٢، −١، ٣)، ب(٤، ٤، ٢).</legend><details class="sol"><summary>شوف الإجابة</summary><p>أ ب = √(٤ + ٢٥ + ١) = √٣٠.</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد إحداثيات نقطة منتصف القطعة أ ب حيث أ(−١، ٣، ٢)، ب(٣، −٥، ٤).</legend><details class="sol"><summary>شوف الإجابة</summary><p>المنتصف = (١، −١، ٣).</p></details></fieldset>
+<fieldset class="question"><legend>٣. إذا كان أ = (٣، −١، ٢)، ب = (−١، ٢، ٤)، أوجد |٢أ − ب|.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٢أ − ب = (٧، −٤، ٠)، إذن |٢أ − ب| = √٦٥.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد متجه الوحدة في اتجاه المتجه أ = (٢، −١، ٢).</legend><details class="sol"><summary>شوف الإجابة</summary><p>|أ| = ٣، إذن ي̂أ = (٢/٣، −١/٣، ٢/٣).</p></details></fieldset>
+<fieldset class="question"><legend>٥. إذا كان أ = (١، ٢، −٢)، ب = (٣، ٠، ٤)، أوجد أ · ب.</legend><details class="sol"><summary>شوف الإجابة</summary><p>أ · ب = ٣ + ٠ − ٨ = −٥.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد الزاوية بين المتجهين أ = (١، ١، ٠)، ب = (٠، ١، ١).</legend><details class="sol"><summary>شوف الإجابة</summary><p>أ · ب = ١، |أ| = |ب| = √٢، إذن جتا ه = ١/٢ و ه = ٦٠°.</p></details></fieldset>
+<fieldset class="question"><legend>٧. إذا كان أ = (٢، −١، ٣)، ب = (١، ٢، ٠)، أوجد أ × ب.</legend><details class="sol"><summary>شوف الإجابة</summary><p>أ × ب = ي((−١)×٠ − ٣×٢) − ك(٢×٠ − ٣×١) + ل(٢×٢ − (−١)×١) = (−٦، ٣، ٥).</p></details></fieldset>
+<fieldset class="question"><legend>٨. أوجد مساحة المثلث الذي رؤوسه أ(١، ٢، ٣)، ب(٢، ٣، ١)، ج(٣، ١، ٢).</legend><details class="sol"><summary>شوف الإجابة</summary><p>⃗أب = (١، ١، −٢)، ⃗أج = (٢، −١، −١)، ⃗أب × ⃗أج = (−٣، −٣، −٣)، إذن المساحة = ١/٢ × ٣√٣ = (٣√٣)/٢.</p></details></fieldset>
+<fieldset class="question"><legend>٩. أثبت أن المتجهين أ = (٢، ٣، −١)، ب = (١، −١، −١) متعامدان.</legend><details class="sol"><summary>شوف الإجابة</summary><p>أ · ب = ٢ − ٣ + ١ = ٠، إذن متعامدان.</p></details></fieldset>
+<fieldset class="question"><legend>١٠. إذا كان |أ| = ٣، |ب| = ٤، والزاوية بينهما ٣٠°، أوجد |أ × ب|.</legend><details class="sol"><summary>شوف الإجابة</summary><p>|أ × ب| = ٣ × ٤ × جا ٣٠° = ٦.</p></details></fieldset>
+<fieldset class="question"><legend>١١. إذا كانت المتجهات أ = (م، −٣، ١) ، ب = (١، ٠، −٢) ، ج = (−٢، ١، ٤) تمثل ثلاثة أحرف متجاورة في متوازي سطوح حجمه يساوي ٧ وحدات مكعبة، فإن قيمة م = .........</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> م = ٣ أو م = −٤</p><p>حجم متوازي السطوح = |(أ × ب) · ج|. و أ × ب = (٦، ٢م + ١، ٣)، و(أ × ب) · ج = −١٢ + (٢م + ١) + ١٢ = ٢م + ١. إذن |٢م + ١| = ٧، ومنها ٢م + ١ = ٧ فتكون م = ٣، أو ٢م + ١ = −٧ فتكون م = −٤.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الأول (ب)</p></details></fieldset>
+<fieldset class="question"><legend>١٢. إذا كانت الأجزاء المقطوعة من محاور الإحداثيات بواسطة المستوى س + ٥ص − ٦ع = ٣٠ هي أ، ب، ج فإن أ + ب + ج = .........</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ٣١</p><p>عند ص = ع = ٠ يكون أ = ٣٠، وعند س = ع = ٠ يكون ٥ب = ٣٠ أي ب = ٦، وعند س = ص = ٠ يكون −٦ج = ٣٠ أي ج = −٥. إذن أ + ب + ج = ٣٠ + ٦ − ٥ = ٣١.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الأول (ب)</p></details></fieldset>
+</section>
+<section class="lesson-section" id="geometry-s2"><div class="section-heading"><span class="section-number">٢</span><h2 class="section-title">الوحدة الرابعة: الخطوط والمستويات في الفراغ</h2></div>
+<fieldset class="question"><legend>١. أوجد متجه الاتجاه للمستقيم المار بالنقطتين (−٢، ٣، ٢)، (٠، ٤، −٢).</legend><details class="sol"><summary>شوف الإجابة</summary><p>ك = (٢، ١، −٤).</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد المعادلات البارامترية للمستقيم المار بالنقطة (٢، −١، ٣) ومتجه اتجاهه (٤، −٢، ٥).</legend><details class="sol"><summary>شوف الإجابة</summary><p>س = ٢ + ٤هـ، ص = −١ − ٢هـ، ع = ٣ + ٥هـ.</p></details></fieldset>
+<fieldset class="question"><legend>٣. اكتب الصورة الإحداثية للمستقيم المار بالنقطتين (−٣، ٤، ١)، (٢، −١، ٥).</legend><details class="sol"><summary>شوف الإجابة</summary><p>(س + ٣)/٥ = (ص − ٤)/(−٥) = (ع − ١)/٤.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد قياس الزاوية بين المستقيمين اللذين متجها اتجاههما (٢، ٠، −٢)، (٠، ٣، ٣).</legend><details class="sol"><summary>شوف الإجابة</summary><p>جتا ه = ٦/١٢ = ١/٢، إذن ه = ٦٠°.</p></details></fieldset>
+<fieldset class="question"><legend>٥. أوجد الصورة العامة لمعادلة المستوى المار بالنقطة (٣، −٥، ٢) والمتجه العمودي عليه (١، ١، ٢).</legend><details class="sol"><summary>شوف الإجابة</summary><p>س + ص + ٢ع − ٢ = ٠.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد معادلة المستوى المار بالنقط أ(−٣، ١، ٠)، ب(٢، ٤، ١)، ج(٠، ٣، ٢).</legend><details class="sol"><summary>شوف الإجابة</summary><p>ك = ⃗أب × ⃗أج = (٤، −٧، ١)، إذن ٤س − ٧ص + ع + ١٩ = ٠.</p></details></fieldset>
+<fieldset class="question"><legend>٧. أوجد قياس الزاوية بين المستويين ٣س − ص + ٢ع = ٤، و (٢، −١، ٤)·ر = ٥.</legend><details class="sol"><summary>شوف الإجابة</summary><p>جتا ه = ١٥/√٢٩٤ ≈ ٠٫٨٧٥، إذن ه ≈ ٢٨° ٥٨′.</p></details></fieldset>
+<fieldset class="question"><legend>٨. أوجد معادلة خط تقاطع المستويين س + ٢ص − ٢ع = ١، و ٢س + ص − ٣ع = ٥.</legend><details class="sol"><summary>شوف الإجابة</summary><p>(س − ٣)/٤ = (ص + ١)/١ = ع/٣.</p></details></fieldset>
+<fieldset class="question"><legend>٩. أوجد المسافة من النقطة (١، −٢، ٣) إلى المستوي ٢س − ص + ٢ع − ٦ = ٠.</legend><details class="sol"><summary>شوف الإجابة</summary><p>المسافة = ٤/٣.</p></details></fieldset>
+<fieldset class="question"><legend>١٠. إذا كان المستوي ٢س − ص + ك ع = ٥ يوازي المستوي س + ل ص + ٤ع = ١، أوجد ك، ل.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ل = −١/٢، ك = ٨.</p></details></fieldset>
+<fieldset class="question"><legend>١١. إذا كان قياس الزاوية بين المستويين س + ص − ١ = ٠ ، ك ص + ع − ١ = ٠ يساوي ٦٠° فإن: ك = ....... حيث ك > ٠.</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ك = ١</p><p>المتجهان العموديان: (١، ١، ٠) و(٠، ك، ١). جتا ٦٠° = ك ÷ (√٢ × √(ك² + ١)) = ١/٢، إذن ٢ك = √٢ √(ك² + ١)، وبالتربيع ٤ك² = ٢(ك² + ١) ومنها ك² = ١، وبما أن ك > ٠ فإن ك = ١.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الأول (ب)</p></details></fieldset>
+<fieldset class="question"><legend>١٢. وضع المستقيم (س − ١)/٣ = (ص + ٣)/٢ = (ع − ٣)/(−١) بالنسبة للمستوى س − ٢ص − ع = ٠ هو .........</legend><div class="opts"><span>أ) المستقيم يوازي المستوى.</span><span>ب) المستقيم عمودي على المستوى.</span><span>ج) المستقيم يقع في المستوى.</span><span>د) المستقيم مائل على المستوى.</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> أ) المستقيم يوازي المستوى.</p><p>متجه اتجاه المستقيم (٣، ٢، −١) والمتجه العمودي على المستوى (١، −٢، −١)، وحاصل ضربهما القياسي = ٣ − ٤ + ١ = ٠، فالمستقيم موازٍ للمستوى. ونقطة المستقيم (١، −٣، ٣) لا تحقق معادلة المستوى (١ + ٦ − ٣ = ٤ ≠ ٠)، فهو لا يقع فيه.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الأول (أ)</p></details></fieldset>
+</section>
+<section class="lesson-section" id="geometry-drills"><div class="section-heading"><span class="section-number">د</span><h2 class="section-title">أسئلة الدروس</h2></div>
+<h3 class="grp">الهندسة الفراغية — النظام الإحداثي المتعامد في ثلاثة أبعاد</h3>
+<fieldset class="question"><legend>١. أكمل: إذا كانت النقطة (س، ص، ع) تقع في المستوى الإحداثي س ص فإن ع = ...</legend><details class="sol"><summary>شوف الإجابة</summary><p>ع = ٠.</p></details></fieldset>
+<fieldset class="question"><legend>٢. المستقيمان س سَ و ع عَ يكونان المستوى الإحداثي ... الذي معادلته ...</legend><details class="sol"><summary>شوف الإجابة</summary><p>المستوى س ع، ومعادلته ص = ٠.</p></details></fieldset>
+<fieldset class="question"><legend>٣. بُعد النقطة (٣، −٢، ١) عن المستوى الإحداثي س ع يساوي ...</legend><details class="sol"><summary>شوف الإجابة</summary><p>المسافة عن مستوى س ع هي |ص| = ٢ وحدة.</p></details></fieldset>
+<fieldset class="question"><legend>٤. إذا كانت أ(١، −١، ٤)، ب(٠، −٢، −٣)، فإن إحداثيات نقطة منتصف أ ب هي ...</legend><details class="sol"><summary>شوف الإجابة</summary><p>(١/٢ ، −٣/٢ ، ١/٢).</p></details></fieldset>
+<fieldset class="question"><legend>٥. أوجد البعد بين النقطتين أ(٤، ٧، ١)، ب(٠، ٠، ١).</legend><details class="sol"><summary>شوف الإجابة</summary><p>أ ب = √(١٦ + ٤٩ + ٠) = √٦٥ وحدة.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد البعد بين النقطتين أ(٤، ٩، ١)، ب(٢، ٦، ١).</legend><details class="sol"><summary>شوف الإجابة</summary><p>أ ب = √(٤ + ٩ + ٠) = √١٣ وحدة.</p></details></fieldset>
+<fieldset class="question"><legend>٧. الشكل المقابل يمثل مكعبًا حجمه ٢٧ وحدة مكعبة، أحد رؤوسه ينطبق على نقطة الأصل. أوجد إحداثيات باقي الرؤوس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>طول حرف المكعب = ٣ وحدات، والرؤوس: (٣، ٠، ٠)، (٠، ٣، ٠)، (٠، ٠، ٣)، (٣، ٣، ٠)، (٣، ٠، ٣)، (٠، ٣، ٣)، (٣، ٣، ٣).</p></details></fieldset>
+<fieldset class="question"><legend>٨. أثبت أن المثلث الذي رؤوسه أ(٠، ٠، ٠)، ب(٣، ٠، ٤)، ج(٣، ٤، ٠) قائم الزاوية في ب.</legend><details class="sol"><summary>شوف الإجابة</summary><p>أ ب = ٥، ب ج = ٤، أ ج = √(٩ + ١٦ + ١٦) = √٤١... التحقق: أ ب² + ب ج² = ٢٥ + ١٦ = ٤١ = أ ج²، إذن قائم في ب.</p></details></fieldset>
+<h3 class="grp">الهندسة الفراغية — المتجهات في الفراغ</h3>
+<fieldset class="question"><legend>١. إذا كان أ = (−١، ٤، ٢)، ب = (٠، ١، ٣)، أوجد أ + ب و |أ| + |ب|.</legend><details class="sol"><summary>شوف الإجابة</summary><p>أ + ب = (−١، ٥، ٥)، و |أ| = √٢١، |ب| = √١٠، إذن |أ| + |ب| = √٢١ + √١٠.</p></details></fieldset>
+<fieldset class="question"><legend>٢. إذا كان أ = (٤، −٤، ٠)، ب = (١، −١، ٢)، أوجد أ + ب.</legend><details class="sol"><summary>شوف الإجابة</summary><p>أ + ب = (٥، −٥، ٢).</p></details></fieldset>
+<fieldset class="question"><legend>٣. إذا كان ج = (−٢، ٤، ١)، د = (−٤، ٢، ٠): أ) أوجد ٥ج − ٢د. ب) إذا كان ٣أ − ٤د = ج فأوجد أ.</legend><details class="sol"><summary>شوف الإجابة</summary><p>أ) ٥ج − ٢د = (−١٠، ٢٠، ٥) + (٨، −٤، ٠) = (−٢، ١٦، ٥). ب) ٣أ = ج + ٤د = (−١٨، ١٢، ١) إذن أ = (−٦، ٤، ١/٣).</p></details></fieldset>
+<fieldset class="question"><legend>٤. بين أي من المتجهين يمثل متجه وحدة: أ = (١/٣، ٢/٣، ٢/٣) أم ب = (١/٢، ٤/٥، ١/٥).</legend><details class="sol"><summary>شوف الإجابة</summary><p>أ لأن (١/٣)² + (٢/٣)² + (٢/٣)² = ١، أما ب فمجموع مربعات مكوناته لا يساوي ١.</p></details></fieldset>
+<fieldset class="question"><legend>٥. عبر عن المتجهات (٠، ٠، −١)، (٠، −١، ٠)، (−١، ٠، ٠) بدلالة متجهات الوحدة الأساسية.</legend><details class="sol"><summary>شوف الإجابة</summary><p>−ل، −ك، −ي على الترتيب.</p></details></fieldset>
+<fieldset class="question"><legend>٦. إذا كان أ = ٢ي − ك + ٥ل، ب = −ي − ٢ك + ٣ل، أوجد ٢أ − ٥ب و |أ − ب|.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٢أ − ٥ب = ٩ي + ٨ك − ٥ل، و أ − ب = ٣ي + ك + ٢ل إذن |أ − ب| = √١٤.</p></details></fieldset>
+<fieldset class="question"><legend>٧. إذا كان أ(−٢، ٣، ٠)، ب(١، −٤، ١)، أوجد ⃗أب.</legend><details class="sol"><summary>شوف الإجابة</summary><p>⃗أب = ب − أ = (٣، −٧، ١).</p></details></fieldset>
+<fieldset class="question"><legend>٨. إذا كان أ(١، −٢، ١)، ⃗أب = (٤، −١، ٢)، أوجد إحداثيات النقطة ب.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ب = أ + ⃗أب = (٥، −٣، ٣).</p></details></fieldset>
+<h3 class="grp">الهندسة الفراغية — ضرب المتجهات</h3>
+<fieldset class="question"><legend>١. إذا كان أ، ب متجهين قياس الزاوية بينهما ١٣٥°، |أ| = ٦، |ب| = ١٠، أوجد أ · ب.</legend><details class="sol"><summary>شوف الإجابة</summary><p>أ · ب = ٦ × ١٠ × جتا ١٣٥° = ٦٠ × (−١/√٢) = −٣٠√٢.</p></details></fieldset>
+<fieldset class="question"><legend>٢. متى ينعدم الضرب القياسي لمتجهين؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>إذا كان المتجهان متعامدين (جتا ٩٠° = ٠)، أو كان أحد المتجهين هو المتجه الصفري.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أ ب ج مثلث متساوي الأضلاع طول ضلعه ٨ سم، أوجد ⃗أب · ⃗أج.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الزاوية بين الضلعين ٦٠°، إذن ⃗أب · ⃗أج = ٨ × ٨ × جتا ٦٠° = ٣٢.</p></details></fieldset>
+<fieldset class="question"><legend>٤. إذا كان أ = (١، ٢، ٢)، ب = (٢، ١، −٢)، أثبت أن المتجهين متعامدان.</legend><details class="sol"><summary>شوف الإجابة</summary><p>أ · ب = ٢ + ٢ − ٤ = ٠، إذن المتجهان متعامدان.</p></details></fieldset>
+<fieldset class="question"><legend>٥. إذا كان |أ| = ٥، |ب| = ٦، أ · ب = ١٥، أوجد الزاوية بين المتجهين.</legend><details class="sol"><summary>شوف الإجابة</summary><p>جتا ه = ١٥ ÷ ٣٠ = ١/٢، إذن ه = ٦٠°.</p></details></fieldset>
+<fieldset class="question"><legend>٦. إذا كان أ × ب = ٦ل، |أ| = ٥، |ب| = ٢٦، أوجد قياس الزاوية بين المتجهين أ، ب.</legend><details class="sol"><summary>شوف الإجابة</summary><p>جا ه = ٦ ÷ (٥ × ٢٦) ≈ ٠٫٠٤٦، إذن ه ≈ ٢٫٦° (الزاوية صغيرة جدًا لأن المتجهين شبه متوازيين).</p></details></fieldset>
+<fieldset class="question"><legend>٧. إذا كان أ = (١، −١، ٢)، ب = (٢، ١، ١)، أوجد أ × ب.</legend><details class="sol"><summary>شوف الإجابة</summary><p>أ × ب = ي((−١)×١ − ٢×١) − ك(١×١ − ٢×٢) + ل(١×١ − (−١)×٢) = (−٣، ٣، ٣).</p></details></fieldset>
+<fieldset class="question"><legend>٨. أوجد مساحة متوازي الأضلاع الذي ضلعاه المتجهان أ = (١، ٢، ٢)، ب = (٢، ١، −٢).</legend><details class="sol"><summary>شوف الإجابة</summary><p>أ × ب = ي(٢×(−٢) − ٢×١) − ك(١×(−٢) − ٢×٢) + ل(١×١ − ٢×٢) = (−٦، ٦، −٣)، ومساحته = √(٣٦+٣٦+٩) = ٩ وحدات مربعة.</p></details></fieldset>
+<h3 class="grp">الهندسة الفراغية — معادلة المستقيم في الفراغ</h3>
+<fieldset class="question"><legend>١. أوجد متجه اتجاه المستقيم المار بنقطة الأصل والنقطة (−١، ٢، −٢).</legend><details class="sol"><summary>شوف الإجابة</summary><p>ك = (−١، ٢، −٢).</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد متجه اتجاه المستقيم المار بالنقطتين ج(٠، −٢، ٣)، ء(١، ١، −١).</legend><details class="sol"><summary>شوف الإجابة</summary><p>ك = (١، ٣، −٤).</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد متجهات اتجاه محاور الإحداثيات التلاتة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>محور س: (١، ٠، ٠)، محور ص: (٠، ١، ٠)، محور ع: (٠، ٠، ١).</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد الصورة المتجهة للمستقيم المار بالنقطة (٤، −٢، ٥) ومتجه اتجاهه (١، −٢، ٢)، ثم أوجد نقطة أخرى عليه.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ر = (٤، −٢، ٥) + هـ(١، −٢، ٢)، وعند هـ = ١: النقطة (٥، −٤، ٧).</p></details></fieldset>
+<fieldset class="question"><legend>٥. أوجد المعادلات البارامترية للمستقيم المار بنقطة الأصل ومتجه اتجاهه (٢، −١، ٣).</legend><details class="sol"><summary>شوف الإجابة</summary><p>س = ٢هـ، ص = −هـ، ع = ٣هـ.</p></details></fieldset>
+<fieldset class="question"><legend>٦. اكتب الصورة الإحداثية للمستقيم: س = ١ + ٢هـ، ص = −٣ + هـ، ع = ٤ − ٢هـ.</legend><details class="sol"><summary>شوف الإجابة</summary><p>(س − ١)/٢ = (ص + ٣)/١ = (ع − ٤)/(−٢).</p></details></fieldset>
+<fieldset class="question"><legend>٧. أوجد قياس الزاوية بين المستقيمين: ل₁: س = ٢ − ٥هـ، ص = −١ − هـ، ع = ٣ + ٤هـ، ل₂: (س + ١)/٤ = (ص − ٢)/(−٤) = (ع)/٣.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ك₁ = (−٥، −١، ٤)، ك₂ = (٤، −٤، ٣)، جتا ه = |−٢٠ + ٤ + ١٢| ÷ (√٤٢ × √٤١) ≈ ٠٫٠٩٧، إذن ه ≈ ٨٤٫٤°.</p></details></fieldset>
+<fieldset class="question"><legend>٨. بيّن أن المستقيمين: (س − ١)/٢ = (ص + ٢)/٣ = (ع − ١)/(−١) و (س + ٣)/(−٤) = (ص − ١)/(−٦) = (ع)/٢ متوازيان.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٢/(−٤) = ٣/(−٦) = (−١)/٢ = −١/٢، إذن نسب الاتجاه متناسبة والمستقيمان متوازيان.</p></details></fieldset>
+<h3 class="grp">الهندسة الفراغية — معادلة المستوى في الفراغ</h3>
+<fieldset class="question"><legend>١. أوجد الصورة المتجهة لمعادلة المستوى المار بالنقطة (٢، ١، −٣) والمتجه ك = (١، −٢، ٣) عمودي على المستوى.</legend><details class="sol"><summary>شوف الإجابة</summary><p>(ر − (٢، ١، −٣)) · (١، −٢، ٣) = ٠، أي ر · (١، −٢، ٣) = −٩.</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد الصورة العامة لمعادلة المستوى المار بالنقطة (٣، −٢، ٤) والمتجه العمودي عليه (١، ٢، −١).</legend><details class="sol"><summary>شوف الإجابة</summary><p>(س − ٣) + ٢(ص + ٢) − (ع − ٤) = ٠، أي س + ٢ص − ع + ٥ = ٠.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد معادلة المستوى المار بالنقط (١، ٠، ٠)، (٠، ٢، ٠)، (٠، ٠، ٣).</legend><details class="sol"><summary>شوف الإجابة</summary><p>⃗أب = (−١، ٢، ٠)، ⃗أج = (−١، ٠، ٣)، ك = (٦، ٣، ٢)، إذن ٦س + ٣ص + ٢ع − ٦ = ٠.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد قياس الزاوية بين المستويين س − ٣ص + ٢ع = ٠، و ٢س + ص − ع = ٣.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ك₁·ك₂ = ٢ − ٣ − ٢ = −٣، |ك₁| = √١٤، |ك₂| = √٦، جتا ه = ٣/√٨٤ ≈ ٠٫٣٢٧، إذن ه ≈ ٧٠° ٥٥′.</p></details></fieldset>
+<fieldset class="question"><legend>٥. إذا كان المستوي ٣س + ص − ٢ع = ٤ عموديًا على المستوي ٢س − ك ص + ٣ع = ١، فما قيمة ك؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>٣(٢) + ١(−ك) + (−٢)(٣) = ٠، إذن ٦ − ك − ٦ = ٠، ك = ٠.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد المسافة من النقطة (٢، −١، ٣) إلى المستوي ٣س − ٢ص + ٦ع − ٤ = ٠.</legend><details class="sol"><summary>شوف الإجابة</summary><p>|٦ + ٢ + ١٨ − ٤| ÷ ٧ = ٢٢/٧.</p></details></fieldset>
+<fieldset class="question"><legend>٧. أوجد معادلة خط تقاطع المستويين س + ص + ع = ٢، و ٢س − ص + ع = ١.</legend><details class="sol"><summary>شوف الإجابة</summary><p>بالجمع: ٣س + ٢ع = ٣، إذن ع = (٣ − ٣س)/٢. وبالتعويض: ص = (س − ١)/٢. وبوضع س = ١ + ٢هـ: س = ١ + ٢هـ، ص = هـ، ع = −٣هـ.</p></details></fieldset>
+<fieldset class="question"><legend>٨. بيّن أن المستقيم س = ١ + هـ، ص = ٢ − هـ، ع = ٣هـ يوازي المستوي س + ص + ع = ٥ أم لا.</legend><details class="sol"><summary>شوف الإجابة</summary><p>بالتعويض: (١ + هـ) + (٢ − هـ) + ٣هـ = ٥ ∴ ٣ + ٣هـ = ٥ ∴ هـ = ٢/٣، إذن المستقيم بيقطع المستوي في نقطة واحدة هي (٥/٣، ٤/٣، ٢).</p></details></fieldset>
+<section class="lesson-section" id="geometry-extra"><div class="section-heading"><span class="section-number">★</span><h2 class="section-title">أسئلة إضافية</h2></div>
+<fieldset class="question"><legend>١. إذا كان |أ| = ٤ ، |ب| = ٦ وكان قياس الزاوية بين المتجهين أ ، ب يساوي ٦٠° فإن (٢أ + ب) · (أ − ب) = ......</legend><div class="opts"><span>أ) ٨</span><span>ب) ١٦</span><span>ج) ٩</span><span>د) −١٦</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> د) −١٦</p><p>(٢أ + ب) · (أ − ب) = ٢|أ|² − ٢أ·ب + أ·ب − |ب|² = ٢ × ١٦ − أ·ب − ٣٦. و أ·ب = |أ||ب| جتا ٦٠° = ٤ × ٦ × ١/٢ = ١٢. إذن الناتج = ٣٢ − ١٢ − ٣٦ = −١٦.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>٢. إذا كان أ = (٣، ٢، م) وكان |أ| = √٢٢ فإن م = ......</legend><div class="opts"><span>أ) ٢١</span><span>ب) ±٩</span><span>ج) ±٣</span><span>د) ١٧</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ج) ±٣</p><p>|أ|² = ٣² + ٢² + م² = ٩ + ٤ + م² = ٢٢ ∴ م² = ٩ ∴ م = ±٣.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>٣. إذا كان أ = (−٣، ٤، ٢) فإن |أ| = ......</legend><div class="opts"><span>أ) √٢٩</span><span>ب) √٧٧</span><span>ج) √٣٧</span><span>د) √٥٧</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> أ) √٢٩</p><p>|أ| = √((−٣)² + ٤² + ٢²) = √(٩ + ١٦ + ٤) = √٢٩.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>٤. المتجه أ = ٢س + ص − ٢ع يصنع زاوية قياسها ...... مع الاتجاه الموجب لمحور السينات</legend><div class="opts"><span>أ) θس = ٧٠°٣٢′</span><span>ب) θس = ٩٠°</span><span>ج) θس = ٤٨°١١′</span><span>د) θس = ١٤١°٤٨′</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ج) θس = ٤٨°١١′</p><p>|أ| = √(٢² + ١² + (−٢)²) = ٣، وجتا θس = ٢ ÷ ٣ ∴ θس ≈ ٤٨°١١′.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>٥. متجه الوحدة في اتجاه أب حيث أ(١، −٢، ٠) ، ب(−٣، ١، ٢) هو ......</legend><div class="qimg"><img src="qimg/g6-013.png" alt="نص السؤال والاختيارات" loading="lazy" style="display:block;width:auto;max-width:100%;box-sizing:border-box;margin:8px auto;border:1px solid rgba(0,0,0,.12);border-radius:10px;background:#fff;padding:8px"></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> أ) (−٤/√٢٩، ٣/√٢٩، ٢/√٢٩)</p><p>أب = ب − أ = (−٣ − ١، ١ − (−٢)، ٢ − ٠) = (−٤، ٣، ٢). |أب| = √(١٦ + ٩ + ٤) = √٢٩. متجه الوحدة = أب ÷ |أب| = (−٤/√٢٩، ٣/√٢٩، ٢/√٢٩).</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>٦. قياس الزاوية بين المستقيمين ل١: (س−٢)/٢ = (ع+١)/(−٢) ، ص = ١ ، ول٢: (س+١)/١ = (ص−٢)/٢ = (ع+١)/(−٢) هو ......</legend><div class="opts"><span>أ) ١٥°</span><span>ب) ٣٠°</span><span>ج) ٤٥°</span><span>د) ٦٠°</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ج) ٤٥°</p><p>د١ = (٢، ٠، −٢) و د٢ = (١، ٢، −٢). جتا θ = |٢×١ + ٠×٢ + (−٢)(−٢)| ÷ (٢√٢ × ٣) = ٦ ÷ ٦√٢ = ١/√٢ ∴ θ = ٤٥°.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>٧. إذا كان المستقيمان ل١: س = ٢ل − ١ ، ص = ل + ١ ، ع = ل − ١ ، ول٢: س = أ ل − ١ ، ص = ٢ل + ١ ، ع = ب ل − ٢ متوازيان فإن أ + ب = ......</legend><div class="opts"><span>أ) −٤</span><span>ب) −٢</span><span>ج) ٦</span><span>د) −٢</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ج) ٦</p><p>اتجاه ل١ = (٢، ١، ١) واتجاه ل٢ = (أ، ٢، ب). التوازي ⟹ أ/٢ = ٢/١ = ب/١ ∴ أ = ٤ ، ب = ٢ ∴ أ + ب = ٦.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>٨. النقطة التي تقع على المستقيم متجه = (٢، −١، ٣) + ل(١، ٢، −١) هي ......</legend><div class="opts"><span>أ) (١، ١، ١)</span><span>ب) (٠، ٢، −٢)</span><span>ج) (٣، ١، ٢)</span><span>د) (٤، −٣، ٠)</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ج) (٣، ١، ٢)</p><p>عند ل = ١: (٢ + ١، −١ + ٢، ٣ − ١) = (٣، ١، ٢). والباقي لا يحقق الثلاث معادلات بنفس ل.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>٩. إذا كان ل١: (س+٢)/(−١) = (ص+١)/٣ = (ع+٥)/٢ عمودي على ل٢: س/٢ = (ص−٥)/ل = (ع−٦)/م فإن ٣ل + ٢م = ......</legend><div class="opts"><span>أ) −١</span><span>ب) صفر</span><span>ج) ٢</span><span>د) ٤</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ج) ٢</p><p>د١ = (−١، ٣، ٢) و د٢ = (٢، ل، م). التعامد ⟹ د١·د٢ = −٢ + ٣ل + ٢م = ٠ ∴ ٣ل + ٢م = ٢.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>١٠. قياس الزاوية بين المستقيمين (س−١) = (ص+٢)/√٢ = (ع−١) ، والمستقيم س + ع = ٣ ، س = ٤ هو ......</legend><div class="opts"><span>أ) ٤٥°</span><span>ب) ١٢٠°</span><span>ج) ١٣٥°</span><span>د) ١٥٠°</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> أ) ٤٥°</p><p>د١ = (١، √٢، ١) و |د١| = ٢. المستقيم الثاني تقاطع المستويين س + ع = ٣ و س = ٤، ومتجهه العمودي على (١، ٠، ١) و (١، ٠، ٠) ∴ د٢ = (٠، ١، ٠). جتا θ = √٢ ÷ (٢ × ١) = √٢/٢ ∴ θ = ٤٥°.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>١١. إذا كان ل١: (س+٣)/٢ = (ص−١)/(−٦) = ع/ل يوازي ل٢: (س+٢)/٦ = (ص−٤)/م = (ع−١)/٣ فإن ل + م = ......</legend><div class="opts"><span>أ) −١٧</span><span>ب) −١٠</span><span>ج) ١٠</span><span>د) ١٧</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> أ) −١٧</p><p>التوازي ⟹ ٢/٦ = −٦/م = ل/٣ ∴ م = −١٨ و ل = ١ ∴ ل + م = −١٧.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>١٢. إذا كان المستقيمان (س+١)/٢ = (ص−٢)/٣ = (ع−٢)/٤ ، س/٣ = (ص+١)/٤ = (ع−١)/ل متعامدان فإن ل = ......</legend><div class="opts"><span>أ) ٤</span><span>ب) −٤</span><span>ج) ٩/٢</span><span>د) −٩/٢</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> د) −٩/٢</p><p>د١ = (٢، ٣، ٤) و د٢ = (٣، ٤، ل). التعامد ⟹ ٢×٣ + ٣×٤ + ٤ل = ٦ + ١٢ + ٤ل = ٠ ∴ ل = −٩/٢.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>١٣. طول العمود المرسوم من النقطة أ(١، ٠، ٢) على المستقيم (س−٢)/٢ = (ص+١)/(−١) = (ع−٣)/(−٢) يساوي ......</legend><div class="opts"><span>أ) √٢٦/٤</span><span>ب) √٢٦/٥</span><span>ج) √٢٦/٣</span><span>د) √٢٦/٦</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ج) √٢٦/٣</p><p>د = (٢، −١، −٢) والنقطة ب(٢، −١، ٣) على المستقيم. أب = (١، −١، ١). د × أب = (−٣، −٤، −١) وطوله √٢٦، و |د| = ٣ ∴ المسافة = √٢٦ ÷ ٣.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>١٤. قياس الزاوية بين المستقيمين ٢س = ٣ص = −ع ، ٦س = −ص = −٤ع يساوي ......</legend><div class="opts"><span>أ) ٩٠°</span><span>ب) ٤٠°</span><span>ج) ٧٠°</span><span>د) ٨٠°</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> أ) ٩٠°</p><p>من الأول: د١ = (٣، ٢، −٦)، ومن الثاني: د٢ = (٢، −١٢، −٣). د١·د٢ = ٦ − ٢٤ + ١٨ = ٠ ∴ θ = ٩٠°.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>١٥. قياس الزاوية بين المستقيمين اللذين نسب اتجاههما هي (١، ١، ٢) ، (−√٣−١، −١، ٤) يساوي ......</legend><div class="opts"><span>أ) ١٥°</span><span>ب) ٨٠°</span><span>ج) ٧٠°</span><span>د) ٩٠°</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ج) ٧٠°</p><p>د١·د٢ = (−√٣−١) − ١ + ٨ = ٦ − √٣ ≈ ٤٫٢٧، و |د١| = √٦، و |د٢| = √(٢١ + ٢√٣) ≈ ٤٫٩٥ ∴ جتا θ ≈ ٠٫٣٥٢ ∴ θ ≈ ٦٩٫٤° ≈ ٧٠°.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>١٦. إذا كانت θ هي الزاوية التي يصنعها المستقيم المار بالنقطة (٣، −١، ١) ونقطة الأصل والاتجاه الموجب لمحور ع فإن جتا θع = ......</legend><div class="opts"><span>أ) ١/√١١</span><span>ب) −٣/√١١</span><span>ج) ٤/√١١</span><span>د) −١</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> أ) ١/√١١</p><p>اتجاه المستقيم = (٣، −١، ١) وطوله √(٩ + ١ + ١) = √١١ ∴ جتا θع = ١/√١١.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>١٧. قياس الزاوية التي يصنعها المستقيم (س−١)/√٢ = (ص−√٢)/١ = (ع+١)/١ مع الاتجاه الموجب لمحور ع تساوي ......</legend><div class="opts"><span>أ) ٦٠°</span><span>ب) ٤٥°</span><span>ج) ٣٠°</span><span>د) ٩٠°</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> أ) ٦٠°</p><p>د = (√٢، ١، ١) و |د| = √(٢ + ١ + ١) = ٢ ∴ جتا θع = ١/٢ ∴ θ = ٦٠°.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>١٨. إذا كان أ ، ب متجهي وحدة متعامدين فإن (أ − ب)·(أ + ٥ب) = ......</legend><div class="opts"><span>أ) −٨</span><span>ب) −٤</span><span>ج) ٢٤</span><span>د) ٠</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ب) −٤</p><p>(أ − ب)·(أ + ٥ب) = |أ|² + ٥أ·ب − أ·ب − ٥|ب|² = ١ + ٠ − ٠ − ٥ = −٤.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset><fieldset class="question"><legend>١٩. إذا كان أ ، ب متجهان غير صفريين وكان أ·ب = صفر فإن أ ، ب يكونان ......</legend><div class="opts"><span>أ) متوازيان</span><span>ب) متعامدان</span><span>ج) غير متوازيان</span><span>د) غير متعامدين</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ب) متعامدان</p><p>أ·ب = |أ||ب| جتا θ = ٠، والمتجهان غير صفريين ∴ جتا θ = ٠ ∴ θ = ٩٠° ∴ متعامدان.</p><p class="q-src">بنك إضافي · هندسة فراغية</p></details></fieldset>
+</section>
+
+</div>
+<div class="branch" data-branch="calculus" id="branch-calculus" hidden>
+
+<section class="lesson-section" id="calculus-s1"><div class="section-heading"><span class="section-number">١</span><h2 class="section-title">الوحدة الأولى: الاشتقاق وتطبيقاته</h2></div>
+<fieldset class="question"><legend>١. أوجد دص ÷ دس إذا كانت س² + ص² = ٢٥.</legend><details class="sol"><summary>شوف الإجابة</summary><p>بالاشتقاق الضمني: ٢س + ٢ص ص′ = ٠  ∴ ص′ = − س ÷ ص.</p></details></fieldset>
+<fieldset class="question"><legend>٢. إذا كانت س = ن² + ١، ص = ٢ن³، أوجد دص ÷ دس عند ن = ١.</legend><details class="sol"><summary>شوف الإجابة</summary><p>دص ÷ دن = ٦ن²، دس ÷ دن = ٢ن، ∴ دص ÷ دس = ٣ن = ٣ عند ن = ١.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد مشتقة ص = س³ لو س.</legend><details class="sol"><summary>شوف الإجابة</summary><p>بقاعدة الضرب: ص′ = ٣س² لو س + س³ × (١ ÷ س) = ٣س² لو س + س².</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد مشتقة ص = هـ<sup>٢س</sup> جا س.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ص′ = هـ<sup>٢س</sup> × ٢ × جا س + هـ<sup>٢س</sup> × جتا س = هـ<sup>٢س</sup> (٢ جا س + جتا س).</p></details></fieldset>
+<fieldset class="question"><legend>٥. أوجد المشتقة الثانية للدالة ص = س⁴ − ٣س².</legend><details class="sol"><summary>شوف الإجابة</summary><p>ص′ = ٤س³ − ٦س، ص″ = ١٢س² − ٦.</p></details></fieldset>
+<fieldset class="question"><legend>٦. كرة يتمدد نصف قطرها بمعدل ٢ سم/ث. أوجد معدل تزايد حجمها لحظة ما يكون نصف القطر ٥ سم.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ح = ٤/٣ π نق³  ∴ دح ÷ دن = ٤π نق² × دنق ÷ دن = ٤π (٢٥) (٢) = ٢٠٠π سم³/ث.</p></details></fieldset>
+<fieldset class="question"><legend>٧. إذا كانت الدالة د: د(س) = (٢س + أ)³ + ٥ لها نقطة انقلاب عند س = ٣ فإن أ = .....</legend><div class="opts"><span>أ) −٣</span><span>ب) ٩</span><span>ج) ٦</span><span>د) −٦</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> د) −٦</p><p>د'(س) = ٦(٢س + أ)²، و د''(س) = ٢٤(٢س + أ). ونقطة الانقلاب عند د''(س) = ٠ أي ٢س + أ = ٠، فتكون س = −أ/٢ = ٣ ومنها أ = −٦ (ود'' تتغير إشارتها عندها).</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (أ)</p></details></fieldset>
+<fieldset class="question"><legend>٨. إذا كان د(س) = لو هـ (س² − ١) فإن د′(٢) = ....</legend><div class="opts"><span>أ) ٤/٣</span><span>ب) ١/٤</span><span>ج) لو هـ ٤</span><span>د) لو هـ ٣</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> أ) ٤/٣</p><p>مشتقة اللوغاريتم الطبيعي: د′(س) = ٢س/(س² − ١)، وعند س = ٢: د′(٢) = ٤/٣.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (أ)</p></details></fieldset>
+<fieldset class="question"><legend>٩. معادلة المنحنى الذي يمر بالنقطة (٢، ٣) وميل العمودي عليه عند أي نقطة (س، ص) هو ٣ − س فإن ص = .......</legend><div class="opts"><span>أ) لو هـ|س − ٣| − ٣</span><span>ب) لو هـ|س − ٣| + ٣</span><span>ج) لو هـ|س − ٣|</span><span>د) لو هـ(٣ − س)</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ب) لو هـ|س − ٣| + ٣</p><p>ميل العمودي = ٣ − س، إذن ميل المماس = −١/(٣ − س) = ١/(س − ٣). وبالتكامل: ص = لو هـ|س − ٣| + ث. وبما أن المنحنى يمر بالنقطة (٢، ٣): ٣ = لو هـ ١ + ث = ٠ + ث، إذن ث = ٣، فتكون المعادلة ص = لو هـ|س − ٣| + ٣.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (أ)</p></details></fieldset>
+<fieldset class="question"><legend>١٠. القيمة العظمى المطلقة للدالة د(س) = جا س + جتا س ، س ∈ [٠، ٢π] هي .........</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> √٢</p><p>د′(س) = جتا س − جا س = ٠ عندما جا س = جتا س، أي س = π/٤ أو س = ٥π/٤ داخل الفترة. وعند س = π/٤: د = √٢/٢ + √٢/٢ = √٢، وعند س = ٥π/٤: د = −√٢. وعند طرفي الفترة: د(٠) = ١، د(٢π) = ١. فالقيمة العظمى المطلقة = √٢.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (أ)</p></details></fieldset>
+<fieldset class="question"><legend>١١. أ ب ج د مربع طول ضلعه ١٠ سم، م ∈ ب ج بحيث ب م = س سم، ن ∈ ج د بحيث ج ن = (٢/٣) س ، فإن قيمة س التي تجعل مساحة △ أ م ن أصغر ما يمكن تساوي .........</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> س = ١٥/٤ سم</p><p>مساحة △ أ م ن = مساحة المربع − (مساحة △ أ ب م + مساحة △ م ج ن + مساحة △ أ د ن) = ١٠٠ − [٥س + (١/٢)(١٠ − س)((٢/٣)س) + ٥(١٠ − (٢/٣)س)] = ٥٠ − ٥س + (٢/٣)س². وبالاشتقاق: م′(س) = −٥ + (٤/٣)س = ٠، إذن س = ١٥/٤، وهي قيمة صغرى لأن م″(س) = ٤/٣ > ٠.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (أ)</p></details></fieldset>
+<fieldset class="question"><legend>١٢. إذا كان ص = قا س فأثبت أن: ص (ء²ص/ءس²) + (ءص/ءس)² = ص²(٣ص² − ٢).</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> إثبات (متطابقة صحيحة)</p><p>ص = قا س، ص′ = قا س ظا س، ص″ = قا س ظا²س + قا³س = قا س (٢قا²س − ١). إذن ص ص″ + (ص′)² = قا²س(٢قا²س − ١) + قا²س ظا²س = قا²س[٢قا²س − ١ + (قا²س − ١)] = قا²س(٣قا²س − ٢) = ص²(٣ص² − ٢).</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (ج)</p></details></fieldset>
+</section>
+<section class="lesson-section" id="calculus-s2"><div class="section-heading"><span class="section-number">٢</span><h2 class="section-title">الوحدة الثانية: سلوك الدالة ورسم المنحنيات</h2></div>
+<fieldset class="question"><legend>١. أوجد فترات التزايد والتناقص للدالة د(س) = س³ − ٣س.</legend><details class="sol"><summary>شوف الإجابة</summary><p>د′(س) = ٣س² − ٣ = ٠ عند س = ±١. متزايدة على ]−∞، −١[ و]١، ∞[، ومتناقصة على ]−١، ١[.</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد القيم العظمى والصغرى المحلية للدالة السابقة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>عند س = −١ قيمة عظمى محلية = ٢، وعند س = ١ قيمة صغرى محلية = −٢.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد القيم العظمى والصغرى المطلقة للدالة د(س) = س³ − ٣س على الفترة [−٢، ٣].</legend><details class="sol"><summary>شوف الإجابة</summary><p>د(−٢) = −٢، د(−١) = ٢، د(١) = −٢، د(٣) = ١٨. ∴ العظمى المطلقة ١٨ عند س = ٣، والصغرى المطلقة −٢.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد نقط انقلاب منحنى الدالة د(س) = س³ − ٣س².</legend><details class="sol"><summary>شوف الإجابة</summary><p>د′(س) = ٣س² − ٦س، د″(س) = ٦س − ٦ = ٠ عند س = ١، وتتغير إشارتها حولها، ∴ نقطة الانقلاب (١، −٢).</p></details></fieldset>
+<fieldset class="question"><legend>٥. مستطيل محيطه ٢٠ سم. أوجد أكبر مساحة ممكنة له.</legend><details class="sol"><summary>شوف الإجابة</summary><p>س + ص = ١٠ ∴ ص = ١٠ − س، م = س(١٠ − س) = ١٠س − س²، م′ = ١٠ − ٢س = ٠ ∴ س = ٥، م = ٢٥ سم² (مربع).</p></details></fieldset>
+<fieldset class="question"><legend>٦. عددان موجبان مجموعهما ١٢. أوجد أكبر حاصل ضرب لهما.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ص = ١٢ − س، ح = س(١٢ − س)، ح′ = ١٢ − ٢س = ٠ ∴ س = ٦، وأكبر حاصل ضرب = ٣٦.</p></details></fieldset>
+</section>
+<section class="lesson-section" id="calculus-s3"><div class="section-heading"><span class="section-number">٣</span><h2 class="section-title">الوحدة الثالثة: التكامل المحدد وتطبيقاته</h2></div>
+<fieldset class="question"><legend>١. أوجد ∫ (٣س² + ٤س − ٥) دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>س³ + ٢س² − ٥س + ث.</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد ∫ س جذر(س² + ١) دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>بالتعويض ن = س² + ١: = ⅓ (س² + ١)<sup>٣/٢</sup> + ث.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد ∫ س هـ<sup>س</sup> دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>بالأجزاء: = س هـ<sup>س</sup> − هـ<sup>س</sup> + ث.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد ∫ من ٠ إلى ٢ (٣س² + ١) دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>[س³ + س] من ٠ إلى ٢ = ٨ + ٢ = ١٠.</p></details></fieldset>
+<fieldset class="question"><legend>٥. أوجد ∫ من ١ إلى ٤ (١ ÷ س) دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>[لو |س|] من ١ إلى ٤ = لو ٤.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد مساحة المنطقة المحددة بمنحنى د(س) = ٩ − س² ومحور السينات.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الجذران س = ±٣، م = ∫ من −٣ إلى ٣ (٩ − س²) دس = [٩س − س³ ÷ ٣] = ١٨ − (−١٨) = ٣٦ وحدة مربعة.</p></details></fieldset>
+<fieldset class="question"><legend>٧. أوجد حجم الجسم الناشئ من دوران د(س) = جذر س حول محور السينات من س = ٠ إلى س = ٩.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ح = π ∫ من ٠ إلى ٩ س دس = π [س² ÷ ٢] = ٨١π ÷ ٢ وحدة مكعبة.</p></details></fieldset>
+<fieldset class="question"><legend>٨. أوجد ∫ من ٠ إلى π/٢ جتا س دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>[جا س] من ٠ إلى π/٢ = ١ − ٠ = ١.</p></details></fieldset>
+<fieldset class="question"><legend>٩. مساحة المنطقة المستوية المحصورة بين المنحنى ص = √(س + ٤) والمستقيمات س = ٠ ، س = ٥ ، ص = ٠ تساوي ......... وحدة مربعة.</legend><div class="opts"><span>أ) ٣٨/٣</span><span>ب) ١٨</span><span>ج) ٣٦/٣</span><span>د) ٣٥/٢</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> أ) ٣٨/٣</p><p>المساحة = ∫₀⁵ √(س + ٤) دس = [ (٢/٣)(س + ٤)^(٣/٢) ]₀⁵ = (٢/٣)(٢٧ − ٨) = ٣٨/٣ وحدة مربعة.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (أ)</p></details></fieldset>
+<fieldset class="question"><legend>١٠. ∫ س²/(س³ + ٥) دس = ........................ + ث</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> (١/٣) لو هـ|س³ + ٥| + ث</p><p>بالتعويض: بفرض ع = س³ + ٥ فإن دع = ٣س² دس، أي س² دس = دع/٣. فالتكامل = (١/٣)∫ دع/ع = (١/٣) لو هـ|ع| + ث = (١/٣) لو هـ|س³ + ٥| + ث.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (ب)</p></details></fieldset>
+<fieldset class="question"><legend>١١. إذا كانت د دالة زوجية متصلة في الفترة [−٣، ٣] وكان ∫₋₃³ د(س) دس = ٢٠ ، و ∫₀² د(س) دس = ٨ فإن ∫₂³ د(س) دس = .........</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ٢</p><p>بما أن د زوجية فإن ∫₋₃³ د(س) دس = ٢∫₀³ د(س) دس = ٢٠، إذن ∫₀³ د(س) دس = ١٠. ومنها ∫₂³ د(س) دس = ∫₀³ د(س) دس − ∫₀² د(س) دس = ١٠ − ٨ = ٢.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (ب)</p></details></fieldset>
+</section>
+<section class="lesson-section" id="calculus-drills"><div class="section-heading"><span class="section-number">د</span><h2 class="section-title">أسئلة الدروس</h2></div>
+<h3 class="grp">التفاضل والتكامل — الاشتقاق الضمني والبارامتري</h3>
+<fieldset class="question"><legend>١. أوجد دص/دس إذا كان س² + ص² = ٢٥.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٢س + ٢ص (دص/دس) = ٠، إذن دص/دس = −س/ص.</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد دص/دس إذا كان س⁴ − ٥س ص + ص³ = ٤.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٤س³ − ٥(ص + س (دص/دس)) + ٣ص² (دص/دس) = ٠، إذن دص/دس = (٥ص − ٤س³) ÷ (٣ص² − ٥س).</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد دص/دس إذا كان س² ص + ص² س = ٢٥.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٢س ص + س² (دص/دس) + ٢ص س (دص/دس) + ص² = ٠، إذن دص/دس = −(٢س ص + ص²) ÷ (س² + ٢س ص).</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد ميل المماس للمنحنى س² + ص² = ٢٥ عند النقطة (٣، ٤).</legend><details class="sol"><summary>شوف الإجابة</summary><p>دص/دس = −س/ص = −٣/٤.</p></details></fieldset>
+<fieldset class="question"><legend>٥. أوجد دص/دس إذا كان ص = جا(س ص).</legend><details class="sol"><summary>شوف الإجابة</summary><p>دص/دس = جتا(س ص) × (ص + س (دص/دس))، إذن دص/دس = ص جتا(س ص) ÷ (١ − س جتا(س ص)).</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد دص/دس إذا كان س = ن² − ٤ن، ص = ن³ + ١ عند ن = ٢.</legend><details class="sol"><summary>شوف الإجابة</summary><p>دس/دن = ٢ن − ٤ = ٠ عند ن = ٢، إذن المشتقة غير معرفة عند ن = ٢ (المماس رأسي).</p></details></fieldset>
+<fieldset class="question"><legend>٧. أوجد دص/دس إذا كان س = ٣ جا ه، ص = ٣ جتا ه.</legend><details class="sol"><summary>شوف الإجابة</summary><p>دص/دس = (−٣ جا ه) ÷ (٣ جتا ه) = −ظا ه.</p></details></fieldset>
+<fieldset class="question"><legend>٨. أوجد دص/دس للمنحنى س = ٢ن + ١، ص = ٤ن² − ٣ عند ن = ١.</legend><details class="sol"><summary>شوف الإجابة</summary><p>دص/دس = ٨ن/٢ = ٤ن، وعند ن = ١ تكون ٤.</p></details></fieldset>
+<fieldset class="question"><legend>٩. أوجد مشتقة (س² + ١)³ بالنسبة إلى (٣س − ٢).</legend><details class="sol"><summary>شوف الإجابة</summary><p>٦س(س² + ١)² ÷ ٣ = ٢س(س² + ١)².</p></details></fieldset>
+<h3 class="grp">التفاضل والتكامل — المشتقات العليا للدالة</h3>
+<fieldset class="question"><legend>١. أوجد المشتقة الثالثة للدالة ص = س⁴ − ٢س² + ٥.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ص′ = ٤س³ − ٤س، ص″ = ١٢س² − ٤، ص‴ = ٢٤س.</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد المشتقة الثالثة للدالة ع = (٢ن − ١)⁴.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ع′ = ٨(٢ن − ١)³، ع″ = ٤٨(٢ن − ١)²، ع‴ = ١٩٢(٢ن − ١).</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد المشتقة الثالثة للدالة د(س) = جا(٢س + π).</legend><details class="sol"><summary>شوف الإجابة</summary><p>د′ = ٢ جتا(٢س + π)، د″ = −٤ جا(٢س + π)، د‴ = −٨ جتا(٢س + π).</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد المشتقة الثالثة للدالة د(س) = (س − ١) ÷ س.</legend><details class="sol"><summary>شوف الإجابة</summary><p>د(س) = ١ − ١/س، د′ = ١/س²، د″ = −٢/س³، د‴ = ٦/س⁴.</p></details></fieldset>
+<fieldset class="question"><legend>٥. إذا كانت ص = س³ − ٣س، أثبت أن ص″ − ٦س = ٠.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ص′ = ٣س² − ٣، ص″ = ٦س، إذن ص″ − ٦س = ٠.</p></details></fieldset>
+<fieldset class="question"><legend>٦. إذا كانت س² + ص² = ٩، أثبت أن (دص/دس)² + ص (د²ص/دس²) + ١ = ٠.</legend><details class="sol"><summary>شوف الإجابة</summary><p>دص/دس = −س/ص، وبالاشتقاق مرة تانية: ص (د²ص/دس²) = −١ − (دص/دس)²، وهو المطلوب.</p></details></fieldset>
+<fieldset class="question"><legend>٧. إذا كانت ص = ظا س، أثبت أن د²ص/دس² = ٢ص(١ + ص²).</legend><details class="sol"><summary>شوف الإجابة</summary><p>ص′ = قا²س = ١ + ص²، ص″ = ٢ص ص′ = ٢ص(١ + ص²).</p></details></fieldset>
+<fieldset class="question"><legend>٨. أوجد المشتقة الثانية للدالة ص = س جا س.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ص′ = جا س + س جتا س، ص″ = ٢ جتا س − س جا س.</p></details></fieldset>
+<h3 class="grp">التفاضل والتكامل — مشتقات الدوال الأسية واللوغاريتمية</h3>
+<fieldset class="question"><legend>١. أوجد دص/دس إذا كان ص = هـ٢س + جتا س.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٢هـ<sup>٢س</sup> − جا س.</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد دص/دس إذا كان ص = س هـ−س.</legend><details class="sol"><summary>شوف الإجابة</summary><p>هـ<sup>−س</sup> − س هـ<sup>−س</sup> = هـ<sup>−س</sup>(١ − س).</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد دص/دس إذا كان ص = هـجا س.</legend><details class="sol"><summary>شوف الإجابة</summary><p>جتا س × هـ<sup>جا س</sup>.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد دص/دس إذا كان ص = لو(س³ − ٢س).</legend><details class="sol"><summary>شوف الإجابة</summary><p>(٣س² − ٢) ÷ (س³ − ٢س).</p></details></fieldset>
+<fieldset class="question"><legend>٥. أوجد دص/دس إذا كان ص = س² لو س.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٢س لو س + س.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد دص/دس إذا كان ص = لو(هـ٢س + ١).</legend><details class="sol"><summary>شوف الإجابة</summary><p>٢هـ<sup>٢س</sup> ÷ (هـ<sup>٢س</sup> + ١).</p></details></fieldset>
+<fieldset class="question"><legend>٧. أوجد دص/دس إذا كان ص = س^٢س باستخدام الاشتقاق اللوغاريتمي.</legend><details class="sol"><summary>شوف الإجابة</summary><p>لو ص = ٢س لو س، إذن دص/دس = ٢س^٢س (لو س + ١).</p></details></fieldset>
+<fieldset class="question"><legend>٨. أوجد دص/دس إذا كان ص = (س² + ١)س.</legend><details class="sol"><summary>شوف الإجابة</summary><p>دص/دس = (س² + ١)<sup>س</sup> [لو(س² + ١) + ٢س² ÷ (س² + ١)].</p></details></fieldset>
+<fieldset class="question"><legend>٩. أوجد ميل المماس للمنحنى ص = هـ٢س عند س = ٠.</legend><details class="sol"><summary>شوف الإجابة</summary><p>دص/دس = ٢هـ<sup>٢س</sup>، وعند س = ٠ يكون الميل ٢.</p></details></fieldset>
+<h3 class="grp">التفاضل والتكامل — المعدلات الزمنية المرتبطة</h3>
+<fieldset class="question"><legend>١. كرة يتمدد نصف قطرها بمعدل ٢ سم/ث. أوجد معدل زيادة حجمها عند اللحظة اللي فيها نق = ٣ سم.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ح = (٤/٣)π نق³، دح/دن = ٤π نق² (د نق/دن) = ٤π(٩)(٢) = ٧٢π سم³/ث.</p></details></fieldset>
+<fieldset class="question"><legend>٢. مكعب يتمدد بحيث يزداد حجمه بمعدل ٢٧ سم³/ث. أوجد معدل زيادة طول حرفه عند ل = ٣ سم.</legend><details class="sol"><summary>شوف الإجابة</summary><p>دح/دن = ٣ل² (دل/دن) = ٢٧، إذن ٢٧ = ٢٧ (دل/دن) و دل/دن = ١ سم/ث.</p></details></fieldset>
+<fieldset class="question"><legend>٣. دائرة يتناقص نصف قطرها بمعدل ٠٫٥ سم/ث. أوجد معدل تناقص مساحتها عند نق = ١٠ سم.</legend><details class="sol"><summary>شوف الإجابة</summary><p>م = π نق²، دم/دن = ٢π نق (د نق/دن) = ٢π(١٠)(−٠٫٥) = −١٠π سم²/ث.</p></details></fieldset>
+<fieldset class="question"><legend>٤. سلم طوله ١٣ م يستند على حائط، فإذا انزلق طرفه السفلي مبتعدًا عن الحائط بمعدل ٢ م/ث، أوجد معدل هبوط طرفه العلوي عند اللحظة اللي فيها الطرف السفلي على بعد ٥ م.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ص = ١٢ م، دص/دن = −(س ÷ ص)(دس/دن) = −(٥/١٢)(٢) = −٥/٦ م/ث.</p></details></fieldset>
+<fieldset class="question"><legend>٥. بالون كروي يزداد حجمه بمعدل ١٠٠ سم³/ث. أوجد معدل زيادة نصف قطره عند نق = ٥ سم.</legend><details class="sol"><summary>شوف الإجابة</summary><p>دح/دن = ٤π نق² (د نق/دن)، إذن ١٠٠ = ١٠٠π (د نق/دن) و د نق/دن = ١/π سم/ث.</p></details></fieldset>
+<fieldset class="question"><legend>٦. مستطيل يزداد طوله بمعدل ٣ سم/ث ويزداد عرضه بمعدل ٢ سم/ث. أوجد معدل زيادة مساحته عند الطول ١٠ سم والعرض ٦ سم.</legend><details class="sol"><summary>شوف الإجابة</summary><p>م = الطول × العرض، دم/دن = ١٠(٢) + ٦(٣) = ٣٨ سم²/ث.</p></details></fieldset>
+<fieldset class="question"><legend>٧. مخروط دائري قائم ارتفاعه ثابت ١٢ سم ويتناقص نصف قطر قاعدته بمعدل ٠٫٥ سم/ث. أوجد معدل تناقص حجمه عند نق = ٤ سم.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ح = (١/٣)π نق² × ١٢ = ٤π نق²، دح/دن = ٨π نق (د نق/دن) = ٨π(٤)(−٠٫٥) = −١٦π سم³/ث.</p></details></fieldset>
+<h3 class="grp">التفاضل والتكامل — تزايد وتناقص الدوال</h3>
+<fieldset class="question"><legend>١. حدد فترات التزايد والتناقص للدالة د(س) = س² − ٤س + ١.</legend><details class="sol"><summary>شوف الإجابة</summary><p>د′(س) = ٢س − ٤ = ٠ عند س = ٢، متناقصة على ]−∞، ٢[ ومتزايدة على ]٢، ∞[.</p></details></fieldset>
+<fieldset class="question"><legend>٢. حدد فترات التزايد والتناقص للدالة د(س) = س³ − ٣س².</legend><details class="sol"><summary>شوف الإجابة</summary><p>د′(س) = ٣س² − ٦س = ٣س(س − ٢)، متزايدة على ]−∞، ٠[ ∪ ]٢، ∞[ ومتناقصة على ]٠، ٢[.</p></details></fieldset>
+<fieldset class="question"><legend>٣. حدد فترات التزايد والتناقص للدالة د(س) = ٢س³ − ٣س² − ١٢س + ٥.</legend><details class="sol"><summary>شوف الإجابة</summary><p>د′(س) = ٦س² − ٦س − ١٢ = ٦(س − ٢)(س + ١)، متزايدة على ]−∞، −١[ ∪ ]٢، ∞[ ومتناقصة على ]−١، ٢[.</p></details></fieldset>
+<fieldset class="question"><legend>٤. حدد فترات التزايد والتناقص للدالة د(س) = س + ١/س، حيث س ≠ ٠.</legend><details class="sol"><summary>شوف الإجابة</summary><p>د′(س) = ١ − ١/س² = (س² − ١)/س²، متزايدة على ]−∞، −١[ ∪ ]١، ∞[ ومتناقصة على ]−١، ٠[ ∪ ]٠، ١[.</p></details></fieldset>
+<fieldset class="question"><legend>٥. حدد فترات التزايد والتناقص للدالة د(س) = هـ−س².</legend><details class="sol"><summary>شوف الإجابة</summary><p>د′(س) = −٢س هـ<sup>−س²</sup>، متزايدة على ]−∞، ٠[ ومتناقصة على ]٠، ∞[.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أثبت أن الدالة د(س) = س³ + ٣س متزايدة على ح.</legend><details class="sol"><summary>شوف الإجابة</summary><p>د′(س) = ٣س² + ٣ > ٠ لكل س، إذن متزايدة على ح.</p></details></fieldset>
+<h3 class="grp">التفاضل والتكامل — القيم العظمى والصغرى (القيم القصوى)</h3>
+<fieldset class="question"><legend>١. أوجد القيم العظمى والصغرى المحلية للدالة د(س) = س³ − ٦س² + ٩س.</legend><details class="sol"><summary>شوف الإجابة</summary><p>د′(س) = ٣(س − ١)(س − ٣)، عظمى محلية د(١) = ٤، صغرى محلية د(٣) = ٠.</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد القيم العظمى والصغرى المحلية للدالة د(س) = س³ − ٣س + ٢.</legend><details class="sol"><summary>شوف الإجابة</summary><p>د′(س) = ٣(س − ١)(س + ١)، عظمى محلية د(−١) = ٤، صغرى محلية د(١) = ٠.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أثبت أن للدالة د(س) = (س − ٣)٢/٣ قيمة صغرى محلية.</legend><details class="sol"><summary>شوف الإجابة</summary><p>د′(س) = ٢ ÷ (٣ × الجذر التكعيبي لـ (س − ٣))، غير موجودة عند س = ٣، والإشارة بتتغير من سالب لموجب، إذن د(٣) = ٠ صغرى محلية.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد القيم القصوى المطلقة للدالة د(س) = س³ − ٣س + ١ على [٠، ٢].</legend><details class="sol"><summary>شوف الإجابة</summary><p>د(٠) = ١، د(٢) = ٣، د′(س) = ٣س² − ٣ = ٠ عند س = ١ و د(١) = −١، إذن العظمى المطلقة ٣ والصغرى المطلقة −١.</p></details></fieldset>
+<fieldset class="question"><legend>٥. أوجد القيم القصوى المطلقة للدالة د(س) = س² − ٤س + ٥ على [٠، ٥].</legend><details class="sol"><summary>شوف الإجابة</summary><p>د(٠) = ٥، د(٥) = ١٠، د′(س) = ٢س − ٤ = ٠ عند س = ٢ و د(٢) = ١، إذن العظمى المطلقة ١٠ والصغرى المطلقة ١.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد القيم القصوى المطلقة للدالة د(س) = ٤ − س² على [−٢، ٣].</legend><details class="sol"><summary>شوف الإجابة</summary><p>د(−٢) = ٠، د(٣) = −٥، د′(س) = −٢س = ٠ عند س = ٠ و د(٠) = ٤، إذن العظمى المطلقة ٤ والصغرى المطلقة −٥.</p></details></fieldset>
+<fieldset class="question"><legend>٧. هل يمكن أن تكون القيمة العظمى المطلقة للدالة على فترة مغلقة عند نقطة حدية؟ اذكر مثالاً.</legend><details class="sol"><summary>شوف الإجابة</summary><p>نعم، في المثال السابق د(٠) = ٤ كانت عند نقطة داخلية، لكن في الدالة د(س) = س على [٠، ٢] العظمى المطلقة ٢ عند النقطة الحدية س = ٢.</p></details></fieldset>
+<h3 class="grp">التفاضل والتكامل — دراسة المنحنيات</h3>
+<fieldset class="question"><legend>١. عين فترات التحدب لأعلى والأسفل لمنحنى الدالة د(س) = س³ − ٣س.</legend><details class="sol"><summary>شوف الإجابة</summary><p>د″(س) = ٦س، إذن محدب لأسفل على ]−∞، ٠[ ومحدب لأعلى على ]٠، ∞[، والنقطة (٠، ٠) نقطة انقلاب.</p></details></fieldset>
+<fieldset class="question"><legend>٢. عين فترات التحدب لمنحنى الدالة د(س) = س⁴ − ٦س².</legend><details class="sol"><summary>شوف الإجابة</summary><p>د″(س) = ١٢س² − ١٢ = ١٢(س − ١)(س + ١)، محدب لأعلى على ]−∞، −١[ ∪ ]١، ∞[ ومحدب لأسفل على ]−١، ١[.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد نقطة الانقلاب لمنحنى الدالة د(س) = س³ − ٦س² + ٥س.</legend><details class="sol"><summary>شوف الإجابة</summary><p>د″(س) = ٦س − ١٢ = ٠ عند س = ٢، و د(٢) = ٨ − ٢٤ + ١٠ = −٦، إذن النقطة (٢، −٦).</p></details></fieldset>
+<fieldset class="question"><legend>٤. استخدم اختبار المشتقة الثانية لإيجاد القيم العظمى والصغرى المحلية للدالة د(س) = س³ − ٣س.</legend><details class="sol"><summary>شوف الإجابة</summary><p>د′(س) = ٣س² − ٣ = ٠ عند س = ±١، د″(س) = ٦س، فد″(−١) = −٦ &lt; ٠ عظمى محلية د(−١) = ٢، ود″(١) = ٦ &gt; ٠ صغرى محلية د(١) = −٢.</p></details></fieldset>
+<fieldset class="question"><legend>٥. إذا كانت النقطة (٢، ٣) نقطة انقلاب لمنحنى الدالة د(س) = س³ + أس² + ب، فأوجد أ، ب.</legend><details class="sol"><summary>شوف الإجابة</summary><p>د″(س) = ٦س + ٢أ = ٠ عند س = ٢ يعطي أ = −٦، ومن د(٢) = ٨ − ٢٤ + ب = ٣ نجد ب = ١٩.</p></details></fieldset>
+<fieldset class="question"><legend>٦. ارسم الشكل العام لمنحنى الدالة ص = س³ − ١٢س.</legend><details class="sol"><summary>شوف الإجابة</summary><p>د′(س) = ٣س² − ١٢ = ٣(س − ٢)(س + ٢)، عظمى محلية عند س = −٢ بقيمة ١٦، صغرى محلية عند س = ٢ بقيمة −١٦، نقطة الانقلاب (٠، ٠)، التقاطع مع المحورين (٠، ٠)، (٢√٣، ٠)، (−٢√٣، ٠).</p></details></fieldset>
+<h3 class="grp">التفاضل والتكامل — تطبيقات على القيم العظمى والصغرى</h3>
+<fieldset class="question"><legend>١. أوجد أكبر مساحة لمستطيل محيطه ٢٠ سم.</legend><details class="sol"><summary>شوف الإجابة</summary><p>س + ص = ١٠، م = س(١٠ − س) = ١٠س − س²، د′(س) = ١٠ − ٢س = ٠ عند س = ٥، إذن أكبر مساحة ٢٥ سم² والمستطيل مربع.</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد أكبر مساحة لمستطيل يمكن رسمه داخل مثلث قاعدته ١٢سم وارتفاعه ٦سم بحيث ينطبق أحد أضلاعه على القاعدة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ص = (١/٢)(١٢ − س)، م = ١٢س − س²، د′(س) = ١٢ − ٢س = ٠ عند س = ٦، إذن أكبر مساحة ٣٦ سم².</p></details></fieldset>
+<fieldset class="question"><legend>٣. قطاع دائري مساحته ٣٦ سم²، أوجد نصف قطره الذي يجعل محيطه أقل ما يمكن.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ل = ٧٢/ع، المحيط = ٢ع + ٧٢/ع، د′(ع) = ٢ − ٧٢/ع² = ٠ عند ع = ٦ سم، والمحيط = ٢٤ سم.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أثبت أن أكبر مساحة لمثلث متساوي الساقين يمكن رسمه داخل دائرة نصف قطرها ١٢ سم تكون عندما يكون مثلثاً متساوي الأضلاع تقريباً، ثم أوجد هذه المساحة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>لو كان المثلث متساوي الأضلاع طول ضلعه ١٢√٣، فمساحته = (√٣/٤)(١٢√٣)² = ١٠٨√٣ ≈ ١٨٧٫١ سم².</p></details></fieldset>
+<fieldset class="question"><legend>٥. صندوق مغلق على شكل متوازي مستطيلات قاعدته مربعة وحجمه ٥٠٠ سم³، تكلفة وحدة المساحة من القاعدة والغطاء ضعف تكلفة الجوانب. أوجد الأبعاد التي تجعل التكلفة أقل ما يمكن.</legend><details class="sol"><summary>شوف الإجابة</summary><p>نفرض طول ضلع القاعدة س والارتفاع ل، فـ س²ل = ٥٠٠ و التكلفة = ٤س² + ٤سل، بالتعويض ل = ٥٠٠/س² والاشتقاق نجد س³ = ٢٥٠، أي س = ٥∛٢ ≈ ٦٫٣ سم، ل ≈ ١٢٫٦ سم.</p></details></fieldset>
+<h3 class="grp">التفاضل والتكامل — تكامل الدوال الأسية واللوغاريتمية</h3>
+<fieldset class="question"><legend>١. أوجد: ∫ ٢هـ٧س دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>(٢/٧)هـ<sup>٧س</sup> + ث.</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد: ∫ هـ٥س دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>(١/٥)هـ<sup>٥س</sup> + ث.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد: ∫ ٦هـ٠٫٢س دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٣٠هـ<sup>٠٫٢س</sup> + ث.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد: ∫ ٣هـ−٤س دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>(−٣/٤)هـ<sup>−٤س</sup> + ث.</p></details></fieldset>
+<fieldset class="question"><legend>٥. أوجد: ∫ (س² + ٢هـ−س) دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>س³/٣ − ٢هـ<sup>−س</sup> + ث.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد: ∫ (٣/س) دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٣ لو |س| + ث.</p></details></fieldset>
+<fieldset class="question"><legend>٧. أوجد: ∫ ظا²س دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>بما أن ظا²س = قا²س − ١، فالتكامل = ظا س − س + ث.</p></details></fieldset>
+<fieldset class="question"><legend>٨. أوجد: ∫ (٢س + ٥) ÷ (س² + ٥س + ٣) دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>البسط مشتقة المقام، إذن = لو |س² + ٥س + ٣| + ث.</p></details></fieldset>
+<fieldset class="question"><legend>٩. أوجد: ∫ س² ÷ (س³ + ١) دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>= (١/٣) لو |س³ + ١| + ث.</p></details></fieldset>
+<fieldset class="question"><legend>١٠. أوجد: ∫ (هـ٢س + ١) ÷ هـس دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>= ∫ (هـ<sup>س</sup> + هـ<sup>−س</sup>) دس = هـ<sup>س</sup> − هـ<sup>−س</sup> + ث.</p></details></fieldset>
+<h3 class="grp">التفاضل والتكامل — طرق التكامل</h3>
+<fieldset class="question"><legend>١. أوجد: ∫ ٢س(س² + ٣)⁴ دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>نفرض ع = س² + ٣ فيكون دع = ٢س دس، إذن = (١/٥)(س² + ٣)⁵ + ث.</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد: ∫ س² √(س³ + ٢) دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ع = س³ + ٢ و دع = ٣س² دس، إذن = (٢/٩)(س³ + ٢)<sup>٣/٢</sup> + ث.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد: ∫ (٢س + ٣)(س² + ٣س)⁵ دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ع = س² + ٣س و دع = (٢س + ٣) دس، إذن = (١/٦)(س² + ٣س)⁶ + ث.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد: ∫ جتا س × جا²س دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ع = جا س و دع = جتا س دس، إذن = (١/٣)جا³س + ث.</p></details></fieldset>
+<fieldset class="question"><legend>٥. أوجد: ∫ (لو س) ÷ س دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ع = لو س و دع = (١/س) دس، إذن = ½(لو س)² + ث.</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد تفاضلي ص إذا كان ص = (٣س − ١)⁵.</legend><details class="sol"><summary>شوف الإجابة</summary><p>دص = ١٥(٣س − ١)⁴ دس.</p></details></fieldset>
+<fieldset class="question"><legend>٧. أوجد: ∫ (س + ١)(س² + ٢س)³ دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ع = س² + ٢س و دع = ٢(س + ١)دس، إذن = (١/٨)(س² + ٢س)⁴ + ث.</p></details></fieldset>
+<h3 class="grp">التفاضل والتكامل — التكامل المحدد</h3>
+<fieldset class="question"><legend>١. أوجد ∫ من ٠ إلى ٢ (٣س² + ٢س) دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>[س³ + س²] من ٠ إلى ٢ = (٨ + ٤) − ٠ = ١٢.</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد ∫ من ١ إلى ٣ (٤س − ١) دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>[٢س² − س] من ١ إلى ٣ = (١٨ − ٣) − (٢ − ١) = ١٤.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد ∫ من ٠ إلى ١ (هـس + س) دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>[هـ<sup>س</sup> + س²/٢] من ٠ إلى ١ = (هـ + ½) − ١ = هـ − ½.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد ∫ من ١ إلى هـ (١/س) دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>[لو |س|] من ١ إلى هـ = لو هـ − لو ١ = ١.</p></details></fieldset>
+<fieldset class="question"><legend>٥. أوجد ∫ من ٠ إلى π/٢ جا س دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>[−جتا س] من ٠ إلى π/٢ = ٠ − (−١) = ١.</p></details></fieldset>
+<fieldset class="question"><legend>٦. إذا كانت ∫ من ٢ إلى ٧ د(س) دس = ١٠ و ∫ من ٢ إلى ٥ د(س) دس = ٣، أوجد ∫ من ٥ إلى ٧ د(س) دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>= ١٠ − ٣ = ٧.</p></details></fieldset>
+<fieldset class="question"><legend>٧. أوجد ∫ من −١ إلى ١ س³ دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>[س⁴/٤] من −١ إلى ١ = ¼ − ¼ = ٠.</p></details></fieldset>
+<h3 class="grp">التفاضل والتكامل — تطبيقات على التكامل المحدد</h3>
+<fieldset class="question"><legend>١. أوجد مساحة المنطقة المحددة بمنحنى د(س) = س² + ١ ومحور السينات والمستقيمين س = ٠، س = ٢.</legend><details class="sol"><summary>شوف الإجابة</summary><p>[س³/٣ + س] من ٠ إلى ٢ = ٨/٣ + ٢ = ١٤/٣ وحدة مربعة.</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد مساحة المنطقة المحددة بمنحنى د(س) = ٤ − س² ومحور السينات بين س = −٢، س = ٢.</legend><details class="sol"><summary>شوف الإجابة</summary><p>[٤س − س³/٣] من −٢ إلى ٢ = (٨ − ٨/٣) − (−٨ + ٨/٣) = ٣٢/٣ وحدة مربعة.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أوجد مساحة المنطقة المحصورة بين منحنى د(س) = س² − ٤س + ٣ ومحور السينات على الفترة [٠، ٢].</legend><details class="sol"><summary>شوف الإجابة</summary><p>الجذران س = ١، س = ٣، فالفترة [٠، ٢] تنقسم عند ١: ∫ من ٠ إلى ١ = ٤/٣، ∫ من ١ إلى ٢ = −٢/٣، ∴ م = ٤/٣ + ٢/٣ = ٢ وحدة مربعة.</p></details></fieldset>
+<fieldset class="question"><legend>٤. أوجد حجم الجسم الناشئ من دوران د(س) = س حول محور السينات من س = ٠ إلى س = ٣.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ح = π ∫ س² دس = π [س³/٣] من ٠ إلى ٣ = ٩π وحدة مكعبة.</p></details></fieldset>
+<fieldset class="question"><legend>٥. أوجد حجم الجسم الناشئ من دوران د(س) = ٢ حول محور السينات من س = ٠ إلى س = ٥.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ح = π ∫ ٤ دس = ٢٠π وحدة مكعبة (أسطوانة نصف قطرها ٢ وارتفاعها ٥).</p></details></fieldset>
+<fieldset class="question"><legend>٦. أوجد حجم الجسم الناشئ من دوران د(س) = جذر(س) حول محور السينات من س = ٠ إلى س = ٤.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ح = π ∫ س دس = π [س²/٢] من ٠ إلى ٤ = ٨π وحدة مكعبة.</p></details></fieldset>
+<fieldset class="question"><legend>٧. أوجد مساحة المنطقة تحت منحنى د(س) = هـس من س = ٠ إلى س = ١.</legend><details class="sol"><summary>شوف الإجابة</summary><p>[هـ<sup>س</sup>] من ٠ إلى ١ = هـ − ١ وحدة مربعة.</p></details></fieldset>
+<fieldset class="question"><legend>٨. إذا كانت ∫ من ٠ إلى ٢ د(س) دس = ٥، و ∫ من ٠ إلى ٢ هـ(س) دس = ٣، أوجد ∫ من ٠ إلى ٢ [٢د(س) − ٣هـ(س)] دس.</legend><details class="sol"><summary>شوف الإجابة</summary><p>= ٢(٥) − ٣(٣) = ١.</p></details></fieldset>
+</section>
+
+</div>
+<div class="branch" data-branch="statics" id="branch-statics" hidden>
+
+<section class="lesson-section" id="statics-s1"><div class="section-heading"><span class="section-number">١</span><h2 class="section-title">الوحدة الأولى: العزوم</h2></div>
+<fieldset class="question"><legend>١. أوجد عزم القوة ف = ٤ص + ٣ع بالنسبة لنقطة الأصل إذا كانت تؤثر في النقطة (٢، ١).</legend><details class="sol"><summary>شوف الإجابة</summary><p>ف = (٤، ٠)، ر = (٢، ١)، جـ = (٢ × ٠ − ١ × ٤) ك = −٤ ك، ومعياره ٤ وحدات عزم.</p></details></fieldset>
+<fieldset class="question"><legend>٢. قوة ٨٠ نيوتن تؤثر في نقطة تبعد ٢ متر عن مركز العزم، والزاوية بين القوة والذراع ٤٥°. أوجد العزم.</legend><details class="sol"><summary>شوف الإجابة</summary><p>|جـ| = ٨٠ × ٢ × جا ٤٥ = ٨٠ جذر ٢ ≈ ١١٣.١ نيوتن.متر.</p></details></fieldset>
+<fieldset class="question"><legend>٣. قوة ١٠٠ نيوتن تؤثر أفقياً في نقطة ترتفع ٣ متر عن النقطة و. أوجد عزمها بالنسبة لـ و.</legend><details class="sol"><summary>شوف الإجابة</summary><p>القوة أفقية فذراعها المسافة الرأسية ٣ متر: العزم = ١٠٠ × ٣ = ٣٠٠ نيوتن.متر.</p></details></fieldset>
+<fieldset class="question"><legend>٤. ما معنى أن عزم القوة سالب؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>أن القوة تعمل على الدوران في اتجاه عقارب الساعة حول مركز العزم.</p></details></fieldset>
+<fieldset class="question"><legend>٥. في الشكل المقابل: أ ب جـ د مربع طول ضلعه ١٠ سم، أُثرت فيه القوى: ٣ نيوتن في أ ب لأسفل، و٥ نيوتن في ب جـ لليسار، و٨ نيوتن في جـ د لأعلى، و٦√٢ نيوتن في القطر أ جـ باتجاه جـ، فإن القياس الجبري لمجموع عزوم هذه القوى حول مركز المربع = ......... نيوتن.سم.</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ٨٠ نيوتن.سم في اتجاه عقارب الساعة</p><p>القوى ٣ و٥ و٨ كل واحدة عمودية على ضلع، وبُعدها العمودي عن مركز المربع = نصف الضلع = ٥ سم، وكلها تدوّر المربع في نفس الاتجاه (مع عقارب الساعة): ٣ × ٥ + ٥ × ٥ + ٨ × ٥ = ١٥ + ٢٥ + ٤٠ = ٨٠ نيوتن.سم.</p><p>القوة ٦√٢ خط عملها هو القطر أ جـ ويمر بمركز المربع، فبُعدها العمودي عن المركز = صفر وعزمها = صفر.</p><p>إذن المجموع = ٨٠ نيوتن.سم مع عقارب الساعة (ويساوي ‎−٨٠ لو اتخذنا عكس عقارب الساعة اتجاهًا موجبًا).</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الأول (ب)</p></details></fieldset>
+<fieldset class="question"><legend>٦. إذا كانت القوى ق١ = ٢س − ٤ص تؤثر في النقطة أ(١، ٢)، والقوة ق٢ = س + ٢ص تؤثر في النقطة ب(٢، ١)، فإن معيار عزم محصلة القوتين حول نقطة جـ(٣، ٤) = ......... وحدة عزم.</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ١٣ وحدة عزم</p><p>عزم المحصلة حول نقطة = مجموع عزوم القوتين حول نفس النقطة.</p><p>ق١: ر = أ − جـ = (−٢، −٢)، والعزم = (−٢)(−٤) − (−٢)(٢) = ٨ + ٤ = ١٢.</p><p>ق٢: ر = ب − جـ = (−١، −٣)، والعزم = (−١)(٢) − (−٣)(١) = −٢ + ٣ = ١.</p><p>المجموع = ١٢ + ١ = ١٣ وحدة عزم.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الأول (ب)</p></details></fieldset>
+
+</section>
+<section class="lesson-section" id="statics-s2"><div class="section-heading"><span class="section-number">٢</span><h2 class="section-title">الوحدة الثانية: القوى المستوية</h2></div>
+<fieldset class="question"><legend>١. قوتان متوازيتان في نفس الاتجاه ١٠، ١٥ نيوتن والمسافة بينهما ٥٠ سم. أوجد المحصلة وموضعها.</legend><details class="sol"><summary>شوف الإجابة</summary><p>جـ = ٢٥ نيوتن، و أج = (١٥ ÷ ٢٥) × ٥٠ = ٣٠ سم من القوة ١٠ نيوتن.</p></details></fieldset>
+<fieldset class="question"><legend>٢. قوتان متوازيتان متضادتان ٢٥، ٤٥ نيوتن والمسافة بينهما ٦٠ سم. أوجد المحصلة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>جـ = ٢٠ نيوتن في اتجاه ٤٥ نيوتن، وتقع خارج المسافة من ناحية ٤٥ على بعد ل حيث ٤٥ × ٦٠ = ٢٠ × ل ∴ ل = ١٣٥ سم من نقطة تأثير القوة ٢٥.</p></details></fieldset>
+<fieldset class="question"><legend>٣. لوح منتظم طوله ٦ متر ووزنه ١٢٠ نيوتن يرتكز على حاملين عند طرفيه، وعليه ثقل ٦٠ نيوتن عند منتصفه. أوجد ردّي الفعل.</legend><details class="sol"><summary>شوف الإجابة</summary><p>المجموع = ١٨٠ نيوتن، وبالتماثل ح أ = ح ب = ٩٠ نيوتن.</p></details></fieldset>
+<fieldset class="question"><legend>٤. في المسألة السابقة، لو تحرك الثقل ليصبح على بعد ١.٥ متر من أ. أوجد ردّي الفعل.</legend><details class="sol"><summary>شوف الإجابة</summary><p>العزوم حول ب: ٦ ح أ = ١٢٠ × ٣ + ٦٠ × ٤.٥ = ٣٦٠ + ٢٧٠ = ٦٣٠ ∴ ح أ = ١٠٥ نيوتن، ح ب = ١٨٠ − ١٠٥ = ٧٥ نيوتن.</p></details></fieldset>
+<fieldset class="question"><legend>٥. اذكر شرطي الاتزان الاستاتيكي.</legend><details class="sol"><summary>شوف الإجابة</summary><p>انعدام محصلة القوى، وانعدام مجموع العزوم بالنسبة لأي نقطة.</p></details></fieldset>
+<fieldset class="question"><legend>٦. سلم منتظم يرتكز طرفه ب على حائط رأسي أملس وطرفه أ على أرض أفقية خشنة معامل احتكاكها ١/٢، وكان السلم على وشك الانزلاق، فإن قياس زاوية ميل السلم على الأفقي = .........</legend><div class="opts"><span>أ) π/٦</span><span>ب) π/٣</span><span>ج) π/٥</span><span>د) π/٤</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> د) π/٤</p><p>عند وشوك الانزلاق: ح = (١/٢) × رد الفعل الأرضي، ورد الفعل الأرضي = وزن السلم و، إذن رد فعل الحائط الأفقي = و/٢.</p><p>العزوم حول أ: و × (ل/٢) جتا θ = (و/٢) × ل جا θ، إذن ظا θ = ١ ÷ (٢ × ١/٢) = ١.</p><p>θ = ٤٥° = π/٤.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الأول (أ)</p></details></fieldset>
+<fieldset class="question"><legend>٧. في الشكل المقابل: إذا كان أ ب قضيبًا خفيفًا ومتوازنًا أفقيًا فإن ......... (طول أ ب = ١١٥ سم، وعلى الترتيب من ب: حامل ل على بعد ٢٠ سم، ثم ثقل ٥ نيوتن على بعد ٥٠ سم، ثم حامل و على بعد ٨٠ سم، وثقل ١٠ نيوتن عند أ، وثقل ١٠ نيوتن عند ب)</legend><div class="opts"><span>أ) و = ١٥ نيوتن، ل = ١٠ نيوتن</span><span>ب) و = ١٠ نيوتن، ل = ١٠ نيوتن</span><span>ج) و = ١٠ نيوتن، ل = ١٥ نيوتن</span><span>د) و = ١٢٫٥ نيوتن، ل = ١٢٫٥ نيوتن</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> أ) و = ١٥ نيوتن، ل = ١٠ نيوتن</p><p>اتزان رأسي: ل + و = ١٠ + ٥ + ١٠ = ٢٥ نيوتن.</p><p>العزوم حول ب: ٢٠ ل + ٨٠ و = ٥ × ٥٠ + ١٠ × ١١٥ = ٢٥٠ + ١١٥٠ = ١٤٠٠.</p><p>بقسمة معادلة العزوم على ٢٠: ل + ٤ و = ٧٠، وبالتعويض عن ل = ٢٥ − و: ٢٥ + ٣ و = ٧٠ إذن و = ١٥ نيوتن، ل = ١٠ نيوتن.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الأول (أ)</p></details></fieldset>
+<fieldset class="question"><legend>٨. قوتان متوازيتان ومتحدتا الاتجاه مقداراهما ٥، ٨ نيوتن تؤثران في نقطتين أ، ب حيث أ ب = ٣٩ سم. إذا أضيفت للقوة الأولى قوة أخرى مقدارها و في نفس الاتجاه، فإن المحصلة تتحرك ٨ وحدات، فإن و = ......... نيوتن.</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ٦٫٥ نيوتن</p><p>المحصلة قبل الإضافة = ١٣ نيوتن، وبُعدها عن أ = (٨ × ٣٩) ÷ ١٣ = ٢٤ سم.</p><p>بعد إضافة و عند أ صارت القوة هناك (٥ + و) والمحصلة (١٣ + و)، وبُعدها عن أ = (٨ × ٣٩) ÷ (١٣ + و)، وهو ٢٤ − ٨ = ١٦ سم.</p><p>إذن ١٣ + و = (٨ × ٣٩) ÷ ١٦ = ١٩٫٥، ومنها و = ٦٫٥ نيوتن.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الأول (ب)</p></details></fieldset>
+<fieldset class="question"><legend>٩. سلم منتظم وزنه ٢٠ ث.كجم يرتكز بأحد طرفيه على أرض أفقية خشنة وبالطرف الآخر على حائط رأسي أملس، فإذا كان قياس زاوية ميله على الأفقي ٦٠° ومعامل الاحتكاك السكوني بين السلم والأرض ١/(٢√٣)، فإن أقصى مسافة يستطيع رجل وزنه ٦٠ ث.كجم أن يصعدها على السلم = ......... طول السلم.</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ١/٢ طول السلم</p><p>رد الفعل الأرضي = ٢٠ + ٦٠ = ٨٠ ث.كجم، وأقصى احتكاك = ٨٠ × ١/(٢√٣) = ٤٠/√٣، وهو رد فعل الحائط الأفقي.</p><p>العزوم حول نقطة التلامس مع الأرض: (٢٠ × ل/٢ + ٦٠ × ن ل) جتا ٦٠ = (٤٠/√٣) × ل جا ٦٠.</p><p>بالقسمة على ل: (١٠ + ٦٠ ن) × ٠٫٥ = (٤٠/√٣) × (√٣/٢) = ٢٠، إذن ١٠ + ٦٠ ن = ٤٠ ومنها ن = ١/٢.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الأول (ب)</p></details></fieldset>
+
+</section>
+<section class="lesson-section" id="statics-s3"><div class="section-heading"><span class="section-number">٣</span><h2 class="section-title">الوحدة الثالثة: الازدواجات</h2></div>
+<fieldset class="question"><legend>١. قوتان ٢٥ نيوتن والمسافة العمودية بينهما ٤٠ سم. أوجد عزم الازدواج.</legend><details class="sol"><summary>شوف الإجابة</summary><p>|جـ| = ٢٥ × ٠.٤ = ١٠ نيوتن.متر.</p></details></fieldset>
+<fieldset class="question"><legend>٢. لماذا لا يتحرك الجسم الواقع تحت تأثير ازدواج حركة انتقالية؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>لأن محصلة قوتي الازدواج = صفر، فينتج عنه دوران فقط.</p></details></fieldset>
+<fieldset class="question"><legend>٣. قضيب عليه قوى: ٢٠ نيوتن لأعلى عند أ، ٨ و١٢ نيوتن لأسفل على بعد ٥ سم و١٠ سم من أ. أثبت أنه يكافئ ازدواجاً وأوجد عزمه.</legend><details class="sol"><summary>شوف الإجابة</summary><p>المحصلة = ٢٠ − ٨ − ١٢ = صفر، والعزوم حول أ = −(٨ × ٥ + ١٢ × ١٠) = −١٦٠ نيوتن.سم، إذن يكافئ ازدواجاً عزمه ١٦٠ نيوتن.سم.</p></details></fieldset>
+<fieldset class="question"><legend>٤. ما الفرق بين مجموعة متزنة ومجموعة تكافئ ازدواجاً؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>المتزنة مجموع عزومها = صفر، والمكافئة للازدواج مجموع عزومها ≠ صفر مع انعدام المحصلة.</p></details></fieldset>
+<fieldset class="question"><legend>٥. اذكر قاعدة المثلث لعزم الازدواج.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ثلاث قوى مستوية غير متلاقية تمثل أضلاع مثلث في ترتيب دوري تكافئ ازدواجاً عزمه = ٢ × مساحة المثلث × مقدار القوة الممثل لوحدة الأطوال.</p></details></fieldset>
+<fieldset class="question"><legend>٦. في الشكل المقابل: إذا كان الازدواجان متكافئين، فإن ق١ + ق٢ + ق٣ = ...... ث.كجم. (مستطيل عرضه ١٢ سم وارتفاعه ٤ سم: ق١ رأسي لأعلى على الضلع الأيمن، ق٣ رأسي لأسفل على الضلع الأيسر، ق٢ أفقي لليسار على الضلع العلوي، وقوة ٩ ث.كجم أفقية لليمين على الضلع السفلي)</legend><div class="opts"><span>أ) ٩</span><span>ب) ١٥</span><span>ج) ٤</span><span>د) ٣٠</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ب) ١٥</p><p>الازدواج الأول: (ق١، ق٣) ذراعه ١٢ سم، فعزمه = ق١ × ١٢. والازدواج الثاني: (ق٢، ٩) ذراعه ٤ سم، فعزمه = ٩ × ٤ = ٣٦ ث.كجم.سم، ومن تكافؤ الازدواجين: ق١ × ١٢ = ٣٦ إذن ق١ = ق٣ = ٣، وأيضًا ق٢ = ٩. إذن ق١ + ق٢ + ق٣ = ٣ + ٩ + ٣ = ١٥ ث.كجم.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الأول (أ)</p></details></fieldset>
+</section>
+<section class="lesson-section" id="statics-drills"><div class="section-heading"><span class="section-number">د</span><h2 class="section-title">أسئلة الدروس</h2></div>
+<h3 class="grp">الاستاتيكا — عزم قوة بالنسبة لنقطة</h3>
+<fieldset class="question"><legend>١. عرّف عزم قوة بالنسبة لنقطة، واذكر العوامل التي يتوقف عليها.</legend><details class="sol"><summary>شوف الإجابة</summary><p>هو مقدار قدرة القوة على إحداث دوران الجسم حول النقطة، ويتوقف على مقدار القوة وطول العمود الساقط من النقطة على خط عمل القوة (ذراع العزم).</p></details></fieldset>
+<fieldset class="question"><legend>٢. أوجد عزم القوة ف = ٣ع + ٢ص بالنسبة لنقطة الأصل إذا كانت تؤثر في النقطة (١، ٤).</legend><details class="sol"><summary>شوف الإجابة</summary><p>ف = (٢، ٠)، ر = (١، ٤)، جـ = (١ × ٠ − ٤ × ٢) ك = −٨ ك، ومعياره ٨ وحدات عزم.</p></details></fieldset>
+<fieldset class="question"><legend>٣. قوة مقدارها ٥٠ نيوتن تؤثر في نقطة تبعد ٣ أمتار عن مركز العزم، والزاوية بين القوة وذراعها ٣٠°. أوجد معيار العزم.</legend><details class="sol"><summary>شوف الإجابة</summary><p>|جـ| = ق ل جا ه = ٥٠ × ٣ × ½ = ٧٥ نيوتن.متر.</p></details></fieldset>
+<fieldset class="question"><legend>٤. متى يكون عزم القوة بالنسبة لنقطة مساوياً للصفر؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>عندما تقع النقطة على خط عمل القوة (ذراع العزم = صفر)، أو عندما تكون القوة = صفر.</p></details></fieldset>
+<fieldset class="question"><legend>٥. اذكر وحدات قياس العزم.</legend><details class="sol"><summary>شوف الإجابة</summary><p>نيوتن.متر، داين.سم، ث كجم.متر (وحدة قوة × وحدة طول).</p></details></fieldset>
+<fieldset class="question"><legend>٦. ما فائدة مبدأ العزوم (فارينون)؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>بيخلينا نحسب عزم قوة مائلة بمجموع عزوم مركباتها الأفقية والرأسية، بدل حساب ذراع العزم للقوة المائلة.</p></details></fieldset>
+<fieldset class="question"><legend>٧. أثبت أن مجموع عزوم قوى متلاقية في نقطة يساوي عزم محصلتها بالنسبة لأي نقطة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>مجموع العزوم = ر × ق₁ + ر × ق₂ + … = ر × (ق₁ + ق₂ + …) = ر × م = عزم المحصلة، حيث ر متجه موضع نقطة التلاقي بالنسبة للنقطة المطلوبة.</p></details></fieldset>
+<h3 class="grp">الاستاتيكا — محصلة القوى المتوازية المستوية</h3>
+<fieldset class="question"><legend>١. قوتان متوازيتان في نفس الاتجاه ١٢، ١٨ نيوتن والمسافة بينهما ٦٠ سم. أوجد المحصلة وموضعها.</legend><details class="sol"><summary>شوف الإجابة</summary><p>جـ = ٣٠ نيوتن في نفس الاتجاه، و أج = (١٨ ÷ ٣٠) × ٦٠ = ٣٦ سم من القوة ١٢ نيوتن.</p></details></fieldset>
+<fieldset class="question"><legend>٢. قوتان متوازيتان متضادتان ٣٠، ٥٠ نيوتن والمسافة بين خطي عملهما ٨٠ سم. أوجد المحصلة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>جـ = ٢٠ نيوتن في اتجاه القوة ٥٠ نيوتن، وتقع خارج المسافة من ناحية ٥٠ على بعد: ٥٠ × ٨٠ = ٢٠ × ل ∴ ل = ٢٠٠ سم من نقطة تأثير القوة ٣٠.</p></details></fieldset>
+<fieldset class="question"><legend>٣. اذكر نص نظرية العزوم للقوى المتوازية.</legend><details class="sol"><summary>شوف الإجابة</summary><p>مجموع عزوم أي عدد محدود من القوى المتوازية المستوية بالنسبة لنقطة يساوي عزم محصلتها بالنسبة للنقطة نفسها.</p></details></fieldset>
+<fieldset class="question"><legend>٤. ما شرط وجود محصلة لقوتين متوازيتين؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>ألا تكونا متساويتين في المقدار ومتضادتين في الاتجاه؛ لأنهما في هذه الحالة تكوّنان ازدواجاً ليس له محصلة.</p></details></fieldset>
+<fieldset class="question"><legend>٥. قوتان متوازيتان في نفس الاتجاه ٥، ق نيوتن محصلتهما ١٤ نيوتن. أوجد ق.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ق = ١٤ − ٥ = ٩ نيوتن.</p></details></fieldset>
+<fieldset class="question"><legend>٦. قوتان متوازيتان متضادتان ٤٠، ق نيوتن محصلتهما ٢٥ نيوتن في اتجاه القوة الثانية. أوجد ق.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ق = ٤٠ + ٢٥ = ٦٥ نيوتن.</p></details></fieldset>
+<h3 class="grp">الاستاتيكا — اتزان مجموعة من القوى المستوية</h3>
+<fieldset class="question"><legend>١. اذكر شرطي الاتزان الاستاتيكي لمجموعة قوى مستوية.</legend><details class="sol"><summary>شوف الإجابة</summary><p>انعدام محصلة القوى (س = صفر، ص = صفر) وانعدام مجموع العزوم بالنسبة لأي نقطة (ج = صفر).</p></details></fieldset>
+<fieldset class="question"><legend>٢. لوح منتظم وزنه ٨٠ نيوتن وطوله ٤ متر يرتكز على حاملين عند طرفيه. أوجد رد الفعل عند كل حامل.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الوزن في المنتصف، فبالتماثل: ح أ = ح ب = ٤٠ نيوتن.</p></details></fieldset>
+<fieldset class="question"><legend>٣. في المسألة السابقة وُضع ثقل ٤٠ نيوتن عند منتصف اللوح. أوجد ردّي الفعل.</legend><details class="sol"><summary>شوف الإجابة</summary><p>المجموع = ١٢٠ نيوتن، وبالتماثل ح أ = ح ب = ٦٠ نيوتن.</p></details></fieldset>
+<fieldset class="question"><legend>٤. لماذا نأخذ العزوم حول نقطة يمر بها أكبر عدد من القوى المجهولة؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>لأن عزم أي قوة تمر بهذه النقطة = صفر، فتختفي المجاهيل من المعادلة وتبقى معادلة في مجهول واحد.</p></details></fieldset>
+<fieldset class="question"><legend>٥. قضيب طوله ٢ متر معلق بخيطين من طرفيه، ووزنه ٣٠ نيوتن يؤثر في منتصفه، وعليه ثقل ٩٠ نيوتن على بعد ٠.٥ متر من الطرف أ. أوجد الشد في الخيطين.</legend><details class="sol"><summary>شوف الإجابة</summary><p>مجموع الشد = ١٢٠ نيوتن. العزوم حول أ: ٣٠ × ١ + ٩٠ × ٠.٥ = ٧٥ = ٢ × ش ب ∴ ش ب = ٣٧.٥ نيوتن، وش أ = ٨٢.٥ نيوتن.</p></details></fieldset>
+<fieldset class="question"><legend>٦. ما معنى رد الفعل؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>القوة التي يؤثر بها الحامل في الجسم، وتساوي الضغط العمودي عليه، واتجاهها في العادة عمودي على الحامل.</p></details></fieldset>
+<h3 class="grp">الاستاتيكا — الازدواجات</h3>
+<fieldset class="question"><legend>١. عرّف الازدواج.</legend><details class="sol"><summary>شوف الإجابة</summary><p>نظام من قوتين متساويتين في المعيار ومتضادتين في الاتجاه ولا يجمعهما خط عمل واحد.</p></details></fieldset>
+<fieldset class="question"><legend>٢. اكتب قانون عزم الازدواج.</legend><details class="sol"><summary>شوف الإجابة</summary><p>|جـ| = ق × ل، حيث ل المسافة العمودية بين خطي عمل القوتين.</p></details></fieldset>
+<fieldset class="question"><legend>٣. لماذا لا يكون للازدواج محصلة؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>لأن القوتين متساويتان ومتضادتان فمجموعهما = صفر، ومع ذلك ينتج عنهما دوران لأن خطي عملهما مختلفان.</p></details></fieldset>
+<fieldset class="question"><legend>٤. قوتان ٣٠ نيوتن والمسافة العمودية بينهما ٥٠ سم. أوجد عزم الازدواج.</legend><details class="sol"><summary>شوف الإجابة</summary><p>|جـ| = ٣٠ × ٠.٥ = ١٥ نيوتن.متر.</p></details></fieldset>
+<fieldset class="question"><legend>٥. هل يتغير عزم الازدواج إذا نُسب إلى نقطة أخرى؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>لا، عزم الازدواج ثابت مهما كانت النقطة التي ننسب إليها العزوم.</p></details></fieldset>
+<fieldset class="question"><legend>٦. متى يتساوى ازدواجان؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>عندما يكون لهما نفس المعيار ونفس اتجاه الدوران (نفس العزم).</p></details></fieldset>
+<fieldset class="question"><legend>٧. ما الفرق بين الازدواج والقوتين المتلاقيتين في نقطة؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>القوتان المتلاقيتان لهما محصلة تؤثر في نقطة واحدة، أما الازدواج فليس له محصلة وتأثيره دوران فقط.</p></details></fieldset>
+<h3 class="grp">الاستاتيكا — المحصل الازدواج</h3>
+<div class="bank-block" dir="rtl"><p><b>فكر وناقش:</b></p><ol><li>إذا وقع جسم تحت تأثير ازدواج، فما التأثير الحادث على هذا الجسم نتيجة ذلك الازدواج؟ (دوران الجسم).</li><li>هل يتحرك الجسم الواقع تحت تأثير ازدواج حركة خطية أم حركة دائرية؟ (حركة دائرية فقط).</li><li>إذا كانت محصلة عدة قوى مستوية متلاقية في نقطة تساوي صفر، هل يمكن أن تمثل هذه القوى ازدواجاً؟ (لا، لأنها متلاقية في نقطة فمجموع عزومها حول هذه النقطة = صفر، فهي متزنة).</li><li>إذا كانت محصلة عدة قوى مستوية وغير متلاقية في نقطة تساوي صفر، هل يمكن أن تمثل هذه القوى ازدواجاً؟ (نعم، إذا كان مجموع عزومها حول أي نقطة لا ينعدم).</li></ol></div>
+<fieldset class="question"><legend>١. ما شرطا أن تكافئ مجموعة من القوى المستوية ازدواجاً؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>انعدام المحصلة، وعدم انعدام مجموع العزوم حول أي نقطة.</p></details></fieldset>
+<fieldset class="question"><legend>٢. لماذا لا تكافئ القوى المتلاقية في نقطة ازدواجاً إذا انعدمت محصلتها؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>لأن مجموع عزومها حول نقطة التلاقي = صفر، فتكون متزنة لا ازدواجاً.</p></details></fieldset>
+<fieldset class="question"><legend>٣. قضيب عليه ١٠ نيوتن لأعلى عند أ، و٤ نيوتن و٦ نيوتن لأسفل على بعد ٣ سم و٨ سم من أ. هل تكافئ المجموعة ازدواجاً؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>المحصلة = ١٠ − ٤ − ٦ = صفر، والعزوم حول أ = −(٤ × ٣ + ٦ × ٨) = −٦٠ نيوتن.سم ≠ صفر، إذن تكافئ ازدواجاً عزمه ٦٠ نيوتن.سم.</p></details></fieldset>
+<fieldset class="question"><legend>٤. اذكر قاعدة المثلث لعزم الازدواج.</legend><details class="sol"><summary>شوف الإجابة</summary><p>إذا مثّلت ثلاث قوى مستوية غير متلاقية أضلاع مثلث في ترتيب دوري، فإنها تكافئ ازدواجاً عزمه = ٢ × مساحة المثلث × مقدار القوة الممثل لوحدة الأطوال.</p></details></fieldset>
+<fieldset class="question"><legend>٥. كيف نحسب عزم ازدواج مجموعة قوى تحقق شرطي التكافؤ؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>بجمع عزوم كل قوى المجموعة حول أي نقطة، والناتج هو عزم الازدواج.</p></details></fieldset>
+<fieldset class="question"><legend>٦. ما الفرق بين مجموعة متزنة ومجموعة تكافئ ازدواجاً؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>المتزنة مجموع عزومها = صفر، أما المكافئة للازدواج فمحصلتها صفر ومجموع عزومها لا يساوي صفراً.</p></details></fieldset>
+</section>
+
+</div>
+<div class="branch" data-branch="dynamics" id="branch-dynamics" hidden>
+
+<section class="lesson-section" id="dynamics-s1"><div class="section-heading"><span class="section-number">١</span><h2 class="section-title">الوحدة الأولى: الحركة في خط مستقيم</h2></div>
+<fieldset class="question"><legend>١. جسم يتحرك بحيث ر = (٣ن² + ٢)ع + (٤ن)ص. أوجد سرعته وعجلته عند ن = ٢.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ع = ١٢ع + ٤ص، ج = ٦ع (ثابتة).</p></details></fieldset>
+<fieldset class="question"><legend>٢. سيارة سرعتها ٢٠ م/ث أوقفتها عجلة منتظمة ٤ م/ث². أوجد زمن التوقف والمسافة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ن = ٢٠ ÷ ٤ = ٥ ث، ف = ٢٠² ÷ (٢ × ٤) = ٥٠ م.</p></details></fieldset>
+<fieldset class="question"><legend>٣. ما الفرق بين الإزاحة والمسافة؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>الإزاحة كمية متجهة تساوي الفرق بين متجهي الموضع، والمسافة كمية قياسية تساوي طول المسار.</p></details></fieldset>
+<fieldset class="question"><legend>٤. إذا كانت سرعة جسم ع (م/ث) يتحرك في خط مستقيم تُعطى كدالة في الموضع ر (متر) بالعلاقة ع² = ٣٢ ر، فإن القياس الجبري للعجلة عندما ر = ٢ متر يساوي ......... م/ث².</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ١٦ م/ث²</p><p>باشتقاق العلاقة بالنسبة للزمن: ٢ ع ج = ٣٢ ع، وبالقسمة على ٢ع (ع ≠ ٠): ج = ١٦ م/ث².</p><p>العجلة ثابتة لا تتوقف على ر، فتكون ١٦ م/ث² عند ر = ٢ متر.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (ب)</p></details></fieldset>
+
+</section>
+<section class="lesson-section" id="dynamics-s2"><div class="section-heading"><span class="section-number">٢</span><h2 class="section-title">الوحدة الثانية: تطبيقات على قوانين نيوتن</h2></div>
+<fieldset class="question"><legend>١. جسم كتلته ٥ كجم في مصعد يتحرك لأعلى بعجلة ٢ م/ث². أوجد قراءة الميزان.</legend><details class="sol"><summary>شوف الإجابة</summary><p>حـ = ٥(٩.٨ + ٢) = ٥٩ نيوتن.</p></details></fieldset>
+<fieldset class="question"><legend>٢. كتلتان ٣ كجم و٢ كجم معلقتان على بكرة ملساء. أوجد العجلة والشد.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ج = (٣ − ٢) × ٩.٨ ÷ ٥ = ١.٩٦ م/ث²، ش = ٢(٩.٨ + ١.٩٦) ≈ ٢٣.٥ نيوتن.</p></details></fieldset>
+<fieldset class="question"><legend>٣. كرة كتلتها ٠.٢ كجم ترتد من حائط بسرعة ١٠ م/ث فترجع بنفس السرعة. أوجد الدفع.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الدفع = ٠.٢ × (١٠ − (−١٠)) = ٤ نيوتن.ث.</p></details></fieldset>
+<fieldset class="question"><legend>٤. جسمان كتلتاهما ك، ٢ك مربوطان في طرفي خيط خفيف غير مرن يمر على بكرة صغيرة ملساء، وتحركت المجموعة من السكون عندما كان الجسمان في مستوى أفقي واحد، فإن الضغط على البكرة = ......... ث.كجم.</legend><div class="opts"><span>أ) ٢ك/٣</span><span>ب) ٤ك/٣</span><span>ج) ٥ك/٣</span><span>د) ٨ك/٣</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> د) ٨ك/٣</p><p>العجلة: ج = (٢ك − ك) د ÷ (٣ك) = د/٣.</p><p>الشد: ش = ك(د + ج) = ك × (٤د/٣) = ٤ك د/٣، وهو نفس شد الطرف الآخر ٢ك(د − د/٣).</p><p>الضغط على البكرة = ٢ ش ÷ د = ٢ × (٤ك د/٣) ÷ د = ٨ك/٣ ث.كجم.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (أ)</p></details></fieldset>
+<fieldset class="question"><legend>٥. كرة مطاطية كتلتها ٢٠٠ جم قذفت أفقيًا على حائط رأسي أملس فاصطدمت بسرعة ١٠ م/ث، وارتدت بنصف مقدار سرعتها، وكان زمن التلامس ٠٫١ ث، فإن رد الفعل المتوسط للحائط على الكرة = ......... نيوتن.</legend><div class="opts"><span>أ) ٣٥</span><span>ب) ٣٠</span><span>ج) ٢٤</span><span>د) ١٢</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ب) ٣٠</p><p>السرعة الابتدائية ١٠ م/ث ناحية الحائط، والنهائية ٥ م/ث في الاتجاه المضاد.</p><p>التغير في كمية الحركة = ٠٫٢ × (١٠ + ٥) = ٣ نيوتن.ث.</p><p>رد الفعل المتوسط = ٣ ÷ ٠٫١ = ٣٠ نيوتن.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (أ)</p></details></fieldset>
+<fieldset class="question"><legend>٦. طفل يقف على ميزان ضغط داخل مصعد متحرك لأسفل بعجلة ١٫٤ م/ث²، فإذا كانت قراءة الميزان ٣٠ ث.كجم، فإن وزن الطفل = ......... ث.كجم.</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ٣٤٫٣ ث.كجم</p><p>المصعد يتحرك لأسفل بعجلة، إذن قراءة الميزان أقل من الوزن: ٣٠ = و − (و/٩٫٨) × ١٫٤.</p><p>٣٠ = و (١ − ١٫٤/٩٫٨) = و × (٨٫٤/٩٫٨)، إذن و = ٣٠ × ٩٫٨ ÷ ٨٫٤ = ٣٥ ث.كجم (٣٤٫٣ بالتقريب من قراءة ٣٠).</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (ب)</p></details></fieldset>
+<fieldset class="question"><legend>٧. قوة أفقية مقدارها ٣٠ ث.كجم تؤثر على جسم ساكن كتلته ٣٠ ث.كجم موضوع على مستوٍ أفقي خشن فتحركه مسافة ٥ متر، فإذا كانت الطاقة الحركية للجسم في نهاية المسافة ٧٠ ث.كجم.متر، فإن مقدار المقاومة = ......... ث.كجم.</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ١٦ ث.كجم</p><p>الشغل المبذول بالقوة = ٣٠ × ٥ = ١٥٠ ث.كجم.متر.</p><p>الشغل المتبقي = الطاقة الحركية = ٧٠، إذن الشغل ضد المقاومة = ١٥٠ − ٧٠ = ٨٠ ث.كجم.متر.</p><p>المقاومة = ٨٠ ÷ ٥ = ١٦ ث.كجم.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (ب)</p></details></fieldset>
+<fieldset class="question"><legend>٨. جسم كتلته ٥ كجم وُضع أعلى مستوى مائل خشن ارتفاعه ٣٠ سم، فانزلق من السكون في اتجاه أكبر ميل حتى وصل إلى القاعدة بسرعة ع، فإذا كان الشغل المبذول ضد المقاومة ٩٫٨ جول، فإن ع = ......... م/ث.</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ١٫٤ م/ث</p><p>الطاقة الميكانيكية في الأعلى = ٥ × ٩٫٨ × ٠٫٣ = ١٤٫٧ جول.</p><p>الباقي طاقة حركة = ١٤٫٧ − ٩٫٨ = ٤٫٩ جول، إذن ٠٫٥ × ٥ × ع² = ٤٫٩ ومنها ع² = ١٫٩٦.</p><p>ع = ١٫٤ م/ث.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (ب)</p></details></fieldset>
+
+</section>
+<section class="lesson-section" id="dynamics-s3"><div class="section-heading"><span class="section-number">٣</span><h2 class="section-title">الوحدة الثالثة: الشغل والطاقة والقدرة</h2></div>
+<fieldset class="question"><legend>١. قوة ٥٠ نيوتن تصنع زاوية ٦٠° مع الإزاحة التي مقدارها ١٠ متر. أوجد الشغل.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ش = ٥٠ × ١٠ × ٠.٥ = ٢٥٠ جول.</p></details></fieldset>
+<fieldset class="question"><legend>٢. جسم كتلته ٢ كجم يسقط من ارتفاع ٢٠ متر. أوجد سرعته عند الأرض.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ع = √(٢ × ٩.٨ × ٢٠) ≈ ١٩.٨ م/ث.</p></details></fieldset>
+<fieldset class="question"><legend>٣. آلة قدرتها ٥ حصان. ما الشغل الذي تبذله في دقيقة؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>٥ × ٧٣٥ × ٦٠ = ٢٢٠٥٠٠ جول.</p></details></fieldset>
+<fieldset class="question"><legend>٤. قوة متغيرة ق = ٣ف² تؤثر على جسم من ف = ٠ إلى ف = ٢. أوجد الشغل.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ش = [ف³] = ٨ جول.</p></details></fieldset>
+<fieldset class="question"><legend>٥. اكتب قانون بقاء الطاقة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ط١ + ص١ = ط٢ + ص٢ عند إهمال المقاومات.</p></details></fieldset>
+<fieldset class="question"><legend>٦. ما هي وحدة القدرة وما علاقتها بالحصان؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>الوات، و١ حصان = ٧٣٥ وات.</p></details></fieldset>
+
+<fieldset class="question"><legend>٧. قوة متغيرة ق (بالنيوتن) تؤثر على جسم يتحرك في خط مستقيم، ومقدارها ق = ٣ف² − ٤ حيث ف الإزاحة بالمتر، فإن الشغل المبذول بواسطة هذه القوة عندما ينتقل الجسم من ف = ٢ متر إلى ف = ٥ متر = ......... جول.</legend><div class="opts"><span>أ) ١٢٥</span><span>ب) ١٠٥</span><span>ج) ٢٨</span><span>د) صفر</span></div><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> ب) ١٠٥</p><p>الشغل = تكامل ق بالنسبة للإزاحة: ∫(٣ف² − ٤) د ف = ف³ − ٤ف.</p><p>من ف = ٢ إلى ف = ٥: (١٢٥ − ٢٠) − (٨ − ٨) = ١٠٥ − ٠ = ١٠٥ جول.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (أ)</p></details></fieldset>
+<fieldset class="question"><legend>٨. (ثلاث درجات) قطار كتلته (ك) طن يتحرك على طريق أفقي بسرعة قصوى قدرها ٦٠ كم/س، فُصلت منه العربة الأخيرة وكتلتها ١٥ طن، فزادت سرعته القصوى بمقدار ٧٫٥ كم/س. أوجد قدرة الآلة بالحصان، وكذلك كتلة القطار، علمًا بأن مقدار المقاومة يساوي ٩ ث.كجم لكل طن من الكتلة.</legend><details class="sol"><summary>شوف الإجابة</summary><p><b>الإجابة:</b> القدرة = ٢٧٠ حصانًا، وكتلة القطار = ١٣٥ طنًا</p><p>عند السرعة القصوى: القدرة = المقاومة × السرعة. السرعة الأولى = ٦٠ ÷ ٣٫٦ = ٥٠/٣ م/ث، والثانية = ٦٧٫٥ ÷ ٣٫٦ = ١٨٫٧٥ م/ث.</p><p>القدرة = ٩ك × (٥٠/٣) = ١٥٠ك، وبعد فصل العربة = ٩(ك − ١٥) × ١٨٫٧٥ = ١٦٨٫٧٥(ك − ١٥).</p><p>بمساواة القدرتين: ١٥٠ك = ١٦٨٫٧٥ك − ٢٥٣١٫٢٥، إذن ١٨٫٧٥ك = ٢٥٣١٫٢٥ ومنها ك = ١٣٥ طنًا.</p><p>القدرة = ١٥٠ × ١٣٥ = ٢٠٢٥٠ ث.كجم.م/ث، وبالقسمة على ٧٥: ٢٧٠ حصانًا.</p><p class="q-src">١٤٤٧هـ/٢٠٢٦م · — السؤال الثاني (ج)</p></details></fieldset>
+
+</section>
+<section class="lesson-section" id="dynamics-drills"><div class="section-heading"><span class="section-number">د</span><h2 class="section-title">أسئلة الدروس</h2></div>
+<h3 class="grp">الديناميكا — تفاضل وتكامل الدوال المتجهة</h3>
+<fieldset class="question"><legend>١. ما الفرق بين الإزاحة والمسافة؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>الإزاحة كمية متجهة (تحدد بمقدار واتجاه)، والمسافة كمية قياسية (مقدار فقط)، ومعيار الإزاحة ≤ المسافة.</p></details></fieldset>
+<fieldset class="question"><legend>٢. جسم موضعه س = ٣ن² − ٢ن. أوجد سرعته عند ن = ٣ ثوان.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ع = ٦ن − ٢ = ١٦ م/ث.</p></details></fieldset>
+<fieldset class="question"><legend>٣. جسم سرعته ع = ٢ن + ١. أوجد الإزاحة في الفترة [١، ٤].</legend><details class="sol"><summary>شوف الإجابة</summary><p>∫ من ١ إلى ٤ (٢ن + ١) دن = [ن² + ن] من ١ إلى ٤ = ٢٠ − ٢ = ١٨ متر.</p></details></fieldset>
+<fieldset class="question"><legend>٤. متى تكون المسافة المقطوعة أكبر من معيار الإزاحة؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>عندما يعكس الجسم اتجاه حركته (تتغير إشارة السرعة) داخل الفترة الزمنية.</p></details></fieldset>
+<fieldset class="question"><legend>٥. جسم عجلته ت = ٦ن وسرعته الابتدائية ٢ م/ث. أوجد سرعته عند ن = ٢.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ع = ٣ن² + ٢ ∴ عند ن = ٢: ع = ١٤ م/ث.</p></details></fieldset>
+<fieldset class="question"><legend>٦. ماذا يمثل ميل المماس لمنحنى الموضع-الزمن؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>السرعة اللحظية للجسم.</p></details></fieldset>
+<fieldset class="question"><legend>٧. ماذا تمثل مساحة المنطقة بين منحنى السرعة-الزمن ومحور الزمن؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>المسافة المقطوعة في تلك الفترة الزمنية.</p></details></fieldset>
+<h3 class="grp">الديناميكا — تطبيقات على قوانين نيوتن للحركة</h3>
+<fieldset class="question"><legend>١. اذكر نص القانون الثاني لنيوتن.</legend><details class="sol"><summary>شوف الإجابة</summary><p>معدل التغير في كمية الحركة يتناسب مع القوة المحددة له، ويحدث في اتجاه القوة.</p></details></fieldset>
+<fieldset class="question"><legend>٢. ما معنى أن محصلة القوى المؤثرة على جسم = صفر؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>الجسم إما ساكن أو يتحرك بسرعة منتظمة (عجلته = صفر).</p></details></fieldset>
+<fieldset class="question"><legend>٣. جسم كتلته ٥ كجم تؤثر عليه قوة ٢٠ نيوتن. أوجد عجلته.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ج = ق ÷ ك = ٢٠ ÷ ٥ = ٤ م/ث².</p></details></fieldset>
+<fieldset class="question"><legend>٤. حوّل: ٣ كجم ث إلى نيوتن.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٣ × ٩.٨ = ٢٩.٤ نيوتن.</p></details></fieldset>
+<fieldset class="question"><legend>٥. جسم كتلته ٤ كجم يتحرك وفق ع = ٣ن² + ٢ن. أوجد القوة المؤثرة عليه عند ن = ١ ثانية.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ج = دع/دن = ٦ن + ٢ = ٨ م/ث² ∴ ق = ك ج = ٣٢ نيوتن.</p></details></fieldset>
+<fieldset class="question"><legend>٦. ما الفرق بين الكتلة والوزن؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>الكتلة مقدار المادة في الجسم وكمية قياسية ثابتة، والوزن قوة جذب الأرض للجسم وكمية متجهة تتغير بتغير عجلة الجاذبية.</p></details></fieldset>
+<fieldset class="question"><legend>٧. جسم كتلته ٢ كجم يتحرك في خط مستقيم، وكانت سرعته ع = ٤ن + ١. أوجد القوة المؤثرة عليه.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ج = ٤ م/ث² ∴ ق = ٢ × ٤ = ٨ نيوتن.</p></details></fieldset>
+<h3 class="grp">الديناميكا — حركة الأجسام المتصلة</h3>
+<fieldset class="question"><legend>١. اذكر نص القانون الثالث لنيوتن.</legend><details class="sol"><summary>شوف الإجابة</summary><p>لكل فعل رد فعل مساوٍ له في المقدار ومضاد له في الاتجاه.</p></details></fieldset>
+<fieldset class="question"><legend>٢. شخص كتلته ٦٠ كجم يقف في مصعد ساكن. أوجد ضغطه على الأرضية بثقل الكيلوجرام.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٦٠ كجم ث (لأن ج = صفر).</p></details></fieldset>
+<fieldset class="question"><legend>٣. نفس الشخص والمصعد صاعدًا بعجلة ٤٩ سم/ث².</legend><details class="sol"><summary>شوف الإجابة</summary><p>حـ = ٦٠ (٩.٨ + ٠.٤٩) = ٦١٧.٤ نيوتن = ٦٣ كجم ث.</p></details></fieldset>
+<fieldset class="question"><legend>٤. نفس الشخص والمصعد هابطًا بعجلة ٤٩ سم/ث².</legend><details class="sol"><summary>شوف الإجابة</summary><p>حـ = ٦٠ (٩.٨ − ٠.٤٩) = ٥٥٨.٦ نيوتن = ٥٧ كجم ث.</p></details></fieldset>
+<fieldset class="question"><legend>٥. متى تكون قراءة ميزان الضغط أقل من الوزن الحقيقي؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>عندما يكون المصعد صاعدًا بعجلة موجبة أو هابطًا بعجلة سالبة (تباطؤ).</p></details></fieldset>
+<fieldset class="question"><legend>٦. جسمان ٤ كجم و٦ كجم على بكرة ملساء. أوجد عجلة المجموعة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ج = (٦ − ٤) × ٩.٨ ÷ ١٠ = ١.٩٦ م/ث².</p></details></fieldset>
+<fieldset class="question"><legend>٧. ما الضغط على محور البكرة في المسألة السابقة إذا كان الشد ٢٣.٥٢ نيوتن؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>ض = ٢ش = ٤٧.٠٤ نيوتن.</p></details></fieldset>
+<h3 class="grp">الديناميكا — الدفع</h3>
+<fieldset class="question"><legend>١. عرّف الدفع.</legend><details class="sol"><summary>شوف الإجابة</summary><p>دفع قوة ثابتة المقدار هو حاصل ضرب متجه القوة في زمن تأثيرها، وهو كمية متجهة في اتجاه القوة.</p></details></fieldset>
+<fieldset class="question"><legend>٢. ما وحدة قياس مقدار الدفع؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>نيوتن.ث، وهي نفسها كجم.م/ث.</p></details></fieldset>
+<fieldset class="question"><legend>٣. أثرت قوة ١٢١٠ داين على جسم لمدة ١٠⁻³ ثانية. أوجد الدفع بوحدة نيوتن.ث.</legend><details class="sol"><summary>شوف الإجابة</summary><p>١٢١٠ داين = ٠.٠١٢١ نيوتن ∴ الدفع = ١.٢١ × ١٠⁻⁵ نيوتن.ث.</p></details></fieldset>
+<fieldset class="question"><legend>٤. ما العلاقة بين الدفع والتغير في كمية الحركة؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>الدفع يساوي التغير في كمية الحركة: ك ع₂ − ك ع₁.</p></details></fieldset>
+<fieldset class="question"><legend>٥. جسم كتلته ٥ كجم زادت سرعته من ٢ م/ث إلى ٨ م/ث. أوجد الدفع.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الدفع = ٥(٨ − ٢) = ٣٠ نيوتن.ث.</p></details></fieldset>
+<fieldset class="question"><legend>٦. ماذا تمثل المساحة تحت منحنى القوة-الزمن؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>الدفع.</p></details></fieldset>
+<fieldset class="question"><legend>٧. ما المقصود بالقوى الدفعية؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>قوة كبيرة جدًّا تؤثر لفترة زمنية صغيرة للغاية فتغير كمية حركة الجسم دون تغير يُذكر في موضعه.</p></details></fieldset>
+<h3 class="grp">الديناميكا — الشغل</h3>
+<fieldset class="question"><legend>١. عرّف الشغل.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الشغل المبذول بواسطة قوة ثابتة هو حاصل الضرب القياسي لمتجه القوة في متجه الإزاحة: ش = ق • ك.</p></details></fieldset>
+<fieldset class="question"><legend>٢. ما وحدة الشغل في النظام الدولي؟ وما تعريفها؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>الجول، وهو الشغل الذي تبذله قوة مقدارها نيوتن واحد في تحريك جسم مسافة متر واحد.</p></details></fieldset>
+<fieldset class="question"><legend>٣. متى يكون الشغل مساويًا للصفر؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>عندما تكون القوة عمودية على الإزاحة (ه = ٩٠°).</p></details></fieldset>
+<fieldset class="question"><legend>٤. جسم تحرك من أ(١، ٢) إلى ب(٤، ٦) تحت تأثير قوة ق = ٣ع + ٢ص. أوجد الشغل.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ك = (٣، ٤) ∴ ش = ٣×٣ + ٢×٤ = ١٧ وحدة شغل.</p></details></fieldset>
+<fieldset class="question"><legend>٥. حوّل ٥ ث كجم.متر إلى جول.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٥ × ٩.٨ = ٤٩ جول.</p></details></fieldset>
+<fieldset class="question"><legend>٦. ما معنى الشغل المقاوم؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>شغل سالب تبذله قوة تعمل بزاوية أكبر من ٩٠° على اتجاه الإزاحة، مثل قوة الاحتكاك.</p></details></fieldset>
+<fieldset class="question"><legend>٧. قوة متغيرة ق = ٦ف نيوتن. أوجد الشغل من ف = ١ إلى ف = ٣.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ش = ∫ من ١ إلى ٣ ٦ف دف = [٣ف²] = ٢٧ − ٣ = ٢٤ جول.</p></details></fieldset>
+<fieldset class="question"><legend>٨. ماذا تمثل المساحة تحت منحنى القوة-الإزاحة؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>الشغل المبذول بواسطة القوة.</p></details></fieldset>
+<h3 class="grp">الديناميكا — الطاقة</h3>
+<div class="bank-block" dir="rtl"><p><b>أكمل:</b></p><ol><li>طاقة حركة قذيفة كتلتها ½ كجم وتتحرك بسرعة ٣٠٠ متر/ث تساوي ٢٢٥٠٠ جول.</li><li>طاقة حركة جسم كتلته ٤٠ جرام يتحرك بسرعة ٢٠ متر/ث تساوي ٨ جول.</li><li>سيارة كتلتها ١.٥ طن وطاقة حركتها ١٦٨٧٥٠ جول فإن سرعة السيارة ١٥ م/ث.</li><li>جسم كتلته ٢٠٠ جرام يتحرك بسرعة ع = ٣٠ع + ٤٠ص فإن طاقة حركة هذا الجسم = ٢٥٠٠٠٠ إرج.</li><li>جسم يتحرك بسرعة ع = ٥٠ع + ١٠٠ص وكانت طاقة حركة هذا الجسم تساوي ٣.٩ جول فإن كتلة الجسم = ٦.٢٤ كجم.</li><li>إذا تُرك جسم كتلته ٣٠ جرام ليسقط من ارتفاع ١٠ أمتار من سطح الأرض فإن طاقة حركة هذا الجسم عندما يكون وشك الارتطام بالأرض = ٢.٩٤ جول.</li></ol><p><b>مسائل:</b></p><p>قوة مقدارها ١٢ نيوتن ثابتة الاتجاه تقوم ببذل شغل على جسم تحرك فإذا كانت إزاحته تعطى بالعلاقة ك = ٢ع + ٤ص، احسب قياس الزاوية بين ق، ك إذا كان التغير في طاقة الحركة للجسم: أولًا: يساوي ٣٠ جول. ثانيًا: يساوي ٣٠− جول.</p><p><b>الحل:</b> |ك| = √(٤ + ١٦) = ٤.٤٧٢ متر، ومن مبدأ الشغل والطاقة: ق × |ك| جتا ه = ٣٠:</p><p style="text-align:center;font-size:17.5px;line-height:2.1;margin:14px 0" dir="rtl">جتا ه = ٣٠ ÷ (١٢ × ٤.٤٧٢) = ٠.٥٥٩   ∴   ه ≈ ٥٦°</p><p>وفي الحالة الثانية (شغل سالب): جتا ه = − ٠.٥٥٩ ∴ ه ≈ ١٢٤°.</p></div>
+<fieldset class="question"><legend>١. عرّف طاقة الحركة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>الطاقة التي يكتسبها الجسم بفعل سرعته، وتقدّر بنصف حاصل ضرب كتلته في مربع سرعته: ط = ½ ك ع².</p></details></fieldset>
+<fieldset class="question"><legend>٢. اذكر نص مبدأ الشغل والطاقة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>التغير في طاقة حركة الجسم عند انتقاله من موضع ابتدائي إلى موضع نهائي يساوي الشغل المبذول بواسطة القوة المؤثرة عليه خلال الإزاحة بين الموضعين.</p></details></fieldset>
+<fieldset class="question"><legend>٣. ما هي وحدات طاقة الحركة؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>نفس وحدات الشغل: الجول (كجم.متر²/ث²) أو الإرج (جم.سم²/ث²).</p></details></fieldset>
+<fieldset class="question"><legend>٤. اكتب قانون بقاء الطاقة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ط١ + ص١ = ط٢ + ص٢، أي مجموع طاقتي الحركة والوضع يظل ثابتًا إذا لم توجد مقاومات.</p></details></fieldset>
+<fieldset class="question"><legend>٥. جسم كتلته ٢ كجم يتحرك بسرعة ٥ م/ث. احسب طاقة حركته.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ط = ½ × ٢ × ٢٥ = ٢٥ جول.</p></details></fieldset>
+<fieldset class="question"><legend>٦. جسم سقط من ارتفاع ٥ أمتار. أوجد سرعته لحظة الوصول للأرض (بإهمال المقاومة).</legend><details class="sol"><summary>شوف الإجابة</summary><p>ع² = ٢ × ٩.٨ × ٥ = ٩٨ ∴ ع ≈ ٩.٩ م/ث.</p></details></fieldset>
+<fieldset class="question"><legend>٧. ما معنى التغير في طاقة الوضع يساوي سالب الشغل؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>إذا بذلت القوة شغلًا موجبًا نقصت طاقة الوضع بمقداره، والعكس.</p></details></fieldset>
+<fieldset class="question"><legend>٨. جسم كتلته ١٠٠ جم على ارتفاع ٢ متر. احسب طاقة وضعه.</legend><details class="sol"><summary>شوف الإجابة</summary><p>ص = ٠.١ × ٩.٨ × ٢ = ١.٩٦ جول.</p></details></fieldset>
+<h3 class="grp">الديناميكا — القدرة</h3>
+<fieldset class="question"><legend>١. عرّف القدرة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>المعدل الزمني لبذل شغل، أي الشغل المبذول في وحدة الزمن: القدرة = ش ÷ ن.</p></details></fieldset>
+<fieldset class="question"><legend>٢. ما هي وحدة القدرة في النظام الدولي؟ وما تعريفها؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>الوات، وهو قدرة قوة تبذل شغلًا مقداره نيوتن-متر واحد في كل ثانية.</p></details></fieldset>
+<fieldset class="question"><legend>٣. كم وات في الحصان الواحد؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>١ حصان = ٧٥ ث كجم.م/ث = ٧٣٥ وات.</p></details></fieldset>
+<fieldset class="question"><legend>٤. اكتب العلاقة بين القدرة والقوة والسرعة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>القدرة = ق • ع = ق ع جتا ه.</p></details></fieldset>
+<fieldset class="question"><legend>٥. ما الفرق بين الشغل والقدرة؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>الشغل يُحسب بين لحظتين زمنيتين، أما القدرة فتُعيَّن عند لحظة معينة وهي معدل بذل الشغل.</p></details></fieldset>
+<fieldset class="question"><legend>٦. جسم يتحرك بقوة ٢٠ نيوتن في اتجاه السرعة ٥ م/ث. احسب القدرة.</legend><details class="sol"><summary>شوف الإجابة</summary><p>قد = ٢٠ × ٥ = ١٠٠ وات.</p></details></fieldset>
+<fieldset class="question"><legend>٧. آلة قدرتها ٥٠٠ وات. ما الشغل الذي تبذله في ٤ ثوان؟</legend><details class="sol"><summary>شوف الإجابة</summary><p>ش = ٥٠٠ × ٤ = ٢٠٠٠ جول.</p></details></fieldset>
+<fieldset class="question"><legend>٨. حوّل ٢ حصان إلى وات.</legend><details class="sol"><summary>شوف الإجابة</summary><p>٢ × ٧٣٥ = ١٤٧٠ وات.</p></details></fieldset>
+</section>
+
+</div>
+</main></div></div><footer class="footer">منهج الرياضيات للصف الثالث الثانوي</footer>
+<style>.nav-count{color:#8d97a8;font-size:11px}.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;font-size:13px;color:#c3cbd8}.opts span{background:#0e141e;border:1px solid #202b3b;border-radius:8px;padding:4px 9px}.q-src{margin:6px 0 0;font-size:11px;color:#8d97a8}.hero-card:after{content:"📐";transform:rotate(9deg)}</style>
+<script src="theme.js"></script>
+<script>
+const progressBar=document.getElementById('readingProgress');
+function updateReadingProgress(){
+  const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+  const percent=scrollable>0?(window.scrollY/scrollable)*100:0;
+  progressBar.style.width=Math.min(100,Math.max(0,percent))+'%';
+}
+window.addEventListener('scroll',updateReadingProgress,{passive:true});
+window.addEventListener('resize',updateReadingProgress);
+updateReadingProgress();
+const navLinks=[...document.querySelectorAll('#lessonNav a')];
+const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+      }
+    });
+  },{rootMargin:'-20% 0px -65% 0px'});
+  sections.forEach(section=>observer.observe(section));
+}
+</script>
+
+<script>
+document.querySelectorAll('button.checkQuiz').forEach(function(b){
+  b.addEventListener('click',function(){
+    var sec=b.closest('section');
+    var qs=[].slice.call(sec.querySelectorAll('fieldset.question'));
+    var ans=qs.map(function(q){return q.querySelector('input:checked')}).filter(Boolean);
+    var right=ans.filter(function(a){return a.dataset.correct==='yes'}).length;
+    var st=sec.querySelector('.qStatus');
+    if(st){st.textContent='صح: '+right+' من '+qs.length+' · لم تجب: '+(qs.length-ans.length);}
+  });
+});
+</script>
+
+<script type="module" src="visitor-tracker.js"></script>
+<script src="progress.js"></script>
+<script src="site-analytics.js" defer></script>
+
+<script src="math-official-data.js?v=2"></script>
+<script src="math-official-render.js?v=3"></script>
+<script src="math-azhar-data.js?v=2"></script>
+<script src="math-azhar-render.js?v=2"></script>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.branch-tab'));
+  var nav=document.getElementById('branchNav');
+  function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+  function branchOf(h){return (h||'').replace('#','').split('-')[0];}
+  function buildNav(b){
+    nav.innerHTML='';
+    var wrap=document.getElementById('branch-'+b);
+    if(!wrap) return;
+    [].slice.call(wrap.querySelectorAll('section.lesson-section')).forEach(function(sec){
+      var t=sec.querySelector('.section-title');
+      var n=sec.querySelectorAll('fieldset.question').length;
+      var a=document.createElement('a');
+      a.href='#'+sec.id;
+      a.innerHTML=(t?t.textContent:'')+(n?' <span class="nav-count">('+arNum(n)+')</span>':'');
+      nav.appendChild(a);
+    });
+  }
+  function show(b,push){
+    if(!document.getElementById('branch-'+b)) b='algebra';
+    tabs.forEach(function(t){t.classList.toggle('active',t.dataset.target===b);});
+    [].slice.call(document.querySelectorAll('.branch')).forEach(function(d){
+      d.hidden = d.dataset.branch!==b;
+    });
+    buildNav(b);
+    if(push){ history.replaceState(null,'','#'+b); }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  tabs.forEach(function(t){ t.addEventListener('click',function(){ show(t.dataset.target,true); }); });
+  var start=branchOf(location.hash);
+  var ok=document.getElementById('branch-'+start);
+  if(ok){ show(start,false); document.querySelectorAll('.branch').forEach(function(d){d.hidden=d.dataset.branch!==start;}); buildNav(start); tabs.forEach(function(t){t.classList.toggle('active',t.dataset.target===start);}); }
+  else { show('algebra',false); }
+  window.addEventListener('hashchange',function(){ var b=branchOf(location.hash); if(document.getElementById('branch-'+b)) show(b,false); });
+})();
+</script>
+</body>
+</html>
