@@ -165,8 +165,13 @@
     for (var i = 0; i < n; i++) if (!isQa(qs[i]) && answers[i] !== null) answered++;
     el("barTimer").textContent = fmt(remaining);
     el("barTimer").classList.toggle("warn", remaining <= 60 && !done);
-    var note = t("answered") + " <b>" + answered + "</b> " + t("of") + " <b>" + mcqN + "</b>";
-    if (essayN > 0) note += " · " + essayN + " " + t("qaOf");
+    var note = "";
+    if (mcqN > 0) {
+      note = t("answered") + " <b>" + answered + "</b> " + t("of") + " <b>" + mcqN + "</b>";
+      if (essayN > 0) note += " · " + essayN + " " + t("qaOf");
+    } else {
+      note = "<b>" + essayN + "</b> " + t("qaOf");
+    }
     el("barNote").innerHTML = note;
   }
 
@@ -191,11 +196,11 @@
     var pct = mcqN ? Math.round((score / mcqN) * 100) : 0;
     var used = Math.min(D.minutes * 60, Math.round((Date.now() - startedAt) / 1000));
     lastScore = { score: score, pct: pct, used: used };
-    saveAttempt(score, mcqN, used);
+    if (mcqN > 0) saveAttempt(score, mcqN, used);
 
     var best = readBest();
     var prev = best[D.ch] || null;
-    var isNew = !prev || pct > prev.pct || (pct === prev.pct && used < prev.used);
+    var isNew = mcqN > 0 && (!prev || pct > prev.pct || (pct === prev.pct && used < prev.used));
     if (isNew) {
       best[D.ch] = { score: score, total: mcqN, pct: pct, used: used, at: new Date().toISOString() };
       writeBest(best);
@@ -210,13 +215,13 @@
     res.hidden = false;
     res.innerHTML =
       "<h2>" + t("result") + "</h2>" +
-      '<div class="score-row"><span class="score-big">' + pct + '%</span>' +
+      (mcqN > 0 ? '<div class="score-row"><span class="score-big">' + pct + '%</span>' +
       '<span class="score-sub">' + score + " " + t("of") + " " + mcqN + " " + t("correctOf") + "</span></div>" +
-      "<p>" + t("msgs")[tier] + "</p>" +
+      "<p>" + t("msgs")[tier] + "</p>" : "") +
       (essayN > 0 ? '<p class="best-line">' + essayN + " " + t("qaOf") + " — " + t("qaLabel") + " " + (lang() === "en" ? "below in the review." : "تحت في المراجعة.") + "</p>" : "") +
       '<p class="best-line">' + (auto ? t("timeUp") + " " : "") +
-      t("usedTime") + ": " + fmt(used) + " · " +
-      (prev ? (isNew ? t("newBest") : t("best") + ": " + prev.pct + "%") : t("firstTime")) + "</p>";
+      t("usedTime") + ": " + fmt(used) +
+      (mcqN > 0 ? " · " + (prev ? (isNew ? t("newBest") : t("best") + ": " + prev.pct + "%") : t("firstTime")) : "") + "</p>";
 
     el("reviewWrap").hidden = false;
     renderReview();
