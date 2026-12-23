@@ -34,6 +34,7 @@
     "hadith-question-bank": "بنك أسئلة الحديث",
     "history-question-bank": "بنك أسئلة التاريخ",
     "inshaa-question-bank": "بنك أسئلة الإنشاء",
+    "math-question-bank": "بنك أسئلة الرياضيات",
     "mirath-question-bank": "بنك أسئلة الميراث",
     "mutalaa-question-bank": "بنك أسئلة المطالعة",
     "nahw-question-bank": "بنك أسئلة النحو",
