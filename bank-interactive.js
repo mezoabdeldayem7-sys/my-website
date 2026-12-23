@@ -193,8 +193,8 @@
     head.appendChild(tEl);
     head.appendChild(sEl);
     card.appendChild(head);
-    var figs = [].slice.call(fs.querySelectorAll("figure"));
-    if (!figs.length) figs = [].slice.call(fs.querySelectorAll("img, svg"));
+    var figs = [].slice.call(d.querySelectorAll("figure"));
+    if (!figs.length) figs = [].slice.call(d.querySelectorAll("img, svg"));
     figs.forEach(function (n) { card.appendChild(n.cloneNode(true)); });
     if (isProp) card.appendChild(propNote());
     else if (isOfficialSection(d)) card.appendChild(officialNote());
