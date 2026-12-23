@@ -200,7 +200,8 @@
     else if (isOfficialSection(d)) card.appendChild(officialNote());
 
     var FIGMAP = window.__MZK_BANK_FIGS__ || [];
-    var figEl = d.querySelector("figure");
+    /* الشكل اترسم خلاص في اللوب اللي فوق — من غير كده بيتكرر مرتين في نفس الكارت */
+    var figEl = figs.length ? null : d.querySelector("figure");
     var figData = null;
     if (!figEl && FIGMAP.length) {
       for (var fi = 0; fi < FIGMAP.length; fi += 1) {
