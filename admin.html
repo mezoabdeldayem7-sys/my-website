@@ -295,6 +295,9 @@ body.light-mode .dash-dot{stroke:#fff}
       <button class="nav-item" data-section="users"><span>♙</span> إدارة الطلاب</button>
       <button class="nav-item" data-section="codes"><span>▦</span> أكواد الاشتراك</button>
       <button class="nav-item" data-section="payments"><span>◈</span> طلبات الدفع</button>
+      <button class="nav-item" data-section="paid"><span>◍</span> مين دفع</button>
+      <button class="nav-item" data-section="revenue"><span>▲</span> الدخل الشهري</button>
+      <button class="nav-item" data-section="offers"><span>★</span> العروض</button>
       <button class="nav-item" data-section="ads"><span>▣</span> الإعلانات</button>
       <button class="nav-item" data-section="teachers"><span>✧</span> المدرسون والسناتر</button>
       <button class="nav-item" data-section="banks"><span>▤</span> بنوك الأسئلة</button>
@@ -499,6 +502,9 @@ body.light-mode .dash-dot{stroke:#fff}
       <section class="dashboard-section hidden" id="section-users"></section>
       <section class="dashboard-section hidden" id="section-codes"></section>
       <section class="dashboard-section hidden" id="section-payments"></section>
+      <section class="dashboard-section hidden" id="section-paid"></section>
+      <section class="dashboard-section hidden" id="section-revenue"></section>
+      <section class="dashboard-section hidden" id="section-offers"></section>
       <section class="dashboard-section hidden" id="section-teachers"></section>
       <section class="dashboard-section hidden" id="section-banks"></section>
       <section class="dashboard-section hidden" id="section-reports">
@@ -798,7 +804,7 @@ function applyAdminTheme(theme) {
 const sectionTitles = {
   dash:"لوحة القيادة",overview:"الرئيسية",content:"المواد والدروس",users:"إدارة الطلاب",ads:"الإعلانات",
   teachers:"المدرسون والسناتر",banks:"بنوك الأسئلة",quizzes:"الاختبارات والأسئلة",
-  reports:"الإحصائيات والتقارير",settings:"إعدادات الموقع",security:"الصلاحيات والأمان"
+  paid:"مين دفع",revenue:"الدخل الشهري",offers:"العروض",reports:"الإحصائيات والتقارير",settings:"إعدادات الموقع",security:"الصلاحيات والأمان"
 };
 
 function openSection(name) {
@@ -1668,7 +1674,8 @@ async function loadAds() {
       .order("created_at", { ascending: false });
 
     if (error) throw error;
-    adsCache = data || [];
+    /* العروض بتتخزن في نفس جدول ads بplacement يبدأ بـ offer: — بتظهر في تبويب «العروض» مش هنا */
+    adsCache = (data || []).filter(ad => !/^offer:/.test(String(ad.placement || "")));
     renderAds();
   } catch (error) {
     host.innerHTML = `<div class="notice error">${escapeHtml(friendlyError(error))}<br>تحقق من اتصال Supabase وسياسات صلاحيات جدول ads.</div>`;
@@ -2637,6 +2644,6 @@ updateLivePreview();
 <!-- أقسام اللوحة الجديدة: المواد والدروس، المدرسون والسناتر، الاختبارات، الإعدادات، الصلاحيات، المستخدمون -->
 <script src="admin-banks.js?v=1"></script>
 <script src="admin-content.js?v=1"></script>
-<script type="module" src="admin-sections.js?v=15"></script>
+<script type="module" src="admin-sections.js?v=16"></script>
 </body>
 </html>

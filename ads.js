@@ -1130,6 +1130,252 @@
     return list;
   }
 
+  /* ==========================================================
+     العروض (بانر ترويجي متحكم فيه من لوحة الأدمن)
+     - العرض سطر في نفس جدول ads، وplacemant بتاعه بيبدأ بـ "offer:"
+       وبعده الصفحات المختارة: all / home / lesson / banks / exams
+       أو اسم صفحة زي lesson3-explained.
+     - محرك الإعلانات العادي بيتجاهل أي placement مش معروف، فمفيش تعارض.
+     - بيختفي لوحده بعد تاريخ النهاية، وبيظهر أكتر من عرض في نفس الوقت
+       (بيتبدلوا لوحدهم كل شوية)، والطالب يقدر يقفل.
+     ========================================================== */
+  var OFFER_PREFIX = "offer:";
+  var OFFER_MS = 8000;
+  var offerTimer = null;
+
+  function offerEsc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function offerTokens(ad) {
+    var raw = String((ad && ad.placement) || "");
+    if (raw.indexOf(OFFER_PREFIX) !== 0) return null;
+    return listOf(raw.slice(OFFER_PREFIX.length)) || [];
+  }
+
+  function isOffer(ad) {
+    return offerTokens(ad) !== null;
+  }
+
+  function offerOnPage(ad, file) {
+    var tokens = offerTokens(ad);
+    if (!tokens || !tokens.length) return false;
+    var kind = pageKind();
+    var bare = String(file || "").replace(/\.html?$/i, "").toLowerCase();
+    for (var i = 0; i < tokens.length; i += 1) {
+      var t = String(tokens[i] || "").toLowerCase().replace(/^\/+/, "").replace(/\.html?$/i, "");
+      if (!t) continue;
+      if (t === "all") return true;
+      if (t === "home" && kind === "home") return true;
+      if (t === "lesson" && kind === "lesson") return true;
+      if (t === "exams" && (kind === "exams" || bare.indexOf("exam") !== -1)) return true;
+      if (t === "banks" && (kind === "bank" || /question-bank$/.test(bare) || bare === "nusus-appendix")) return true;
+      if (t === bare) return true;
+    }
+    return false;
+  }
+
+  function offerClosed(id) {
+    return sessionGet("mzk-offer-closed:" + id) === "1";
+  }
+
+  function addOfferStyles() {
+    if (document.getElementById("mzk-offer-styles")) return;
+    var style = document.createElement("style");
+    style.id = "mzk-offer-styles";
+    style.textContent = [
+      ".mzk-offers{display:block;width:100%;max-width:1120px;margin:16px auto 0;padding:0 12px;box-sizing:border-box;direction:rtl;text-align:right;font-family:inherit}",
+      ".mzk-offer{position:relative;border:1px solid rgba(233,196,106,.45);border-radius:18px;overflow:hidden;background:linear-gradient(135deg,rgba(233,196,106,.16),rgba(233,196,106,.04));box-shadow:0 10px 26px rgba(0,0,0,.12)}",
+      ".mzk-offer+.mzk-offer{margin-top:10px}",
+      ".mzk-offer-in{display:flex;align-items:center;gap:14px;padding:14px 16px 14px 46px}",
+      ".mzk-offer-img{flex:none;width:118px;height:118px;border-radius:14px;object-fit:cover;display:block;border:1px solid rgba(233,196,106,.3)}",
+      ".mzk-offer-txt{min-width:0;flex:1}",
+      ".mzk-offer-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;color:#141008;background:linear-gradient(135deg,#e9c46a,#d9a441);padding:2px 9px;border-radius:20px;margin-bottom:6px}",
+      ".mzk-offer-txt h3{margin:0 0 4px;font-size:17px;line-height:1.55;color:inherit}",
+      ".mzk-offer-txt p{margin:0;font-size:13.5px;line-height:1.85;opacity:.86}",
+      ".mzk-offer-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:9px 18px;border-radius:12px;background:linear-gradient(135deg,#e9c46a,#d9a441);color:#141008;font-weight:800;font-size:13.5px;text-decoration:none;border:0}",
+      ".mzk-offer-x{position:absolute;top:9px;left:9px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(233,196,106,.35);background:rgba(11,18,32,.55);color:#fff;font-size:14px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}",
+      ".mzk-offer-dots{display:flex;gap:7px;align-items:center;justify-content:center;margin-top:8px}",
+      ".mzk-offer-dot{width:8px;height:8px;border-radius:50%;background:rgba(233,196,106,.35);border:0;padding:0;cursor:pointer}",
+      ".mzk-offer-dot.on{background:#e9c46a}",
+      "@media(max-width:560px){",
+      "  .mzk-offers{margin-top:10px;padding:0 10px}",
+      "  .mzk-offer-in{flex-direction:column;align-items:stretch;gap:10px;padding:12px}",
+      "  .mzk-offer-img{width:100%;height:148px;border-radius:12px}",
+      "  .mzk-offer-txt h3{font-size:16px}",
+      "  .mzk-offer-cta{width:100%;margin-top:12px;padding:11px 14px}",
+      "  .mzk-offer-x{top:8px;left:8px}",
+      "}"
+    ].join("\n");
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  function offerHost() {
+    var host = document.getElementById("mzk-offers-host");
+    if (host) return host;
+    host = document.createElement("div");
+    host.id = "mzk-offers-host";
+    host.className = "mzk-offers";
+    host.setAttribute("role", "region");
+    host.setAttribute("aria-label", "عرض");
+    var main = findMain();
+    if (main) main.insertBefore(host, main.firstChild);
+    else {
+      var body = document.body || document.documentElement;
+      body.insertBefore(host, body.firstChild);
+    }
+    return host;
+  }
+
+  function offerCard(ad) {
+    var card = document.createElement("div");
+    card.className = "mzk-offer";
+    card.setAttribute("data-offer-id", String(ad.id || ""));
+    var image = safeImage(ad.image_url);
+    var link = safeLink(ad.link_url);
+    var title = String(ad.title || "").trim();
+    var text = String(ad.description || "").trim();
+    card.innerHTML =
+      '<button class="mzk-offer-x" type="button" aria-label="إغلاق العرض">✕</button>' +
+      '<div class="mzk-offer-in">' +
+        (image ? '<img class="mzk-offer-img" alt="" loading="lazy" src="' + offerEsc(image) + '">' : "") +
+        '<div class="mzk-offer-txt">' +
+          '<span class="mzk-offer-tag">عرض</span>' +
+          (title ? "<h3>" + offerEsc(title) + "</h3>" : "") +
+          (text ? "<p>" + offerEsc(text) + "</p>" : "") +
+          (link ? '<a class="mzk-offer-cta" href="' + offerEsc(link) + '" target="_blank" rel="noopener">اعرف أكتر</a>' : "") +
+        "</div>" +
+      "</div>";
+    return card;
+  }
+
+  function renderOffers(rows, now, file) {
+    var offers = (rows || []).filter(function (ad) {
+      return isOffer(ad) && isLive(ad, now) && matchesDevice(ad, deviceKind()) && offerOnPage(ad, file);
+    });
+
+    var existing = document.getElementById("mzk-offers-host");
+    if (!offers.length) {
+      if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+      return;
+    }
+
+    offers = offers.filter(function (ad) { return !offerClosed(ad.id); });
+    if (!offers.length) {
+      if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+      return;
+    }
+
+    offers.sort(function (a, b) {
+      var da = boundary(a.start_at, false), db = boundary(b.start_at, false);
+      return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
+    });
+
+    addOfferStyles();
+    var host = offerHost();
+    host.innerHTML = "";
+
+    var cards = [];
+    offers.forEach(function (ad) {
+      var card = offerCard(ad);
+      var btn = card.querySelector(".mzk-offer-x");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          sessionSet("mzk-offer-closed:" + ad.id, "1");
+          card.parentNode && card.parentNode.removeChild(card);
+          var left = host.querySelectorAll(".mzk-offer");
+          if (!left.length && host.parentNode) { host.parentNode.removeChild(host); return; }
+          refreshDots(host);
+          showOffer(host, 0);
+          restartOfferTimer(host);
+        });
+      }
+      host.appendChild(card);
+      cards.push(card);
+    });
+
+    refreshDots(host);
+    showOffer(host, 0);
+    restartOfferTimer(host);
+  }
+
+  /* النقاط تحت البانر: بتتبني من جديد بعد أي إغلاق */
+  function refreshDots(host) {
+    var old = host.querySelector(".mzk-offer-dots");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var cards = host.querySelectorAll(".mzk-offer");
+    if (cards.length < 2) return;
+    var dots = document.createElement("div");
+    dots.className = "mzk-offer-dots";
+    for (var i = 0; i < cards.length; i += 1) {
+      var dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "mzk-offer-dot" + (i === 0 ? " on" : "");
+      dot.setAttribute("aria-label", "العرض " + (i + 1));
+      dot.setAttribute("data-dot", String(i));
+      dots.appendChild(dot);
+    }
+    dots.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || target.getAttribute("data-dot") === null) return;
+      showOffer(host, Number(target.getAttribute("data-dot")));
+      restartOfferTimer(host);
+    });
+    host.appendChild(dots);
+  }
+
+  function showOffer(host, index) {
+    var cards = host.querySelectorAll(".mzk-offer");
+    if (!cards.length) return;
+    var at = Math.max(0, Math.min(index, cards.length - 1));
+    for (var i = 0; i < cards.length; i += 1) {
+      cards[i].style.display = i === at ? "" : "none";
+    }
+    var dots = host.querySelectorAll(".mzk-offer-dot");
+    for (var j = 0; j < dots.length; j += 1) {
+      dots[j].className = "mzk-offer-dot" + (j === at ? " on" : "");
+    }
+    host.setAttribute("data-current", String(at));
+  }
+
+  function restartOfferTimer(host) {
+    if (offerTimer) { clearInterval(offerTimer); offerTimer = null; }
+    if (host.querySelectorAll(".mzk-offer").length < 2) return;
+    offerTimer = setInterval(function () {
+      var cards = host.querySelectorAll(".mzk-offer");
+      if (cards.length < 2) { clearInterval(offerTimer); offerTimer = null; return; }
+      var current = Number(host.getAttribute("data-current") || 0);
+      showOffer(host, (current + 1) % cards.length);
+    }, OFFER_MS);
+  }
+
+  /* معاينة من غير نشر: بتتنادى من صفحة الأدمن أو من أي مكان */
+  function previewOffer(ad) {
+    var fake = {
+      id: "preview",
+      placement: "offer:all",
+      title: ad && ad.title,
+      description: ad && ad.description,
+      image_url: ad && ad.image_url,
+      link_url: ad && ad.link_url
+    };
+    addOfferStyles();
+    var old = document.getElementById("mzk-offers-host");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var host = offerHost();
+    host.innerHTML = "";
+    host.appendChild(offerCard(fake));
+    var btn = host.querySelector(".mzk-offer-x");
+    if (btn) btn.addEventListener("click", function () {
+      if (host.parentNode) host.parentNode.removeChild(host);
+    });
+    return true;
+  }
+
+  window.SiteOffers = { preview: previewOffer, isOffer: isOffer };
+
   function start(rows) {
     if (started) return;
     started = true;
@@ -1179,6 +1425,8 @@
 
       mount(placement, list);
     });
+
+    renderOffers(rows, now, file);
   }
 
   function cleanup() {

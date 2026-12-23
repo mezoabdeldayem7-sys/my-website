@@ -1637,6 +1637,655 @@ async function enhanceOverview() {
   load();
 }
 
+/* =================  مين دفع + الدخل الشهري  ================= */
+const AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+
+function cairoMonthKey(value) {
+  if (!value) return "";
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit" }).formatToParts(new Date(value));
+    const y = (parts.find(p => p.type === "year") || {}).value || "";
+    const m = (parts.find(p => p.type === "month") || {}).value || "";
+    return y && m ? y + "-" + m : "";
+  } catch (e) { return ""; }
+}
+
+function monthLabel(key) {
+  if (!key) return "من غير تاريخ";
+  const bits = String(key).split("-");
+  return (AR_MONTHS[Number(bits[1]) - 1] || bits[1]) + " " + bits[0];
+}
+
+function fmtDay(v) {
+  if (!v) return "—";
+  try { return new Date(v).toLocaleDateString("ar-EG", { year: "numeric", month: "2-digit", day: "2-digit" }); }
+  catch (e) { return "—"; }
+}
+
+function moneyEgp(v) {
+  if (v == null || v === "") return "—";
+  return num(Math.round(Number(v))) + " جنيه";
+}
+
+function codeStateLabel(c) {
+  if (!c) return "مفيش كود";
+  if (c.revoked) return "ملغي";
+  if (c.used_by_email) return "مستخدم";
+  if (c.expires_at && new Date(c.expires_at) < new Date()) return "منتهي";
+  return "متاح";
+}
+
+function mountPaid(container) {
+  const p = "pd";
+
+  container.innerHTML = `
+    <section class="card">
+      <div class="toolbar">
+        <div><h2 style="margin:0">مين دفع</h2>
+          <div class="smallmuted">كل حساب فاتح بنك دلوقتي أو كان فاتح — من طلب دفع، أو فتح يدوي، أو كود اشتراك.</div></div>
+        <button class="btn secondary" id="${p}-refresh" type="button">تحديث</button>
+      </div>
+      <div class="stats-grid" style="margin-bottom:14px">
+        <article class="stat-card"><span>مشتركين نشطين</span><strong id="${p}-cActive">—</strong><small>الفتح لسه شغال</small></article>
+        <article class="stat-card"><span>إجمالي المدفوع</span><strong id="${p}-cPaid">—</strong><small>من طلبات الدفع المؤكدة</small></article>
+        <article class="stat-card"><span>دفع من غير فتح</span><strong id="${p}-cOrphan">—</strong><small>اتأكد ومحصلش فتح</small></article>
+        <article class="stat-card"><span>أكواد متفعلة</span><strong id="${p}-cCodes">—</strong><small>اتستخدمت على حسابات</small></article>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px">
+        <label class="smallmuted">الشهر<select id="${p}-month"></select></label>
+        <label class="smallmuted">المادة<select id="${p}-scope"></select></label>
+        <label class="smallmuted">بحث بالاسم أو الإيميل أو الكود<input id="${p}-search" type="search" placeholder="اكتب اسم أو إيميل أو كود"></label>
+      </div>
+      <div id="${p}-msg"></div>
+      <div id="${p}-list"><div class="smallmuted">بتحميل…</div></div>
+    </section>`;
+
+  let allRows = [];
+  let totals = { paid: 0, payments: 0 };
+
+  function buildRows(grants, payments, codes) {
+    const byEmail = {};
+    payments.forEach(r => {
+      const key = String(r.email || "").toLowerCase();
+      if (!key) return;
+      (byEmail[key] = byEmail[key] || []).push(r);
+    });
+    const opened = {};
+    const out = grants.map(g => {
+      const email = String(g.user_email || "").toLowerCase();
+      opened[email + "|" + String(g.scope || "")] = true;
+      const list = (byEmail[email] || []).slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      const match = list.find(r => r.scope === g.scope) || list[0] || null;
+      const code = codes
+        .filter(c => String(c.used_by_email || "").toLowerCase() === email)
+        .filter(c => g.scope === "*" || c.scope === g.scope || c.scope === "*")
+        .sort((a, b) => new Date(b.used_at || 0) - new Date(a.used_at || 0))[0] || null;
+      const ends = g.ends_at ? new Date(g.ends_at) : null;
+      const days = ends ? Math.ceil((ends.getTime() - Date.now()) / 86400000) : null;
+      const paidAt = match ? match.created_at : null;
+      return {
+        name: g.user_name || "", email: g.user_email || "", scope: g.scope || "",
+        source: g.source || "", startsAt: g.starts_at || null, endsAt: g.ends_at || null,
+        days: days, amount: match ? Number(match.price_egp || 0) : null,
+        paidAt: paidAt, payMonth: cairoMonthKey(paidAt || g.starts_at),
+        code: code ? code.code : "", codeStatus: codeStateLabel(code), orphan: false
+      };
+    });
+    payments.forEach(r => {
+      const key = String(r.email || "").toLowerCase() + "|" + String(r.scope || "");
+      if (opened[key]) return;
+      out.push({
+        name: r.name || "", email: r.email || "", scope: r.scope || "", source: "payment",
+        startsAt: null, endsAt: null, days: null, amount: Number(r.price_egp || 0),
+        paidAt: r.created_at, payMonth: cairoMonthKey(r.created_at),
+        code: "", codeStatus: "—", orphan: true
+      });
+    });
+    return out;
+  }
+
+  function fillFilters() {
+    const monthSel = $(`${p}-month`);
+    const scopeSel = $(`${p}-scope`);
+    const months = Array.from(new Set(allRows.map(r => r.payMonth).filter(Boolean))).sort().reverse();
+    const scopes = Array.from(new Set(allRows.map(r => r.scope).filter(Boolean)));
+    monthSel.innerHTML = '<option value="">كل الشهور</option>' + months.map(m => `<option value="${esc(m)}">${esc(monthLabel(m))}</option>`).join("");
+    scopeSel.innerHTML = '<option value="">كل المواد</option>' + scopes.map(s => `<option value="${esc(s)}">${esc(bankLabel(s))}</option>`).join("");
+  }
+
+  function render() {
+    const host = $(`${p}-list`);
+    const month = ($(`${p}-month`) || {}).value || "";
+    const scope = ($(`${p}-scope`) || {}).value || "";
+    const q = (($(`${p}-search`) || {}).value || "").trim().toLowerCase();
+
+    const rows = allRows.filter(r => {
+      if (month && r.payMonth !== month) return false;
+      if (scope && r.scope !== scope) return false;
+      if (q) {
+        const hay = [r.name, r.email, r.code].join(" ").toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    $(`${p}-cActive`).textContent = num(allRows.filter(r => r.days != null && r.days > 0).length);
+    $(`${p}-cPaid`).textContent = moneyEgp(totals.paid);
+    $(`${p}-cOrphan`).textContent = num(allRows.filter(r => r.orphan).length);
+    $(`${p}-cCodes`).textContent = num(allRows.filter(r => r.code).length);
+
+    if (!allRows.length) {
+      host.innerHTML = '<div class="notice">مفيش حسابات مفتوحة ولا مدفوعات لحد الآن. أول ما حد يفتح بنك (بكود أو فتح يدوي) أو يتأكد طلب دفع، هيظهر هنا.</div>';
+      return;
+    }
+    if (!rows.length) {
+      host.innerHTML = '<div class="notice">مفيش نتائج بالفلاتر دي.</div>';
+      return;
+    }
+
+    rows.sort((a, b) => new Date(b.paidAt || b.startsAt || 0) - new Date(a.paidAt || a.startsAt || 0));
+
+    host.innerHTML = rows.map(r => {
+      const active = r.days != null && r.days > 0;
+      const badge = r.orphan
+        ? { text: "دفع من غير فتح", cls: "bad" }
+        : active ? { text: "نشط", cls: "ok" } : { text: "منتهي", cls: "bad" };
+      const sourceText = r.orphan ? "طلب دفع مؤكد"
+        : r.source === "manual" ? "فتح يدوي"
+        : r.code ? "بكود اشتراك" : "بكود";
+      return `<article class="st-card">
+        <div class="st-top">
+          <div>
+            <div class="st-name">${esc(r.name || "من غير اسم")}</div>
+            <div class="st-mail" dir="ltr">${esc(r.email || "—")}</div>
+          </div>
+          <span class="st-badge ${badge.cls}">${badge.text}</span>
+        </div>
+        <div class="st-meta">
+          <span class="st-chip">${esc(bankLabel(r.scope))}</span>
+          <span class="st-chip">${r.amount == null ? "مبلغ مش مسجل" : esc(moneyEgp(r.amount))}</span>
+          <span class="st-chip">${r.paidAt ? "دفع " + esc(fmtDay(r.paidAt)) : "فتح " + esc(fmtDay(r.startsAt))}</span>
+          <span class="st-chip">${esc(sourceText)}</span>
+          <span class="st-chip">${r.code ? "كود " + esc(r.codeStatus) + " (" + esc(r.code) + ")" : "كود: —"}</span>
+          <span class="st-chip">${r.days == null ? "—" : (r.days > 0 ? "فاضل " + num(r.days) + " يوم" : "خلص من " + num(Math.abs(r.days)) + " يوم")}</span>
+        </div>
+        <div class="st-foot"><div class="smallmuted">${r.endsAt ? "الفتح لحد " + esc(fmtDay(r.endsAt)) : "مفيش فتح مسجل على الحساب ده"}</div></div>
+      </article>`;
+    }).join("");
+  }
+
+  async function load() {
+    note(`${p}-msg`, "");
+    $(`${p}-list`).innerHTML = '<div class="smallmuted">بتحميل…</div>';
+    try {
+      const [g, pay, codes] = await Promise.all([
+        sb.rpc("admin_list_grants", { p_search: null }),
+        sb.rpc("admin_list_payment_requests", { p_status: null }),
+        sb.rpc("admin_list_codes", { p_search: null })
+      ]);
+      if (g.error) throw g.error;
+      const grants = g.data || [];
+      const payments = pay.error ? [] : (pay.data || []).filter(r => r.status === "approved");
+      const codeRows = codes.error ? [] : (codes.data || []);
+      if (pay.error) note(`${p}-msg`, "مش قادر أقرا طلبات الدفع: " + describe(pay.error), "error");
+      totals.paid = payments.reduce((sum, r) => sum + Number(r.price_egp || 0), 0);
+      totals.payments = payments.length;
+      allRows = buildRows(grants, payments, codeRows);
+      fillFilters();
+      render();
+    } catch (e) {
+      $(`${p}-list`).innerHTML = `<div class="notice error">${esc(describe(e))}</div>`;
+    }
+  }
+
+  $(`${p}-refresh`).addEventListener("click", load);
+  [`${p}-month`, `${p}-scope`].forEach(id => { const el = $(id); if (el) el.addEventListener("change", render); });
+  const search = $(`${p}-search`);
+  if (search) search.addEventListener("input", () => { clearTimeout(load._t); load._t = setTimeout(render, 250); });
+
+  load();
+  return { load: load };
+}
+
+function mountRevenue(container) {
+  const p = "rv";
+
+  container.innerHTML = `
+    <section class="card">
+      <div class="toolbar">
+        <div><h2 style="margin:0">الدخل الشهري</h2>
+          <div class="smallmuted">أرقام من طلبات الدفع المؤكدة بس — مفيش أرقام تقديرية.</div></div>
+        <button class="btn secondary" id="${p}-refresh" type="button">تحديث</button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>دخل الشهر الحالي</span><strong id="${p}-now">—</strong><small id="${p}-nowSub">—</small></article>
+        <article class="stat-card"><span>الشهر اللي فات</span><strong id="${p}-prev">—</strong><small id="${p}-prevSub">—</small></article>
+        <article class="stat-card"><span>الفرق</span><strong id="${p}-diff">—</strong><small id="${p}-diffSub">—</small></article>
+        <article class="stat-card"><span>إجمالي كل الشهور</span><strong id="${p}-total">—</strong><small id="${p}-totalSub">—</small></article>
+      </div>
+      <div id="${p}-msg"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 4px">آخر ٦ شهور</h2>
+      <div class="smallmuted" style="margin-bottom:14px">الطول بالنسبة لأعلى شهر في الستة.</div>
+      <div id="${p}-bars" style="display:flex;align-items:flex-end;gap:10px;height:190px;overflow-x:auto;padding-bottom:6px"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 4px">تفصيل بالمادة</h2>
+      <div class="smallmuted" style="margin-bottom:12px">الشهر الحالي مقابل إجمالي كل الشهور.</div>
+      <div id="${p}-scopes" style="overflow-x:auto"></div>
+    </section>`;
+
+  function barChart(months, values) {
+    const host = $(`${p}-bars`);
+    const max = Math.max.apply(null, values.concat([1]));
+    host.innerHTML = months.map((m, i) => {
+      const v = values[i] || 0;
+      const h = Math.max(v > 0 ? 8 : 2, Math.round((v / max) * 150));
+      const on = i === months.length - 1;
+      return `<div style="flex:1 1 0;min-width:58px;text-align:center">
+        <div style="font-size:12px;margin-bottom:6px;white-space:nowrap">${v ? esc(num(v)) : "٠"}</div>
+        <div style="height:${h}px;border-radius:8px 8px 4px 4px;background:${on ? "linear-gradient(180deg,var(--gold),var(--gold2))" : "rgba(233,196,106,.32)"}"></div>
+        <div class="smallmuted" style="margin-top:6px;font-size:11px;white-space:nowrap">${esc(monthLabel(m))}</div>
+      </div>`;
+    }).join("");
+  }
+
+  async function load() {
+    note(`${p}-msg`, "");
+    try {
+      const { data, error } = await sb.rpc("admin_list_payment_requests", { p_status: null });
+      if (error) throw error;
+      const approved = (data || []).filter(r => r.status === "approved");
+      const byMonth = {};
+      const byScope = {};
+      approved.forEach(r => {
+        const key = cairoMonthKey(r.created_at);
+        const amount = Number(r.price_egp || 0);
+        if (!byMonth[key]) byMonth[key] = { sum: 0, count: 0 };
+        byMonth[key].sum += amount;
+        byMonth[key].count += 1;
+        const s = r.scope || "*";
+        if (!byScope[s]) byScope[s] = { now: { sum: 0, count: 0 }, all: { sum: 0, count: 0 } };
+        byScope[s].all.sum += amount;
+        byScope[s].all.count += 1;
+      });
+
+      const nowKey = cairoMonthKey(new Date().toISOString());
+      const nowDate = new Date();
+      const prevDate = new Date(nowDate.getFullYear(), nowDate.getMonth() - 1, 15);
+      const prevKey = cairoMonthKey(prevDate.toISOString());
+
+      approved.forEach(r => {
+        const key = cairoMonthKey(r.created_at);
+        const s = r.scope || "*";
+        if (key === nowKey) { byScope[s].now.sum += Number(r.price_egp || 0); byScope[s].now.count += 1; }
+      });
+
+      const nowSum = (byMonth[nowKey] || { sum: 0 }).sum;
+      const prevSum = (byMonth[prevKey] || { sum: 0 }).sum;
+      const totalSum = approved.reduce((a, r) => a + Number(r.price_egp || 0), 0);
+
+      $(`${p}-now`).textContent = moneyEgp(nowSum);
+      $(`${p}-nowSub`).textContent = num((byMonth[nowKey] || { count: 0 }).count) + " دفعة — " + monthLabel(nowKey);
+      $(`${p}-prev`).textContent = moneyEgp(prevSum);
+      $(`${p}-prevSub`).textContent = num((byMonth[prevKey] || { count: 0 }).count) + " دفعة — " + monthLabel(prevKey);
+      $(`${p}-total`).textContent = moneyEgp(totalSum);
+      $(`${p}-totalSub`).textContent = num(approved.length) + " دفعة مؤكدة";
+
+      const diff = nowSum - prevSum;
+      $(`${p}-diff`).textContent = (diff > 0 ? "+" : diff < 0 ? "−" : "") + moneyEgp(Math.abs(diff));
+      let pct = "—";
+      if (prevSum > 0) pct = Math.round((diff / prevSum) * 100) + "%";
+      else if (nowSum > 0) pct = "أول شهر فيه دخل";
+      $(`${p}-diffSub`).textContent = pct;
+
+      const months = [];
+      for (let i = 5; i >= 0; i -= 1) {
+        const d = new Date(nowDate.getFullYear(), nowDate.getMonth() - i, 15);
+        months.push(cairoMonthKey(d.toISOString()));
+      }
+      barChart(months, months.map(m => (byMonth[m] || { sum: 0 }).sum));
+
+      const scopeKeys = Object.keys(byScope);
+      if (!scopeKeys.length) {
+        $(`${p}-scopes`).innerHTML = '<div class="notice">مفيش مدفوعات مؤكدة لحد الآن، فمفيش تفصيل بالمادة. الفتح اليدوي والأكواد مش مسجل عليهم مبلغ، عشان كده مش داخلين في الدخل.</div>';
+      } else {
+        scopeKeys.sort((a, b) => byScope[b].all.sum - byScope[a].all.sum);
+        $(`${p}-scopes`).innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:13.5px">
+          <thead><tr style="text-align:right">
+            <th style="padding:8px;border-bottom:1px solid var(--line)">المادة</th>
+            <th style="padding:8px;border-bottom:1px solid var(--line)">الشهر الحالي</th>
+            <th style="padding:8px;border-bottom:1px solid var(--line)">عدد</th>
+            <th style="padding:8px;border-bottom:1px solid var(--line)">إجمالي</th>
+            <th style="padding:8px;border-bottom:1px solid var(--line)">عدد</th>
+          </tr></thead>
+          <tbody>${scopeKeys.map(s => `<tr>
+            <td style="padding:8px;border-bottom:1px solid var(--line)">${esc(bankLabel(s))}</td>
+            <td style="padding:8px;border-bottom:1px solid var(--line)">${esc(moneyEgp(byScope[s].now.sum))}</td>
+            <td style="padding:8px;border-bottom:1px solid var(--line)">${num(byScope[s].now.count)}</td>
+            <td style="padding:8px;border-bottom:1px solid var(--line)">${esc(moneyEgp(byScope[s].all.sum))}</td>
+            <td style="padding:8px;border-bottom:1px solid var(--line)">${num(byScope[s].all.count)}</td>
+          </tr>`).join("")}</tbody>
+        </table>`;
+      }
+
+      if (!approved.length) {
+        note(`${p}-msg`, "مفيش طلبات دفع مؤكدة لحد الآن. أول ما تأكد طلب من «طلبات الدفع» هيتحسب هنا على طول.", "");
+      }
+    } catch (e) {
+      $(`${p}-msg`).innerHTML = `<div class="notice error">${esc(describe(e))}</div>`;
+    }
+  }
+
+  $(`${p}-refresh`).addEventListener("click", load);
+  load();
+  return { load: load };
+}
+
+/* =================  العروض (بانر للطالب)  =================
+   العروض بتتخزن في نفس جدول ads بplacement يبدأ بـ "offer:"
+   وبعده الصفحات: all / home / lesson / banks / exams أو اسم صفحة.
+   محرك الإعلانات في ads.js هو اللي بيرسم البانر للطالب. */
+const OFFER_GROUPS = [
+  ["all", "كل الصفحات"],
+  ["home", "الصفحة الرئيسية"],
+  ["lesson", "صفحات الدروس"],
+  ["banks", "بنوك الأسئلة"],
+  ["exams", "الاختبارات"]
+];
+
+function offerStatus(ad) {
+  const now = new Date();
+  if (ad.active !== true) return { text: "موقوف", cls: "bad" };
+  if (String(ad.status || "") !== "published") return { text: "مسودة", cls: "" };
+  if (ad.start_at && new Date(ad.start_at) > now) return { text: "لسه مبدأش", cls: "" };
+  if (ad.end_at) {
+    const end = new Date(ad.end_at);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(ad.end_at))) end.setHours(23, 59, 59, 999);
+    if (now > end) return { text: "منتهي", cls: "bad" };
+  }
+  return { text: "شغال", cls: "ok" };
+}
+
+function mountOffers(container) {
+  const p = "of";
+  let currentImage = "";
+  let cache = [];
+
+  container.innerHTML = `
+    <section class="card">
+      <div class="toolbar">
+        <div><h2 style="margin:0" id="${p}-formTitle">عرض جديد</h2>
+          <div class="smallmuted">بانر بيظهر للطالب في الصفحات اللي تختارها، بيختفي لوحده بعد تاريخ النهاية، والطالب يقدر يقفله.</div></div>
+      </div>
+      <form id="${p}-form">
+        <input id="${p}-id" type="hidden">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+          <label class="smallmuted">عنوان العرض *<input id="${p}-title" maxlength="90" required placeholder="مثال: عرض الافتتاح"></label>
+          <label class="smallmuted">لينك الزرار (اختياري)<input id="${p}-link" type="url" placeholder="https://..."></label>
+          <label class="smallmuted">من تاريخ<input id="${p}-start" type="date"></label>
+          <label class="smallmuted">لتاريخ<input id="${p}-end" type="date"></label>
+        </div>
+        <label class="smallmuted" style="display:block;margin-top:12px">نص العرض<textarea id="${p}-desc" maxlength="300" rows="3" placeholder="سطر أو اتنين يوضحوا العرض"></textarea></label>
+        <div style="margin-top:12px">
+          <label class="smallmuted">صورة العرض (اختياري)<input id="${p}-file" type="file" accept="image/*"></label>
+          <div id="${p}-imgwrap" style="margin-top:8px;display:none;align-items:center;gap:10px">
+            <img id="${p}-img" style="max-width:200px;border-radius:10px" alt="">
+            <button class="st-btn danger" id="${p}-imgclear" type="button">شيل الصورة</button>
+          </div>
+        </div>
+        <div style="margin-top:14px">
+          <div class="smallmuted" style="margin-bottom:6px">الصفحات اللي يظهر فيها</div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px" id="${p}-groups">
+            ${OFFER_GROUPS.map(([v, l]) => `<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" data-group="${v}"> ${l}</label>`).join("")}
+          </div>
+          <label class="smallmuted" style="display:block;margin-top:10px">صفحات معينة (أسماء الصفحات من غير .html ومفصولة بفاصلة)
+            <input id="${p}-pages" placeholder="مثال: lesson3-explained, physics">
+          </label>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;align-items:center">
+          <button class="btn" id="${p}-save" type="submit">حفظ العرض</button>
+          <button class="btn secondary" id="${p}-cancel" type="button" style="display:none">إلغاء التعديل</button>
+          <label class="smallmuted" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="${p}-active" checked> مفعّل</label>
+          <label class="smallmuted" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="${p}-published" checked> منشور</label>
+        </div>
+        <div id="${p}-msg" style="margin-top:10px"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div><h2 style="margin:0">العروض الحالية</h2><div class="smallmuted">«شغال» = منشور ومفعّل وداخل التاريخ، وده اللي الطالب بيشوفه.</div></div>
+        <button class="btn secondary" id="${p}-refresh" type="button">تحديث</button>
+      </div>
+      <div id="${p}-list"><div class="smallmuted">بتحميل…</div></div>
+    </section>`;
+
+  function tokensOf(ad) {
+    const raw = String((ad && ad.placement) || "");
+    if (raw.indexOf("offer:") !== 0) return [];
+    return raw.slice(6).split(",").map(s => s.trim()).filter(Boolean);
+  }
+
+  function showImage(url) {
+    currentImage = url || "";
+    const wrap = $(`${p}-imgwrap`);
+    const img = $(`${p}-img`);
+    if (currentImage) { img.src = currentImage; wrap.style.display = "flex"; }
+    else { img.removeAttribute("src"); wrap.style.display = "none"; }
+  }
+
+  function reset() {
+    $(`${p}-form`).reset();
+    $(`${p}-id`).value = "";
+    $(`${p}-active`).checked = true;
+    $(`${p}-published`).checked = true;
+    document.querySelectorAll(`#${p}-groups input`).forEach(cb => { cb.checked = false; });
+    showImage("");
+    $(`${p}-formTitle`).textContent = "عرض جديد";
+    $(`${p}-cancel`).style.display = "none";
+  }
+
+  async function shrinkImage(file) {
+    if (!/^image\//.test(file.type || "")) throw new Error("الملف لازم يكون صورة.");
+    if (file.size <= 700 * 1024) return file;
+    const img = await new Promise((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error("مش قادر أقرا الصورة."));
+      el.src = URL.createObjectURL(file);
+    });
+    const maxW = 1200;
+    const scale = Math.min(1, maxW / (img.naturalWidth || maxW));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round((img.naturalWidth || maxW) * scale));
+    canvas.height = Math.max(1, Math.round((img.naturalHeight || maxW) * scale));
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise(res => canvas.toBlob(res, "image/jpeg", 0.85));
+    URL.revokeObjectURL(img.src);
+    return blob || file;
+  }
+
+  async function uploadImage(file) {
+    const blob = await shrinkImage(file);
+    const type = String(blob.type || "image/jpeg");
+    const ext = /png|webp|gif|jpeg|jpg/.test(type.split("/")[1] || "") ? type.split("/")[1].replace("jpeg", "jpg") : "jpg";
+    const path = "offer-" + (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())) + "." + ext;
+    const { error } = await sb.storage.from("ad-images").upload(path, blob, { cacheControl: "3600", contentType: type, upsert: false });
+    if (error) throw error;
+    const { data } = sb.storage.from("ad-images").getPublicUrl(path);
+    if (!data || !data.publicUrl) throw new Error("اترفعت الصورة بس مفيش رابط.");
+    return data.publicUrl;
+  }
+
+  async function load() {
+    const host = $(`${p}-list`);
+    host.innerHTML = '<div class="smallmuted">بتحميل…</div>';
+    try {
+      const { data, error } = await sb.from("ads").select("*").like("placement", "offer:%").order("created_at", { ascending: false });
+      if (error) throw error;
+      cache = data || [];
+      if (!cache.length) {
+        host.innerHTML = '<div class="notice">مفيش عروض لحد الآن. اعمل أول عرض من الفورم فوق.</div>';
+        return;
+      }
+      host.innerHTML = cache.map(ad => {
+        const st = offerStatus(ad);
+        const tokens = tokensOf(ad);
+        const pagesText = tokens.map(t => {
+          const g = OFFER_GROUPS.find(x => x[0] === t);
+          return g ? g[1] : t;
+        }).join(" · ") || "—";
+        return `<article class="st-card">
+          <div class="st-top">
+            <div>
+              <div class="st-name">${esc(ad.title || "عرض")}</div>
+              <div class="st-mail">${esc(ad.description || "")}</div>
+            </div>
+            <span class="st-badge ${st.cls}">${st.text}</span>
+          </div>
+          <div class="st-meta">
+            <span class="st-chip">${esc(pagesText)}</span>
+            <span class="st-chip">من ${esc(ad.start_at || "—")}</span>
+            <span class="st-chip">لحد ${esc(ad.end_at || "مفتوح")}</span>
+          </div>
+          <div class="st-foot" style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="st-btn" data-edit="${esc(ad.id)}" type="button">تعديل</button>
+            <button class="st-btn ${ad.active ? "danger" : "ok"}" data-toggle="${esc(ad.id)}" type="button">${ad.active ? "إيقاف" : "تشغيل"}</button>
+            <button class="st-btn danger" data-del="${esc(ad.id)}" type="button">حذف</button>
+          </div>
+        </article>`;
+      }).join("");
+
+      host.querySelectorAll("[data-edit]").forEach(btn => btn.addEventListener("click", () => edit(btn.dataset.edit)));
+      host.querySelectorAll("[data-toggle]").forEach(btn => btn.addEventListener("click", () => toggle(btn.dataset.toggle)));
+      host.querySelectorAll("[data-del]").forEach(btn => btn.addEventListener("click", () => remove(btn.dataset.del)));
+    } catch (e) {
+      host.innerHTML = `<div class="notice error">${esc(describe(e))}</div>`;
+    }
+  }
+
+  function edit(id) {
+    const ad = cache.find(a => String(a.id) === String(id));
+    if (!ad) return;
+    $(`${p}-id`).value = ad.id;
+    $(`${p}-title`).value = ad.title || "";
+    $(`${p}-desc`).value = ad.description || "";
+    $(`${p}-link`).value = ad.link_url || "";
+    $(`${p}-start`).value = String(ad.start_at || "").slice(0, 10);
+    $(`${p}-end`).value = String(ad.end_at || "").slice(0, 10);
+    $(`${p}-active`).checked = ad.active === true;
+    $(`${p}-published`).checked = String(ad.status || "") === "published";
+    if ($(`${p}-file`)) $(`${p}-file`).value = "";
+    showImage(ad.image_url || "");
+    const tokens = tokensOf(ad);
+    document.querySelectorAll(`#${p}-groups input`).forEach(cb => {
+      cb.checked = tokens.indexOf(cb.dataset.group) !== -1;
+    });
+    $(`${p}-pages`).value = tokens.filter(t => OFFER_GROUPS.every(g => g[0] !== t)).join(", ");
+    $(`${p}-formTitle`).textContent = "تعديل العرض";
+    $(`${p}-cancel`).style.display = "inline-flex";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function toggle(id) {
+    const ad = cache.find(a => String(a.id) === String(id));
+    if (!ad) return;
+    try {
+      const { error } = await sb.from("ads").update({ active: ad.active !== true, updated_at: new Date().toISOString() }).eq("id", ad.id);
+      if (error) throw error;
+      toast(ad.active ? "اتوقف العرض" : "اتشغل العرض");
+      await load();
+    } catch (e) { toast(describe(e), "error"); }
+  }
+
+  async function remove(id) {
+    if (!confirm("تحذف العرض ده؟")) return;
+    try {
+      const { error } = await sb.from("ads").delete().eq("id", id);
+      if (error) throw error;
+      toast("اتحذف العرض");
+      await load();
+    } catch (e) { toast(describe(e), "error"); }
+  }
+
+  $(`${p}-file`).addEventListener("change", () => {
+    const file = $(`${p}-file`).files && $(`${p}-file`).files[0];
+    if (file) showImage(URL.createObjectURL(file));
+  });
+  $(`${p}-imgclear`).addEventListener("click", () => { $(`${p}-file`).value = ""; showImage(""); });
+  $(`${p}-cancel`).addEventListener("click", reset);
+  $(`${p}-refresh`).addEventListener("click", load);
+
+  $(`${p}-form`).addEventListener("submit", async event => {
+    event.preventDefault();
+    const btn = $(`${p}-save`);
+    note(`${p}-msg`, "");
+    const title = ($(`${p}-title`).value || "").trim();
+    if (!title) { note(`${p}-msg`, "اكتب عنوان العرض.", "error"); return; }
+    const link = ($(`${p}-link`).value || "").trim();
+    if (link && !/^https:\/\//i.test(link)) { note(`${p}-msg`, "لينك الزرار لازم يبدأ بـ https://", "error"); return; }
+    const start = $(`${p}-start`).value || "";
+    const end = $(`${p}-end`).value || "";
+    if (start && end && end < start) { note(`${p}-msg`, "تاريخ النهاية لازم يكون بعد البداية.", "error"); return; }
+
+    const tokens = [];
+    document.querySelectorAll(`#${p}-groups input`).forEach(cb => { if (cb.checked) tokens.push(cb.dataset.group); });
+    ($(`${p}-pages`).value || "").split(",").forEach(v => {
+      const t = v.trim().replace(/\.html?$/i, "").replace(/^\/+/, "");
+      if (t && tokens.indexOf(t) === -1) tokens.push(t);
+    });
+    if (!tokens.length) { note(`${p}-msg`, "اختار صفحة واحدة على الأقل للعرض.", "error"); return; }
+
+    btn.disabled = true;
+    note(`${p}-msg`, "بنحفظ…");
+    try {
+      let imageUrl = currentImage;
+      const file = $(`${p}-file`).files && $(`${p}-file`).files[0];
+      if (file) {
+        note(`${p}-msg`, "بنرفع الصورة…");
+        imageUrl = await uploadImage(file);
+      }
+      const payload = {
+        title: title,
+        description: ($(`${p}-desc`).value || "").trim(),
+        image_url: imageUrl || null,
+        link_url: link || null,
+        placement: "offer:" + tokens.join(","),
+        start_at: start || null,
+        end_at: end || null,
+        status: $(`${p}-published`).checked ? "published" : "draft",
+        active: $(`${p}-active`).checked,
+        updated_at: new Date().toISOString()
+      };
+      const id = $(`${p}-id`).value;
+      if (id) {
+        const { error } = await sb.from("ads").update(payload).eq("id", id);
+        if (error) throw error;
+        toast("اتحفظ العرض");
+        logAction("تعديل عرض", title, payload.placement);
+      } else {
+        const { error } = await sb.from("ads").insert(payload);
+        if (error) throw error;
+        toast("اتضاف العرض");
+        logAction("إضافة عرض", title, payload.placement);
+      }
+      reset();
+      note(`${p}-msg`, "اتحفظ. لو مفعّل ومنشور وداخل التاريخ، الطالب هيشوفه في الصفحات المختارة.", "success");
+      await load();
+    } catch (e) {
+      note(`${p}-msg`, describe(e), "error");
+    }
+    btn.disabled = false;
+  });
+
+  load();
+  return { load: load };
+}
+
 /* =================  التشغيل  ================= */
 let booted = false;
 
@@ -2194,7 +2843,10 @@ async function boot() {
       ["section-security", mountSecurity],
       ["section-users", mountUsers],
       ["section-codes", mountCodes],
-      ["section-payments", mountPayments]
+      ["section-payments", mountPayments],
+      ["section-paid", mountPaid],
+      ["section-revenue", mountRevenue],
+      ["section-offers", mountOffers]
     ];
     const loaders = {};
     targets.forEach(([id, fn]) => {
