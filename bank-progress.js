@@ -283,8 +283,11 @@
     panel.querySelector('[data-bp="kicker"]').textContent = T("إنجازك في البنك", "Your progress in this bank");
     panel.querySelector('[data-bp="done"]').textContent = arNum(solvedCount);
     panel.querySelector('[data-bp="of"]').textContent = T(" من " + arNum(total) + " سؤال", " of " + arNum(total) + " questions");
-    panel.querySelector('[data-bp="fill"]').style.width = pct + "%";
-    panel.querySelector('[data-bp="pct"]').textContent = arNum(pct) + (lang() === "en" ? "%" : "٪");
+    /* العرض بالنسبة الحقيقية مش المقرّبة — الشريط يبان بيتحرك مع أول إجابة */
+    panel.querySelector('[data-bp="fill"]').style.width = (total ? (solvedCount / total) * 100 : 0).toFixed(2) + "%";
+    panel.querySelector('[data-bp="pct"]').textContent = (solvedCount > 0 && pct === 0)
+      ? T("أقل من ١٪", "under 1%")
+      : arNum(pct) + (lang() === "en" ? "%" : "٪");
 
     var note = panel.querySelector('[data-bp="note"]');
     note.textContent = T("النسبة محسوبة على أسئلة الاختيار من متعدد في البنك ده.",
