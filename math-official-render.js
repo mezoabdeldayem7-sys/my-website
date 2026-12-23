@@ -1,5 +1,5 @@
 /* ==========================================================
-   قسم «أوراق الامتحانات الرسمية»
+   قسم «نماذج سابقة»
    بيقرا البيانات من math-official-data.js ويرسمها جوه كل فرع
    في math-question-bank.html بنفس شكل كروت الأسئلة الموجود.
    بيشتغل قبل سكريبت التنقل عشان الأقسام تدخل في قائمة المحتويات.
@@ -145,7 +145,7 @@
     sec.id = b + "-official";
     var html = [];
     html.push('<div class="section-heading"><span class="section-number">★</span>' +
-      '<h2 class="section-title">أوراق الامتحانات الرسمية</h2></div>');
+      '<h2 class="section-title">نماذج سابقة</h2></div>');
     qs.forEach(function (q, i) { html.push(card(q, i + 1)); });
     sec.innerHTML = html.join("");
     wrap.insertBefore(sec, wrap.firstChild);

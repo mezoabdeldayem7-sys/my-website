@@ -81,16 +81,16 @@
     var m = /^(hn|sh)-(drills|exam26|exam26s)$/.exec(s);
     if (m) {
       if (m[2] === "drills") return "أسئلة الدروس — " + MD[m[1]];
-      return "بوكليت ٢٠٢٦ — " + (m[2] === "exam26" ? "علمي" : "أدبي") + " (" + MD[m[1]] + ")";
+      return "أسئلة — " + (m[2] === "exam26" ? "علمي" : "أدبي") + " (" + MD[m[1]] + ")";
     }
     var map = {
       drills: "أسئلة الدروس", past: "أسئلة امتحانات سابقة", essay: "أسئلة مقالية",
-      mcq: "اختيار من متعدد", exam26: "امتحان ٢٠٢٦ — علمي", exam26s: "امتحان ٢٠٢٦ — أدبي",
+      mcq: "اختيار من متعدد", exam26: "امتحان — علمي", exam26s: "امتحان — أدبي",
       solutions: "الحلول", notes: "ملاحظات"
     };
     if (map[s]) return map[s];
     var n = /^n26-(\d+)$/.exec(s);
-    if (n) return "نموذج ٢٠٢٦ — " + arNum(n[1]);
+    if (n) return "نموذج " + arNum(n[1]);
     var u = /^s(\d+)$/.exec(s);
     if (u) return "الوحدة " + arNum(u[1]);
     return s;

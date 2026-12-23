@@ -64,13 +64,13 @@
     var mm = /^(hn|sh)-(drills|exam26|exam26s)$/.exec(sec);
     if (mm) {
       if (mm[2] === "drills") return "أسئلة الدروس — المذهب " + MD[mm[1]];
-      return "بوكليت ٢٠٢٦ — " + (mm[2] === "exam26" ? "القسم العلمي" : "القسم الأدبي") + " (المذهب " + MD[mm[1]] + ")";
+      return "أسئلة — " + (mm[2] === "exam26" ? "القسم العلمي" : "القسم الأدبي") + " (المذهب " + MD[mm[1]] + ")";
     }
     if (sec === "drills") return "أسئلة الدروس";
-    if (sec === "exam26") return "امتحان ٢٠٢٦ — القسم العلمي";
-    if (sec === "exam26s") return "امتحان ٢٠٢٦ — القسم الأدبي";
+    if (sec === "exam26") return "امتحان — القسم العلمي";
+    if (sec === "exam26s") return "امتحان — القسم الأدبي";
     var m = /^n26-(\d+)$/.exec(sec);
-    if (m) return "نموذج ٢٠٢٦ — " + arNum(m[1]);
+    if (m) return "نموذج " + arNum(m[1]);
     m = /^s(\d+)$/.exec(sec);
     if (m) return "الوحدة " + arNum(m[1]);
     m = /^q(\d{3})-(.+)$/.exec(sec);
