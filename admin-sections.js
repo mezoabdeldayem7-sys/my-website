@@ -2444,7 +2444,28 @@ const BANKS = [
   ["tafsir-question-bank", "التفسير"],
   ["quran-question-bank", "القرآن"],
   ["tawheed-question-bank", "التوحيد"],
-  ["nusus-appendix", "ملحق تدريبات النصوص"]
+  ["nusus-appendix", "ملحق تدريبات النصوص"],
+  ["physics-summaries", "مختصرات الفيزياء"],
+  ["chemistry-summaries", "مختصرات الكيمياء"],
+  ["biology-summaries", "مختصرات الأحياء"],
+  ["math-summaries", "مختصرات الرياضيات"],
+  ["english-summaries", "مختصرات الإنجليزية"],
+  ["french-summaries", "مختصرات الفرنسية"],
+  ["arabic-aam-summaries", "مختصرات العربي (عام)"],
+  ["nahw-summaries", "مختصرات النحو"],
+  ["sarf-summaries", "مختصرات الصرف"],
+  ["balagha-summaries", "مختصرات البلاغة"],
+  ["adab-summaries", "مختصرات الأدب"],
+  ["inshaa-summaries", "مختصرات الإنشاء"],
+  ["mutalaa-summaries", "مختصرات المطالعة"],
+  ["history-summaries", "مختصرات التاريخ"],
+  ["geography-summaries", "مختصرات الجغرافيا"],
+  ["statistics-summaries", "مختصرات الإحصاء"],
+  ["tafsir-summaries", "مختصرات التفسير"],
+  ["fiqh-summaries", "مختصرات الفقه"],
+  ["hadith-summaries", "مختصرات الحديث"],
+  ["tawheed-summaries", "مختصرات التوحيد"],
+  ["mirath-summaries", "مختصرات الميراث"]
 ];
 
 function bankLabel(scope) {
