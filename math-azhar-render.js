@@ -68,8 +68,8 @@
     var head = document.createElement("div");
     head.className = "azhar-head";
     head.innerHTML =
-      '<span class="azhar-badge">أزهر</span>' +
-      '<h2>أسئلة بوكليت أزهر — ' + esc(BR[br] || br) + "</h2>" +
+      '<span class="azhar-badge">إضافي</span>' +
+      '<h2>أسئلة إضافية — ' + esc(BR[br] || br) + "</h2>" +
       '<span class="azhar-year">' + ar(list.length) + " سؤال</span>";
     sec.appendChild(head);
 
@@ -79,7 +79,7 @@
       fs.id = q.id;
 
       var lg = document.createElement("legend");
-      lg.innerHTML = '<span class="azhar-badge">أزهر</span>' + (q.edited ? '<span class="azhar-edited">معدّل</span>' : "") + ar(i + 1) + ". " + esc(q.text);
+      lg.innerHTML = '<span class="azhar-badge">إضافي</span>' + (q.edited ? '<span class="azhar-edited">معدّل</span>' : "") + ar(i + 1) + ". " + esc(q.text);
       fs.appendChild(lg);
 
       if (q.img) {
