@@ -256,7 +256,7 @@
   window.__MZK_BANK_INTERACTIVE_LOADER__ = true;
   if (document.querySelector('script[src*="bank-interactive.js"]')) return;
   var s = document.createElement("script");
-  s.src = "bank-interactive.js?v=16";
+  s.src = "bank-interactive.js?v=17";
   s.async = false;
   (document.head || document.documentElement).appendChild(s);
 })();

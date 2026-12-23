@@ -160,6 +160,11 @@
     var ul = d.querySelector("ul.bank-opts");
     var ansP = d.querySelector(".bank-ans");
     var explP = d.querySelector(".bank-expl");
+    /* الإجابة ممكن تكون محفوظة في أكتر من حاوية: bank-ans أو qa-a أو bank-expl أو details.sol */
+    var rawAns = [].slice.call(d.querySelectorAll(".bank-ans, .qa-a, .bank-expl, details.sol"));
+    var ansParts = rawAns.filter(function (el) {
+      return !rawAns.some(function (o) { return o !== el && o.contains(el); });
+    });
 
     var card = document.createElement("div");
     card.className = "iq-card";
@@ -239,9 +244,22 @@
     var box = document.createElement("div");
     box.className = "iq-ans";
     box.hidden = true;
-    var a1 = cloneBlock(ansP), a2 = cloneBlock(explP);
-    if (a1) box.appendChild(a1);
-    if (a2) box.appendChild(a2);
+    if (ansParts.length) {
+      ansParts.forEach(function (el) {
+        var cl = el.cloneNode(true);
+        var sm = cl.querySelector ? cl.querySelector("summary") : null;
+        if (sm) sm.parentNode.removeChild(sm);
+        var b = document.createElement("p");
+        b.className = "iq-ans-part";
+        b.innerHTML = cl.innerHTML;
+        setDir(b, cl.textContent);
+        box.appendChild(b);
+      });
+    } else {
+      var a1 = cloneBlock(ansP), a2 = cloneBlock(explP);
+      if (a1) box.appendChild(a1);
+      if (a2) box.appendChild(a2);
+    }
 
     if (!ul) {
       var bShow = document.createElement("button");
