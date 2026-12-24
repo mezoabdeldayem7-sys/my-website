@@ -135,18 +135,8 @@ body.light-mode .tbl td.h{background:rgba(166,124,13,.10);color:var(--gold)}
  <a class="brand" href="index.html"><span class="brand-mark">📊</span> الإحصاء</a>
  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
 </header>
-<main class="wrap">
-<section class="hero">
-<a class="back-link" href="statistics-l1.html">→ رجوع للشرح الكامل</a>
-<span class="eyebrow">📊 مختصر · الإحصاء · الصف الثالث الثانوي</span>
-<h1>مختصر: <span>الارتباط</span></h1>
-<p>مفهوم الارتباط وشكل الانتشار، ومعامل الارتباط ومداه، ومعامل بيرسون وسبيرمان، والآلة الحاسبة وSPSS.</p>
-</section>
-<section class="section">
-<div class="body-sec"><h2><span class="sec-num">1</span> الفكرة في سطر</h2><p class="sec-sub">الارتباط طريقة إحصائية لتحديد درجة العلاقة بين متغيرين ونوعها: طردي إذا تغيّرا في الاتجاه نفسه، وعكسي إذا تغيّرا في اتجاهين متعاكسين؛ ويُقاس بمعامل الارتباط (ر) الذي يقع بين −١ و١.</p></div><div class="body-sec"><h2><span class="sec-num">2</span> مفهوم الارتباط</h2><ul class="klist"><li><b>الارتباط:</b> طريقة إحصائية يمكن من خلالها تحديد درجة ونوع العلاقة بين متغيرين.</li><li><b>طردي:</b> إذا تغير أحد المتغيرين بالزيادة أو النقصان وتغير الآخر في الاتجاه نفسه.</li><li><b>عكسي:</b> إذا زاد أحدهما ونقص الآخر والعكس.</li><li>والعلاقة تتراوح من القوية إلى الضعيفة؛ فإذا كانت قوية كانت معرفة قيمة أحد المتغيرين تساعد في التنبؤ بالآخر، وإذا كانت ضعيفة لم تساعد.</li></ul></div><div class="body-sec"><h2><span class="sec-num">3</span> شكل الانتشار ومعامل الارتباط</h2><ul class="klist"><li><b>شكل الانتشار:</b> تمثيل بياني لعدد من الأزواج المرتبة (س، ص) لوصف العلاقة بين متغيرين؛ ويُستخدم للحكم على وجود العلاقة من عدمها.</li><li><b>معامل الارتباط (ر):</b> مقياس كمي نسبي يقيس قوة الارتباط بين متغيرين، حيث −١ ≤ ر ≤ ١.</li><li>فإذا كان ر = ١ فالارتباط طردي تام، وإذا كان ر = −١ فعكسي تام، وينعدم الارتباط عندما ر = ٠.</li></ul><div class="tip">قوة الارتباط تُقاس بقرب القيمة المطلقة للمعامل من الواحد؛ فـ −٠٫٨ أقوى من ٠٫٧.</div></div><div class="body-sec"><h2><span class="sec-num">4</span> معامل ارتباط بيرسون</h2><p class="sec-sub">يُحسب من بيانات كمية للظاهرتين س، ص:</p><div class="fx">ر = [ن Σ(س ص) − (Σس × Σص)] ÷ √([ن Σس² − (Σس)²] × [ن Σص² − (Σص)²])</div><ul class="klist"><li>حيث Σ رمز التجميع وتقرأ مجموع، ون عدد المفردات.</li><li>Σس مجموع قيم س، وΣص مجموع قيم ص، وΣ(س ص) مجموع حاصل ضرب كل قيمة لـ س في مقابلها من ص، وΣس² مجموع مربعات س، وΣص² مجموع مربعات ص.</li><li>فإذا كانت قيمة ر موجبة وقريبة من الواحد فالعلاقة طردية قوية.</li></ul></div><div class="body-sec"><h2><span class="sec-num">5</span> الآلة الحاسبة العلمية وSPSS</h2><ul class="klist"><li><b>الآلة الحاسبة:</b> تُهيَّأ بالضغط على MODE ثم 3 (STAT)، ثم اختيار Paired-variable، ثم إدخال أزواج (x، y)، ثم استدعاء النواتج بـ SHIFT ثم 1 (STAT) واختيار sum للحصول على Σx وΣx² وΣy وΣy² وΣxy، ولإيجاد ر نختار Reg ثم r.</li><li><b>SPSS:</b> اختصار Statistical package for social sciences، ويقرأ البيانات من كافة أنواع الملفات ويحللها ويستخرج النتائج. ومراحل تحليل البيانات فيه: ترميز البيانات، ووضعها في البرنامج، وانتقاء الشكل المناسب واختبارها وتحليلها، وتحديد المتغيرات المراد تحليلها.</li></ul></div><div class="body-sec"><h2><span class="sec-num">6</span> معامل ارتباط سبيرمان (الرتب)</h2><p class="sec-sub">لا يُستخدم بيرسون مع البيانات الوصفية (الرتب)، بل يُستخدم معامل ارتباط الرتب لسبيرمان:</p><div class="fx">ر = ١ − (٦ Σف²) ÷ [ن (ن² − ١)]</div><ul class="klist"><li>حيث ف الفرق بين رتب المتغيرين، ون عدد قيم كل من المتغيرين.</li><li>تُرتَّب الظاهرتان تصاعديًّا، فإذا تكررت قيمة أكثر من مرة أُعطيت رتبةً تساوي الوسط الحسابي لأماكنها؛ فالحالة المتكررة ٣ مرات في الأماكن ١، ٢، ٣ رتبتها (١+٢+٣) ÷ ٣ = ٢.</li><li>وإذا تكررت ٤ مرات في الأماكن ٣، ٤، ٥، ٦ فرتبتها (٣+٤+٥+٦) ÷ ٤ = ٤٫٥.</li></ul></div>
-<div class="tools-bar"><button class="print-btn" onclick="window.print()">🖨️ طباعة / PDF</button></div>
-</section>
-</main>
+<main class="wrap"><div id="mzk-sum-body"><div class="mzk-sum-skel" style="padding:70px 0;text-align:center;color:#aeb9c9;font-size:15px;line-height:2">بيتحمّل المختصر…</div></div></main>
+<script src="summary-body.js?v=1"></script>
 <script src="progress.js"></script>
 <script src="site-analytics.js" defer></script>
 <script src="theme.js"></script>

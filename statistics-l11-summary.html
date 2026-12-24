@@ -135,18 +135,8 @@ body.light-mode .tbl td.h{background:rgba(166,124,13,.10);color:var(--gold)}
  <a class="brand" href="index.html"><span class="brand-mark">📊</span> الإحصاء</a>
  <nav><a class="home-link" href="index.html">⌂ الرئيسية</a></nav>
 </header>
-<main class="wrap">
-<section class="hero">
-<a class="back-link" href="statistics-l11.html">→ رجوع للشرح الكامل</a>
-<span class="eyebrow">📊 مختصر · الإحصاء · الصف الثالث الثانوي</span>
-<h1>مختصر: <span>التوزيع الهندسي وتوزيع ذي الحدين</span></h1>
-<p>تجربة بيرنولي، ودالة التوزيع الهندسي وتوقعه وتباينه، وتوزيع ذي الحدين ومتوسطه وتباينه.</p>
-</section>
-<section class="section">
-<div class="body-sec"><h2><span class="sec-num">1</span> الفكرة في سطر</h2><p class="sec-sub">تجربة بيرنولي تجربة لها ناتجان فقط: نجاح وفشل. وعليها يُبنى التوزيع الهندسي (عدد المحاولات حتى أول نجاح) وتوزيع ذي الحدين (عدد مرات النجاح في ن محاولة).</p></div><div class="body-sec"><h2><span class="sec-num">2</span> تجربة بيرنولي</h2><ul class="klist"><li>هي تجربة عشوائية لها أحد ناتجين فقط، يُعبَّر عن أحدهما بالنجاح والآخر بالفشل.</li><li>فإلقاء قطعة النقود مرة وملاحظة الوجه الظاهر تجربة بيرنولي (الصورة نجاح، والكتابة فشل).</li><li>وكذلك إلقاء حجر نرد يمكن اعتباره تجربة بيرنولي إذا كان ظهور العدد ٣ مثلًا هو النجاح وظهور أي عدد آخر فشلًا.</li></ul></div><div class="body-sec"><h2><span class="sec-num">3</span> دالة التوزيع الاحتمالي الهندسي</h2><p class="sec-sub">إذا كان س ~ هندسي (ح) فإن:</p><div class="fx">ل(س = ن) = ح (١ − ح)^(ن − ١) ، حيث ن = ١، ٢، ٣، ...</div><ul class="klist"><li>حيث ح احتمال النجاح، ون عدد المحاولات وصولًا إلى أول نجاح.</li><li>مثال: قطعة نقود منتظمة، احتمال الصورة ١/٢، فـ ل(س = ٤) = ١/٢ × (١/٢)³ = ١/١٦.</li><li>ومثال: إذا كان ح = ٠٫٤ فإن ل(س = ٢) = ٠٫٤ × ٠٫٦ = ٠٫٢٤، و ل(س > ٤) = ١ − [ل(س=١) + ل(س=٢) + ل(س=٣) + ل(س=٤)] = ١ − ٠٫٨٧٠٤ = ٠٫١٢٩٦.</li></ul></div><div class="body-sec"><h2><span class="sec-num">4</span> التوقع والتباين والانحراف المعياري للتوزيع الهندسي</h2><div class="fx">μ = ١ ÷ ح ، σ² = (١ − ح) ÷ ح²</div><p class="sec-sub">والانحراف المعياري σ هو الجذر التربيعي الموجب للتباين.</p></div><div class="body-sec"><h2><span class="sec-num">5</span> التوزيع الاحتمالي ذو الحدَّين</h2><p class="sec-sub">يُرمز للمتغير العشوائي الذي يتبع توزيع ذي الحدين بالرمز س ~ حدين (ن، ح)، حيث ن عدد محاولات التجربة وح احتمال النجاح، ويكون:</p><div class="fx">ل(س = ر) = ن ق ر × ح^ر × (١ − ح)^(ن − ر) ، حيث ر = ٠، ١، ٢، ...، ن</div><ul class="klist"><li>ن عدد المحاولات، وح احتمال النجاح في كل محاولة، ور عدد مرات النجاح المطلوب.</li><li>فمثلًا: إلقاء ٧ قطع نقود منتظمة وملاحظة عدد الصور تجربة ذات حدين.</li><li>مثال: س ~ حدين (١٥، ١/٢)، ل(س = ٥) = ١٥ ق ٥ × (١/٢)⁵ × (١/٢)¹⁰ ≈ ٠٫٠٩١٦.</li><li>ومثال: س ~ حدين (٧، ٠٫٦): ل(س = ٤) ≈ ٠٫٢٩٠٣، و ل(س ≥ ٦) = ل(س=٦) + ل(س=٧) ≈ ٠٫١٥٨٦٣.</li></ul></div><div class="body-sec"><h2><span class="sec-num">6</span> المتوسط والتباين للتوزيع ذي الحدَّين</h2><div class="fx">μ = ن × ح ، σ² = ن × ح × (١ − ح)</div><div class="tip"><b>مثال:</b> س ~ حدين (١٥٠، ٠٫١) فالتوقع = ١٥، أي يُتوقع أن تظهر الأعراض الجانبية للدواء الجديد على ١٥ طفلًا. ومثال آخر: ح = ٠٫٧ و ن = ٢٠ فالتوقع = ١٤ والتباين = ٤٫٢.</div></div>
-<div class="tools-bar"><button class="print-btn" onclick="window.print()">🖨️ طباعة / PDF</button></div>
-</section>
-</main>
+<main class="wrap"><div id="mzk-sum-body"><div class="mzk-sum-skel" style="padding:70px 0;text-align:center;color:#aeb9c9;font-size:15px;line-height:2">بيتحمّل المختصر…</div></div></main>
+<script src="summary-body.js?v=1"></script>
 <script src="progress.js"></script>
 <script src="site-analytics.js" defer></script>
 <script src="theme.js"></script>
