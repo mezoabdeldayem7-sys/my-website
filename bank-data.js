@@ -262,7 +262,7 @@
         return callRpc(s.access_token, "/rest/v1/rpc/get_bank_trial").then(function (r) {
           if (r && r.auth) return;
           if (r && r.ok && Array.isArray(r.rows) && r.rows.length) { showTrial(st, r.rows); return; }
-          if (r && r.ok && Array.isArray(r.rows) && !r.rows.length && showEmpty()) { clearLoading(); tidyEmpty(); return; }
+          if (r && r.ok && Array.isArray(r.rows) && !r.rows.length) { clearLoading(); fill([]); tidyEmpty(); return; }
           if (st.render) st.render();            /* مفيش معاينة؟ نرجع للأوفرلاي القديم */
           else { clearLoading(); tidyEmpty(); }
         });
