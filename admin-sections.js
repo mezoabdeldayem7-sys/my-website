@@ -2422,6 +2422,7 @@ const TRACK_OPTIONS = [["sci_general", "علمي عام"], ["lit_general", "أد
 const BANKS = [
   ["*", "كل البنوك"],
   ["exams", "الاختبارات"],
+  ["math-official-exams", "امتحانات الرياضيات الرسمية"],
   ["adab-question-bank", "الأدب"],
   ["arabic-question-bank", "اللغة العربية"],
   ["arabic-aam-question-bank", "العربي (عام)"],

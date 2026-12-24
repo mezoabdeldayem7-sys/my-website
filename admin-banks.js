@@ -8,6 +8,7 @@
   "use strict";
 
   var BANKS = [
+    ["math-official-exams", "امتحانات الرياضيات الرسمية"],
     ["question-bank", "الفيزياء"],
     ["chemistry-question-bank", "الكيمياء"],
     ["biology-question-bank", "الأحياء"],

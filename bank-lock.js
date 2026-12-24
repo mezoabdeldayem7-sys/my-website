@@ -17,7 +17,7 @@
     (location.pathname.split("/").pop() || "").replace(/\.html?$/i, "");
   var SECTION_SCOPE = "nusus-appendix";   /* ملحق تدريبات النصوص: قفل القسم جوه الصفحة، مش الصفحة كلها */
   var sectionMode = scope === SECTION_SCOPE;
-  var examsMode = scope === "exams";   /* صفحة/صفحات الاختبارات: قفل كامل زي البنوك */
+  var examsMode = scope === "exams" || scope === "math-official-exams";   /* صفحات الاختبارات: قفل كامل زي البنوك */
   if (!sectionMode && !examsMode && !/question-bank$/.test(scope)) return;
 
   var BANK_LABEL = {
@@ -47,7 +47,8 @@
     "tafsir-question-bank": "بنك أسئلة التفسير",
     "tawheed-question-bank": "بنك أسئلة التوحيد",
     "nusus-appendix": "ملحق تدريبات النصوص",
-    "exams": "الاختبارات"
+    "exams": "الاختبارات",
+    "math-official-exams": "امتحانات الرياضيات الرسمية"
   };
   var bankName = BANK_LABEL[scope] || "بنك الأسئلة";
   try { window.__MZK_BANK_NAME__ = bankName; } catch (e) {}
