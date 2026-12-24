@@ -27,6 +27,7 @@
     "biology-question-bank": "بنك أسئلة الأحياء",
     "chemistry-question-bank": "بنك أسئلة الكيمياء",
     "english-question-bank": "بنك أسئلة الإنجليزية",
+    "english-islamic-question-bank": "بنك أسئلة إسلاميك",
     "fiqh-question-bank": "بنك أسئلة الفقه",
     "french-question-bank": "بنك أسئلة الفرنسية",
     "geography-question-bank": "بنك أسئلة الجغرافيا",

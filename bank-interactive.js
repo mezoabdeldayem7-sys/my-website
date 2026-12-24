@@ -74,7 +74,27 @@
     ".iq-prop b{font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(232,189,76,.14);border:1px solid rgba(232,189,76,.5);color:#e8bd4c;white-space:nowrap}",
     ".iq-prop span{opacity:.7}",
     "body.light-mode .iq-prop b{color:#8a6400;border-color:rgba(138,100,0,.45);background:rgba(138,100,0,.1)}",
-    ".iq-show{margin-top:6px;border:1px solid rgba(128,128,128,.4);border-radius:11px;padding:10px 16px;background:transparent;color:#b8860b;font-weight:700;cursor:pointer;font-size:14px}"
+    ".iq-show{margin-top:6px;border:1px solid rgba(128,128,128,.4);border-radius:11px;padding:10px 16px;background:transparent;color:#b8860b;font-weight:700;cursor:pointer;font-size:14px}",
+    /* ---- وضوح العرض: الأسطر، والأسئلة الطويلة، والدايلوج، والقطعة ---- */
+    ".iq-q{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;text-align:start}",
+    ".iq-n{flex:none}",
+    ".iq-t{flex:1 1 0;min-width:0;white-space:pre-wrap;text-align:start;overflow-wrap:anywhere}",
+    ".iq-src{flex:0 0 100%}",
+    ".iq-tx{white-space:pre-wrap;overflow-wrap:anywhere}",
+    ".iq-ans,.iq-ans .iq-ans-part{white-space:pre-wrap;overflow-wrap:anywhere}",
+    ".iq-ans .iq-ans-part{unicode-bidi:plaintext;text-align:start}",
+    ".iq-ans-lab{display:block;margin:8px 0 2px;font-size:13px;font-weight:800;color:#e8bd4c;letter-spacing:.2px}",
+    "body.light-mode .iq-ans-lab{color:#8a6400}",
+    ".iq-card.iq-long .iq-t{font-weight:500;line-height:2.05}",
+    ".iq-passage{margin:2px 0 0;padding:12px 14px;border:1px solid rgba(128,128,128,.28);border-inline-start:4px solid #e8bd4c;border-radius:11px;background:rgba(128,128,128,.06);font-weight:400;line-height:2.05;text-align:start}",
+    ".iq-passage p{margin:0 0 8px}",
+    ".iq-passage p:last-child{margin-bottom:0}",
+    ".iq-dlg{margin:2px 0 0;padding:12px 14px;border:1px solid rgba(128,128,128,.28);border-radius:11px;background:rgba(128,128,128,.06);display:grid;gap:9px}",
+    ".iq-turn{margin:0;display:flex;gap:8px;align-items:baseline;text-align:start;line-height:1.95}",
+    ".iq-turn .iq-sp{flex:none;font-weight:800;color:#e8bd4c;white-space:nowrap}",
+    ".iq-turn .iq-say{flex:1 1 0;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}",
+    ".iq-dintro{margin:0 0 4px;line-height:1.95}",
+    "body.light-mode .iq-turn .iq-sp{color:#8a6400}"
   ].join("");
 
   function injectStyle() {
@@ -94,6 +114,83 @@
   function setDir(el, text) {
     el.setAttribute("dir", isLatinOnly(text) ? "ltr" : "auto");
     el.style.unicodeBidi = "isolate";
+  }
+
+  /* نص السؤال بسطوره: <br> بيتحول لسطر جديد، والمسافات الزيادة بتتشال
+     من غير ما تتغير كلمة واحدة من النص نفسه */
+  function textOf(el) {
+    if (!el) return "";
+    var c = el.cloneNode(true);
+    [].slice.call(c.querySelectorAll("br")).forEach(function (b) {
+      b.parentNode.replaceChild(document.createTextNode("\n"), b);
+    });
+    [].slice.call(c.querySelectorAll("p,div,li,tr")).forEach(function (n) {
+      n.appendChild(document.createTextNode("\n"));
+    });
+    return (c.textContent || "").replace(/\r/g, "").replace(/\u00a0/g, " ")
+      .replace(/[ \t]+\n/g, "\n").replace(/[ \t]{2,}/g, " ")
+      .replace(/\n{3,}/g, "\n\n").trim();
+  }
+
+  function latinTxt(t) { return !/[\u0600-\u06FF]/.test(t) && /[A-Za-z]/.test(t); }
+  function isTurn(l) { return /^\s*[A-Z][A-Za-z.'\- ]{0,24}:\s*\S/.test(l); }
+
+  /* الدايلوج: كل متكلم في سطر لوحده، والاسم بلون ذهبي */
+  function buildDialogue(tEl, lines) {
+    var box = document.createElement("div");
+    box.className = "iq-dlg";
+    lines.forEach(function (l) {
+      var m = /^\s*([A-Z][A-Za-z.'\- ]{0,24}:)\s*([\s\S]*)$/.exec(l);
+      if (m) {
+        var p = document.createElement("p");
+        p.className = "iq-turn";
+        var sp = document.createElement("span");
+        sp.className = "iq-sp";
+        sp.textContent = m[1];
+        var say = document.createElement("span");
+        say.className = "iq-say";
+        say.textContent = m[2];
+        p.appendChild(sp);
+        p.appendChild(say);
+        box.appendChild(p);
+      } else {
+        var d = document.createElement("p");
+        d.className = "iq-dintro";
+        d.textContent = l;
+        box.appendChild(d);
+      }
+    });
+    tEl.appendChild(box);
+  }
+
+  /* القطعة والبراجراف: بلوك مقروء بأسطره */
+  function buildPassage(tEl, lines) {
+    var box = document.createElement("div");
+    box.className = "iq-passage";
+    lines.forEach(function (l) {
+      var p = document.createElement("p");
+      p.textContent = l;
+      box.appendChild(p);
+    });
+    tEl.appendChild(box);
+  }
+
+  /* بيختار شكل عرض نص السؤال ويرجع نوع العرض */
+  function renderQ(tEl, txt) {
+    tEl.textContent = "";
+    var lines = String(txt).split("\n").filter(function (l) { return l.trim(); });
+    if (!latinTxt(txt)) { tEl.textContent = txt; return lines.length > 1 ? "multi" : "plain"; }
+    if (lines.length === 1) {
+      var parts = lines[0].split(/\s+[\u2014\u2013]\s+/);
+      if (parts.length >= 2 && parts.filter(isTurn).length >= 2) { buildDialogue(tEl, parts); return "dlg"; }
+    }
+    var turns = lines.filter(isTurn);
+    if (turns.length >= 2 && turns.length * 2 >= lines.length) { buildDialogue(tEl, lines); return "dlg"; }
+    var maxLen = 0;
+    lines.forEach(function (l) { if (l.length > maxLen) maxLen = l.length; });
+    if (lines.length >= 3 || maxLen >= 150) { buildPassage(tEl, lines); return "passage"; }
+    tEl.textContent = txt;
+    return lines.length > 1 ? "multi" : "plain";
   }
 
   function cloneBlock(el) {
@@ -176,7 +273,7 @@
     var raw = sum.cloneNode(true);
     if (src && raw.querySelector("span")) raw.querySelector("span").remove();
 
-    var txt = raw.textContent.trim();
+    var txt = textOf(raw);
     var m = txt.match(/^([٠-٩0-9]+\s*[.\-])\s*([\s\S]*)$/);
     var num = m ? m[1] : "";
     var bodyTxt = m ? m[2] : txt;
@@ -187,8 +284,9 @@
 
     var tEl = document.createElement("span");
     tEl.className = "iq-t";
-    tEl.textContent = bodyTxt;
+    var qkind = renderQ(tEl, bodyTxt);
     setDir(tEl, bodyTxt);
+    if (qkind === "passage" || qkind === "dlg" || bodyTxt.length > 220) card.classList.add("iq-long");
 
     var sEl = document.createElement("span");
     sEl.className = "iq-src";
@@ -244,28 +342,63 @@
     var box = document.createElement("div");
     box.className = "iq-ans";
     box.hidden = true;
+    /* «الإجابة:» أو «التوضيح:» في سطر لوحده، عشان النص الإنجليزي اللي بعدها
+       ياخد اتجاهه الطبيعي من الشمال لليمين */
+    var LABELS = /^(الإجابة|الجواب|التوضيح|الشرح|ملاحظة|Answer|Explanation|Note)\s*:\s*$/i;
+    function labelLine(el) {
+      var f = el && el.firstElementChild;
+      if (!(f && /^(B|STRONG)$/.test(f.tagName) && LABELS.test((f.textContent || "").trim()))) return [el];
+      var lab = document.createElement("p");
+      lab.className = "iq-ans-lab";
+      lab.textContent = (f.textContent || "").trim();
+      var rest = document.createElement("p");
+      rest.className = el.className;
+      while (f.nextSibling) rest.appendChild(f.nextSibling);
+      var out = [lab];
+      if (rest.textContent.trim() || rest.children.length) {
+        setDir(rest, rest.textContent);
+        rest.style.unicodeBidi = "plaintext";
+        out.push(rest);
+      }
+      return out;
+    }
     if (ansParts.length) {
       ansParts.forEach(function (el) {
         var cl = el.cloneNode(true);
         var sm = cl.querySelector ? cl.querySelector("summary") : null;
         if (sm) sm.parentNode.removeChild(sm);
-        var b = document.createElement("p");
-        b.className = "iq-ans-part";
-        b.innerHTML = cl.innerHTML;
-        setDir(b, cl.textContent);
-        box.appendChild(b);
+        /* كل جزء (الإجابة / التوضيح) في سطر مستقل بدل ما يتلزقوا في بعض */
+        var parts = [].slice.call(cl.children).filter(function (ch) { return /^(P|DIV)$/.test(ch.tagName); });
+        if (parts.length) {
+          parts.forEach(function (ch) {
+            var b2 = document.createElement("p");
+            b2.className = "iq-ans-part";
+            b2.innerHTML = ch.innerHTML;
+            setDir(b2, ch.textContent);
+            labelLine(b2).forEach(function (n) { box.appendChild(n); });
+          });
+        } else {
+          var b = document.createElement("p");
+          b.className = "iq-ans-part";
+          b.innerHTML = cl.innerHTML;
+          setDir(b, cl.textContent);
+          labelLine(b).forEach(function (n) { box.appendChild(n); });
+        }
       });
     } else {
       var a1 = cloneBlock(ansP), a2 = cloneBlock(explP);
-      if (a1) box.appendChild(a1);
-      if (a2) box.appendChild(a2);
+      if (a1) labelLine(a1).forEach(function (n) { box.appendChild(n); });
+      if (a2) labelLine(a2).forEach(function (n) { box.appendChild(n); });
     }
 
     if (!ul) {
       var bShow = document.createElement("button");
       bShow.type = "button";
       bShow.className = "iq-show";
-      bShow.textContent = "شوف الإجابة";
+      /* سؤال من غير اختيارات (مقالي/توصيل/إكمال): الإجابة ظاهرة من الأول
+         لأنه مفيش حاجة تتجاوب هنا، وفيها زرار يخفيها */
+      bShow.textContent = "اخفي الإجابة";
+      box.hidden = false;
       bShow.addEventListener("click", function () {
         box.hidden = !box.hidden;
         bShow.textContent = box.hidden ? "شوف الإجابة" : "اخفي الإجابة";
@@ -372,14 +505,14 @@
     var src = sum.querySelector("span");
     var raw = sum.cloneNode(true);
     if (src && raw.querySelector("span")) raw.querySelector("span").remove();
-    var txt = raw.textContent.trim();
+    var txt = textOf(raw);
     var m = txt.match(/^([\u0660-\u06690-9]+\s*[.\-])\s*([\s\S]*)$/);
     var nEl = document.createElement("span");
     nEl.className = "iq-n";
     nEl.textContent = m ? m[1] : "";
     var tEl = document.createElement("span");
     tEl.className = "iq-t";
-    tEl.textContent = m ? m[2] : txt;
+    renderQ(tEl, m ? m[2] : txt);
     setDir(tEl, m ? m[2] : txt);
     head.appendChild(nEl); head.appendChild(tEl);
     var sEl = document.createElement("span");

@@ -2428,6 +2428,7 @@ const BANKS = [
   ["biology-question-bank", "الأحياء"],
   ["chemistry-question-bank", "الكيمياء"],
   ["english-question-bank", "الإنجليزية"],
+  ["english-islamic-question-bank", "إسلاميك (إنجليزي)"],
   ["fiqh-question-bank", "الفقه"],
   ["french-question-bank", "الفرنسية"],
   ["geography-question-bank", "الجغرافيا"],

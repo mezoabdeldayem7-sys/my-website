@@ -27,6 +27,7 @@
 
   /* الأقسام الجديدة (data-hide-empty) تفضل مخفية لحد ما أسئلتها تنزل */
   function tidyEmpty() {
+    var secs = [];
     [].slice.call(document.querySelectorAll(".bank-items[data-hide-empty]")).forEach(function (b) {
       var empty = !b.children.length ||
         (b.children.length === 1 && b.firstElementChild.classList.contains("bank-loading"));
@@ -38,6 +39,17 @@
       if (wrap && wrap.querySelectorAll(".bank-items").length === 1) {
         wrap.style.display = empty ? "none" : "";
       }
+      if (wrap && secs.indexOf(wrap) < 0) secs.push(wrap);
+    });
+    /* قسم كامل فاضي؟ نخفي عنوانه الكبير كمان */
+    secs.forEach(function (wrap) {
+      var list = [].slice.call(wrap.querySelectorAll(".bank-items"));
+      var allEmpty = list.length > 0 && list.every(function (b) {
+        return b.style.display === "none" || !b.children.length ||
+          (b.children.length === 1 && b.firstElementChild.classList.contains("bank-loading"));
+      });
+      var h2 = wrap.querySelector("h2");
+      if (h2) h2.style.display = allEmpty ? "none" : "";
     });
   }
 
@@ -46,6 +58,14 @@
       var l = b.querySelector(".bank-loading");
       if (l) l.parentNode.removeChild(l);
     });
+  }
+
+  /* صفحة بنك لسه مفيهاش أسئلة: بتظهر رسالة بدل ما الصفحة تفضل فاضية */
+  function showEmpty() {
+    var el = document.querySelector("[data-bank-empty]");
+    if (!el) return false;
+    el.hidden = false;
+    return true;
   }
 
   function fail() {
@@ -67,6 +87,12 @@
       return "أسئلة — " + (mm[2] === "exam26" ? "القسم العلمي" : "القسم الأدبي") + " (المذهب " + MD[mm[1]] + ")";
     }
     if (sec === "drills") return "أسئلة الدروس";
+    if (sec === "dialogue") return "أسئلة الدايلوج";
+    if (sec === "passage") return "أسئلة القطعة (Comprehension)";
+    if (sec === "paragraph") return "أسئلة البراجراف";
+    if (sec === "essay") return "أسئلة مقالية";
+    if (sec === "vocab") return "أسئلة المفردات";
+    if (sec === "truefalse") return "أسئلة صح وغلط";
     if (sec === "exam26") return "امتحان — القسم العلمي";
     if (sec === "exam26s") return "امتحان — القسم الأدبي";
     var m = /^n26-(\d+)$/.exec(sec);
@@ -81,6 +107,8 @@
     var mr = /^(hn|sh)-(drills|exam26|exam26s)$/.exec(sec);
     if (mr) return (mr[1] === "hn" ? 0 : 10) + (mr[2] === "drills" ? 3 : (mr[2] === "exam26" ? 1 : 2));
     if (SEC_ORDER[sec]) return SEC_ORDER[sec];
+    var TYPE_ORDER = { dialogue: 900, passage: 910, paragraph: 920, essay: 930, truefalse: 940, vocab: 950 };
+    if (TYPE_ORDER[sec]) return TYPE_ORDER[sec];
     var m = /^n26-(\d+)$/.exec(sec); if (m) return 10 + (+m[1]);
     m = /^s(\d+)$/.exec(sec); if (m) return 100 + (+m[1]);
     m = /^q(\d{3})-/.exec(sec); if (m) return 200 + (+m[1]);
@@ -96,6 +124,12 @@
     (document.head || document.documentElement).appendChild(st);
   }
 
+  /* بنك لسه فاضي: سطر صغير تحت اسم الوحدة بدل ما تفضل فاضية */
+  function emptyNote() {
+    if (!document.querySelector("[data-bank-empty]")) return "";
+    return '<p class="bank-todo" style="margin:2px 0 0;color:var(--muted);font-size:13.5px">الأسئلة هتتضاف هنا</p>';
+  }
+
   function fill(rows) {
     var bySection = {};
     rows.forEach(function (r) {
@@ -109,7 +143,7 @@
       if (key === "*") { allBox = b; return; }
       var list = bySection[key] || [];
       if (list.length) { b.innerHTML = list.join(""); painted += list.length; }
-      else { b.innerHTML = ""; }
+      else { b.innerHTML = emptyNote(); }
     });
     if (allBox) {
       injectStyle();
@@ -135,6 +169,7 @@
       allBox.innerHTML = out;
     }
     tidyEmpty();
+    if (!painted) showEmpty();
     return painted;
   }
 
@@ -227,6 +262,7 @@
         return callRpc(s.access_token, "/rest/v1/rpc/get_bank_trial").then(function (r) {
           if (r && r.auth) return;
           if (r && r.ok && Array.isArray(r.rows) && r.rows.length) { showTrial(st, r.rows); return; }
+          if (r && r.ok && Array.isArray(r.rows) && !r.rows.length && showEmpty()) { clearLoading(); tidyEmpty(); return; }
           if (st.render) st.render();            /* مفيش معاينة؟ نرجع للأوفرلاي القديم */
           else { clearLoading(); tidyEmpty(); }
         });
@@ -256,7 +292,7 @@
   window.__MZK_BANK_INTERACTIVE_LOADER__ = true;
   if (document.querySelector('script[src*="bank-interactive.js"]')) return;
   var s = document.createElement("script");
-  s.src = "bank-interactive.js?v=17";
+  s.src = "bank-interactive.js?v=18";
   s.async = false;
   (document.head || document.documentElement).appendChild(s);
 })();

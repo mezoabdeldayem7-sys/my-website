@@ -16,6 +16,7 @@
     ["geography-question-bank", "الجغرافيا"],
     ["history-question-bank", "التاريخ"],
     ["english-question-bank", "الإنجليزية"],
+    ["english-islamic-question-bank", "إسلاميك (إنجليزي)"],
     ["french-question-bank", "الفرنسية"],
     ["arabic-question-bank", "اللغة العربية"],
     ["arabic-aam-question-bank", "اللغة العربية (عام)"],
