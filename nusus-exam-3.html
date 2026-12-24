@@ -1,0 +1,147 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+    <script src="guard.js"></script><script src="mzk-guard.js?v=1" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e14"><meta name="description" content="اختبار على تدريبات النصوص: آه من التراب، أنا، صخرة الملتقى — أسئلة اختيار من متعدد بمؤقت ونتيجة فورية، وأسئلة مقالية بإجاباتها النموذجية، ومراجعة لكل خطأ."><title>النصوص — آه من التراب، وأنا، وصخرة الملتقى | اختبارات النصوص</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="print-watermark.css"><script src="i18n.js"></script><style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+.topbar{position:sticky;top:0;z-index:60;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1000px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;color:var(--gold);font-size:17px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-link{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 11px;border-radius:10px;font-size:12.5px}
+.hero{max-width:1000px;margin:22px auto 14px;padding:0 18px}
+.hero-card{position:relative;overflow:hidden;padding:26px 24px;border:1px solid #59491f;border-radius:20px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"🎯";position:absolute;left:4%;top:2%;font-size:96px;opacity:.06;transform:rotate(-10deg)}
+.eyebrow{display:inline-block;padding:4px 11px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(24px,6vw,36px);line-height:1.4;margin:12px 0 6px}
+.hero p{max-width:640px;color:var(--muted);margin:0;font-size:14.5px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:6px 10px}
+.wrap{max-width:1000px;margin:auto;padding:0 18px 46px}
+.exambar{position:sticky;top:var(--topbar-h,0px);z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px;box-shadow:0 10px 30px #0004}
+.bar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font-weight:800;font-size:18px;color:var(--gold2);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.timer.warn{color:var(--red)}
+.bar-note{font-size:12.5px;color:var(--muted)}
+.bar-note b{color:var(--text)}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:9px 16px;font:inherit;font-weight:bold;font-size:14px;cursor:pointer}
+.primary-btn{background:linear-gradient(135deg,var(--gold),#c99b3c);color:#171205}
+.secondary-btn{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.primary-btn[disabled],.secondary-btn[disabled]{opacity:.5;cursor:not-allowed}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+.qhead{display:flex;align-items:flex-start;gap:10px}
+.qnum{flex:none;min-width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#e8bd4c1a;color:var(--gold);font-weight:800;font-size:14px}
+.qtext{font-size:15px;line-height:1.95;overflow-wrap:anywhere}
+.qtext .m,.opt .m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.figwrap{margin:12px 0;padding:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.figwrap svg{display:block;width:100%;height:auto;max-height:230px;margin:auto}
+.fig .w{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-linecap:round}
+.fig .hot{stroke:var(--gold);stroke-width:1.7;fill:none;stroke-linecap:round}
+.fig .rod{stroke:var(--gold);stroke-width:4;fill:none;stroke-linecap:round}
+.fig .box{stroke:var(--gold);stroke-width:1.5;fill:var(--panel)}
+.fig .mask{fill:var(--panel);stroke:none}
+.fig .shade{fill:rgba(233,196,106,.28);stroke:var(--gold);stroke-width:1.3}
+.fig .dot{fill:var(--gold);stroke:none}
+.fig .lamp{stroke:var(--gold);stroke-width:1.5;fill:var(--panel)}
+.fig .dash{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4;fill:none}
+.fig .ah{fill:var(--gold)}
+.fig text{font-family:Arial,Tahoma,sans-serif}
+.fig .num{fill:var(--muted);font-size:10.5px;direction:ltr}
+.fig .lab{fill:var(--muted);font-size:11px}
+.fig .sym{fill:var(--text);font-size:11px;font-weight:700;direction:ltr}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font:inherit;font-size:14.5px;text-align:right;cursor:pointer;transition:.16s}
+.opt:hover{border-color:#9c7c32}
+.rvcard .opt{cursor:default}
+.rvcard .opt:hover{border-color:var(--line)}
+.rvcard .opt.right:hover{border-color:var(--green)}
+.rvcard .opt.wrong:hover{border-color:var(--red)}
+.opt .ol{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#e8bd4c1a;color:var(--gold);font-weight:800;font-size:12.5px}
+.opt .ot{flex:1;min-width:0;overflow-wrap:anywhere}
+.opt svg{width:100%;height:auto;max-height:120px;margin-top:6px}
+.opt.sel{border-color:var(--gold);background:#e8bd4c16}
+.opt.right{border-color:var(--green);background:#43c98b1f}
+.opt.wrong{border-color:var(--red);background:#ff73731f}
+.opt[disabled]{cursor:default}
+.result{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid #59491f;border-radius:18px;padding:20px;margin:0 0 14px}
+.result h2{margin:0 0 4px;font-size:19px;color:var(--gold2)}
+.score-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
+.score-big{font-size:40px;font-weight:800;color:var(--gold);line-height:1}
+.score-sub{font-size:14px;color:var(--muted)}
+.result p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.best-line{margin-top:10px;font-size:13.5px;color:var(--gold2)}
+.review-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.review-head h2{font-size:18px;margin:0;color:var(--gold2)}
+.filters{display:flex;gap:8px}
+.filter-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;cursor:pointer}
+.filter-btn.active{background:var(--gold);color:#171205;border-color:var(--gold)}
+.rvcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px}
+.rvcard.ok{border-color:#2f6b51}
+.rvcard.no{border-color:#7a3b37}
+.rvtop{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-weight:800;font-size:12px}
+.badge.ok{background:#43c98b22;color:var(--green)}
+.badge.no{background:#ff737322;color:var(--red)}
+.ansline{font-size:13.5px;margin-top:8px}
+.ansline b{font-weight:800}
+.ansline.your b{color:var(--red)}
+.ansline.correct b{color:var(--green)}
+.explain{margin-top:8px;font-size:13.5px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.footer{max-width:1000px;margin:auto;padding:16px 18px 40px;color:var(--muted);font-size:12.5px;text-align:center}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--gold:#a87c1f;--gold2:#8a6416;--shadow:0 12px 30px #26344a12}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .opt{background:#fbfbfd}
+body.light-mode .opt.sel{background:#e8bd4c1f}
+body.light-mode .figwrap,body.light-mode .explain{background:#f6f7fa}
+body.light-mode .primary-btn{color:#fff}
+@media(max-width:520px){
+.top-actions .top-link:nth-child(3){display:none}
+.topbar-inner{padding:10px 14px}
+.brand{font-size:15px}
+.top-link{padding:6px 9px;font-size:12px}
+.hero{margin:16px auto 10px;padding:0 14px}
+.hero-card{padding:20px 16px;border-radius:16px}
+.hero h1{font-size:25px}
+.hero p{font-size:13.5px}
+.wrap{padding:0 14px 40px}
+.exambar{padding:8px 10px;gap:8px;border-radius:12px}
+.timer{font-size:16px}
+.bar-note{font-size:11.5px}
+.primary-btn,.secondary-btn{padding:8px 13px;font-size:13px}
+.qcard{padding:13px;border-radius:14px}
+.qtext{font-size:14px}
+.opt{font-size:13.5px;padding:9px}
+.score-big{font-size:34px}
+}
+.egrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ecard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ecard.soon{opacity:.62;border-style:dashed}
+.ehead{display:flex;gap:11px;align-items:flex-start}
+.eicon{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e8bd4c1a;border:1px solid var(--line);font-size:20px}
+.ecard h3{margin:0;font-size:15.5px;line-height:1.6}
+.emeta{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.ebest{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin-top:auto}
+.ebest b{color:var(--gold);font-size:15px}
+.ebest.has{color:var(--text)}
+.ecard .primary-btn{text-align:center;display:block}
+.soon-pill{display:inline-flex;width:fit-content;padding:4px 13px;border-radius:999px;background:#ffffff10;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:bold}
+@media(max-width:640px){.egrid{grid-template-columns:1fr}}
+
+.past-tag{display:inline-block;font-size:12px;padding:2px 9px;border:1px solid var(--border);border-radius:999px;background:rgba(233,196,106,.10);color:var(--gold);margin-left:6px;font-weight:700}
+
+.poemwrap{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.qsec{color:var(--gold2);font-weight:700;font-size:13.5px;margin:2px 0 4px}
+.poem{font-family:'Amiri','Traditional Arabic',serif;font-size:19px;line-height:2;margin:0}
+.bayt{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:2px 0;border-bottom:1px dashed rgba(232,189,76,.12)}
+.bayt:last-child{border-bottom:0}
+.bayt .sep{color:var(--gold);font-size:12px}
+.bayt span:last-child{text-align:left}
+@media(max-width:520px){.poem{font-size:17px}.bayt{grid-template-columns:1fr;gap:2px}.bayt .sep{display:none}.bayt span:last-child{text-align:right}}
+body.light-mode .poemwrap{background:#f6f7fa}
+
+</style>    <link rel="stylesheet" href="site-fixes.css">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/nusus-exam-3.html">
+</head><body><header class="topbar"><div class="topbar-inner"><div class="brand">📖 النصوص</div><div class="top-actions"><a class="top-link" href="nusus-exams.html">كل الاختبارات</a><a class="top-link" href="nusus.html">دروس النصوص</a><a class="top-link" href="arabic.html">اللغة العربية</a></div></div></header><section class="hero"><div class="hero-card"><span class="eyebrow">النصوص · اختبار ٣</span><h1>اختبار <span style="color:var(--gold)">آه من التراب، وأنا، وصخرة الملتقى</span></h1><p>أسئلة على تدريبات ثلاثة نصوص: «آه من التراب» للعقاد، و«أنا» لإيليا أبي ماضي، و«صخرة الملتقى» لإبراهيم ناجي. الاختياري بمؤقت ونتيجة فورية، والمقالي بإجاباته النموذجية في المراجعة.</p><div class="hero-meta"><span class="meta-chip">٢٦ سؤالًا: ٩ اختيار من متعدد + ١٧ مقالي</span><span class="meta-chip">٢٢ دقيقة</span><span class="meta-chip">مراجعة الأخطاء بعد التسليم</span></div></div></section><main class="wrap"><div class="exambar"><div class="bar-left"><span class="timer" id="barTimer">--:--</span><span class="bar-note" id="barNote"></span></div><div class="bar-left"><button class="primary-btn" id="submitBtn" type="button">سلّم الاختبار</button></div></div><div id="qlist"></div><div class="result" id="result" hidden></div><div id="reviewWrap" hidden><div class="review-head"><h2>مراجعة الأسئلة</h2><div class="filters"><button class="filter-btn active" type="button" data-filter="all">كل الأسئلة</button><button class="filter-btn" type="button" data-filter="wrong">الأخطاء بس</button></div></div><div id="reviewList"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="primary-btn" id="retryBtn" type="button">إعادة المحاولة</button><a class="secondary-btn" href="nusus-exams.html">كل الاختبارات</a><a class="secondary-btn" href="nusus.html">دروس النصوص</a></div></div></main><footer class="footer">النصوص — الصف الثالث الثانوي الأزهري</footer><script>window.EXAM_DATA = {"ch":"nusus-3","minutes":22,"qs":[{"q":"النخبة: مفرد، جمعه:","fig":"<div class=\"figwrap poemwrap\"><div class=\"poem\"><div class=\"bayt\"><span>سَائِلُوا النُّخْبَةَ مِنْ رَهْطِ النَّدِيِّ<\/span><\/div><div class=\"bayt\"><span>أَيْنَ مَيٌّ؟ هَلْ عَلِمْتُمْ أَيْنَ مَيٌّ؟<\/span><\/div><div class=\"bayt\"><span>الحَدِيثُ الحُلْوُ وَاللَّحْنُ الشَّجِيّ<\/span><\/div><div class=\"bayt\"><span>وَالجَبِينُ الحُرُّ وَالوَجْهُ السَّنِيّ<\/span><\/div><div class=\"bayt\"><span>أَيْنَ وَلَّى كَوْكَبَاهُ؟! أَيْنَ غَابْ؟!<\/span><\/div><\/div><\/div>","opts":["أنخاب","مناخب","نخب"],"correct":2,"explain":"«النخبة» مفرد مؤنث، وجمعه «نخب»."},{"q":"عرش: مفرد، جمعه:","opts":["عروش","أعراش","معارش"],"correct":0,"explain":"«العرش» مفرد، وجمعه «عروش»."},{"q":"الحديث الحلو:","opts":["استعارة مكنية","استعارة تصريحية","تشبيه"],"correct":0,"explain":"صوّر الحديث بشيء يُذاق فيكون حلوًا؛ فهي استعارة مكنية، وسر جمالها التشخيص وتجسيد المعنى."},{"q":"«أين ميّ؟ هل علمتم أين ميّ؟» الغرض من الاستفهام:","opts":["الحزن والحيرة","الإشفاق والألم","الخوف والندم"],"correct":0,"explain":"تتابع الاستفهامين في موضع الفقد يفيد الحزن والحيرة، لا مجرد السؤال عن المكان."},{"q":"لمن النص؟ وماذا تعرف عنه؟","fig":"<div class=\"figwrap poemwrap\"><div class=\"poem\"><div class=\"bayt\"><span>حُرٌّ وَمَذْهَبُ كُلِّ حُرٍّ مَذْهَبِي<\/span><span class=\"sep\">❋<\/span><span>مَا كُنْتُ بِالْغَاوِي وَلَا الْمُتَعَصِّبِ<\/span><\/div><div class=\"bayt\"><span>إِنِّي لَأَغْضَبُ لِلْكَرِيمِ يُنُوشُهُ<\/span><span class=\"sep\">❋<\/span><span>مَنْ دُونُهُ وَلَأَلُومُ مَنْ لَمْ يَغْضَبِ<\/span><\/div><div class=\"bayt\"><span>وَأَحِبُّ كُلَّ مُهَذَّبٍ وَلَوْ أَنَّهُ<\/span><span class=\"sep\">❋<\/span><span>خَصْمِي وَأَرْحَمُ كُلَّ غَيْرِ مُهَذَّبِ<\/span><\/div><\/div><\/div>","model":"النص لإيليا أبو ماضي، وهو من شعراء المهجر. يعبّر فيه عن نفسه وعن مذهبه في الحياة: الحرية، والاعتدال، والغضب للحق، ومحبة المهذبين ورحمة المسيئين؛ وقد جاء على أسلوب شعر التفعيلة المقطوعات التي مال إليها شعراء المهجر، وفيه نزعة إنسانية وتأملية."},{"q":"ما مرادف (يُنُوشُهُ)؟ وما مقابل (الغاوي)؟ وما جمع (خَصْم)؟","model":"يُنُوشُهُ: يصيبه ويناله ويأخذه؛ ومقابل «الغاوي»: الراشد أو المهتدي (وضد الغواية الرشد)؛ وجمع «خَصْم»: خصوم وأخصام."},{"q":"ما الفكرة التي تدور حولها الأبيات السابقة؟","model":"تدور حول اعتزاز الشاعر بحريته الفكرية، وبراءته من الغواية والتعصب، وغضبه للحق إذا نال الضعفاء منه ظلم، ولومه من لا يغضب للحق، ومحبته للمهذبين ولو كانوا خصومًا، ورحمته لغير المهذبين."},{"q":"استخرج من الأبيات: ١ـ إيجاز حذف وقدّر المحذوف. ٢ـ أسلوبي توكيد واذكر أداة التوكيد في كل منهما.","model":"١ـ الإيجاز بالحذف في «حرٌّ ومذهبُ كلِّ حرٍّ مذهبي»، والتقدير: أنا حرٌّ ومذهب كل حر مذهبي. ٢ـ أسلوبا التوكيد: «إنِّي لأغضبُ» وفيه «إنّ» واللام، و«لألومُ» وفيه اللام؛ فأداتهما إنّ واللام."},{"q":"إلى أي المدارس الشعرية ينتمي هذا النص؟ وما أهم سماتها؟","fig":"<div class=\"figwrap poemwrap\"><div class=\"poem\"><div class=\"bayt\"><span>يَأْبَى فُؤَادِي أَنْ يَمِيلَ إِلَى الْأَذَى<\/span><span class=\"sep\">❋<\/span><span>حُبُّ الْأَذِيَّةِ مِنْ طِبَاعِ الْعَقْرَبِ<\/span><\/div><div class=\"bayt\"><span>لِي أَنْ أُرَدَّ مَسَاءَةً بِمَسَاءَةٍ<\/span><span class=\"sep\">❋<\/span><span>لَوْ أَنَّنِي أَرْضَى بِرِيقِ خُلَّبِ<\/span><\/div><div class=\"bayt\"><span>حَسْبُ الْمُسِيءِ شُعُورُهُ وَمَقَالُهُ<\/span><span class=\"sep\">❋<\/span><span>فِي سِرِّهِ: يَا لَيْتَسِي مَا أَذْنَبِي!<\/span><\/div><\/div><\/div>","model":"ينتمي إلى مدرسة المهجر (الرابطة القلمية). ومن أهم سماتها: التحرر من وحدة الوزن والقافية، والميل إلى المقطوعات وشعر التفعيلة، ووضوح الجانب الفكري والتأملي، والنزعة الإنسانية والتفاؤل، والاهتمام بالصورة الشعرية، والبعد عن المحسنات المتكلَّفة."},{"q":"اشرح الأبيات بأسلوب أدبي.","model":"يأبى قلب الشاعر أن يميل إلى الأذى، فحب الأذى من طباع العقرب لا من طباع الكرام. وله أن يردّ المساءة بمثلها لو أنه يرضى بردٍّ زائف لا قيمة له؛ ولكنه لا يرضى، فحسب المسيء شعوره وحديثه في سرّه: يا ليتني ما أذنبت!"},{"q":"ما معنى (يأبى)؟ وما مضاد (المسيء)؟","model":"«يأبى»: يرفض ويمتنع؛ ومضاد «المسيء»: المحسن."},{"q":"استخرج من الأبيات: ١ـ استعارة مكنية واذكر سر جمالها. ٢ـ مجازًا مرسلًا واذكر علاقته.","model":"١ـ في «يأبى فؤادي» استعارة مكنية؛ صوّر الفؤاد بإنسان يرفض ويمتنع، وسر جمالها التشخيص وإبراز شدة النفور من الأذى. ٢ـ «بريق خُلَّب» مجاز مرسل؛ عبّر بالريق عن العطاء والجزاء الزائف، وعلاقته السببية أو الجزئية (إطلاق الجزء على الكل)."},{"q":"ما عنوان النص؟ ومن قائله؟","fig":"<div class=\"figwrap poemwrap\"><div class=\"poem\"><div class=\"bayt\"><span>أَنَا لَا تَغُرُّنِي الطَّبَائِعُ وَالْحُلَى<\/span><span class=\"sep\">❋<\/span><span>كَمْ فِي الطَّبَائِعِ مِنْ سَقِيمٍ أَجْرَبِ!<\/span><\/div><div class=\"bayt\"><span>عَيْنَاكَ مِنْ أَنْوَارِهَا فِي جَنَّةٍ<\/span><span class=\"sep\">❋<\/span><span>وَيَدَاكَ مِنْ أَخْلَاقِهَا فِي سَبْسَبِ<\/span><\/div><div class=\"bayt\"><span>وَإِذَا بَصُرْتَ بِهِ بَصُرْتَ بِأَنْعُمٍ<\/span><span class=\"sep\">❋<\/span><span>وَإِذَا تَحَدَّثَ تَكْشِفُ عَنْ صَيْبِ<\/span><\/div><\/div><\/div>","model":"عنوان النص «أنا»، وقائله إيليا أبو ماضي."},{"q":"ما مرادف (تغنّيني)؟ وما مفرد (طيالس)؟ وما جمع (سبسب)؟","model":"«تغنّيني»: تكفيني وتقنعني؛ ومفرد «طيالس»: طيلسان، وهو ثوب يلبس فوق الثياب؛ وجمع «سبسب»: سباسب، وهو الأرض الواسعة."},{"q":"ما صفات الرجل المثالي التي وردت في الأبيات السابقة؟","model":"أنه لا تنطلي عليه المظاهر ولا الزينة، فكثير من الطبايع السليمة الظاهر سقيم؛ وأن تكون عيناه من أنوار الباطن في نعيم، ويداه من أخلاقه في رحابة وسخاء، وأن يرى في الناس النعم لا العيوب، وأن يكون حديثه صائبًا نافعًا."},{"q":"ما السمات الأسلوبية لقائل النص؟","model":"سهولة اللفظ ووضوح المعنى، والاعتماد على الصور البيانية كالاستعارة والكناية، وتوظيف الأسلوب الخبري والشرط للتقرير، والتكرار الذي يمنح الموسيقى، والنزعة التأملية الإنسانية، وتحرر النظم من القافية الموحدة."},{"q":"(لجّ) مرادفها:","fig":"<div class=\"figwrap poemwrap\"><div class=\"poem\"><div class=\"bayt\"><span>سَأَلْتُكِ يَا صَخْرَةَ الْمُلْتَقَى<\/span><span class=\"sep\">❋<\/span><span>مَتَى يَجْمَعُ الدَّهْرُ مَا فَرَّقَا<\/span><\/div><div class=\"bayt\"><span>فَيَا صَخْرَةً جَمَعَتْ مُهْجَتَيْنِ<\/span><span class=\"sep\">❋<\/span><span>أَفَاءَا إِلَى حُسْنِهَا الْمُنْتَقَى<\/span><\/div><div class=\"bayt\"><span>إِذَا الدَّهْرُ لَجَّ بِأَقْدَارِهِ<\/span><span class=\"sep\">❋<\/span><span>أَجَدَّدَ عَلَى ظَهْرِهَا الْوُثُقَا<\/span><\/div><\/div><\/div>","opts":["حلّ","ألحّ","ظلّ"],"correct":1,"explain":"«لجّ» أي ألحّ وتمادَى، ومنه «لجّ الدهر بأقداره» أي ألحّ بها."},{"q":"(موثق) جمعها:","opts":["مواثيق","وثائق","مواثق"],"correct":0,"explain":"«الموثق» العهد والميثاق، وجمعه «مواثيق»."},{"q":"اشرح الأبيات بأسلوب أدبي.","model":"يسأل الشاعر صخرة الملتقى: متى يجمع الدهر ما فرّق؟ فهو يستحلف المكان الذي جمع قلبيهما أن يعيد اللقاء. ثم يناديها وقد جمعت مهجتين أفاءتا إلى حسنها المنتقى، ويقول: إذا ألحّ الدهر بأقداره جدّد على ظهرها الوثائق؛ فالصخرة عنده سجلّ عهدٍ لا يبلى، وشاهد على حبٍّ يرفض الفراق."},{"q":"استخرج من الأبيات: لونًا بيانيًا وآخر بديعيًا واذكر نوع كل وأثره، وأسلوبًا إنشائيًا وآخر خبريًا واذكر غرض كل منهما.","model":"البياني: «صخرة جمعت مهجتين» استعارة مكنية؛ صوّر الصخرة بإنسان يجمع، وسر جمالها التشخيص وتجسيد عاطفة الحب. والبديعي: الطباق بين «جمع» و«فرّق»، وأثره إبراز المعنى وتوضيحه بالتضاد. والإنشائي: «متى يجمع الدهر ما فرّقا؟» استفهام أفاد التمني والتحسر؛ والخبري: «إذا الدهر لجّ بأقداره / أجدّد على ظهرها الوثقا» أفاد التقرير والتوكيد."},{"q":"مرادف (أبثّ):","fig":"<div class=\"figwrap poemwrap\"><div class=\"poem\"><div class=\"bayt\"><span>وَيَا صَخْرَةَ الْعَهْدِ أَبْتُ إِلَيْكِ<\/span><span class=\"sep\">❋<\/span><span>وَقَدْ مَزَّقَ الشَّمْلُ مَا مَزَّقَا<\/span><\/div><div class=\"bayt\"><span>أُرِيكِ مَشِيبَ الْفُؤَادِ الشَّهِيدِ<\/span><span class=\"sep\">❋<\/span><span>وَدِدْتُ وَالشَّيْبُ مَا كَلَّلَ الْمَفْرِقَا<\/span><\/div><div class=\"bayt\"><span>شَكَا أَسْرَهُ فِي جِبَالِ الْهَوَى<\/span><span class=\"sep\">❋<\/span><span>وَوَدَّ عَلَى اللهِ أَنْ يُعْتَقَا<\/span><\/div><div class=\"bayt\"><span>فَلَمَّا قَضَى الْحَظُّ فَكَّ الْأَسِيرَ<\/span><span class=\"sep\">❋<\/span><span>سَرَحْنَ إِلَى أَسْرِهِ مُطْلَقَا<\/span><\/div><\/div><\/div>","opts":["عدتُ","رجعتُ","كلاهما صحيح"],"correct":2,"explain":"«أبثّ» و«أبتّ» و«رجعت» كلها تؤدي معنى الرجوع والإفضاء بالشكوى في هذا المقام."},{"q":"جمع (فؤاد):","opts":["فوائد","أفئدة","كلاهما صحيح"],"correct":1,"explain":"جمع «فؤاد» أفئدة، وهو القلب."},{"q":"(جبال الهوى) صورة نوعها:","opts":["مجاز مرسل","استعارة","تشبيه بليغ"],"correct":1,"explain":"صوّر الهوى بجبال يعيش فيها الأسير؛ فهي استعارة، وفيها تجسيد لشدة الحب."},{"q":"امتزجت الأفكار بعاطفة الشاعر. وضّح ذلك من خلال الأبيات السابقة.","model":"امتزجت الفكرة بالعاطفة؛ ففكرة الوفاء بالعهد والرجوع إلى مكان اللقاء جاءت مشبعة بالحنين والألم، وفكرة الشيب والكبر امتزجت بالحسرة على حب لم يخفت، وفكرة الأسر في الهوى والرجاء في العتق جاءت صورةً للعاطفة نفسها لا لتقرير ذهني. فالأبيات تبني فكرتها من خلال وجدان الشاعر، لا من خلال تقرير مجرد."},{"q":"هات من الأبيات: خبرًا وإنشاء وبيّن الغرض منهما، ولونًا من ألوان البيان وآخر من ألوان البديع واذكر نوع كل وأثره.","model":"الخبر: «وقد مزّق الشمل ما مزّقا» وغرضه التقرير وإظهار الألم. والإنشاء: «ويا صخرة العهد أبت إليك» نداء غرضه التحسر والاستغاثة بالمكان. والبياني: «أُريكِ مشيبَ الفؤاد» استعارة مكنية؛ صوّر الفؤاد بشيء يُرى ويشيب، وسر جمالها التشخيص وتجسيد أثر الحب في القلب. والبديعي: الطباق بين «الأسر» و«اعتُق» (وبين «فكّ» و«الأسر»)، وأثره إبراز المعنى وتوضيحه بالتضاد."},{"q":"إلى أي المدارس الشعرية ينتمي هذا النص؟ وما أهم سماتها؟","model":"ينتمي إلى مدرسة الديوان (أو مدرسة الشعر الجديد التي يمثلها ناجي مع مدرسة أبولو). ومن أهم سماتها: وضوح الجانب الفكري، وطغيان العاطفة الصادقة، والاهتمام بالصورة الشعرية والرمز، والوحدة العضوية للقصيدة، والموسيقا الداخلية، والبعد عن الصنعة والمحسنات المتكلفة، والتعبير عن تجارب الذات وأحزانها."}]};</script><script src="exam.js"></script><script src="theme.js"></script><script type="module" src="visitor-tracker.js"></script><script src="site-analytics.js" defer></script><script src="img-zoom.js?v=1" defer></script></body></html>

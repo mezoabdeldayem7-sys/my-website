@@ -12,7 +12,7 @@
     math: "الرياضيات", statistics: "الإحصاء", geography: "الجغرافيا", history: "التاريخ",
     english: "الإنجليزية", french: "الفرنسية", arabic: "اللغة العربية", aam: "اللغة العربية (عام)",
     nahw: "النحو", sarf: "الصرف", balagha: "البلاغة", adab: "الأدب", inshaa: "الإنشاء",
-    mutalaa: "المطالعة", tafsir: "التفسير", quran: "القرآن الكريم", fiqh: "الفقه",
+    mutalaa: "المطالعة", nusus: "النصوص", tafsir: "التفسير", quran: "القرآن الكريم", fiqh: "الفقه",
     hadith: "الحديث", tawheed: "التوحيد", mirath: "الميراث"
   };
 
