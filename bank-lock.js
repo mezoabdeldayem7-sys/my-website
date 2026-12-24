@@ -17,7 +17,8 @@
     (location.pathname.split("/").pop() || "").replace(/\.html?$/i, "");
   var SECTION_SCOPE = "nusus-appendix";   /* ملحق تدريبات النصوص: قفل القسم جوه الصفحة، مش الصفحة كلها */
   var sectionMode = scope === SECTION_SCOPE;
-  if (!sectionMode && !/question-bank$/.test(scope)) return;
+  var examsMode = scope === "exams";   /* صفحة/صفحات الاختبارات: قفل كامل زي البنوك */
+  if (!sectionMode && !examsMode && !/question-bank$/.test(scope)) return;
 
   var BANK_LABEL = {
     "adab-question-bank": "بنك أسئلة الأدب",
@@ -45,7 +46,8 @@
     "statistics-question-bank": "بنك أسئلة الإحصاء",
     "tafsir-question-bank": "بنك أسئلة التفسير",
     "tawheed-question-bank": "بنك أسئلة التوحيد",
-    "nusus-appendix": "ملحق تدريبات النصوص"
+    "nusus-appendix": "ملحق تدريبات النصوص",
+    "exams": "الاختبارات"
   };
   var bankName = BANK_LABEL[scope] || "بنك الأسئلة";
   try { window.__MZK_BANK_NAME__ = bankName; } catch (e) {}
@@ -233,7 +235,7 @@
       if (!mount) root.className = (root.className ? root.className + " " : "") + "mzk-lock-on";
 
       var req = info && info.request;
-      var price = info && info.price != null ? info.price : 60;
+      var price = info && info.price != null ? info.price : (examsMode ? 10 : 60);
       var days = info && info.days != null ? info.days : 30;
       var bundlePrice = info && info.bundle_price != null ? info.bundle_price : 200;
       var bundleDays = info && info.bundle_days != null ? info.bundle_days : 30;
@@ -283,9 +285,9 @@
         '<div class="mzk-lock-ico">' + ICON + "</div>" +
         "<h1>افتح " + esc(bankName) + "</h1>" +
         '<p class="mzk-sub">حوّل المبلغ على الرقم اللي تحت، وبعدها ابعت الطلب مع صورة التحويل.</p>' +
-        '<div class="mzk-price"><span class="mzk-chip">البنك ده: ' + ar(price) + " جنيه</span>" +
-        '<span class="mzk-chip">كل البنوك: ' + ar(bundlePrice) + " جنيه</span></div>" +
-        (formOpen ?
+        '<div class="mzk-price"><span class="mzk-chip">' + (examsMode ? "كل الاختبارات: " : "البنك ده: ") + ar(price) + " جنيه</span>" +
+        (examsMode ? "" : '<span class="mzk-chip">كل البنوك: ' + ar(bundlePrice) + " جنيه</span>") + "</div>" +
+        (formOpen && !examsMode ?
           '<div class="mzk-plan" id="mzk-plan">' +
           '<label class="on"><input type="radio" name="mzk-plan" value="one" checked><span>' + esc(bankName) + "</span>" +
           '<span class="mzk-plan-price">' + ar(price) + " جنيه · " + (months <= 1 ? "شهر" : ar(months) + " شهر") + "</span></label>" +
@@ -481,7 +483,7 @@
 
     /* بنسلّم حالة القفل لـbank-data.js: هو اللي بيرسم أول ٥ أسئلة + البانر،
        ولو مفيش أسئلة معاينة بيرجع للأوفرلاي القديم (render) */
-    window.__MZK_LOCK_STATE__ = call("/rest/v1/rpc/my_access", s.access_token, { p_scope: scope }).then(function (res) {
+    var statePromise = call("/rest/v1/rpc/my_access", s.access_token, { p_scope: scope }).then(function (res) {
       if (!res || res.status === 401) { reveal(); return { locked: false }; }
       var d = res.data || {};
       var endsAt = d.ends_at || null;
@@ -496,6 +498,18 @@
         return { locked: true, info: null, render: function (o) { render(null, s, null, o); } };
       });
     }, function () { reveal(); return { locked: false }; });
+
+    if (examsMode) {
+      /* مفيش bank-data.js في صفحات الاختبارات، فالقفل بيتولّى الرسم بنفسه */
+      window.__MZK_LOCK_STATE__ = statePromise.then(function (st) {
+        if (st && st.locked && typeof st.render === "function") {
+          try { st.render(); } catch (e) {}
+        }
+        return st;
+      });
+    } else {
+      window.__MZK_LOCK_STATE__ = statePromise;
+    }
   }
 
   run();

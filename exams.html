@@ -2,12 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
     <script src="guard.js"></script>
+    <script src="bank-lock.js?v=6" data-scope="exams"></script>
     <script src="mzk-guard.js?v=1" defer></script>
 <script src="i18n.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0e14">
-<meta name="description" content="اختبارات الفيزياء لكل باب: أسئلة اختيار من متعدد بوقت محدد، نتيجة فورية، ومراجعة أخطاء.">
+<meta name="description" content="اختبارات كل المواد: لكل مادة اختباراتها بوقت محدد، نتيجة فورية، ومراجعة أخطاء.">
 <title>الاختبارات | مذكرة</title>
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="print-watermark.css">
@@ -149,71 +150,151 @@ body.light-mode .primary-btn{color:#fff}
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="physics.html">⚛️ مذكرة</a>
+    <a class="brand" href="index.html">🎯 مذكرة</a>
     <div class="top-actions">
+      <a class="top-link" href="index.html" data-i18n-html-en="Home">الرئيسية</a>
       <a class="top-link" href="physics.html" data-i18n-html-en="Physics">الفيزياء</a>
-      <a class="top-link" href="question-bank.html" data-i18n-html-en="Question bank">بنك الأسئلة</a>
     </div>
   </div>
 </header>
 
 <section class="hero">
   <div class="hero-card">
-    <span class="eyebrow" data-i18n-html-en="Physics · Exams">الفيزياء · الاختبارات</span>
-    <h1 data-i18n-html-en="Chapter <span style=&quot;color:var(--gold)&quot;>exams</span>">اختبارات <span style="color:var(--gold)">الأبواب</span></h1>
-    <p data-i18n-html-en="Pick a chapter, answer its multiple-choice questions against the clock, and see your score and mistakes right away. Your best score on each chapter is kept on your device.">اختار الباب، جاوب أسئلته في وقت محدد، وشوف نتيجتك وأخطاءك على طول. أفضل نتيجة ليك في كل باب بتتحفظ على جهازك.</p>
+    <span class="eyebrow" data-i18n-html-en="All subjects · Exams">كل المواد · الاختبارات</span>
+    <h1 data-i18n-html-en="Exams for <span style=&quot;color:var(--gold)&quot;>every subject</span>">اختبارات <span style="color:var(--gold)">كل المواد</span></h1>
+    <p data-i18n-html-en="Pick a subject, answer its questions against the clock, and see your score and mistakes right away. Your best score on each exam is kept on your device.">اختار المادة، جاوب أسئلتها في وقت محدد، وشوف نتيجتك وأخطاءك على طول. أفضل نتيجة ليك في كل اختبار بتتحفظ على جهازك.</p>
     <div class="hero-meta">
-      <span class="meta-chip" data-i18n-html-en="8 exams">8 اختبار</span>
-      <span class="meta-chip" data-i18n-html-en="798 questions">798 سؤال</span>
+      <span class="meta-chip" data-i18n-html-en="19 subjects">١٩ مادة</span>
+      <span class="meta-chip" data-i18n-html-en="١٦٦ exams">١٦٦ اختبار</span>
       <span class="meta-chip" data-i18n-html-en="Instant score and mistake review">نتيجة فورية ومراجعة أخطاء</span>
     </div>
   </div>
 </section>
 
 <main class="wrap">
+  <h2 style="font-size:19px;margin:6px 0 4px;color:var(--gold2)">الفيزياء — اختبارات الأبواب</h2>
+  <p class="bar-note" style="margin:0 0 14px">اختبار لكل باب، وأفضل نتيجة ليك في كل باب بتتحفظ على جهازك.</p>
   <div class="egrid">
-    <article class="ecard">
+<article class="ecard">
       <div class="ehead"><span class="eicon">⚡</span><div><h3>الباب الأول: التيار الكهربي وقانون أوم</h3><p class="emeta">151 سؤال · 180 دقيقة</p></div></div>
       <div class="ebest" data-ch="1">لسه مفيش نتيجة — جرّب أول مرة</div>
       <a class="primary-btn" href="exam-ch1.html">ابدأ الاختبار</a>
     </article>
-    <article class="ecard">
+<article class="ecard">
       <div class="ehead"><span class="eicon">🧲</span><div><h3>الباب الثالث: الحث الكهرومغناطيسي</h3><p class="emeta">150 سؤال · 180 دقيقة</p></div></div>
       <div class="ebest" data-ch="3">لسه مفيش نتيجة — جرّب أول مرة</div>
       <a class="primary-btn" href="exam-ch3.html">ابدأ الاختبار</a>
     </article>
-    <article class="ecard">
+<article class="ecard">
       <div class="ehead"><span class="eicon">⚡</span><div><h3>الباب الرابع: دوائر التيار المتردد</h3><p class="emeta">96 سؤال · 115 دقيقة</p></div></div>
       <div class="ebest" data-ch="4">لسه مفيش نتيجة — جرّب أول مرة</div>
       <a class="primary-btn" href="exam-ch4.html">ابدأ الاختبار</a>
     </article>
-    <article class="ecard">
+<article class="ecard">
       <div class="ehead"><span class="eicon">🌊</span><div><h3>الباب الخامس: ازدواجية الموجة والجسيم</h3><p class="emeta">80 سؤال · 95 دقيقة</p></div></div>
       <div class="ebest" data-ch="5">لسه مفيش نتيجة — جرّب أول مرة</div>
       <a class="primary-btn" href="exam-ch5.html">ابدأ الاختبار</a>
     </article>
-    <article class="ecard">
+<article class="ecard">
       <div class="ehead"><span class="eicon">⚛️</span><div><h3>الباب السادس: الأطياف الذرية</h3><p class="emeta">57 سؤال · 70 دقيقة</p></div></div>
       <div class="ebest" data-ch="6">لسه مفيش نتيجة — جرّب أول مرة</div>
       <a class="primary-btn" href="exam-ch6.html">ابدأ الاختبار</a>
     </article>
-    <article class="ecard">
+<article class="ecard">
       <div class="ehead"><span class="eicon">✦</span><div><h3>الباب السابع: الليزر</h3><p class="emeta">61 سؤال · 75 دقيقة</p></div></div>
       <div class="ebest" data-ch="7">لسه مفيش نتيجة — جرّب أول مرة</div>
       <a class="primary-btn" href="exam-ch7.html">ابدأ الاختبار</a>
     </article>
-    <article class="ecard">
+<article class="ecard">
       <div class="ehead"><span class="eicon">⌁</span><div><h3>الباب الثامن: الإلكترونيات الحديثة</h3><p class="emeta">60 سؤال · 70 دقيقة</p></div></div>
       <div class="ebest" data-ch="8">لسه مفيش نتيجة — جرّب أول مرة</div>
       <a class="primary-btn" href="exam-ch8.html">ابدأ الاختبار</a>
     </article>
-    <article class="ecard">
+<article class="ecard">
       <div class="ehead"><span class="eicon">🧲</span><div><h3>الباب الثاني: التأثير المغناطيسي والتيار الكهربي</h3><p class="emeta">143 سؤال · 170 دقيقة</p></div></div>
       <div class="ebest" data-ch="2">لسه مفيش نتيجة — جرّب أول مرة</div>
       <a class="primary-btn" href="exam-ch2.html">ابدأ الاختبار</a>
     </article>
   </div>
-  <p class="bar-note" style="margin-top:16px" data-i18n-html-en="Questions come from each chapter's question bank page, so nothing here is new or unrevised.">الأسئلة كلها من بنك أسئلة كل باب، مفيش سؤال جديد أو غير مراجع.</p>
+
+  <h2 style="font-size:19px;margin:28px 0 4px;color:var(--gold2)">باقي المواد</h2>
+  <p class="bar-note" style="margin:0 0 14px">لكل مادة صفحة اختباراتها: وقت محدد، نتيجة فورية، ومراجعة أخطاء.</p>
+  <div class="egrid">
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">⚗️</span><div><h3>الكيمياء</h3><p class="emeta">٥ اختبار</p></div></div>
+      <a class="primary-btn" href="chemistry-exams.html">افتح اختبارات الكيمياء</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">🧬</span><div><h3>الأحياء</h3><p class="emeta">٧ اختبار</p></div></div>
+      <a class="primary-btn" href="biology-exams.html">افتح اختبارات الأحياء</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">🪨</span><div><h3>الجيولوجيا</h3><p class="emeta">٣ اختبار</p></div></div>
+      <a class="primary-btn" href="geology-exams.html">افتح اختبارات الجيولوجيا</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">±</span><div><h3>الرياضيات</h3><p class="emeta">٢٥ اختبار</p></div></div>
+      <a class="primary-btn" href="math-exams.html">افتح اختبارات الرياضيات</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">📜</span><div><h3>التاريخ</h3><p class="emeta">٨ اختبار</p></div></div>
+      <a class="primary-btn" href="history-exams.html">افتح اختبارات التاريخ</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">🌍</span><div><h3>الجغرافيا</h3><p class="emeta">٣ اختبار</p></div></div>
+      <a class="primary-btn" href="geography-exams.html">افتح اختبارات الجغرافيا</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">📊</span><div><h3>الإحصاء</h3><p class="emeta">٧ اختبار</p></div></div>
+      <a class="primary-btn" href="statistics-exams.html">افتح اختبارات الإحصاء</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">🌐</span><div><h3>اللغة الإنجليزية</h3><p class="emeta">١٩ اختبار</p></div></div>
+      <a class="primary-btn" href="english-exams.html">افتح اختبارات اللغة الإنجليزية</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">📖</span><div><h3>اللغة العربية (أزهر)</h3><p class="emeta">٣٦ اختبار</p></div></div>
+      <a class="primary-btn" href="arabic-exams.html">افتح اختبارات اللغة العربية (أزهر)</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">📜</span><div><h3>النصوص</h3><p class="emeta">٣ اختبار</p></div></div>
+      <a class="primary-btn" href="nusus-exams.html">افتح اختبارات النصوص</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">📝</span><div><h3>العربي (عام)</h3><p class="emeta">٧ اختبار</p></div></div>
+      <a class="primary-btn" href="arabic-aam-exams.html">افتح اختبارات العربي (عام)</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">🌐</span><div><h3>الفرنساوي</h3><p class="emeta">٢ اختبار</p></div></div>
+      <a class="primary-btn" href="french-exams.html">افتح اختبارات الفرنساوي</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">🌙</span><div><h3>التفسير</h3><p class="emeta">٦ اختبار</p></div></div>
+      <a class="primary-btn" href="tafsir-exams.html">افتح اختبارات التفسير</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">📖</span><div><h3>القرآن</h3><p class="emeta">١١ اختبار</p></div></div>
+      <a class="primary-btn" href="quran-exams.html">افتح اختبارات القرآن</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">⚖️</span><div><h3>الفقه</h3><p class="emeta">٥ اختبار</p></div></div>
+      <a class="primary-btn" href="fiqh-exams.html">افتح اختبارات الفقه</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">📜</span><div><h3>الحديث</h3><p class="emeta">٦ اختبار</p></div></div>
+      <a class="primary-btn" href="hadith-exams.html">افتح اختبارات الحديث</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">✨</span><div><h3>التوحيد</h3><p class="emeta">٣ اختبار</p></div></div>
+      <a class="primary-btn" href="tawheed-exams.html">افتح اختبارات التوحيد</a>
+    </article>
+    <article class="ecard">
+      <div class="ehead"><span class="eicon">⚖️</span><div><h3>الميراث</h3><p class="emeta">٢ اختبار</p></div></div>
+      <a class="primary-btn" href="mirath-exams.html">افتح اختبارات الميراث</a>
+    </article>
+  </div>
+
+  <p class="bar-note" style="margin-top:16px" data-i18n-html-en="Questions come from each subject's question bank, so nothing here is new or unrevised.">الأسئلة كلها من بنك أسئلة كل مادة، مفيش سؤال جديد أو غير مراجع.</p>
 </main>
 
 <footer class="footer">جميع الحقوق محفوظة © 2026 · منصة التعلم</footer>
