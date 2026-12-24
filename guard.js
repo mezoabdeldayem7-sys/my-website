@@ -41,31 +41,16 @@
 
   /* ---------------- الجلسة ---------------- */
 
-  function readRaw() {
-    var raw = null;
-    try { raw = localStorage.getItem(STORE); } catch (e) { raw = null; }
-    if (raw) return raw;
-    try { raw = sessionStorage.getItem(STORE); } catch (e) { raw = null; }
-    return raw;
-  }
-
   function readSession() {
     try {
-      var raw = readRaw();
+      var raw = null;
+      try { raw = localStorage.getItem(STORE); } catch (e) { raw = null; }
+      if (!raw) { try { raw = sessionStorage.getItem(STORE); } catch (e2) { raw = null; } }
       if (!raw) return null;
       var s = JSON.parse(raw);
       if (!s || !s.access_token) return null;
       return s;
     } catch (e) { return null; }
-  }
-
-  /* الجلسة بتتحفظ في نفس المكان اللي اتحفظت فيه وقت الدخول:
-     localStorage لو «تذكرني» مفعّل، sessionStorage لو مش مفعّل */
-  function storeForSession() {
-    try {
-      if (sessionStorage.getItem(STORE) && !localStorage.getItem(STORE)) return sessionStorage;
-    } catch (e) {}
-    return localStorage;
   }
 
   function saveSession(data) {
@@ -82,10 +67,8 @@
       }
     };
     try {
-      var store = storeForSession();
-      store.setItem(STORE, JSON.stringify(s));
-      if (store === sessionStorage) localStorage.removeItem(STORE);
-      else sessionStorage.removeItem(STORE);
+      localStorage.setItem(STORE, JSON.stringify(s));
+      try { sessionStorage.removeItem(STORE); } catch (e2) {}
     } catch (e) {}
     return s;
   }

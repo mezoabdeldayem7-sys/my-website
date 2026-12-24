@@ -50,17 +50,11 @@
 
   /* ---------------- التخزين ---------------- */
 
-  function readRaw() {
-    var raw = null;
-    try { raw = localStorage.getItem(STORE); } catch (e) { raw = null; }
-    if (raw) return raw;
-    try { raw = sessionStorage.getItem(STORE); } catch (e) { raw = null; }
-    return raw;
-  }
-
   function readSession() {
     try {
-      var raw = readRaw();
+      var raw = null;
+      try { raw = localStorage.getItem(STORE); } catch (e) { raw = null; }
+      if (!raw) { try { raw = sessionStorage.getItem(STORE); } catch (e2) { raw = null; } }
       if (!raw) return null;
       var s = JSON.parse(raw);
       if (!s || !s.access_token) return null;
@@ -68,18 +62,10 @@
     } catch (e) { return null; }
   }
 
-  /* الجلسة بتتحفظ في localStorage لو «تذكرني» مفعّل (بتفضل بعد قفل
-     المتصفح)، وفي sessionStorage لو مش مفعّل (بتخلص بقفل المتصفح).
-     من غير علم بالاختيار (تجديد توكن مثلاً) بنسيب الجلسة مكانها. */
-  function storeFor(remember) {
-    if (remember === false) return sessionStorage;
-    if (remember === true) return localStorage;
-    try {
-      if (sessionStorage.getItem(STORE) && !localStorage.getItem(STORE)) return sessionStorage;
-    } catch (e) {}
-    return localStorage;
-  }
-
+  /* «تذكرني»: الجلسة بتتحفظ دايمًا في localStorage عشان باقي صفحات الموقع
+     (البنوك، الامتحانات، حسابي) تلاقيها. اللي بيتغير هو التوكن الطويل بس:
+     لو «تذكرني» مش معلّم، مش بنسيب refresh token على الجهاز، فالجلسة
+     مش بتتجدد لوحدها وبتخلص خلال ساعة على الأكثر. */
   function writeSession(data, remember) {
     if (!data || !data.access_token) return null;
     var user = data.user || (data.id ? data : {}) || {};
@@ -89,10 +75,12 @@
     if (uid && before && before !== uid) wipeDeviceData();
     setLastUid(uid);
     pruneAvatars(uid);
+    var keep = remember !== false;
     var s = {
       access_token: data.access_token,
-      refresh_token: data.refresh_token || "",
+      refresh_token: keep ? (data.refresh_token || "") : "",
       expires_at: Date.now() + ((data.expires_in || 3600) * 1000) - 60000,
+      volatile: !keep,
       user: {
         id: user.id || "",
         email: user.email || "",
@@ -100,11 +88,8 @@
       }
     };
     try {
-      var store = storeFor(remember);
-      store.setItem(STORE, JSON.stringify(s));
-      /* نسخة واحدة بس: لو الجلسة اتحفظت في مكان، التاني بيتشال */
-      if (store === sessionStorage) localStorage.removeItem(STORE);
-      else sessionStorage.removeItem(STORE);
+      localStorage.setItem(STORE, JSON.stringify(s));
+      try { sessionStorage.removeItem(STORE); } catch (e2) {}
     } catch (e) {}
     notify();
     return s;
@@ -247,7 +232,10 @@
             email: user.email || stored.user.email,
             full_name: (user.user_metadata && user.user_metadata.full_name) || stored.user.full_name || ""
           };
-          try { localStorage.setItem(STORE, JSON.stringify(stored)); } catch (e) {}
+          try {
+            localStorage.setItem(STORE, JSON.stringify(stored));
+            try { sessionStorage.removeItem(STORE); } catch (e2) {}
+          } catch (e) {}
           notify();
         }
         return user;
