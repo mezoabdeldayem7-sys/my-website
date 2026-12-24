@@ -51,7 +51,7 @@
     rows.forEach(function (r) {
       if (!r || !r.html) return;
       var sec = String(r.section || "");
-      if (sec.indexOf("static-") === 0) { htmlByBranch[sec.slice(7)] = r.html; return; }
+      if (sec.indexOf("static-") === 0) { var _b = sec.slice(7); htmlByBranch[_b] = (htmlByBranch[_b] || "") + r.html; return; }
       if (sec === "official" || sec === "azhar") {
         var q = null;
         try { q = JSON.parse(r.html); } catch (e) {}
