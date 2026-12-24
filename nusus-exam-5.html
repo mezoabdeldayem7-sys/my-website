@@ -1,0 +1,148 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+    <script src="bank-lock.js?v=6" data-scope="exams"></script>
+    <script src="guard.js"></script><script src="mzk-guard.js?v=1" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e14"><meta name="description" content="اختبار النصوص: طيف سميرة، ورحلة عابسة، وصخرة الملتقى، ونهج البردة، وخطبة الأزهر — أسئلة اختيار من متعدد بمؤقت ونتيجة فورية، وأسئلة مقالية بإجاباتها النموذجية، ومراجعة لكل خطأ."><title>النصوص — طيف سميرة، ورحلة عابسة، وصخرة الملتقى | اختبارات النصوص</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="print-watermark.css"><script src="i18n.js"></script><style>
+:root{--bg:#090c12;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--green:#43c98b;--red:#ff7373;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:background .25s,color .25s}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+.topbar{position:sticky;top:0;z-index:60;background:#0d121beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1000px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;color:var(--gold);font-size:17px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-link{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 11px;border-radius:10px;font-size:12.5px}
+.hero{max-width:1000px;margin:22px auto 14px;padding:0 18px}
+.hero-card{position:relative;overflow:hidden;padding:26px 24px;border:1px solid #59491f;border-radius:20px;background:radial-gradient(circle at 12% 20%,#57451e55,transparent 34%),linear-gradient(125deg,#171e2a,#0e131c 70%);box-shadow:var(--shadow)}
+.hero-card:after{content:"🎯";position:absolute;left:4%;top:2%;font-size:96px;opacity:.06;transform:rotate(-10deg)}
+.eyebrow{display:inline-block;padding:4px 11px;border:1px solid #80682d;border-radius:30px;color:var(--gold2);font-size:12px}
+.hero h1{font-size:clamp(24px,6vw,36px);line-height:1.4;margin:12px 0 6px}
+.hero p{max-width:640px;color:var(--muted);margin:0;font-size:14.5px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta-chip{font-size:12px;color:#d4dbea;background:#ffffff0a;border:1px solid #ffffff16;border-radius:9px;padding:6px 10px}
+.wrap{max-width:1000px;margin:auto;padding:0 18px 46px}
+.exambar{position:sticky;top:var(--topbar-h,0px);z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px;box-shadow:0 10px 30px #0004}
+.bar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font-weight:800;font-size:18px;color:var(--gold2);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.timer.warn{color:var(--red)}
+.bar-note{font-size:12.5px;color:var(--muted)}
+.bar-note b{color:var(--text)}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:9px 16px;font:inherit;font-weight:bold;font-size:14px;cursor:pointer}
+.primary-btn{background:linear-gradient(135deg,var(--gold),#c99b3c);color:#171205}
+.secondary-btn{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.primary-btn[disabled],.secondary-btn[disabled]{opacity:.5;cursor:not-allowed}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+.qhead{display:flex;align-items:flex-start;gap:10px}
+.qnum{flex:none;min-width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#e8bd4c1a;color:var(--gold);font-weight:800;font-size:14px}
+.qtext{font-size:15px;line-height:1.95;overflow-wrap:anywhere}
+.qtext .m,.opt .m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.figwrap{margin:12px 0;padding:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.figwrap svg{display:block;width:100%;height:auto;max-height:230px;margin:auto}
+.fig .w{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-linecap:round}
+.fig .hot{stroke:var(--gold);stroke-width:1.7;fill:none;stroke-linecap:round}
+.fig .rod{stroke:var(--gold);stroke-width:4;fill:none;stroke-linecap:round}
+.fig .box{stroke:var(--gold);stroke-width:1.5;fill:var(--panel)}
+.fig .mask{fill:var(--panel);stroke:none}
+.fig .shade{fill:rgba(233,196,106,.28);stroke:var(--gold);stroke-width:1.3}
+.fig .dot{fill:var(--gold);stroke:none}
+.fig .lamp{stroke:var(--gold);stroke-width:1.5;fill:var(--panel)}
+.fig .dash{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4;fill:none}
+.fig .ah{fill:var(--gold)}
+.fig text{font-family:Arial,Tahoma,sans-serif}
+.fig .num{fill:var(--muted);font-size:10.5px;direction:ltr}
+.fig .lab{fill:var(--muted);font-size:11px}
+.fig .sym{fill:var(--text);font-size:11px;font-weight:700;direction:ltr}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font:inherit;font-size:14.5px;text-align:right;cursor:pointer;transition:.16s}
+.opt:hover{border-color:#9c7c32}
+.rvcard .opt{cursor:default}
+.rvcard .opt:hover{border-color:var(--line)}
+.rvcard .opt.right:hover{border-color:var(--green)}
+.rvcard .opt.wrong:hover{border-color:var(--red)}
+.opt .ol{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#e8bd4c1a;color:var(--gold);font-weight:800;font-size:12.5px}
+.opt .ot{flex:1;min-width:0;overflow-wrap:anywhere}
+.opt svg{width:100%;height:auto;max-height:120px;margin-top:6px}
+.opt.sel{border-color:var(--gold);background:#e8bd4c16}
+.opt.right{border-color:var(--green);background:#43c98b1f}
+.opt.wrong{border-color:var(--red);background:#ff73731f}
+.opt[disabled]{cursor:default}
+.result{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid #59491f;border-radius:18px;padding:20px;margin:0 0 14px}
+.result h2{margin:0 0 4px;font-size:19px;color:var(--gold2)}
+.score-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
+.score-big{font-size:40px;font-weight:800;color:var(--gold);line-height:1}
+.score-sub{font-size:14px;color:var(--muted)}
+.result p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.best-line{margin-top:10px;font-size:13.5px;color:var(--gold2)}
+.review-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.review-head h2{font-size:18px;margin:0;color:var(--gold2)}
+.filters{display:flex;gap:8px}
+.filter-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;cursor:pointer}
+.filter-btn.active{background:var(--gold);color:#171205;border-color:var(--gold)}
+.rvcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px}
+.rvcard.ok{border-color:#2f6b51}
+.rvcard.no{border-color:#7a3b37}
+.rvtop{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-weight:800;font-size:12px}
+.badge.ok{background:#43c98b22;color:var(--green)}
+.badge.no{background:#ff737322;color:var(--red)}
+.ansline{font-size:13.5px;margin-top:8px}
+.ansline b{font-weight:800}
+.ansline.your b{color:var(--red)}
+.ansline.correct b{color:var(--green)}
+.explain{margin-top:8px;font-size:13.5px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.footer{max-width:1000px;margin:auto;padding:16px 18px 40px;color:var(--muted);font-size:12.5px;text-align:center}
+body.light-mode{--bg:#f2f4f7;--panel:#fff;--panel2:#f5f6f8;--text:#17202d;--muted:#5e6877;--line:#d9dee7;--gold:#a87c1f;--gold2:#8a6416;--shadow:0 12px 30px #26344a12}
+body.light-mode .topbar{background:#ffffffed}
+body.light-mode .hero-card{background:radial-gradient(circle at 12% 20%,#e8bd4c35,transparent 34%),linear-gradient(125deg,#fff,#f1f3f7)}
+body.light-mode .meta-chip{color:#394354;background:#00000008;border-color:#00000012}
+body.light-mode .opt{background:#fbfbfd}
+body.light-mode .opt.sel{background:#e8bd4c1f}
+body.light-mode .figwrap,body.light-mode .explain{background:#f6f7fa}
+body.light-mode .primary-btn{color:#fff}
+@media(max-width:520px){
+.top-actions .top-link:nth-child(3){display:none}
+.topbar-inner{padding:10px 14px}
+.brand{font-size:15px}
+.top-link{padding:6px 9px;font-size:12px}
+.hero{margin:16px auto 10px;padding:0 14px}
+.hero-card{padding:20px 16px;border-radius:16px}
+.hero h1{font-size:25px}
+.hero p{font-size:13.5px}
+.wrap{padding:0 14px 40px}
+.exambar{padding:8px 10px;gap:8px;border-radius:12px}
+.timer{font-size:16px}
+.bar-note{font-size:11.5px}
+.primary-btn,.secondary-btn{padding:8px 13px;font-size:13px}
+.qcard{padding:13px;border-radius:14px}
+.qtext{font-size:14px}
+.opt{font-size:13.5px;padding:9px}
+.score-big{font-size:34px}
+}
+.egrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ecard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ecard.soon{opacity:.62;border-style:dashed}
+.ehead{display:flex;gap:11px;align-items:flex-start}
+.eicon{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e8bd4c1a;border:1px solid var(--line);font-size:20px}
+.ecard h3{margin:0;font-size:15.5px;line-height:1.6}
+.emeta{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.ebest{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin-top:auto}
+.ebest b{color:var(--gold);font-size:15px}
+.ebest.has{color:var(--text)}
+.ecard .primary-btn{text-align:center;display:block}
+.soon-pill{display:inline-flex;width:fit-content;padding:4px 13px;border-radius:999px;background:#ffffff10;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:bold}
+@media(max-width:640px){.egrid{grid-template-columns:1fr}}
+
+.past-tag{display:inline-block;font-size:12px;padding:2px 9px;border:1px solid var(--border);border-radius:999px;background:rgba(233,196,106,.10);color:var(--gold);margin-left:6px;font-weight:700}
+
+.poemwrap{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.qsec{color:var(--gold2);font-weight:700;font-size:13.5px;margin:2px 0 4px}
+.poem{font-family:'Amiri','Traditional Arabic',serif;font-size:19px;line-height:2;margin:0}
+.bayt{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:2px 0;border-bottom:1px dashed rgba(232,189,76,.12)}
+.bayt:last-child{border-bottom:0}
+.bayt .sep{color:var(--gold);font-size:12px}
+.bayt span:last-child{text-align:left}
+@media(max-width:520px){.poem{font-size:17px}.bayt{grid-template-columns:1fr;gap:2px}.bayt .sep{display:none}.bayt span:last-child{text-align:right}}
+body.light-mode .poemwrap{background:#f6f7fa}
+
+</style>    <link rel="stylesheet" href="site-fixes.css">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/nusus-exam-5.html">
+</head><body><header class="topbar"><div class="topbar-inner"><div class="brand">📖 النصوص</div><div class="top-actions"><a class="top-link" href="nusus-exams.html">كل الاختبارات</a><a class="top-link" href="nusus.html">دروس النصوص</a><a class="top-link" href="arabic.html">اللغة العربية</a></div></div></header><section class="hero"><div class="hero-card"><span class="eyebrow">النصوص · اختبار ٥</span><h1>اختبار <span style="color:var(--gold)">طيف سميرة، ورحلة عابسة، وصخرة الملتقى، ونهج البردة</span></h1><p>أسئلة على أربعة نصوص من المنهج بنمط الورقة الامتحانية: «طيف سميرة» للبارودي، و«رحلة عابسة» لأحمد محرم، و«صخرة الملتقى» لإبراهيم ناجي، و«نهج البردة» لشوقي، ومعها فقرة من خطبة الشيخ المراغي عن الأزهر. الاختياري بمؤقت ونتيجة فورية، والمقالي بإجابته النموذجية في المراجعة.</p><div class="hero-meta"><span class="meta-chip">٢٢ سؤالًا: ١٦ اختيار من متعدد + ٦ مقالي</span><span class="meta-chip">٢٦ دقيقة</span><span class="meta-chip">مراجعة الأخطاء بعد التسليم</span></div></div></section><main class="wrap"><div class="exambar"><div class="bar-left"><span class="timer" id="barTimer">--:--</span><span class="bar-note" id="barNote"></span></div><div class="bar-left"><button class="primary-btn" id="submitBtn" type="button">سلّم الاختبار</button></div></div><div id="qlist"></div><div class="result" id="result" hidden></div><div id="reviewWrap" hidden><div class="review-head"><h2>مراجعة الأسئلة</h2><div class="filters"><button class="filter-btn active" type="button" data-filter="all">كل الأسئلة</button><button class="filter-btn" type="button" data-filter="wrong">الأخطاء بس</button></div></div><div id="reviewList"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="primary-btn" id="retryBtn" type="button">إعادة المحاولة</button><a class="secondary-btn" href="nusus-exams.html">كل الاختبارات</a><a class="secondary-btn" href="nusus.html">دروس النصوص</a></div></div></main><footer class="footer">النصوص — الصف الثالث الثانوي الأزهري</footer><script>window.EXAM_DATA = {"ch": "nusus-5", "minutes": 26, "qs": [{"q": "قائل البيتين السابقين:", "fig": "<div class=\"figwrap poemwrap\"><div class=\"poem\"><div class=\"bayt\"><span>تَرُبُّ الْفَتَى حَتَّى إِذَا تَمَّ أَمْرُهُ</span><span class=\"sep\">❋</span><span>دَهَتْهُ كَمَا رَبَّ الْبَهِيمَةَ جَازِرُ</span></div><div class=\"bayt\"><span>لَهَا نَبَطِيَّةٌ فِي كُلِّ حَيٍّ وَمَا لَهَا</span><span class=\"sep\">❋</span><span>عَلَى طُولِ مَا تَجَنَّيْتُ عَلَى الْخَلْقِ وَاتِرُ</span></div></div></div>", "opts": ["أحمد شوقي", "محمود سامي البارودي", "أحمد محرم", "إيليا أبو ماضي"], "correct": 1, "explain": "البيتان من نص «طيف سميرة» للبارودي، وفيهما تصوير الدنيا بالجزّار الذي يربي بهيمته ثم يذبحها."}, {"q": "معنى «تَرُبُّ الفتى»:", "opts": ["تُرَبِّيه", "تُخاصمه", "تُعاتبه", "تُجادله"], "correct": 0, "explain": "«تربّ الفتى»: تُربّيه وتُنشئه؛ فالدنيا تربّ الإنسان صغيرًا حتى يشتدّ ثم تفجؤه بمصائبها."}, {"q": "بين «لها تَرَة» و«وما لها واتِر»:", "opts": ["سجع", "جناس تام", "مقابلة", "جناس غير تام"], "correct": 2, "explain": "مقابلة تبرز المعنى وتوضحه: لها ثأر عند الناس، وليس لها من يطالب بثأرها؛ فبين اللفظين تضاد في المعنى مع توازٍ في التركيب."}, {"q": "«كما ربَّ البهيمةَ جازرُ» صورة بيانية نوعها:", "opts": ["تشبيه تمثيلي", "استعارة مكنية", "كناية عن صفة"], "correct": 0, "explain": "تشبيه تمثيلي؛ حيث صوّر هيئة الدنيا وهي تربّ الإنسان ثم تصيبه بمصائبها بهيئة الجزّار الذي يربي البهيمة حتى تسمن ثم يفجؤها بالذبح."}, {"q": "اشرح البيت الأول بأسلوبك.", "model": "يقول الشاعر: إن الدنيا تُربّي الفتى وتُنشئه وتغذّيه بالآمال حتى إذا اكتمل نضجه وتمّ أمره فاجأته بالمصائب والشدائد، فتصنع به ما يصنعه الجزّار بالبهيمة: يربّيها ويسمنها حتى إذا تمّت وطابت للناظر ذبحها.", "explain": "البيت مبني على تشبيه تمثيلي يقرّب فكرة غدر الدنيا."}, {"q": "اكتب البيت الذي يلي البيتين السابقين.", "model": "«كَثِيرَةُ أَلْوَانِ الْوَدَادِ مَلِيلَةٌ / بِأَنْ يَتَوَفَّاهَا الْقَرِينُ الْمُعَاشِرُ».", "explain": "يواصل الشاعر وصف الدنيا بتقلّب ودّها لمن يعاشرها."}, {"q": "قائل البيت السابق وعنوان قصيدته:", "fig": "<div class=\"figwrap poemwrap\"><div class=\"poem\"><div class=\"bayt\"><span>وَلَكُمْ سَقَيْتُ رُبُوعَهَا مِنْ أَدْمُعِي</span><span class=\"sep\">❋</span><span>وَالْبَاكِيَاتُ جَوَامِدُ الْآمَاقِ</span></div></div></div>", "opts": ["البارودي - طيف سميرة", "أحمد شوقي - نهج البردة", "إيليا أبو ماضي - أنا", "أحمد محرم - رحلة عابسة"], "correct": 3, "explain": "البيت من نص «رحلة عابسة» لأحمد محرم، وهو يصف فيه رحلته وحنينه إلى دياره."}, {"q": "مفرد «رُبُوع» والمراد بـ«جَوَامِدُ الْآمَاق»:", "opts": ["رَبْع - عيون لا دموع فيها", "رَبيع - مجرى النهر", "رابِع - عيون غزيرة الدموع"], "correct": 0, "explain": "«رُبُوع» جمع «رَبْع» وهو المنزل والدار، و«جوامد الآماق»: العيون التي جفّت من البكاء فلا دموع فيها."}, {"q": "نوع «كم» في «ولكم سقيتُ ربوعها من أدمعي» وتفيد:", "opts": ["خبرية - الكثرة", "إنشائية - القلة", "خبرية - القلة", "إنشائية - الكثرة"], "correct": 0, "explain": "«كم» خبرية للتكثير، أفادت كثرة ما سقاه الشاعر من دموعه في تلك الربوع."}, {"q": "استخرج من البيت السابق كناية وطباقًا.", "model": "الكناية: «والباكيات جوامد الآماق» كناية عن كثرة البكاء. والطباق: بين «أدمعي» و«جوامد الآماق»؛ فهو يوضح المعنى ويؤكده بالتضاد بين جريان الدمع وجفاف العيون.", "explain": "الكناية يُراد بها لازم المعنى، والطباق يجمع بين المعنى وضده."}, {"q": "قائل البيتين السابقين:", "fig": "<div class=\"figwrap poemwrap\"><div class=\"poem\"><div class=\"bayt\"><span>نَقُولُ: هَلِ الشَّمْسُ قَدْ خَضَبَتْهُ</span><span class=\"sep\">❋</span><span>وَخَلَّتْ بِهِ دَمَهَا الْمُهْرَقَا</span></div><div class=\"bayt\"><span>أَمِ الْغَرْبُ كَالْقَلْبِ دَامِي الْجِرَاحِ</span><span class=\"sep\">❋</span><span>لَهُ طِلْبَةٌ عَزَّ أَنْ تُلْحَقَا</span></div></div></div>", "opts": ["إبراهيم ناجي", "أحمد شوقي", "عباس محمود العقاد"], "correct": 0, "explain": "البيتان من قصيدة «صخرة الملتقى» لإبراهيم ناجي."}, {"q": "«الشمسُ خضبته» صورة بيانية نوعها:", "opts": ["استعارة مكنية", "استعارة تصريحية", "كناية عن صفة"], "correct": 0, "explain": "استعارة مكنية للتشخيص؛ حيث صوّر الغروب بعروس تخضب، وحُذف المشبَّه به، وسر جمالها التشخيص."}, {"q": "الغرض من الاستفهام في «هل الشمسُ قد خضبته»:", "opts": ["التعجب", "الإنكار", "التمني"], "correct": 0, "explain": "الاستفهام هنا للتعجب من منظر الغروب واختلاط حمرته بالدماء في نفس الشاعر."}, {"q": "اكتب البيت الذي يلي البيتين السابقين.", "model": "«فَيَا صُورَةً فِي نَوَاحِي السَّحَابِ / رَأَيْنَا بِهَا هَنَّا الْمُفْرِقَا».", "explain": "يستمر الشاعر في تصوير منظر الغروب وما يثيره في نفسه من ذكريات وألم."}, {"q": "قائل البيتين السابقين ينتمي إلى مدرسة:", "fig": "<div class=\"figwrap poemwrap\"><div class=\"poem\"><div class=\"bayt\"><span>جَاءَ النَّبِيُّونَ بِالْآيَاتِ فَانْتَصَرَتْ</span><span class=\"sep\">❋</span><span>وَجَاءَنَا بِحَكِيمٍ غَيْرِ مُنْصَرِمِ</span></div><div class=\"bayt\"><span>آيَاتُهُ كُلَّمَا طَالَ الْمَدَى جُدُدٌ</span><span class=\"sep\">❋</span><span>يَزِينُهُنَّ جَلَالُ الْعِتْقِ وَالْقِدَمِ</span></div></div></div>", "opts": ["الإحياء والبعث", "الديوان", "المهجر", "أبولُّو"], "correct": 0, "explain": "أحمد شوقي من مدرسة الإحياء والبعث، وهو أمير الشعراء فيها."}, {"q": "معنى «الْعِتْق» والمراد بـ«حَكِيم»:", "opts": ["القِدَم والشرف - القرآن الكريم", "الحرية - النبي ﷺ", "القوة - الحديث الشريف"], "correct": 0, "explain": "«العتق»: القِدَم والشرف، و«حكيم»: القرآن الكريم المحكم الذي لا يأتيه الباطل."}, {"q": "بين «انصرمت» و«غير منصرم»:", "opts": ["جناس تام", "طباق", "مقابلة", "جناس غير تام"], "correct": 1, "explain": "طباق بين المعجزات التي انقضت وانتهت، والقرآن الذي لا ينقضي ولا ينقطع؛ فأحدهما ضد الآخر."}, {"q": "اكتب البيت الذي يلي البيتين السابقين.", "model": "«يَكَادُ فِي لَفْظَةٍ مِنْهُ مُشَرَّفَةٍ / يُوصِيكَ بِالْحَقِّ وَالتَّقْوَى وَبِالرَّحِمِ».", "explain": "يبيّن الشاعر أن في لفظة واحدة من القرآن توصية بالحق والتقوى وصلة الأرحام."}, {"q": "من قائل النص السابق؟", "fig": "<div class=\"figwrap\"><p style=\"margin:0;font-size:15px;line-height:2\">«أَمَّا الْحَيَاةُ الْفِكْرِيَّةُ فَلَا أَظُنُّ بِحَالٍ أَنَّ الْأَزْهَرَ خَطَرٌ عَلَيْهَا؛ لِأَنَّ الْأَزْهَرَ يُسَايِرُ أَسْلَافَهُ مِنَ الْعُلَمَاءِ الْأَجَلَّاءِ، مِنَ الْأَئِمَّةِ الَّذِينَ كَانَ عِنْدَهُمْ مِنْ سِعَةِ الصَّدْرِ مَا احْتَمَلَ هَذِهِ الْمَذَاهِبَ الْمُتَعَدِّدَةَ».</p></div>", "opts": ["الشيخ محمد مصطفى المراغي", "أحمد حسن الزيات", "حسن العطار"], "correct": 0, "explain": "الفقرة من خطبة الشيخ محمد مصطفى المراغي عن الأزهر."}, {"q": "معنى «سِعَةِ الصَّدْرِ»:", "opts": ["التسامح والحلم", "كثرة العلم", "قوة الحجة"], "correct": 0, "explain": "«سعة الصدر»: التسامح والحلم واحتمال المخالف؛ وهي التي مكّنت علماء الأزهر من احتواء المذاهب المتعددة."}, {"q": "يتميّز أسلوب الخطبة بـ:", "opts": ["السهولة واليسر والوضوح والبعد عن التكلّف", "الإطناب وكثرة المحسنات البديعية", "الغموض وكثرة الرموز"], "correct": 0, "explain": "أسلوب الخطبة سهل واضح، بعيد عن التكلّف والمحسنات البديعية التي شاعت في كتابات السابقين، وهو من قبيل الأسلوب الأدبي والخطابة الاجتماعية."}, {"q": "اشرح الفقرة السابقة بأسلوبك.", "model": "يقول الشيخ المراغي: إن الحياة الفكرية لا خوف عليها من الأزهر؛ لأنه يسير على نهج علمائه الأجلاء الذين وسعت صدورهم المذاهب المختلفة، فلم يقاوموا رأيًا في حدود العلم ودائرته، بل وازنوا ونقدوا واختاروا الصالح وتركوا غيره؛ فالأزهر بذلك حارس على الفكر لا خصم له.", "explain": "الفقرة ردٌّ على من يخوّف الناس من تدخّل الأزهر في الحياة الفكرية."}]};</script><script src="exam.js"></script><script src="theme.js"></script><script type="module" src="visitor-tracker.js"></script><script src="site-analytics.js" defer></script><script src="img-zoom.js?v=1" defer></script></body></html>
