@@ -23,6 +23,7 @@
   function ready() {
     if (fired) return;
     fired = true;
+    try { window.dispatchEvent(new CustomEvent("mzk-math-ready")); } catch (e) {}
     try { document.dispatchEvent(new CustomEvent("mzk-math-ready")); } catch (e) {}
   }
 
