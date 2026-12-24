@@ -50,9 +50,17 @@
 
   /* ---------------- التخزين ---------------- */
 
+  function readRaw() {
+    var raw = null;
+    try { raw = localStorage.getItem(STORE); } catch (e) { raw = null; }
+    if (raw) return raw;
+    try { raw = sessionStorage.getItem(STORE); } catch (e) { raw = null; }
+    return raw;
+  }
+
   function readSession() {
     try {
-      var raw = localStorage.getItem(STORE);
+      var raw = readRaw();
       if (!raw) return null;
       var s = JSON.parse(raw);
       if (!s || !s.access_token) return null;
@@ -60,7 +68,19 @@
     } catch (e) { return null; }
   }
 
-  function writeSession(data) {
+  /* الجلسة بتتحفظ في localStorage لو «تذكرني» مفعّل (بتفضل بعد قفل
+     المتصفح)، وفي sessionStorage لو مش مفعّل (بتخلص بقفل المتصفح).
+     من غير علم بالاختيار (تجديد توكن مثلاً) بنسيب الجلسة مكانها. */
+  function storeFor(remember) {
+    if (remember === false) return sessionStorage;
+    if (remember === true) return localStorage;
+    try {
+      if (sessionStorage.getItem(STORE) && !localStorage.getItem(STORE)) return sessionStorage;
+    } catch (e) {}
+    return localStorage;
+  }
+
+  function writeSession(data, remember) {
     if (!data || !data.access_token) return null;
     var user = data.user || (data.id ? data : {}) || {};
     var uid = user.id || "";
@@ -79,13 +99,20 @@
         full_name: (user.user_metadata && user.user_metadata.full_name) || ""
       }
     };
-    try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {}
+    try {
+      var store = storeFor(remember);
+      store.setItem(STORE, JSON.stringify(s));
+      /* نسخة واحدة بس: لو الجلسة اتحفظت في مكان، التاني بيتشال */
+      if (store === sessionStorage) localStorage.removeItem(STORE);
+      else sessionStorage.removeItem(STORE);
+    } catch (e) {}
     notify();
     return s;
   }
 
   function clearSession() {
     try { localStorage.removeItem(STORE); } catch (e) {}
+    try { sessionStorage.removeItem(STORE); } catch (e) {}
     notify();
   }
 
@@ -311,6 +338,7 @@
           expires_at: Date.now() + (60 * 60 * 1000) - 60000,
           user: { id: "", email: "", full_name: "" }
         }));
+        try { sessionStorage.removeItem(STORE); } catch (e2) {}
       } catch (e) {}
       return { recovery: type === "recovery" || !type };
     }
@@ -672,10 +700,10 @@
   window.MzkAuth = {
     url: SUPABASE_URL,
     session: readSession,
-    signIn: function (email, password) {
+    signIn: function (email, password, remember) {
       return api("/auth/v1/token?grant_type=password", { body: { email: email, password: password } })
         .then(function (data) {
-          var session = writeSession(data);
+          var session = writeSession(data, remember);
           return checkStatus(session).then(function (status) {
             if (status === "banned") {
               clearSession();

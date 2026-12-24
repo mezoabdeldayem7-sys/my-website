@@ -41,14 +41,31 @@
 
   /* ---------------- الجلسة ---------------- */
 
+  function readRaw() {
+    var raw = null;
+    try { raw = localStorage.getItem(STORE); } catch (e) { raw = null; }
+    if (raw) return raw;
+    try { raw = sessionStorage.getItem(STORE); } catch (e) { raw = null; }
+    return raw;
+  }
+
   function readSession() {
     try {
-      var raw = localStorage.getItem(STORE);
+      var raw = readRaw();
       if (!raw) return null;
       var s = JSON.parse(raw);
       if (!s || !s.access_token) return null;
       return s;
     } catch (e) { return null; }
+  }
+
+  /* الجلسة بتتحفظ في نفس المكان اللي اتحفظت فيه وقت الدخول:
+     localStorage لو «تذكرني» مفعّل، sessionStorage لو مش مفعّل */
+  function storeForSession() {
+    try {
+      if (sessionStorage.getItem(STORE) && !localStorage.getItem(STORE)) return sessionStorage;
+    } catch (e) {}
+    return localStorage;
   }
 
   function saveSession(data) {
@@ -64,12 +81,18 @@
         full_name: (user.user_metadata && user.user_metadata.full_name) || ""
       }
     };
-    try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {}
+    try {
+      var store = storeForSession();
+      store.setItem(STORE, JSON.stringify(s));
+      if (store === sessionStorage) localStorage.removeItem(STORE);
+      else sessionStorage.removeItem(STORE);
+    } catch (e) {}
     return s;
   }
 
   function clearSession() {
     try { localStorage.removeItem(STORE); } catch (e) {}
+    try { sessionStorage.removeItem(STORE); } catch (e) {}
     try { localStorage.removeItem("mzk.statusAt"); } catch (e) {}
   }
 
@@ -153,11 +176,15 @@
     return call("/auth/v1/token?grant_type=refresh_token", null, { refresh_token: session.refresh_token })
       .then(function (res) {
         releaseLock(mine);
-        if (!res.ok) return null;
-        return res.json().then(function (data) { return saveSession(data); });
-      }, function () {
+        if (res.ok) return res.json().then(function (data) { return saveSession(data); });
+        /* ٤٠٠/٤٠١ معناها التوكن اترفض فعلاً → الجلسة خلصت.
+           أي رد تاني (سيرفر/شبكة) مش معناه إن الطالب خرج، فممنوع
+           نمسح جلسته عشان غلطة مؤقتة. */
+        if (res.status === 400 || res.status === 401) return null;
+        throw new Error("refresh failed " + res.status);
+      }, function (err) {
         releaseLock(mine);
-        return null;
+        throw err;
       });
   }
 

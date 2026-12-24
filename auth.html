@@ -81,6 +81,16 @@ display:grid;place-items:center;border:0;background:transparent;color:var(--mute
 .pass-eye:hover{color:var(--gold)}
 .pass-eye .slash{display:none}
 .pass-eye.on .slash{display:block}
+.remember{display:flex;align-items:center;gap:9px;margin:4px 0 6px;cursor:pointer;user-select:none;font-size:14px;color:var(--text)}
+.remember input{
+appearance:none;-webkit-appearance:none;width:19px;height:19px;flex:0 0 auto;margin:0;border-radius:6px;
+border:1px solid rgba(233,196,106,.55);background:var(--field);display:grid;place-items:center;cursor:pointer;transition:.18s
+}
+.remember input::after{content:"";width:9px;height:5px;border-left:2px solid #17130a;border-bottom:2px solid #17130a;transform:rotate(-45deg) scale(0);transition:.16s}
+.remember input:checked{background:linear-gradient(135deg,var(--gold),#c99b3c);border-color:var(--gold)}
+.remember input:checked::after{transform:rotate(-45deg) scale(1)}
+.remember input:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(233,196,106,.22)}
+.remember span{line-height:1.5}
 .hint{color:var(--muted);font-size:12px;margin:6px 0 0}
 .btn{
 display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 18px;border-radius:13px;border:1px solid transparent;
@@ -174,6 +184,10 @@ html.mzk-embed .auth-wrap{margin:14px auto 26px}
             <button class="pass-eye" type="button" data-eye="loginPass" aria-label="إظهار كلمة السر"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.7"/><path class="slash" d="M4 20 20 4"/></svg></button>
           </div>
         </div>
+        <label class="remember" for="loginRemember">
+          <input type="checkbox" id="loginRemember" checked>
+          <span>تذكرني</span>
+        </label>
         <button class="btn btn-primary" type="submit" id="btnLogin">دخول</button>
         <div class="link-row">
           <button class="link-gold" type="button" id="goForgot">نسيت كلمة السر؟</button>
@@ -281,7 +295,7 @@ html.mzk-embed .auth-wrap{margin:14px auto 26px}
 
 <footer>منصة مذكرة · للصف الثالث الثانوي</footer>
 
-<script src="auth.js?v=3"></script>
+<script src="auth.js?v=4"></script>
 <script src="site-analytics.js" defer></script>
 <script src="theme.js"></script>
 <script type="module" src="visitor-tracker.js"></script>
@@ -419,8 +433,10 @@ html.mzk-embed .auth-wrap{margin:14px auto 26px}
     var pass = $("loginPass").value;
     if (!validEmail(email)) return say("اكتب إيميل صح، زي name@example.com");
     if (!pass) return say("اكتب كلمة السر.");
+    var remember = !$("loginRemember") || $("loginRemember").checked;
+    try { localStorage.setItem("mzk.remember.v1", remember ? "1" : "0"); } catch (e) {}
     busy($("btnLogin"), true, "بيدخل…");
-    A.signIn(email, pass).then(function () {
+    A.signIn(email, pass, remember).then(function () {
       busy($("btnLogin"), false);
       afterSignIn();
     }).catch(function (err) {
@@ -555,6 +571,10 @@ html.mzk-embed .auth-wrap{margin:14px auto 26px}
         show("forgot");
         say("افتح لينك الاستعادة اللي وصلك على الإيميل عشان تكتب كلمة سر جديدة.", "ok");
         return;
+      }
+      var rememberBox = $("loginRemember");
+      if (rememberBox) {
+        try { rememberBox.checked = localStorage.getItem("mzk.remember.v1") !== "0"; } catch (e) {}
       }
       if (A.session()) { location.replace("index.html"); return; }
       if (mode === "forgot") { show("forgot"); return; }

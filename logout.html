@@ -85,7 +85,7 @@ header{padding:0 14px;min-height:64px}
 
 <footer>منصة مذكرة · للصف الثالث الثانوي</footer>
 
-<script src="auth.js?v=3"></script>
+<script src="auth.js?v=4"></script>
 <script src="theme.js"></script>
 <script>
 /* صفحة الخروج: أي جلسة لسه موجودة بتتقفل هنا كمان، عشان الصفحة
@@ -96,6 +96,7 @@ header{padding:0 14px;min-height:64px}
     if (window.MzkAuth && window.MzkAuth.signOut) { window.MzkAuth.signOut(); return; }
   } catch (e) {}
   try { localStorage.removeItem("mzk.auth.v1"); } catch (e) {}
+  try { sessionStorage.removeItem("mzk.auth.v1"); } catch (e) {}
 })();
 </script>
 </body>
