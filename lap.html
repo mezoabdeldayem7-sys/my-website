@@ -85,7 +85,7 @@ button.active{background:#176b50;border-color:#55dba6}
 .readings{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:13px}
 .reading{background:#111927;border:1px solid #29394e;padding:13px;border-radius:10px;text-align:center}
 .reading small{color:#9eacc0}
-.reading strong{display:block;color:#eac46e;font-size:19px;margin-top:7px}
+.reading strong{display:block;color:#eac46e;font-size:19px;margin-top:7px;direction:ltr;unicode-bidi:isolate}
 .status{margin-top:12px;background:#111927;border:1px solid #29394e;padding:12px;border-radius:9px;color:#b8c5d7;font-size:13px}
 .status.good{border-color:#318c62;color:#79e5ac}
 .status.bad{border-color:#a64c55;color:#ff9ca3}
@@ -665,10 +665,11 @@ function showSettings(d){
    <p class="hint">${isA?"يوصل الأميتر على التوالي لقياس شدة التيار.":"يوصل الفولتميتر على التوازي لقياس فرق الجهد."}</p>`;
  }else if(d.value!==undefined){
   const unit=definitions[d.type].unit||"";
+  const displayValue=d.type==="battery"?Number(d.value).toFixed(1):format(Number(d.value));
   settingsBody.innerHTML=`
    <div class="setting-row">
     <label>القيمة (${unit})</label>
-    <input type="number" id="deviceValue" min="0" step="any" value="${d.value}">
+    <input type="number" id="deviceValue" min="0" step="any" dir="ltr" value="${displayValue}" ${d.type==="battery"?"readonly":""}>
    </div>
    <div class="setting-row">
     <label>تغيير سريع</label>
@@ -683,7 +684,7 @@ function showSettings(d){
   });
   range.addEventListener("input",()=>{
    d.value=Number(range.value);
-   number.value=d.value;
+   number.value=d.type==="battery"?Number(d.value).toFixed(1):format(d.value);
    analyze();
   });
  }else{
@@ -845,7 +846,8 @@ function analyze(){
  document.getElementById("current").textContent=format(current)+" A";
  document.getElementById("voltage").textContent=format(totalVoltage)+" V";
  document.getElementById("resistance").textContent=sourceCount===1&&current>1e-10?format(totalVoltage/current)+" Ω":"— Ω";
- document.getElementById("power").textContent=format(Math.max(0,totalPower))+" W";
+ const powerDisplay=Math.max(0,totalPower);
+ document.getElementById("power").textContent=Number.isFinite(powerDisplay)?powerDisplay.toFixed(2)+" W":"— W";
 
  if(selected&&(selected.type==="ammeter"||selected.type==="voltmeter"))showSettings(selected);
  if(sourceCount===0)setStatus("لا توجد بطارية في الدائرة. أضف مصدر جهد لتشغيل التحليل.");

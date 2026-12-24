@@ -96,7 +96,7 @@ button.active{background:#176b50;border-color:#55dba6}
 .readings{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:13px}
 .reading{background:#111927;border:1px solid #29394e;padding:13px;border-radius:10px;text-align:center}
 .reading small{color:#9eacc0}
-.reading strong{display:block;color:#eac46e;font-size:19px;margin-top:7px}
+.reading strong{display:block;color:#eac46e;font-size:19px;margin-top:7px;direction:ltr;unicode-bidi:isolate}
 .status{margin-top:12px;background:#111927;border:1px solid #29394e;padding:12px;border-radius:9px;color:#b8c5d7;font-size:13px}
 .status.good{border-color:#318c62;color:#79e5ac}
 .status.bad{border-color:#a64c55;color:#ff9ca3}
@@ -1238,7 +1238,7 @@ function getSymbol(d){
   return svg(`<path d="M2 36 H30 M80 36 H108" stroke="${white}" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="26" y="44" width="58" height="8" rx="3" fill="#2b3a52" stroke="${gold}" stroke-width="1.5"/><circle cx="30" cy="36" r="6" fill="${gold}" stroke="#101825" stroke-width="2"/><circle cx="80" cy="36" r="6" fill="${gold}" stroke="#101825" stroke-width="2"/><path d="${arm}" stroke="${color}" stroke-width="5" stroke-linecap="round" fill="none"/><text x="55" y="24" text-anchor="middle" font-size="10" fill="${color}">${d.closed?"مغلق":"مفتوح"}</text>`);
  }
 
- if(d.type==="battery")return svg(`<path d="M2 32 H30 M80 32 H108" stroke="${white}" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="30" y="15" width="50" height="34" rx="6" fill="#243247" stroke="${gold}" stroke-width="2.5"/><rect x="30" y="15" width="12" height="34" rx="5" fill="${gold}" opacity=".9"/><rect x="68" y="15" width="12" height="34" rx="5" fill="#55647c"/><text x="20" y="20" fill="#ff8a8a" font-size="14" font-weight="bold">+</text><text x="88" y="20" fill="#7cc3ff" font-size="14" font-weight="bold">−</text><text x="55" y="38" text-anchor="middle" fill="#eaf1fa" font-size="11">${format(d.value||0)} V</text>`);
+ if(d.type==="battery")return svg(`<path d="M2 32 H30 M80 32 H108" stroke="${white}" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="30" y="15" width="50" height="34" rx="6" fill="#243247" stroke="${gold}" stroke-width="2.5"/><rect x="30" y="15" width="12" height="34" rx="5" fill="${gold}" opacity=".9"/><rect x="68" y="15" width="12" height="34" rx="5" fill="#55647c"/><text x="20" y="20" fill="#ff8a8a" font-size="14" font-weight="bold">+</text><text x="88" y="20" fill="#7cc3ff" font-size="14" font-weight="bold">−</text><text x="55" y="38" text-anchor="middle" fill="#eaf1fa" font-size="11" direction="ltr" unicode-bidi="bidi-override">${format(d.value||0)} V</text>`);
 
  if(d.type==="lamp"){
   const glow=d.lit?"#ffe77a":"#3b4a60";
@@ -1721,10 +1721,11 @@ function showSettings(d){
    <p class="hint">${isOhm?"يقيس المقاومة المكافئة بين طرفيه داخل المحاكاة.":isVolt?"يوصل الفولتميتر على التوازي لقياس فرق الجهد.":isGal?"الجلفانومتر يكشف التيارات الصغيرة، ويتحرك مؤشره حسب شدة التيار واتجاهه.":"يوصل الأميتر على التوالي لقياس شدة التيار."}</p>`;
  }else if(d.value!==undefined){
   const unit=definitions[d.type].unit||"";
+  const displayValue=d.type==="battery"?Number(d.value).toFixed(1):format(Number(d.value));
   settingsBody.innerHTML=`
    <div class="setting-row">
     <label>القيمة (${unit})</label>
-    <input type="number" id="deviceValue" min="0" step="any" value="${d.value}">
+    <input type="number" id="deviceValue" min="0" step="any" dir="ltr" value="${displayValue}" ${d.type==="battery"?"readonly":""}>
    </div>
    <div class="setting-row">
     <label>تغيير سريع</label>
@@ -1739,7 +1740,7 @@ function showSettings(d){
   });
   range.addEventListener("input",()=>{
    d.value=Number(range.value);
-   number.value=d.value;
+   number.value=d.type==="battery"?Number(d.value).toFixed(1):format(d.value);
    analyze();
   });
  }else{
@@ -1945,7 +1946,8 @@ function analyze(){
  document.getElementById("current").textContent=format(current)+" A";
  document.getElementById("voltage").textContent=format(totalVoltage)+" V";
  document.getElementById("resistance").textContent=sourceCount===1&&current>1e-10?format(totalVoltage/current)+" Ω":"— Ω";
- document.getElementById("power").textContent=format(Math.max(0,totalPower))+" W";
+ const powerDisplay=Math.max(0,totalPower);
+ document.getElementById("power").textContent=Number.isFinite(powerDisplay)?powerDisplay.toFixed(2)+" W":"— W";
 
  if(selected&&["ammeter","voltmeter","galvanometer","ohmmeter"].includes(selected.type))showSettings(selected);
  if(sourceCount===0)setStatus("لا توجد بطارية في الدائرة. أضف مصدر جهد لتشغيل التحليل.");
