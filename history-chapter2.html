@@ -244,25 +244,7 @@ body.light-mode .quiz{background:#f7f8fa;border-color:#e0e3e9}
 
 
 </div></div></main>
-<script>
-const quizData=[
-{q:"ما الحدث الذي ساعد على إنهاء الصراع على اختيار والي مصر سنة 1805م؟",o:["تدخل نابليون","ثورة الشعب وعزل خورشيد باشا","معاهدة لندن","مذبحة القلعة"],a:1,e:"ضغط المصريين والعلماء والأعيان أدى إلى عزل خورشيد واختيار محمد علي."},
-{q:"ما الهدف الأساسي من مذبحة القلعة سنة 1811م؟",o:["إنهاء نفوذ المماليك","إبعاد الإنجليز","إلغاء الضرائب","إنهاء الحكم العثماني"],a:0,e:"استهدف محمد علي القضاء على القوة المملوكية التي كانت تنافسه."},
-{q:"أي إجراء ارتبط بإصلاح الزراعة في عهد محمد علي؟",o:["إعادة نظام الالتزام","إلغاء نظام الالتزام","وقف حفر الترع","منع المحاصيل الجديدة"],a:1,e:"ألغى نظام الالتزام واتجه إلى إدارة الأراضي لحساب الدولة."},
-{q:"ما وظيفة القانون الأساسي سنة 1837م؟",o:["تنظيم اختصاصات الدواوين","إعلان استقلال مصر","إلغاء الجيش","تأسيس قناة السويس"],a:0,e:"نظم العلاقات بين الدواوين وحدد اختصاصات كل منها."},
-{q:"لماذا أرسل محمد علي البعثات التعليمية؟",o:["لإلغاء المدارس","لتوفير الخبرات اللازمة للجيش والإدارة والصناعة","لوقف الترجمة","لتقليل عدد الموظفين"],a:1,e:"احتاجت مشروعات الدولة إلى متخصصين في العلوم والفنون العسكرية والهندسة وغيرها."},
-{q:"ما النتيجة الأساسية لحروب شبه الجزيرة العربية؟",o:["ضم بلاد الشام","إخضاع الدرعية وتوسيع النفوذ المصري بالحجاز ونجد","احتلال اليونان","استقلال مصر الكامل"],a:1,e:"انتهت الحملة بسقوط الدرعية وامتداد النفوذ المصري في المنطقة."},
-{q:"ما الذي أنهى توسعات محمد علي في الشام؟",o:["ثورة القاهرة","تسوية لندن 1840م والتدخل الأوروبي","فرمان 1867م","حرب السودان"],a:1,e:"تدخلت القوى الأوروبية وفرضت تسوية أعادت الشام وألزمت محمد علي بقيود."},
-{q:"من نتائج تراجع نظام الاحتكار؟",o:["اختفاء التجارة الخارجية","زيادة المنافسة الأجنبية وتضرر بعض الصناعات المحلية","منع الاستيراد","زيادة سيطرة الدولة على كل المحاصيل"],a:1,e:"فتح الأسواق أمام المنتجات الأجنبية أضعف قدرة كثير من الصناعات المحلية على المنافسة."},
-{q:"أي فرمان منح إسماعيل حق الاستدانة من الخارج دون الرجوع للسلطان؟",o:["مايو 1866م","يونيو 1867م","سبتمبر 1872م","يونيو 1873م"],a:2,e:"فرمان سبتمبر 1872م أتاح له الاستدانة من الخارج."},
-{q:"أي المجالات شملها الدور الحضاري المصري في القرن الأفريقي؟",o:["الصحة والمواصلات والمباني والاقتصاد والمجتمع","الجيش فقط","التجارة فقط","التعليم وحده"],a:0,e:"تناول الكتاب خمسة مجالات رئيسية: الصحي، والمواصلات، والمباني، والاقتصادي، والاجتماعي."}
-];
-function updateQuizProgress(){let n=0;quizData.forEach((q,i)=>{if(document.querySelector(`input[name="q${i}"]:checked`))n++;});document.getElementById('quizProgress').textContent=n===quizData.length?`أجبت عن جميع الأسئلة (${n} من ${quizData.length}) — يمكنك التصحيح الآن.`:`أجبت عن ${n} من ${quizData.length}. يجب حل جميع الأسئلة قبل التصحيح.`;document.getElementById('gradeBtn').disabled=n!==quizData.length;return n;}
-function renderQuiz(){const host=document.getElementById('quizQuestions');host.innerHTML=quizData.map((q,i)=>`<div class="quiz" id="question-${i}"><p>${i+1}. ${q.q}</p>${q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${['أ','ب','ج','د'][j]}. ${o}</label>`).join('')}<div id="feedback-${i}" class="question-feedback" hidden></div></div>`).join('');host.addEventListener('change',updateQuizProgress);updateQuizProgress();}
-function gradeQuiz(){if(updateQuizProgress()!==quizData.length){document.getElementById('result').textContent="يجب الإجابة عن جميع الأسئلة أولًا.";return;}let score=0;quizData.forEach((q,i)=>{const v=Number(document.querySelector(`input[name="q${i}"]:checked`).value),ok=v===q.a;if(ok)score++;const f=document.getElementById(`feedback-${i}`);f.hidden=false;f.className='question-feedback '+(ok?'correct':'incorrect');f.innerHTML=`<b>${ok?'إجابة صحيحة ✓':'إجابة غير صحيحة ✗'}</b><div>الإجابة الصحيحة: ${['أ','ب','ج','د'][q.a]}. ${q.o[q.a]}</div><div>${q.e}</div>`;});document.getElementById('result').innerHTML=`نتيجتك: ${score} من ${quizData.length}`;document.getElementById('gradeBtn').disabled=true;document.querySelectorAll('#quizQuestions input').forEach(x=>x.disabled=true);document.getElementById('retryBtn').hidden=false;}
-function resetQuiz(){document.getElementById('result').innerHTML='';document.getElementById('correctionDetails').innerHTML='';document.getElementById('retryBtn').hidden=true;renderQuiz();document.getElementById('quiz').scrollIntoView({behavior:'smooth'});}
-renderQuiz();
-</script>
+
 <footer>جميع الحقوق محفوظة © 2026</footer>
 <script src="theme.js"></script>
 <script>
