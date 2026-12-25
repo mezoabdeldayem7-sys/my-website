@@ -244,6 +244,15 @@
       var r = await sb.rpc("admin_banks_overview");
       if (r.error) throw r.error;
       state.overview = r.data || [];
+      /* العدّاد القديم كان بيعدّ kind='question' بس، فبنوك الرياضيات (json/text) كانت بتظهر 0.
+         بنكمّل العدد من عدد صفوف البنك نفسه للبنوك اللي طلعت 0. */
+      var zeros = state.overview.filter(function (x) { return Number(x.total || 0) === 0; });
+      await Promise.all(zeros.map(async function (x) {
+        try {
+          var t = await sb.rpc("admin_bank_items", { p_scope: x.scope, p_section: null, p_q: null, p_limit: 1, p_offset: 0 });
+          if (!t.error && t.data) x.total = Number(t.data.total || 0);
+        } catch (e) {}
+      }));
       fillBanks();
     }
 
