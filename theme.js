@@ -38,6 +38,22 @@
 
     loadAuth();
 
+    // ==========================================
+    // شريط التواصل آخر كل صفحة (social-bar.js)
+    // ملف واحد بيبني الشريط، ومش بيتحمّل جوه admin
+    // ==========================================
+    function loadSocialBar() {
+        if (window.__MZK_SOCIAL_BAR) return;
+        if (document.querySelector('script[src*="social-bar.js"]')) return;
+
+        const script = document.createElement("script");
+        script.src = "social-bar.js?v=1";
+        script.async = false;
+        (document.head || document.documentElement).appendChild(script);
+    }
+
+    loadSocialBar();
+
     // استرجاع المظهر المحفوظ
     function storedTheme() {
         try {
