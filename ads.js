@@ -243,7 +243,7 @@
       ".site-ad-copy p{",
       "  margin:0;font-size:14px;line-height:1.8;",
       "  color:var(--muted,#aeb9c9);font-family:inherit;",
-      "  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;",
+      "  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;",
       "}",
       ".site-ad-card.is-light .site-ad-copy p{color:#586579}",
 
@@ -287,7 +287,7 @@
       "  .site-ad-media img{height:150px;min-height:0;max-height:150px}",
       "  .site-ad-copy{padding:11px 14px 13px;align-items:stretch}",
       "  .site-ad-copy h3{font-size:15px;margin-bottom:4px}",
-      "  .site-ad-copy p{font-size:12.5px;line-height:1.7;-webkit-line-clamp:2}",
+      "  .site-ad-copy p{font-size:12.5px;line-height:1.7;-webkit-line-clamp:6}",
       "  .site-ad-tag{font-size:10px;margin-bottom:5px;align-self:flex-start}",
       "  .site-ad-close{top:6px;left:6px;width:32px;height:32px;font-size:19px}",
       "}",
