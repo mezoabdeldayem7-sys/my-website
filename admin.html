@@ -1343,16 +1343,22 @@ function dvRender() {
   $("dvColPeriod").textContent = dvPeriod === "day" ? "اليوم" : dvPeriod === "month" ? "الشهر" : "السنة";
   $("dvRows").innerHTML = data.slice().reverse().map(p => `<tr><td dir="ltr" style="text-align:right">${p.key}</td><td>${dvNum(p.unique_visitors)}</td><td>${dvNum(p.page_views)}</td></tr>`).join("");
 }
-async function loadAnonVisits() {
+async function loadAnonVisits(attempt) {
+  attempt = attempt || 0;
   const todayEl = $("dashAnonToday"), totalEl = $("dashAnonTotal");
   if (!todayEl || !totalEl) return;
   try {
     const { data, error } = await supabase.rpc("admin_anon_visits");
     if (error) throw error;
-    const d = data || {};
+    const d = Array.isArray(data) ? (data[0] || {}) : (data || {});
     todayEl.textContent = String(Number(d.today || 0).toLocaleString("ar-EG"));
     totalEl.textContent = String(Number(d.total || 0).toLocaleString("ar-EG"));
   } catch (e) {
+    // ممكن الجلسة لسه مفتحتش: نعيد المحاولة شوية قبل ما نسيب الشرطة
+    if (attempt < 5) {
+      setTimeout(() => loadAnonVisits(attempt + 1), 1200);
+      return;
+    }
     todayEl.textContent = "—";
     totalEl.textContent = "—";
   }
