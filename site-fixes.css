@@ -401,7 +401,6 @@ html body.light-mode h2,
 html body.light-mode h3,
 html body.light-mode th { color: #6b4f00 !important; }
 /* اللي منها على سطح غامق يفضل دهبي فاتح */
-html body.light-mode section.card h2, html body.light-mode section.card h3,
 html body.light-mode section.card th,
 html body.light-mode .layout > aside:not([class]) h2,
 html body.light-mode .layout > aside:not([class]) h3,
