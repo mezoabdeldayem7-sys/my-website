@@ -2547,11 +2547,12 @@ function mountCodes(container) {
       <div class="toolbar">
         <div><h2 style="margin:0">الأكواد</h2><div class="smallmuted">كل الأكواد اللي اتولدت وحالتها.</div></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <input id="${p}-search" type="search" placeholder="ابحث بكود أو ملاحظة أو إيميل" style="max-width:240px">
+          <input id="${p}-search" type="search" placeholder="الصق الكود هنا" style="max-width:240px">
           <button class="btn secondary" id="${p}-refresh" type="button">تحديث</button>
           <button class="btn danger" id="${p}-cdel" type="button">حذف الملغية والمنتهية</button>
         </div>
       </div>
+      <div id="${p}-codeview"></div>
       <div id="${p}-list"><div class="smallmuted">بتحميل…</div></div>
     </section>
 
@@ -2576,6 +2577,61 @@ function mountCodes(container) {
     return { text: "متاح", cls: "" };
   }
 
+  async function renderCodeLookup(q, rows) {
+    const host = $(`${p}-codeview`);
+    if (!host) return;
+    const qq = String(q || "").trim().toUpperCase();
+    if (!qq) { host.innerHTML = ""; return; }
+    const hit = (rows || []).find(r => String(r.code || "").toUpperCase() === qq);
+    if (!hit) {
+      host.innerHTML = qq.length >= 6
+        ? '<div class="notice error">الكود ده مش موجود. راجع الكود وجرب تاني.</div>'
+        : "";
+      return;
+    }
+    const expired = hit.expires_at && new Date(hit.expires_at) < new Date();
+    const live = !hit.revoked && !hit.used_by_email && !expired;
+    const state = hit.used_by_email ? { t: "مستخدم", c: "ok" } : hit.revoked ? { t: "ملغي", c: "bad" } : live ? { t: "شغال", c: "ok" } : { t: "منتهي", c: "bad" };
+
+    let student = null;
+    if (hit.used_by_email) {
+      try {
+        const { data: sts } = await sb.rpc("admin_list_students", { search_term: hit.used_by_email });
+        const list = Array.isArray(sts) ? sts : [];
+        const want = String(hit.used_by_email).toLowerCase();
+        student = list.find(s => String(s.email || "").toLowerCase() === want) || list[0] || null;
+      } catch (e) { student = null; }
+    }
+
+    const usedBlock = hit.used_by_email ? `
+      <div class="st-foot" style="border-top:1px solid rgba(212,175,55,.25);padding-top:10px;margin-top:4px">
+        <div class="smallmuted" style="margin-bottom:6px">استخدمه</div>
+        <div class="st-name" style="font-size:15px">${esc((student && student.full_name) || hit.used_by_name || "من غير اسم")}</div>
+        <div class="st-mail" dir="ltr">${esc(hit.used_by_email)}</div>
+        <div class="st-meta">
+          ${student && student.phone ? `<span class="st-chip" dir="ltr">${esc(student.phone)}</span>` : ""}
+          <span class="st-chip">اتستخدم ${fmtDate(hit.used_at)}</span>
+          ${student ? `<span class="st-badge ${student.status === "banned" ? "bad" : "ok"}">${student.status === "banned" ? "موقوف" : "مفعّل"}</span>` : ""}
+        </div>
+      </div>` : "";
+
+    host.innerHTML = `<article class="st-card">
+      <div class="st-top">
+        <div>
+          <div class="st-name" dir="ltr" style="font-family:monospace;letter-spacing:2px;font-size:18px">${esc(hit.code)}</div>
+          <div class="st-mail">${esc(bankLabel(hit.scope))}${hit.note ? " · " + esc(hit.note) : ""}</div>
+        </div>
+        <span class="st-badge ${state.c}">${state.t}</span>
+      </div>
+      <div class="st-meta">
+        <span class="st-chip">اتعمل ${fmtDate(hit.created_at)}</span>
+        <span class="st-chip">مدة الاشتراك ${num(hit.grant_days)} يوم</span>
+        <span class="st-chip">${hit.expires_at ? "صلاحيته لحد " + fmtDate(hit.expires_at) : "مفتوح للاستخدام"}</span>
+      </div>
+      ${usedBlock}
+    </article>`;
+  }
+
   async function loadCodes() {
     const host = $(`${p}-list`);
     host.innerHTML = '<div class="smallmuted">بتحميل…</div>';
@@ -2584,6 +2640,7 @@ function mountCodes(container) {
       const { data, error } = await sb.rpc("admin_list_codes", { p_search: q || null });
       if (error) throw error;
       const rows = data || [];
+      await renderCodeLookup(q, rows);
       if (!rows.length) { host.innerHTML = '<div class="notice">مفيش أكواد لسه. ولّد أول دفعة من فوق.</div>'; return; }
       host.innerHTML = rows.map(r => {
         const st = codeState(r);
