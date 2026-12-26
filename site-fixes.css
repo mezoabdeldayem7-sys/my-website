@@ -404,3 +404,11 @@ html body.light-mode table.tbl th { color: #6b4f00 !important; }
 /* عناصر دهبية على أسطح غامقة في الوضع الفاتح (عقد الخريطة، حروف اختيارات الامتحانات) */
 html body.light-mode .mindmap-wrap b, html body.light-mode .mindmap-wrap strong,
 html body.light-mode .opt-k { color: #f0d58a !important; }
+
+/* ---------- ١٧) آخر دفعة ---------- */
+/* شريط «الأدب والنصوص» في بنك العربي: دهبي فاتح على كارت الهيرو اللي بقى فاتح = 1.02 */
+html body.light-mode .hero-card .eyebrow { color: #6b4f00 !important; }
+/* «السؤال معدّل تعديل» في رياضة (الفراغية/الاستاتيكا/الحركة): برتقالي على كارت غامق = 2.35 */
+html body .sol .q-src { color: #f7c884 !important; }
+/* «أول مرة تستخدم المعمل؟» في biology-lab: على كارت غامق = 4.39 */
+html body .quickstart h3 { color: #fff3d6 !important; }
