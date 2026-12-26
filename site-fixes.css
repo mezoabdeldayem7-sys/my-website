@@ -376,3 +376,10 @@ html body.light-mode a[style*="231,189,69"] {
   color: #6b4f00 !important;
   border-color: #c9a227 !important;
 }
+
+/* ---------- ١٥) أزرار أقل من 4.5 في الوضع الغامق ----------
+   translator: أبيض على تدرّج #3987ff/#2468d8 = 3.45 → تدرّج أغمق.
+   lap: أبيض على #9b7429 = 4.26 → دهبي أغمق شوية. */
+html body .translate-btn { background: linear-gradient(120deg, #1d63d6, #14479f) !important; }
+html body button.primary,
+html body a.primary { background-color: #8a6520 !important; background-image: none !important; border-color: #8a6520 !important; }
