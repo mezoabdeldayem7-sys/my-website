@@ -837,3 +837,91 @@
   if (document.readyState !== "loading") runQcards();
   else document.addEventListener("DOMContentLoaded", runQcards);
 })();
+
+/* ==========================================================
+   «حمّل المزيد» — الصفحة كانت بترسم كل الأسئلة مرة واحدة
+   (بنك الفيزياء ٧٨١ سؤال = صفحة طولها ~٥٠٠ ألف بكسل على الموبايل).
+   بنعرض أول PER عنصر في كل صندوق، والباقي يظهر على دفعات.
+   الترتيب والمحتوى والتصحيح زي ما هما: العناصر مخفية بس، مش محذوفة.
+   ========================================================== */
+(function () {
+  "use strict";
+
+  var PER = 30;
+  var LABEL = "حمّل المزيد";
+
+  function arNum(n) {
+    return String(n).replace(/[0-9]/g, function (d) {
+      return String.fromCharCode(0x0660 + Number(d));
+    });
+  }
+
+  function kidsOf(box) {
+    return [].slice.call(box.children).filter(function (el) {
+      return !el.hasAttribute("data-mzk-more-btn");
+    });
+  }
+
+  function setHidden(el, hide) {
+    if (hide) {
+      if (el.getAttribute("data-mzk-hid") === "1") return;
+      el.setAttribute("data-mzk-hid", "1");
+      el.setAttribute("data-mzk-prev-display", el.style.display || "");
+      el.style.display = "none";
+    } else if (el.getAttribute("data-mzk-hid") === "1") {
+      el.removeAttribute("data-mzk-hid");
+      el.style.display = el.getAttribute("data-mzk-prev-display") || "";
+      el.removeAttribute("data-mzk-prev-display");
+    }
+  }
+
+  function paginate(box) {
+    var kids = kidsOf(box);
+    var btn = box.querySelector("[data-mzk-more-btn]");
+
+    if (kids.length <= PER) {
+      kids.forEach(function (el) { setHidden(el, false); });
+      if (btn && btn.parentNode) btn.parentNode.removeChild(btn);
+      box.removeAttribute("data-mzk-shown");
+      return;
+    }
+
+    var shown = parseInt(box.getAttribute("data-mzk-shown"), 10);
+    if (!(shown >= PER)) shown = PER;
+    if (shown > kids.length) shown = kids.length;
+
+    /* لو آخر عنصر ظاهر عنوان قسم، نكمّل لحد أول سؤال بعده */
+    if (shown < kids.length) {
+      var last = kids[shown - 1];
+      if (last && /^H[1-6]$/.test(last.tagName) && kids[shown]) shown += 1;
+    }
+
+    kids.forEach(function (el, i) { setHidden(el, i >= shown); });
+    box.setAttribute("data-mzk-shown", String(shown));
+
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-mzk-more-btn", "1");
+      btn.className = "mzk-more-btn";
+    }
+    var left = kids.length - shown;
+    btn.textContent = LABEL + " (" + arNum(left) + ")";
+    btn.onclick = function () {
+      box.setAttribute("data-mzk-shown", String(shown + PER));
+      paginate(box);
+    };
+    if (box.lastElementChild !== btn) box.appendChild(btn);
+  }
+
+  function run() {
+    [].slice.call(document.querySelectorAll(".bank-items")).forEach(function (box) {
+      try { paginate(box); } catch (e) {}
+    });
+  }
+
+  document.addEventListener("bankItemsReady", function () { setTimeout(run, 80); });
+  window.addEventListener("load", function () { setTimeout(run, 200); });
+  setTimeout(run, 1400);
+  setTimeout(run, 2800);
+})();
