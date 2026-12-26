@@ -375,7 +375,7 @@ body.light-mode .bone-bar button{background:#fff;border-color:#cbd5e2;color:#334
     <span class="feat-body">
       <span class="kicker">جديد · أهم حاجة في المعمل</span>
       <h2>جسم الإنسان بطبقاته</h2>
-      <p>شيل الجلد تشوف العضلات، شيل العضلات تشوف الهيكل، وشغّل الأعضاء لوحدها. أربع طبقات تشغّلها وتخفيها وتخفّف شفافيتها، واضغط على أي جزء يطلعلك اسمه ووظيفته.</p>
+      <p>شوف العضلات، شيل العضلات تشوف الهيكل، وشغّل الأعضاء لوحدها. ثلاث طبقات تشغّلها وتخفيها وتخفّف شفافيتها، واضغط على أي جزء يطلعلك اسمه ووظيفته.</p>
     </span>
     <span class="feat-go">افتح جسم الإنسان ←</span>
   </button>
@@ -1111,7 +1111,7 @@ body.light-mode .bone-bar button{background:#fff;border-color:#cbd5e2;color:#334
       <div>
         <span class="kicker">مستكشف تشريحي</span>
         <h2>جسم الإنسان بطبقاته</h2>
-        <p>مجسم ثلاثي الأبعاد حقيقي لجسم الإنسان، مش رسم. دوّره بإصبعك أو بالماوس، قرّب عليه بعجلة الماوس، واضغط على أي عظم أو عضلة أو عضو يطلعلك اسمه ووظيفته. شيل أي طبقة تشوف اللي تحتها، وخفّف شفافية الجلد عشان تشوف العضلات والأعضاء جوّه.</p>
+        <p>مجسم ثلاثي الأبعاد حقيقي لجسم الإنسان، مش رسم. دوّره بإصبعك أو بالماوس، قرّب عليه بعجلة الماوس، واضغط على أي عظم أو عضلة أو عضو يطلعلك اسمه ووظيفته. شيل أي طبقة تشوف اللي تحتها، وخفّف شفافية العضلات عشان تشوف الأعضاء جوّه.</p>
       </div>
       <span class="live">● مستكشف تفاعلي</span>
     </header>
@@ -1119,10 +1119,6 @@ body.light-mode .bone-bar button{background:#fff;border-color:#cbd5e2;color:#334
     <div class="bio-layout">
       <aside class="bio-side">
         <h3>الطبقات</h3>
-        <div class="layer-row" id="row-skin">
-          <div class="lr-top"><label for="ly-skin"><input type="checkbox" id="ly-skin" checked> الجلد (الشكل الخارجي)</label></div>
-          <input type="range" id="op-skin" min="0" max="100" value="100" aria-label="شفافية الجلد">
-        </div>
         <div class="layer-row" id="row-muscle">
           <div class="lr-top"><label for="ly-muscle"><input type="checkbox" id="ly-muscle" checked> العضلات</label></div>
           <input type="range" id="op-muscle" min="0" max="100" value="100" aria-label="شفافية العضلات">
@@ -1139,12 +1135,11 @@ body.light-mode .bone-bar button{background:#fff;border-color:#cbd5e2;color:#334
           <button class="btn primary" type="button" id="bodyReset">↻ إظهار كل الطبقات</button>
         </div>
         <div class="btn-row">
-          <button class="btn" type="button" data-preset="skin">الجلد بس</button>
           <button class="btn" type="button" data-preset="muscle">العضلات</button>
           <button class="btn" type="button" data-preset="skeleton">الهيكل</button>
           <button class="btn" type="button" data-preset="organs">الأعضاء</button>
         </div>
-        <div class="side-tip"><strong>طريقة الاستخدام</strong> اسحب المجسم للدوران، وعجلة الماوس للتقريب. اضغط على أي جزء يظهر اسمه ووظيفته. ولو عايز تشوف العضلات بوضوح، نزّل شفافية الجلد.</div>
+        <div class="side-tip"><strong>طريقة الاستخدام</strong> اسحب المجسم للدوران، وعجلة الماوس للتقريب. اضغط على أي جزء يظهر اسمه ووظيفته. ولو عايز تشوف الأعضاء بوضوح، نزّل شفافية العضلات.</div>
       </aside>
 
       <main class="bio-main">
@@ -3448,7 +3443,7 @@ var PARTS=[
  {id:"brain",n:"المخ",layer:"organ",x:0,y:-0.402,r:0.04,f:"مركز التحكم في الجسم، وفيه الوطاء اللي بيوجه الغدة النخامية على إفراز هرموناتها."},
 ];
 var LAYER_AR={skin:"الجلد",muscle:"العضلات",skeleton:"الهيكل العظمي",organ:"الأعضاء الداخلية"};
-var state={skin:{on:true,op:.18},muscle:{on:true,op:1},skeleton:{on:true,op:1},organ:{on:true,op:1},vessels:{on:false,op:1},nerves:{on:false,op:1}};
+var state={skin:{on:false,op:0},muscle:{on:true,op:1},skeleton:{on:true,op:1},organ:{on:true,op:1},vessels:{on:false,op:1},nerves:{on:false,op:1}};
 var selected=null;
 var bc=document.getElementById("bodyCanvas");
 
@@ -4176,7 +4171,7 @@ function bindLayer(k){
 
 var resetBtn=document.getElementById("bodyReset");
 if(resetBtn) resetBtn.addEventListener("click",function(){
-  ["skin","muscle","skeleton","organ","vessels","nerves"].forEach(function(k){ state[k].on=(k!=="vessels"&&k!=="nerves"); state[k].op=(k==="skin"?.18:1); });
+  ["skin","muscle","skeleton","organ","vessels","nerves"].forEach(function(k){ state[k].on=(k!=="vessels"&&k!=="nerves"&&k!=="skin"); state[k].op=(k==="skin"?0:1); });
   selected=null; syncLayerUI(); clearPart(); drawBody();
 });
 $$("[data-preset]").forEach(function(b){
