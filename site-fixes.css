@@ -396,7 +396,7 @@ html body.light-mode .q-flag { color: #a3302f !important; }
 /* اسم المادة: صفحات امتحانات العربي (فيها .exambar) هيدرها غامق في الوضع الفاتح
    فالدهبي الغامق بيتوه عليه (2.55) — بنفتّحه لها بس. باقي الصفحات هيدرها فاتح
    والدهبي الغامق فيها 7.6، فمفيش سبب نلمسه. */
-html body.light-mode:has(.exambar) .brand { color: #f0d58a !important; }
+html body.light-mode .brand { color: #7a5a00 !important; }
 /* عناوين ورؤوس جداول على أسطح فاتحة: دهبي فاتح كان 1.5–2.2 */
 html body.light-mode .panel h2, html body.light-mode .panel h3,
 html body.light-mode .azhar-head h2,
@@ -419,3 +419,25 @@ html body.light-mode .quickstart h3 { color: #6b4f00 !important; }
    (بعدها) نص أبيض على دهبي أغمق — ففي الوضع الفاتح يبقى أبيض على دهبي = 3.12.
    التدرّج بيفضل زي ما هو، بنغيّر لون النص بس (زي ما القاعدة ١ بتقصد أصلًا). */
 html body.light-mode .btn-primary { color: #17130a !important; }
+
+/* ---------- ١٩) الدفعة الأخيرة: الشريط العلوي + تابز الرياضة + إجابة مقترحة + أزرار المعامل ---------- */
+/* الشريط العلوي في صفحات امتحانات العربي (aam) بيفضل غامق في الوضع الفاتح،
+   فاسم المادة الغامق بيتوه عليه. بنخلي الشريط فاتح زي باقي الموقع. */
+html body.light-mode header.topbar { background: #ffffff !important; }
+/* تابز فروع الرياضة: التاب النشط خلفيته --gold اللي بقى غامق في الوضع الفاتح،
+   والنص غامق كمان = 2.9. بنرجّع الخلفية دهبي فاتح زي باقي أزرار الموقع. */
+html body.light-mode .branch-tab.active,
+html body.light-mode .branch-tab.active .tab-count {
+  background: #e8bd4c !important; color: #17130a !important; border-color: #c9a227 !important;
+}
+/* صفحات التاريخ اللي جسمها غامق (فيها .timeline): لينكات «مختصر الفصل» على الجسم الغامق */
+html body.light-mode:has(.timeline) a[style*="#e7bd45"],
+html body.light-mode:has(.timeline) a[style*="#E7BD45"],
+html body.light-mode:has(.timeline) a[style*="231, 189, 69"] { color: #f0d58a !important; }
+/* «إجابة مقترحة» و«الإجابة:» في بنوك الأسئلة: دهبي على خلفية دهبية شفافة */
+html body.light-mode .iq-ans-lab,
+html body.light-mode .iq-prop b,
+html body.light-mode .iq-ans b { color: #6b4f00 !important; }
+/* أزرار «تشغيل/إيقاف» في المعامل: خلفيتها بقت #8a6520 (قسم ١٥) والنص غامق = 3.49 */
+html body.light-mode button.primary,
+html body.light-mode a.primary { color: #ffffff !important; }
