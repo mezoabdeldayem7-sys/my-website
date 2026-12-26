@@ -282,4 +282,6 @@ html body.light-mode .lock-chip{
   .mzk-alt button{font-size:13px !important;padding:8px 6px !important;min-height:34px;display:inline-block}
   .mzk-lock-card a{display:inline-flex;align-items:center;min-height:34px;padding:4px 6px}
   .mzk-pay-row{gap:8px}
+  .mzk-lock-card button{min-height:34px}
+  .mzk-lock-card .mzk-alt button{padding:8px 6px}
 }
