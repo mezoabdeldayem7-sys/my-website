@@ -170,10 +170,15 @@ function hasAccount() {
 }
 
 /* عدّاد منفصل: الزوار اللي دخلوا اللينك من غير حساب.
-   بيتحسب مرة واحدة في اليوم، ومابيتحسبش لأي حد داخل بحساب. */
+   بيتحسب مرة واحدة في اليوم لكل متصفح، ومابيتحسبش لأي حد داخل بحساب.
+   التعليم بيتحفظ قبل الإرسال عشان مايتحسبش مرتين لو الكود اتنفذ أكتر من مرة. */
+const ANON_DAY_KEY = "anon_visitor_day_cairo";
+
 async function recordAnonVisit() {
   try {
     if (hasAccount()) return;
+    if (localStorage.getItem(ANON_DAY_KEY) === cairoToday()) return;
+    localStorage.setItem(ANON_DAY_KEY, cairoToday());
     await callRpc("track_anon_visit", {});
   } catch (error) {
     /* العدّاد الإضافي مايلزمش الصفحة: نتجاهل بهدوء */
@@ -217,9 +222,6 @@ async function recordVisit() {
   }
   markCountedToday();
 
-  // عدّاد الزوار من غير حساب (منفصل تمامًا عن العدادات العادية)
-  recordAnonVisit();
-
   // العدّاد القديم (الإجمالي) زي ما هو، مرة واحدة برضه
   try {
     await callRpc("record_site_visit", {});
@@ -227,6 +229,9 @@ async function recordVisit() {
     console.error("تعذر تسجيل الزيارة:", error);
   }
 }
+
+// عدّاد الزوار من غير حساب: مستقل تمامًا عن العدادات العادية
+recordAnonVisit();
 
 import("./site-runtime-settings.js?v=1").then(async runtime => {
   if (!runtime.underMaintenance(await runtime.settingsReady)) recordVisit();
