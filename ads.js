@@ -1494,6 +1494,20 @@
       "&status=eq.published" +
       "&order=created_at.asc.nullslast";
 
+    var ADS_CACHE_KEY = "mzk:ads:1";
+    var ADS_CACHE_TTL = 5 * 60 * 1000;
+    try {
+      var adsRaw = sessionStorage.getItem(ADS_CACHE_KEY);
+      if (adsRaw) {
+        var adsBox = JSON.parse(adsRaw);
+        if (adsBox && Array.isArray(adsBox.d) && (Date.now() - (adsBox.t || 0)) < ADS_CACHE_TTL) {
+          clearTimeout(timer);
+          start(adsBox.d);
+          return;
+        }
+      }
+    } catch (e) {}
+
     fetch(url, {
       method: "GET",
       headers: {
@@ -1510,6 +1524,7 @@
     }).then(function (rows) {
       clearTimeout(timer);
       if (!Array.isArray(rows)) throw new Error("unexpected payload");
+      try { sessionStorage.setItem(ADS_CACHE_KEY, JSON.stringify({ t: Date.now(), d: rows })); } catch (e) {}
       start(rows);
     }).catch(function (error) {
       clearTimeout(timer);
