@@ -393,18 +393,14 @@ html body.light-mode .unit-n,
 html body.light-mode .iq-show { color: #7a5a00 !important; }
 /* «محتاج مراجعة»: أحمر فاتح على فاتح = 2.68 */
 html body.light-mode .q-flag { color: #a3302f !important; }
-/* اسم المادة في الهيدر: بعض الصفحات هيدرها غامق وبعضها فاتح،
-   ودهبي واحد مفيش لون بيعدّي 4.5 على الاتنين. أحسن لون ممكن (بيتعادل
-   على الأسطح الغامقة والفاتحة) ده #a67c00: 4.33 على الأبيض و4.33 على #0d121b. */
-html body.light-mode .brand { color: #a67c00 !important; }
+/* اسم المادة: صفحات امتحانات العربي (فيها .exambar) هيدرها غامق في الوضع الفاتح
+   فالدهبي الغامق بيتوه عليه (2.55) — بنفتّحه لها بس. باقي الصفحات هيدرها فاتح
+   والدهبي الغامق فيها 7.6، فمفيش سبب نلمسه. */
+html body.light-mode:has(.exambar) .brand { color: #f0d58a !important; }
 /* عناوين ورؤوس جداول على أسطح فاتحة: دهبي فاتح كان 1.5–2.2 */
-html body.light-mode h2,
-html body.light-mode h3,
-html body.light-mode th { color: #6b4f00 !important; }
-/* اللي منها على سطح غامق يفضل دهبي فاتح */
-html body.light-mode section.card h2, html body.light-mode section.card h3,
-html body.light-mode section.card th,
-html body.light-mode .layout > aside:not([class]) h2,
-html body.light-mode .layout > aside:not([class]) h3,
+html body.light-mode .panel h2, html body.light-mode .panel h3,
+html body.light-mode .azhar-head h2,
+html body.light-mode table.tbl th { color: #6b4f00 !important; }
+/* عناصر دهبية على أسطح غامقة في الوضع الفاتح (عقد الخريطة، حروف اختيارات الامتحانات) */
 html body.light-mode .mindmap-wrap b, html body.light-mode .mindmap-wrap strong,
 html body.light-mode .opt-k { color: #f0d58a !important; }
