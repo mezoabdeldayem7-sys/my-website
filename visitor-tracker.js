@@ -1,3 +1,14 @@
+/* ==========================================================
+   عدّاد الزوار — مذكرة
+   قواعد العدّ (بطلب ميزو، ٢٦ ديسمبر ٢٠٢٦):
+   - الزائر بيتحسب **مرة واحدة في اليوم** (بتوقيت القاهرة) مهما فتح
+     صفحات أو رجع لنفس الصفحة. مش زيارة لكل صفحة.
+   - الطالب اللي داخل بحسابه بيتحسب زائر واحد في اليوم برضه.
+   - حساب الأدمن مابيتحسبش خالص، من أي متصفح: بنعرف الحساب من
+     admin_users (سوبابيز) وكمان من علامة لوحة التحكم على المتصفح.
+   - متصفح ?nolog=1 أو متصفح المالك مابيتحسبش (زي الأول).
+   المفتاح اللي هنا هو المفتاح العام (publishable) بس.
+   ========================================================== */
 
 const SUPABASE_URL = "https://zfxxvxoysxfmpyywtwpv.supabase.co";
 
@@ -82,53 +93,112 @@ function isOwnerBrowser() {
   }
 }
 
-/* مشاهدة واحدة لكل صفحة في يوم القاهرة الحالي. */
-const PAGE_VIEW_STORE_KEY = "pvwin_daily_cairo_day:";
+/* ---------------- جلسة الطالب الحالية ---------------- */
+const SESSION_STORE = "mzk.auth.v1";
 
-function pageviewSeenToday() {
+function readSession() {
   try {
-    return localStorage.getItem(PAGE_VIEW_STORE_KEY + location.pathname) === cairoToday();
+    let raw = null;
+    try { raw = localStorage.getItem(SESSION_STORE); } catch (e) { raw = null; }
+    if (!raw) { try { raw = sessionStorage.getItem(SESSION_STORE); } catch (e2) { raw = null; } }
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    return s && s.access_token ? s : null;
   } catch (e) {
-    return false; /* المتصفح مانع التخزين (وضع خاص): نرسل عادي */
+    return null;
   }
 }
 
-function markPageviewSeenToday() {
-  try {
-    localStorage.setItem(PAGE_VIEW_STORE_KEY + location.pathname, cairoToday());
-  } catch (e) {}
-}
+/* هل المتصفح ده متصفح أدمن؟
+   ١) علامة لوحة التحكم على نفس الـorigin (mezo_owner) — فوق في isOwnerBrowser.
+   ٢) أي جلسة سوبابيز بتاعة اللوحة (sb-...-auth-token) متخزنة على المتصفح.
+   ٣) الجلسة الحالية للطالب: لو الـuser_id موجود في admin_users يبقى أدمن. */
+const ADMIN_DAY_KEY = "visit_admin_browser_day";
 
-// زائر جديد اليوم؟ نخزن تاريخ آخر يوم في المتصفح، من غير أي بيانات شخصية
-function isNewVisitorToday() {
+async function isAdminBrowser() {
   try {
-    const today = cairoToday();
-    if (localStorage.getItem("visitor_last_day") === today) return false;
-    localStorage.setItem("visitor_last_day", today);
-    return true;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && /^sb-.*-auth-token$/.test(k)) return true;
+    }
+  } catch (e) {}
+
+  const s = readSession();
+  const uid = s && s.user && s.user.id;
+  if (!uid) return false;
+
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/admin_users?select=user_id&user_id=eq.${encodeURIComponent(uid)}`,
+      { headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${s.access_token}` } }
+    );
+    if (!res.ok) return false;
+    const rows = await res.json();
+    return Array.isArray(rows) && rows.length > 0;
   } catch (e) {
     return false;
   }
 }
 
+/* ---------------- مرة واحدة في اليوم لكل متصفح ---------------- */
+const VISIT_DAY_KEY = "visit_counted_day_cairo";
+
+function alreadyCountedToday() {
+  try {
+    return localStorage.getItem(VISIT_DAY_KEY) === cairoToday();
+  } catch (e) {
+    return false; /* المتصفح مانع التخزين (وضع خاص): نرسل عادي */
+  }
+}
+
+function markCountedToday() {
+  try {
+    localStorage.setItem(VISIT_DAY_KEY, cairoToday());
+  } catch (e) {}
+}
+
+function adminBrowserToday() {
+  try {
+    return localStorage.getItem(ADMIN_DAY_KEY) === cairoToday();
+  } catch (e) {
+    return false;
+  }
+}
+
+function markAdminBrowserToday() {
+  try {
+    localStorage.setItem(ADMIN_DAY_KEY, cairoToday());
+  } catch (e) {}
+}
+
 async function recordVisit() {
   // متصفح المالك أو الفحص: مفيش زيارة ولا مشاهدة ولا زائر
   if (isOwnerBrowser()) return;
-  // نفس الصفحة اتسجلت النهاردة بتوقيت القاهرة: مفيش إرسال مكرر
-  if (pageviewSeenToday()) return;
-  markPageviewSeenToday();
-  // العدّاد القديم (الإجمالي) زي ما هو
-  try {
-    await callRpc("record_site_visit", {});
-    console.log("تم تسجيل الزيارة بنجاح في Supabase");
-  } catch (error) {
-    console.error("تعذر تسجيل الزيارة:", error);
+
+  // الزائر اتحسب النهاردة (بتوقيت القاهرة): مفيش أي إرسال تاني
+  if (alreadyCountedToday()) return;
+
+  // متصفح أدمن: مابيتحسبش خالص. بنعلّمه لليوم عشان ما نكررش السؤال كل صفحة.
+  if (adminBrowserToday()) return;
+  if (await isAdminBrowser()) {
+    markAdminBrowserToday();
+    return;
   }
-  // العدّاد اليومي الجديد، لو فشل مفيش أي تأثير على القديم
+
+  // زيارة واحدة للزائر في اليوم: مش مشاهدة لكل صفحة
   try {
-    await callRpc("record_daily_visit", { p_new_visitor: isNewVisitorToday() });
+    await callRpc("record_daily_visit", { p_new_visitor: true });
   } catch (error) {
     console.error("تعذر تسجيل الزيارة اليومية:", error);
+    return; // من غير تعليم: نحاول تاني في الصفحة اللي بعدها
+  }
+  markCountedToday();
+
+  // العدّاد القديم (الإجمالي) زي ما هو، مرة واحدة برضه
+  try {
+    await callRpc("record_site_visit", {});
+  } catch (error) {
+    console.error("تعذر تسجيل الزيارة:", error);
   }
 }
 
