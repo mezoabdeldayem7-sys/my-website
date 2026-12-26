@@ -157,6 +157,29 @@ function markCountedToday() {
   } catch (e) {}
 }
 
+/* هل المتصفح داخل بحساب؟ (جلسة الموقع أو جلسة سوبابيز) */
+function hasAccount() {
+  if (readSession()) return true;
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && /^sb-.*-auth-token$/.test(k)) return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+/* عدّاد منفصل: الزوار اللي دخلوا اللينك من غير حساب.
+   بيتحسب مرة واحدة في اليوم، ومابيتحسبش لأي حد داخل بحساب. */
+async function recordAnonVisit() {
+  try {
+    if (hasAccount()) return;
+    await callRpc("track_anon_visit", {});
+  } catch (error) {
+    /* العدّاد الإضافي مايلزمش الصفحة: نتجاهل بهدوء */
+  }
+}
+
 function adminBrowserToday() {
   try {
     return localStorage.getItem(ADMIN_DAY_KEY) === cairoToday();
@@ -193,6 +216,9 @@ async function recordVisit() {
     return; // من غير تعليم: نحاول تاني في الصفحة اللي بعدها
   }
   markCountedToday();
+
+  // عدّاد الزوار من غير حساب (منفصل تمامًا عن العدادات العادية)
+  recordAnonVisit();
 
   // العدّاد القديم (الإجمالي) زي ما هو، مرة واحدة برضه
   try {
