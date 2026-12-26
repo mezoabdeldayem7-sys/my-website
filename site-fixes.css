@@ -292,3 +292,12 @@ html body.light-mode .lock-chip{
    من غير ما يغيّروا أي صفحة متغيراتها شغالة (نفس قيمة var(--text) بتاعتها). */
 html body { color: var(--text, #edf1f7); }
 html body.light-mode { color: var(--text, #17202d); }
+
+/* ---------- ٦) عناوين الصناديق في الخرائط الذهنية (ch2..ch8-mindmap) ----------
+   كانت بتاخد --gold2 من غير احتياطي، وفي الوضع الفاتح بتطلع ذهبي فاتح على خلفية فاتحة. */
+html body .mmap-branch h4 { color: #ffdf83; }
+html body.light-mode .mmap-branch h4 { color: #6b4f00; }
+
+/* ---------- ٧) نص الإجابة/الحل في صفحات الأسئلة ---------- */
+html body .answer, html body .sol summary { color: #ffdf83; }
+html body.light-mode .answer, html body.light-mode .sol summary { color: #6b4f00; }
