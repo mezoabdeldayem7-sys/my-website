@@ -414,3 +414,8 @@ html body.light-mode .sol .q-src { color: #8a4b00 !important; }
 /* «أول مرة تستخدم المعمل؟» في biology-lab: الكارت غامق في الغامق وفاتح في الفاتح */
 html body .quickstart h3 { color: #fff3d6 !important; }
 html body.light-mode .quickstart h3 { color: #6b4f00 !important; }
+/* ---------- ١٨) زر «حفظ الاسم» في account.html ----------
+   الصفحة بتعرّف .btn-primary مرتين: مرة نص غامق على دهبي، ومرة تانية
+   (بعدها) نص أبيض على دهبي أغمق — ففي الوضع الفاتح يبقى أبيض على دهبي = 3.12.
+   التدرّج بيفضل زي ما هو، بنغيّر لون النص بس (زي ما القاعدة ١ بتقصد أصلًا). */
+html body.light-mode .btn-primary { color: #17130a !important; }
