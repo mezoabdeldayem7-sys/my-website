@@ -406,9 +406,11 @@ html body.light-mode .mindmap-wrap b, html body.light-mode .mindmap-wrap strong,
 html body.light-mode .opt-k { color: #f0d58a !important; }
 
 /* ---------- ١٧) آخر دفعة ---------- */
-/* شريط «الأدب والنصوص» في بنك العربي: دهبي فاتح على كارت الهيرو اللي بقى فاتح = 1.02 */
+/* شريط «الأدب والنصوص» في الهيرو الفاتح (الصفحة اللي فيها المشكلة بتصلح في نفسها) */
 html body.light-mode .hero-card .eyebrow { color: #6b4f00 !important; }
-/* «السؤال معدّل تعديل» في رياضة (الفراغية/الاستاتيكا/الحركة): برتقالي على كارت غامق = 2.35 */
+/* «السؤال معدّل تعديل»: برتقالي 2.35 على الفاتح وعلى الغامق — لون لكل وضع */
 html body .sol .q-src { color: #f7c884 !important; }
-/* «أول مرة تستخدم المعمل؟» في biology-lab: على كارت غامق = 4.39 */
+html body.light-mode .sol .q-src { color: #8a4b00 !important; }
+/* «أول مرة تستخدم المعمل؟» في biology-lab: الكارت غامق في الغامق وفاتح في الفاتح */
 html body .quickstart h3 { color: #fff3d6 !important; }
+html body.light-mode .quickstart h3 { color: #6b4f00 !important; }
