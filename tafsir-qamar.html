@@ -513,7 +513,7 @@ window.addEventListener('scroll',upd);upd();
   if(!nums.length) return;
   var out=document.createElement("p");
   out.className="ayat-en";
-  out.innerHTML=nums.map(function(n){ return '<span class="vn">'+n+'</span>'+(EN[n]||""); }).join(" ")+'<span class="src">'+CREDIT+'</span>';
+  out.innerHTML=nums.map(function(n){ return '<span class="vn">'+n+'</span>'+(EN[n]||""); }).join(" ")+'';
   p.parentNode.insertBefore(out,p.nextSibling);
  });
  }
