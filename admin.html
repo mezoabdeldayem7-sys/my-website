@@ -1343,41 +1343,6 @@ function dvRender() {
   $("dvColPeriod").textContent = dvPeriod === "day" ? "اليوم" : dvPeriod === "month" ? "الشهر" : "السنة";
   $("dvRows").innerHTML = data.slice().reverse().map(p => `<tr><td dir="ltr" style="text-align:right">${p.key}</td><td>${dvNum(p.unique_visitors)}</td><td>${dvNum(p.page_views)}</td></tr>`).join("");
 }
-async function loadAnonVisits(attempt) {
-  attempt = attempt || 0;
-  const todayEl = $("dashAnonToday"), totalEl = $("dashAnonTotal");
-  if (!todayEl || !totalEl) return;
-  try {
-    let tok = null;
-    try {
-      const sess = await supabase.auth.getSession();
-      tok = sess && sess.data && sess.data.session ? sess.data.session.access_token : null;
-    } catch (e) {}
-    const res = await fetch(SUPABASE_URL + "/rest/v1/rpc/admin_anon_visits", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": SUPABASE_KEY,
-        "Authorization": "Bearer " + (tok || SUPABASE_KEY)
-      },
-      body: "{}"
-    });
-    if (!res.ok) throw new Error("http " + res.status);
-    const raw = await res.json();
-    const d = Array.isArray(raw) ? (raw[0] || {}) : (raw || {});
-    todayEl.textContent = String(Number(d.today || 0).toLocaleString("ar-EG"));
-    totalEl.textContent = String(Number(d.total || 0).toLocaleString("ar-EG"));
-  } catch (e) {
-    // ممكن الجلسة لسه مفتحتش: نعيد المحاولة شوية قبل ما نسيب الشرطة
-    if (attempt < 5) {
-      setTimeout(() => loadAnonVisits(attempt + 1), 1200);
-      return;
-    }
-    todayEl.textContent = "—";
-    totalEl.textContent = "—";
-  }
-}
-
 async function loadDailyStats() {
   if (!currentUser || currentUser.id !== ADMIN_UID) return;
   clearMessage("dvMessage");
@@ -2581,6 +2546,25 @@ updateLivePreview();
   function showHint(on) {
     var el = $("dashHint");
     if (el) el.classList.toggle("show", !!on);
+  }
+
+  function loadAnonVisits(attempt) {
+    attempt = attempt || 0;
+    var todayEl = $("dashAnonToday"), totalEl = $("dashAnonTotal");
+    if (!todayEl || !totalEl) return;
+    var sb = window.__sb || window.supabase;
+    if (!sb || !sb.rpc) return;
+    sb.rpc("admin_anon_visits").then(function (r) {
+      if (r && r.error) throw r.error;
+      var raw = r ? r.data : null;
+      var d = Array.isArray(raw) ? (raw[0] || {}) : (raw || {});
+      todayEl.textContent = Number(d.today || 0).toLocaleString("ar-EG");
+      totalEl.textContent = Number(d.total || 0).toLocaleString("ar-EG");
+    }).catch(function () {
+      if (attempt < 5) { setTimeout(function () { loadAnonVisits(attempt + 1); }, 1200); return; }
+      todayEl.textContent = "—";
+      totalEl.textContent = "—";
+    });
   }
 
   function load() {
