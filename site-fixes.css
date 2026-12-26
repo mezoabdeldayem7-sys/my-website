@@ -306,3 +306,8 @@ html body.light-mode .answer, html body.light-mode .sol summary { color: #6b4f00
    فالنص جواه لازم يفضل فاتح، مش يورّث لون نص الصفحة الغامق في الوضع الفاتح. */
 html body .mindmap-wrap { color: #e8eef7; }
 html body.light-mode .mindmap-wrap { color: #e8eef7; }
+
+/* ---------- ٩) كارت تقدّم البنك (bank-progress.js) ----------
+   الكارت بيستخدم --surface/--surface-2، وكانوا مش بيتحولوا في الوضع الفاتح
+   فالكارت يفضل غامق والعدّاد الغامق يختفي عليه. */
+html body.light-mode { --surface: #ffffff; --surface-2: #f4f6f9; }
