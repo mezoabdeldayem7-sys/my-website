@@ -20,6 +20,92 @@ const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&a
 const num = n => Number(n || 0).toLocaleString("ar-EG");
 const state = { user: null, ready: false };
 
+/* ---------- إشعارات التسجيل (Web Push) ---------- */
+const VAPID_PUBLIC = "BBkSX9_qKQU9CyifP1oQ0XlLJ0Dx89mRH0lpUn9mm3OdsIHIcCW72hhGBux7a_skm6kjn6WFPmGCdabRS1awVsU";
+function pushReady() {
+  return typeof navigator !== "undefined" && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+}
+function b64ToBytes(s) {
+  const pad = "=".repeat((4 - (s.length % 4)) % 4);
+  const raw = atob((s + pad).replace(/-/g, "+").replace(/_/g, "/"));
+  const out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+async function pushSave(reg) {
+  const sub = await reg.pushManager.getSubscription();
+  if (!sub) return null;
+  const j = sub.toJSON();
+  const u = await sb.auth.getUser();
+  const uid = u && u.data && u.data.user ? u.data.user.id : null;
+  if (!uid) throw new Error("مش قادر أحدد حسابك");
+  const r = await sb.from("push_subscriptions").upsert({
+    user_id: uid,
+    endpoint: sub.endpoint,
+    p256dh: (j.keys && j.keys.p256dh) || "",
+    auth: (j.keys && j.keys.auth) || "",
+    ua: String(navigator.userAgent || "").slice(0, 200)
+  }, { onConflict: "endpoint" });
+  if (r.error) throw r.error;
+  return sub;
+}
+async function mountPush(container) {
+  let host = $("pushCardHost");
+  if (!host) {
+    host = document.createElement("div");
+    host.id = "pushCardHost";
+    container.appendChild(host);
+  }
+  if (!pushReady()) {
+    host.innerHTML = '<section class="card"><h2>إشعارات التسجيل</h2><p style="opacity:.75;margin:0">المتصفح ده مش بيدعم الإشعارات. افتح لوحة الأدمن من كروم على الأندرويد.</p></section>';
+    return null;
+  }
+  host.innerHTML = '<section class="card"><h2>إشعارات التسجيل</h2>'
+    + '<p style="opacity:.75;margin:0 0 12px">فعّل الإشعارات على الموبايل، ويوصلك إشعار أول ما يسجل طالب جديد — من غير ما تفتح اللوحة.</p>'
+    + '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">'
+    + '<button class="btn primary" id="pushEnable" type="button">فعّل إشعارات التسجيل</button>'
+    + '<span id="pushStatus" style="font-size:13px;opacity:.8"></span></div>'
+    + '<p id="pushHint" style="font-size:12px;opacity:.6;margin:10px 0 0"></p></section>';
+  const btn = $("pushEnable"), status = $("pushStatus"), hint = $("pushHint");
+  const setStatus = (t, h) => { if (status) status.textContent = t; if (hint) hint.textContent = h || ""; };
+
+  if (Notification.permission === "denied") {
+    setStatus("الإذن مرفوض على المتصفح ده", "افتح إعدادات الموقع في كروم > الإشعارات > اسمح، وبعدها افتح الصفحة تاني.");
+  }
+  try {
+    const reg = await navigator.serviceWorker.register("./push-sw.js", { scope: "./" });
+    const sub = await reg.pushManager.getSubscription();
+    if (sub) {
+      setStatus("مفعّلة على الجهاز ده ✓", "الإشعارات هتوصل على الجهاز ده.");
+      btn.textContent = "تحديث الربط";
+      pushSave(reg).catch(function () {});
+    } else if (Notification.permission !== "denied") {
+      setStatus("مش مفعّلة على الجهاز ده");
+    }
+    btn.onclick = async function () {
+      btn.disabled = true;
+      try {
+        const perm = await Notification.requestPermission();
+        if (perm !== "granted") {
+          setStatus("الإذن مرفوض", "لازم تسمح بالإشعارات من المتصفح الأول.");
+          return;
+        }
+        let s = await reg.pushManager.getSubscription();
+        if (!s) s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID_PUBLIC) });
+        await pushSave(reg);
+        setStatus("مفعّلة على الجهاز ده ✓", "أول ما يسجل طالب جديد هيوصلك إشعار.");
+        btn.textContent = "تحديث الربط";
+      } catch (e) {
+        setStatus("حصلت مشكلة", String((e && e.message) || e));
+      } finally { btn.disabled = false; }
+    };
+  } catch (e) {
+    setStatus("الإشعارات مش متظبطة", String((e && e.message) || e));
+  }
+  return null;
+}
+
+
 function toast(text, type) {
   const host = $("toastHost");
   if (!host) return;
@@ -1966,10 +2052,11 @@ function mountPaid(container) {
     note(`${p}-msg`, "");
     $(`${p}-list`).innerHTML = '<div class="smallmuted">بتحميل…</div>';
     try {
-      const [g, pay, codes] = await Promise.all([
+      const [g, pay, codes, sales] = await Promise.all([
         sb.rpc("admin_list_grants", { p_search: null }),
         sb.rpc("admin_list_payment_requests", { p_status: null }),
-        sb.rpc("admin_list_codes", { p_search: null })
+        sb.rpc("admin_list_codes", { p_search: null }),
+        sb.rpc("admin_list_sales", { p_limit: 2000 })
       ]);
       if (g.error) throw g.error;
       const grants = g.data || [];
@@ -1979,6 +2066,14 @@ function mountPaid(container) {
       totals.paid = payments.reduce((sum, r) => sum + Number(r.price_egp || 0), 0);
       totals.payments = payments.length;
       allRows = buildRows(grants, payments, codeRows);
+      const saleRows = (sales && !sales.error ? (sales.data || []) : []).map(s => ({
+        name: s.buyer_name || "", email: s.buyer_phone || "", scope: s.scope || "",
+        source: "sale", startsAt: null, endsAt: null, days: null,
+        amount: Number(s.price_egp || 0), paidAt: s.sold_at, payMonth: cairoMonthKey(s.sold_at),
+        code: s.code || "", codeStatus: "اتبيع من شاشة البيع", orphan: false, sale: true
+      }));
+      allRows = allRows.concat(saleRows);
+      totals.paid += saleRows.reduce((a, r) => a + Number(r.amount || 0), 0);
       fillFilters();
       render();
     } catch (e) {
@@ -2046,7 +2141,11 @@ function mountRevenue(container) {
     try {
       const { data, error } = await sb.rpc("admin_list_payment_requests", { p_status: null });
       if (error) throw error;
-      const approved = (data || []).filter(r => r.status === "approved");
+      const salesRes = await sb.rpc("admin_list_sales", { p_limit: 2000 });
+      const saleRows = (salesRes && !salesRes.error ? (salesRes.data || []) : []).map(s => ({
+        status: "approved", created_at: s.sold_at, price_egp: s.price_egp, scope: s.scope, sale: true
+      }));
+      const approved = (data || []).filter(r => r.status === "approved").concat(saleRows);
       const byMonth = {};
       const byScope = {};
       approved.forEach(r => {
@@ -2582,9 +2681,13 @@ function mountCodes(container) {
       const { data, error } = await sb.rpc("admin_list_codes", { p_search: null });
       if (error) throw error;
       const rows = data || [];
+      const salesRes = await sb.rpc("admin_list_sales", { p_limit: 500 });
+      const saleMap = {};
+      if (!salesRes.error) (salesRes.data || []).forEach(s => { saleMap[s.code] = s; });
       if (!rows.length) { host.innerHTML = '<div class="notice">مفيش أكواد لسه. ولّد أول دفعة من فوق.</div>'; return; }
       host.innerHTML = rows.map(r => {
         const st = codeState(r);
+        const sale = saleMap[r.code];
         return `<article class="st-card">
           <div class="st-top">
             <div>
@@ -2598,6 +2701,7 @@ function mountCodes(container) {
             <span class="st-chip">مدة الفتح ${num(r.grant_days)} يوم</span>
             ${r.used_by_email ? `<span class="st-chip" dir="ltr">${esc(r.used_by_email)}</span>` : ""}
             ${r.used_at ? `<span class="st-chip">اتستخدم ${fmtDate(r.used_at)}</span>` : ""}
+            ${sale ? `<span class="st-chip" style="border-color:var(--gold);color:var(--gold)">اتبيع · ${esc(moneyEgp(sale.price_egp))} · ${esc(SALE_METHOD_AR[sale.method] || "")}</span>` : ""}
           </div>
           <div class="st-foot">
             <div class="smallmuted">${r.expires_at ? "صلاحية الكود لحد " + fmtDate(r.expires_at) : "الكود مفتوح للاستخدام"}</div>
@@ -2764,6 +2868,178 @@ function mountCodes(container) {
 
   load();
   return { load: loadCodes };
+}
+
+
+/* =================  بيع كود  =================
+   شاشة بيع كود لطالب (كاش/فودافون/إنستاباي): تولّد كود وبتسجّل البيع في
+   code_sales، والسجل ده هو اللي بيغذي «مين دفع» والدخل الشهري. */
+const SALE_METHODS = [
+  ["cash", "كاش"],
+  ["vodafone", "فودافون كاش"],
+  ["instapay", "إنستاباي"]
+];
+const SALE_METHOD_AR = { cash: "كاش", vodafone: "فودافون كاش", instapay: "إنستاباي" };
+
+function mountSellCode(container) {
+  const p = "sl";
+  const scopeOptions = BANKS.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
+  const methodOptions = SALE_METHODS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+
+  container.innerHTML = `
+    <section class="card">
+      <div class="toolbar">
+        <div><h2 style="margin:0">بيع كود</h2>
+          <div class="smallmuted">بيولّد كود اشتراك ويسجّل البيع في سجل المبيعات — والسجل ده هو اللي بيظهر في «مين دفع» والدخل الشهري.</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px">
+        <label class="smallmuted">البنك أو الباقة<select id="${p}-scope">${scopeOptions}</select></label>
+        <label class="smallmuted">السعر (جنيه)<input id="${p}-price" type="number" min="0" step="5" value="60"></label>
+        <label class="smallmuted">المدة (يوم)<input id="${p}-days" type="number" min="1" max="3650" value="30"></label>
+        <label class="smallmuted">اسم الطالب (اختياري)<input id="${p}-name" type="text" placeholder="مثال: أحمد محمد"></label>
+        <label class="smallmuted">رقم الطالب (اختياري)<input id="${p}-phone" type="tel" dir="ltr" placeholder="01xxxxxxxxx"></label>
+        <label class="smallmuted">طريقة الدفع<select id="${p}-method">${methodOptions}</select></label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn primary" id="${p}-sell" type="button">بيع وطلّع الكود</button>
+        <span class="smallmuted" id="${p}-hint"></span>
+      </div>
+      <div id="${p}-msg" style="margin-top:10px"></div>
+      <div id="${p}-result" style="display:none;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:14px">
+        <div class="smallmuted">الكود اللي اتولد</div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px">
+          <strong id="${p}-code" dir="ltr" style="font-family:monospace;font-size:22px;letter-spacing:2px"></strong>
+          <button class="btn secondary" id="${p}-copy" type="button">نسخ الكود</button>
+        </div>
+        <div class="smallmuted" id="${p}-summary" style="margin-top:8px"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div><h2 style="margin:0">سجل المبيعات</h2>
+          <div class="smallmuted">كل كود اتباع من الشاشة دي، بالسعر وطريقة الدفع.</div></div>
+        <button class="btn secondary" id="${p}-refresh" type="button">تحديث</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px">
+        <article class="stat-card"><span>مبيعات النهاردة</span><strong id="${p}-cToday">—</strong><small>جنيه</small></article>
+        <article class="stat-card"><span>مبيعات الشهر</span><strong id="${p}-cMonth">—</strong><small>جنيه</small></article>
+        <article class="stat-card"><span>عدد الأكواد المبيعة</span><strong id="${p}-cCount">—</strong><small>من الشاشة دي</small></article>
+      </div>
+      <div id="${p}-list" style="overflow-x:auto"><div class="smallmuted">بتحميل…</div></div>
+    </section>`;
+
+  let prices = {};
+
+  async function loadPrices() {
+    try {
+      const { data, error } = await sb.rpc("admin_list_bank_prices");
+      if (error) throw error;
+      prices = {};
+      (data || []).forEach(r => { prices[r.scope] = { price: Number(r.price_egp == null ? 60 : r.price_egp), days: Number(r.duration_days == null ? 30 : r.duration_days) }; });
+    } catch (e) { prices = {}; }
+    try {
+      const { data } = await sb.rpc("get_bank_payment_info", { p_scope: "question-bank" });
+      const d = data || {};
+      prices["*"] = { price: Number(d.bundle_price == null ? 200 : d.bundle_price), days: Number(d.bundle_days == null ? 30 : d.bundle_days) };
+    } catch (e) { prices["*"] = { price: 200, days: 30 }; }
+    fillFromScope();
+  }
+
+  function fillFromScope() {
+    const scope = $(`${p}-scope`).value;
+    const row = prices[scope] || { price: 60, days: 30 };
+    $(`${p}-price`).value = row.price;
+    $(`${p}-days`).value = row.days;
+    $(`${p}-hint`).textContent = scope === "*"
+      ? "باقة كل المواد — السعر الافتراضي من إعدادات الباقة، وتقدر تعدّله."
+      : "السعر والمدة الافتراضية من إعدادات البنك، وتقدر تعدّلهم قبل البيع.";
+  }
+
+  async function loadSales() {
+    const host = $(`${p}-list`);
+    try {
+      const { data, error } = await sb.rpc("admin_list_sales", { p_limit: 300 });
+      if (error) throw error;
+      const rows = data || [];
+      const now = new Date();
+      const monthKey = cairoMonthKey(now.toISOString());
+      const todayKey = cairoMonthKey(now.toISOString()) + "-" + String(now.getDate()).padStart(2, "0");
+      let today = 0, month = 0;
+      rows.forEach(r => {
+        const amt = Number(r.price_egp || 0);
+        if (cairoMonthKey(r.sold_at) === monthKey) month += amt;
+        const d = new Date(r.sold_at);
+        if (cairoMonthKey(r.sold_at) === monthKey && d.getDate() === now.getDate()) today += amt;
+      });
+      $(`${p}-cToday`).textContent = moneyEgp(today);
+      $(`${p}-cMonth`).textContent = moneyEgp(month);
+      $(`${p}-cCount`).textContent = num(rows.length);
+      if (!rows.length) { host.innerHTML = '<div class="notice">مفيش مبيعات لسه. أول بيع هيظهر هنا.</div>'; return; }
+      host.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:13.5px">
+        <thead><tr style="text-align:right">
+          <th style="padding:8px;border-bottom:1px solid var(--line)">الكود</th>
+          <th style="padding:8px;border-bottom:1px solid var(--line)">المادة</th>
+          <th style="padding:8px;border-bottom:1px solid var(--line)">السعر</th>
+          <th style="padding:8px;border-bottom:1px solid var(--line)">الدفع</th>
+          <th style="padding:8px;border-bottom:1px solid var(--line)">الطالب</th>
+          <th style="padding:8px;border-bottom:1px solid var(--line)">التاريخ</th>
+        </tr></thead>
+        <tbody>${rows.map(r => `<tr>
+          <td style="padding:8px;border-bottom:1px solid var(--line)" dir="ltr"><code>${esc(r.code)}</code></td>
+          <td style="padding:8px;border-bottom:1px solid var(--line)">${esc(bankLabel(r.scope))}<div class="smallmuted">${num(r.days)} يوم</div></td>
+          <td style="padding:8px;border-bottom:1px solid var(--line)">${esc(moneyEgp(r.price_egp))}</td>
+          <td style="padding:8px;border-bottom:1px solid var(--line)">${esc(SALE_METHOD_AR[r.method] || r.method || "")}</td>
+          <td style="padding:8px;border-bottom:1px solid var(--line)">${esc(r.buyer_name || "—")}${r.buyer_phone ? `<div class="smallmuted" dir="ltr">${esc(r.buyer_phone)}</div>` : ""}</td>
+          <td style="padding:8px;border-bottom:1px solid var(--line)">${esc(fmtDay(r.sold_at))}</td>
+        </tr>`).join("")}</tbody></table>`;
+    } catch (e) { host.innerHTML = `<div class="notice error">${esc(describe(e))}</div>`; }
+  }
+
+  async function load() { await Promise.all([loadPrices(), loadSales()]); }
+
+  $(`${p}-scope`).addEventListener("change", fillFromScope);
+  $(`${p}-refresh`).addEventListener("click", loadSales);
+
+  $(`${p}-sell`).addEventListener("click", async () => {
+    const btn = $(`${p}-sell`);
+    const scope = $(`${p}-scope`).value;
+    const price = Number($(`${p}-price`).value || 0);
+    const days = Number($(`${p}-days`).value || 30);
+    const name = ($(`${p}-name`).value || "").trim();
+    const phone = ($(`${p}-phone`).value || "").trim();
+    const method = $(`${p}-method`).value;
+    if (!(price >= 0)) { note(`${p}-msg`, "اكتب سعر صحيح.", "error"); return; }
+    if (!(days >= 1)) { note(`${p}-msg`, "اكتب مدة صحيحة بالأيام.", "error"); return; }
+    if (!confirm(`تأكيد البيع: ${bankLabel(scope)} — ${price} جنيه — ${SALE_METHOD_AR[method] || method}${name ? " — " + name : ""}`)) return;
+    btn.disabled = true;
+    note(`${p}-msg`, "بنولّد الكود…");
+    try {
+      const { data, error } = await sb.rpc("admin_sell_code", {
+        p_scope: scope, p_days: days, p_price: price,
+        p_name: name || null, p_phone: phone || null, p_method: method
+      });
+      if (error) throw error;
+      const code = String(data || "");
+      $(`${p}-code`).textContent = code;
+      $(`${p}-summary`).textContent = `${bankLabel(scope)} · ${num(days)} يوم · ${moneyEgp(price)} · ${SALE_METHOD_AR[method] || method}${name ? " · " + name : ""}`;
+      $(`${p}-result`).style.display = "block";
+      note(`${p}-msg`, "اتسجل البيع واتولد الكود. الكود ده بيتفتح على حساب واحد أول استخدام.", "success");
+      toast("اتسجل البيع");
+      logAction("بيع كود", bankLabel(scope), `${code} — ${price} جنيه — ${SALE_METHOD_AR[method] || method}`);
+      $(`${p}-name`).value = ""; $(`${p}-phone`).value = "";
+      await loadSales();
+    } catch (e) { note(`${p}-msg`, describe(e), "error"); }
+    btn.disabled = false;
+  });
+
+  $(`${p}-copy`).addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($(`${p}-code`).textContent); toast("اتنسخ"); }
+    catch (e) { toast("انسخه بإيدك", "error"); }
+  });
+
+  load();
+  return { load: load };
 }
 
 function mountCodeFind(container) {
@@ -3123,10 +3399,11 @@ async function boot() {
         if (typeof window.mountBanks === "function") return window.mountBanks(el, { sb: sb, toast: toast });
         return null;
       }],
-      ["section-settings", mountSettings],
+      ["section-settings", function (el) { const api = mountSettings(el); mountPush(el); return api; }],
       ["section-security", mountSecurity],
       ["section-users", mountUsers],
       ["section-codes", mountCodes],
+      ["section-sell", mountSellCode],
       ["section-codefind", mountCodeFind],
       ["section-payments", mountPayments],
       ["section-paid", mountPaid],
