@@ -417,6 +417,8 @@ body.light-mode .dash-dot{stroke:#fff}
           <article class="stat-card"><span>زوار النهاردة</span><strong id="dashVisitorsToday">—</strong><small id="dashVisitorsTodayNote">من daily_visits، نفس رقم تاب الإحصائيات</small></article>
           <article class="stat-card"><span>مشاهدات آخر ساعة</span><strong id="dashLastHour">—</strong><small>من سجل الأحداث، مصدر تاني مش daily_visits</small></article>
           <article class="stat-card"><span>متوسط المشاهدات للزائر</span><strong id="dashAvg">—</strong><small>مشاهدات ÷ زوار النهاردة (daily_visits)</small></article>
+          <article class="stat-card"><span>زوار من غير حساب — النهاردة</span><strong id="dashAnonToday">—</strong><small>دخلوا اللينك من غير ما يعملوا حساب</small></article>
+          <article class="stat-card"><span>إجمالي زوار من غير حساب</span><strong id="dashAnonTotal">—</strong><small>من بداية العد</small></article>
         </div>
 
         <section class="card">
@@ -1341,6 +1343,21 @@ function dvRender() {
   $("dvColPeriod").textContent = dvPeriod === "day" ? "اليوم" : dvPeriod === "month" ? "الشهر" : "السنة";
   $("dvRows").innerHTML = data.slice().reverse().map(p => `<tr><td dir="ltr" style="text-align:right">${p.key}</td><td>${dvNum(p.unique_visitors)}</td><td>${dvNum(p.page_views)}</td></tr>`).join("");
 }
+async function loadAnonVisits() {
+  const todayEl = $("dashAnonToday"), totalEl = $("dashAnonTotal");
+  if (!todayEl || !totalEl) return;
+  try {
+    const { data, error } = await supabase.rpc("admin_anon_visits");
+    if (error) throw error;
+    const d = data || {};
+    todayEl.textContent = String(Number(d.today || 0).toLocaleString("ar-EG"));
+    totalEl.textContent = String(Number(d.total || 0).toLocaleString("ar-EG"));
+  } catch (e) {
+    todayEl.textContent = "—";
+    totalEl.textContent = "—";
+  }
+}
+
 async function loadDailyStats() {
   if (!currentUser || currentUser.id !== ADMIN_UID) return;
   clearMessage("dvMessage");
@@ -2590,6 +2607,7 @@ updateLivePreview();
 
       countTo($("dashViewsToday"), views);
       countTo($("dashVisitorsToday"), visitors);
+      loadAnonVisits();
 
       if (liveRow) {
         showHint(false);
