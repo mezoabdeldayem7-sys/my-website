@@ -383,3 +383,26 @@ html body.light-mode a[style*="231,189,69"] {
 html body .translate-btn { background: linear-gradient(120deg, #1d63d6, #14479f) !important; }
 html body button.primary,
 html body a.primary { background-color: #8a6520 !important; background-image: none !important; border-color: #8a6520 !important; }
+
+/* ---------- ١٦) الباقي من إعادة القياس (الوضع الفاتح) ---------- */
+/* شرائح الهيرو: نص أزرق فاتح على بيج = 1.26 */
+html body.light-mode .meta-chip { color: #33404f !important; border-color: #c9cfda !important; }
+/* أرقام الأسئلة وحروف الوحدات وزر «اخفي الإجابة»: دهبي فاتح على فاتح */
+html body.light-mode .iq-n,
+html body.light-mode .unit-n,
+html body.light-mode .iq-show { color: #7a5a00 !important; }
+/* «محتاج مراجعة»: أحمر فاتح على فاتح = 2.68 */
+html body.light-mode .q-flag { color: #a3302f !important; }
+/* اسم المادة في الهيدر: خلفيته غامقة في الوضعين، فالدهبي يتفتّح = 2.94 */
+html body.light-mode .brand { color: #f0d58a !important; }
+/* عناوين ورؤوس جداول على أسطح فاتحة: دهبي فاتح كان 1.5–2.2 */
+html body.light-mode h2,
+html body.light-mode h3,
+html body.light-mode th { color: #6b4f00 !important; }
+/* اللي منها على سطح غامق يفضل دهبي فاتح (سايدبار، كارد غامق، الخريطة، اختيارات الامتحانات) */
+html body.light-mode .sidebar h2, html body.light-mode .sidebar h3,
+html body.light-mode section.card h2, html body.light-mode section.card h3,
+html body.light-mode section.card th,
+html body.light-mode .mindmap-wrap h2, html body.light-mode .mindmap-wrap h3,
+html body.light-mode .mindmap-wrap b, html body.light-mode .mindmap-wrap strong,
+html body.light-mode .opt-k { color: #f0d58a !important; }
