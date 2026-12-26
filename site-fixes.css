@@ -323,3 +323,12 @@ html body.light-mode .hero-card h1,
 html body.light-mode .hero h1 { color: #17202d; }
 html body.light-mode .hero-card p,
 html body.light-mode .hero p { color: #344052; }
+
+/* ---------- ١١) عناصر متكررة في بنوك الأسئلة ---------- */
+/* حروف الاختيارات أ/ب/ج/د (bank-interactive.js): ذهبي فاتح على رمادي فاتح */
+html body.light-mode .iq-l { color: #7a5a00; }
+/* شارة «أزهر» في الرياضيات (math-azhar-render.js): تركواز على فاتح */
+html body.light-mode .azhar-badge { color: #0b5c4b; border-color: #0b5c4b; background: rgba(11, 92, 75, .08); }
+/* بنود القوائم في الوضع الفاتح */
+html body.light-mode .points li,
+html body.light-mode .lesson-section li { color: #344052; }
