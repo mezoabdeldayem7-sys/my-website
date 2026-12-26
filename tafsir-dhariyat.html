@@ -635,7 +635,7 @@ window.addEventListener('scroll',upd);upd();
   var out=document.createElement("p");
   out.className="ayat-en";
   var html=nums.map(function(n){ return '<span class="vn">'+n+'</span>'+(EN[n]||""); }).join(" ");
-  out.innerHTML=html+'<span class="src">'+CREDIT+'</span>';
+  out.innerHTML=html+'';
   p.parentNode.insertBefore(out,p.nextSibling);
  });
  }
