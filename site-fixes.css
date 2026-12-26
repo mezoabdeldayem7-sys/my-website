@@ -365,3 +365,14 @@ html body .mzk-more-btn {
 }
 html body .mzk-more-btn:hover { background: rgba(233, 196, 106, .2); }
 html body.light-mode .mzk-more-btn { color: #6b4f00; background: #fff; border-color: #d4af37; }
+
+/* ---------- ١٤) أزرار «مختصر الفصل» و«الخريطة الذهنية» في صفحات التاريخ ----------
+   اللون دهبي (#e7bd45) مكتوب inline على اللينك، على خلفية فاتحة جدًا:
+   التباين 1.79. بنغيّره للدهبي الغامق في الوضع الفاتح بس. */
+html body.light-mode a[style*="#e7bd45"],
+html body.light-mode a[style*="#E7BD45"],
+html body.light-mode a[style*="231, 189, 69"],
+html body.light-mode a[style*="231,189,69"] {
+  color: #6b4f00 !important;
+  border-color: #c9a227 !important;
+}
