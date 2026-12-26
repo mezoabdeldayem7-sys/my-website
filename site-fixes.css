@@ -311,3 +311,15 @@ html body.light-mode .mindmap-wrap { color: #e8eef7; }
    الكارت بيستخدم --surface/--surface-2، وكانوا مش بيتحولوا في الوضع الفاتح
    فالكارت يفضل غامق والعدّاد الغامق يختفي عليه. */
 html body.light-mode { --surface: #ffffff; --surface-2: #f4f6f9; }
+
+/* ---------- ١٠) كارت الهيرو في الوضع الفاتح ----------
+   صفحات عربي عام فيها القاعدة مكتوبة غلط: body.light-mode.hero-card (بدون مسافة)
+   فالكارت بيفضل غامق والنص بيبقى غامق عليه. القاعدة دي بتصلّحها لكل الصفحات. */
+html body.light-mode .hero-card {
+  background: radial-gradient(circle at 12% 20%, #e8bd4c35, transparent 34%), linear-gradient(125deg, #fff, #f1f3f7);
+  border-color: #d9dee7;
+}
+html body.light-mode .hero-card h1,
+html body.light-mode .hero h1 { color: #17202d; }
+html body.light-mode .hero-card p,
+html body.light-mode .hero p { color: #344052; }
