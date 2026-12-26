@@ -285,3 +285,10 @@ html body.light-mode .lock-chip{
   .mzk-lock-card button{min-height:34px}
   .mzk-lock-card .mzk-alt button{padding:8px 6px}
 }
+
+/* ---------- ٥) شبكة أمان لمتغيرات الألوان ----------
+   لو صفحة فيها سكربت دخل جوه <style> فبلع قاعدة :root، المتغيرات مش بتتحمّل
+   والنص بيطلع أسود على خلفية غامقة. السطرين دول بيدّوا لون احتياطي للنص
+   من غير ما يغيّروا أي صفحة متغيراتها شغالة (نفس قيمة var(--text) بتاعتها). */
+html body { color: var(--text, #edf1f7); }
+html body.light-mode { color: var(--text, #17202d); }
