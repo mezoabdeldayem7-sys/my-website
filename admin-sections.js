@@ -1100,7 +1100,10 @@ function mountUsers(container) {
     <section class="card">
       <div class="toolbar">
         <div><h2 style="margin:0">سجل الحسابات المحذوفة</h2><div class="smallmuted">كل حساب اتحذف، مين حذفه وإمتى — عشان متتلخبطش لو حساب اختفى.</div></div>
-        <button class="btn secondary" id="${p}-drefresh" type="button">تحديث</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn secondary" id="${p}-drefresh" type="button">تحديث</button>
+          <button class="btn danger" id="${p}-dclear" type="button">حذف السجل</button>
+        </div>
       </div>
       <div id="${p}-deleted"><div class="smallmuted">بتحميل…</div></div>
     </section>
@@ -1703,6 +1706,25 @@ function mountUsers(container) {
   $(`${p}-refresh`).addEventListener("click", () => { load(); loadDeleted(); });
   $(`${p}-hrefresh`).addEventListener("click", loadHidden);
   $(`${p}-drefresh`).addEventListener("click", loadDeleted);
+  $(`${p}-dclear`).addEventListener("click", async function () {
+    const btn = this;
+    // بنجيب العدد الحقيقي من السيرفر قبل ما نسأل
+    const { data: rows, error: e0 } = await sb.rpc("admin_list_deleted_students", { p_limit: 200 });
+    if (e0) { toast(describe(e0), "error"); return; }
+    const n = Array.isArray(rows) ? rows.length : 0;
+    if (!n) { toast("السجل فاضي أصلًا.", "error"); return; }
+    if (!confirm("هتمسح سجل " + num(n) + " حساب محذوف" + (n >= 200 ? " (أو أكتر)" : "") + " — السجل بس، والحسابات نفسها مش هتتأثر. متأكد؟")) return;
+    btn.disabled = true;
+    try {
+      const { data, error } = await sb.rpc("admin_clear_deleted_students");
+      if (error) throw error;
+      toast("اتمسح سجل " + num(Number(data) || n) + " حساب");
+      await loadDeleted();
+    } catch (e) {
+      const m = String((e && e.message) || "");
+      toast(/could not find the function|schema cache/i.test(m) ? "محتاج تفعيل دالة الحذف في سوبابيز الأول." : describe(e), "error");
+    } finally { btn.disabled = false; }
+  });
   $(`${p}-goSecurity`).addEventListener("click", () => {
     const btn = document.querySelector('.nav-item[data-section="security"]');
     if (btn) btn.click();
@@ -2527,6 +2549,7 @@ function mountCodes(container) {
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <input id="${p}-search" type="search" placeholder="ابحث بكود أو ملاحظة أو إيميل" style="max-width:240px">
           <button class="btn secondary" id="${p}-refresh" type="button">تحديث</button>
+          <button class="btn danger" id="${p}-cdel" type="button">حذف الملغية والمنتهية</button>
         </div>
       </div>
       <div id="${p}-list"><div class="smallmuted">بتحميل…</div></div>
@@ -2718,6 +2741,26 @@ function mountCodes(container) {
   });
 
   $(`${p}-refresh`).addEventListener("click", loadCodes);
+  $(`${p}-cdel`).addEventListener("click", async function () {
+    const btn = this;
+    btn.disabled = true;
+    try {
+      // نعدّ الملغي والمنتهي من نفس الليستة اللي اللوحة بتقراها
+      const { data, error } = await sb.rpc("admin_list_codes", { p_search: null });
+      if (error) throw error;
+      const all = Array.isArray(data) ? data : [];
+      const dead = all.filter(r => !r.used_by_email && (r.revoked || (r.expires_at && new Date(r.expires_at) < new Date())));
+      if (!dead.length) { toast("مفيش أكواد ملغية أو منتهية تتحذف.", "error"); return; }
+      if (!confirm("هتمسح " + dead.length + " كود ملغي/منتهي. الأكواد الشغالة والمستخدمة مش هتتمسح. متأكد؟")) return;
+      const { data: n, error: e2 } = await sb.rpc("admin_delete_dead_codes");
+      if (e2) throw e2;
+      toast("اتمسح " + num(Number(n) || dead.length) + " كود");
+      await loadCodes();
+    } catch (e) {
+      const m = String((e && e.message) || "");
+      toast(/could not find the function|schema cache/i.test(m) ? "محتاج تفعيل دالة حذف الأكواد في سوبابيز الأول." : describe(e), "error");
+    } finally { btn.disabled = false; }
+  });
   $(`${p}-brefresh`).addEventListener("click", loadBanks);
   $(`${p}-grefresh`).addEventListener("click", loadGrants);
   $(`${p}-search`).addEventListener("input", () => { clearTimeout(loadCodes._t); loadCodes._t = setTimeout(loadCodes, 350); });
