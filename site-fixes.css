@@ -305,4 +305,4 @@ html body.light-mode .answer, html body.light-mode .sol summary { color: #6b4f00
 /* ---------- ٨) خريطة ذهنية: الإطار خلفيته داكنة في الوضعين ----------
    فالنص جواه لازم يفضل فاتح، مش يورّث لون نص الصفحة الغامق في الوضع الفاتح. */
 html body .mindmap-wrap { color: #e8eef7; }
-html body .mindmap-wrap h4, html body.light-mode .mindmap-wrap h4 { color: #ffdf83; }
+html body.light-mode .mindmap-wrap { color: #e8eef7; }
