@@ -906,6 +906,11 @@
       btn.className = "mzk-more-btn";
     }
     var left = kids.length - shown;
+    /* خلص كل حاجة: الزر ملهوش لزمة */
+    if (left <= 0) {
+      if (btn && btn.parentNode) btn.parentNode.removeChild(btn);
+      return;
+    }
     btn.textContent = LABEL + " (" + arNum(left) + ")";
     btn.onclick = function () {
       box.setAttribute("data-mzk-shown", String(shown + PER));
