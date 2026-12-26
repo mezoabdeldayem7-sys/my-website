@@ -343,3 +343,25 @@ html body .iq-opt,
 html body .iq-tx { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
 html body .iq-card table,
 html body .iq-card pre { max-width: 100%; display: block; overflow-x: auto; }
+
+/* ---------- ١٣) منع الخروج الأفقي في بنوك الأسئلة من أصله ----------
+   الصور الكبيرة (1440px) جوه كارت السؤال كانت بتوسّع عمود الجريد،
+   لأن 1fr = minmax(auto,1fr) والـmin-content بيبقى عرض الصورة،
+   فالصفحة كلها تتزحلق يمين وشمال على الموبايل. */
+html body .qgrid { grid-template-columns: minmax(0, 1fr) !important; }
+html body .bank-items { min-width: 0; }
+html body .bank-items > * { min-width: 0 !important; }
+html body .iq-card img,
+html body .qfig img,
+html body .iq-ans img,
+html body .figwrap img { max-width: 100% !important; width: auto !important; height: auto !important; }
+
+/* زر «حمّل المزيد» اللي بيرسمه bank-interactive.js */
+html body .mzk-more-btn {
+  display: block; width: 100%; margin: 18px 0 6px; padding: 14px 18px;
+  font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+  color: #f2e3b6; background: rgba(233, 196, 106, .10);
+  border: 1px solid rgba(233, 196, 106, .45); border-radius: 14px;
+}
+html body .mzk-more-btn:hover { background: rgba(233, 196, 106, .2); }
+html body.light-mode .mzk-more-btn { color: #6b4f00; background: #fff; border-color: #d4af37; }
