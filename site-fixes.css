@@ -332,3 +332,14 @@ html body.light-mode .azhar-badge { color: #0b5c4b; border-color: #0b5c4b; backg
 /* بنود القوائم في الوضع الفاتح */
 html body.light-mode .points li,
 html body.light-mode .lesson-section li { color: #344052; }
+
+/* ---------- ١٢) كروت بنك الأسئلة: منع الخروج الأفقي على الموبايل ---------- */
+html body .iq-card,
+html body .iq-q,
+html body .iq-src,
+html body .iq-prop,
+html body .iq-opts,
+html body .iq-opt,
+html body .iq-tx { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+html body .iq-card table,
+html body .iq-card pre { max-width: 100%; display: block; overflow-x: auto; }
