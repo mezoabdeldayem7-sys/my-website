@@ -210,18 +210,59 @@
       }
       var out = [];
       groups.forEach(function (box) {
-        var list = [];
-        [].slice.call(box.querySelectorAll("fieldset.question")).forEach(function (fs) {
-          var lg = fs.querySelector("legend");
-          if (!lg) return;
-          var qHtml = stripNum(String(lg.innerHTML || ""));
-          var sol = fs.querySelector("details.sol");
-          var pEl = sol ? sol.querySelector("p") : null;
-          var model = pEl ? String(pEl.innerHTML || "").trim() : (sol ? esc(txt(sol)) : "");
-          if (!qHtml || !model) return;
-          list.push({ q: qHtml, opts: [], model: model, explain: "", src: "" });
-        });
-        out = out.concat(pickN(list, perBranch));
+        out = out.concat(parseQuestionsFrom(box));
+      });
+      return out;
+    });
+  }
+
+  function parseQuestionsFrom(box) {
+    var list = [];
+    [].slice.call(box.querySelectorAll("fieldset.question")).forEach(function (fs) {
+      var lg = fs.querySelector("legend");
+      if (!lg) return;
+      var qHtml = stripNum(String(lg.innerHTML || ""));
+      var sol = fs.querySelector("details.sol");
+      var pEl = sol ? sol.querySelector("p") : null;
+      var model = pEl ? String(pEl.innerHTML || "").trim() : (sol ? esc(txt(sol)) : "");
+      if (!qHtml || !model) return;
+      list.push({ q: qHtml, opts: [], model: model, explain: "", src: "" });
+    });
+    return pickN(list, perBranch);
+  }
+
+  /* البنوك اللي أسئلتها مش في الصفحة (زي بنك الرياضيات): بنجيبها من get_bank_items */
+  function loadBankScope(scope) {
+    var sess = readSession();
+    if (!sess) return Promise.reject(new Error("no session"));
+    return fetch(SUPABASE_URL + "/rest/v1/rpc/get_bank_items", {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_KEY,
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + sess.access_token
+      },
+      body: JSON.stringify({ p_scope: scope })
+    }).then(function (res) {
+      if (!res.ok) throw new Error("rpc " + res.status);
+      return res.json();
+    }).then(function (rows) {
+      var byBranch = {};
+      (rows || []).forEach(function (r) {
+        if (!r || !r.html) return;
+        var sec = String(r.section || "");
+        if (sec.indexOf("static-") !== 0) return;
+        var b = sec.slice(7);
+        byBranch[b] = (byBranch[b] || "") + r.html;
+      });
+      var keys = (branches && branches.length) ? branches : Object.keys(byBranch);
+      var host = document.createElement("div");
+      var out = [];
+      keys.forEach(function (b) {
+        if (!byBranch[b]) return;
+        host.innerHTML = '<div data-branch="' + b + '">' + byBranch[b] + "</div>";
+        var box = host.querySelector('[data-branch="' + b + '"]');
+        if (box) out = out.concat(parseQuestionsFrom(box));
       });
       return out;
     });
@@ -229,11 +270,18 @@
 
   function run() {
     if (bankPage) {
+      var scopeForRpc = cfg.scope || "math-question-bank";
+      var viaRpc = function () {
+        loadBankScope(scopeForRpc).then(function (more) {
+          startQs(pickN(more, pick));
+        }).catch(function () {
+          fail("مش قادر أحمّل أسئلة البنك دلوقتي. حدّث الصفحة وجرب تاني.");
+        });
+      };
       loadBankPage().then(function (qs) {
-        startQs(pickN(qs, pick));
-      }).catch(function () {
-        fail("مش قادر أحمّل أسئلة البنك دلوقتي. حدّث الصفحة وجرّب تاني.");
-      });
+        if (qs && qs.length) { startQs(pickN(qs, pick)); return; }
+        viaRpc();
+      }).catch(viaRpc);
       return;
     }
 
