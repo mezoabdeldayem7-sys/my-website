@@ -316,6 +316,13 @@
         '<button class="mzk-btn" id="mzk-code-btn" type="button" style="background:#2a3342;color:#e8eef7">تأكيد الكود</button>' +
         '<div class="mzk-msg" id="mzk-code-msg"></div></div>' +
         "</div>";
+      if (!mount) {
+        /* لو الكارت اتركب قبل كده (نداءين متتاليين)، منسيبش نسختين فوق بعض */
+        var oldLocks = root.querySelectorAll(".mzk-lock");
+        for (var oi = 0; oi < oldLocks.length; oi++) {
+          if (oldLocks[oi] !== wrap && oldLocks[oi].parentNode) oldLocks[oi].parentNode.removeChild(oldLocks[oi]);
+        }
+      }
       (mount || root).appendChild(wrap);
 
       var msg = wrap.querySelector("#mzk-msg");
