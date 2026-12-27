@@ -1,0 +1,234 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بنوك الأسئلة والأسعار | مذكرة</title>
+<meta name="description" content="كل بنوك أسئلة مذكرة في صفحة واحدة — سعر كل بنك ومدة الاشتراك، والباقة الكاملة اللي بتفتح كل حاجة.">
+<style>
+:root{--bg:#0b0e14;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans Arabic',Tahoma,Arial,sans-serif;line-height:1.85}
+.wrap{max-width:1040px;margin:auto;padding:0 18px 46px}
+.top{position:sticky;top:0;background:#0d121beF;border-bottom:1px solid var(--line);z-index:5}
+.top-in{max-width:1040px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:800;color:var(--gold);font-size:17px;display:inline-flex;align-items:center;gap:7px}
+.bdot{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block}
+.back{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 12px;border-radius:10px;font-size:12.5px;text-decoration:none}
+.hero{padding:26px 0 6px}
+h1{font-size:clamp(24px,5.4vw,36px);margin:0 0 10px;line-height:1.4}
+.lead{color:var(--muted);font-size:15.5px;margin:0 0 18px;max-width:660px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-align:center;min-width:104px}
+.stat b{display:block;color:var(--gold2);font-size:22px;line-height:1.2}
+.stat small{color:var(--muted);font-size:12px}
+h2{font-size:20px;margin:26px 0 12px;color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.scard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.scard h3{margin:0 0 8px;font-size:15.5px}
+.srow{display:flex;align-items:baseline;gap:6px}
+.srow .big{font-size:26px;font-weight:800;color:var(--gold);line-height:1}
+.srow .lbl{color:var(--muted);font-size:12.5px}
+.smeta{margin-top:6px;color:var(--muted);font-size:12.5px}
+.sprice{margin-top:2px;color:#93a2b8;font-size:11.5px;white-space:nowrap}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.f{background:var(--panel2);border:1px solid var(--line);border-right:3px solid var(--gold);border-radius:14px;padding:12px 14px}
+.f b{display:block;font-size:14.5px}
+.f small{color:var(--muted);font-size:12.5px}
+.also{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--muted);font-size:14px}
+.price{background:linear-gradient(125deg,#171e2a,#0e131c 70%);border:1px solid #59491f;border-radius:20px;padding:18px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.price .p{text-align:center;min-width:160px}
+.price .p b{display:block;color:var(--gold2);font-size:23px;line-height:1.3}
+.price .p small{color:var(--muted);font-size:12.5px}
+.pay{margin-top:12px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14.5px}
+.pay b{color:var(--gold2)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+.btn{display:inline-block;text-align:center;padding:13px 22px;border-radius:13px;font-weight:800;font-size:15.5px;text-decoration:none}
+.btn.primary{background:var(--gold);color:#14100a;flex:1 1 190px}
+.btn.ghost{border:1px solid var(--line);background:var(--panel);color:var(--text);flex:1 1 190px}
+@media(max-width:680px){
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .srow .big{font-size:22px} .scard h3{font-size:14px}
+  .btn{flex:1 1 100%}
+  .price .p{min-width:120px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><span class="brand"><span class="bdot"></span>مذكرة</span><a class="back" href="index.html">← الرئيسية</a></div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>بنوك الأسئلة والأسعار</h1>
+    <p class="lead">اختار البنك اللي محتاجه وافتحه لوحده، أو خد الباقة الكاملة اللي بتفتح كل البنوك والاختبارات مرة واحدة.</p>
+  </section>
+
+  <div class="price">
+    <div class="p"><b>٢٠٠ جنيه</b><small>الباقة الكاملة · كل البنوك · ١٢ شهر</small></div>
+    <div class="p"><b>من ٤٠ إلى ٦٠ جنيه</b><small>البنك الواحد · حسب المادة</small></div>
+  </div>
+
+  <h2>البنوك</h2>
+  <div class="grid">
+    <article class="scard">
+      <h3>النحو</h3>
+      <div class="srow"><span class="big">٦٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة شهر</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="nahw-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>الصرف</h3>
+      <div class="srow"><span class="big">٦٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة شهر</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="sarf-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>البلاغة</h3>
+      <div class="srow"><span class="big">٤٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة ٢ شهور</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="balagha-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>الأدب</h3>
+      <div class="srow"><span class="big">٤٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة ٢ شهور</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="adab-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>المطالعة</h3>
+      <div class="srow"><span class="big">٦٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة شهر</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="mutalaa-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>الإنشاء</h3>
+      <div class="srow"><span class="big">٦٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة شهر</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="inshaa-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>اللغة العربية</h3>
+      <div class="srow"><span class="big">٤٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة ٢ شهور</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="arabic-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>العربي (عام)</h3>
+      <div class="srow"><span class="big">٤٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة ٢ شهور</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="arabic-aam-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>القرآن</h3>
+      <div class="srow"><span class="big">٤٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة ٢ شهور</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="quran-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>التفسير</h3>
+      <div class="srow"><span class="big">٤٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة ٢ شهور</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="tafsir-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>الحديث</h3>
+      <div class="srow"><span class="big">٦٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة شهر</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="hadith-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>التوحيد</h3>
+      <div class="srow"><span class="big">٤٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة ٢ شهور</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="tawheed-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>الفقه</h3>
+      <div class="srow"><span class="big">٦٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة شهر</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="fiqh-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>الميراث</h3>
+      <div class="srow"><span class="big">٦٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة شهر</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="mirath-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>التاريخ</h3>
+      <div class="srow"><span class="big">٦٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة شهر</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="history-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>الجغرافيا</h3>
+      <div class="srow"><span class="big">٦٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة شهر</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="geography-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>الرياضيات</h3>
+      <div class="srow"><span class="big">٦٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة شهر</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="math-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>الفيزياء</h3>
+      <div class="srow"><span class="big">٦٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة شهر</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>الكيمياء</h3>
+      <div class="srow"><span class="big">٤٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة ٢ شهور</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="chemistry-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>الأحياء</h3>
+      <div class="srow"><span class="big">٤٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة ٢ شهور</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="biology-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>الجيولوجيا</h3>
+      <div class="srow"><span class="big">٦٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة شهر</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="geology-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>الإحصاء</h3>
+      <div class="srow"><span class="big">٤٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة ٢ شهور</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="statistics-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>الإنجليزية</h3>
+      <div class="srow"><span class="big">٤٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة ٢ شهور</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="english-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>إسلاميك (إنجليزي)</h3>
+      <div class="srow"><span class="big">٤٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة ٢ شهور</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="english-islamic-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>الفرنسية</h3>
+      <div class="srow"><span class="big">٦٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة شهر</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="french-question-bank.html">افتح البنك</a></div>
+    </article>
+    <article class="scard">
+      <h3>الاختبارات</h3>
+      <div class="srow"><span class="big">١٠</span><span class="lbl">جنيه</span></div>
+      <div class="smeta">لمدة شهر</div>
+      <div style="margin-top:9px"><a class="btn primary" style="display:block;padding:9px 12px;font-size:13.5px" href="exams.html">افتح البنك</a></div>
+    </article>
+  </div>
+
+  <div class="pay"><b>الدفع:</b> فودافون كاش على <span dir="ltr">01098714097</span>، وبعد التحويل تبعت الطلب من صفحة الدفع ويوصلك الكود.</div>
+
+  <div class="cta">
+    <a class="btn primary" href="https://wa.me/201098714097">كلّمنا على واتساب</a>
+    <a class="btn ghost" href="what-you-get.html">إيه اللي هتاخده؟</a>
+  </div>
+</main>
+</body></html>
