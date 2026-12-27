@@ -236,7 +236,7 @@
     el.className = "mzk-count" + (d <= 0 ? " mzk-count-out" : "");
     el.innerHTML = d > 0
       ? "<b>" + esc(label) + " مفتوح</b><span>· فاضل " + ar(d) + " يوم في الاشتراك</span>"
-      : "<b>الاشتراك خلص</b><span>· جدد الشهر</span>";
+      : "<b>الاشتراك خلص</b><span>· جدد الاشتراك</span>";
   }
 
   function statusText(st) {
@@ -353,7 +353,7 @@
       var leftDays = daysLeft(lastEndsAt);
       if (leftDays !== null && leftDays <= 0) {
         expiredNote = '<div class="mzk-status"><b>اشتراكك انتهى</b><br>خلص يوم ' + esc(endDateText(lastEndsAt)) +
-          '. جدد الشهر من هنا وافتح ' + esc(bankName) + ' تاني.</div>';
+          '. جدد الاشتراك من هنا وافتح ' + esc(bankName) + ' تاني.</div>';
       }
 
       var wrap = document.createElement("div");
