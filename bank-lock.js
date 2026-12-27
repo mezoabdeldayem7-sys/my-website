@@ -53,6 +53,17 @@
   var bankName = BANK_LABEL[scope] || "بنك الأسئلة";
   try { window.__MZK_BANK_NAME__ = bankName; } catch (e) {}
 
+  /* بنوك القائمة اللي بتظهر للمشترك في شاشة «انت مشترك بالفعل» */
+  var SUB_BANKS = [
+    "nahw-question-bank", "sarf-question-bank", "balagha-question-bank", "adab-question-bank",
+    "mutalaa-question-bank", "inshaa-question-bank", "arabic-question-bank", "arabic-aam-question-bank",
+    "quran-question-bank", "tafsir-question-bank", "hadith-question-bank", "tawheed-question-bank",
+    "fiqh-question-bank", "mirath-question-bank", "history-question-bank", "geography-question-bank",
+    "math-question-bank", "question-bank", "chemistry-question-bank", "biology-question-bank",
+    "geology-question-bank", "statistics-question-bank", "english-question-bank",
+    "english-islamic-question-bank", "french-question-bank", "exams"
+  ];
+
   var root = document.documentElement;
   /* الصفحة بتفضل ظاهرة: القفل بقى بانر بعد أول ٥ أسئلة، والأوفرلاي بقى احتياطي فقط */
 
@@ -170,7 +181,15 @@
     ".mzk-lock-inline{position:static;inset:auto;display:block;background:transparent;padding:0;margin:8px 0 0;overflow:visible}",
     ".mzk-lock-inline .mzk-lock-card{margin:0 auto;max-width:620px;background:transparent;border:0;box-shadow:none;padding:4px 0 0}",
     ".mzk-code{margin-top:12px;display:none}",
-    ".mzk-code.on{display:block}"
+    ".mzk-code.on{display:block}",
+    ".mzk-subhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px;font-size:13px;color:#ffdf83;font-weight:700}",
+    ".mzk-banks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 6px}",
+    ".mzk-banks a{display:block;text-align:center;text-decoration:none;font-size:12.5px;color:#dfe6ef;background:#0c1219;",
+    "border:1px solid rgba(174,185,201,.20);border-radius:10px;padding:9px 6px;line-height:1.4}",
+    ".mzk-banks a:hover{border-color:rgba(233,196,106,.55);color:#ffdf83}",
+    ".mzk-banks a.on{border-color:#e9c46a;background:rgba(233,196,106,.12);color:#ffdf83;font-weight:700}",
+    ".mzk-subline{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 0;font-size:12px;color:#9fb0c4}",
+    ".mzk-subline a{color:#e9c46a;text-decoration:none;border-bottom:1px dashed rgba(233,196,106,.5)}"
   ].join("");
 
   var ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e9c46a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"></rect><path d="M2.5 10.5h19"></path><path d="M6 14.5h4"></path></svg>';
@@ -225,6 +244,63 @@
     if (st === "approved") return "طلبك اتقبل والبنك اتفتح على حسابك. حدّث الصفحة.";
     if (st === "rejected") return "الطلب ده اترفض.";
     return "";
+  }
+
+  /* ---------- شاشة المشترك: «انت مشترك بالفعل» بدل شاشة الدفع ---------- */
+  var SUB_ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e9c46a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>';
+
+  /* اشتراك ساري؟ بنسأل على الباقة (*) — لو الطالب مشترك فعلًا مش بنوريه شاشة دفع */
+  function activeSub(s) {
+    return call("/rest/v1/rpc/my_access", s.access_token, { p_scope: "*" }).then(function (res) {
+      if (!res || !res.ok || res.status === 401) return null;
+      var d = res.data || {};
+      if (d.admin === true) return null;                       /* الأدمن مش محتاج الشاشة دي */
+      if (d.active !== true) return null;                      /* active = الاشتراك ساري؛ paid لوحدها معناها إن البنك مدفوع */
+      var endsAt = d.ends_at || null;
+      if (endsAt && daysLeft(endsAt) <= 0) return null;        /* الاشتراك خلص: ترجع شاشة الدفع */
+      return { ends_at: endsAt };
+    }, function () { return null; });
+  }
+
+  function renderSubscriber(sub, session, mount) {
+    var paint = function () {
+      var style = document.createElement("style");
+      style.textContent = CSS;
+      (document.head || root).appendChild(style);
+      if (!mount) root.className = (root.className ? root.className + " " : "") + "mzk-lock-on";
+
+      var endsAt = sub && sub.ends_at ? sub.ends_at : null;
+      var left = daysLeft(endsAt);
+      var statusLine = endsAt
+        ? "اشتراكك شغال لحد <b>" + esc(endDateText(endsAt)) + "</b>" +
+          (left !== null ? " · فاضل <b>" + ar(left) + " يوم</b>" : "")
+        : "اشتراكك شغال على كل البنوك.";
+
+      var chips = SUB_BANKS.map(function (sc) {
+        var on = sc === scope;
+        var href = sc === "exams" ? "exams.html" : sc + ".html";
+        return '<a class="mzk-bank' + (on ? " on" : "") + '" href="' + esc(href) + '">' +
+          esc(BANK_LABEL[sc] || sc) + "</a>";
+      }).join("");
+
+      var wrap = document.createElement("div");
+      wrap.className = "mzk-lock" + (mount ? " mzk-lock-inline" : "");
+      wrap.id = "mzk-sub";
+      wrap.innerHTML = '<div class="mzk-lock-card">' +
+        '<div class="mzk-lock-ico">' + SUB_ICON + "</div>" +
+        "<h1>انت مشترك بالفعل</h1>" +
+        '<p class="mzk-sub">افتح وحل يا بطل — حسابك مفتوح على كل البنوك.</p>' +
+        '<div class="mzk-status">' + statusLine + "</div>" +
+        '<div class="mzk-subhead"><span>كل البنوك مفتوحة</span><span style="font-weight:400;color:#9fb0c4">دوس على البنك اللي عايزه</span></div>' +
+        '<div class="mzk-banks">' + chips + "</div>" +
+        '<div class="mzk-subline"><a href="index.html">الرئيسية</a><a href="' + WA + '" target="_blank" rel="noopener">كلمنا على واتساب</a></div>' +
+        "</div>";
+      if (mount) mount.appendChild(wrap);
+      else (document.body || root).appendChild(wrap);
+      try { reveal(); } catch (e) {}
+    };
+    if (document.body) paint();
+    else document.addEventListener("DOMContentLoaded", paint);
   }
 
   function render(info, session, mount, opts) {
@@ -478,9 +554,12 @@
       var d = res.data || {};
       if (d.ends_at) { rememberEnd(scope, d.ends_at); lastEndsAt = d.ends_at; }
       if (d.paid === false || d.active === true) { reveal(); if (d.ends_at) showCountdown(d.ends_at, bankName); return; }
-      call("/rest/v1/rpc/get_bank_payment_info", s.access_token, { p_scope: scope }).then(function (info) {
-        lockAppendix((info && info.ok && info.data) ? info.data : null, s);
-      }, function () { lockAppendix(null, s); });
+      activeSub(s).then(function (sub) {
+        if (sub) { renderSubscriber(sub, s, null); return; }
+        call("/rest/v1/rpc/get_bank_payment_info", s.access_token, { p_scope: scope }).then(function (info) {
+          lockAppendix((info && info.ok && info.data) ? info.data : null, s);
+        }, function () { lockAppendix(null, s); });
+      });
     });
   }
 
@@ -499,11 +578,18 @@
       lastEndsAt = endsAt || storedEnd(scope);
       if (d.paid === false || d.active === true) { reveal(); if (endsAt) showCountdown(endsAt, bankName); return { locked: false }; }
 
-      return call("/rest/v1/rpc/get_bank_payment_info", s.access_token, { p_scope: scope }).then(function (info) {
-        var infoData = (info && info.ok && info.data) ? info.data : null;
-        return { locked: true, info: infoData, render: function (o) { render(infoData, s, null, o); } };
-      }, function () {
-        return { locked: true, info: null, render: function (o) { render(null, s, null, o); } };
+      return activeSub(s).then(function (sub) {
+        if (sub) {
+          /* مشترك فعلًا: بنعرض حالة الاشتراك + كل البنوك، ومفيش أي زرار دفع */
+          try { renderSubscriber(sub, s, null); } catch (e) {}
+          return { locked: true, sub: true, info: null, render: function () { renderSubscriber(sub, s, null); } };
+        }
+        return call("/rest/v1/rpc/get_bank_payment_info", s.access_token, { p_scope: scope }).then(function (info) {
+          var infoData = (info && info.ok && info.data) ? info.data : null;
+          return { locked: true, info: infoData, render: function (o) { render(infoData, s, null, o); } };
+        }, function () {
+          return { locked: true, info: null, render: function (o) { render(null, s, null, o); } };
+        });
       });
     }, function () { reveal(); return { locked: false }; });
 
