@@ -441,3 +441,9 @@ html body.light-mode .iq-ans b { color: #6b4f00 !important; }
 /* أزرار «تشغيل/إيقاف» في المعامل: خلفيتها بقت #8a6520 (قسم ١٥) والنص غامق = 3.49 */
 html body.light-mode button.primary,
 html body.light-mode a.primary { color: #ffffff !important; }
+
+/* ---------- ٢٠) آخر ٤ عناصر ---------- */
+/* عدّاد الأسئلة جنب بنود القائمة في صفحات الرياضة: رمادي فاتح على أبيض = 2.95 */
+html body.light-mode .nav-count { color: #5e6877 !important; }
+/* الآية داخل الإجابة في بنك التوحيد: نفس عائلة الذهبي بدرجة أغمق (النص مايتغيّرش) */
+html body.light-mode .ayah-inline { color: #6b4f00 !important; }
