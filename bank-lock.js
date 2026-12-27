@@ -367,7 +367,7 @@
         (formOpen && !examsMode ?
           '<div class="mzk-plan" id="mzk-plan">' +
           '<label class="on"><input type="radio" name="mzk-plan" value="one" checked><span>' + esc(bankName) + "</span>" +
-          '<span class="mzk-plan-price">' + ar(price) + " جنيه · " + (months <= 1 ? "شهر" : ar(months) + " شهر") + "</span></label>" +
+          '<span class="mzk-plan-price">' + ar(price) + " جنيه · " + ar(days) + " يوم</span></label>" +
           '<label><input type="radio" name="mzk-plan" value="bundle"><span>كل البنوك (باقة كاملة)</span>' +
           '<span class="mzk-plan-price">' + ar(bundlePrice) + " جنيه · " + (bmonths <= 1 ? "شهر" : ar(bmonths) + " شهر") + "</span></label>" +
           "</div>" : "") +
