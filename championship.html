@@ -249,15 +249,20 @@ function finish(){
 function showResult(score,total,ms,rank){
   document.getElementById("resScore").textContent=ar(score);
   var mins=Math.floor(ms/60000), secs=Math.round((ms%60000)/1000);
-  document.getElementById("resLine").textContent="المركز "+ar(rank)+" · وقتك "+ar(mins)+":"+pad(secs);
-  show("view-result"); loadBoard();
+  var lineEl=document.getElementById("resLine");
+  lineEl.textContent=(rank>0?("المركز "+ar(rank)+" · "):"")+"وقتك "+ar(mins)+":"+pad(secs);
+  show("view-result");
+  loadBoard().then(function(rows){
+    if(rank>0||!rows) return;
+    rows.forEach(function(r){ if(r.out_me){ lineEl.textContent="المركز "+ar(r.out_rank)+" · وقتك "+ar(mins)+":"+pad(secs); } });
+  });
 }
 function renderResultFromState(){
   var a=state.attempt;
   showResult(a.score||0, state.ch.total, a.time_ms||0, 0);
 }
 function loadBoard(){
-  rpc("championship_leaderboard",{p_limit:30}).then(function(rows){
+  return rpc("championship_leaderboard",{p_limit:30}).then(function(rows){
     var body=document.getElementById("lbBody"); body.innerHTML="";
     if(!rows||!rows.length){ body.innerHTML="<tr><td colspan='4' class='empty'>مفيش نتائج لسه</td></tr>"; return; }
     rows.forEach(function(r){
@@ -267,7 +272,8 @@ function loadBoard(){
       tr.innerHTML="<td class='rk'>"+ar(r.out_rank)+"</td><td>"+r.out_name+"</td><td>"+ar(r.out_score)+"</td><td>"+ar(Math.floor(s/60))+":"+pad(s%60)+"</td>";
       body.appendChild(tr);
     });
-  }).catch(function(){});
+    return rows;
+  }).catch(function(){ return null; });
 }
 
 /* ---------- التشغيل ---------- */
