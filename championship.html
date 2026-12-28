@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البطولة اليومية | مذكرة</title>
+<meta name="description" content="بطولة يومية كل ليلة الساعة ٨: ٢٠ سؤال، ١٠ دقايق، ولوحة نتيجة مباشرة بأسماء الطلاب. اللي ياخد المركز الأول ياخد لقب اليوم.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="guard.js"></script>
+<script src="mzk-guard.js?v=1" defer></script>
+<script src="bank-lock.js?v=6" data-scope="exams"></script>
+<style>
+:root{--bg:#0d0f16;--bg2:#141824;--card:#171c2a;--line:#2a3145;--gold:#e7bd45;--gold2:#c99a24;--ink:#eef1f7;--muted:#9aa3b8;--ok:#2fbf71;--bad:#e2574c}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#0b0d13,#0d0f16 40%,#0b0d13);color:var(--ink);font-family:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.8}
+a{color:var(--gold);text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--gold)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block}
+.back{font-size:14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+.hero{border:1px solid #4a3f1e;background:linear-gradient(160deg,#1b1f2d,#141824 60%);position:relative;overflow:hidden}
+.badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#141008;font-weight:800;font-size:13px;border-radius:999px;padding:6px 14px}
+h1{font-size:30px;margin:14px 0 8px;font-weight:900}
+.sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.chip{border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13.5px;color:#cfd6e6;background:#12161f}
+.chip b{color:var(--gold);font-weight:800}
+.count{display:flex;align-items:baseline;gap:14px;justify-content:center;margin:10px 0 20px}
+.count b{font-size:52px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:1px}
+.count span{color:var(--muted);font-size:14px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#141008}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.note{color:var(--muted);font-size:13px;text-align:center;margin:12px 0 0}
+.rules h3{margin:0 0 12px;font-size:17px;color:var(--gold)}
+.rules ol{margin:0;padding-inline-start:22px;color:#cfd6e6;font-size:14.5px}
+.rules li{margin-bottom:9px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#12161f;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.bar b{font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums}
+.prog{height:6px;border-radius:99px;background:#232a3c;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));width:0;transition:width .3s}
+.q{font-size:19px;font-weight:800;margin:0 0 18px;line-height:1.9}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:#12161f;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;color:var(--ink);font-family:inherit;font-size:16px;cursor:pointer}
+.opt:hover{border-color:#4a5470}
+.opt.sel{border-color:var(--gold);background:#1d2130}
+.opt.sel .k{background:var(--gold);color:#141008}
+.k{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#232a3c;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.score{text-align:center;margin:6px 0 4px}
+.score b{font-size:64px;color:var(--gold);font-weight:900}
+.score i{font-style:normal;font-size:26px;color:var(--muted)}
+.lb{width:100%;border-collapse:collapse;font-size:14.5px}
+.lb th{color:var(--muted);font-weight:700;font-size:12.5px;text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}
+.lb td{padding:11px 6px;border-bottom:1px solid #1e2434}
+.lb tr.me td{background:#1d2130}
+.lb .rk{color:var(--gold);font-weight:800;width:38px}
+.empty{color:var(--muted);text-align:center;padding:18px}
+.hide{display:none!important}
+@media(max-width:520px){h1{font-size:24px}.count b{font-size:40px}.score b{font-size:52px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="index.html"><span class="dot"></span>مذكرة</a>
+    <a class="back" href="index.html">رجوع للرئيسية</a>
+  </div>
+
+  <!-- ١) قبل البدء -->
+  <section id="view-pre" class="hide">
+    <div class="card hero">
+      <div class="badge">🏆 بطولة اليوم</div>
+      <h1 id="preTitle">بطولة الساعة ٨</h1>
+      <p class="sub" id="preSub">٢٠ سؤال · ١٠ دقايق · كل الطلاب بيحلوا نفس الأسئلة في نفس الوقت</p>
+      <div class="chips">
+        <div class="chip">المادة: <b id="preSubject">—</b></div>
+        <div class="chip"><b>٢٠</b> سؤال</div>
+        <div class="chip"><b>١٠</b> دقايق</div>
+      </div>
+      <div class="count"><b id="preCount">--:--:--</b><span id="preCountLabel">باقي على البدء</span></div>
+      <button class="btn" id="btnStart">ابدأ البطولة</button>
+      <p class="note" id="preNote">التسجيل بيفتح ٧:٤٥ والتسجيل مفتوح للطلاب المسجلين بس</p>
+    </div>
+    <div class="card rules">
+      <h3>قواعد البطولة</h3>
+      <ol>
+        <li>محاولة واحدة بس في اليوم، مفيش إعادة.</li>
+        <li>الوقت بيمشي حتى لو قفلت الصفحة — محسوب من السيرفر مش من المتصفح.</li>
+        <li>الترتيب: الأكثر إجابات صح الأول، ولو اتساوى اتنين الأسرع يفوز.</li>
+        <li>اللوحة بتعرض الاسم بس — مفيش أرقام تليفونات ولا إيميلات.</li>
+      </ol>
+    </div>
+    <div class="card hide" id="preTitleCard"></div>
+  </section>
+
+  <!-- ٢) الأسئلة -->
+  <section id="view-quiz" class="hide">
+    <div class="bar">
+      <div><b id="qTimer">10:00</b> <span style="color:var(--muted);font-size:13px">الوقت المتبقي</span></div>
+      <div style="color:var(--muted);font-size:14px">سؤال <b style="color:var(--gold)" id="qNum">١</b> من ٢٠</div>
+    </div>
+    <div class="prog"><i id="qProg"></i></div>
+    <div class="card">
+      <p class="q" id="qText">…</p>
+      <div id="qOpts"></div>
+      <button class="btn" id="btnNext">السؤال اللي بعده</button>
+      <p class="note">إجابتك بتتحفظ لوحدها · الوقت بيكمل لو خرجت من الصفحة</p>
+    </div>
+  </section>
+
+  <!-- ٣) النتيجة ولوحة اليوم -->
+  <section id="view-result" class="hide">
+    <div class="card hero">
+      <div class="badge">خلصت البطولة</div>
+      <div class="score"><b id="resScore">٠</b><i> / ٢٠</i></div>
+      <p class="sub" id="resLine" style="text-align:center">—</p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 4px;color:var(--gold)">لوحة اليوم</h3>
+      <p class="sub" style="margin:0 0 10px;font-size:13px">بتعرض الأسماء بس · بتتحدث لحد ٨:٣٠</p>
+      <table class="lb"><thead><tr><th class="rk">#</th><th>الاسم</th><th>صح</th><th>الوقت</th></tr></thead><tbody id="lbBody"></tbody></table>
+    </div>
+    <button class="btn ghost" id="btnHome">رجوع للرئيسية</button>
+  </section>
+
+  <section id="view-msg" class="hide"><div class="card"><p class="q" id="msgText">…</p><button class="btn" id="btnMsg">رجوع للرئيسية</button></div></section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var SB="https://zfxxvxoysxfmpyywtwpv.supabase.co";
+var KEY="sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
+var SESSION_KEY="mzk.auth.v1";
+var AR=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+var LETTERS=["أ","ب","ج","د"];
+var state={ch:null, attempt:null, questions:[], idx:0, answers:{}, endsAt:0, offset:0, timer:null};
+
+function ar(n){ return String(n).replace(/\d/g,function(d){return AR[+d];}); }
+function pad(n){ return (n<10?"0":"")+n; }
+function session(){ try{ var s=JSON.parse(localStorage.getItem(SESSION_KEY)||"null"); return (s&&s.access_token)?s:null; }catch(e){ return null; } }
+function rpc(name, body){
+  var s=session();
+  return fetch(SB+"/rest/v1/rpc/"+name,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+(s?s.access_token:KEY)},body:JSON.stringify(body||{})})
+    .then(function(r){ return r.text().then(function(t){ if(!r.ok){ var m=t; try{ m=JSON.parse(t).message||t; }catch(e){} throw new Error(m); } return t?JSON.parse(t):null; }); });
+}
+function show(id){
+  ["view-pre","view-quiz","view-result","view-msg"].forEach(function(v){ document.getElementById(v).classList.add("hide"); });
+  document.getElementById(id).classList.remove("hide");
+}
+function msg(text){
+  document.getElementById("msgText").textContent=text;
+  show("view-msg");
+}
+
+/* ---------- قبل البدء ---------- */
+function renderPre(){
+  var ch=state.ch;
+  document.getElementById("preSubject").textContent=ch.subject;
+  var now=Date.now()-state.offset;
+  var start=new Date(ch.starts_at).getTime();
+  var end=new Date(ch.ends_at).getTime();
+  var btn=document.getElementById("btnStart");
+  if(state.attempt){
+    if(state.attempt.submitted){ renderResultFromState(); return; }
+    btn.disabled=false; btn.textContent="كمّل البطولة";
+    document.getElementById("preCountLabel").textContent="محاولتك بدأت";
+    document.getElementById("preNote").textContent="عندك محاولة شغالة — الوقت بيمشي";
+    return;
+  }
+  if(now<start){
+    btn.disabled=true; btn.textContent="البدء الساعة ٨:٠٠";
+    document.getElementById("preCountLabel").textContent="باقي على البدء";
+    tickPre(start-now);
+  } else if(now>=end){
+    btn.disabled=true; btn.textContent="البطولة خلصت النهاردة";
+    document.getElementById("preCount").textContent="—";
+    document.getElementById("preCountLabel").textContent="شوف لوحة اليوم تحت";
+    loadBoard();
+  } else {
+    btn.disabled=false; btn.textContent="ابدأ البطولة";
+    document.getElementById("preCountLabel").textContent="باقي على الإغلاق";
+    tickPre(end-now);
+  }
+}
+function tickPre(ms){
+  var el=document.getElementById("preCount");
+  function draw(){
+    ms-=1000;
+    if(ms<0){ el.textContent="00:00:00"; return; }
+    var s=Math.floor(ms/1000), h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+    el.textContent=pad(h)+":"+pad(m)+":"+pad(sec);
+    setTimeout(draw,1000);
+  }
+  draw();
+}
+
+/* ---------- الأسئلة ---------- */
+function renderQuiz(){
+  var q=state.questions[state.idx];
+  document.getElementById("qNum").textContent=ar(state.idx+1);
+  document.getElementById("qText").innerHTML=q.q+(q.fig?"<div style='margin-top:10px'>"+q.fig+"</div>":"");
+  var box=document.getElementById("qOpts"); box.innerHTML="";
+  q.opts.forEach(function(o,i){
+    var b=document.createElement("button");
+    b.className="opt"+(state.answers[state.idx]===i?" sel":"");
+    b.innerHTML="<span class='k'>"+LETTERS[i]+"</span><span>"+o+"</span>";
+    b.onclick=function(){ pick(i); };
+    box.appendChild(b);
+  });
+  document.getElementById("qProg").style.width=((state.idx)/state.questions.length*100)+"%";
+  document.getElementById("btnNext").textContent=(state.idx===state.questions.length-1)?"سلّم البطولة":"السؤال اللي بعده";
+}
+function pick(i){
+  if(Date.now()-state.offset>=state.endsAt){ return finish(); }
+  state.answers[state.idx]=i;
+  var opts=document.querySelectorAll("#qOpts .opt");
+  for(var k=0;k<opts.length;k++) opts[k].classList.toggle("sel",k===i);
+  rpc("championship_answer",{p_attempt:state.attempt.id,p_index:state.idx,p_choice:i}).catch(function(){});
+}
+function startTimer(){
+  clearInterval(state.timer);
+  state.timer=setInterval(function(){
+    var left=state.endsAt-(Date.now()-state.offset);
+    if(left<=0){ clearInterval(state.timer); document.getElementById("qTimer").textContent="00:00"; finish(); return; }
+    var s=Math.floor(left/1000);
+    document.getElementById("qTimer").textContent=pad(Math.floor(s/60))+":"+pad(s%60);
+  },500);
+}
+
+/* ---------- النتيجة ---------- */
+function finish(){
+  clearInterval(state.timer);
+  rpc("championship_submit",{p_attempt:state.attempt.id}).then(function(r){
+    state.attempt.submitted=true;
+    showResult(r.score, r.total, r.time_ms, r.rank);
+  }).catch(function(e){ msg("تعذر تسليم البطولة: "+e.message); });
+}
+function showResult(score,total,ms,rank){
+  document.getElementById("resScore").textContent=ar(score);
+  var mins=Math.floor(ms/60000), secs=Math.round((ms%60000)/1000);
+  document.getElementById("resLine").textContent="المركز "+ar(rank)+" · وقتك "+ar(mins)+":"+pad(secs);
+  show("view-result"); loadBoard();
+}
+function renderResultFromState(){
+  var a=state.attempt;
+  showResult(a.score||0, state.ch.total, a.time_ms||0, 0);
+}
+function loadBoard(){
+  rpc("championship_leaderboard",{p_limit:30}).then(function(rows){
+    var body=document.getElementById("lbBody"); body.innerHTML="";
+    if(!rows||!rows.length){ body.innerHTML="<tr><td colspan='4' class='empty'>مفيش نتائج لسه</td></tr>"; return; }
+    rows.forEach(function(r){
+      var tr=document.createElement("tr");
+      if(r.out_me) tr.className="me";
+      var s=Math.round(r.out_ms/1000);
+      tr.innerHTML="<td class='rk'>"+ar(r.out_rank)+"</td><td>"+r.out_name+"</td><td>"+ar(r.out_score)+"</td><td>"+ar(Math.floor(s/60))+":"+pad(s%60)+"</td>";
+      body.appendChild(tr);
+    });
+  }).catch(function(){});
+}
+
+/* ---------- التشغيل ---------- */
+function boot(){
+  if(!session()){ location.replace("auth.html"); return; }
+  rpc("championship_state").then(function(st){
+    state.ch=st; state.offset=Date.now()-new Date(st.now).getTime();
+    state.attempt=st.attempt;
+    if(st.attempt && st.attempt.submitted){ showResult(st.attempt.score||0, st.total, st.attempt.time_ms||0, 0); }
+    else { renderPre(); show("view-pre"); }
+    rpc("championship_title").then(function(t){
+      if(!t) return;
+      var box=document.getElementById("preTitleCard");
+      var d=new Date(t.day).toLocaleDateString("ar-EG",{day:"numeric",month:"long"});
+      box.innerHTML="<h3 style='margin:0 0 8px;color:var(--gold)'>لقب اليوم السابق</h3><div style='font-size:20px;font-weight:900'>"+t.name+"</div><p class='sub' style='margin:4px 0 0'>بطل بطولة "+t.subject+" · "+d+"</p>";
+      box.classList.remove("hide");
+    }).catch(function(){});
+  }).catch(function(e){ msg("تعذر تحميل البطولة: "+e.message); });
+}
+
+document.getElementById("btnStart").onclick=function(){
+  this.disabled=true;
+  rpc("championship_start").then(function(r){
+    state.attempt={id:r.attempt_id};
+    state.questions=r.questions||[];
+    state.answers=r.answers||{};
+    state.idx=0;
+    state.endsAt=new Date(r.ends_at).getTime();
+    state.offset=Date.now()-new Date(r.server_now).getTime();
+    var firstEmpty=0;
+    for(var i=0;i<state.questions.length;i++){ if(!(i in state.answers)){ firstEmpty=i; break; } }
+    state.idx=firstEmpty;
+    show("view-quiz"); renderQuiz(); startTimer();
+  }).catch(function(e){
+    var b=document.getElementById("btnStart"); b.disabled=false;
+    msg(e.message==="already played"?"انت لعبت النهاردة خلاص — محاولة واحدة بس في اليوم":("تعذر البدء: "+e.message));
+  });
+};
+document.getElementById("btnNext").onclick=function(){
+  if(state.idx<state.questions.length-1){ state.idx++; renderQuiz(); }
+  else finish();
+};
+document.getElementById("btnHome").onclick=function(){ location.href="index.html"; };
+document.getElementById("btnMsg").onclick=function(){ location.href="index.html"; };
+
+boot();
+})();
+</script>
+<script src="theme.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+<script src="site-analytics.js" defer></script>
+</body>
+</html>
