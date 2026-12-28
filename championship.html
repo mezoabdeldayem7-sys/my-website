@@ -139,6 +139,7 @@ var state={ch:null, attempt:null, questions:[], idx:0, answers:{}, endsAt:0, off
 
 function ar(n){ return String(n).replace(/\d/g,function(d){return AR[+d];}); }
 function pad(n){ return (n<10?"0":"")+n; }
+function arPad(n){ return ar((n<10?"0":"")+n); }
 function session(){ try{ var s=JSON.parse(localStorage.getItem(SESSION_KEY)||"null"); return (s&&s.access_token)?s:null; }catch(e){ return null; } }
 function rpc(name, body){
   var s=session();
@@ -250,11 +251,11 @@ function showResult(score,total,ms,rank){
   document.getElementById("resScore").textContent=ar(score);
   var mins=Math.floor(ms/60000), secs=Math.round((ms%60000)/1000);
   var lineEl=document.getElementById("resLine");
-  lineEl.textContent=(rank>0?("المركز "+ar(rank)+" · "):"")+"وقتك "+ar(mins)+":"+pad(secs);
+  lineEl.textContent=(rank>0?("المركز "+ar(rank)+" · "):"")+"وقتك "+ar(mins)+":"+arPad(secs);
   show("view-result");
   loadBoard().then(function(rows){
     if(rank>0||!rows) return;
-    rows.forEach(function(r){ if(r.out_me){ lineEl.textContent="المركز "+ar(r.out_rank)+" · وقتك "+ar(mins)+":"+pad(secs); } });
+    rows.forEach(function(r){ if(r.out_me){ lineEl.textContent="المركز "+ar(r.out_rank)+" · وقتك "+ar(mins)+":"+arPad(secs); } });
   });
 }
 function renderResultFromState(){
@@ -269,7 +270,7 @@ function loadBoard(){
       var tr=document.createElement("tr");
       if(r.out_me) tr.className="me";
       var s=Math.round(r.out_ms/1000);
-      tr.innerHTML="<td class='rk'>"+ar(r.out_rank)+"</td><td>"+r.out_name+"</td><td>"+ar(r.out_score)+"</td><td>"+ar(Math.floor(s/60))+":"+pad(s%60)+"</td>";
+      tr.innerHTML="<td class='rk'>"+ar(r.out_rank)+"</td><td>"+r.out_name+"</td><td>"+ar(r.out_score)+"</td><td>"+ar(Math.floor(s/60))+":"+arPad(s%60)+"</td>";
       body.appendChild(tr);
     });
     return rows;
