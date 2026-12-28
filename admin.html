@@ -306,6 +306,7 @@ body.light-mode .dash-dot{stroke:#fff}
       <button class="nav-item" data-section="reports"><span>▥</span> الإحصائيات والتقارير</button>
       <button class="nav-item" data-section="settings"><span>⚙</span> إعدادات الموقع</button>
       <button class="nav-item" data-section="security"><span>◇</span> الصلاحيات والأمان</button>
+      <button class="nav-item" data-section="champ"><span>🏆</span> البطولة</button>
     </nav>
     <div class="sidebar-bottom"><span class="live-dot"></span> اتصال Supabase<br><small id="connectionLabel">بانتظار التحقق من الجلسة</small><a class="side-link" href="index.html" target="_blank" rel="noopener">↗ عرض الموقع</a></div>
   </aside>
@@ -601,6 +602,135 @@ body.light-mode .dash-dot{stroke:#fff}
       </section>
 
       <section class="dashboard-section hidden" id="section-security"></section>
+<style>
+#section-champ .input{width:100%;margin-top:4px;background:#12161f;border:1px solid #2a3145;border-radius:10px;padding:9px 11px;color:inherit;font-family:inherit;font-size:14px}
+#section-champ label{display:block;font-size:12.5px}
+#section-champ table{width:100%;border-collapse:collapse;font-size:13.5px}
+#section-champ table th{text-align:start;color:#9aa3b8;font-size:12px;padding:8px 6px;border-bottom:1px solid #2a3145}
+#section-champ table td{padding:9px 6px;border-bottom:1px solid #1e2434}
+#section-champ .dash-row .btn{padding:8px 12px;font-size:13px}
+</style>
+      <section class="dashboard-section hidden" id="section-champ">
+        <div class="toolbar"><div><h2 style="margin:0">البطولة اليومية</h2><div class="smallmuted">إنشاء بطولة لأي يوم، ومتابعة المشتركين وترتيبهم. الأسماء بس — مفيش أرقام ولا إيميلات.</div></div></div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 style="margin:0 0 12px">بطولة جديدة / تعديل بطولة</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+            <label class="smallmuted">التاريخ<input type="date" id="chDay" class="input"></label>
+            <label class="smallmuted">وقت البداية<input type="time" id="chTime" class="input" value="20:00"></label>
+            <label class="smallmuted">المدة (دقايق)<input type="number" id="chMins" class="input" value="10" min="1" max="120"></label>
+            <label class="smallmuted">المادة
+              <select id="chSubject" class="input">
+                <option>الفيزياء</option><option>الكيمياء</option><option>الأحياء</option>
+                <option>الإحصاء</option><option>التاريخ</option><option>الجغرافيا</option>
+                <option>الإنجليزية</option><option>الرياضيات</option><option>النحو</option><option>الصرف</option>
+                <option>البلاغة</option><option>الأدب</option><option>النصوص</option><option>المطالعة</option>
+                <option>الإنشاء</option><option>الفقه</option><option>التفسير</option><option>الحديث</option>
+                <option>التوحيد</option><option>القرآن</option><option>الميراث</option>
+              </select>
+            </label>
+            <label class="smallmuted">عدد الأسئلة<input type="number" id="chCount" class="input" value="20" min="1" max="100"></label>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" id="chSave" type="button">احفظ البطولة</button>
+            <button class="btn secondary" id="chReload" type="button">تحديث القايمة</button>
+          </div>
+          <div class="dash-hint" id="chMsg"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 10px">البطولات</h3>
+          <div class="dash-rows" id="chList"><div class="dash-empty">لسه بيحمّل…</div></div>
+        </div>
+        <div class="card" id="chPlayersCard" style="display:none">
+          <div class="toolbar"><div><h3 style="margin:0" id="chPlayersTitle">المشتركون</h3><div class="smallmuted" id="chPlayersSub"></div></div>
+            <div style="display:flex;gap:8px"><button class="btn secondary" id="chPrint" type="button">طباعة / تصدير</button><button class="btn secondary" id="chClosePlayers" type="button">إغلاق</button></div></div>
+          <div class="dash-rows" id="chPlayers"><div class="dash-empty">—</div></div>
+        </div>
+      </section>
+      <script>
+      (function(){
+        var sb=null;
+        function SB(){ return window.__sb || (typeof supabase!=="undefined"?supabase:null); }
+        function el(id){ return document.getElementById(id); }
+        var TRACK={sci_general:"علمي عام",lit_general:"أدبي عام",sci_azhar:"علمي أزهر",lit_azhar:"أدبي أزهر"};
+        function fmt(ms){ if(ms==null) return "—"; var s=Math.round(ms/1000); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
+        function dt(v){ if(!v) return "—"; var d=new Date(v); return d.toLocaleDateString("ar-EG",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}); }
+        function msg(t,bad){ var m=el("chMsg"); if(!m) return; m.textContent=t||""; m.classList.toggle("show",!!t); m.style.color=bad?"#e2574c":""; }
+        function loadList(){
+          var s=SB(); if(!s||!s.rpc) return;
+          s.rpc("admin_championships",{p_days:60}).then(function(r){
+            if(r.error) throw r.error;
+            var rows=r.data||[], box=el("chList"); box.innerHTML="";
+            if(!rows.length){ box.innerHTML='<div class="dash-empty">مفيش بطولات مسجلة.</div>'; return; }
+            rows.forEach(function(x,i){
+              var d=new Date(x.day).toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"});
+              var div=document.createElement("div");
+              div.className="dash-row"; div.style.animationDelay=(i*40)+"ms";
+              div.innerHTML='<div class="dash-rank">'+(i+1)+'</div>'+
+                '<div><div class="dash-label">'+d+' — '+x.subject+'</div><div class="smallmuted">'+
+                dt(x.starts_at)+' · '+x.qcount+' سؤال · '+(x.players||0)+' مشترك</div></div>'+
+                '<div class="dash-val"><button class="btn secondary" data-p="'+x.id+'" data-d="'+d+'" data-s="'+x.subject+'">المشتركون</button> '+
+                '<button class="btn secondary" data-del="'+x.id+'">إلغاء</button></div>';
+              box.appendChild(div);
+            });
+            box.querySelectorAll("[data-p]").forEach(function(b){
+              b.onclick=function(){ loadPlayers(b.getAttribute("data-p"), b.getAttribute("data-d"), b.getAttribute("data-s")); };
+            });
+            box.querySelectorAll("[data-del]").forEach(function(b){
+              b.onclick=function(){
+                if(!confirm("إلغاء البطولة ومسح مشتركيها؟")) return;
+                SB().rpc("admin_championship_delete",{p_id:Number(b.getAttribute("data-del"))}).then(function(r){
+                  if(r.error) throw r.error; msg("اتلغت البطولة."); loadList();
+                }).catch(function(e){ msg("مقدرتش ألغي: "+e.message, true); });
+              };
+            });
+          }).catch(function(e){ msg("قايمة البطولات مش متاحة: "+e.message, true); el("chList").innerHTML='<div class="dash-empty">تعذر التحميل.</div>'; });
+        }
+        function loadPlayers(id, day, subject){
+          SB().rpc("admin_championship_players",{p_id:Number(id)}).then(function(r){
+            if(r.error) throw r.error;
+            var rows=r.data||[];
+            el("chPlayersCard").style.display="block";
+            el("chPlayersTitle").textContent="مشتركو بطولة "+day+" — "+subject;
+            el("chPlayersSub").textContent=rows.length+" مشترك · مرتبين بالأكثر صح ثم الأسرع";
+            var box=el("chPlayers");
+            if(!rows.length){ box.innerHTML='<div class="dash-empty">مفيش مشتركين لسه.</div>'; return; }
+            var html='<table class="table"><thead><tr><th>#</th><th>الاسم</th><th>الشعبة</th><th>صح</th><th>الوقت</th><th>سلّم</th></tr></thead><tbody>';
+            rows.forEach(function(x){
+              html+='<tr><td>'+(x.out_rank)+'</td><td>'+x.out_name+'</td><td>'+(TRACK[x.out_track]||x.out_track||"—")+'</td><td>'+(x.out_score)+'</td><td>'+fmt(x.out_ms)+'</td><td>'+dt(x.out_submitted)+'</td></tr>';
+            });
+            html+='</tbody></table>';
+            box.innerHTML=html;
+            window.__chTable=rows;
+          }).catch(function(e){ msg("مشتركو البطولة مش متاحين: "+e.message, true); });
+        }
+        el("chSave").onclick=function(){
+          var day=el("chDay").value, time=el("chTime").value||"20:00", mins=Number(el("chMins").value||10),
+              subj=el("chSubject").value, cnt=Number(el("chCount").value||20);
+          if(!day){ msg("اختار التاريخ الأول.", true); return; }
+          msg("بيحفظ…");
+          SB().rpc("admin_championship_save",{p_day:day,p_time:time,p_minutes:mins,p_subject:subj,p_count:cnt}).then(function(r){
+            if(r.error) throw r.error;
+            msg("اتحفظت البطولة."); loadList();
+          }).catch(function(e){ msg("مقدرتش أحفظ: "+e.message, true); });
+        };
+        el("chReload").onclick=function(){ loadList(); };
+        el("chClosePlayers").onclick=function(){ el("chPlayersCard").style.display="none"; };
+        el("chPrint").onclick=function(){
+          var rows=window.__chTable||[]; if(!rows.length) return;
+          var w=window.open("","_blank");
+          var h="<html dir='rtl'><head><meta charset='utf-8'><title>مشتركو البطولة</title><style>body{font-family:Tahoma;padding:18px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #999;padding:6px;text-align:start}</style></head><body>";
+          h+="<h2>"+(el("chPlayersTitle").textContent||"")+"</h2><table><tr><th>#</th><th>الاسم</th><th>الشعبة</th><th>صح</th><th>الوقت</th><th>سلّم</th></tr>";
+          rows.forEach(function(x){ h+="<tr><td>"+x.out_rank+"</td><td>"+x.out_name+"</td><td>"+(TRACK[x.out_track]||x.out_track||"—")+"</td><td>"+x.out_score+"</td><td>"+fmt(x.out_ms)+"</td><td>"+dt(x.out_submitted)+"</td></tr>"; });
+          h+="</table></body></html>";
+          w.document.write(h); w.document.close(); w.print();
+        };
+        document.addEventListener("click",function(e){
+          var b=e.target.closest && e.target.closest('[data-section="champ"]');
+          if(b){ setTimeout(function(){ if(!el("chList")||el("chList").dataset.done) return; el("chList").dataset.done="1"; loadList(); },200); }
+        });
+        setTimeout(function(){ if(el("chDay") && !el("chDay").value){ var t=new Date(); el("chDay").value=t.toISOString().slice(0,10); } },800);
+      })();
+      </script>
     </main>
   </div>
 </div>
