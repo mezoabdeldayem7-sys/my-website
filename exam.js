@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var D = window.EXAM_DATA;
+  var D = null;
   var KEY = "examBest_v1";
 
   /* ---------- تسجيل نتيجة الطالب في قاعدة البيانات ---------- */
@@ -49,6 +49,8 @@
       }).catch(function () {});
     } catch (e) {}
   }
+  function boot(data) {
+  D = data;
   var qs = D.qs;
   var n = qs.length;
   var isQa = function (q) { return !q.opts || !q.opts.length; };
@@ -311,4 +313,53 @@
   wire();
   timerId = setInterval(tick, 1000);
   window.addEventListener("beforeunload", function () { clearInterval(timerId); });
+  }
+
+  /* ---------- تحميل الاختبار من قاعدة البيانات (بدل window.EXAM_DATA) ---------- */
+  function loadExamFromDb() {
+    return new Promise(function (resolve) {
+      var raw = null;
+      try { raw = localStorage.getItem(SESSION_KEY); } catch (e) {}
+      var s = raw ? JSON.parse(raw) : null;
+      if (!s || !s.access_token) { resolve(null); return; }
+      var gate = window.__MZK_LOCK_STATE__;
+      Promise.resolve(gate).catch(function () { return null; }).then(function (st) {
+        if (st && st.locked && !st.sub) { resolve(null); return; }
+        var code = examPageCode();
+        fetch(SB_URL + "/rest/v1/rpc/get_bank_items", {
+          method: "POST",
+          headers: { "apikey": SB_KEY, "Authorization": "Bearer " + s.access_token, "Content-Type": "application/json" },
+          body: JSON.stringify({ p_scope: "exams" })
+        }).then(function (r) { return r.text(); }).then(function (txt) {
+          var rows = null;
+          try { rows = JSON.parse(txt); } catch (e) { rows = null; }
+          if (!Array.isArray(rows)) { resolve(null); return; }
+          for (var i = 0; i < rows.length; i++) {
+            if (rows[i] && rows[i].section === code && rows[i].html) {
+              try { resolve(JSON.parse(rows[i].html)); return; } catch (e) { resolve(null); return; }
+            }
+          }
+          resolve(null);
+        }).catch(function () { resolve(null); });
+      });
+    });
+  }
+
+  function examError() {
+    var host = document.querySelector("main") || document.body;
+    if (!host) return;
+    var d = document.createElement("div");
+    d.style.cssText = "max-width:640px;margin:40px auto;padding:18px 20px;border:1px solid #d9c48a;border-radius:14px;background:#fffdf6;color:#3a2f14;font-family:inherit;line-height:1.9;text-align:center";
+    d.innerHTML = "<b>الاختبار مش متاح دلوقتي</b><br>اتأكد إنك مسجل دخول وفاتح الاشتراك، وبعدين حدّث الصفحة.";
+    host.appendChild(d);
+  }
+
+  var D0 = window.EXAM_DATA;
+  if (D0 && D0.qs) {
+    boot(D0);
+  } else {
+    loadExamFromDb().then(function (D) {
+      if (D && D.qs) boot(D); else examError();
+    });
+  }
 })();
