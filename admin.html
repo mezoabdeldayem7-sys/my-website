@@ -3640,13 +3640,17 @@ updateLivePreview();
         box.innerHTML = '<div class="dash-empty">مفيش زوار في آخر ١٠ دقايق.</div>';
         return;
       }
-      box.innerHTML = rows.map(function (x) {
+      box.innerHTML = rows.map(function (x, i) {
         var nm = x.out_name || "زائر مجهول";
         var tr = TRACK_AR[x.out_track] || (x.out_track || "");
-        var sub = [tr, x.out_page || "—", agoText(x.out_secs)].filter(Boolean).join(" · ");
+        var sub = [tr, x.out_page || "—"].filter(Boolean).join(" · ");
         var badge = x.out_signed ? "حساب" : "مجهول";
-        return '<div class="dash-row"><div><b>' + nm + '</b><div class="smallmuted">' + sub + '</div></div>' +
-               '<span class="dash-toolbar-note">' + badge + '</span></div>';
+        return '<div class="dash-row" style="animation-delay:' + (i * 45) + 'ms">' +
+          '<div class="dash-rank' + (i === 0 ? " top" : "") + '">' + num(i + 1) + '</div>' +
+          '<div><div class="dash-label">' + escapeHtml(nm) + '</div>' +
+            '<div class="smallmuted">' + escapeHtml(sub) + '</div></div>' +
+          '<div class="dash-val">' + agoText(x.out_secs) + ' · ' + badge + '</div>' +
+          '</div>';
       }).join("");
     }).catch(function () {
       if (attempt < 3) { setTimeout(function () { loadLiveWho(attempt + 1); }, 1500); return; }
