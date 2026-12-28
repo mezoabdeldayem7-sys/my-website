@@ -196,6 +196,15 @@ function tickPre(ms){
   draw();
 }
 
+function renderNotAllowed(st){
+  var d=st.next?new Date(st.next.day).toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"}):"";
+  document.getElementById("msgText").innerHTML=
+    "بطولة النهاردة مادة <b style='color:var(--gold)'>"+st.subject+"</b>، وهي مش ضمن شعبتك."+
+    (st.next?("<br>بطولتك الجاية <b style='color:var(--gold)'>"+d+"</b> في مادة <b style='color:var(--gold)'>"+st.next.subject+"</b>."):
+            "<br>مفيش بطولة مناسبة لشعبتك في الأيام السبعة الجاية.");
+  show("view-msg");
+}
+
 /* ---------- الأسئلة ---------- */
 function renderQuiz(){
   var q=state.questions[state.idx];
@@ -267,6 +276,7 @@ function boot(){
   rpc("championship_state").then(function(st){
     state.ch=st; state.offset=Date.now()-new Date(st.now).getTime();
     state.attempt=st.attempt;
+    if(st.allowed === false){ renderNotAllowed(st); return; }
     if(st.attempt && st.attempt.submitted){ showResult(st.attempt.score||0, st.total, st.attempt.time_ms||0, 0); }
     else { renderPre(); show("view-pre"); }
     rpc("championship_title").then(function(t){
