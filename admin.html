@@ -425,6 +425,18 @@ body.light-mode .dash-dot{stroke:#fff}
         <section class="card">
           <div class="toolbar">
             <div>
+              <h2 style="margin:0">مين على الموقع دلوقتي</h2>
+              <div class="smallmuted">كل متصفح فاتح الموقع في آخر ١٠ دقايق. الاسم والشعبة بيظهروا لو الطالب داخل بحسابه، وغير كده «زائر مجهول».</div>
+            </div>
+            <span class="dash-toolbar-note" id="dashWhoNote">—</span>
+          </div>
+          <div class="dash-rows" id="dashWho"><div class="dash-empty">لسه بيحمّل…</div></div>
+          <div class="dash-hint" id="dashWhoHint">قايمة الزوار المباشرة محتاجة دالة admin_live_visitors في Supabase.</div>
+        </section>
+
+        <section class="card">
+          <div class="toolbar">
+            <div>
               <h2 style="margin:0">حركة الموقع — آخر ٢٤ ساعة</h2>
               <div class="smallmuted">كل نقطة = عدد مشاهدات الصفحات في الساعة دي (بتوقيت القاهرة)، من سجل الأحداث مش من daily_visits.</div>
             </div>
@@ -3603,6 +3615,47 @@ updateLivePreview();
     });
   }
 
+  /* مين على الموقع دلوقتي — أسماء الطلاب الداخلين بحسابهم + زوار مجهولين */
+  var TRACK_AR = { sci_general: "علمي علوم", lit_general: "أدبي", sci_azhar: "علمي أزهر", lit_azhar: "أدبي أزهر" };
+
+  function agoText(sec) {
+    var s = Number(sec || 0);
+    if (s < 60) return "دلوقتي";
+    if (s < 3600) return "من " + Math.round(s / 60) + " دقيقة";
+    return "من " + Math.round(s / 3600) + " ساعة";
+  }
+
+  function loadLiveWho(attempt) {
+    attempt = attempt || 0;
+    var box = $("dashWho"), note = $("dashWhoNote"), hint = $("dashWhoHint");
+    if (!box) return;
+    var sb = window.__sb || window.supabase;
+    if (!sb || !sb.rpc) return;
+    sb.rpc("admin_live_visitors", { p_minutes: 10 }).then(function (r) {
+      if (r && r.error) throw r.error;
+      var rows = Array.isArray(r && r.data) ? r.data : [];
+      if (hint) hint.classList.remove("show");
+      if (note) note.textContent = rows.length ? (rows.length + " متصفح") : "مفيش حد دلوقتي";
+      if (!rows.length) {
+        box.innerHTML = '<div class="dash-empty">مفيش زوار في آخر ١٠ دقايق.</div>';
+        return;
+      }
+      box.innerHTML = rows.map(function (x) {
+        var nm = x.out_name || "زائر مجهول";
+        var tr = TRACK_AR[x.out_track] || (x.out_track || "");
+        var sub = [tr, x.out_page || "—", agoText(x.out_secs)].filter(Boolean).join(" · ");
+        var badge = x.out_signed ? "حساب" : "مجهول";
+        return '<div class="dash-row"><div><b>' + nm + '</b><div class="smallmuted">' + sub + '</div></div>' +
+               '<span class="dash-toolbar-note">' + badge + '</span></div>';
+      }).join("");
+    }).catch(function () {
+      if (attempt < 3) { setTimeout(function () { loadLiveWho(attempt + 1); }, 1500); return; }
+      if (hint) hint.classList.add("show");
+      if (note) note.textContent = "—";
+      box.innerHTML = '<div class="dash-empty">الدالة مش متسطّبة في Supabase لسه.</div>';
+    });
+  }
+
   function load() {
     if (busy) return;
     var sb = window.__sb || (typeof supabase !== "undefined" ? supabase : null);
@@ -3648,6 +3701,7 @@ updateLivePreview();
       countTo($("dashViewsToday"), views);
       countTo($("dashVisitorsToday"), visitors);
       loadAnonVisits();
+      loadLiveWho();
 
       if (liveRow) {
         showHint(false);
