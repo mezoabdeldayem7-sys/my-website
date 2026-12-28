@@ -728,7 +728,7 @@ body.light-mode .dash-dot{stroke:#fff}
           var b=e.target.closest && e.target.closest('[data-section="champ"]');
           if(b){ setTimeout(function(){ if(!el("chList")||el("chList").dataset.done) return; el("chList").dataset.done="1"; loadList(); },200); }
         });
-        setTimeout(function(){ if(el("chDay") && !el("chDay").value){ var t=new Date(); el("chDay").value=t.toISOString().slice(0,10); } },800);
+        setTimeout(function(){ if(el("chDay") && !el("chDay").value){ el("chDay").value=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"}); } },800);
       })();
       </script>
     </main>
