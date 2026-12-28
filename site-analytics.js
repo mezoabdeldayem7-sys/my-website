@@ -231,6 +231,53 @@
     }
   }
 
+  /* ---------------- حضور الزائر: مين على الموقع دلوقتي ---------------- */
+  /* بيبعت نبضة كل دقيقة للدالة track_presence ومعاها معرّف المتصفح والصفحة.
+     لو الطالب داخل بحسابه بنبعت الـJWT بتاعه كمان عشان السيرفر يعرف الحساب من auth.uid()
+     مش من حقل ممكن حد يزوّره. أي فشل هنا بيتجاهل بهدوء ومابيأثرش على الصفحة. */
+  var PRESENCE_URL = "https://zfxxvxoysxfmpyywtwpv.supabase.co/rest/v1/rpc/track_presence";
+  var PRESENCE_EVERY = 60000;
+  var presenceTimer = null;
+
+  function studentToken() {
+    try {
+      var raw = localStorage.getItem("mzk.auth.v1");
+      if (!raw) return "";
+      var s = JSON.parse(raw);
+      return (s && s.access_token) ? String(s.access_token) : "";
+    } catch (e) { return ""; }
+  }
+
+  function pingPresence() {
+    try {
+      if (isOwnerBrowser() || isAdminPage()) return;
+      var v = visitorId();
+      if (!v) return;
+      var tok = studentToken();
+      fetch(PRESENCE_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": CFG.key,
+          "Authorization": "Bearer " + (tok || CFG.key)
+        },
+        body: JSON.stringify({ p_visitor: v, p_page: pageKey() }),
+        credentials: "omit",
+        cache: "no-store",
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function startPresence() {
+    pingPresence();
+    if (presenceTimer) return;
+    presenceTimer = setInterval(function () {
+      if (document.visibilityState === "hidden") return;
+      pingPresence();
+    }, PRESENCE_EVERY);
+  }
+
   /* ---------------- الواجهة ---------------- */
 
   function pageview() {
@@ -279,11 +326,12 @@
 
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden") flush();
+    else if (typeof startPresence === "function") pingPresence();
   });
   window.addEventListener("pagehide", flush);
 
   function start() {
-    const active = function () { pageview(); loadAdsEngine(); };
+    const active = function () { pageview(); loadAdsEngine(); startPresence(); };
     import("./site-runtime-settings.js?v=1").then(async runtime => {
       if (!runtime.underMaintenance(await runtime.settingsReady)) active();
     }).catch(active);
