@@ -18,5 +18,15 @@
     "price": 20,
     "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/islamic-culture-sec1.png",
     "storage": "islamic-culture-sec1/booklet.pdf"
+  },
+  {
+    "id": "english-sec1",
+    "title": "ملزمة ليلة الامتحان — English",
+    "subject": "English",
+    "grade": "أولى ثانوي أزهر",
+    "pages": 12,
+    "price": 20,
+    "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/english-sec1.png",
+    "storage": "english-sec1/booklet.pdf"
   }
 ]
