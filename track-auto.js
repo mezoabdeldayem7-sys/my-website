@@ -15,6 +15,7 @@
 
   var CURRENT = "";
   var GRADE = "g3";
+  var ADMIN_GRADE = "g3"; /* للأدمن (grade=all): الصف اللي بيتصفحّه دلوقتي */
   var GRADES = ["g1", "g2", "g3"];
 
   function readSession() {
@@ -40,7 +41,8 @@
     document.querySelectorAll(".subject-card").forEach(function (card) {
       /* فلتر الصف: الكارت من غير data-grades = تالتة (عشان مانكسرش حاجة) */
       var glist = (card.getAttribute("data-grades") || "g3").trim();
-      var gradeOk = (GRADE === "all") || glist.split(/\s+/).indexOf(GRADE) !== -1;
+      var shown = (GRADE === "all") ? ADMIN_GRADE : GRADE;
+      var gradeOk = (shown === "all") || glist.split(/\s+/).indexOf(shown) !== -1;
       if (!gradeOk) { card.hidden = true; return; }
       if (!CURRENT) { card.hidden = false; return; }
       var list = (card.getAttribute("data-tracks") || "").trim();
@@ -74,11 +76,43 @@
     note.hidden = false;
   }
 
+  function applyHideGrades() {
+    var shown = (GRADE === "all") ? ADMIN_GRADE : GRADE;
+    var els = document.querySelectorAll("[data-hide-grades]");
+    [].forEach.call(els, function (el) {
+      var list = (el.getAttribute("data-hide-grades") || "").split(/\s+/);
+      el.classList.toggle("hide-for-grade", list.indexOf(shown) !== -1);
+    });
+  }
+
+  function setupSwitch() {
+    var box = document.getElementById("gradeSwitch");
+    if (!box) return;
+    var isAdmin = (GRADE === "all");
+    box.hidden = !isAdmin;
+    if (!isAdmin) return;
+    var btns = box.querySelectorAll("button[data-grade]");
+    [].forEach.call(btns, function (b) {
+      b.classList.toggle("on", b.getAttribute("data-grade") === ADMIN_GRADE);
+      if (b.__wired) return;
+      b.__wired = true;
+      b.addEventListener("click", function () {
+        ADMIN_GRADE = b.getAttribute("data-grade") || "g3";
+        filterCards();
+        emptyState();
+        applyHideGrades();
+        setupSwitch();
+      });
+    });
+  }
+
   function apply(track, grade) {
     if (VALID.indexOf(track) !== -1) CURRENT = track;
     if (grade === "all" || GRADES.indexOf(grade) !== -1) GRADE = grade;
     filterCards();
     emptyState();
+    applyHideGrades();
+    setupSwitch();
 
 
     /* كروت لوحة الأدمن بتوصل بعدين → نعيد الفلترة أول ما تتضاف */
