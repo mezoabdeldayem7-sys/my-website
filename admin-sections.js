@@ -2655,10 +2655,22 @@ const BANKS = [
   ["mirath-summaries", "مختصرات الميراث"]
 ];
 
+/* أسماء الملازم: بتتجاب من booklets.json اللي صفحة الملازم بتقرا منه،
+   فأي ملزمة جديدة بتظهر باسمها العربي في طلبات الدفع والدخل من غير أي تعديل هنا */
+const BOOKLET_TITLES = {};
+fetch("booklets.json", { cache: "no-store" })
+  .then(r => r.json())
+  .then(rows => { (Array.isArray(rows) ? rows : []).forEach(b => { if (b && b.id && b.title) BOOKLET_TITLES["booklet:" + b.id] = b.title; }); })
+  .catch(() => {});
+
 function bankLabel(scope) {
   const hit = BANKS.find(b => b[0] === scope);
   if (hit) return hit[1];
-  return scope === "*" ? "كل البنوك" : scope;
+  if (scope === "*") return "كل البنوك";
+  if (scope === "booklets") return "كل الملازم";
+  if (scope && BOOKLET_TITLES[scope]) return BOOKLET_TITLES[scope];
+  if (scope && scope.indexOf("booklet:") === 0) return "ملزمة";
+  return scope;
 }
 
 function mountCodes(container) {
