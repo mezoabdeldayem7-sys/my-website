@@ -82,7 +82,7 @@
   "subject": "الصرف",
   "grade": "أولى ثانوي أزهر",
   "group": "عربية",
-  "pages": 23,
+  "pages": 27,
   "price": 20,
   "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/sarf-sec1.png",
   "storage": "sarf-sec1/booklet.pdf"
@@ -281,12 +281,15 @@
   "price": 20
  },
  {
-  "id": "soon-s2-mutalaa",
+  "id": "mutalaa-sec2",
   "title": "ملزمة ليلة الامتحان — المطالعة",
   "subject": "المطالعة",
   "grade": "تانية ثانوي أزهر",
   "group": "عربية",
-  "status": "soon"
+  "pages": 25,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/mutalaa-sec2.png",
+  "storage": "mutalaa-sec2/booklet.pdf",
+  "price": 20
  },
  {
   "id": "arud-sec2",
