@@ -340,13 +340,16 @@
   "price": 20
  },
  {
-  "id": "soon-s2-appliedmath",
+  "id": "appliedmath-sec2",
   "title": "ملزمة ليلة الامتحان — تطبيقات الرياضيات",
   "subject": "تطبيقات الرياضيات",
   "grade": "تانية ثانوي أزهر",
   "group": "مواد عامة",
   "track": "علمي",
-  "status": "soon"
+  "pages": 25,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/appliedmath-sec2.png",
+  "storage": "appliedmath-sec2/booklet.pdf",
+  "price": 20
  },
  {
   "id": "english-sec2",
