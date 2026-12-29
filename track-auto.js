@@ -16,7 +16,6 @@
   var CURRENT = "";
   var GRADE = "g3";
   var GRADES = ["g1", "g2", "g3"];
-  var HOME = { g1: "grade1.html", g2: "grade2.html", g3: "index.html" };
 
   function readSession() {
     try {
@@ -56,28 +55,34 @@
     });
   }
 
-  function pageName() {
-    var p = location.pathname.split("/").pop();
-    return p || "index.html";
+  function emptyState() {
+    var grid = document.querySelector("#subjects .subject-cards");
+    if (!grid) return;
+    var note = document.getElementById("gradeEmpty");
+    var any = [].slice.call(grid.querySelectorAll(".subject-card")).some(function (c) { return !c.hidden; });
+    if (any) { if (note) note.hidden = true; return; }
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "gradeEmpty";
+      note.className = "sub";
+      note.style.cssText = "grid-column:1/-1;text-align:center;padding:18px 0;color:var(--muted);font-size:15px";
+      note.textContent = "مواد صفك هتنزل هنا قريب — بنجهّزها دلوقتي.";
+      grid.appendChild(note);
+    }
+    note.hidden = false;
   }
 
   function apply(track, grade) {
     if (VALID.indexOf(track) !== -1) CURRENT = track;
     if (grade === "all" || GRADES.indexOf(grade) !== -1) GRADE = grade;
     filterCards();
+    emptyState();
 
-    /* طالب أولى/تانية على الرئيسية → صفحة صفه. وتالتة على صفحة غير صفحته → الرئيسية */
-    var here = pageName();
-    var want = HOME[GRADE];
-    if (want && here !== want && (here === "index.html" || here === "grade1.html" || here === "grade2.html")) {
-      location.replace(want);
-      return;
-    }
 
     /* كروت لوحة الأدمن بتوصل بعدين → نعيد الفلترة أول ما تتضاف */
     var grid = document.querySelector("#subjects .subject-cards");
     if (grid && typeof MutationObserver === "function") {
-      new MutationObserver(function () { filterCards(); }).observe(grid, { childList: true });
+      new MutationObserver(function () { filterCards(); emptyState(); }).observe(grid, { childList: true });
     }
   }
 
