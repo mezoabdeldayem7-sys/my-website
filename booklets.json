@@ -33,12 +33,15 @@
   "storage": "hadith-sec1/booklet_had.pdf"
  },
  {
-  "id": "soon-s1-tawheed",
+  "id": "tawheed-sec1",
   "title": "ملزمة ليلة الامتحان — التوحيد",
   "subject": "التوحيد",
   "grade": "أولى ثانوي أزهر",
   "group": "شرعية",
-  "status": "soon"
+  "pages": 20,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/tawheed-sec1.png",
+  "storage": "tawheed-sec1/booklet.pdf",
+  "price": 20
  },
  {
   "id": "mantiq-sec1",
@@ -96,12 +99,15 @@
   "storage": "balagha-sec1/booklet.pdf"
  },
  {
-  "id": "soon-s1-adab",
+  "id": "adab-sec1",
   "title": "ملزمة ليلة الامتحان — الأدب والنصوص",
   "subject": "الأدب والنصوص",
   "grade": "أولى ثانوي أزهر",
   "group": "عربية",
-  "status": "soon"
+  "pages": 30,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/adab-sec1.png",
+  "storage": "adab-sec1/booklet.pdf",
+  "price": 20
  },
  {
   "id": "mutalaa-sec1",
@@ -153,7 +159,7 @@
   "subject": "اللغة الفرنسية",
   "grade": "أولى ثانوي أزهر",
   "group": "مواد عامة",
-  "pages": 19,
+  "pages": 12,
   "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/french-sec1.png",
   "storage": "french-sec1/booklet.pdf",
   "price": 20
@@ -186,12 +192,15 @@
   "storage": "fiqh-hanafi-sec2/booklet.pdf"
  },
  {
-  "id": "soon-s2-tafsir",
+  "id": "tafsir-sec2",
   "title": "ملزمة ليلة الامتحان — التفسير",
   "subject": "التفسير",
   "grade": "تانية ثانوي أزهر",
   "group": "شرعية",
-  "status": "soon"
+  "pages": 29,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/tafsir-sec2.png",
+  "storage": "tafsir-sec2/booklet.pdf",
+  "price": 20
  },
  {
   "id": "hadith-sec2",
@@ -244,7 +253,7 @@
   "subject": "الصرف",
   "grade": "تانية ثانوي أزهر",
   "group": "عربية",
-  "pages": 111,
+  "pages": 26,
   "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/sarf-sec2.png",
   "storage": "sarf-sec2/booklet.pdf",
   "price": 20
@@ -258,12 +267,15 @@
   "status": "soon"
  },
  {
-  "id": "soon-s2-adab",
+  "id": "adab-sec2",
   "title": "ملزمة ليلة الامتحان — الأدب والنصوص",
   "subject": "الأدب والنصوص",
   "grade": "تانية ثانوي أزهر",
   "group": "عربية",
-  "status": "soon"
+  "pages": 29,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/adab-sec2.png",
+  "storage": "adab-sec2/booklet.pdf",
+  "price": 20
  },
  {
   "id": "soon-s2-mutalaa",
@@ -342,12 +354,15 @@
   "price": 20
  },
  {
-  "id": "soon-s2-french",
+  "id": "french-sec2",
   "title": "ملزمة ليلة الامتحان — اللغة الفرنسية",
   "subject": "اللغة الفرنسية",
   "grade": "تانية ثانوي أزهر",
   "group": "مواد عامة",
-  "status": "soon"
+  "pages": 25,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/french-sec2.png",
+  "storage": "french-sec2/booklet.pdf",
+  "price": 20
  },
  {
   "id": "history-sec2",
@@ -361,13 +376,16 @@
   "price": 20
  },
  {
-  "id": "soon-s2-ict",
+  "id": "ict-sec2",
   "title": "ملزمة ليلة الامتحان — تكنولوجيا المعلومات والاتصالات",
   "subject": "تكنولوجيا المعلومات والاتصالات",
   "grade": "تانية ثانوي أزهر",
   "group": "مواد عامة",
   "track": "علمي",
-  "status": "soon"
+  "pages": 14,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/ict-sec2.png",
+  "storage": "ict-sec2/booklet.pdf",
+  "price": 20
  },
  {
   "id": "geo-sec2",
