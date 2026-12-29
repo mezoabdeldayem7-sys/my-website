@@ -424,5 +424,16 @@
   "price": 20,
   "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/quran-sec1.png",
   "storage": "quran-sec1/booklet.pdf"
+ },
+ {
+  "id": "kitaba-sec1",
+  "title": "ملزمة ليلة الامتحان — فنون الكتابة",
+  "subject": "فنون الكتابة",
+  "grade": "أولى ثانوي أزهر",
+  "group": "عربية",
+  "pages": 27,
+  "price": 20,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/kitaba-sec1.png",
+  "storage": "kitaba-sec1/booklet.pdf"
  }
 ]
