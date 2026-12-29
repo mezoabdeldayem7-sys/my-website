@@ -19,7 +19,7 @@
   var currentTrack = PAGE_TRACKS[0] || "";
 
   var booklets = [];
-  var access = { logged: false, admin: false, bundle: false, bundle_ends_at: null, scopes: {}, bundle_price: 150, vodafone: "", instapay: "", note: "" };
+  var access = { logged: false, admin: false, bundle: false, bundle_ends_at: null, scopes: {}, grade: null, bundle_price: 150, vodafone: "", instapay: "", note: "" };
 
   function esc(v) {
     return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
@@ -378,7 +378,7 @@
   function loadAccess() {
     var s = readSession();
     if (!s) {
-      access = { logged: false, admin: false, bundle: false, bundle_ends_at: null, scopes: {}, bundle_price: 150, vodafone: "", instapay: "", note: "" };
+      access = { logged: false, admin: false, bundle: false, bundle_ends_at: null, scopes: {}, grade: null, bundle_price: 150, vodafone: "", instapay: "", note: "" };
       return Promise.resolve(access);
     }
     return call("/rest/v1/rpc/my_booklets_access", { method: "POST", token: s.access_token, body: {} }).then(function (res) {
@@ -389,6 +389,7 @@
         access.bundle = !!d.bundle;
         access.bundle_ends_at = d.bundle_ends_at || null;
         access.scopes = d.scopes || {};
+      access.grade = d.grade || null;
         if (d.bundle_price != null) access.bundle_price = d.bundle_price;
         access.vodafone = d.vodafone || access.vodafone;
         access.instapay = d.instapay || access.instapay;
