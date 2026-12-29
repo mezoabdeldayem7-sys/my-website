@@ -216,13 +216,16 @@
   "price": 20
  },
  {
-  "id": "soon-s2-mantiq",
+  "id": "mantiq-sec2",
   "title": "ملزمة ليلة الامتحان — المنطق",
   "subject": "المنطق",
   "grade": "تانية ثانوي أزهر",
   "group": "شرعية",
   "track": "أدبي",
-  "status": "soon"
+  "pages": 14,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/mantiq-sec2.png",
+  "storage": "mantiq-sec2/booklet.pdf",
+  "price": 20
  },
  {
   "id": "nahw-sec2",
@@ -367,13 +370,16 @@
   "status": "soon"
  },
  {
-  "id": "soon-s2-geo",
+  "id": "geo-sec2",
   "title": "ملزمة ليلة الامتحان — جغرافيا التنمية",
   "subject": "جغرافيا التنمية",
   "grade": "تانية ثانوي أزهر",
   "group": "مواد عامة",
   "track": "أدبي",
-  "status": "soon"
+  "pages": 19,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/geo-sec2.png",
+  "storage": "geo-sec2/booklet.pdf",
+  "price": 20
  },
  {
   "id": "psych-sec2",
@@ -382,7 +388,7 @@
   "grade": "تانية ثانوي أزهر",
   "group": "مواد عامة",
   "track": "أدبي",
-  "pages": 29,
+  "pages": 30,
   "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/psych-sec2.png",
   "storage": "psych-sec2/booklet.pdf",
   "price": 20
