@@ -175,7 +175,7 @@
       '<div class="bd">' +
       "<h3>" + esc(b.title || b.subject) + "</h3>" +
       '<div class="chips">' + chips + "</div>" +
-      '<div class="soonmsg">انتظروا نزول منهج الترم التاني</div>' +
+      '<div class="soonmsg">قريبًا</div>' +
       "</div></article>";
   }
 
@@ -209,10 +209,18 @@
       list.innerHTML = '<div class="empty">ملازم الصف ده هتنزل هنا أول ما تخلص.</div>';
       return;
     }
-    list.innerHTML = '<div class="grid">' + items.map(function (b) {
-      return b.status === "soon" ? soonCard(b) : readyCard(b);
-    }).join("") + "</div>";
-
+    var groups = [];
+    items.forEach(function (b) {
+      var g = (b.group || "").trim();
+      if (groups.indexOf(g) < 0) groups.push(g);
+    });
+    list.innerHTML = groups.map(function (g) {
+      var sub = items.filter(function (b) { return (b.group || "").trim() === g; });
+      var head = g ? '<h2 class="ghead">' + esc(g) + "</h2>" : "";
+      return head + '<div class="grid">' + sub.map(function (b) {
+        return b.status === "soon" ? soonCard(b) : readyCard(b);
+      }).join("") + "</div>";
+    }).join("");
     list.querySelectorAll("[data-open]").forEach(function (btn) {
       btn.addEventListener("click", function () { openBooklet(btn.getAttribute("data-open"), btn); });
     });
@@ -397,33 +405,12 @@
   });
 })();
 
-/* ---- بيانات عرض تجريبي للتصميم (ملف preview مؤقت) ---- */
 (function(){
-  var soon1 = ["القرآن الكريم","التفسير وعلوم القرآن","الحديث وعلومه","التوحيد والمنطق","النحو","الأدب وفنون الكتابة","التاريخ المصري","الفلسفة والمنطق"];
-  var data = [
-    {id:"fiqh-hanafi-sec1",title:"ملزمة ليلة الامتحان — الفقه الحنفي",subject:"الفقه الحنفي",grade:"أولى ثانوي أزهر",pages:15,price:20},
-    {id:"islamic-culture-sec1",title:"ملزمة ليلة الامتحان — الثقافة الإسلامية",subject:"الثقافة الإسلامية",grade:"أولى ثانوي أزهر",pages:29,price:20},
-    {id:"english-sec1",title:"ملزمة ليلة الامتحان — English",subject:"English",grade:"أولى ثانوي أزهر",pages:12,price:20},
-    {id:"sarf-sec1",title:"ملزمة ليلة الامتحان — الصرف",subject:"الصرف",grade:"أولى ثانوي أزهر",pages:23,price:20},
-    {id:"balagha-sec1",title:"ملزمة ليلة الامتحان — البلاغة",subject:"البلاغة",grade:"أولى ثانوي أزهر",pages:21,price:20},
-    {id:"science-sec1",title:"ملزمة ليلة الامتحان — العلوم المتكاملة",subject:"العلوم المتكاملة",grade:"أولى ثانوي أزهر",pages:20,price:20},
-    {id:"math-sec1",title:"ملزمة ليلة الامتحان — الرياضيات: الجبر وحساب المثلثات",subject:"الرياضيات",grade:"أولى ثانوي أزهر",pages:17,price:20}
-  ];
-  soon1.forEach(function(s){ data.push({id:"s1-"+s,title:"ملزمة ليلة الامتحان — "+s,subject:s,grade:"أولى ثانوي أزهر",status:"soon"}); });
-  data.push({id:"fiqh-hanafi-sec2",title:"ملزمة ليلة الامتحان — الفقه الحنفي",subject:"الفقه الحنفي",grade:"تانية ثانوي أزهر",pages:25,price:20});
-  ["الحديث وعلومه","التوحيد","القرآن الكريم","التفسير","النحو","البلاغة","الأدب وفنون الكتابة"].forEach(function(s){
-    data.push({id:"s2-"+s,title:"ملزمة ليلة الامتحان — "+s,subject:s,grade:"تانية ثانوي أزهر",status:"soon"});
-  });
-  ["الرياضيات","الفيزياء","الكيمياء","الأحياء","العلوم المتكاملة"].forEach(function(s){
-    data.push({id:"s2s-"+s,title:"ملزمة ليلة الامتحان — "+s,subject:s,grade:"تانية ثانوي أزهر",track:"علمي",status:"soon"});
-  });
-  ["الجغرافيا","الإحصاء","علم النفس","التاريخ"].forEach(function(s){
-    data.push({id:"s2a-"+s,title:"ملزمة ليلة الامتحان — "+s,subject:s,grade:"تانية ثانوي أزهر",track:"أدبي",status:"soon"});
-  });
+  var DATA = [{"id": "fiqh-hanafi-sec1", "title": "ملزمة ليلة الامتحان — الفقه الحنفي", "subject": "الفقه الحنفي", "grade": "أولى ثانوي أزهر", "group": "شرعية", "pages": 15, "price": 20, "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/fiqh-hanafi-sec1.png", "storage": "fiqh-hanafi-sec1/booklet.pdf"}, {"id": "soon-s1-maliki", "title": "ملزمة ليلة الامتحان — الفقه المالكي", "subject": "الفقه المالكي", "grade": "أولى ثانوي أزهر", "group": "شرعية", "status": "soon"}, {"id": "soon-s1-shafii", "title": "ملزمة ليلة الامتحان — الفقه الشافعي", "subject": "الفقه الشافعي", "grade": "أولى ثانوي أزهر", "group": "شرعية", "status": "soon"}, {"id": "soon-s1-tafsir", "title": "ملزمة ليلة الامتحان — التفسير", "subject": "التفسير", "grade": "أولى ثانوي أزهر", "group": "شرعية", "status": "soon"}, {"id": "soon-s1-hadith", "title": "ملزمة ليلة الامتحان — الحديث وعلومه", "subject": "الحديث وعلومه", "grade": "أولى ثانوي أزهر", "group": "شرعية", "status": "soon"}, {"id": "soon-s1-tawheed", "title": "ملزمة ليلة الامتحان — التوحيد", "subject": "التوحيد", "grade": "أولى ثانوي أزهر", "group": "شرعية", "status": "soon"}, {"id": "soon-s1-mantiq", "title": "ملزمة ليلة الامتحان — المنطق", "subject": "المنطق", "grade": "أولى ثانوي أزهر", "group": "شرعية", "status": "soon"}, {"id": "islamic-culture-sec1", "title": "ملزمة ليلة الامتحان — الثقافة الإسلامية", "subject": "الثقافة الإسلامية", "grade": "أولى ثانوي أزهر", "group": "شرعية", "pages": 29, "price": 20, "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/islamic-culture-sec1.png", "storage": "islamic-culture-sec1/booklet.pdf"}, {"id": "soon-s1-nahw", "title": "ملزمة ليلة الامتحان — النحو", "subject": "النحو", "grade": "أولى ثانوي أزهر", "group": "عربية", "status": "soon"}, {"id": "sarf-sec1", "title": "ملزمة ليلة الامتحان — الصرف", "subject": "الصرف", "grade": "أولى ثانوي أزهر", "group": "عربية", "pages": 23, "price": 20, "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/sarf-sec1.png", "storage": "sarf-sec1/booklet.pdf"}, {"id": "balagha-sec1", "title": "ملزمة ليلة الامتحان — البلاغة", "subject": "البلاغة", "grade": "أولى ثانوي أزهر", "group": "عربية", "pages": 21, "price": 20, "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/balagha-sec1.png", "storage": "balagha-sec1/booklet.pdf"}, {"id": "soon-s1-adab", "title": "ملزمة ليلة الامتحان — الأدب والنصوص", "subject": "الأدب والنصوص", "grade": "أولى ثانوي أزهر", "group": "عربية", "status": "soon"}, {"id": "soon-s1-mutalaa", "title": "ملزمة ليلة الامتحان — المطالعة والإنشاء", "subject": "المطالعة والإنشاء", "grade": "أولى ثانوي أزهر", "group": "عربية", "status": "soon"}, {"id": "science-sec1", "title": "ملزمة ليلة الامتحان — العلوم المتكاملة", "subject": "العلوم المتكاملة", "grade": "أولى ثانوي أزهر", "group": "مواد عامة", "pages": 20, "price": 20, "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/science-sec1.png", "storage": "science-sec1/booklet.pdf"}, {"id": "math-sec1", "title": "ملزمة ليلة الامتحان — الرياضيات: الجبر وحساب المثلثات", "subject": "الرياضيات", "grade": "أولى ثانوي أزهر", "group": "مواد عامة", "pages": 17, "price": 20, "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/math-sec1.png", "storage": "math-sec1/booklet.pdf"}, {"id": "english-sec1", "title": "ملزمة ليلة الامتحان — English", "subject": "اللغة الإنجليزية", "grade": "أولى ثانوي أزهر", "group": "مواد عامة", "pages": 12, "price": 20, "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/english-sec1.png", "storage": "english-sec1/booklet.pdf"}, {"id": "soon-s1-french", "title": "ملزمة ليلة الامتحان — اللغة الفرنسية", "subject": "اللغة الفرنسية", "grade": "أولى ثانوي أزهر", "group": "مواد عامة", "status": "soon"}, {"id": "soon-s1-history", "title": "ملزمة ليلة الامتحان — التاريخ", "subject": "التاريخ", "grade": "أولى ثانوي أزهر", "group": "مواد عامة", "status": "soon"}, {"id": "soon-s1-programming", "title": "ملزمة ليلة الامتحان — البرمجة والذكاء الاصطناعي", "subject": "البرمجة والذكاء الاصطناعي", "grade": "أولى ثانوي أزهر", "group": "مواد عامة", "status": "soon"}, {"id": "fiqh-hanafi-sec2", "title": "ملزمة ليلة الامتحان — الفقه الحنفي", "subject": "الفقه الحنفي", "grade": "تانية ثانوي أزهر", "group": "شرعية", "pages": 25, "price": 20, "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/fiqh-hanafi-sec2.png", "storage": "fiqh-hanafi-sec2/booklet.pdf"}, {"id": "soon-s2-maliki", "title": "ملزمة ليلة الامتحان — الفقه المالكي", "subject": "الفقه المالكي", "grade": "تانية ثانوي أزهر", "group": "شرعية", "status": "soon"}, {"id": "soon-s2-shafii", "title": "ملزمة ليلة الامتحان — الفقه الشافعي", "subject": "الفقه الشافعي", "grade": "تانية ثانوي أزهر", "group": "شرعية", "status": "soon"}, {"id": "soon-s2-tafsir", "title": "ملزمة ليلة الامتحان — التفسير", "subject": "التفسير", "grade": "تانية ثانوي أزهر", "group": "شرعية", "status": "soon"}, {"id": "soon-s2-hadith", "title": "ملزمة ليلة الامتحان — الحديث", "subject": "الحديث", "grade": "تانية ثانوي أزهر", "group": "شرعية", "status": "soon"}, {"id": "soon-s2-tawheed", "title": "ملزمة ليلة الامتحان — التوحيد", "subject": "التوحيد", "grade": "تانية ثانوي أزهر", "group": "شرعية", "status": "soon"}, {"id": "soon-s2-mantiq", "title": "ملزمة ليلة الامتحان — المنطق", "subject": "المنطق", "grade": "تانية ثانوي أزهر", "group": "شرعية", "track": "أدبي", "status": "soon"}, {"id": "soon-s2-nahw", "title": "ملزمة ليلة الامتحان — النحو", "subject": "النحو", "grade": "تانية ثانوي أزهر", "group": "عربية", "status": "soon"}, {"id": "soon-s2-sarf", "title": "ملزمة ليلة الامتحان — الصرف", "subject": "الصرف", "grade": "تانية ثانوي أزهر", "group": "عربية", "status": "soon"}, {"id": "soon-s2-balagha", "title": "ملزمة ليلة الامتحان — البلاغة", "subject": "البلاغة", "grade": "تانية ثانوي أزهر", "group": "عربية", "status": "soon"}, {"id": "soon-s2-adab", "title": "ملزمة ليلة الامتحان — الأدب والنصوص", "subject": "الأدب والنصوص", "grade": "تانية ثانوي أزهر", "group": "عربية", "status": "soon"}, {"id": "soon-s2-mutalaa", "title": "ملزمة ليلة الامتحان — المطالعة", "subject": "المطالعة", "grade": "تانية ثانوي أزهر", "group": "عربية", "status": "soon"}, {"id": "soon-s2-arud", "title": "ملزمة ليلة الامتحان — العروض والقافية", "subject": "العروض والقافية", "grade": "تانية ثانوي أزهر", "group": "عربية", "track": "أدبي", "status": "soon"}, {"id": "soon-s2-physics", "title": "ملزمة ليلة الامتحان — الفيزياء", "subject": "الفيزياء", "grade": "تانية ثانوي أزهر", "group": "مواد عامة", "track": "علمي", "status": "soon"}, {"id": "soon-s2-chemistry", "title": "ملزمة ليلة الامتحان — الكيمياء", "subject": "الكيمياء", "grade": "تانية ثانوي أزهر", "group": "مواد عامة", "track": "علمي", "status": "soon"}, {"id": "soon-s2-puremath", "title": "ملزمة ليلة الامتحان — الرياضيات البحتة", "subject": "الرياضيات البحتة", "grade": "تانية ثانوي أزهر", "group": "مواد عامة", "track": "علمي", "status": "soon"}, {"id": "soon-s2-appliedmath", "title": "ملزمة ليلة الامتحان — تطبيقات الرياضيات", "subject": "تطبيقات الرياضيات", "grade": "تانية ثانوي أزهر", "group": "مواد عامة", "track": "علمي", "status": "soon"}, {"id": "soon-s2-english", "title": "ملزمة ليلة الامتحان — اللغة الإنجليزية", "subject": "اللغة الإنجليزية", "grade": "تانية ثانوي أزهر", "group": "مواد عامة", "status": "soon"}, {"id": "soon-s2-french", "title": "ملزمة ليلة الامتحان — اللغة الفرنسية", "subject": "اللغة الفرنسية", "grade": "تانية ثانوي أزهر", "group": "مواد عامة", "status": "soon"}, {"id": "soon-s2-history", "title": "ملزمة ليلة الامتحان — التاريخ", "subject": "التاريخ", "grade": "تانية ثانوي أزهر", "group": "مواد عامة", "status": "soon"}, {"id": "soon-s2-ict", "title": "ملزمة ليلة الامتحان — تكنولوجيا المعلومات والاتصالات", "subject": "تكنولوجيا المعلومات والاتصالات", "grade": "تانية ثانوي أزهر", "group": "مواد عامة", "track": "علمي", "status": "soon"}, {"id": "soon-s2-geo", "title": "ملزمة ليلة الامتحان — جغرافيا التنمية", "subject": "جغرافيا التنمية", "grade": "تانية ثانوي أزهر", "group": "مواد عامة", "track": "أدبي", "status": "soon"}, {"id": "soon-s2-psych", "title": "ملزمة ليلة الامتحان — علم النفس والاجتماع", "subject": "علم النفس والاجتماع", "grade": "تانية ثانوي أزهر", "group": "مواد عامة", "track": "أدبي", "status": "soon"}];
   var rf = window.fetch;
   window.fetch = function(u, o){
     if (String(u).indexOf("booklets.json") >= 0) {
-      return Promise.resolve(new Response(JSON.stringify(data), {headers:{"Content-Type":"application/json"}}));
+      return Promise.resolve(new Response(JSON.stringify(DATA), {headers:{"Content-Type":"application/json"}}));
     }
     return rf.apply(window, arguments);
   };
