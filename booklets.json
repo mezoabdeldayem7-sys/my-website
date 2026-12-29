@@ -46,7 +46,7 @@
   "subject": "المنطق",
   "grade": "أولى ثانوي أزهر",
   "group": "شرعية",
-  "pages": 16,
+  "pages": 17,
   "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/mantiq-sec1.png",
   "storage": "mantiq-sec1/booklet.pdf",
   "price": 20
@@ -230,7 +230,7 @@
   "subject": "النحو",
   "grade": "تانية ثانوي أزهر",
   "group": "عربية",
-  "pages": 27,
+  "pages": 26,
   "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/nahw-sec2.png",
   "storage": "nahw-sec2/booklet_n.pdf",
   "price": 20
