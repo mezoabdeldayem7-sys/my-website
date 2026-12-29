@@ -38,5 +38,15 @@
     "price": 20,
     "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/sarf-sec1.png",
     "storage": "sarf-sec1/booklet.pdf"
+  },
+  {
+    "id": "balagha-sec1",
+    "title": "ملزمة ليلة الامتحان — البلاغة",
+    "subject": "البلاغة",
+    "grade": "أولى ثانوي أزهر",
+    "pages": 21,
+    "price": 20,
+    "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/balagha-sec1.png",
+    "storage": "balagha-sec1/booklet.pdf"
   }
 ]
