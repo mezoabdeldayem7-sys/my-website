@@ -167,11 +167,19 @@
     var chips = '<span class="chip">' + esc(b.subject || b.title || "") + "</span>" +
       (b.pages ? '<span class="chip">' + ar(b.pages) + " صفحة</span>" : "") +
       '<span class="chip soon">قريبًا</span>';
-    var cov = b.cover_url
-      ? '<img src="' + esc(b.cover_url) + '" alt="" loading="lazy">'
-      : '<div class="covph">مذكرة</div>';
+    var name = (b.subject || b.title || "").replace("ملزمة ليلة الامتحان — ", "");
+    var cover =
+      '<div class="gencov">' +
+        '<div class="gc-ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8a7440" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+          '<rect x="4" y="10" width="16" height="11" rx="2.5"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path><circle cx="12" cy="15.5" r="1.3"></circle>' +
+        '</svg></div>' +
+        '<div class="gc-mark">مذكرة</div>' +
+        '<div class="gc-line"></div>' +
+        '<div class="gc-sub">' + esc(name) + "</div>" +
+        '<div class="gc-foot">ملزمة ليلة الامتحان</div>' +
+      "</div>";
     return '<article class="card soon">' +
-      '<div class="cov dim">' + cov + "</div>" +
+      '<div class="cov dim">' + cover + "</div>" +
       '<div class="bd">' +
       "<h3>" + esc(b.title || b.subject) + "</h3>" +
       '<div class="chips">' + chips + "</div>" +
