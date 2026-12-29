@@ -1,0 +1,99 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الملازم | مذكرة</title>
+<meta name="description" content="ملازم مذكرة — ملزمة ليلة الامتحان لكل مادة، PDF جاهزة للطباعة. الملزمة بـ٢٠ جنيه، وكل الملازم مع بعض بـ١٥٠ جنيه.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="guard.js"></script>
+<script src="mzk-guard.js?v=1" defer></script>
+<style>
+:root{--bg:#0b0e14;--panel:#121823;--panel2:#0e141e;--text:#edf1f7;--muted:#aab4c3;--gold:#e8bd4c;--gold2:#ffdf83;--line:#283243;--ok:#7ee2b8;--bad:#ff9b9b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans Arabic',Tahoma,Arial,sans-serif;line-height:1.85}
+.wrap{max-width:1040px;margin:auto;padding:0 18px 60px}
+.top{position:sticky;top:0;background:#0d121bef;border-bottom:1px solid var(--line);z-index:5;backdrop-filter:blur(6px)}
+.top-in{max-width:1040px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:800;color:var(--gold);font-size:17px;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.bdot{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block}
+.back{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 12px;border-radius:10px;font-size:12.5px;text-decoration:none}
+.hero{padding:26px 0 4px}
+h1{font-size:clamp(24px,5.4vw,36px);margin:0 0 10px;line-height:1.4}
+.lead{color:var(--muted);font-size:15.5px;margin:0 0 18px;max-width:680px}
+.bundle{background:linear-gradient(125deg,#171e2a,#0e131c 70%);border:1px solid #59491f;border-radius:20px;padding:16px 20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:0 0 22px}
+.bundle .t b{display:block;color:var(--gold2);font-size:18px}
+.bundle .t small{color:var(--muted);font-size:13px}
+.bundle .p{text-align:center}
+.bundle .p b{display:block;color:var(--gold2);font-size:24px;line-height:1.2}
+.bundle .p small{color:var(--muted);font-size:12px}
+.btn{display:inline-block;text-align:center;padding:12px 20px;border-radius:13px;font-weight:800;font-size:15px;text-decoration:none;border:0;font-family:inherit;cursor:pointer}
+.btn.primary{background:var(--gold);color:#14100a}
+.btn.primary:hover{background:#f0d489}
+.btn.ghost{border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .cov{aspect-ratio:3/4;background:#0a0d13;overflow:hidden;display:block}
+.card .cov img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:15.5px;line-height:1.5}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:11.5px;color:#c9d3e0;background:#0c1219;border:1px solid rgba(174,185,201,.2);border-radius:8px;padding:3px 8px}
+.chip.open{color:#7ee2b8;border-color:rgba(126,226,184,.4);background:rgba(126,226,184,.08)}
+.card .foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:8px}
+.price-tag{color:var(--gold2);font-weight:800;font-size:16px;white-space:nowrap}
+.card .btn{flex:1;padding:10px 12px;font-size:13.5px}
+.note{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--muted);font-size:13.5px;margin-top:22px}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:26px;text-align:center;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(4,7,11,.78);display:none;align-items:flex-start;justify-content:center;padding:20px 14px;z-index:50;overflow:auto}
+.modal.on{display:flex}
+.sheet{width:min(520px,100%);background:#111824;border:1px solid rgba(233,196,106,.22);border-radius:22px;padding:22px 20px;margin:auto;box-shadow:0 26px 70px rgba(0,0,0,.55)}
+.sheet h2{margin:0 0 4px;font-size:20px;color:var(--gold2)}
+.sheet .sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.pay{background:#0c1219;border:1px solid rgba(174,185,201,.18);border-radius:14px;padding:10px 14px;margin:0 0 14px}
+.pay-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-size:13.5px;color:#d6dee9}
+.pay-row+.pay-row{border-top:1px dashed rgba(174,185,201,.16)}
+.pay-num{direction:ltr;font-family:monospace;font-size:15px;color:#ffdf83;letter-spacing:.6px}
+.copy{font-family:inherit;font-size:11.5px;color:#1a1206;background:var(--gold);border:0;border-radius:8px;padding:5px 9px;cursor:pointer}
+.field{margin:0 0 12px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 6px}
+.in{width:100%;background:#0c1219;color:#f4f6fa;border:1px solid rgba(174,185,201,.28);border-radius:12px;padding:12px 14px;font-family:inherit;font-size:15px;outline:none}
+.in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,196,106,.12)}
+.file{width:100%;background:#0c1219;color:#c9d3e0;border:1px dashed rgba(174,185,201,.35);border-radius:12px;padding:11px 12px;font-family:inherit;font-size:13px}
+.msg{margin-top:10px;font-size:13px;min-height:20px;line-height:1.8}
+.status{background:rgba(233,196,106,.08);border:1px solid rgba(233,196,106,.28);border-radius:14px;padding:13px;margin:0 0 14px;font-size:13.5px;line-height:1.9}
+.status b{color:var(--gold2)}
+.close-x{float:left;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
+.support{margin-top:12px;font-size:12.5px;color:var(--muted);text-align:center}
+.support a{color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(233,196,106,.55)}
+@media(max-width:680px){
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card h3{font-size:13.5px}
+  .bundle{padding:14px}
+  .bundle .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="index.html"><span class="bdot"></span>مذكرة</a><a class="back" href="index.html">← الرئيسية</a></div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>الملازم</h1>
+    <p class="lead">ملزمة ليلة الامتحان لكل مادة: المنهج كله في صفحة، صفحة أو اتنين لكل باب، أهم الأسئلة بإجاباتها، وفروق ومقارنات سريعة. PDF جاهزة للطباعة أو للموبايل.</p>
+  </section>
+
+  <div class="bundle" id="bundleBox" hidden>
+    <div class="t"><b>كل الملازم مع بعض</b><small>افتح كل الملازم اللي على الموقع — والجديد فيها بيفتح لوحده.</small></div>
+    <div class="p"><b id="bundlePrice">١٥٠ جنيه</b><small>مرة واحدة</small></div>
+    <button class="btn primary" id="bundleBtn" type="button">افتح كل الملازم</button>
+  </div>
+
+  <div class="grid" id="grid"><div class="empty">بنجهّز الملازم…</div></div>
+
+  <div class="note">الدفع فودافون كاش، وبعد التحويل تبعت الطلب من هنا بصورة التحويل، والملزمة بتتفتح على حسابك أول ما الدفع يتأكد. لو حصلت مشكلة كلّمنا على واتساب.</div>
+</main>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<script src="booklets.js?v=1"></script>
+<script src="theme.js"></script>
+<script type="module" src="visitor-tracker.js"></script>
+<script src="site-analytics.js" defer></script>
+</body></html>
