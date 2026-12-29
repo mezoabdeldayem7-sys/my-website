@@ -191,12 +191,15 @@
   "status": "soon"
  },
  {
-  "id": "soon-s2-hadith",
+  "id": "hadith-sec2",
   "title": "ملزمة ليلة الامتحان — الحديث",
   "subject": "الحديث",
   "grade": "تانية ثانوي أزهر",
   "group": "شرعية",
-  "status": "soon"
+  "pages": 25,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/hadith-sec2.png",
+  "storage": "hadith-sec2/booklet.pdf",
+  "price": 20
  },
  {
   "id": "tawheed-sec2",
@@ -224,18 +227,21 @@
   "subject": "النحو",
   "grade": "تانية ثانوي أزهر",
   "group": "عربية",
-  "pages": 43,
+  "pages": 53,
   "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/nahw-sec2.png",
   "storage": "nahw-sec2/booklet_n.pdf",
   "price": 20
  },
  {
-  "id": "soon-s2-sarf",
+  "id": "sarf-sec2",
   "title": "ملزمة ليلة الامتحان — الصرف",
   "subject": "الصرف",
   "grade": "تانية ثانوي أزهر",
   "group": "عربية",
-  "status": "soon"
+  "pages": 111,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/sarf-sec2.png",
+  "storage": "sarf-sec2/booklet.pdf",
+  "price": 20
  },
  {
   "id": "soon-s2-balagha",
