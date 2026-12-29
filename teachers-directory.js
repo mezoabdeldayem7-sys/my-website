@@ -7,7 +7,7 @@ const text={
   en:{brand:'Mozakera',home:'Home',badge:'Student directory',title:'Teachers and tutoring centers',intro:'Search by name, or choose a subject and area. The directory uses contact details published on the site.',search:'Search',placeholder:'Name or area',type:'Type',all:'All',subject:'Subject',allSubjects:'All subjects',area:'Area',allAreas:'All areas',teachers:'Teachers',centers:'Tutoring centers',loading:'Loading the directory…',unavailable:'Part of the directory could not be loaded.',retry:'Try again',noTeachers:'No teachers match your search.',noCenters:'No centers match your search.',emptyTeachers:'No teachers have been published yet.',emptyCenters:'No centers have been published yet.',results:'Results:',phone:'Phone',whatsapp:'WhatsApp',map:'Open map',filters:'Filter directory'}
 };
 const $=id=>document.getElementById(id);
-let teachers=[], centers=[], ready=false, failed=false;
+let teachers=[], centers=[], ready=false, failed=false, myGrade="";
 const lang=()=>document.documentElement.lang==='en'?'en':'ar';
 const o=(tag,value,cls)=>{const n=document.createElement(tag);if(value!=null)n.textContent=value;if(cls)n.className=cls;return n;};
 const clean=v=>String(v??'').trim();
@@ -58,7 +58,8 @@ function render(){
   if(!ready){$('directoryCount').textContent=t.loading;return;}
   const q=normalized($('directorySearch').value), type=$('directoryType').value, subject=$('directorySubject').value, area=$('directoryArea').value;
   const matches=r=>(!area||normalized(r.area)===area)&&(!q||normalized([r.name,r.subject,r.area,r.center_name,r.address].filter(Boolean).join(' ')).includes(q));
-  const foundTeachers=type==='center'?[]:teachers.filter(r=>matches(r)&&(!subject||normalized(r.subject)===subject));
+  const inMyGrade=r=>!myGrade||!Array.isArray(r.grades)||r.grades.length===0||r.grades.indexOf(myGrade)!==-1;
+  const foundTeachers=type==='center'?[]:teachers.filter(r=>matches(r)&&inMyGrade(r)&&(!subject||normalized(r.subject)===subject));
   const foundCenters=type==='teacher'||subject?[]:centers.filter(matches);
   const count=new Intl.NumberFormat(lang()==='en'?'en':'ar-EG').format(foundTeachers.length+foundCenters.length);
   $('directoryCount').textContent=(failed?t.unavailable+' ':'')+t.results+' '+count;
@@ -78,11 +79,30 @@ async function readPublished(table,columns){
     if(data.length<200)return all;
   }
 }
+/* صف الطالب: بيتقري من البروفايل، ومفيش أي زرار في الصفحة */
+function sessionToken(){
+  try{const raw=localStorage.getItem('mzk.auth.v1');if(!raw)return null;const s=JSON.parse(raw);return s&&s.access_token?s.access_token:null;}catch(e){return null;}
+}
+function uidFromToken(token){
+  try{const p=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));return p.sub||'';}catch(e){return '';}
+}
+async function readGrade(){
+  const token=sessionToken();if(!token)return '';
+  const uid=uidFromToken(token);if(!uid)return '';
+  try{
+    const res=await fetch('https://zfxxvxoysxfmpyywtwpv.supabase.co/rest/v1/profiles?id=eq.'+encodeURIComponent(uid)+'&select=grade',{headers:{apikey:'sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp',Authorization:'Bearer '+token}});
+    if(!res.ok)return '';
+    const rows=await res.json();
+    const g=rows&&rows[0]&&rows[0].grade;
+    return (g==='g1'||g==='g2'||g==='g3')?g:'';
+  }catch(e){return '';}
+}
 async function load(){
   if(underMaintenance(await settingsReady))return;
+  myGrade=await readGrade();
   ready=false;failed=false;render();
   const results=await Promise.allSettled([
-    readPublished('public_teacher_directory','id,name,subject,phone,whatsapp,area,center_name,bio,image_url,status,sort_order')
+    readPublished('public_teacher_directory','id,name,subject,phone,whatsapp,area,center_name,bio,image_url,status,sort_order,grades')
       .catch(()=>readPublished('teachers','id,name,subject,area,center_name,bio,image_url,status,sort_order')),
     readPublished('public_center_directory','id,name,area,address,phone,map_url,status,sort_order')
       .catch(()=>readPublished('centers','id,name,area,address,map_url,status,sort_order'))

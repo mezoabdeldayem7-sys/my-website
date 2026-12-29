@@ -162,6 +162,10 @@ function fieldHtml(prefix, f, val) {
     input = `<select id="${id}"><option value="true"${v === true || v === "true" ? " selected" : ""}>مفعّل</option><option value="false"${v === false || v === "false" ? " selected" : ""}>متوقف</option></select>`;
   } else if (f.type === "number") {
     input = `<input id="${id}" type="number" value="${esc(v)}"${req}>`;
+  } else if (f.type === "checks") {
+    const arr = Array.isArray(v) ? v : (typeof v === "string" && v ? v.split(",") : []);
+    input = `<div id="${id}" style="display:flex;gap:16px;flex-wrap:wrap;padding:6px 0">` + (f.opts || []).map(o =>
+      `<label style="display:inline-flex;align-items:center;gap:6px;font-weight:400;cursor:pointer"><input type="checkbox" value="${esc(o.v)}"${arr.indexOf(o.v) !== -1 ? " checked" : ""}> ${esc(o.t)}</label>`).join("") + `</div>`;
   } else {
     input = `<input id="${id}" type="${f.type === "url" ? "url" : "text"}" value="${esc(v)}"${req}${f.ph ? ` placeholder="${esc(f.ph)}"` : ""}>`;
   }
@@ -172,6 +176,10 @@ function readForm(prefix, fields) {
   fields.forEach(f => {
     const el = $(`f-${prefix}-${f.key}`);
     if (!el) return;
+    if (f.type === "checks") {
+      out[f.key] = [].slice.call(el.querySelectorAll("input[type=checkbox]")).filter(x => x.checked).map(x => x.value);
+      return;
+    }
     let v = el.value;
     if (f.type === "number") v = v === "" ? (f.def == null ? 0 : f.def) : Number(v);
     else if (f.type === "bool") v = v === "true";
@@ -641,7 +649,7 @@ function mountTeachers(container) {
 
   const tchCrud = mountCrud({
     container: $("tt-teachers-host"), prefix: "tch", table: "teachers", title: "المدرسون", logName: "مدرس",
-    subtitle: "الاسم، المادة، التليفون، المنطقة، السنتر، وحالة الظهور.",
+    subtitle: "الاسم، المادة، الصفوف، التليفون، المنطقة، السنتر، وحالة الظهور.",
     orderBy: [["sort_order", true], ["created_at", true]],
     filters: [
       { type: "search", ph: "ابحث بالاسم أو المادة أو التليفون…" },
@@ -652,6 +660,8 @@ function mountTeachers(container) {
     fields: [
       { key: "name", label: "اسم المدرس", req: true },
       { key: "subject", label: "المادة" },
+      { key: "grades", label: "الصفوف", type: "checks", hint: "لو مكتبتش حاجة، المدرس بيظهر لكل الصفوف.",
+        opts: [{ v: "g1", t: "أولى ثانوي" }, { v: "g2", t: "تانية ثانوي" }, { v: "g3", t: "تالتة ثانوي" }] },
       { key: "phone", label: "التليفون", ph: "01xxxxxxxxx" },
       { key: "whatsapp", label: "واتساب", ph: "01xxxxxxxxx" },
       { key: "area", label: "المنطقة" },
@@ -663,7 +673,7 @@ function mountTeachers(container) {
     ],
     rowHtml: it => `<div style="background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px">
       <div class="ad-head"><h3 style="margin:0;font-size:15px">${esc(it.name)}</h3>${rowBadge(it.status)}
-        ${it.subject ? `<span class="pill">${esc(it.subject)}</span>` : ""}${it.area ? `<span class="pill">${esc(it.area)}</span>` : ""}</div>
+        ${it.subject ? `<span class="pill">${esc(it.subject)}</span>` : ""}${it.area ? `<span class="pill">${esc(it.area)}</span>` : ""}${(Array.isArray(it.grades) ? it.grades : []).map(g => `<span class="pill">${esc({ g1: "أولى", g2: "تانية", g3: "تالتة" }[g] || g)}</span>`).join("")}</div>
       <div class="smallmuted" style="margin-top:6px">${it.phone ? "ت: " + esc(it.phone) : ""}${it.center_name ? " · " + esc(it.center_name) : ""}</div>
       <div class="ad-actions"><button class="btn small secondary" data-act="edit" data-id="${it.id}" type="button">تعديل</button>
         <button class="btn small danger" data-act="del" data-id="${it.id}" type="button">حذف</button></div>
@@ -2645,22 +2655,10 @@ const BANKS = [
   ["mirath-summaries", "مختصرات الميراث"]
 ];
 
-/* أسماء الملازم: بتتجاب من booklets.json اللي صفحة الملازم بتقرا منه،
-   فأي ملزمة جديدة بتظهر باسمها العربي في طلبات الدفع والدخل من غير أي تعديل هنا */
-const BOOKLET_TITLES = {};
-fetch("booklets.json", { cache: "no-store" })
-  .then(r => r.json())
-  .then(rows => { (Array.isArray(rows) ? rows : []).forEach(b => { if (b && b.id && b.title) BOOKLET_TITLES["booklet:" + b.id] = b.title; }); })
-  .catch(() => {});
-
 function bankLabel(scope) {
   const hit = BANKS.find(b => b[0] === scope);
   if (hit) return hit[1];
-  if (scope === "*") return "كل البنوك";
-  if (scope === "booklets") return "كل الملازم";
-  if (scope && BOOKLET_TITLES[scope]) return BOOKLET_TITLES[scope];
-  if (scope && scope.indexOf("booklet:") === 0) return "ملزمة";
-  return scope;
+  return scope === "*" ? "كل البنوك" : scope;
 }
 
 function mountCodes(container) {
