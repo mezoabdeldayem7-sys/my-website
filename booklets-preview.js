@@ -1,8 +1,9 @@
 /* ==========================================================
  صفحة الملازم — مذكرة
- بتقرا الملازم من جدول booklets، وبتفتح الملزمة للطالب اللي
- دفعها (أو اللي عنده باقة كل الملازم)، وباقي الطلبة بتظهرلهم
- شاشة الدفع بنفس آلية بنوك الأسئلة: فودافون كاش + صورة التحويل.
+ صفحة لكل صف: أولى ثانوي / تانية ثانوي (وتانية فيها شعبة علمي وأدبي).
+ الملازم بتتقرا من booklets.json: إضافة ملزمة جديدة = سطر واحد في
+ الملف ده، من غير أي تعديل في الصفحة. والمادة اللي لسه منهجها مش
+ نازل بتتكتب بنفس السطر مع "status": "soon".
  ========================================================== */
 (function () {
   "use strict";
@@ -11,6 +12,11 @@
   var SUPABASE_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
   var STORE = "mzk.auth.v1";
   var WA = "https://wa.me/201098714097";
+
+  var PAGE_GRADE = (document.body && document.body.getAttribute("data-grade")) || "";
+  var PAGE_TRACKS = ((document.body && document.body.getAttribute("data-tracks")) || "")
+    .split(",").map(function (t) { return t.trim(); }).filter(Boolean);
+  var currentTrack = PAGE_TRACKS[0] || "";
 
   var booklets = [];
   var access = { logged: false, admin: false, bundle: false, bundle_ends_at: null, scopes: {}, bundle_price: 150, vodafone: "", instapay: "", note: "" };
@@ -95,17 +101,31 @@
     if (access.admin || access.bundle) return true;
     return !!(access.scopes && access.scopes[scopeOf(id)]);
   }
-
   function endsFor(id) {
     if (access.bundle) return access.bundle_ends_at;
     return (access.scopes && access.scopes[scopeOf(id)]) || null;
   }
 
   /* ---------- الرسم ---------- */
+  function visible() {
+    return booklets.filter(function (b) {
+      if (PAGE_GRADE && (b.grade || "").trim() !== PAGE_GRADE) return false;
+      if (PAGE_TRACKS.length) {
+        var t = (b.track || "").trim();
+        if (t) {
+          var list = t.split(",").map(function (x) { return x.trim(); });
+          if (list.indexOf(currentTrack) < 0) return false;   /* مادة شعبة تانية */
+        }
+      }
+      return true;
+    });
+  }
+
   function renderBundle() {
     var box = document.getElementById("bundleBox");
     if (!box) return;
-    if (!booklets.length) { box.hidden = true; return; }
+    var ready = visible().filter(function (b) { return b.status !== "soon"; });
+    if (!ready.length) { box.hidden = true; return; }
     box.hidden = false;
     var p = document.getElementById("bundlePrice");
     if (p) p.textContent = ar(access.bundle_price || 150) + " جنيه";
@@ -125,7 +145,23 @@
     }
   }
 
-  var currentGrade = "all";
+  function renderTracks() {
+    var box = document.getElementById("tracks");
+    if (!box) return;
+    if (!PAGE_TRACKS.length) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = PAGE_TRACKS.map(function (t) {
+      return '<button class="tbtn' + (t === currentTrack ? " on" : "") + '" type="button" data-track="' + esc(t) + '">' + esc(t) + "</button>";
+    }).join("");
+    box.querySelectorAll("[data-track]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        currentTrack = b.getAttribute("data-track");
+        renderTracks();
+        renderGrid();
+        renderBundle();
+      });
+    });
+  }
 
   function soonCard(b) {
     var chips = '<span class="chip">' + esc(b.subject || b.title || "") + "</span>" +
@@ -143,8 +179,7 @@
       "</div></article>";
   }
 
-  function cardHtml(b) {
-    if (b.status === "soon") return soonCard(b);
+  function readyCard(b) {
     var open = entitled(b.id);
     var d = open ? daysLeft(endsFor(b.id)) : null;
     var chips = '<span class="chip">' + esc(b.subject || "") + "</span>" +
@@ -158,84 +193,32 @@
       '<div class="bd">' +
       "<h3>" + esc(b.title) + "</h3>" +
       '<div class="chips">' + chips + "</div>" +
+      '<div class="price-line">' + ar(b.price_egp || 20) + " جنيه · داخلة في باقة الـ" + ar(access.bundle_price || 150) + "</div>" +
       '<div class="foot">' +
       (open
         ? '<button class="btn primary" type="button" data-open="' + esc(b.id) + '">افتح الملزمة</button>'
-        : '<span class="price-tag">' + ar(b.price_egp || 20) + " جنيه</span>" +
-          '<button class="btn primary" type="button" data-pay="' + esc(b.id) + '">افتحها</button>') +
+        : '<button class="btn primary" type="button" data-pay="' + esc(b.id) + '">افتحها بـ' + ar(b.price_egp || 20) + " جنيه</button>") +
       "</div></div></article>";
-  }
-
-  function bindCards(root) {
-    root.querySelectorAll("[data-open]").forEach(function (btn) {
-      btn.addEventListener("click", function () { openBooklet(btn.getAttribute("data-open"), btn); });
-    });
-    root.querySelectorAll("[data-pay]").forEach(function (btn) {
-      btn.addEventListener("click", function () { openPay(btn.getAttribute("data-pay"), false); });
-    });
-  }
-
-  function gradeOf(b) { return (b.grade || "").trim() || "بدون صف"; }
-
-  function gradesOf() {
-    var seen = {}, out = [];
-    booklets.forEach(function (b) {
-      var g = gradeOf(b);
-      if (!seen[g]) { seen[g] = true; out.push(g); }
-    });
-    return out;
-  }
-
-  function renderGrades() {
-    var box = document.getElementById("grades");
-    if (!box) return;
-    var list = gradesOf();
-    if (list.length < 2) { box.hidden = true; box.innerHTML = ""; return; }
-    if (currentGrade !== "all" && list.indexOf(currentGrade) < 0) currentGrade = "all";
-    box.hidden = false;
-    var items = [{ key: "all", label: "كل الصفوف" }].concat(list.map(function (g) { return { key: g, label: g }; }));
-    box.innerHTML = items.map(function (it) {
-      return '<button class="gbtn' + (currentGrade === it.key ? " on" : "") + '" type="button" data-grade="' + esc(it.key) + '">' + esc(it.label) + "</button>";
-    }).join("");
-    box.querySelectorAll("[data-grade]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        currentGrade = b.getAttribute("data-grade");
-        renderGrades();
-        renderGrid();
-      });
-    });
-  }
-
-  function gridBlock(items) {
-    return '<div class="grid">' + items.map(cardHtml).join("") + "</div>";
   }
 
   function renderGrid() {
     var list = document.getElementById("list");
     if (!list) return;
-    if (!booklets.length) {
-      list.innerHTML = '<div class="empty">لسه مفيش ملازم على الموقع. أول ملزمة هتنزل هنا أول ما تخلص.</div>';
+    var items = visible();
+    if (!items.length) {
+      list.innerHTML = '<div class="empty">ملازم الصف ده هتنزل هنا أول ما تخلص.</div>';
       return;
     }
-    var grades = gradesOf().filter(function (g) { return currentGrade === "all" || g === currentGrade; });
+    list.innerHTML = '<div class="grid">' + items.map(function (b) {
+      return b.status === "soon" ? soonCard(b) : readyCard(b);
+    }).join("") + "</div>";
 
-    list.innerHTML = grades.map(function (g) {
-      var items = booklets.filter(function (b) { return gradeOf(b) === g; });
-      var ready = items.filter(function (b) { return b.status !== "soon"; }).length;
-      var head = '<h2 class="ghead">' + esc(g) +
-        ' <span>' + (ready ? ar(ready) + " ملزمة متاحة" : "قريبًا") + "</span></h2>";
-      var tracks = [];
-      items.forEach(function (b) {
-        var t = (b.track || "").trim();
-        if (t && tracks.indexOf(t) < 0) tracks.push(t);
-      });
-      if (tracks.length < 2) return head + gridBlock(items);
-      return head + tracks.map(function (t) {
-        var sub = items.filter(function (b) { return (b.track || "").trim() === t; });
-        return '<h3 class="thead">' + esc(t) + "</h3>" + gridBlock(sub);
-      }).join("");
-    }).join("");
-    bindCards(list);
+    list.querySelectorAll("[data-open]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openBooklet(btn.getAttribute("data-open"), btn); });
+    });
+    list.querySelectorAll("[data-pay]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openPay(btn.getAttribute("data-pay"), false); });
+    });
   }
 
   /* ---------- فتح الملزمة ---------- */
@@ -383,11 +366,11 @@
   }
 
   function loadBooklets() {
-    /* الملازم بتتقرا من booklets.json — إضافة ملزمة جديدة = سطر واحد في الملف ده، من غير أي تعديل في الصفحة */
+    /* الملازم بتتقرا من booklets.json — إضافة ملزمة جديدة = سطر واحد في الملف ده */
     return fetch("booklets.json?v=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (rows) {
-        booklets = (Array.isArray(rows) ? rows : []).filter(function (b) { return b && b.id && b.title; })
+        booklets = (Array.isArray(rows) ? rows : []).filter(function (b) { return b && b.id && (b.title || b.subject); })
           .map(function (b) {
             b.price_egp = b.price != null ? b.price : (b.price_egp != null ? b.price_egp : 20);
             b.file_path = b.storage || b.file_path || "";
@@ -400,8 +383,8 @@
   }
 
   function renderAll() {
+    renderTracks();
     renderBundle();
-    renderGrades();
     renderGrid();
   }
 
@@ -410,33 +393,37 @@
     sheet = document.getElementById("sheet");
     if (modal) modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
-
     Promise.all([loadAccess(), loadBooklets()]).then(renderAll, renderAll);
   });
 })();
 
-/* ---- بيانات عرض تجريبي للتصميم فقط (ملف preview مؤقت) ---- */
+/* ---- بيانات عرض تجريبي للتصميم (ملف preview مؤقت) ---- */
 (function(){
-  if (location.search.indexOf("demo") < 0) return;
   var soon1 = ["القرآن الكريم","التفسير وعلوم القرآن","الحديث وعلومه","التوحيد والمنطق","النحو","الأدب وفنون الكتابة","التاريخ المصري","الفلسفة والمنطق"];
-  var base = [
-    {id:"fiqh-hanafi-sec1",title:"ملزمة ليلة الامتحان — الفقه الحنفي",subject:"الفقه الحنفي",grade:"أولى ثانوي أزهر",pages:15,price:20,status:"ok"},
-    {id:"islamic-culture-sec1",title:"ملزمة ليلة الامتحان — الثقافة الإسلامية",subject:"الثقافة الإسلامية",grade:"أولى ثانوي أزهر",pages:29,price:20,status:"ok"},
-    {id:"english-sec1",title:"ملزمة ليلة الامتحان — English",subject:"English",grade:"أولى ثانوي أزهر",pages:12,price:20,status:"ok"},
-    {id:"sarf-sec1",title:"ملزمة ليلة الامتحان — الصرف",subject:"الصرف",grade:"أولى ثانوي أزهر",pages:23,price:20,status:"ok"},
-    {id:"balagha-sec1",title:"ملزمة ليلة الامتحان — البلاغة",subject:"البلاغة",grade:"أولى ثانوي أزهر",pages:21,price:20,status:"ok"},
-    {id:"science-sec1",title:"ملزمة ليلة الامتحان — العلوم المتكاملة",subject:"العلوم المتكاملة",grade:"أولى ثانوي أزهر",pages:20,price:20,status:"ok"},
-    {id:"math-sec1",title:"ملزمة ليلة الامتحان — الرياضيات: الجبر وحساب المثلثات",subject:"الرياضيات",grade:"أولى ثانوي أزهر",pages:17,price:20,status:"ok"}
+  var data = [
+    {id:"fiqh-hanafi-sec1",title:"ملزمة ليلة الامتحان — الفقه الحنفي",subject:"الفقه الحنفي",grade:"أولى ثانوي أزهر",pages:15,price:20},
+    {id:"islamic-culture-sec1",title:"ملزمة ليلة الامتحان — الثقافة الإسلامية",subject:"الثقافة الإسلامية",grade:"أولى ثانوي أزهر",pages:29,price:20},
+    {id:"english-sec1",title:"ملزمة ليلة الامتحان — English",subject:"English",grade:"أولى ثانوي أزهر",pages:12,price:20},
+    {id:"sarf-sec1",title:"ملزمة ليلة الامتحان — الصرف",subject:"الصرف",grade:"أولى ثانوي أزهر",pages:23,price:20},
+    {id:"balagha-sec1",title:"ملزمة ليلة الامتحان — البلاغة",subject:"البلاغة",grade:"أولى ثانوي أزهر",pages:21,price:20},
+    {id:"science-sec1",title:"ملزمة ليلة الامتحان — العلوم المتكاملة",subject:"العلوم المتكاملة",grade:"أولى ثانوي أزهر",pages:20,price:20},
+    {id:"math-sec1",title:"ملزمة ليلة الامتحان — الرياضيات: الجبر وحساب المثلثات",subject:"الرياضيات",grade:"أولى ثانوي أزهر",pages:17,price:20}
   ];
-  soon1.forEach(function(s){ base.push({id:"soon-"+s,title:"ملزمة ليلة الامتحان — "+s,subject:s,grade:"أولى ثانوي أزهر",status:"soon"}); });
-  base.push({id:"fiqh-hanafi-sec2",title:"ملزمة ليلة الامتحان — الفقه الحنفي",subject:"الفقه الحنفي",grade:"تانية ثانوي أزهر",track:"مشترك",pages:25,price:20,status:"ok"});
-  ["الحديث وعلومه","التوحيد","القرآن الكريم","التفسير"].forEach(function(s){ base.push({id:"s2-"+s,title:"ملزمة ليلة الامتحان — "+s,subject:s,grade:"تانية ثانوي أزهر",track:"مشترك",status:"soon"}); });
-  ["الرياضيات","الفيزياء","الكيمياء","الأحياء"].forEach(function(s){ base.push({id:"s2s-"+s,title:"ملزمة ليلة الامتحان — "+s,subject:s,grade:"تانية ثانوي أزهر",track:"علمي",status:"soon"}); });
-  ["الجغرافيا","الإحصاء","علم النفس"].forEach(function(s){ base.push({id:"s2a-"+s,title:"ملزمة ليلة الامتحان — "+s,subject:s,grade:"تانية ثانوي أزهر",track:"أدبي",status:"soon"}); });
+  soon1.forEach(function(s){ data.push({id:"s1-"+s,title:"ملزمة ليلة الامتحان — "+s,subject:s,grade:"أولى ثانوي أزهر",status:"soon"}); });
+  data.push({id:"fiqh-hanafi-sec2",title:"ملزمة ليلة الامتحان — الفقه الحنفي",subject:"الفقه الحنفي",grade:"تانية ثانوي أزهر",pages:25,price:20});
+  ["الحديث وعلومه","التوحيد","القرآن الكريم","التفسير","النحو","البلاغة","الأدب وفنون الكتابة"].forEach(function(s){
+    data.push({id:"s2-"+s,title:"ملزمة ليلة الامتحان — "+s,subject:s,grade:"تانية ثانوي أزهر",status:"soon"});
+  });
+  ["الرياضيات","الفيزياء","الكيمياء","الأحياء","العلوم المتكاملة"].forEach(function(s){
+    data.push({id:"s2s-"+s,title:"ملزمة ليلة الامتحان — "+s,subject:s,grade:"تانية ثانوي أزهر",track:"علمي",status:"soon"});
+  });
+  ["الجغرافيا","الإحصاء","علم النفس","التاريخ"].forEach(function(s){
+    data.push({id:"s2a-"+s,title:"ملزمة ليلة الامتحان — "+s,subject:s,grade:"تانية ثانوي أزهر",track:"أدبي",status:"soon"});
+  });
   var rf = window.fetch;
   window.fetch = function(u, o){
     if (String(u).indexOf("booklets.json") >= 0) {
-      return Promise.resolve(new Response(JSON.stringify(base), {headers:{"Content-Type":"application/json"}}));
+      return Promise.resolve(new Response(JSON.stringify(data), {headers:{"Content-Type":"application/json"}}));
     }
     return rf.apply(window, arguments);
   };
