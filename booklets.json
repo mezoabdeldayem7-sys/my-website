@@ -58,5 +58,15 @@
     "price": 20,
     "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/science-sec1.png",
     "storage": "science-sec1/booklet.pdf"
+  },
+  {
+    "id": "math-sec1",
+    "title": "ملزمة ليلة الامتحان — الرياضيات: الجبر وحساب المثلثات",
+    "subject": "الرياضيات",
+    "grade": "أولى ثانوي أزهر",
+    "pages": 17,
+    "price": 20,
+    "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/math-sec1.png",
+    "storage": "math-sec1/booklet.pdf"
   }
 ]
