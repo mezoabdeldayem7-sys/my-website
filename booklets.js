@@ -1,8 +1,9 @@
 /* ==========================================================
  صفحة الملازم — مذكرة
- بتقرا الملازم من جدول booklets، وبتفتح الملزمة للطالب اللي
- دفعها (أو اللي عنده باقة كل الملازم)، وباقي الطلبة بتظهرلهم
- شاشة الدفع بنفس آلية بنوك الأسئلة: فودافون كاش + صورة التحويل.
+ صفحة لكل صف: أولى ثانوي / تانية ثانوي (وتانية فيها شعبة علمي وأدبي).
+ الملازم بتتقرا من booklets.json: إضافة ملزمة جديدة = سطر واحد في
+ الملف ده، من غير أي تعديل في الصفحة. والمادة اللي لسه منهجها مش
+ نازل بتتكتب بنفس السطر مع "status": "soon".
  ========================================================== */
 (function () {
   "use strict";
@@ -11,6 +12,11 @@
   var SUPABASE_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
   var STORE = "mzk.auth.v1";
   var WA = "https://wa.me/201098714097";
+
+  var PAGE_GRADE = (document.body && document.body.getAttribute("data-grade")) || "";
+  var PAGE_TRACKS = ((document.body && document.body.getAttribute("data-tracks")) || "")
+    .split(",").map(function (t) { return t.trim(); }).filter(Boolean);
+  var currentTrack = PAGE_TRACKS[0] || "";
 
   var booklets = [];
   var access = { logged: false, admin: false, bundle: false, bundle_ends_at: null, scopes: {}, bundle_price: 150, vodafone: "", instapay: "", note: "" };
@@ -95,17 +101,31 @@
     if (access.admin || access.bundle) return true;
     return !!(access.scopes && access.scopes[scopeOf(id)]);
   }
-
   function endsFor(id) {
     if (access.bundle) return access.bundle_ends_at;
     return (access.scopes && access.scopes[scopeOf(id)]) || null;
   }
 
   /* ---------- الرسم ---------- */
+  function visible() {
+    return booklets.filter(function (b) {
+      if (PAGE_GRADE && (b.grade || "").trim() !== PAGE_GRADE) return false;
+      if (PAGE_TRACKS.length) {
+        var t = (b.track || "").trim();
+        if (t) {
+          var list = t.split(",").map(function (x) { return x.trim(); });
+          if (list.indexOf(currentTrack) < 0) return false;   /* مادة شعبة تانية */
+        }
+      }
+      return true;
+    });
+  }
+
   function renderBundle() {
     var box = document.getElementById("bundleBox");
     if (!box) return;
-    if (!booklets.length) { box.hidden = true; return; }
+    var ready = visible().filter(function (b) { return b.status !== "soon"; });
+    if (!ready.length) { box.hidden = true; return; }
     box.hidden = false;
     var p = document.getElementById("bundlePrice");
     if (p) p.textContent = ar(access.bundle_price || 150) + " جنيه";
@@ -125,9 +145,49 @@
     }
   }
 
-  var currentGrade = "all";
+  function renderTracks() {
+    var box = document.getElementById("tracks");
+    if (!box) return;
+    if (!PAGE_TRACKS.length) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = PAGE_TRACKS.map(function (t) {
+      return '<button class="tbtn' + (t === currentTrack ? " on" : "") + '" type="button" data-track="' + esc(t) + '">' + esc(t) + "</button>";
+    }).join("");
+    box.querySelectorAll("[data-track]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        currentTrack = b.getAttribute("data-track");
+        renderTracks();
+        renderGrid();
+        renderBundle();
+      });
+    });
+  }
 
-  function cardHtml(b) {
+  function soonCard(b) {
+    var chips = '<span class="chip">' + esc(b.subject || b.title || "") + "</span>" +
+      (b.pages ? '<span class="chip">' + ar(b.pages) + " صفحة</span>" : "") +
+      '<span class="chip soon">قريبًا</span>';
+    var name = (b.subject || b.title || "").replace("ملزمة ليلة الامتحان — ", "");
+    var cover =
+      '<div class="gencov">' +
+        '<div class="gc-ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8a7440" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+          '<rect x="4" y="10" width="16" height="11" rx="2.5"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path><circle cx="12" cy="15.5" r="1.3"></circle>' +
+        '</svg></div>' +
+        '<div class="gc-mark">مذكرة</div>' +
+        '<div class="gc-line"></div>' +
+        '<div class="gc-sub">' + esc(name) + "</div>" +
+        '<div class="gc-foot">ملزمة ليلة الامتحان</div>' +
+      "</div>";
+    return '<article class="card soon">' +
+      '<div class="cov dim">' + cover + "</div>" +
+      '<div class="bd">' +
+      "<h3>" + esc(b.title || b.subject) + "</h3>" +
+      '<div class="chips">' + chips + "</div>" +
+      '<div class="soonmsg">قريبًا</div>' +
+      "</div></article>";
+  }
+
+  function readyCard(b) {
     var open = entitled(b.id);
     var d = open ? daysLeft(endsFor(b.id)) : null;
     var chips = '<span class="chip">' + esc(b.subject || "") + "</span>" +
@@ -135,79 +195,46 @@
       (open ? '<span class="chip open">' + (d !== null && d > 0 ? "مفتوحة · فاضل " + ar(d) + " يوم" : "مفتوحة") + "</span>" : "");
     var cov = b.cover_url
       ? '<img src="' + esc(b.cover_url) + '" alt="' + esc(b.title) + '" loading="lazy">'
-      : '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#5b6779;font-size:13px">مذكرة</div>';
+      : '<div class="covph">مذكرة</div>';
     return '<article class="card">' +
       '<div class="cov">' + cov + "</div>" +
       '<div class="bd">' +
       "<h3>" + esc(b.title) + "</h3>" +
       '<div class="chips">' + chips + "</div>" +
+      '<div class="price-line">' + ar(b.price_egp || 20) + " جنيه · داخلة في باقة الـ" + ar(access.bundle_price || 150) + "</div>" +
       '<div class="foot">' +
       (open
         ? '<button class="btn primary" type="button" data-open="' + esc(b.id) + '">افتح الملزمة</button>'
-        : '<span class="price-tag">' + ar(b.price_egp || 20) + " جنيه</span>" +
-          '<button class="btn primary" type="button" data-pay="' + esc(b.id) + '">افتحها</button>') +
+        : '<button class="btn primary" type="button" data-pay="' + esc(b.id) + '">افتحها بـ' + ar(b.price_egp || 20) + " جنيه</button>") +
       "</div></div></article>";
-  }
-
-  function bindCards(root) {
-    root.querySelectorAll("[data-open]").forEach(function (btn) {
-      btn.addEventListener("click", function () { openBooklet(btn.getAttribute("data-open"), btn); });
-    });
-    root.querySelectorAll("[data-pay]").forEach(function (btn) {
-      btn.addEventListener("click", function () { openPay(btn.getAttribute("data-pay"), false); });
-    });
-  }
-
-  function gradesOf() {
-    var seen = {}, out = [];
-    booklets.forEach(function (b) {
-      var g = (b.grade || "").trim() || "بدون صف";
-      if (!seen[g]) { seen[g] = true; out.push(g); }
-    });
-    return out;
-  }
-
-  function renderGrades() {
-    var box = document.getElementById("grades");
-    if (!box) return;
-    var list = gradesOf();
-    if (list.length < 2) { box.hidden = true; box.innerHTML = ""; return; }
-    if (currentGrade !== "all" && list.indexOf(currentGrade) < 0) currentGrade = "all";
-    box.hidden = false;
-    var items = [{ key: "all", label: "كل الصفوف" }].concat(list.map(function (g) { return { key: g, label: g }; }));
-    box.innerHTML = items.map(function (it) {
-      return '<button class="gbtn' + (currentGrade === it.key ? " on" : "") + '" type="button" data-grade="' + esc(it.key) + '">' + esc(it.label) + "</button>";
-    }).join("");
-    box.querySelectorAll("[data-grade]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        currentGrade = b.getAttribute("data-grade");
-        renderGrades();
-        renderGrid();
-      });
-    });
   }
 
   function renderGrid() {
     var list = document.getElementById("list");
     if (!list) return;
-    if (!booklets.length) {
-      list.innerHTML = '<div class="empty">لسه مفيش ملازم على الموقع. أول ملزمة هتنزل هنا أول ما تخلص.</div>';
+    var items = visible();
+    if (!items.length) {
+      list.innerHTML = '<div class="empty">ملازم الصف ده هتنزل هنا أول ما تخلص.</div>';
       return;
     }
-    var groups = gradesOf().map(function (g) {
-      return {
-        grade: g,
-        items: booklets.filter(function (b) { return ((b.grade || "").trim() || "بدون صف") === g; })
-      };
-    }).filter(function (gr) { return currentGrade === "all" || gr.grade === currentGrade; });
-
-    list.innerHTML = groups.map(function (gr) {
-      var head = currentGrade === "all"
-        ? '<h2 class="ghead">' + esc(gr.grade) + ' <span>' + ar(gr.items.length) + " ملزمة</span></h2>"
-        : "";
-      return head + '<div class="grid">' + gr.items.map(cardHtml).join("") + "</div>";
+    var groups = [];
+    items.forEach(function (b) {
+      var g = (b.group || "").trim();
+      if (groups.indexOf(g) < 0) groups.push(g);
+    });
+    list.innerHTML = groups.map(function (g) {
+      var sub = items.filter(function (b) { return (b.group || "").trim() === g; });
+      var head = g ? '<h2 class="ghead">' + esc(g) + "</h2>" : "";
+      return head + '<div class="grid">' + sub.map(function (b) {
+        return b.status === "soon" ? soonCard(b) : readyCard(b);
+      }).join("") + "</div>";
     }).join("");
-    bindCards(list);
+    list.querySelectorAll("[data-open]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openBooklet(btn.getAttribute("data-open"), btn); });
+    });
+    list.querySelectorAll("[data-pay]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openPay(btn.getAttribute("data-pay"), false); });
+    });
   }
 
   /* ---------- فتح الملزمة ---------- */
@@ -355,11 +382,11 @@
   }
 
   function loadBooklets() {
-    /* الملازم بتتقرا من booklets.json — إضافة ملزمة جديدة = سطر واحد في الملف ده، من غير أي تعديل في الصفحة */
+    /* الملازم بتتقرا من booklets.json — إضافة ملزمة جديدة = سطر واحد في الملف ده */
     return fetch("booklets.json?v=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (rows) {
-        booklets = (Array.isArray(rows) ? rows : []).filter(function (b) { return b && b.id && b.title; })
+        booklets = (Array.isArray(rows) ? rows : []).filter(function (b) { return b && b.id && (b.title || b.subject); })
           .map(function (b) {
             b.price_egp = b.price != null ? b.price : (b.price_egp != null ? b.price_egp : 20);
             b.file_path = b.storage || b.file_path || "";
@@ -372,8 +399,8 @@
   }
 
   function renderAll() {
+    renderTracks();
     renderBundle();
-    renderGrades();
     renderGrid();
   }
 
@@ -382,7 +409,6 @@
     sheet = document.getElementById("sheet");
     if (modal) modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
-
     Promise.all([loadAccess(), loadBooklets()]).then(renderAll, renderAll);
   });
 })();
