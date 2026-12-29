@@ -41,12 +41,15 @@
   "status": "soon"
  },
  {
-  "id": "soon-s1-mantiq",
+  "id": "mantiq-sec1",
   "title": "ملزمة ليلة الامتحان — المنطق",
   "subject": "المنطق",
   "grade": "أولى ثانوي أزهر",
   "group": "شرعية",
-  "status": "soon"
+  "pages": 48,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/mantiq-sec1.png",
+  "storage": "mantiq-sec1/booklet.pdf",
+  "price": 20
  },
  {
   "id": "islamic-culture-sec1",
