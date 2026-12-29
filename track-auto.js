@@ -14,6 +14,9 @@
   var VALID = ["sci_general", "lit_general", "sci_azhar", "lit_azhar"];
 
   var CURRENT = "";
+  var GRADE = "g3";
+  var GRADES = ["g1", "g2", "g3"];
+  var HOME = { g1: "grade1.html", g2: "grade2.html", g3: "index.html" };
 
   function readSession() {
     try {
@@ -35,8 +38,12 @@
   }
 
   function filterCards() {
-    if (!CURRENT) return;
     document.querySelectorAll(".subject-card").forEach(function (card) {
+      /* فلتر الصف: الكارت من غير data-grades = تالتة (عشان مانكسرش حاجة) */
+      var glist = (card.getAttribute("data-grades") || "g3").trim();
+      var gradeOk = (GRADE === "all") || glist.split(/\s+/).indexOf(GRADE) !== -1;
+      if (!gradeOk) { card.hidden = true; return; }
+      if (!CURRENT) { card.hidden = false; return; }
       var list = (card.getAttribute("data-tracks") || "").trim();
       if (list) {
         /* كروت الموقع: شعبة الطالب بالظبط (علمي/أدبي × عام/أزهر) */
@@ -49,10 +56,23 @@
     });
   }
 
-  function apply(track) {
-    if (VALID.indexOf(track) === -1) return;
-    CURRENT = track;
+  function pageName() {
+    var p = location.pathname.split("/").pop();
+    return p || "index.html";
+  }
+
+  function apply(track, grade) {
+    if (VALID.indexOf(track) !== -1) CURRENT = track;
+    if (grade === "all" || GRADES.indexOf(grade) !== -1) GRADE = grade;
     filterCards();
+
+    /* طالب أولى/تانية على الرئيسية → صفحة صفه. وتالتة على صفحة غير صفحته → الرئيسية */
+    var here = pageName();
+    var want = HOME[GRADE];
+    if (want && here !== want && (here === "index.html" || here === "grade1.html" || here === "grade2.html")) {
+      location.replace(want);
+      return;
+    }
 
     /* كروت لوحة الأدمن بتوصل بعدين → نعيد الفلترة أول ما تتضاف */
     var grid = document.querySelector("#subjects .subject-cards");
@@ -66,12 +86,12 @@
     if (!s) return;
     var uid = uidFromToken(s.access_token);
     if (!uid) return;
-    fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(uid) + "&select=track", {
+    fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(uid) + "&select=track,grade", {
       headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + s.access_token }
     }).then(function (res) { return res.ok ? res.json() : null; })
       .then(function (rows) {
         if (!rows || !rows.length) return;
-        apply(rows[0].track);
+        apply(rows[0].track, rows[0].grade);
       })
       .catch(function () {});
   }

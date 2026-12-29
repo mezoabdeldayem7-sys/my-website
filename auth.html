@@ -156,7 +156,7 @@ html.mzk-embed .auth-wrap{margin:14px auto 26px}
     <h1>حسابك على <span>مذكرة</span></h1>
   </div>
 
-  <p class="trust"><b>🛡️</b><span class="trust-text">مذكرة مجانية لطلاب تالتة ثانوي، عام وأزهر، وبياناتك محفوظة ومش بنشاركها مع حد.</span></p>
+  <p class="trust"><b>🛡️</b><span class="trust-text">مذكرة مجانية لطلاب الثانوي، عام وأزهر، وبياناتك محفوظة ومش بنشاركها مع حد.</span></p>
   <p class="trust-sub">الحساب مطلوب: الموقع كله محتاج حساب، والحساب هو المكان اللي تقدمك ودرجاتك هيتحفظوا فيه.</p>
 
   <div class="auth-card">
@@ -224,6 +224,13 @@ html.mzk-embed .auth-wrap{margin:14px auto 26px}
             <option value="lit_general">أدبي عام</option>
             <option value="sci_azhar">علمي أزهر</option>
             <option value="lit_azhar">أدبي أزهر</option>
+          </select>
+          <label for="signGrade">صفك الدراسي</label>
+          <select id="signGrade" name="grade" required>
+            <option value="">اختار صفك</option>
+            <option value="g3">الثالث الثانوي</option>
+            <option value="g2">الثاني الثانوي</option>
+            <option value="g1">الأول الثانوي</option>
           </select>
           <p class="hint">هيظهرلك مواد شعبتك بس في الصفحة الرئيسية، وتقدر تغيّرها من حسابي في أي وقت.</p>
         </div>
@@ -459,11 +466,13 @@ html.mzk-embed .auth-wrap{margin:14px auto 26px}
     var email = $("signEmail").value.trim();
     var phone = validPhone($("signPhone").value);
     var track = ($("signTrack") && $("signTrack").value) || "";
+    var grade = ($("signGrade") && $("signGrade").value) || "";
     var pass = $("signPass").value;
     var pass2 = $("signPass2").value;
     if (!validEmail(email)) return say("اكتب إيميل صح، زي name@example.com");
     if (!phone) return say("اكتب رقم موبايل صح، زي 01012345678");
     if (!track) return say("اختار شعبتك الأول.");
+    if (!grade) return say("اختار صفك الدراسي الأول.");
     if (pass.length < 6) return say("كلمة السر لازم ٦ حروف أو أرقام على الأقل.");
     if (pass !== pass2) return say("كلمتين السر مش زي بعض.");
     busy($("btnSignup"), true, "بنعمل الحساب…");
@@ -481,8 +490,21 @@ html.mzk-embed .auth-wrap{margin:14px auto 26px}
             body: JSON.stringify({ p_track: track })
           });
         };
+        var saveGrade = function (token) {
+          return fetch("https://zfxxvxoysxfmpyywtwpv.supabase.co/rest/v1/rpc/set_my_grade", {
+            method: "POST",
+            headers: {
+              apikey: "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp",
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + token
+            },
+            body: JSON.stringify({ p_grade: grade })
+          });
+        };
         A.profile.save({ phone: phone }).then(function () {
           return saveTrack(result.session.access_token);
+        }).then(function () {
+          return saveGrade(result.session.access_token).catch(function () {});
         }).then(function () {
           afterSignIn();
         }, function () {
@@ -494,6 +516,7 @@ html.mzk-embed .auth-wrap{margin:14px auto 26px}
       }
       try { localStorage.setItem("mzk.pendingPhone", phone); } catch (e) {}
       try { localStorage.setItem("mzk.pendingTrack", track); } catch (e) {}
+      try { localStorage.setItem("mzk.pendingGrade", grade); } catch (e) {}
       $("formSignup").reset();
       show("login");
       $("loginEmail").value = email;
