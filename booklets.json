@@ -165,12 +165,15 @@
   "price": 20
  },
  {
-  "id": "soon-s1-history",
+  "id": "history-sec1",
   "title": "ملزمة ليلة الامتحان — التاريخ",
   "subject": "التاريخ",
   "grade": "أولى ثانوي أزهر",
   "group": "مواد عامة",
-  "status": "soon"
+  "pages": 30,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/history-sec1.png",
+  "storage": "history-sec1/booklet.pdf",
+  "price": 20
  },
  {
   "id": "soon-s1-programming",
