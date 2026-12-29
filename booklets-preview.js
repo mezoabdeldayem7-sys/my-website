@@ -169,7 +169,7 @@
       '<span class="chip soon">قريبًا</span>';
     var cov = b.cover_url
       ? '<img src="' + esc(b.cover_url) + '" alt="" loading="lazy">'
-      : '<div class="covph">' + esc((b.subject || b.title || "").slice(0, 2)) + "</div>";
+      : '<div class="covph">مذكرة</div>';
     return '<article class="card soon">' +
       '<div class="cov dim">' + cov + "</div>" +
       '<div class="bd">' +
