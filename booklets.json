@@ -176,12 +176,15 @@
   "price": 20
  },
  {
-  "id": "soon-s1-programming",
+  "id": "programming-sec1",
   "title": "ملزمة ليلة الامتحان — البرمجة والذكاء الاصطناعي",
   "subject": "البرمجة والذكاء الاصطناعي",
   "grade": "أولى ثانوي أزهر",
   "group": "مواد عامة",
-  "status": "soon"
+  "pages": 30,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/programming-sec1.png",
+  "storage": "programming-sec1/booklet.pdf",
+  "price": 20
  },
  {
   "id": "fiqh-hanafi-sec2",
