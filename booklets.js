@@ -125,42 +125,89 @@
     }
   }
 
-  function renderGrid() {
-    var grid = document.getElementById("grid");
-    if (!grid) return;
-    if (!booklets.length) {
-      grid.innerHTML = '<div class="empty">لسه مفيش ملازم على الموقع. أول ملزمة هتنزل هنا أول ما تخلص.</div>';
-      return;
-    }
-    grid.innerHTML = booklets.map(function (b) {
-      var open = entitled(b.id);
-      var d = open ? daysLeft(endsFor(b.id)) : null;
-      var chips = '<span class="chip">' + esc(b.subject || "") + "</span>" +
-        (b.grade ? '<span class="chip">' + esc(b.grade) + "</span>" : "") +
-        (b.pages ? '<span class="chip">' + ar(b.pages) + " صفحة</span>" : "") +
-        (open ? '<span class="chip open">' + (d !== null && d > 0 ? "مفتوحة · فاضل " + ar(d) + " يوم" : "مفتوحة") + "</span>" : "");
-      var cov = b.cover_url
-        ? '<img src="' + esc(b.cover_url) + '" alt="' + esc(b.title) + '" loading="lazy">'
-        : '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#5b6779;font-size:13px">مذكرة</div>';
-      return '<article class="card">' +
-        '<div class="cov">' + cov + "</div>" +
-        '<div class="bd">' +
-        "<h3>" + esc(b.title) + "</h3>" +
-        '<div class="chips">' + chips + "</div>" +
-        '<div class="foot">' +
-        (open
-          ? '<button class="btn primary" type="button" data-open="' + esc(b.id) + '">افتح الملزمة</button>'
-          : '<span class="price-tag">' + ar(b.price_egp || 20) + " جنيه</span>" +
-            '<button class="btn primary" type="button" data-pay="' + esc(b.id) + '">افتحها</button>') +
-        "</div></div></article>";
-    }).join("");
+  var currentGrade = "all";
 
-    grid.querySelectorAll("[data-open]").forEach(function (btn) {
+  function cardHtml(b) {
+    var open = entitled(b.id);
+    var d = open ? daysLeft(endsFor(b.id)) : null;
+    var chips = '<span class="chip">' + esc(b.subject || "") + "</span>" +
+      (b.pages ? '<span class="chip">' + ar(b.pages) + " صفحة</span>" : "") +
+      (open ? '<span class="chip open">' + (d !== null && d > 0 ? "مفتوحة · فاضل " + ar(d) + " يوم" : "مفتوحة") + "</span>" : "");
+    var cov = b.cover_url
+      ? '<img src="' + esc(b.cover_url) + '" alt="' + esc(b.title) + '" loading="lazy">'
+      : '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#5b6779;font-size:13px">مذكرة</div>';
+    return '<article class="card">' +
+      '<div class="cov">' + cov + "</div>" +
+      '<div class="bd">' +
+      "<h3>" + esc(b.title) + "</h3>" +
+      '<div class="chips">' + chips + "</div>" +
+      '<div class="foot">' +
+      (open
+        ? '<button class="btn primary" type="button" data-open="' + esc(b.id) + '">افتح الملزمة</button>'
+        : '<span class="price-tag">' + ar(b.price_egp || 20) + " جنيه</span>" +
+          '<button class="btn primary" type="button" data-pay="' + esc(b.id) + '">افتحها</button>') +
+      "</div></div></article>";
+  }
+
+  function bindCards(root) {
+    root.querySelectorAll("[data-open]").forEach(function (btn) {
       btn.addEventListener("click", function () { openBooklet(btn.getAttribute("data-open"), btn); });
     });
-    grid.querySelectorAll("[data-pay]").forEach(function (btn) {
+    root.querySelectorAll("[data-pay]").forEach(function (btn) {
       btn.addEventListener("click", function () { openPay(btn.getAttribute("data-pay"), false); });
     });
+  }
+
+  function gradesOf() {
+    var seen = {}, out = [];
+    booklets.forEach(function (b) {
+      var g = (b.grade || "").trim() || "بدون صف";
+      if (!seen[g]) { seen[g] = true; out.push(g); }
+    });
+    return out;
+  }
+
+  function renderGrades() {
+    var box = document.getElementById("grades");
+    if (!box) return;
+    var list = gradesOf();
+    if (list.length < 2) { box.hidden = true; box.innerHTML = ""; return; }
+    if (currentGrade !== "all" && list.indexOf(currentGrade) < 0) currentGrade = "all";
+    box.hidden = false;
+    var items = [{ key: "all", label: "كل الصفوف" }].concat(list.map(function (g) { return { key: g, label: g }; }));
+    box.innerHTML = items.map(function (it) {
+      return '<button class="gbtn' + (currentGrade === it.key ? " on" : "") + '" type="button" data-grade="' + esc(it.key) + '">' + esc(it.label) + "</button>";
+    }).join("");
+    box.querySelectorAll("[data-grade]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        currentGrade = b.getAttribute("data-grade");
+        renderGrades();
+        renderGrid();
+      });
+    });
+  }
+
+  function renderGrid() {
+    var list = document.getElementById("list");
+    if (!list) return;
+    if (!booklets.length) {
+      list.innerHTML = '<div class="empty">لسه مفيش ملازم على الموقع. أول ملزمة هتنزل هنا أول ما تخلص.</div>';
+      return;
+    }
+    var groups = gradesOf().map(function (g) {
+      return {
+        grade: g,
+        items: booklets.filter(function (b) { return ((b.grade || "").trim() || "بدون صف") === g; })
+      };
+    }).filter(function (gr) { return currentGrade === "all" || gr.grade === currentGrade; });
+
+    list.innerHTML = groups.map(function (gr) {
+      var head = currentGrade === "all"
+        ? '<h2 class="ghead">' + esc(gr.grade) + ' <span>' + ar(gr.items.length) + " ملزمة</span></h2>"
+        : "";
+      return head + '<div class="grid">' + gr.items.map(cardHtml).join("") + "</div>";
+    }).join("");
+    bindCards(list);
   }
 
   /* ---------- فتح الملزمة ---------- */
@@ -326,6 +373,7 @@
 
   function renderAll() {
     renderBundle();
+    renderGrades();
     renderGrid();
   }
 

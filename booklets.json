@@ -68,5 +68,15 @@
     "price": 20,
     "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/math-sec1.png",
     "storage": "math-sec1/booklet.pdf"
+  },
+  {
+    "id": "fiqh-hanafi-sec2",
+    "title": "ملزمة ليلة الامتحان — الفقه الحنفي",
+    "subject": "الفقه الحنفي",
+    "grade": "تانية ثانوي أزهر",
+    "pages": 25,
+    "price": 20,
+    "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/fiqh-hanafi-sec2.png",
+    "storage": "fiqh-hanafi-sec2/booklet.pdf"
   }
 ]

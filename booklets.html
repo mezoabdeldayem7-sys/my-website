@@ -29,6 +29,12 @@ h1{font-size:clamp(24px,5.4vw,36px);margin:0 0 10px;line-height:1.4}
 .btn.primary:hover{background:#f0d489}
 .btn.ghost{border:1px solid var(--line);background:var(--panel);color:var(--text)}
 .btn[disabled]{opacity:.6;cursor:progress}
+.grades{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.gbtn{font-family:inherit;font-size:13px;color:#dfe6ef;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.gbtn.on{background:rgba(233,196,106,.14);border-color:var(--gold);color:var(--gold2);font-weight:700}
+.ghead{font-size:17px;margin:22px 0 12px;color:var(--gold2);display:flex;align-items:center;gap:8px}
+.ghead:first-child{margin-top:0}
+.ghead span{font-size:12.5px;color:var(--muted);font-weight:400}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .card .cov{aspect-ratio:3/4;background:#0a0d13;overflow:hidden;display:block}
@@ -86,7 +92,8 @@ h1{font-size:clamp(24px,5.4vw,36px);margin:0 0 10px;line-height:1.4}
     <button class="btn primary" id="bundleBtn" type="button">افتح كل الملازم</button>
   </div>
 
-  <div class="grid" id="grid"><div class="empty">بنجهّز الملازم…</div></div>
+  <div class="grades" id="grades" hidden></div>
+  <div id="list"><div class="grid" id="grid"><div class="empty">بنجهّز الملازم…</div></div></div>
 
   <div class="note">الدفع فودافون كاش، وبعد التحويل تبعت الطلب من هنا بصورة التحويل، والملزمة بتتفتح على حسابك أول ما الدفع يتأكد. لو حصلت مشكلة كلّمنا على واتساب.</div>
 </main>
