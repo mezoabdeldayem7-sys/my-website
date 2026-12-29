@@ -217,14 +217,6 @@ html.mzk-embed .auth-wrap{margin:14px auto 26px}
           <p class="hint">رقم مصري ١١ رقم، يبدأ ٠١٠ أو ٠١١ أو ٠١٢ أو ٠١٥.</p>
         </div>
         <div class="field">
-          <label for="signTrack">شعبتك</label>
-          <select id="signTrack" name="track" required>
-            <option value="">اختار شعبتك</option>
-            <option value="sci_general">علمي عام</option>
-            <option value="lit_general">أدبي عام</option>
-            <option value="sci_azhar">علمي أزهر</option>
-            <option value="lit_azhar">أدبي أزهر</option>
-          </select>
           <label for="signGrade">صفك الدراسي</label>
           <select id="signGrade" name="grade" required>
             <option value="">اختار صفك</option>
@@ -232,6 +224,16 @@ html.mzk-embed .auth-wrap{margin:14px auto 26px}
             <option value="g2">الثاني الثانوي</option>
             <option value="g1">الأول الثانوي</option>
           </select>
+          <div id="trackField" hidden>
+            <label for="signTrack">شعبتك</label>
+            <select id="signTrack" name="track">
+              <option value="">اختار شعبتك</option>
+              <option value="sci_general">علمي عام</option>
+              <option value="lit_general">أدبي عام</option>
+              <option value="sci_azhar">علمي أزهر</option>
+              <option value="lit_azhar">أدبي أزهر</option>
+            </select>
+          </div>
           <p class="hint">هيظهرلك مواد شعبتك بس في الصفحة الرئيسية، وتقدر تغيّرها من حسابي في أي وقت.</p>
         </div>
         <div class="field">
@@ -459,6 +461,34 @@ html.mzk-embed .auth-wrap{margin:14px auto 26px}
     });
   });
 
+  /* ---------- الشعبة حسب الصف ---------- */
+  var TRACKS_BY_GRADE = {
+    g3: [["sci_general", "علمي عام"], ["lit_general", "أدبي عام"], ["sci_azhar", "علمي أزهر"], ["lit_azhar", "أدبي أزهر"]],
+    g2: [["sci_azhar", "علمي أزهر"], ["lit_azhar", "أدبي أزهر"]],
+    g1: []
+  };
+  function syncTracks() {
+    var gEl = $("signGrade"), sel = $("signTrack"), box = $("trackField");
+    if (!gEl || !sel || !box) return;
+    var list = TRACKS_BY_GRADE[gEl.value] || [];
+    if (!list.length) {
+      box.hidden = true;
+      sel.value = "";
+      sel.required = false;
+      return;
+    }
+    var cur = sel.value;
+    box.hidden = false;
+    sel.innerHTML = '<option value="">اختار شعبتك</option>' +
+      list.map(function (t) { return '<option value="' + t[0] + '">' + t[1] + '</option>'; }).join("");
+    sel.required = true;
+    for (var i = 0; i < list.length; i++) { if (list[i][0] === cur) { sel.value = cur; break; } }
+  }
+  if ($("signGrade")) {
+    $("signGrade").addEventListener("change", syncTracks);
+    syncTracks();
+  }
+
   /* ---------- حساب جديد ---------- */
   $("formSignup").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -471,7 +501,7 @@ html.mzk-embed .auth-wrap{margin:14px auto 26px}
     var pass2 = $("signPass2").value;
     if (!validEmail(email)) return say("اكتب إيميل صح، زي name@example.com");
     if (!phone) return say("اكتب رقم موبايل صح، زي 01012345678");
-    if (!track) return say("اختار شعبتك الأول.");
+    if (grade !== "g1" && !track) return say("اختار شعبتك الأول.");
     if (!grade) return say("اختار صفك الدراسي الأول.");
     if (pass.length < 6) return say("كلمة السر لازم ٦ حروف أو أرقام على الأقل.");
     if (pass !== pass2) return say("كلمتين السر مش زي بعض.");
@@ -480,6 +510,7 @@ html.mzk-embed .auth-wrap{margin:14px auto 26px}
       busy($("btnSignup"), false);
       if (result && result.session) {
         var saveTrack = function (token) {
+          if (grade === "g1" || !track) return Promise.resolve();
           return fetch("https://zfxxvxoysxfmpyywtwpv.supabase.co/rest/v1/rpc/set_my_track", {
             method: "POST",
             headers: {
