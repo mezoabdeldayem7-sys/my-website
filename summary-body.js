@@ -16,8 +16,15 @@
 
   var slug = (location.pathname.split("/").pop() || "").toLowerCase().replace(/\.html?$/, "");
 
+  var finished = false;
   function done() {
     try { document.dispatchEvent(new CustomEvent("mzk-sum-ready")); } catch (e) {}
+  }
+  function finish(fn) {
+    if (finished) return;
+    finished = true;
+    try { fn(); } catch (e) {}
+    done();
   }
   function say(text) {
     host.innerHTML = '<p style="padding:56px 0;text-align:center;color:#aeb9c9;' +
@@ -30,43 +37,94 @@
     } catch (e) { return null; }
   }
 
-  var session = readSession();
-  if (!session) { say("سجّل الدخول عشان تشوف المختصر."); done(); return; }
-
-  var ctrl = null, timer = null;
-  var opts = {
-    method: "POST",
-    headers: {
-      apikey: SUPABASE_KEY,
-      Authorization: "Bearer " + session.access_token,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({ p_slug: slug })
-  };
-  if (typeof AbortController === "function") {
-    ctrl = new AbortController();
-    opts.signal = ctrl.signal;
-    timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 15000);
-  }
-
   function fail() {
-    say("مش قادر أحمّل المختصر دلوقتي. حدّث الصفحة وجرّب تاني.");
-    done();
+    finish(function () {
+      say("مش قادر أحمّل المختصر دلوقتي. حدّث الصفحة وجرّب تاني.");
+    });
   }
 
-  fetch(SUPABASE_URL + "/rest/v1/rpc/get_summary_page", opts).then(function (res) {
-    if (timer) clearTimeout(timer);
-    if (!res.ok) { fail(); return; }
-    return res.text().then(function (text) {
-      var d = null;
-      try { d = text ? JSON.parse(text) : null; } catch (e) {}
-      if (d && d.ok && d.body) { host.innerHTML = d.body; done(); return; }
-      if (d && d.error === "locked") {
-        say("المختصر ده مدفوع. افتحه من صفحة المختصرات.");
-        done();
-        return;
+  /* التوكن اللي في الذاكرة ممكن يكون قديم (الجلسة بتتجدد مع تحميل الصفحة).
+     بنسيب auth.js يجدده الأول، وبعدين نقرا النسخة الجديدة. */
+  function refreshSession() {
+    var fn = window.MzkAuth && window.MzkAuth.refresh;
+    if (typeof fn !== "function") return Promise.resolve(readSession());
+    return Promise.resolve().then(function () { return fn(); }).then(function (s) {
+      return s && s.access_token ? s : readSession();
+    }, function () { return readSession(); });
+  }
+
+  function needsRefresh(s) {
+    return !s.expires_at || s.expires_at - 120000 <= Date.now();
+  }
+
+  function currentSession() {
+    var s = readSession();
+    if (!s) return Promise.resolve(null);
+    if (needsRefresh(s)) return refreshSession();
+    return Promise.resolve(s);
+  }
+
+  function call(token) {
+    var ctrl = null, timer = null;
+    var opts = {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: "Bearer " + token,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ p_slug: slug })
+    };
+    if (typeof AbortController === "function") {
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 15000);
+    }
+    return fetch(SUPABASE_URL + "/rest/v1/rpc/get_summary_page", opts).then(function (res) {
+      if (timer) clearTimeout(timer);
+      return res.text().then(function (text) {
+        var d = null;
+        try { d = text ? JSON.parse(text) : null; } catch (e) {}
+        return { ok: res.ok, status: res.status, data: d };
+      });
+    });
+  }
+
+  function apply(r) {
+    if (r && r.ok && r.data && r.data.ok && r.data.body) {
+      finish(function () { host.innerHTML = r.data.body; });
+      return true;
+    }
+    if (r && r.ok && r.data && r.data.error === "locked") {
+      finish(function () { say("المختصر ده مدفوع. افتحه من صفحة المختصرات."); });
+      return true;
+    }
+    return false;
+  }
+
+  /* لو الصفحة قعدت أكتر من ٢٥ ثانية من غير نتيجة، منسيبش الطالب على «بيتحمّل» */
+  setTimeout(function () { if (!finished) fail(); }, 25000);
+
+  currentSession().then(function (s) {
+    if (!s) {
+      finish(function () { say("سجّل الدخول عشان تشوف المختصر."); });
+      return;
+    }
+    call(s.access_token).then(function (r) {
+      if (apply(r)) return;
+      /* 401 معناها إن التوكن كان قديم وقت التحميل: نجدده ونحاول مرة واحدة */
+      if (r && r.status === 401) {
+        return refreshSession().then(function (s2) {
+          if (!s2) {
+            finish(function () { say("سجّل الدخول عشان تشوف المختصر."); });
+            return;
+          }
+          return call(s2.access_token).then(function (r2) {
+            if (!apply(r2)) fail();
+          }, fail);
+        }, fail);
       }
       fail();
     }, fail);
-  }, function () { if (timer) clearTimeout(timer); fail(); });
+  }, fail);
 })();
