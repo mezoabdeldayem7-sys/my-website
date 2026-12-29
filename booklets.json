@@ -199,12 +199,15 @@
   "status": "soon"
  },
  {
-  "id": "soon-s2-tawheed",
+  "id": "tawheed-sec2",
   "title": "ملزمة ليلة الامتحان — التوحيد",
   "subject": "التوحيد",
   "grade": "تانية ثانوي أزهر",
   "group": "شرعية",
-  "status": "soon"
+  "pages": 67,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/tawheed-sec2.png",
+  "storage": "tawheed-sec2/booklet.pdf",
+  "price": 20
  },
  {
   "id": "soon-s2-mantiq",
