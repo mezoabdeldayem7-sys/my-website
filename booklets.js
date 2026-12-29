@@ -97,7 +97,20 @@
 
   function scopeOf(id) { return "booklet:" + id; }
 
+  function gradeCodeOf(b) {
+    var g = (b && b.grade) || "";
+    if (g.indexOf("أولى") >= 0) return "g1";
+    if (g.indexOf("تانية") >= 0) return "g2";
+    if (g.indexOf("تالتة") >= 0) return "g3";
+    return "";
+  }
+  function otherGrade(b) {
+    return !!(access.grade && gradeCodeOf(b) && gradeCodeOf(b) !== access.grade);
+  }
+
   function entitled(id) {
+    var bb = booklets.filter(function (x) { return x.id === id; })[0];
+    if (!access.admin && otherGrade(bb)) return false;
     if (access.admin || access.bundle) return true;
     return !!(access.scopes && access.scopes[scopeOf(id)]);
   }
@@ -188,6 +201,7 @@
   }
 
   function readyCard(b) {
+    var wrong = !access.admin && otherGrade(b);
     var open = entitled(b.id);
     var d = open ? daysLeft(endsFor(b.id)) : null;
     var chips = '<span class="chip">' + esc(b.subject || "") + "</span>" +
@@ -203,9 +217,11 @@
       '<div class="chips">' + chips + "</div>" +
       '<div class="price-line">' + ar(b.price_egp || 20) + " جنيه · داخلة في باقة الـ" + ar(access.bundle_price || 150) + "</div>" +
       '<div class="foot">' +
-      (open
-        ? '<button class="btn primary" type="button" data-open="' + esc(b.id) + '">افتح الملزمة</button>'
-        : '<button class="btn primary" type="button" data-pay="' + esc(b.id) + '">افتحها بـ' + ar(b.price_egp || 20) + " جنيه</button>") +
+      (wrong
+        ? '<span class="chip" style="opacity:.9">مش لصفك</span>'
+        : (open
+          ? '<button class="btn primary" type="button" data-open="' + esc(b.id) + '">افتح الملزمة</button>'
+          : '<button class="btn primary" type="button" data-pay="' + esc(b.id) + '">افتحها بـ' + ar(b.price_egp || 20) + " جنيه</button>")) +
       "</div></div></article>";
   }
 
@@ -249,7 +265,8 @@
     call(path, { method: "POST", token: s.access_token, body: { expiresIn: 3600 } }).then(function (res) {
       if (btn) { btn.disabled = false; btn.textContent = old; }
       if (!res || !res.ok || !res.data || !res.data.signedURL) {
-        alert("مش قادر أفتح الملزمة دلوقتي. حدّث الصفحة وجرّب تاني، ولو المشكلة مستمرة كلّمنا على واتساب.");
+        if (!access.admin && otherGrade(b)) alert("الملزمة دي مش لصفك. ملازم كل صف لوحدها — ارجع لصفحة ملازم صفك.");
+      else alert("مش قادر أفتح الملزمة دلوقتي. حدّث الصفحة وجرّب تاني، ولو المشكلة مستمرة كلّمنا على واتساب.");
         return;
       }
       var url = SUPABASE_URL + "/storage/v1" + res.data.signedURL;
