@@ -1162,6 +1162,11 @@ function mountUsers(container) {
         <div><h2 style="margin:0">إدارة الطلاب</h2><div class="smallmuted">ابحث بالاسم أو الإيميل، شوف بيانات كل حساب، واقفله لو محتاج. «حذف من السجل» بيشيل الحساب من القايمة دي بس — الحساب نفسه بيفضل شغال.</div></div>
         <button class="btn secondary" id="${p}-refresh" type="button">تحديث</button>
       </div>
+      <div class="grade-tabs" id="${p}-gtabs" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px">
+        <button class="gtab active" data-g="g3" type="button">الثالث الثانوي</button>
+        <button class="gtab" data-g="g2" type="button">الثاني الثانوي</button>
+        <button class="gtab" data-g="g1" type="button">الأول الثانوي</button>
+      </div>
       <div class="list-toolbar" style="grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr)">
         <input id="${p}-search" type="search" placeholder="ابحث بالاسم أو الإيميل أو الموبايل…" autocomplete="off">
         <select id="${p}-filter">
@@ -1215,6 +1220,7 @@ function mountUsers(container) {
   let rows = [];
   let query = "";
   let typing = null;
+  let gradeTab = "g3";   /* تالتة افتراضي */
   const adminIds = new Set();
   /* الحسابات اللي اتشالت من السجل: مش بتظهر في القايمة ولا في العدادات */
   let hiddenRows = [];
@@ -1245,16 +1251,31 @@ function mountUsers(container) {
 
     /* الحسابات المش في السجل مبتدخلش القايمة ولا العدادات */
     const inRegister = rows.filter(r => !hiddenIds.has(String(r.id)));
+    const gOf = r => (r.grade || "g3");
+    const inGrade = inRegister.filter(r => gOf(r) === gradeTab);
 
-    const shown = inRegister.filter(r => {
+    /* أعداد كل صف على التابات */
+    const gtabs = $(`${p}-gtabs`);
+    if (gtabs) {
+      const cnt = { g1: 0, g2: 0, g3: 0 };
+      inRegister.forEach(r => { const g = gOf(r); if (cnt[g] != null) cnt[g]++; });
+      const label = { g3: "الثالث الثانوي", g2: "الثاني الثانوي", g1: "الأول الثانوي" };
+      gtabs.querySelectorAll("[data-g]").forEach(b => {
+        const g = b.dataset.g;
+        b.textContent = label[g] + " (" + num(cnt[g]) + ")";
+        b.classList.toggle("active", g === gradeTab);
+      });
+    }
+
+    const shown = inGrade.filter(r => {
       if (filter !== "all" && (r.status || "active") !== filter) return false;
       if (!q) return true;
       return ((r.full_name || "") + " " + (r.email || "") + " " + (r.phone || "")).toLowerCase().includes(q);
     });
 
-    $(`${p}-cAll`).textContent = num(inRegister.length);
-    $(`${p}-cActive`).textContent = num(inRegister.filter(r => (r.status || "active") === "active").length);
-    $(`${p}-cBanned`).textContent = num(inRegister.filter(r => r.status === "banned").length);
+    $(`${p}-cAll`).textContent = num(inGrade.length);
+    $(`${p}-cActive`).textContent = num(inGrade.filter(r => (r.status || "active") === "active").length);
+    $(`${p}-cBanned`).textContent = num(inGrade.filter(r => r.status === "banned").length);
     const cHidden = $(`${p}-cHidden`);
     if (cHidden) cHidden.textContent = hiddenOk ? num(hiddenRows.length) : "—";
 
@@ -1274,6 +1295,7 @@ function mountUsers(container) {
         r.governorate ? `<span class="st-chip">${esc(r.governorate)}</span>` : "",
         r.school ? `<span class="st-chip">${esc(r.school)}</span>` : "",
         r.track ? `<span class="st-chip">${esc(TRACK_LABEL[r.track] || r.track)}</span>` : '<span class="st-chip warn">مفيش شعبة</span>',
+        `<span class="st-chip">${esc(GRADE_LABEL[gOf(r)] || "الثالث الثانوي")}</span>`,
       ].filter(Boolean).join("");
       return `<article class="st-card">
         <div class="st-top">
@@ -1293,6 +1315,12 @@ function mountUsers(container) {
             ${TRACK_OPTIONS.map(([v, l]) => `<option value="${v}" ${r.track === v ? "selected" : ""}>${l}</option>`).join("")}
           </select>
           <button class="st-btn" data-savetrack="${esc(r.id)}" type="button">حفظ الشعبة</button>
+          <select data-grade="${esc(r.id)}" style="max-width:140px">
+            <option value="g3" ${gOf(r) === "g3" ? "selected" : ""}>الثالث الثانوي</option>
+            <option value="g2" ${gOf(r) === "g2" ? "selected" : ""}>الثاني الثانوي</option>
+            <option value="g1" ${gOf(r) === "g1" ? "selected" : ""}>الأول الثانوي</option>
+          </select>
+          <button class="st-btn" data-savegrade="${esc(r.id)}" type="button">حفظ الصف</button>
           <button class="st-btn" data-results="${esc(r.id)}" data-name="${esc(r.full_name || r.email || "")}" type="button">النتائج</button>
           <button class="st-btn" data-pass="${esc(r.id)}" type="button">كلمة السر</button>
           <button class="st-btn ${banned ? "ok" : "danger"}" data-id="${esc(r.id)}" data-act="${banned ? "unban" : "ban"}" type="button">${banned ? "فك الحظر" : "حظر الحساب"}</button>
@@ -1301,6 +1329,29 @@ function mountUsers(container) {
         </div>
       </article>`;
     }).join("");
+
+    const gt = $(`${p}-gtabs`);
+    if (gt) gt.querySelectorAll("[data-g]").forEach(b => {
+      b.addEventListener("click", () => { gradeTab = b.dataset.g; render(); });
+    });
+
+    list.querySelectorAll("[data-savegrade]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const id = btn.dataset.savegrade;
+        const sel = list.querySelector(`[data-grade="${id}"]`);
+        const val = sel ? sel.value : "";
+        if (!val) return;
+        btn.disabled = true;
+        try {
+          const { data, error } = await sb.rpc("admin_set_student_grade", { p_user_id: id, p_grade: val });
+          if (error) throw error;
+          if (data && data.ok === false) throw new Error(data.error || "failed");
+          toast("اتغير الصف");
+          logAction("تغيير صف", "", GRADE_LABEL[val] || val);
+          await load();
+        } catch (e) { btn.disabled = false; toast(describe(e), "error"); }
+      });
+    });
 
     list.querySelectorAll("[data-act]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -2538,6 +2589,7 @@ let booted = false;
 
 /* =================  أكواد الاشتراك  ================= */
 const TRACK_LABEL = { sci_general: "علمي عام", lit_general: "أدبي عام", sci_azhar: "علمي أزهر", lit_azhar: "أدبي أزهر" };
+const GRADE_LABEL = { g3: "الثالث الثانوي", g2: "الثاني الثانوي", g1: "الأول الثانوي" };
 const TRACK_OPTIONS = [["sci_general", "علمي عام"], ["lit_general", "أدبي عام"], ["sci_azhar", "علمي أزهر"], ["lit_azhar", "أدبي أزهر"]];
 
 const BANKS = [
