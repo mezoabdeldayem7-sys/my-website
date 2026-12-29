@@ -347,12 +347,15 @@
   "status": "soon"
  },
  {
-  "id": "soon-s2-history",
+  "id": "history-sec2",
   "title": "ملزمة ليلة الامتحان — التاريخ",
   "subject": "التاريخ",
   "grade": "تانية ثانوي أزهر",
   "group": "مواد عامة",
-  "status": "soon"
+  "pages": 25,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/history-sec2.png",
+  "storage": "history-sec2/booklet.pdf",
+  "price": 20
  },
  {
   "id": "soon-s2-ict",
