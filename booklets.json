@@ -46,7 +46,7 @@
   "subject": "المنطق",
   "grade": "أولى ثانوي أزهر",
   "group": "شرعية",
-  "pages": 48,
+  "pages": 16,
   "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/mantiq-sec1.png",
   "storage": "mantiq-sec1/booklet.pdf",
   "price": 20
@@ -153,7 +153,7 @@
   "subject": "اللغة الفرنسية",
   "grade": "أولى ثانوي أزهر",
   "group": "مواد عامة",
-  "pages": 24,
+  "pages": 19,
   "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/french-sec1.png",
   "storage": "french-sec1/booklet.pdf",
   "price": 20
@@ -230,7 +230,7 @@
   "subject": "النحو",
   "grade": "تانية ثانوي أزهر",
   "group": "عربية",
-  "pages": 53,
+  "pages": 27,
   "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/nahw-sec2.png",
   "storage": "nahw-sec2/booklet_n.pdf",
   "price": 20
@@ -373,12 +373,15 @@
   "status": "soon"
  },
  {
-  "id": "soon-s2-psych",
+  "id": "psych-sec2",
   "title": "ملزمة ليلة الامتحان — علم النفس والاجتماع",
   "subject": "علم النفس والاجتماع",
   "grade": "تانية ثانوي أزهر",
   "group": "مواد عامة",
   "track": "أدبي",
-  "status": "soon"
+  "pages": 29,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/psych-sec2.png",
+  "storage": "psych-sec2/booklet.pdf",
+  "price": 20
  }
 ]
