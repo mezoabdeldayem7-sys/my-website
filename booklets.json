@@ -8,5 +8,15 @@
     "price": 20,
     "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/fiqh-hanafi-sec1.png",
     "storage": "fiqh-hanafi-sec1/booklet.pdf"
+  },
+  {
+    "id": "islamic-culture-sec1",
+    "title": "ملزمة ليلة الامتحان — الثقافة الإسلامية",
+    "subject": "الثقافة الإسلامية",
+    "grade": "أولى ثانوي أزهر",
+    "pages": 29,
+    "price": 20,
+    "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/islamic-culture-sec1.png",
+    "storage": "islamic-culture-sec1/booklet.pdf"
   }
 ]
