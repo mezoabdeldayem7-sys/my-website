@@ -278,8 +278,20 @@ function loadBoard(){
 }
 
 /* ---------- التشغيل ---------- */
+function guestView(){
+  var b=document.getElementById("btnMsg");
+  b.textContent="تسجيل الدخول";
+  b.onclick=function(){ location.href="auth.html"; };
+  document.getElementById("msgText").innerHTML="جاري تحميل بطولة النهاردة…";
+  show("view-msg");
+  rpc("championship_state").then(function(st){
+    document.getElementById("msgText").innerHTML="بطولة النهاردة: <b style='color:var(--gold)'>"+st.subject+"</b> — "+ar(st.total)+" سؤال.<br>البدء الساعة <b style='color:var(--gold)'>٨:٠٠ مساءً</b>.<br>سجّل دخولك عشان تشارك وتنافس على لقب اليوم.";
+  }).catch(function(){
+    document.getElementById("msgText").innerHTML="البطولة القادمة الساعة <b style='color:var(--gold)'>٨:٠٠ مساءً</b>.<br>سجّل دخولك عشان تشارك وتنافس على لقب اليوم.";
+  });
+}
 function boot(){
-  if(!session()){ location.replace("auth.html"); return; }
+  if(!session()){ guestView(); return; }
   rpc("championship_state").then(function(st){
     state.ch=st; state.offset=Date.now()-new Date(st.now).getTime();
     state.attempt=st.attempt;
@@ -293,7 +305,13 @@ function boot(){
       box.innerHTML="<h3 style='margin:0 0 8px;color:var(--gold)'>لقب اليوم السابق</h3><div style='font-size:20px;font-weight:900'>"+t.name+"</div><p class='sub' style='margin:4px 0 0'>بطل بطولة "+t.subject+" · "+d+"</p>";
       box.classList.remove("hide");
     }).catch(function(){});
-  }).catch(function(e){ msg("تعذر تحميل البطولة: "+e.message); });
+  }).catch(function(e){
+    if(/jwt|token|401|expired/i.test(e.message||"")){
+      try{ localStorage.removeItem(SESSION_KEY); }catch(_){}
+      guestView(); return;
+    }
+    msg("تعذر تحميل البطولة: "+e.message);
+  });
 }
 
 document.getElementById("btnStart").onclick=function(){
