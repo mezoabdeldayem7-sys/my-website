@@ -48,5 +48,15 @@
     "price": 20,
     "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/balagha-sec1.png",
     "storage": "balagha-sec1/booklet.pdf"
+  },
+  {
+    "id": "science-sec1",
+    "title": "ملزمة ليلة الامتحان — العلوم المتكاملة",
+    "subject": "العلوم المتكاملة",
+    "grade": "أولى ثانوي أزهر",
+    "pages": 20,
+    "price": 20,
+    "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/science-sec1.png",
+    "storage": "science-sec1/booklet.pdf"
   }
 ]
