@@ -60,6 +60,8 @@
     if (!grid) return;
     var note = document.getElementById("gradeEmpty");
     var any = [].slice.call(grid.querySelectorAll(".subject-card")).some(function (c) { return !c.hidden; });
+    var strip = document.querySelector("#subjects .feature-strip");
+    if (strip) strip.hidden = !any;
     if (any) { if (note) note.hidden = true; return; }
     if (!note) {
       note = document.createElement("p");
