@@ -30,7 +30,7 @@
   "pages": 39,
   "price": 20,
   "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/hadith-sec1.png",
-  "storage": "hadith-sec1/booklet.pdf"
+  "storage": "hadith-sec1/booklet_had.pdf"
  },
  {
   "id": "soon-s1-tawheed",
@@ -270,7 +270,7 @@
   "track": "أدبي",
   "pages": 17,
   "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/arud-sec2.png",
-  "storage": "arud-sec2/booklet.pdf",
+  "storage": "arud-sec2/booklet (1).pdf",
   "price": 20
  },
  {
