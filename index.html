@@ -379,19 +379,6 @@ img{max-width:100% !important}
 <h2 data-i18n-html-en="School <span>subjects</span>">المواد <span>الدراسية</span></h2>
 <p>اختار المادة اللي عايز تذاكرها، وهتلاقي محتواها متجمع في مكان واحد.</p>
 </div>
-<div id="gradeSwitch" class="grade-switch" hidden>
-  <span class="gs-label">اعرض مواد:</span>
-  <button type="button" data-grade="g3">الثالث الثانوي</button>
-  <button type="button" data-grade="g2">الثاني الثانوي</button>
-  <button type="button" data-grade="g1">الأول الثانوي</button>
-</div>
-<style>
-.grade-switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
-.grade-switch .gs-label{color:var(--muted);font-size:14px;margin-inline-end:4px}
-.grade-switch button{font-family:inherit;font-size:14px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--text);cursor:pointer;transition:.2s}
-.grade-switch button:hover{border-color:rgba(233,196,106,.55)}
-.grade-switch button.on{background:var(--gold);color:#141008;border-color:var(--gold)}
-</style>
 <div class="cards subject-cards">
 <article data-track="sci" data-tracks="sci_general sci_azhar" data-system="both" data-branch="sci" class="card subject-card">
   <div class="card-icon">⚛️</div>
@@ -635,13 +622,13 @@ img{max-width:100% !important}
 <p>أدوات تساعدك على التطبيق والاستكشاف بجانب مذاكرتك.</p>
 </div>
 <div class="cards">
-<article class="card">
+<article class="card" data-hide-grades="g1 g2">
 <div class="card-icon">🔬</div>
 <h3>المعمل الافتراضي</h3>
 <p>استكشف التجارب والمحاكاة، وغيّر القيم وشاهد كيف تتغير النتائج.</p>
 <a class="card-link" href="lab.html">دخول المعمل ←</a>
 </article>
-<article class="card">
+<article class="card" data-hide-grades="g1 g2">
 <div class="card-icon">🧬</div>
 <h3>معمل الأحياء</h3>
 <p>جسم الإنسان بمجسم ثلاثي الأبعاد: دوّر، شيل الطبقات، ودوس على أي عضو تعرف اسمه ووظيفته.</p>

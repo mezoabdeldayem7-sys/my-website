@@ -83,25 +83,71 @@
       var list = (el.getAttribute("data-hide-grades") || "").split(/\s+/);
       el.classList.toggle("hide-for-grade", list.indexOf(shown) !== -1);
     });
+
+    /* الإعلان اللي بيغطي الشاشة والإعلانات اللي بتتحقن بالجافاسكريبت:
+       بنقفلها من المصدر (ads.js و interstitial.js بيحترموا data-no-ads / data-no-interstitial) */
+    var noAds = (shown === "g1" || shown === "g2");
+    var root = document.documentElement;
+    if (noAds) {
+      root.setAttribute("data-no-ads", "");
+      root.setAttribute("data-no-interstitial", "");
+      var inter = document.getElementById("site-interstitial");
+      if (inter && inter.parentNode) {
+        inter.parentNode.removeChild(inter);
+        root.style.overflow = "";
+        if (document.body) document.body.style.paddingLeft = "";
+      }
+    } else {
+      root.removeAttribute("data-no-ads");
+      root.removeAttribute("data-no-interstitial");
+    }
+  }
+
+  /* سويتشر الصف: مش ظاهر للطالب خلاص.
+     الأدمن بس هو اللي بيقدر يشوف صف تاني، وده من اللينك: ?grade=g1 / ?grade=g2 / ?grade=g3 */
+  function urlGrade() {
+    try {
+      var g = new URLSearchParams(location.search).get("grade");
+      return (g && GRADES.indexOf(g) !== -1) ? g : "";
+    } catch (e) { return ""; }
   }
 
   function setupSwitch() {
     var box = document.getElementById("gradeSwitch");
-    if (!box) return;
-    var isAdmin = (GRADE === "all");
-    box.hidden = !isAdmin;
-    if (!isAdmin) return;
-    var btns = box.querySelectorAll("button[data-grade]");
-    [].forEach.call(btns, function (b) {
-      b.classList.toggle("on", b.getAttribute("data-grade") === ADMIN_GRADE);
+    var wanted = urlGrade();
+    if (GRADE !== "all" || !wanted) {
+      if (box && box.parentNode) box.parentNode.removeChild(box);
+      return;
+    }
+    if (!box) {
+      var grid = document.querySelector("#subjects .subject-cards");
+      if (!grid || !grid.parentNode) return;
+      box = document.createElement("div");
+      box.id = "gradeSwitch";
+      box.style.cssText = "display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px";
+      var lbl = document.createElement("span");
+      lbl.textContent = "اعرض مواد:";
+      lbl.style.cssText = "color:var(--muted);font-size:14px;margin-inline-end:4px";
+      box.appendChild(lbl);
+      [["g3", "الثالث الثانوي"], ["g2", "الثاني الثانوي"], ["g1", "الأول الثانوي"]].forEach(function (pair) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("data-grade", pair[0]);
+        b.textContent = pair[1];
+        box.appendChild(b);
+      });
+      grid.parentNode.insertBefore(box, grid);
+    }
+    [].forEach.call(box.querySelectorAll("button[data-grade]"), function (b) {
+      var on = b.getAttribute("data-grade") === ADMIN_GRADE;
+      b.style.cssText = "font-family:inherit;font-size:14px;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;border:1px solid " +
+        (on ? "var(--gold)" : "var(--border)") + ";background:" + (on ? "var(--gold)" : "var(--panel)") +
+        ";color:" + (on ? "#141008" : "var(--text)");
       if (b.__wired) return;
       b.__wired = true;
       b.addEventListener("click", function () {
         ADMIN_GRADE = b.getAttribute("data-grade") || "g3";
-        filterCards();
-        emptyState();
-        applyHideGrades();
-        setupSwitch();
+        filterCards(); emptyState(); applyHideGrades(); setupSwitch();
       });
     });
   }
@@ -109,6 +155,8 @@
   function apply(track, grade) {
     if (VALID.indexOf(track) !== -1) CURRENT = track;
     if (grade === "all" || GRADES.indexOf(grade) !== -1) GRADE = grade;
+    var ug = urlGrade();
+    if (ug) ADMIN_GRADE = ug;
     filterCards();
     emptyState();
     applyHideGrades();
