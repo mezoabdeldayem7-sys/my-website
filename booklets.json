@@ -28,5 +28,15 @@
     "price": 20,
     "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/english-sec1.png",
     "storage": "english-sec1/booklet.pdf"
+  },
+  {
+    "id": "sarf-sec1",
+    "title": "ملزمة ليلة الامتحان — الصرف",
+    "subject": "الصرف",
+    "grade": "أولى ثانوي أزهر",
+    "pages": 23,
+    "price": 20,
+    "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/sarf-sec1.png",
+    "storage": "sarf-sec1/booklet.pdf"
   }
 ]
