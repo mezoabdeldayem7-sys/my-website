@@ -341,42 +341,7 @@ if('IntersectionObserver' in window){
   sections.forEach(section=>observer.observe(section));
 }
 </script>
-<script>
-const quizForm=document.getElementById('quizForm');
-if(quizForm){
-const resultBox=document.getElementById('quiz-result');
-const gradeButton=document.getElementById('gradeQuiz');
-const resetButton=document.getElementById('resetQuiz');
-const correctAnswers={"q1": {"value": "b", "why": "لما مستوى الملف يبقى موازي للمجال، العمودي عليه يبقى عمودي على المجال (θ = 90°)، فالعزم = BIAN وأقصى قيمة."}, "q2": {"value": "a", "why": "m = IAN، فالوحدة أمبير × متر مربع = A·m². أما N·m فهي وحدة العزم τ."}, "q3": {"value": "a", "why": "m = IAN = 2 × 0.02 × 50 = 2 A·m²."}, "q4": {"value": "b", "why": "في وضع الاتزان مستوى الملف عمودي على المجال، فأكبر عدد من خطوط الفيض بيخترق الملف (فيض أقصى)، والعمودي موازٍ للمجال فالعزم صفر."}, "q5": {"value": "c", "why": "τ = BIAN، فمضاعفة التيار ومضاعفة عدد اللفات مع بعض بيدينا 2 × 2 = 4 أمثال العزم."}, "q6": {"value": "b", "why": "العزم المغناطيسي متجه عمودي على مستوى الملف، واتجاهه بيتحدد بقاعدة اليد اليمنى للفات."}};
-const TOTAL=Object.keys(correctAnswers).length;
 
-function gradeQuiz(){
-  let score=0,answered=0,details='';
-  Object.keys(correctAnswers).forEach((name,index)=>{
-    const selected=quizForm.querySelector('input[name="'+name+'"]:checked');
-    if(selected) answered++;
-    const isCorrect=Boolean(selected&&selected.value===correctAnswers[name].value);
-    if(isCorrect) score++;
-    const status=isCorrect
-      ? '<span style="color:#43c98b;font-weight:bold">إجابة صحيحة ✓</span>'
-      : '<span style="color:#ff7373;font-weight:bold">'+(selected?'إجابة غير صحيحة ✗':'لم تتم الإجابة')+'</span>';
-    details+='<div style="margin-top:9px;padding-top:9px;border-top:1px solid #ffffff14">'+
-      '<strong>سؤال '+(index+1)+':</strong> '+status+
-      '<div class="quiz-feedback">'+correctAnswers[name].why+'</div></div>';
-  });
-  const percent=Math.round((score/TOTAL)*100);
-  resultBox.style.display='block';
-  resultBox.innerHTML='<strong>نتيجتك: '+score+' من '+TOTAL+' ('+percent+'%)</strong>'+
-    '<div class="quiz-feedback">'+(answered<TOTAL?'فيه أسئلة لم تتم الإجابة عليها. ':'')+
-    (score===TOTAL?'ممتاز، الدرس متثبت عندك 👏':'راجع الأجزاء اللي غلطت فيها من الصفحة فوق ثم أعد الاختبار.')+
-    '</div>'+details;
-  resultBox.scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-function resetQuiz(){quizForm.reset();resultBox.style.display='none';resultBox.innerHTML='';}
-gradeButton.addEventListener('click',gradeQuiz);
-resetButton.addEventListener('click',resetQuiz);
-}
-</script>
 <script type="module" src="visitor-tracker.js"></script>
     <script src="progress.js"></script>
     <script src="site-analytics.js" defer></script>

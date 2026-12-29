@@ -370,42 +370,7 @@ if('IntersectionObserver' in window){
   sections.forEach(section=>observer.observe(section));
 }
 </script>
-<script>
-const quizForm=document.getElementById('quizForm');
-if(quizForm){
-const resultBox=document.getElementById('quiz-result');
-const gradeButton=document.getElementById('gradeQuiz');
-const resetButton=document.getElementById('resetQuiz');
-const correctAnswers={"q1": {"value": "b", "why": "المجزئ بيتوصل على التوازي علشان ياخد أكبر نصيب من التيار، ولازم يكون صغير جدًا علشان مقاومة الأميتر الكلية تفضل صغيرة."}, "q2": {"value": "a", "why": "R_s = I_g R_g/(I − I_g) = (5×10⁻³ × 2)/9.995 ≈ 0.001 Ω."}, "q3": {"value": "b", "why": "المضاعف متصل على التوالي مع الجلفانومتر، فالمقاومة الكلية = R_g + R_m، وتساوي أيضًا V/I_g."}, "q4": {"value": "b", "why": "لما R_x = 0 تبقى المقاومة الكلية أصغر ما يمكن، فالتيار أقصى ما يمكن، والمؤشر عند أقصى انحراف اللي معاير على صفر أوم."}, "q5": {"value": "c", "why": "العلاقة I = V/(R+R_x) علاقة عكسية غير خطية، فالتدريج عكسي وغير منتظم."}, "q6": {"value": "a", "why": "الأميتر المثالي مقاومته صفر علشان مايأثرش على التيار (بيتوصل على التوالي)، والفولتميتر المثالي مقاومته لا نهائية علشان مايسحبش تيار (بيتوصل على التوازي)."}};
-const TOTAL=Object.keys(correctAnswers).length;
 
-function gradeQuiz(){
-  let score=0,answered=0,details='';
-  Object.keys(correctAnswers).forEach((name,index)=>{
-    const selected=quizForm.querySelector('input[name="'+name+'"]:checked');
-    if(selected) answered++;
-    const isCorrect=Boolean(selected&&selected.value===correctAnswers[name].value);
-    if(isCorrect) score++;
-    const status=isCorrect
-      ? '<span style="color:#43c98b;font-weight:bold">إجابة صحيحة ✓</span>'
-      : '<span style="color:#ff7373;font-weight:bold">'+(selected?'إجابة غير صحيحة ✗':'لم تتم الإجابة')+'</span>';
-    details+='<div style="margin-top:9px;padding-top:9px;border-top:1px solid #ffffff14">'+
-      '<strong>سؤال '+(index+1)+':</strong> '+status+
-      '<div class="quiz-feedback">'+correctAnswers[name].why+'</div></div>';
-  });
-  const percent=Math.round((score/TOTAL)*100);
-  resultBox.style.display='block';
-  resultBox.innerHTML='<strong>نتيجتك: '+score+' من '+TOTAL+' ('+percent+'%)</strong>'+
-    '<div class="quiz-feedback">'+(answered<TOTAL?'فيه أسئلة لم تتم الإجابة عليها. ':'')+
-    (score===TOTAL?'ممتاز، الدرس متثبت عندك 👏':'راجع الأجزاء اللي غلطت فيها من الصفحة فوق ثم أعد الاختبار.')+
-    '</div>'+details;
-  resultBox.scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-function resetQuiz(){quizForm.reset();resultBox.style.display='none';resultBox.innerHTML='';}
-gradeButton.addEventListener('click',gradeQuiz);
-resetButton.addEventListener('click',resetQuiz);
-}
-</script>
 <script type="module" src="visitor-tracker.js"></script>
     <script src="progress.js"></script>
     <script src="site-analytics.js" defer></script>

@@ -248,42 +248,7 @@ details.sol[open] summary{margin-bottom:8px}
 
 <a class="back-button" href="ch8.html">→ رجوع لصفحة الباب</a>
 </main></div>
-<script>
-const quizForm=document.getElementById('quizForm');
-if(quizForm){
-const resultBox=document.getElementById('quiz-result');
-const gradeButton=document.getElementById('gradeBtn');
-const resetButton=document.getElementById('resetBtn');
-const correctAnswers={"q1": {"value": "a", "why": "5 = 1×2⁰ + 0×2¹ + 1×2² = 1 + 4، يعني 101."}, "q2": {"value": "b", "why": "AND هي الضرب المنطقي: الخرج 1 فقط لو كل المدخلات 1."}, "q3": {"value": "c", "why": "NOT بتعكس الدخل: 0 تصبح 1 و 1 تصبح 0."}, "q4": {"value": "a", "why": "D/A معناه Digital to Analog: من الأرقام الثنائية إلى جهد أو تيار تناظري."}, "q5": {"value": "c", "why": "طالما المستوى واضح، الضوضاء الصغيرة بتتم إهمالها فالإشارة الرقمية أقاوم للضوضاء."}};
-const TOTAL=Object.keys(correctAnswers).length;
 
-function gradeQuiz(){
-  let score=0,answered=0,details='';
-  Object.keys(correctAnswers).forEach((name,index)=>{
-    const selected=quizForm.querySelector('input[name="'+name+'"]:checked');
-    if(selected) answered++;
-    const isCorrect=Boolean(selected&&selected.value===correctAnswers[name].value);
-    if(isCorrect) score++;
-    const status=isCorrect
-      ? '<span style="color:#43c98b;font-weight:bold">إجابة صحيحة ✓</span>'
-      : '<span style="color:#ff7373;font-weight:bold">'+(selected?'إجابة غير صحيحة ✗':'لم تتم الإجابة')+'</span>';
-    details+='<div style="margin-top:9px;padding-top:9px;border-top:1px solid #ffffff14">'+
-      '<strong>سؤال '+(index+1)+':</strong> '+status+
-      '<div class="quiz-feedback">'+correctAnswers[name].why+'</div></div>';
-  });
-  const percent=Math.round((score/TOTAL)*100);
-  resultBox.style.display='block';
-  resultBox.innerHTML='<strong>نتيجتك: '+score+' من '+TOTAL+' ('+percent+'%)</strong>'+
-    '<div class="quiz-feedback">'+(answered<TOTAL?'فيه أسئلة لم تتم الإجابة عليها. ':'')+
-    (score===TOTAL?'ممتاز، الدرس متثبت عندك 👏':'راجع الأجزاء اللي غلطت فيها من الصفحة فوق ثم أعد الاختبار.')+
-    '</div>'+details;
-  resultBox.scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-function resetQuiz(){quizForm.reset();resultBox.style.display='none';resultBox.innerHTML='';}
-gradeButton.addEventListener('click',gradeQuiz);
-resetButton.addEventListener('click',resetQuiz);
-}
-</script>
 <footer class="footer">جميع الحقوق محفوظة © 2026 · منصة التعلم</footer>
 
 <script src="theme.js"></script>
