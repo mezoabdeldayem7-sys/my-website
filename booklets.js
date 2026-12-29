@@ -398,7 +398,21 @@
       .catch(function () { booklets = []; return booklets; });
   }
 
+  function adminAllLink() {
+    if (!access.admin) return;
+    var bar = document.querySelector(".top-in");
+    if (!bar || bar.querySelector("[data-all-link]")) return;
+    var a = document.createElement("a");
+    a.className = "back";
+    a.href = "booklets-all.html";
+    a.setAttribute("data-all-link", "1");
+    a.textContent = "كل الصفوف";
+    var box = bar.querySelector("span[style]") || bar;
+    box.insertBefore(a, box.firstChild);
+  }
+
   function renderAll() {
+    adminAllLink();
     renderTracks();
     renderBundle();
     renderGrid();

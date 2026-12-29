@@ -145,12 +145,15 @@
   "storage": "english-sec1/booklet.pdf"
  },
  {
-  "id": "soon-s1-french",
+  "id": "french-sec1",
   "title": "ملزمة ليلة الامتحان — اللغة الفرنسية",
   "subject": "اللغة الفرنسية",
   "grade": "أولى ثانوي أزهر",
   "group": "مواد عامة",
-  "status": "soon"
+  "pages": 24,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/french-sec1.png",
+  "storage": "french-sec1/booklet.pdf",
+  "price": 20
  },
  {
   "id": "soon-s1-history",
@@ -213,12 +216,15 @@
   "status": "soon"
  },
  {
-  "id": "soon-s2-nahw",
+  "id": "nahw-sec2",
   "title": "ملزمة ليلة الامتحان — النحو",
   "subject": "النحو",
   "grade": "تانية ثانوي أزهر",
   "group": "عربية",
-  "status": "soon"
+  "pages": 43,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/nahw-sec2.png",
+  "storage": "nahw-sec2/booklet_n.pdf",
+  "price": 20
  },
  {
   "id": "soon-s2-sarf",
@@ -253,13 +259,16 @@
   "status": "soon"
  },
  {
-  "id": "soon-s2-arud",
+  "id": "arud-sec2",
   "title": "ملزمة ليلة الامتحان — العروض والقافية",
   "subject": "العروض والقافية",
   "grade": "تانية ثانوي أزهر",
   "group": "عربية",
   "track": "أدبي",
-  "status": "soon"
+  "pages": 17,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/arud-sec2.png",
+  "storage": "arud-sec2/booklet.pdf",
+  "price": 20
  },
  {
   "id": "physics-sec2",
@@ -274,13 +283,16 @@
   "storage": "physics-sec2/booklet.pdf"
  },
  {
-  "id": "soon-s2-chemistry",
+  "id": "chemistry-sec2",
   "title": "ملزمة ليلة الامتحان — الكيمياء",
   "subject": "الكيمياء",
   "grade": "تانية ثانوي أزهر",
   "group": "مواد عامة",
   "track": "علمي",
-  "status": "soon"
+  "pages": 34,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/chemistry-sec2.png",
+  "storage": "chemistry-sec2/booklet_c.pdf",
+  "price": 20
  },
  {
   "id": "puremath-sec2",
@@ -304,12 +316,15 @@
   "status": "soon"
  },
  {
-  "id": "soon-s2-english",
+  "id": "english-sec2",
   "title": "ملزمة ليلة الامتحان — اللغة الإنجليزية",
   "subject": "اللغة الإنجليزية",
   "grade": "تانية ثانوي أزهر",
   "group": "مواد عامة",
-  "status": "soon"
+  "pages": 23,
+  "cover": "https://zfxxvxoysxfmpyywtwpv.supabase.co/storage/v1/object/public/ad-images/booklets/english-sec2.png",
+  "storage": "english-sec2/booklet_e.pdf",
+  "price": 20
  },
  {
   "id": "soon-s2-french",
