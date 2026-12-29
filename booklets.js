@@ -308,12 +308,19 @@
   }
 
   function loadBooklets() {
-    var s = readSession();
-    var headers = { apikey: SUPABASE_KEY };
-    if (s && s.access_token) headers.Authorization = "Bearer " + s.access_token;
-    return fetch(SUPABASE_URL + "/rest/v1/booklets?select=id,title,subject,grade,pages,price_egp,cover_url,file_path&published=eq.true&order=sort.asc,created_at.asc", { headers: headers })
+    /* الملازم بتتقرا من booklets.json — إضافة ملزمة جديدة = سطر واحد في الملف ده، من غير أي تعديل في الصفحة */
+    return fetch("booklets.json?v=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.json(); })
-      .then(function (rows) { booklets = Array.isArray(rows) ? rows : []; return booklets; })
+      .then(function (rows) {
+        booklets = (Array.isArray(rows) ? rows : []).filter(function (b) { return b && b.id && b.title; })
+          .map(function (b) {
+            b.price_egp = b.price != null ? b.price : (b.price_egp != null ? b.price_egp : 20);
+            b.file_path = b.storage || b.file_path || "";
+            b.cover_url = b.cover || b.cover_url || "";
+            return b;
+          });
+        return booklets;
+      })
       .catch(function () { booklets = []; return booklets; });
   }
 
