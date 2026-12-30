@@ -139,7 +139,8 @@
   function renderBundle() {
     var box = document.getElementById("bundleBox");
     if (!box) return;
-    if (access.free) { box.hidden = true; box.style.display = "none"; return; }   /* الملازم مجانية: مفيش كارت باقة */
+    if (access.free) { box.hidden = true; box.style.display = "none"; payNote(false); return; }   /* الملازم مجانية: مفيش كارت باقة */
+    payNote(true);
     var ready = visible().filter(function (b) { return b.status !== "soon"; });
     if (!ready.length) { box.hidden = true; box.style.display = "none"; return; }
     box.hidden = false; box.style.display = "";
@@ -441,7 +442,13 @@
     return !(g === "g1" || g === "g2");
   }
 
+  function payNote(show) {
+    var n = document.querySelector(".note");
+    if (n) n.style.display = show ? "" : "none";
+  }
+
   function renderBlocked() {
+    payNote(false);
     var box = document.getElementById("bundleBox");
     if (box) { box.hidden = true; box.style.display = "none"; }
     var tr = document.getElementById("tracks");
