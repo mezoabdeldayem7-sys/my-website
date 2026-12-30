@@ -121,6 +121,8 @@
 
   /* ---------- الرسم ---------- */
   function visible() {
+    /* الأدمن بيشوف كل الملازم في أي صفحة: مفيش فلتر صف ولا شعبة */
+    if (access.admin) return booklets.slice();
     return booklets.filter(function (b) {
       if (PAGE_GRADE && (b.grade || "").trim() !== PAGE_GRADE) return false;
       if (PAGE_TRACKS.length) {
