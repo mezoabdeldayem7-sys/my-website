@@ -367,6 +367,7 @@
           if (err === "pending") say("عندك طلب مستني المراجعة بالفعل.");
           else if (err === "bad_number") say("اكتب الرقم اللي حوّلت منه صح.");
           else if (err === "banned") say("حسابك موقوف على مذكرة.");
+          else if (err === "no_grade") say("الباقة دي بتفتح ملازم صفك. صفك مش متسجل عندنا — كلّم الإدارة تحدد صفك الأول.");
           else if (err === "not_logged_in") location.href = "auth.html";
           else say("مش قادر أبعت الطلب دلوقتي. جرّب تاني.");
         });
