@@ -19,7 +19,7 @@
   var currentTrack = PAGE_TRACKS[0] || "";
 
   var booklets = [];
-  var access = { logged: false, admin: false, bundle: false, bundle_ends_at: null, scopes: {}, grade: null, bundle_price: 150, vodafone: "", instapay: "", note: "" };
+  var access = { logged: false, admin: false, bundle: false, bundle_ends_at: null, scopes: {}, grade: null, free: false, bundle_price: 150, vodafone: "", instapay: "", note: "" };
 
   function esc(v) {
     return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
@@ -111,7 +111,7 @@
   function entitled(id) {
     var bb = booklets.filter(function (x) { return x.id === id; })[0];
     if (!access.admin && otherGrade(bb)) return false;
-    if (access.admin || access.bundle) return true;
+    if (access.admin || access.free || access.bundle) return true;
     return !!(access.scopes && access.scopes[scopeOf(id)]);
   }
   function endsFor(id) {
@@ -139,6 +139,7 @@
   function renderBundle() {
     var box = document.getElementById("bundleBox");
     if (!box) return;
+    if (access.free) { box.hidden = true; return; }   /* الملازم مجانية: مفيش كارت باقة */
     var ready = visible().filter(function (b) { return b.status !== "soon"; });
     if (!ready.length) { box.hidden = true; return; }
     box.hidden = false;
@@ -208,7 +209,8 @@
     var d = open ? daysLeft(endsFor(b.id)) : null;
     var chips = '<span class="chip">' + esc(b.subject || "") + "</span>" +
       (b.pages ? '<span class="chip">' + ar(b.pages) + " صفحة</span>" : "") +
-      (open ? '<span class="chip open">' + (d !== null && d > 0 ? "مفتوحة · فاضل " + ar(d) + " يوم" : "مفتوحة") + "</span>" : "");
+      (access.free && !wrong ? '<span class="chip open">مجانية</span>'
+        : (open ? '<span class="chip open">' + (d !== null && d > 0 ? "مفتوحة · فاضل " + ar(d) + " يوم" : "مفتوحة") + "</span>" : ""));
     var cov = b.cover_url
       ? '<img src="' + esc(b.cover_url) + '" alt="' + esc(b.title) + '" loading="lazy">'
       : '<div class="covph">مذكرة</div>';
@@ -217,7 +219,7 @@
       '<div class="bd">' +
       "<h3>" + esc(b.title) + "</h3>" +
       '<div class="chips">' + chips + "</div>" +
-      '<div class="price-line">' + ar(b.price_egp || 20) + " جنيه · داخلة في باقة الـ" + ar(access.bundle_price || 150) + "</div>" +
+      (access.free ? "" : '<div class="price-line">' + ar(b.price_egp || 20) + " جنيه · داخلة في باقة الـ" + ar(access.bundle_price || 150) + "</div>") +
       '<div class="foot">' +
       (wrong
         ? '<span class="chip" style="opacity:.9">مش لصفك</span>'
@@ -381,7 +383,7 @@
   function loadAccess() {
     var s = readSession();
     if (!s) {
-      access = { logged: false, admin: false, bundle: false, bundle_ends_at: null, scopes: {}, grade: null, bundle_price: 150, vodafone: "", instapay: "", note: "" };
+      access = { logged: false, admin: false, bundle: false, bundle_ends_at: null, scopes: {}, grade: null, free: false, bundle_price: 150, vodafone: "", instapay: "", note: "" };
       return Promise.resolve(access);
     }
     return call("/rest/v1/rpc/my_booklets_access", { method: "POST", token: s.access_token, body: {} }).then(function (res) {
@@ -392,6 +394,7 @@
         access.bundle = !!d.bundle;
         access.bundle_ends_at = d.bundle_ends_at || null;
         access.scopes = d.scopes || {};
+        access.free = !!d.free;
       access.grade = d.grade || null;
         if (d.bundle_price != null) access.bundle_price = d.bundle_price;
         access.vodafone = d.vodafone || access.vodafone;
@@ -432,8 +435,30 @@
     box.insertBefore(a, box.firstChild);
   }
 
+  function blockedGrade() {
+    if (!access.logged || access.admin) return false;
+    var g = access.grade || "";
+    return !(g === "g1" || g === "g2");
+  }
+
+  function renderBlocked() {
+    var box = document.getElementById("bundleBox");
+    if (box) box.hidden = true;
+    var tr = document.getElementById("tracks");
+    if (tr) tr.hidden = true;
+    var list = document.getElementById("list");
+    if (!list) return;
+    list.innerHTML = '<div class="empty" style="max-width:560px;margin:40px auto;padding:26px 22px;border:1px solid rgba(233,196,106,.35);border-radius:18px;line-height:2;text-align:center">' +
+      '<div style="font-size:34px;margin-bottom:8px">📚</div>' +
+      '<h2 style="margin:0 0 8px;font-size:20px;color:#e9c46a">الملازم لأولى وتانية ثانوي بس</h2>' +
+      '<p style="margin:0;font-size:14px">الصفحة دي فيها ملازم أولى وتانية ثانوي، وصفك مش من ضمنهم. ارجع للرئيسية وكمّل من مواد صفك.</p>' +
+      '<p style="margin-top:14px"><a href="index.html" style="display:inline-block;padding:10px 18px;border-radius:12px;background:#e9c46a;color:#141008;text-decoration:none;font-weight:bold">الرجوع للرئيسية</a></p>' +
+      '</div>';
+  }
+
   function renderAll() {
     adminAllLink();
+    if (blockedGrade()) { renderBlocked(); return; }
     renderTracks();
     renderBundle();
     renderGrid();
