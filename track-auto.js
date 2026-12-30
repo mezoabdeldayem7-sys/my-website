@@ -41,6 +41,8 @@
     document.querySelectorAll(".subject-card").forEach(function (card) {
       /* فلتر الصف: الكارت من غير data-grades = تالتة (عشان مانكسرش حاجة) */
       var glist = (card.getAttribute("data-grades") || "g3").trim();
+      /* كارت الملازم لأولى وتانية بس — تالتة مش بتشوفه */
+      if (card.id === "bookletsCard") glist = "g1 g2";
       var shown = (GRADE === "all") ? ADMIN_GRADE : GRADE;
       var gradeOk = (shown === "all") || glist.split(/\s+/).indexOf(shown) !== -1;
       if (!gradeOk) { card.hidden = true; return; }
