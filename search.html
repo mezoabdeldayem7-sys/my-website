@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="guard.js"></script>
+    <script src="mzk-guard.js?v=1" defer></script>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b11">
+<title>بحث في الموقع — مذكرة</title>
+<meta name="description" content="دوّر على أي درس أو مختصر أو سؤال في الموقع كله: اكتب كلمة أو اسم درس أو جزء من سؤال.">
+<style>
+:root{
+  --bg:#080b11;--panel:#111824;--panel2:#151e2b;--text:#f4f6fa;--muted:#aeb9c9;
+  --gold:#e9c46a;--gold2:#c89b3c;--border:rgba(233,196,106,.20);
+  --shadow:0 18px 50px rgba(0,0,0,.35);--mark:rgba(233,196,106,.28)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,"Noto Sans Arabic",sans-serif;line-height:1.8;color:var(--text);
+  background:radial-gradient(ellipse at 80% -10%,rgba(185,139,39,.12),transparent 42%),var(--bg)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(820px,94%);margin:auto}
+
+/* ---------- الهيدر ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(8,11,17,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:var(--gold)}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;
+  background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:17px;font-weight:800}
+.top-actions{display:flex;align-items:center;gap:8px}
+.top-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 13px;
+  border:1px solid var(--border);border-radius:999px;background:var(--panel);font-size:14px;color:var(--muted)}
+.top-link:hover{background:var(--gold);color:#111}
+
+/* ---------- صندوق البحث ---------- */
+.hero{padding:22px 0 4px}
+.hero h1{margin:0 0 4px;font-size:23px;line-height:1.35}
+.hero h1 span{color:var(--gold)}
+.hero p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.sbox{position:sticky;top:60px;z-index:25;display:flex;align-items:center;gap:8px;
+  background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:6px 8px 6px 12px;
+  box-shadow:var(--shadow)}
+.sbox:focus-within{border-color:rgba(233,196,106,.6)}
+.sbox .mag{display:grid;place-items:center;color:var(--gold);flex:0 0 auto}
+.sbox input{flex:1 1 auto;min-width:0;background:none;border:0;outline:none;color:var(--text);
+  font-family:inherit;font-size:16px;padding:11px 2px}
+.sbox input::placeholder{color:#7c8798}
+.sbox input::-webkit-search-cancel-button{display:none}
+.clear{display:none;flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);
+  background:var(--panel2);color:var(--muted);font-family:inherit;font-size:15px;cursor:pointer}
+.clear.on{display:grid;place-items:center}
+.clear:hover{color:#111;background:var(--gold)}
+
+/* ---------- فلاتر ---------- */
+.chips{display:flex;gap:7px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 13px;
+  border:1px solid var(--border);border-radius:999px;background:var(--panel);color:var(--muted);
+  font-family:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.chip b{font-weight:700;color:var(--gold);font-size:12.5px}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#141008;font-weight:700}
+.chip.on b{color:#141008}
+.chip[hidden]{display:none}
+
+/* ---------- الاقتراحات ---------- */
+.suggest{padding:18px 0 0}
+.suggest h2{font-size:14px;color:var(--muted);font-weight:700;margin:0 0 9px}
+.tries{display:flex;flex-wrap:wrap;gap:8px}
+.try{border:1px dashed rgba(233,196,106,.35);background:rgba(233,196,106,.06);color:#f2e3b6;
+  border-radius:999px;padding:7px 13px;font-family:inherit;font-size:13.5px;cursor:pointer}
+.try:hover{background:rgba(233,196,106,.16)}
+
+/* ---------- النتايج ---------- */
+.out{padding:6px 0 60px}
+.group{margin:22px 0 0}
+.ghead{display:flex;align-items:center;gap:9px;margin:0 0 10px}
+.ghead h2{margin:0;font-size:15.5px;color:var(--gold);font-weight:800}
+.ghead .n{font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--border);
+  border-radius:999px;padding:1px 9px}
+.ghead .rule{flex:1 1 auto;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.hit{display:block;background:var(--panel);border:1px solid var(--border);border-radius:15px;
+  padding:13px 15px;margin:0 0 9px;transition:.18s}
+.hit:hover{border-color:rgba(233,196,106,.5);transform:translateY(-1px)}
+.hit-top{display:flex;align-items:flex-start;gap:9px}
+.hit-ico{flex:0 0 auto;width:29px;height:29px;display:grid;place-items:center;border-radius:9px;
+  background:rgba(233,196,106,.10);border:1px solid var(--border);color:var(--gold)}
+.hit h3{margin:0;font-size:15.5px;line-height:1.55;font-weight:700;color:var(--text)}
+.hit .meta{margin:5px 0 0;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dot{width:3px;height:3px;border-radius:50%;background:#55606f;display:inline-block}
+.q-hit h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hit .snip{margin:7px 0 0;font-size:13.5px;color:#c3cddb;line-height:1.85;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+mark{background:var(--mark);color:#ffe9ab;border-radius:4px;padding:0 2px}
+.badge{font-size:11.5px;border-radius:999px;padding:1px 8px;border:1px solid var(--border);color:var(--muted)}
+.badge.lock{border-color:rgba(233,196,106,.45);color:#f2e3b6;background:rgba(233,196,106,.10)}
+.locked-card{background:linear-gradient(180deg,#131b28,#0d1420);border:1px solid rgba(233,196,106,.32);
+  border-radius:15px;padding:13px 15px;margin:0 0 9px;display:flex;align-items:center;gap:11px}
+.locked-card .lk{display:grid;place-items:center;color:var(--gold);flex:0 0 auto}
+.locked-card b{display:block;font-size:14.5px;color:#ffdf83}
+.locked-card span{font-size:12.5px;color:var(--muted)}
+.locked-card .go{margin-inline-start:auto;font-size:12.5px;color:#141008;background:var(--gold);
+  border-radius:10px;padding:6px 12px;font-weight:700;white-space:nowrap}
+
+/* ---------- حالات ---------- */
+.state{text-align:center;padding:34px 10px;color:var(--muted)}
+.state .big{display:flex;justify-content:center;color:var(--gold);margin-bottom:10px;opacity:.85}
+.state b{display:block;color:var(--text);font-size:16px;margin-bottom:5px}
+.state p{margin:0;font-size:13.5px;line-height:1.9}
+.skel{height:74px;border-radius:15px;margin:0 0 9px;
+  background:linear-gradient(100deg,var(--panel) 30%,var(--panel2) 50%,var(--panel) 70%);
+  background-size:220% 100%;animation:sh 1.1s linear infinite}
+@keyframes sh{0%{background-position:120% 0}100%{background-position:-40% 0}}
+.foot{margin:26px 0 0;text-align:center;font-size:12.5px;color:#7c8798}
+.foot a{color:var(--gold)}
+
+/* ---------- لايت مود ---------- */
+body.light-mode{--bg:#f4f6fa;--panel:#fff;--panel2:#eef2f7;--text:#172033;--muted:#5c6879;
+  --gold:#a77b20;--border:rgba(167,123,32,.24);--mark:rgba(233,196,106,.45);
+  background:radial-gradient(ellipse at 80% -10%,rgba(203,157,58,.14),transparent 45%),var(--bg)}
+body.light-mode .topbar{background:rgba(244,246,250,.94)}
+body.light-mode .q-hit h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hit .snip{color:#3c4757}
+body.light-mode mark{color:#5a3d00}
+body.light-mode .sbox input::placeholder{color:#8d97a6}
+body.light-mode .locked-card{background:linear-gradient(180deg,#fff8e6,#fff)}
+
+/* ---------- شاشات أكبر ---------- */
+@media(min-width:700px){
+  .wrap{width:min(880px,90%)}
+  .hero{padding:34px 0 6px}
+  .hero h1{font-size:29px}
+  .hero p{font-size:15px}
+  .sbox input{font-size:17px}
+  .hit{padding:15px 18px}
+  .hit h3{font-size:16.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">م</span> مذكرة</a>
+    <nav class="top-actions">
+      <a class="top-link" href="index.html">الرئيسية</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>دوّر في <span>الموقع كله</span></h1>
+    <p>اكتب اسم درس، أو كلمة من الشرح، أو جزء من سؤال.</p>
+
+    <form class="sbox" id="sForm" role="search" autocomplete="off">
+      <span class="mag" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+      </span>
+      <input id="q" type="search" name="q" enterkeyhint="search" inputmode="search"
+             placeholder="مثال: المقاومة الكهربية" aria-label="كلمة البحث" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="clear" id="clearBtn" type="button" aria-label="مسح البحث">✕</button>
+    </form>
+
+    <div class="chips" id="chips" role="tablist" aria-label="تصفية النتايج">
+      <button class="chip on" data-g="all" role="tab" aria-selected="true">الكل <b id="c-all"></b></button>
+      <button class="chip" data-g="q" role="tab" aria-selected="false">أسئلة <b id="c-q"></b></button>
+      <button class="chip" data-g="lesson" role="tab" aria-selected="false">دروس <b id="c-lesson"></b></button>
+      <button class="chip" data-g="summary" role="tab" aria-selected="false">مختصرات <b id="c-summary"></b></button>
+      <button class="chip" data-g="bank" role="tab" aria-selected="false">بنوك أسئلة <b id="c-bank"></b></button>
+      <button class="chip" data-g="exam" role="tab" aria-selected="false">اختبارات <b id="c-exam"></b></button>
+      <button class="chip" data-g="material" role="tab" aria-selected="false">صفحات مواد <b id="c-material"></b></button>
+    </div>
+  </section>
+
+  <section class="suggest" id="suggest">
+    <h2>جرّب تدوّر على</h2>
+    <div class="tries" id="tries"></div>
+  </section>
+
+  <section class="out" id="out" aria-live="polite"></section>
+</main>
+
+<script src="theme.js"></script>
+<script src="search.js?v=1"></script>
+<script src="site-analytics.js" defer></script>
+</body>
+</html>

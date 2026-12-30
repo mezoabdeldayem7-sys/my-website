@@ -435,6 +435,21 @@
   } catch (e) {}
 })();
 
+/* محمّل أيقونة البحث في الهيدر — الكود نفسه في site-search.js */
+(function () {
+  "use strict";
+  try {
+    if (window.__mzkSearchIcon || window.__mzkSearchLoader) return;
+    window.__mzkSearchLoader = 1;
+    var f = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    if (f === "search.html" || f === "admin.html" || f === "auth.html" || f === "maintenance.html") return;
+    var s = document.createElement("script");
+    s.src = "site-search.js?v=1";
+    s.defer = true;
+    (document.head || document.documentElement).appendChild(s);
+  } catch (e) {}
+})();
+
 /* محمّل إصلاح ترتيب المعادلات (bidi) — الكود نفسه في bidi-fix.js
    عشان الصفحات اللي مش بتحمّل theme.js تقدر تحمّله لوحدها. */
 (function () {
