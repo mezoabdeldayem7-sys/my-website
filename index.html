@@ -302,76 +302,7 @@ img{max-width:100% !important}
 <br>
 
 <div id="ads-home-top" class="ad-slot" aria-label="إعلانات" data-hide-grades="g1 g2"></div>
-<section class="section" id="championship" style="display:none" data-hide-grades="g1 g2">
-  <div style="max-width:980px;margin:0 auto">
-    <a href="championship.html" id="champCard" style="display:block;text-decoration:none;color:inherit;background:linear-gradient(160deg,#1b1f2d,#141824 60%);border:1px solid #4a3f1e;border-radius:18px;padding:20px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-        <div style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#e7bd45,#c99a24);color:#141008;font-weight:800;font-size:13px;border-radius:999px;padding:6px 14px">🏆 بطولة اليوم</div>
-        <div id="champChips" style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:#9aa3b8"></div>
-      </div>
-      <h3 style="margin:14px 0 6px;font-size:24px;font-weight:900;color:#eef1f7" id="champTitle">بطولة الساعة ٨</h3>
-      <p style="margin:0 0 14px;color:#9aa3b8;font-size:14.5px" id="champSub">٢٠ سؤال · ١٠ دقايق · كل الطلاب بيحلوا نفس الأسئلة في نفس الوقت</p>
-      <div style="display:flex;align-items:baseline;gap:12px;justify-content:center;margin:6px 0 16px">
-        <b id="champCount" style="font-size:40px;font-weight:900;color:#e7bd45;font-variant-numeric:tabular-nums">--:--:--</b>
-        <span id="champCountLabel" style="color:#9aa3b8;font-size:13.5px">باقي على البدء</span>
-      </div>
-      <div style="display:block;text-align:center;border-radius:14px;padding:14px;font-size:16px;font-weight:800;background:linear-gradient(135deg,#e7bd45,#c99a24);color:#141008" id="champBtn">افتح البطولة</div>
-      <p style="margin:12px 0 0;text-align:center;color:#9aa3b8;font-size:12.5px" id="champNote"></p>
-    </a>
-  </div>
-</section>
-<script>
-(function(){
-  var SB="https://zfxxvxoysxfmpyywtwpv.supabase.co", KEY="sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
-  var AR="٠١٢٣٤٥٦٧٨٩";
-  function ar(n){ return String(n).replace(/\d/g,function(d){return AR[+d];}); }
-  function pad(n){ return (n<10?"0":"")+n; }
-  var s=null; try{ s=JSON.parse(localStorage.getItem("mzk.auth.v1")||"null"); }catch(e){}
-  if(!s || !s.access_token) return;
-  fetch(SB+"/rest/v1/rpc/championship_state",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+s.access_token},body:"{}"})
-    .then(function(r){ return r.ok?r.json():null; })
-    .then(function(st){
-      if(!st) return;
-      var sec=document.getElementById("championship");
-      if(!sec) return;
-      sec.style.display="block";
-      var title=document.getElementById("champTitle"), sub=document.getElementById("champSub"),
-          btn=document.getElementById("champBtn"), note=document.getElementById("champNote"),
-          chips=document.getElementById("champChips"), cnt=document.getElementById("champCount"),
-          lbl=document.getElementById("champCountLabel");
-      if(st.allowed===false){
-        title.textContent="بطولة النهاردة: "+st.subject;
-        sub.textContent="مش ضمن شعبتك";
-        cnt.textContent="—"; lbl.textContent="";
-        btn.textContent="اعرف بطولتك الجاية";
-        note.textContent=st.next?("بطولتك الجاية في مادة "+st.next.subject):"";
-        return;
-      }
-      title.textContent="بطولة اليوم · "+st.subject;
-      chips.innerHTML="<span>٢٠ سؤال</span><span>·</span><span>١٠ دقايق</span><span>·</span><span>"+ar(st.players||0)+" لاعب</span>";
-      var start=new Date(st.starts_at).getTime(), end=new Date(st.ends_at).getTime(),
-          off=Date.now()-new Date(st.now).getTime();
-      if(st.attempt && st.attempt.submitted){
-        btn.textContent="شوف لوحة اليوم"; lbl.textContent="خلصت محاولتك"; cnt.textContent="—";
-        note.textContent="نتيجتك: "+ar(st.attempt.score||0)+" من "+ar(st.total);
-        return;
-      }
-      if(st.attempt){ btn.textContent="كمّل البطولة"; lbl.textContent="محاولتك شغالة"; }
-      else if(Date.now()-off < start){ btn.textContent="افتح البطولة"; lbl.textContent="باقي على البدء"; }
-      else if(Date.now()-off >= end){ btn.textContent="شوف لوحة اليوم"; lbl.textContent="البطولة خلصت"; cnt.textContent="—"; }
-      else { btn.textContent="ابدأ البطولة"; lbl.textContent="باقي على الإغلاق"; }
-      var target=(Date.now()-off < start)?start:end;
-      function draw(){
-        var left=target-(Date.now()-off);
-        if(left<0){ cnt.textContent="00:00:00"; return; }
-        var t=Math.floor(left/1000);
-        cnt.textContent=pad(Math.floor(t/3600))+":"+pad(Math.floor((t%3600)/60))+":"+pad(t%60);
-        setTimeout(draw,1000);
-      }
-      draw();
-    }).catch(function(){});
-})();
-</script>
+<!-- البطولة اليومية متوقفة (بطلب ميزو 31 ديسمبر 2026) -->
 <section class="section section-alt" id="subjects">
 <div class="container">
 <div class="section-head">

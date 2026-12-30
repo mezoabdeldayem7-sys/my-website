@@ -339,6 +339,10 @@ document.getElementById("btnNext").onclick=function(){
 document.getElementById("btnHome").onclick=function(){ location.href="index.html"; };
 document.getElementById("btnMsg").onclick=function(){ location.href="index.html"; };
 
+/* البطولة اليومية متوقفة (بطلب ميزو 31 ديسمبر 2026): الصفحة مقفولة ومفيش إنشاء تلقائي.
+   الكود الأصلي موجود في git history، وكود الدالة championship_ensure محفوظ في جدول championship_feature_backup. */
+document.querySelector(".wrap").innerHTML = '<div class="card"><div class="badge">🏆 البطولة اليومية</div><h1>البطولة متوقفة حاليًا</h1><p class="sub">بطولات مذكرة اليومية اتقفلت مؤقتًا. هنعلن على الموقع لو رجعت تاني.</p><a class="btn" href="index.html" style="display:block;text-align:center;text-decoration:none">رجوع للرئيسية</a></div>';
+return;
 boot();
 })();
 </script>
