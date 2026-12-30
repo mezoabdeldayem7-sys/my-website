@@ -139,10 +139,10 @@
   function renderBundle() {
     var box = document.getElementById("bundleBox");
     if (!box) return;
-    if (access.free) { box.hidden = true; return; }   /* الملازم مجانية: مفيش كارت باقة */
+    if (access.free) { box.hidden = true; box.style.display = "none"; return; }   /* الملازم مجانية: مفيش كارت باقة */
     var ready = visible().filter(function (b) { return b.status !== "soon"; });
-    if (!ready.length) { box.hidden = true; return; }
-    box.hidden = false;
+    if (!ready.length) { box.hidden = true; box.style.display = "none"; return; }
+    box.hidden = false; box.style.display = "";
     var p = document.getElementById("bundlePrice");
     if (p) p.textContent = ar(access.bundle_price || 150) + " جنيه";
     var btn = document.getElementById("bundleBtn");
@@ -443,7 +443,7 @@
 
   function renderBlocked() {
     var box = document.getElementById("bundleBox");
-    if (box) box.hidden = true;
+    if (box) { box.hidden = true; box.style.display = "none"; }
     var tr = document.getElementById("tracks");
     if (tr) tr.hidden = true;
     var list = document.getElementById("list");
