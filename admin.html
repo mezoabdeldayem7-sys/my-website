@@ -599,6 +599,53 @@ body.light-mode .dash-dot{stroke:#fff}
           <div id="visitorMessage" class="notice hidden" role="status"></div>
           <p class="smallmuted">ملاحظة: العداد يحسب مرات فتح الصفحات التي تحتوي على كود التتبع، وليس عدد الأشخاص المختلفين. يجب تثبيت كود التتبع على كل صفحة تريد احتساب زياراتها.</p>
         </section>
+        <section class="card" style="margin-top:16px" id="bookletsFreeCard">
+          <h2>الملازم</h2>
+          <p class="smallmuted">لما «الملازم مجانية» مفتوحة، أي طالب في أولى أو تانية ثانوي بيفتح ملازم صفه من غير دفع ولا كود. اقفلها ترجع البيع بالباقة والدفع والكروت زي الأول — الجرانتات القديمة مبتتلمسش في الحالتين.</p>
+          <label class="smallmuted" style="display:flex;align-items:center;gap:9px;margin-top:12px;font-size:14px">
+            <input type="checkbox" id="bookletsFreeSwitch" style="width:18px;height:18px">
+            <span>الملازم مجانية لكل طلاب أولى وتانية</span>
+          </label>
+          <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button class="btn" id="bookletsFreeSave" type="button">احفظ</button>
+            <span class="smallmuted" id="bookletsFreeState">—</span>
+          </div>
+          <div class="dash-hint" id="bookletsFreeMsg"></div>
+        </section>
+        <script>
+        (function(){
+          var sb=null;
+          function SB(){ return window.__sb || (typeof supabase!=="undefined"?supabase:null); }
+          function el(id){ return document.getElementById(id); }
+          function msg(t,bad){ var m=el("bookletsFreeMsg"); if(!m) return; m.textContent=t||""; m.classList.toggle("show",!!t); m.style.color=bad?"#e2574c":""; }
+          function state(free){ var s=el("bookletsFreeState"); if(s) s.textContent = free ? "الحالة دلوقتي: مجانية" : "الحالة دلوقتي: بيع ودفع"; }
+          function load(){
+            var s=SB(); if(!s||!s.rpc) return;
+            s.rpc("admin_booklets_settings",{}).then(function(r){
+              if(r.error) throw r.error;
+              var d=r.data||{};
+              el("bookletsFreeSwitch").checked=!!d.free;
+              state(!!d.free);
+            }).catch(function(e){ msg("مقدرتش أقرا الإعداد: "+e.message,true); });
+          }
+          document.addEventListener("DOMContentLoaded",function(){
+            var btn=el("bookletsFreeSave");
+            if(btn) btn.addEventListener("click",function(){
+              var s=SB(); if(!s||!s.rpc) return;
+              var want=!!el("bookletsFreeSwitch").checked;
+              btn.disabled=true;
+              s.rpc("admin_set_booklets_free",{p_free:want}).then(function(r){
+                btn.disabled=false;
+                if(r.error) throw r.error;
+                var free=!!(r.data&&r.data.free);
+                el("bookletsFreeSwitch").checked=free; state(free);
+                msg(free?"اتحفظت: الملازم مجانية دلوقتي.":"اتحفظت: الملازم رجعت بيع ودفع.",false);
+              }).catch(function(e){ btn.disabled=false; msg("مقدرتش أحفظ: "+e.message,true); });
+            });
+            setTimeout(load,1200);
+          });
+        })();
+        </script>
         <section class="card" style="margin-top:16px">
           <h2>إعدادات عامة</h2>
           <p class="smallmuted">سيتم إضافة التحكم في اسم المنصة ومظهرها والروابط العامة ورسائل التنبيه والخصائص العامة في مرحلة لاحقة.</p>
