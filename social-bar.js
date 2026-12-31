@@ -67,9 +67,10 @@
     function css() {
         return [
             ".mzk-sb{--mzk-g:#e9c46a;--mzk-g2:#c99b3c;--mzk-p:#111824;--mzk-p2:#151e2b;--mzk-t:#f4f6fa;--mzk-m:#aeb9c9;--mzk-b:rgba(233,196,106,.20);",
-            "position:relative;z-index:1;margin:0;padding:30px 0 46px;border-top:1px solid var(--mzk-b);",
+            "position:relative;z-index:1;margin:0;padding:30px 0 26px;border-top:1px solid var(--mzk-b);",
             "background:linear-gradient(180deg,rgba(233,196,106,.05),rgba(233,196,106,0) 72%);",
             "color:var(--mzk-t);font-family:inherit;line-height:1.7;text-align:center;-webkit-tap-highlight-color:transparent}",
+            ".mzk-sb + footer{border-top:0}",
 
             ".mzk-sb *{box-sizing:border-box}",
             ".mzk-sb-in{width:min(900px,92%);margin:0 auto}",
@@ -112,7 +113,7 @@
             "body.light-mode .mzk-sb-soon{background:rgba(88,101,121,.08)}",
 
             "@media(max-width:640px){",
-            ".mzk-sb{padding:24px 0 96px}",
+            ".mzk-sb{padding:24px 0 30px}",
             ".mzk-sb-in{width:min(900px,92%)}",
             ".mzk-sb-title{font-size:19px}",
             ".mzk-sb-sub{font-size:13px}",
@@ -186,7 +187,10 @@
             '<div class="mzk-sb-grid">' + cards + "</div>" +
             "</div>";
 
-        document.body.appendChild(wrap);
+        /* الترتيب المطلوب: الكروت ← تابعنا ← الفوتر (مش تحت الفوتر) */
+        var footer = document.querySelector("body > footer") || document.querySelector("footer");
+        if (footer && footer.parentNode) footer.parentNode.insertBefore(wrap, footer);
+        else document.body.appendChild(wrap);
     }
 
     // اللغة: الشريط بيتبع لغة الموقع (عربي / إنجليزي) وبيتبدّل معاها

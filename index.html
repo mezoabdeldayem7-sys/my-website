@@ -70,6 +70,7 @@ nav a:hover,nav a.active{color:var(--gold)}
 .section-head h2 span{color:var(--gold)}
 .section-head p{color:var(--muted);margin:0}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#learning-tools .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
 .card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:20px;padding:24px;transition:.25s;position:relative;overflow:hidden}
 .card:hover{transform:translateY(-5px);border-color:rgba(233,196,106,.55);box-shadow:var(--shadow)}
 .card-icon{width:54px;height:54px;display:grid;place-items:center;font-size:28px;border-radius:16px;background:rgba(233,196,106,.1);border:1px solid var(--border);margin-bottom:17px}
@@ -82,10 +83,18 @@ nav a:hover,nav a.active{color:var(--gold)}
 .subject-card-soon{border-style:dashed}
 .coming-soon{opacity:.72;cursor:default}
 
-.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}
-.feature{display:flex;gap:12px;align-items:center;border:1px solid var(--border);background:var(--panel);padding:16px;border-radius:15px}
-.feature b{color:var(--gold);font-size:20px}
-.feature span{color:var(--muted);font-size:14px}
+.feature-strip{margin-top:34px;padding:22px;border:1px solid rgba(233,196,106,.30);border-radius:22px;background:linear-gradient(160deg,rgba(233,196,106,.09),var(--panel) 62%);box-shadow:var(--shadow)}
+.feature-strip-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.feature-strip-head h3{margin:0;font-size:19px;color:var(--text)}
+.feature-strip-eyebrow{font-size:12.5px;font-weight:800;color:var(--gold);border:1px solid var(--border);background:rgba(233,196,106,.12);border-radius:999px;padding:5px 13px}
+.feature-strip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature{display:flex;gap:12px;align-items:center;border:1px solid var(--border);background:var(--panel2);padding:15px 16px;border-radius:15px}
+.feature b{color:var(--gold);font-size:19px;width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:rgba(233,196,106,.13);border:1px solid rgba(233,196,106,.25)}
+.feature span{color:var(--text);font-size:14.5px}
+/* نص كارت واحد بيتغيّر حسب مسار الطالب: عام / أزهر */
+[data-show-for="azhar"]{display:none}
+html[data-mzk-track="sci_azhar"] [data-show-for="azhar"],html[data-mzk-track="lit_azhar"] [data-show-for="azhar"]{display:block}
+html[data-mzk-track="sci_azhar"] [data-show-for="general"],html[data-mzk-track="lit_azhar"] [data-show-for="general"]{display:none}
 .about-box{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center;background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:30px}
 .profile-wrap{display:grid;place-items:center}
 .profile-badge{width:180px;height:180px;border-radius:50%;border:3px solid var(--gold);background:radial-gradient(circle at 50% 35%,#1b2434,#0b0f17);display:grid;place-items:center;box-shadow:0 0 35px rgba(233,196,106,.13)}
@@ -106,13 +115,17 @@ body.light-mode .hero:before{background:radial-gradient(circle,rgba(203,157,58,.
 body.light-mode .btn-secondary{background:#fff}
 body.light-mode .orbit{border-color:rgba(167,123,32,.25)}
 body.light-mode .orbit:before,body.light-mode .orbit:after{border-color:rgba(167,123,32,.18)}
+@media(max-width:1100px){
+#learning-tools .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:850px){
 .subject-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .hero-grid{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}
 .actions{justify-content:center}.hero-art{min-height:290px}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .about-box{grid-template-columns:1fr;text-align:center}
-.feature-strip{grid-template-columns:1fr}
+.feature-strip-grid{grid-template-columns:1fr}
+.feature-strip{padding:16px}
 }
 @media(max-width:650px){
 .subject-cards{grid-template-columns:1fr}
@@ -123,6 +136,9 @@ nav.open{display:flex}
 .hero-art{min-height:250px}.orbit{width:245px}.atom{font-size:78px}
 .floating{font-size:12px;padding:9px 10px}.float-one{right:0}.float-two{left:0}
 .section{padding:52px 0}.cards{grid-template-columns:1fr}
+#learning-tools .cards{grid-template-columns:1fr}
+.feature-strip{padding:14px}
+.feature-strip-head h3{font-size:17px}
 .card p{min-height:auto}.about-box{padding:22px}
 .callout{flex-direction:column;text-align:center;align-items:stretch}
 .callout .btn{width:100%}
@@ -227,7 +243,10 @@ body.welcome-open{overflow:visible !important}
 .about-copy h2{font-size:15pt !important}
 .about-copy p{font-size:10pt !important;line-height:1.8 !important}
 .profile-badge{width:35mm !important;height:35mm !important}
-.feature-strip{grid-template-columns:repeat(3,1fr) !important;gap:3mm !important;margin-top:4mm !important}
+.feature-strip{display:block !important;margin-top:4mm !important;padding:0 !important;border:0 !important;background:none !important;box-shadow:none !important}
+.feature-strip-grid{grid-template-columns:repeat(3,1fr) !important;gap:3mm !important}
+.feature-strip-head h3{font-size:12pt !important}
+.feature-strip-eyebrow{display:none !important}
 .feature{background:#fff !important;border:1px solid #cfd6e0 !important;padding:3mm !important}
 .feature b{font-size:11pt !important}
 .feature span{font-size:9pt !important}
@@ -326,13 +345,13 @@ img{max-width:100% !important}
 <article data-track="sci" data-tracks="sci_general sci_azhar" data-system="both" data-branch="sci" class="card subject-card">
   <div class="card-icon">🧪</div>
   <h3>الكيمياء</h3>
-  <p>منهج الكيمياء 2027 مقسم أبواب ودروس، مع الشرح والمختصرات والخرائط الذهنية.</p>
+  <p>منهج الكيمياء 2026/2027 مقسم أبواب ودروس، مع الشرح والمختصرات والخرائط الذهنية.</p>
   <a class="card-link" href="chemistry.html">دخول قسم الكيمياء ←</a>
 </article>
 <article data-track="sci" data-tracks="sci_general sci_azhar" data-system="both" data-branch="sci" class="card subject-card">
   <div class="card-icon">🧬</div>
   <h3>الأحياء</h3>
-  <p>منهج الأحياء 2027 مقسم فصول ودروس، مع الشرح والمختصرات وتدريبات على كل درس.</p>
+  <p>منهج الأحياء 2026/2027 مقسم فصول ودروس، مع الشرح والمختصرات وتدريبات على كل درس.</p>
   <a class="card-link" href="biology.html">دخول قسم الأحياء ←</a>
 </article>
 <article data-track="sci" data-tracks="sci_general sci_azhar" data-system="both" data-branch="sci" class="card subject-card">
@@ -344,7 +363,7 @@ img{max-width:100% !important}
 <article data-track="sci" data-tracks="sci_general sci_azhar" data-system="both" data-branch="sci" class="card subject-card">
   <div class="card-icon">📐</div>
   <h3>الرياضيات</h3>
-  <p>منهج الرياضيات 2027: الجبر والهندسة الفراغية والتفاضل والتكامل والاستاتيكا والديناميكا، مع الشرح والمختصرات والخرائط الذهنية والقوانين والأسئلة.</p>
+  <p>منهج الرياضيات 2026/2027 يشمل الجبر والهندسة الفراغية والتفاضل والتكامل والاستاتيكا والديناميكا، مع الشرح والمختصرات والخرائط الذهنية والقوانين والأسئلة.</p>
   <a class="card-link" href="math.html">دخول قسم الرياضيات ←</a>
 </article>
 <article data-track="lit" data-tracks="lit_general lit_azhar" data-system="both" data-branch="lit" class="card subject-card">
@@ -368,7 +387,8 @@ img{max-width:100% !important}
 <article data-track="both" data-tracks="sci_general lit_general sci_azhar lit_azhar" data-system="both" data-branch="both" class="card subject-card">
   <div class="card-icon">🌐</div>
   <h3>اللغة الإنجليزية</h3>
-  <p>١٢ وحدة من كتاب الوزارة + ٦ وحدات Islamic لطلبة الأزهر — كل وحدة في صفحة واحدة.</p>
+  <p data-show-for="general">١٢ وحدة من كتاب الوزارة — كل وحدة في صفحة واحدة.</p>
+  <p data-show-for="azhar">١٢ وحدة من كتاب الوزارة + ٦ وحدات Islamic — كل وحدة في صفحة واحدة.</p>
   <a class="card-link" href="english.html">دخول القسم ←</a>
 </article>
 <article data-track="both" data-tracks="sci_azhar lit_azhar" data-system="azhar" data-branch="both" class="card subject-card">
@@ -682,9 +702,15 @@ img{max-width:100% !important}
 </article>
 </div>
 <div class="feature-strip">
+<div class="feature-strip-head">
+<span class="feature-strip-eyebrow">المميزات</span>
+<h3>إيه اللي هتلاقيه في الموقع؟</h3>
+</div>
+<div class="feature-strip-grid">
 <div class="feature"><b>📖</b><span>شرح ومراجعة للمحتوى الدراسي</span></div>
 <div class="feature"><b>🧮</b><span>قوانين وأمثلة تساعد على التطبيق</span></div>
 <div class="feature"><b>🔬</b><span>تجربة واستكشاف تفاعلي</span></div>
+</div>
 </div>
 </div>
 </section>

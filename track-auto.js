@@ -37,6 +37,34 @@
     } catch (e) { return null; }
   }
 
+  /* علامة المسار على <html> — CSS بيستخدمها لنصوص الكروت (عام / أزهر) */
+  function markTrack() {
+    try {
+      if (CURRENT) document.documentElement.setAttribute("data-mzk-track", CURRENT);
+      else document.documentElement.removeAttribute("data-mzk-track");
+    } catch (e) {}
+  }
+
+  /* توازن شبكة المواد: آخر صف يتوسّط بدل ما كارت يقع لوحده على جنب */
+  function balanceGrid() {
+    var grid = document.querySelector("#subjects .subject-cards");
+    if (!grid) return;
+    var cards = [].slice.call(grid.querySelectorAll(".subject-card")).filter(function (c) { return !c.hidden; });
+    cards.forEach(function (c) { c.style.removeProperty("grid-column"); });
+    if (!cards.length) return;
+    var cols = 1;
+    try {
+      cols = (getComputedStyle(grid).gridTemplateColumns || "").trim().split(/\s+/).filter(Boolean).length || 1;
+    } catch (e) { cols = 1; }
+    var rem = cards.length % cols;
+    if (rem === 0) return;
+    if (cols <= 2) { cards[cards.length - 1].style.gridColumn = "1 / -1"; return; }
+    var start = Math.floor((cols - rem) / 2) + 1;
+    cards.slice(cards.length - rem).forEach(function (c, i) {
+      c.style.gridColumn = (start + i) + " / span 1";
+    });
+  }
+
   function filterCards() {
     document.querySelectorAll(".subject-card").forEach(function (card) {
       /* فلتر الصف: الكارت من غير data-grades = تالتة (عشان مانكسرش حاجة) */
@@ -57,6 +85,7 @@
       var t = (card.getAttribute("data-track") || "both").trim();
       card.hidden = !(t === "both" || (t === "sci" && CURRENT.indexOf("sci_") === 0) || (t === "lit" && CURRENT.indexOf("lit_") === 0));
     });
+    balanceGrid();
   }
 
   function emptyState() {
@@ -156,6 +185,7 @@
 
   function apply(track, grade) {
     if (VALID.indexOf(track) !== -1) CURRENT = track;
+    markTrack();
     if (grade === "all" || GRADES.indexOf(grade) !== -1) GRADE = grade;
     var ug = urlGrade();
     if (ug) ADMIN_GRADE = ug;
@@ -186,6 +216,12 @@
       })
       .catch(function () {});
   }
+
+  var rzTimer = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(balanceGrid, 150);
+  });
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
