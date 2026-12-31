@@ -4272,31 +4272,9 @@ MODS.body={
 })();
 </script>
 
-<script>
-/* تحميل مكتبات three.js عند أول فتح للمجسم فقط — بدل ما تكون جوه الصفحة */
-window.loadB3D=function(cb){
-  if(window.__b3dReady){ try{cb();}catch(e){} return; }
-  window.__b3dQ=window.__b3dQ||[];
-  window.__b3dQ.push(cb);
-  if(window.__b3dLoading) return;
-  window.__b3dLoading=true;
-  var files=["vendor/three-r147.js?v=1","vendor/three-gltf-loader-r147.js?v=1","vendor/three-orbit-controls-r147.js?v=1"];
-  var i=0;
-  (function next(){
-    if(i>=files.length){
-      window.__b3dReady=true;
-      var q=window.__b3dQ||[]; window.__b3dQ=[];
-      q.forEach(function(f){ try{ f(); }catch(e){ if(window.console) console.error("[b3d] boot failed",e); } });
-      return;
-    }
-    var s=document.createElement("script");
-    s.src=files[i++];
-    s.onload=next;
-    s.onerror=next;
-    document.head.appendChild(s);
-  })();
-};
-</script>
+<script src="vendor/three-r147.js?v=1"></script>
+<script src="vendor/three-gltf-loader-r147.js?v=1"></script>
+<script src="vendor/three-orbit-controls-r147.js?v=1"></script>
 
 
 <script>
@@ -4498,12 +4476,7 @@ var CATALOG=[{"key":"hip_l","label":"Hip Joint (L)","system":"joints","color":"#
 <script>
 (function(){
 "use strict";
-var booted=false, booting=false;
-function boot(){
-  if(booted) return;
-  booted=true;
-
-
+if(!window.THREE){ return; }
 var stage=document.getElementById("bodyStage");
 var wrap=document.getElementById("b3dWrap");
 var labelBox=document.getElementById("b3dLabels");
@@ -5234,28 +5207,26 @@ function tick(){
   updateLabels();
 }
 
-window.__b3dShow=show;
+/* اربط مع فتح الفرع */
+function show(){
+  active=true;
+  if(!ready){ startLoad(); return; }
+  resize();
+  stage.classList.add("b3d");
+  setTag();
+  updateLabelSet();
+}
 if(window.MODS&&MODS.body){
+  var prev=MODS.body.show;
+  MODS.body.show=function(){ if(prev) prev.apply(this,arguments); show(); };
   var prevR=MODS.body.resize;
   MODS.body.resize=function(){ if(prevR) prevR.apply(this,arguments); if(ready) resize(); };
 }
 document.addEventListener("visibilitychange",function(){ if(!document.hidden&&ready) resize(); });
 window.addEventListener("pageshow",function(){ if(ready) setTimeout(resize,120); });
-init();
-}
+if((location.hash||"").replace("#","")==="body"){ setTimeout(function(){ if(ready) show(); else startLoad(); },0); }
 
-function openNow(){
-  if(booted){ if(window.__b3dShow) window.__b3dShow(); return; }
-  var ov=document.getElementById("b3dLoad");
-  if(ov) ov.style.display="flex";
-  if(booting) return;
-  booting=true;
-  window.loadB3D(function(){ boot(); if(window.__b3dShow) window.__b3dShow(); });
-}
-if(window.MODS&&MODS.body){
-  var prev=MODS.body.show;
-  MODS.body.show=function(){ if(prev) prev.apply(this,arguments); openNow(); };
-}
-if((location.hash||"").replace("#","")==="body"){ setTimeout(openNow,0); }
+init();
 })();
+
 </script>
