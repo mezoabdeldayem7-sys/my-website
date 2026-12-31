@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="guard.js"></script>
+    <script src="mzk-guard.js?v=1" defer></script>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d15">
+<title>المعمل الافتراضي للأحياء | تالتة ثانوي</title>
+<meta name="description" content="ثماني تجارب تفاعلية، واحدة لكل فصل من كتاب الأحياء لتالتة ثانوي (شعبة علمي علوم).">
+<style>
+:root{
+  --bg:#090d15; --panel:#111927; --panel2:#0b121d; --panel3:#0e1725;
+  --border:#34445a; --border2:#26354a; --line:#2c3d52;
+  --gold:#eac46e; --gold2:#c49b43; --accent:#d5ad59;
+  --text:#eef3fa; --muted:#aab7c9; --dim:#8b9ab0;
+  --ok:#43c98b; --bad:#ff7373; --warn:#e9c46a;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif;line-height:1.8;-webkit-text-size-adjust:100%}
+button{font-family:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.45}
+p{margin:0}
+a{color:var(--gold)}
+
+/* ===== الهيكل العام ===== */
+.shell-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;background:#111927;border-bottom:1px solid #c49b43}
+.shell-brand{color:#eac46e;font-size:20px;font-weight:bold}
+.shell-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.shell-actions button{background:#26364c;color:#fff;border:1px solid #435774;padding:9px 13px;border-radius:8px;cursor:pointer;font-size:13px}
+.shell-actions button:hover{border-color:var(--gold)}
+
+.home-screen{max-width:1180px;margin:0 auto;padding:28px 18px 45px}
+.home-intro{text-align:center;margin:6px auto 26px;max-width:780px}
+.home-intro h1{color:var(--gold);font-size:clamp(25px,4vw,38px);margin:0 0 12px}
+.home-intro p{color:var(--muted);line-height:1.9;margin:0}
+.branch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.branch-card{min-height:168px;text-align:right;padding:18px;border:1px solid var(--border);border-radius:15px;background:linear-gradient(145deg,#172438,#101825);color:var(--text);cursor:pointer;transition:.2s;font:inherit}
+.branch-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.branch-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.branch-icon{font-size:28px;display:block;margin-bottom:10px}
+.branch-card strong{display:block;color:var(--gold);font-size:16px;margin-bottom:6px}
+.branch-card small{display:block;color:var(--muted);line-height:1.7;font-size:12px}
+.branch-card .chap{display:inline-block;font-size:10px;color:#d6b36d;border:1px solid #d5ad5940;background:#d5ad591a;border-radius:6px;padding:2px 7px;margin-bottom:8px}
+
+.quickstart{max-width:1180px;margin:0 auto 22px;padding:18px 20px;border:1px solid #8a713e66;border-radius:16px;background:linear-gradient(125deg,#1c2d40,#152235)}
+.quickstart h3{color:#f1d18e;font-size:18px;margin:6px 0}
+.quickstart>p{color:#b9c7d8;font-size:13px}
+.quickstart .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.quickstart .steps>div{background:#ffffff08;border:1px solid #ffffff14;border-radius:12px;padding:12px}
+.quickstart .steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#d5ad5920;color:#f0d18e;font-size:13px;margin-bottom:8px}
+.quickstart .steps strong{display:block;font-size:13px;color:#f4f6fa;margin-bottom:4px}
+.quickstart .steps span{font-size:12px;color:#b9c7d8;line-height:1.7}
+.kicker{font-size:10px;letter-spacing:1.5px;color:#d6b36d;font-weight:800;display:block}
+
+/* ===== أفرع المعمل ===== */
+.bio-workspace{display:none}
+.bio-workspace.on{display:block}
+.workspace-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#101825;border-bottom:1px solid #26354a;position:sticky;top:0;z-index:30}
+.workspace-nav strong{color:var(--gold);font-size:14px}
+.workspace-nav button{background:#1b2a3d;color:#e8eef7;border:1px solid #52657c;border-radius:8px;padding:8px 12px;font-size:12px;cursor:pointer}
+.workspace-nav button:hover{border-color:var(--gold)}
+.bio-wrap{max-width:1240px;margin:0 auto;padding:18px 16px 46px}
+.bio-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;padding:20px 22px;border:1px solid #34465d;border-radius:16px;background:linear-gradient(115deg,#15263a,#101a29 60%,#202b3b);margin-bottom:16px}
+.bio-head h2{font-size:clamp(20px,3vw,27px);color:#f1d18e;margin:4px 0 6px}
+.bio-head p{color:#b9c7d8;font-size:13px;max-width:760px}
+.live{white-space:nowrap;color:#54f0ae;font-size:11px;border:1px solid #2f7d5e;background:#0f2a22;border-radius:20px;padding:5px 11px}
+
+.bio-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;align-items:start}
+.bio-side{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px;position:sticky;top:56px}
+.bio-side h3{color:var(--gold);font-size:14px;margin:2px 0 10px}
+.bio-tab{width:100%;text-align:right;padding:10px 11px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--text);cursor:pointer;font-size:13px;display:flex;gap:9px;align-items:center;margin:3px 0;font-family:inherit}
+.bio-tab span{font-size:16px;flex:0 0 auto}
+.bio-tab:hover{background:#ffffff0a;border-color:#ffffff20}
+.bio-tab.active{background:linear-gradient(90deg,#d5ad5922,#d5ad5908);border-color:#c49b5366;color:#f0d18e}
+.side-tip{margin-top:12px;padding:10px;border:1px dashed #3b5068;border-radius:10px;font-size:11px;color:var(--dim);line-height:1.8}
+.side-tip strong{display:block;color:#d7b66f;margin-bottom:4px;font-size:11px}
+
+.bio-main{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:15px;min-width:0}
+.card>h3{color:var(--gold);font-size:15px;margin-bottom:10px}
+.card>h3 small{color:var(--dim);font-weight:normal;font-size:11px}
+.sub{display:none;flex-direction:column;gap:14px}
+.sub.active{display:flex}
+
+.stage{position:relative;height:430px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%}
+.stage-tag{position:absolute;top:9px;right:11px;font-size:11px;color:#8293aa;pointer-events:none}
+.stage-tag.l{left:11px;right:auto}
+
+.ctrl{display:flex;align-items:center;gap:10px;margin:13px 0;flex-wrap:wrap}
+.ctrl label{min-width:132px;color:#b8c5d7;font-size:13px}
+.ctrl input[type=range]{flex:1;min-width:120px;accent-color:var(--gold);height:22px}
+.ctrl output{color:var(--gold);font-weight:bold;font-size:13px;direction:ltr;min-width:52px;text-align:left}
+.ctrl select,.ctrl input[type=text],.ctrl input[type=number]{background:#0b111b;color:#fff;border:1px solid #42536a;padding:8px 9px;border-radius:8px;font-family:inherit;font-size:13px}
+.ctrl input[type=text]{direction:ltr;text-align:left;letter-spacing:1px}
+.hint{font-size:12px;color:var(--dim);line-height:1.8}
+.btn{background:#26364c;color:#fff;border:1px solid #435774;padding:9px 14px;border-radius:9px;cursor:pointer;font-size:13px;font-family:inherit}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:#9b7429;border-color:var(--gold);color:#120d05;font-weight:bold}
+.btn.ghost{background:#16233a}
+.btn.active{background:#176b50;border-color:#55dba6}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.reading{background:var(--panel3);border:1px solid var(--border);border-radius:11px;padding:11px 12px}
+.reading small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+.reading strong{font-size:15px;color:var(--gold);display:block;line-height:1.5}
+.reading strong.ltr{direction:ltr;text-align:right}
+.reading.ok strong{color:var(--ok)}
+.reading.bad strong{color:var(--bad)}
+
+.theory{padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:13px;color:#c6d2e0;font-size:13.5px;line-height:1.95}
+.theory h3{color:var(--gold);font-size:15px;margin-bottom:8px}
+.theory p{margin:7px 0}
+.theory ul,.theory ol{margin:8px 0;padding-inline-start:20px}
+.theory li{margin:5px 0}
+.theory b,.theory strong{color:#f0d18e}
+.formula{background:#0b111b;border:1px solid #2c3d52;border-radius:9px;padding:10px 12px;margin:10px 0;color:#f3cf78;direction:ltr;text-align:center;font-size:14px;letter-spacing:.5px}
+.callout{border-inline-start:3px solid var(--gold2);background:#e8bd4c0d;border-radius:0 9px 9px 0;padding:10px 12px;margin:11px 0;font-size:13px}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+.table-wrap{overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;min-width:420px;font-size:13px}
+th,td{padding:9px 10px;border:1px solid var(--border);text-align:center;vertical-align:top}
+th{background:#e8bd4c18;color:#f0d18e;font-weight:bold}
+td{color:#d9e0eb}
+
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
+.pill{background:#16233a;border:1px solid #3b5068;color:#dbe4f0;border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit}
+.pill:hover{border-color:var(--gold)}
+.pill.on{background:#d5ad5926;border-color:var(--gold);color:#f6dfa8}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.info-box{background:var(--panel3);border:1px solid var(--border);border-radius:11px;padding:12px}
+.info-box h4{color:#f0d18e;font-size:13px;margin-bottom:6px}
+.info-box p{font-size:12.5px;color:#c6d2e0;line-height:1.85}
+.tag{display:inline-block;font-size:11px;border-radius:6px;padding:2px 8px;background:#d5ad591a;border:1px solid #d5ad5940;color:#e8c987;margin-inline-start:6px}
+
+/* ===== الاختبار ===== */
+.quiz .q{padding:14px;margin:12px 0;background:var(--panel3);border:1px solid var(--border);border-radius:12px}
+.quiz .q h4{font-size:14px;margin-bottom:9px;font-weight:bold;color:#eef3fa;line-height:1.8}
+.option{display:flex;gap:9px;align-items:flex-start;padding:8px 11px;margin:6px 0;border:1px solid #293548;border-radius:9px;cursor:pointer;color:#dbe2ec;font-size:13px;transition:.15s}
+.option:hover{border-color:#9c7c32;background:#e8bd4c0b}
+.option input{margin-top:6px;accent-color:var(--gold);flex:0 0 auto}
+.option.correct{border-color:#2f7d5e;background:#0f2a222e}
+.option.wrong{border-color:#7d3030;background:#2a0f0f33}
+.q-feedback{display:none;margin-top:9px;padding-top:9px;border-top:1px solid #ffffff14;font-size:12.5px;color:#b9c7d8;line-height:1.85}
+.q-feedback.on{display:block}
+.q-feedback b{color:#f0d18e}
+.quiz-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.quiz-result{display:none;margin-top:14px;padding:14px;border-radius:11px;border:1px solid var(--border);background:#ffffff08;font-size:13px}
+.quiz-result.on{display:block}
+.quiz-result>strong{color:#f0d18e;font-size:15px}
+.quiz-result .line{margin-top:7px;color:#b9c7d8}
+
+/* ===== الوضع الفاتح ===== */
+body.light-mode{--bg:#f2f4f7;--panel:#ffffff;--panel2:#f7f9fc;--panel3:#f5f7fa;--border:#d3dce8;--border2:#dde4ee;--line:#d3dce8;--text:#1b2735;--muted:#5c6d81;--dim:#6b7a8c;--gold:#9b7429;--gold2:#8a6a25;--accent:#9b7429}
+body.light-mode .shell-top{background:#fff;border-color:#cbd5e2}
+body.light-mode .shell-brand{color:#9b7429}
+body.light-mode .shell-actions button{background:#edf2f7;color:#263449;border-color:#cbd6e3}
+body.light-mode .branch-card{background:linear-gradient(145deg,#fff,#edf2f8);border-color:#cbd5e2}
+body.light-mode .branch-card strong{color:#9b7429}
+body.light-mode .branch-card small{color:#5c6d81}
+body.light-mode .quickstart{background:linear-gradient(145deg,#f7f9fc,#eaf0f7);border-color:#d3dce8}
+body.light-mode .quickstart h3{color:#8a6a25}
+body.light-mode .quickstart>p,body.light-mode .quickstart .steps span{color:#596b80}
+body.light-mode .quickstart .steps>div{background:#fff;border-color:#d3dce8}
+body.light-mode .quickstart .steps strong{color:#243247}
+body.light-mode .workspace-nav{background:#fff;border-color:#cbd5e2}
+body.light-mode .workspace-nav button{background:#edf2f7;color:#263449;border-color:#cbd6e3}
+body.light-mode .bio-head{background:linear-gradient(115deg,#f7f9fc,#eef3f9);border-color:#d3dce8}
+body.light-mode .bio-head h2{color:#8a6a25}
+body.light-mode .bio-head p{color:#596b80}
+body.light-mode .live{background:#e8f7ef;border-color:#8bc9a8;color:#176b50}
+body.light-mode .btn{background:#edf2f7;color:#263449;border-color:#cbd6e3}
+body.light-mode .btn.primary{background:#c9a45c;color:#17120a;border-color:#a9843c}
+body.light-mode .pill{background:#edf2f7;color:#263449;border-color:#cbd6e3}
+body.light-mode .pill.on{background:#f4e6c5;border-color:#b8913f;color:#6b4f14}
+body.light-mode .theory,body.light-mode .card{color:#26364a}
+body.light-mode .theory p,body.light-mode .theory li{color:#2f3f52}
+body.light-mode .formula{background:#f8f8f5;border-color:#d8dde6;color:#8a6a25}
+body.light-mode td{color:#2f3f52}
+body.light-mode .reading strong{color:#8a6a25}
+body.light-mode .option{color:#2f3f52;border-color:#d7dee8}
+body.light-mode .option:hover{background:#f7f2e4}
+body.light-mode .quiz .q{background:#fff}
+body.light-mode .quiz .q h4{color:#1b2735}
+body.light-mode .info-box p,body.light-mode .q-feedback{color:#3a4a5e}
+body.light-mode .stage{background:#f7f9fc;border-color:#d3dce8}
+
+/* ===== الشاشات الصغيرة ===== */
+@media(max-width:980px){
+  .bio-layout{grid-template-columns:1fr}
+  .bio-side{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .bio-side h3{grid-column:1/-1;margin-bottom:2px}
+  .bio-side .side-tip{grid-column:1/-1}
+  .bio-tab{margin:0}
+}
+@media(max-width:800px){.branch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quickstart .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  .home-screen{padding:20px 12px 40px}
+  .shell-brand{font-size:17px}
+  .bio-wrap{padding:12px 10px 40px}
+  .bio-head{padding:16px;flex-direction:column}
+  .stage{height:340px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2{grid-template-columns:1fr}
+  .ctrl label{min-width:100%}
+  .ctrl input[type=range]{min-width:0}
+  .card{padding:13px}
+  .quickstart{padding:15px;margin-inline:12px}
+  .quickstart .steps{grid-template-columns:1fr}
+}
+@media(max-width:480px){.branch-grid{grid-template-columns:1fr}.branch-card{min-height:132px}.stage{height:310px}}
+
+
+/* ===== قسم جسم الإنسان ===== */
+.feature{display:flex;align-items:center;gap:22px;flex-wrap:wrap;text-align:right;width:100%;cursor:pointer;
+  padding:20px 22px;margin:0 auto 18px;max-width:1180px;border:1px solid #8a713e;border-radius:18px;
+  background:linear-gradient(120deg,#1b2b40,#141f2f 55%,#23324a);color:var(--text);font:inherit;transition:.2s}
+.feature:hover{border-color:var(--gold);transform:translateY(-2px)}
+.feature .feat-ico{flex:0 0 auto;width:74px;height:96px;display:grid;place-items:center;border-radius:14px;background:#d5ad5914;border:1px solid #d5ad5940}
+.feature .feat-body{flex:1 1 320px;min-width:220px}
+.feature h2{color:#f1d18e;font-size:clamp(18px,2.4vw,23px);margin:3px 0 6px}
+.feature p{color:#b9c7d8;font-size:13px;line-height:1.85}
+.feature .feat-go{white-space:nowrap;background:#b58a43;color:#120d05;font-weight:bold;border-radius:10px;padding:10px 16px;font-size:13px}
+.layer-row{display:grid;grid-template-columns:1fr;gap:4px;padding:9px 10px;margin:6px 0;border:1px solid var(--border);border-radius:10px;background:var(--panel3)}
+.layer-row .lr-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.layer-row label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--text);cursor:pointer}
+.layer-row input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;cursor:pointer}
+.layer-row input[type=range]{width:100%;accent-color:var(--gold);height:18px}
+.layer-row.off{opacity:.45}
+.stage-tall{height:620px}
+.stage.b3d #bodyCanvas{visibility:hidden}
+.b3d-wrap{position:absolute;inset:0;display:none;z-index:2}
+.stage.b3d .b3d-wrap{display:block}
+.b3d-wrap canvas{display:block;width:100%!important;height:100%!important;touch-action:none;cursor:grab}
+.b3d-labels{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.b3d-label{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;font:bold 12.5px Arial,Tahoma,sans-serif;color:#eac46e;background:rgba(9,15,24,.86);border:1px solid rgba(196,155,83,.6);border-radius:7px;padding:2px 7px;white-space:nowrap;display:none;font-family:inherit}
+body.light-mode .b3d-label{background:rgba(255,255,255,.94);color:#8a6a1f;border-color:#d9c79a}
+.b3d-hint{position:absolute;top:8px;left:11px;max-width:58%;font-size:10.5px;color:#7d8ea6;pointer-events:none;z-index:4}
+.b3d-leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.b3d-load{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:7px;font-size:13px;font-weight:bold;color:#eac46e;background:rgba(9,13,21,.55);z-index:5;letter-spacing:.2px}
+body.light-mode .b3d-load{background:rgba(247,249,252,.7);color:#8a6a1f}
+.b3d-fallback{display:none;position:absolute;left:10px;right:10px;bottom:34px;z-index:4;text-align:center;font-size:12px;line-height:1.6;color:#e0b96a;background:rgba(9,15,24,.92);border:1px solid rgba(196,155,83,.45);border-radius:9px;padding:7px 10px}
+body.light-mode .b3d-fallback{background:rgba(255,255,255,.95);color:#8a6a1f;border-color:#d9c79a}
+.bone-bar{margin-top:10px;padding:9px 12px;border-radius:10px;background:#141b25;border:1px solid #2a3644;color:#8fa2b8;font-size:13px;text-align:center;min-height:38px;display:flex;align-items:center;justify-content:center;line-height:1.5}
+.bone-bar.on{background:#1d2733;border-color:#c49b53;color:#f0d9a8;font-weight:bold;font-size:15px}
+.bone-bar[dir],.bone-bar{overflow-wrap:anywhere}
+.btn:disabled{opacity:.42;cursor:default}
+.btn.on{background:#3a2f18;border-color:#c49b53;color:#f0d9a8}
+.b3d-attrib{font-size:10.5px;color:#6f8098;line-height:1.6;margin-top:8px}
+.b3d-attrib a{color:#c49b53}
+@media(max-width:640px){.stage-tall{height:520px}.b3d-hint{display:none}}
+body.light-mode .feature{background:linear-gradient(120deg,#fff,#eef3f9);border-color:#cbd5e2}
+body.light-mode .feature h2{color:#8a6a25}
+body.light-mode .feature p{color:#596b80}
+
+/* ===== الطباعة ===== */
+@media print{
+  .shell-top,.workspace-nav,.bio-side,.stage,.ctrl,.btn-row,.quiz-actions,.side-tip,.live,
+  .stage-tag,.pill,.no-print{display:none!important}
+  body .theme-button{display:none!important}
+  .card:has(.stage){display:none!important}
+  body{background:#fff!important;color:#111!important;line-height:1.7}
+  .home-screen,.bio-wrap{max-width:none;padding:0}
+  .bio-workspace{display:none!important}
+  .bio-workspace.on{display:block!important}
+  .bio-head{background:#fff!important;border:0;border-bottom:2px solid #999;border-radius:0;padding:0 0 10px;margin-bottom:14px}
+  .bio-head h2,.home-intro h1{color:#111!important}
+  .bio-head p,.home-intro p{color:#333!important}
+  .card,.theory,.info-box,.quiz .q{background:#fff!important;border:1px solid #bbb!important;break-inside:avoid;page-break-inside:avoid}
+  .card>h3,.theory h3,.info-box h4,.quiz .q h4{color:#111!important}
+  .theory,.theory p,.theory li,.info-box p,.q-feedback,.reading small,.hint{color:#222!important}
+  .reading{background:#fff!important;border:1px solid #bbb!important}
+  .reading strong{color:#111!important}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .formula{background:#f4f4f4!important;border:1px solid #ccc!important;color:#111!important}
+  th{background:#eee!important;color:#111!important}
+  td,th{border:1px solid #999!important;color:#111!important}
+  .callout{background:#f7f7f7!important;border-inline-start:3px solid #666!important;color:#222!important}
+  .quiz .option{border:1px solid #ccc!important;color:#222!important;break-inside:avoid}
+  .q-feedback.on{display:block!important}
+  .quiz-result.on{background:#f7f7f7!important;border:1px solid #999!important;color:#111!important}
+  .quickstart{display:none!important}
+  .branch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .branch-card{background:#fff!important;border:1px solid #bbb!important;color:#111!important;min-height:auto}
+  .branch-card strong{color:#111!important}
+  .branch-card small{color:#333!important}
+  .sub{display:flex!important}
+  a{color:#111!important;text-decoration:none}
+}
+
+/* ===== معمل الهيكل العظمي ===== */
+.bone-stage{position:relative;display:flex;justify-content:center;align-items:flex-start;background:#faf7f1;border:1px solid #e2d9c8;border-radius:14px;padding:6px;min-height:220px;overflow:hidden}
+.bone-stage svg{display:block;width:100%;height:auto;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.bone-stage [data-bone]{cursor:pointer}
+.bone-stage .sel path,.bone-stage .sel rect,.bone-stage .sel ellipse,.bone-stage .sel polygon,.bone-stage .sel circle,.bone-stage .sel polyline,.bone-stage .sel line,.bone-stage path.sel{fill:#ef9a2e!important;stroke:#8a4b10!important}
+.bone-stage .dimmed{opacity:.10}
+.bone-status{margin:8px 0 0;font-size:12px;color:#8a6a3d;text-align:center}
+.bone-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;min-height:56px;box-shadow:0 6px 18px #0006;padding:9px 12px;border-radius:12px;border:1px dashed #3a4a63;background:#0e1826;color:#b9c6d8;font-size:14px;line-height:1.5}
+.bone-bar.pin{position:sticky;bottom:10px;z-index:6;box-shadow:0 6px 18px #0006}
+.bone-bar.on{border-style:solid;border-color:#c49b53;color:#f0d18e;font-weight:700;background:#141f31}
+.bone-bar button{flex:0 0 auto;border:1px solid #3a4a63;background:#182539;color:#cfe0f2;border-radius:10px;padding:10px 12px;font:inherit;font-size:12px;cursor:pointer}
+.bone-bar button:disabled{opacity:.45;cursor:default}
+.bone-bar button.on{background:linear-gradient(90deg,#d5ad5922,#d5ad5908);border-color:#c49b5366;color:#f0d18e}
+body.light-mode .bone-bar{background:#f2f6fb;border-color:#cbd5e2;color:#4a5b70}
+body.light-mode .bone-bar.on{background:#fff7e8;border-color:#c49b53;color:#8a5a12}
+body.light-mode .bone-bar button{background:#fff;border-color:#cbd5e2;color:#33455c}
+@media(max-width:480px){
+ .bone-bar{flex-direction:column;align-items:stretch;gap:8px;font-size:13px}
+ .bone-bar button{width:100%}
+}
+</style>
+<link rel="stylesheet" href="print-watermark.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="المعمل الافتراضي للأحياء | تالتة ثانوي">
+<meta property="og:description" content="المعمل الافتراضي للأحياء | تالتة ثانوي">
+<meta property="og:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.jpg">
+<meta property="og:url" content="https://mezoabdeldayem7-sys.github.io/my-website/biology-lab.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مذكرة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="المعمل الافتراضي للأحياء | تالتة ثانوي">
+<meta name="twitter:description" content="المعمل الافتراضي للأحياء | تالتة ثانوي">
+<meta name="twitter:image" content="https://mezoabdeldayem7-sys.github.io/my-website/og-image.jpg">
+    <link rel="stylesheet" href="site-fixes.css">
+</head>
+<body>
+
+<div class="shell-top">
+  <div class="shell-brand">🧬 المعمل الافتراضي للأحياء</div>
+  <div class="shell-actions">
+    <button id="printBtn" type="button">🖨 طباعة الصفحة</button>
+    <button id="themeBtn" type="button">☀️ الوضع الفاتح</button>
+  </div>
+</div>
+
+<main class="home-screen" id="homeScreen">
+  <div class="home-intro">
+    <h1>اكتشف فصول الأحياء داخل معمل واحد</h1>
+    <p>ثماني تجارب تفاعلية، واحدة لكل فصل من كتاب الأحياء لتالتة ثانوي (شعبة علمي علوم). اختار الفصل، حرّك المتغيرات، وشوف النتيجة بعينك قبل ما تحفظها.</p>
+  </div>
+  <div class="mzk-bank-cta" id="mzkBankCta" data-bank="biology-question-bank" style="text-align:center;margin:0 0 26px">
+    <a href="biology-question-bank.html" style="display:inline-flex;align-items:center;gap:11px;background:linear-gradient(135deg,#eac46e,#f7e3ae);color:#161009;font-weight:800;font-size:16px;padding:14px 28px;border-radius:14px;text-decoration:none;box-shadow:0 12px 28px rgba(234,196,110,.28);border:1px solid #f3d98f">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#161009" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13.5"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8"/><path d="M8 11h5"/></svg>
+      <span class="mzk-bank-cta-t">افتح بنك الأسئلة</span>
+    </a>
+  </div>
+
+  <section class="quickstart" aria-label="طريقة استخدام المعمل">
+    <span class="kicker">ابدأ من هنا</span>
+    <h3>أول مرة تستخدم المعمل؟ اتبع الخطوات دي</h3>
+    <p>مش محتاج تعرف كل حاجة من الأول. أربع خطوات وبس.</p>
+    <div class="steps">
+      <div><b>١</b><strong>اختار الفصل</strong><span>من الكروت اللي تحت. كل فصل فيه تجربته.</span></div>
+      <div><b>٢</b><strong>حرّك المتغيرات</strong><span>المؤشرات في «إعدادات التجربة» بتغيّر الرسم والقراءات.</span></div>
+      <div><b>٣</b><strong>اقرأ البيانات</strong><span>الأرقام تحت الرسم بتتغير مع كل حركة.</span></div>
+      <div><b>٤</b><strong>اختبر نفسك</strong><span>في آخر كل فصل اختبار قصير بشرح لكل إجابة.</span></div>
+    </div>
+  </section>
+
+
+  <button class="feature" type="button" data-open="body" aria-label="افتح جسم الإنسان">
+    <span class="feat-ico" aria-hidden="true">
+      <svg width="40" height="78" viewBox="0 0 40 78" fill="none">
+        <circle cx="20" cy="8" r="7" stroke="#eac46e" stroke-width="2"/>
+        <path d="M20 15v26M20 41l-8 12M20 41l8 12M20 41l-6 26M20 41l6 26M8 24h24" stroke="#eac46e" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="feat-body">
+      <span class="kicker">جديد · أهم حاجة في المعمل</span>
+      <h2>جسم الإنسان بطبقاته</h2>
+      <p>شوف العضلات، شيل العضلات تشوف الهيكل، وشغّل الأعضاء لوحدها. ثلاث طبقات تشغّلها وتخفيها وتخفّف شفافيتها، واضغط على أي جزء يطلعلك اسمه ووظيفته.</p>
+    </span>
+    <span class="feat-go">افتح جسم الإنسان ←</span>
+  </button>
+  <section class="branch-grid" id="branchGrid" aria-label="فصول معمل الأحياء">
+    <button class="branch-card" type="button" data-open="motion">
+      <span class="chap">الفصل الأول</span>
+      <span class="branch-icon">💪</span><strong>الدعامة والحركة</strong>
+      <small>نظرية الخيوط المنزلقة بالساركومير، ومستكشف الهيكل والمفاصل، والدعامة في النبات.</small>
+    </button>
+    
+    <button class="branch-card" type="button" data-open="hormones">
+      <span class="chap">الفصل الثاني</span>
+      <span class="branch-icon">🧪</span><strong>التنسيق الهرموني</strong>
+      <small>مستكشف الغدد وهرموناتها وأهدافها، ومرض الزيادة ومرض النقص، وهرمونات النبات.</small>
+    </button>
+    <button class="branch-card" type="button" data-open="repro">
+      <span class="chap">الفصل الثالث</span>
+      <span class="branch-icon">🌱</span><strong>التكاثر</strong>
+      <small>دورة الطمث على رسم هرموني ليوم بيوم، ومراحل تكوين الجنين، ولاجنسي مقابل جنسي.</small>
+    </button>
+    <button class="branch-card" type="button" data-open="immune">
+      <span class="chap">الفصل الرابع</span>
+      <span class="branch-icon">🛡️</span><strong>المناعة</strong>
+      <small>خطوة بخطوة: من دخول الميكروب لحد خلايا الذاكرة، وطبيعية مقابل مكتسبة.</small>
+    </button>
+    <button class="branch-card" type="button" data-open="dna">
+      <span class="chap">الفصل الخامس</span>
+      <span class="branch-icon">🧬</span><strong>الحمض النووي DNA</strong>
+      <small>اللولب المزدوج وقواعد الازدواج، ومراحل التضاعف نصف المحافظ، والطفرات.</small>
+    </button>
+    <button class="branch-card" type="button" data-open="protein">
+      <span class="chap">الفصل السادس</span>
+      <span class="branch-icon">⚙️</span><strong>الأحماض النووية وتخليق البروتين</strong>
+      <small>اكتب تسلسل DNA، وشوف الـ mRNA والكودونات والأحماض الأمينية بتتبني قدامك.</small>
+    </button>
+    <button class="branch-card" type="button" data-open="earth">
+      <span class="chap">الباب الثالث · الفصل السابع</span>
+      <span class="branch-icon">🪨</span><strong>الأحياء وعلوم الأرض</strong>
+      <small>دورة الصخور بالضغط عليها، وطبقات الأرض، والزمن الجيولوجي.</small>
+    </button>
+  </section>
+</main>
+
+<!-- ===================== الفصل الأول: الدعامة والحركة ===================== -->
+<section class="bio-workspace" id="ws-motion" data-branch="motion">
+  <div class="workspace-nav">
+    <strong>💪 معمل الدعامة والحركة</strong>
+    <button type="button" class="back-btn">↩ العودة إلى فصول المعمل</button>
+  </div>
+  <div class="bio-wrap">
+    <header class="bio-head">
+      <div>
+        <span class="kicker">الفصل الأول</span>
+        <h2>الدعامة والحركة</h2>
+        <p>الدعامة هي اللي بتخلي الكائن يحافظ على شكله ويقاوم الجاذبية، والحركة محتاجة دعامة تتحرك عليها. هنا هتشوف الساركومير وهو بينقبض بالخيوط المنزلقة، وتستكشف أنواع العظام والمفاصل، وتشوف إزاي الخلية النباتية بتستمد دعامتها من ضغط الامتلاء.</p>
+      </div>
+      <span class="live">● محاكاة تفاعلية</span>
+    </header>
+
+    <div class="bio-layout">
+      <aside class="bio-side">
+        <h3>تجارب الفصل</h3>
+        <button class="bio-tab active" type="button" data-tab="muscle"><span>💪</span> الانقباض العضلي</button>
+        <button class="bio-tab" type="button" data-tab="skeleton"><span>🦴</span> الهيكل والمفاصل</button>
+        <button class="bio-tab" type="button" data-tab="plant"><span>🌿</span> الدعامة في النبات</button>
+        <div class="side-tip"><strong>طريقة الاستخدام</strong> اختار تجربة من القائمة، حرّك المؤشرات، واقرأ الأرقام اللي تحت الرسم. كل رقم بيتغير مع كل حركة.</div>
+      </aside>
+
+      <main class="bio-main">
+
+        <!-- الانقباض العضلي -->
+        <div class="sub active" data-panel="muscle">
+          <section class="card">
+            <h3>الساركومير أثناء الانقباض <small>مقطع طولي في لييفة عضلية</small></h3>
+            <div class="stage">
+              <canvas id="muscleCanvas" aria-label="محاكاة انقباض الساركومير"></canvas>
+              <span class="stage-tag">خط Z ← خط Z = ساركومير واحد</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>إعدادات التجربة</h3>
+            <div class="ctrl">
+              <label for="muscleContraction">درجة الانقباض</label>
+              <input id="muscleContraction" type="range" min="0" max="100" step="1" value="0">
+              <output id="muscleContractionOut">0%</output>
+            </div>
+            <div class="btn-row">
+              <button class="btn primary" type="button" data-muscle-preset="0">انبساط كامل</button>
+              <button class="btn" type="button" data-muscle-preset="50">انقباض متوسط</button>
+              <button class="btn" type="button" data-muscle-preset="100">انقباض أقصى</button>
+              <button class="btn ghost" type="button" id="musclePlay">▶ شغّل الانقباض والانبساط</button>
+            </div>
+            <div class="metrics" style="margin-top:14px">
+              <div class="reading"><small>طول الساركومير</small><strong class="ltr" id="mLen">2.50 µm</strong></div>
+              <div class="reading"><small>عرض شريط I</small><strong class="ltr" id="mI">0.90 µm</strong></div>
+              <div class="reading"><small>طول منطقة H</small><strong class="ltr" id="mH">0.70 µm</strong></div>
+              <div class="reading ok"><small>نسبة الانقباض</small><strong class="ltr" id="mPct">0%</strong></div>
+            </div>
+            <p class="hint" style="margin-top:10px"><b>شريط A</b> طوله ثابت لأنه بطول خيوط الميوسين، واللي بيتغير هو شريط I ومنطقة H لما الأكتين بيزحف على الميوسين.</p>
+          </section>
+
+
+        </div>
+
+        <!-- الهيكل والمفاصل -->
+        <div class="sub" data-panel="skeleton">
+          <section class="card">
+            <h3>مستكشف الهيكل والمفاصل <small>اضغط على أي جزء</small></h3>
+            <div class="stage">
+              <canvas id="skeletonCanvas" aria-label="رسم تخطيطي للهيكل العظمي"></canvas>
+              <span class="stage-tag">الهيكل الداخلي في الإنسان</span>
+            </div>
+            <div class="pills" id="bonePills" style="margin-top:12px">
+              <button class="pill on" type="button" data-bone="skull">الجمجمة</button>
+              <button class="pill" type="button" data-bone="spine">الفقرة</button>
+              <button class="pill" type="button" data-bone="ribs">الضلوع</button>
+              <button class="pill" type="button" data-bone="humerus">العضد</button>
+              <button class="pill" type="button" data-bone="radius">الكعبرة والزند</button>
+              <button class="pill" type="button" data-bone="pelvis">الحوض</button>
+              <button class="pill" type="button" data-bone="femur">الفخذ</button>
+              <button class="pill" type="button" data-bone="tibia">القصبة</button>
+              <button class="pill" type="button" data-bone="knee">مفصل الركبة</button>
+              <button class="pill" type="button" data-bone="elbow">مفصل المرفق</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>بيانات الجزء المختار</h3>
+            <div class="grid2">
+              <div class="info-box"><h4 id="boneName">الجمجمة</h4><p id="boneType">عظام مسطحة</p></div>
+              <div class="info-box"><h4>نوع المفصل</h4><p id="boneJoint">مفاصل ليفية ثابتة</p></div>
+            </div>
+            <p class="hint" id="boneRole" style="margin-top:12px"></p>
+            <div class="metrics" style="margin-top:12px">
+              <div class="reading"><small>عدد عظام الهيكل البشري</small><strong class="ltr">206</strong></div>
+              <div class="reading"><small>نوع العظم المختار</small><strong id="boneTypeShort">مسطح</strong></div>
+              <div class="reading"><small>حركة المفصل</small><strong id="boneMove">ثابت</strong></div>
+              <div class="reading"><small>وظيفة أساسية</small><strong id="boneFunc">حماية</strong></div>
+            </div>
+          </section>
+
+
+        </div>
+
+        <!-- الدعامة في النبات -->
+        <div class="sub" data-panel="plant">
+          <section class="card">
+            <h3>الدعامة في الخلية النباتية <small>الجدار الخلوي وضغط الامتلاء</small></h3>
+            <div class="stage">
+              <canvas id="plantCanvas" aria-label="محاكاة الدعامة في الخلية النباتية"></canvas>
+              <span class="stage-tag">يمين: كولنشيما · شمال: سكلرنشيما</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>إعدادات التجربة</h3>
+            <div class="ctrl">
+              <label for="turgorRange">كمية الماء في الخلية</label>
+              <input id="turgorRange" type="range" min="0" max="100" step="1" value="85">
+              <output id="turgorOut">85%</output>
+            </div>
+            <div class="metrics" style="margin-top:12px">
+              <div class="reading"><small>ضغط الامتلاء</small><strong class="ltr" id="turgorPressure">0.85</strong></div>
+              <div class="reading ok"><small>حالة الخلية</small><strong id="turgorState">ممتلئة</strong></div>
+              <div class="reading"><small>نوع الدعامة</small><strong id="turgorKind">فسيولوجية</strong></div>
+              <div class="reading"><small>النتيجة على الساق</small><strong id="turgorEffect">قائمة</strong></div>
+            </div>
+          </section>
+
+
+        </div>
+
+
+
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== معمل الهيكل العظمي (تابع للفصل الأول) ===================== -->
+
+<!-- ===================== الفصل الثاني: التنسيق الهرموني ===================== -->
+<section class="bio-workspace" id="ws-hormones" data-branch="hormones">
+  <div class="workspace-nav">
+    <strong>🧪 معمل التنسيق الهرموني</strong>
+    <button type="button" class="back-btn">↩ العودة إلى فصول المعمل</button>
+  </div>
+  <div class="bio-wrap">
+    <header class="bio-head">
+      <div>
+        <span class="kicker">الفصل الثاني</span>
+        <h2>التنسيق الهرموني</h2>
+        <p>الهرمون مادة كيميائية بتفرزها غدة، وبتنتقل بالدم لتأثر على عضو مستهدف. هنا تختار الغدة، تشوف هرموناتها وأهدافها، وتحرّك مستوى الإفراز من النقص للزيادة وتشوف المرض اللي بينتج عن كل حالة.</p>
+      </div>
+      <span class="live">● مستكشف تفاعلي</span>
+    </header>
+
+    <div class="bio-layout">
+      <aside class="bio-side">
+        <h3>أجزاء الفصل</h3>
+        <button class="bio-tab active" type="button" data-tab="glands"><span>🧪</span> الغدد والهرمونات</button>
+        <button class="bio-tab" type="button" data-tab="plantHorm"><span>🌿</span> هرمونات النبات</button>
+        <div class="side-tip"><strong>طريقة الاستخدام</strong> اختار غدة، حرّك مؤشر الإفراز، واقرأ الهرمونات والأعراض في نفس اللحظة.</div>
+      </aside>
+
+      <main class="bio-main">
+        <div class="sub active" data-panel="glands">
+          <section class="card">
+            <h3>مستكشف الغدد <small>اضغط على أي غدة</small></h3>
+            <div class="stage">
+              <canvas id="glandCanvas" aria-label="رسم تخطيطي لمواضع الغدد"></canvas>
+              <span class="stage-tag">مواضع الغدد الصماء في الجسم</span>
+            </div>
+            <div class="pills" id="glandPills" style="margin-top:12px">
+              <button class="pill on" type="button" data-gland="pituitary">النخامية</button>
+              <button class="pill" type="button" data-gland="thyroid">الدرقية</button>
+              <button class="pill" type="button" data-gland="parathyroid">الجاردرقية</button>
+              <button class="pill" type="button" data-gland="adrenal">الكظرية</button>
+              <button class="pill" type="button" data-gland="pancreas">البنكرياس</button>
+              <button class="pill" type="button" data-gland="gonads">المناسل</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>إعدادات التجربة</h3>
+            <div class="ctrl">
+              <label for="secretionRange">مستوى الإفراز</label>
+              <input id="secretionRange" type="range" min="0" max="100" step="1" value="50">
+              <output id="secretionOut">طبيعي</output>
+            </div>
+            <div class="metrics">
+              <div class="reading"><small>الغدة المختارة</small><strong id="glandName">النخامية</strong></div>
+              <div class="reading"><small>عدد هرموناتها هنا</small><strong class="ltr" id="glandCount">4</strong></div>
+              <div class="reading ok"><small>حالة الإفراز</small><strong id="glandState">طبيعي</strong></div>
+              <div class="reading"><small>العضو المستهدف الرئيسي</small><strong id="glandTarget">عدة أعضاء</strong></div>
+            </div>
+            <p class="hint" id="secretionNote" style="margin-top:12px"></p>
+          </section>
+
+          <section class="card">
+            <h3>هرمونات الغدة وتأثيرها</h3>
+            <div class="table-wrap">
+              <table id="hormoneTable">
+                <thead><tr><th>الهرمون</th><th>العضو المستهدف</th><th>التأثير</th><th>نقص الإفراز</th><th>زيادة الإفراز</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+
+        </div>
+
+        <div class="sub" data-panel="plantHorm">
+          <section class="card">
+            <h3>هرمونات النبات <small>خمس مجموعات أساسية</small></h3>
+            <div class="pills" id="plantHormPills">
+              <button class="pill on" type="button" data-ph="auxin">الأوكسينات</button>
+              <button class="pill" type="button" data-ph="gibberellin">الجبريلينات</button>
+              <button class="pill" type="button" data-ph="cytokinin">السيتوكينينات</button>
+              <button class="pill" type="button" data-ph="ethylene">الإثيلين</button>
+              <button class="pill" type="button" data-ph="abscisic">حمض الأبسيسيك</button>
+            </div>
+            <div class="grid2">
+              <div class="info-box"><h4 id="phName">الأوكسينات</h4><p id="phWhere"></p></div>
+              <div class="info-box"><h4>التأثير الأساسي</h4><p id="phEffect"></p></div>
+            </div>
+            <p class="hint" id="phUse" style="margin-top:12px"></p>
+          </section>
+
+
+        </div>
+
+
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== الفصل الثالث: التكاثر ===================== -->
+<section class="bio-workspace" id="ws-repro" data-branch="repro">
+  <div class="workspace-nav">
+    <strong>🌱 معمل التكاثر</strong>
+    <button type="button" class="back-btn">↩ العودة إلى فصول المعمل</button>
+  </div>
+  <div class="bio-wrap">
+    <header class="bio-head">
+      <div>
+        <span class="kicker">الفصل الثالث</span>
+        <h2>التكاثر</h2>
+        <p>التكاثر هو إنتاج أفراد جديدة تضمن استمرار النوع. هنا تتابع دورة الطمث يوم بيوم على منحنى الهرمونات الأربعة، وتشوف مراحل تكوين الجنين من الإخصاب للانغماس، وتقارن بين التكاثر اللاجنسي والجنسي.</p>
+      </div>
+      <span class="live">● محاكاة تفاعلية</span>
+    </header>
+
+    <div class="bio-layout">
+      <aside class="bio-side">
+        <h3>تجارب الفصل</h3>
+        <button class="bio-tab active" type="button" data-tab="cycle"><span>📈</span> دورة الطمث</button>
+        <button class="bio-tab" type="button" data-tab="embryo"><span>👶</span> تكوين الجنين</button>
+        <button class="bio-tab" type="button" data-tab="compare"><span>⚖️</span> لاجنسي مقابل جنسي</button>
+        <div class="side-tip"><strong>طريقة الاستخدام</strong> حرّك مؤشر اليوم في دورة الطمث وشوف الأربع منحنيات والمبيض والرحم بيتغيروا معاك.</div>
+      </aside>
+
+      <main class="bio-main">
+        <div class="sub active" data-panel="cycle">
+          <section class="card">
+            <h3>دورة الطمث في 28 يوم <small>مستويات الهرمونات النسبية</small></h3>
+            <div class="stage">
+              <canvas id="cycleCanvas" aria-label="منحنى هرمونات دورة الطمث"></canvas>
+              <span class="stage-tag">FSH · LH · إستروجين · بروجسترون</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>إعدادات التجربة</h3>
+            <div class="ctrl">
+              <label for="cycleDay">اليوم من الدورة</label>
+              <input id="cycleDay" type="range" min="1" max="28" step="1" value="14">
+              <output id="cycleDayOut">14</output>
+            </div>
+            <div class="btn-row">
+              <button class="btn" type="button" data-cycle-day="1">بداية الحيض</button>
+              <button class="btn" type="button" data-cycle-day="7">نمو الحويصلة</button>
+              <button class="btn primary" type="button" data-cycle-day="14">الإباضة</button>
+              <button class="btn" type="button" data-cycle-day="21">الجسم الأصفر</button>
+              <button class="btn ghost" type="button" id="cyclePlay">▶ شغّل الدورة</button>
+            </div>
+            <div class="metrics" style="margin-top:14px">
+              <div class="reading"><small>FSH</small><strong class="ltr" id="cFsh">—</strong></div>
+              <div class="reading"><small>LH</small><strong class="ltr" id="cLh">—</strong></div>
+              <div class="reading"><small>الإستروجين</small><strong class="ltr" id="cEst">—</strong></div>
+              <div class="reading"><small>البروجسترون</small><strong class="ltr" id="cProg">—</strong></div>
+            </div>
+            <div class="grid2" style="margin-top:12px">
+              <div class="info-box"><h4>ما يحدث في المبيض</h4><p id="ovaryEvent">—</p></div>
+              <div class="info-box"><h4>ما يحدث في الرحم</h4><p id="uterusEvent">—</p></div>
+            </div>
+          </section>
+
+
+        </div>
+
+        <div class="sub" data-panel="embryo">
+          <section class="card">
+            <h3>من الإخصاب إلى الانغماس <small>اضغط التالي لتتابع المراحل</small></h3>
+            <div class="stage">
+              <canvas id="embryoCanvas" aria-label="مراحل تكوين الجنين"></canvas>
+              <span class="stage-tag" id="embryoTag">المرحلة 1 من 5</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>المرحلة الحالية</h3>
+            <div class="grid2">
+              <div class="info-box"><h4 id="embryoName">الإخصاب</h4><p id="embryoText"></p></div>
+              <div class="info-box"><h4>ما يجب أن تلاحظه</h4><p id="embryoNote"></p></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn" type="button" id="embryoPrev">السابق</button>
+              <button class="btn primary" type="button" id="embryoNext">المرحلة التالية</button>
+            </div>
+            <div class="metrics" style="margin-top:12px">
+              <div class="reading"><small>عدد الخلايا</small><strong class="ltr" id="embryoCells">1</strong></div>
+              <div class="reading"><small>المكان</small><strong id="embryoPlace">قناة فالوب</strong></div>
+              <div class="reading"><small>التوقيت التقريبي</small><strong id="embryoTime">الساعة الأولى</strong></div>
+              <div class="reading ok"><small>عدد الكروموسومات</small><strong class="ltr">46 (2n)</strong></div>
+            </div>
+          </section>
+
+
+        </div>
+
+        <div class="sub" data-panel="compare">
+          <section class="card">
+            <h3>التكاثر اللاجنسي مقابل الجنسي</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>وجه المقارنة</th><th>اللاجنسي</th><th>الجنسي</th></tr></thead>
+                <tbody>
+                  <tr><td>الأمشاج</td><td>بدون أمشاج</td><td>بأمشاج (جاميتات) مذكرة ومؤنثة</td></tr>
+                  <tr><td>الإخصاب</td><td>لا يوجد</td><td>يوجد</td></tr>
+                  <tr><td>الأفراد الناتجة</td><td>متطابقة وراثيًا مع الأب</td><td>مختلفة وراثيًا عن الأبوين</td></tr>
+                  <tr><td>السرعة</td><td>سريع جدًا</td><td>أبطأ</td></tr>
+                  <tr><td>التنوع الوراثي</td><td>قليل جدًا</td><td>كبير، وده أساس التطور</td></tr>
+                  <tr><td>البيئة المناسبة</td><td>بيئة مستقرة</td><td>بيئة متغيرة</td></tr>
+                  <tr><td>أمثلة</td><td>الانشطار الثنائي، التبرعم، التجرثم، التكاثر الخضري، التوالد العذري</td><td>الإنسان، معظم الحيوانات، النباتات الزهرية</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </section>
+
+
+        </div>
+
+
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== الفصل الرابع: المناعة ===================== -->
+<section class="bio-workspace" id="ws-immune" data-branch="immune">
+  <div class="workspace-nav">
+    <strong>🛡️ معمل المناعة</strong>
+    <button type="button" class="back-btn">↩ العودة إلى فصول المعمل</button>
+  </div>
+  <div class="bio-wrap">
+    <header class="bio-head">
+      <div>
+        <span class="kicker">الفصل الرابع</span>
+        <h2>المناعة</h2>
+        <p>المناعة هي قدرة الجسم على مقاومة المسببات المرضية. هنا تتابع الاستجابة المناعية خطوة بخطوة: من دخول الميكروب، لعرض الأنتيجين، لتنشيط الخلايا التائية والبائية، لحد الأجسام المضادة وخلايا الذاكرة.</p>
+      </div>
+      <span class="live">● محاكاة تفاعلية</span>
+    </header>
+
+    <div class="bio-layout">
+      <aside class="bio-side">
+        <h3>أجزاء الفصل</h3>
+        <button class="bio-tab active" type="button" data-tab="immune"><span>🛡️</span> خطوات الاستجابة</button>
+        <button class="bio-tab" type="button" data-tab="compareImmune"><span>⚖️</span> طبيعية مقابل مكتسبة</button>
+        <div class="side-tip" style="margin-top:0"><strong>طريقة الاستخدام</strong> اضغط «الخطوة التالية» لتمشي في الاستجابة بالترتيب، واقرأ دور كل خلية في اللوحة اللي تحت الرسم.</div>
+      </aside>
+
+      <main class="bio-main">
+        <div class="sub active" data-panel="immune">
+          <section class="card">
+            <h3>الاستجابة المناعية خطوة بخطوة</h3>
+            <div class="stage">
+              <canvas id="immuneCanvas" aria-label="خطوات الاستجابة المناعية"></canvas>
+              <span class="stage-tag" id="immuneTag">الخطوة 1 من 6</span>
+            </div>
+            <div class="btn-row">
+              <button class="btn" type="button" id="immunePrev">السابق</button>
+              <button class="btn primary" type="button" id="immuneNext">الخطوة التالية</button>
+              <button class="btn ghost" type="button" id="immuneReset">↻ من الأول</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>الخطوة الحالية</h3>
+            <div class="grid2">
+              <div class="info-box"><h4 id="immuneName">دخول الميكروب</h4><p id="immuneText"></p></div>
+              <div class="info-box"><h4>نوع المناعة في هذه الخطوة</h4><p id="immuneKind"></p></div>
+            </div>
+            <div class="metrics" style="margin-top:12px">
+              <div class="reading"><small>الخطوة</small><strong class="ltr" id="immuneStepNum">1 / 6</strong></div>
+              <div class="reading"><small>الخلايا المشاركة</small><strong id="immuneCells">—</strong></div>
+              <div class="reading"><small>المادة الفعالة</small><strong id="immuneAgent">—</strong></div>
+              <div class="reading ok"><small>هل توجد ذاكرة؟</small><strong id="immuneMemory">لا</strong></div>
+            </div>
+          </section>
+
+
+        </div>
+
+        <div class="sub" data-panel="compareImmune">
+          <section class="card">
+            <h3>المناعة الطبيعية مقابل المكتسبة</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>وجه المقارنة</th><th>الطبيعية</th><th>المكتسبة</th></tr></thead>
+                <tbody>
+                  <tr><td>التخصص</td><td>غير متخصصة</td><td>متخصصة لكل أنتيجين</td></tr>
+                  <tr><td>السرعة</td><td>فورية</td><td>بطيئة في المرة الأولى، سريعة بعد كده</td></tr>
+                  <tr><td>الذاكرة</td><td>لا توجد</td><td>توجد خلايا ذاكرة</td></tr>
+                  <tr><td>الخلايا</td><td>بلعمية، خلايا NK، إنترفيرون</td><td>خلايا T و B، خلايا بلازمية، أجسام مضادة</td></tr>
+                  <tr><td>الانتقال</td><td>موجودة من الولادة</td><td>بتتكون بعد التعرض أو التحصين</td></tr>
+                  <tr><td>مثال</td><td>البلعمة والالتهاب</td><td>التحصين ضد التيتانوس</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== الفصل الخامس: الحمض النووي DNA ===================== -->
+<section class="bio-workspace" id="ws-dna" data-branch="dna">
+  <div class="workspace-nav">
+    <strong>🧬 معمل الحمض النووي</strong>
+    <button type="button" class="back-btn">↩ العودة إلى فصول المعمل</button>
+  </div>
+  <div class="bio-wrap">
+    <header class="bio-head">
+      <div>
+        <span class="kicker">الفصل الخامس</span>
+        <h2>الحمض النووي DNA</h2>
+        <p>الـ DNA هو المادة الوراثية اللي بتحمل المعلومات في تسلسل قواعده. هنا تشوف اللولب المزدوج وقواعد الازدواج، وتتابع التضاعف خطوة بخطوة لحد النتيجة نصف المحافظة، وتجرّب طفرة على تسلسل حقيقي وتشوف أثرها.</p>
+      </div>
+      <span class="live">● محاكاة تفاعلية</span>
+    </header>
+
+    <div class="bio-layout">
+      <aside class="bio-side">
+        <h3>تجارب الفصل</h3>
+        <button class="bio-tab active" type="button" data-tab="structure"><span>🌀</span> تركيب اللولب</button>
+        <button class="bio-tab" type="button" data-tab="replication"><span>🔁</span> التضاعف</button>
+        <button class="bio-tab" type="button" data-tab="mutation"><span>⚠️</span> الطفرات</button>
+        <div class="side-tip"><strong>طريقة الاستخدام</strong> ابدأ بالتركيب، بعدين التضاعف، وبعدين جرّب طفرة وشوف أثرها على البروتين.</div>
+      </aside>
+
+      <main class="bio-main">
+        <div class="sub active" data-panel="structure">
+          <section class="card">
+            <h3>اللولب المزدوج <small>أزواج القواعد والروابط الهيدروجينية</small></h3>
+            <div class="stage">
+              <canvas id="helixCanvas" aria-label="رسم اللولب المزدوج للحمض النووي"></canvas>
+              <span class="stage-tag">A–T رابطتان · G–C ثلاث روابط</span>
+            </div>
+            <div class="btn-row">
+              <button class="btn primary" type="button" id="helixSpin">⏸ إيقاف الدوران</button>
+              <button class="btn" type="button" id="helixToggleBonds">إظهار/إخفاء الروابط</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>بيانات اللولب</h3>
+            <div class="metrics">
+              <div class="reading"><small>عدد أزواج القواعد في اللفة</small><strong class="ltr">10</strong></div>
+              <div class="reading"><small>عدد الروابط في اللفة</small><strong class="ltr" id="helixBonds">24</strong></div>
+              <div class="reading"><small>قطر اللولب</small><strong class="ltr">2 nm</strong></div>
+              <div class="reading ok"><small>طول اللفة الكاملة</small><strong class="ltr">3.4 nm</strong></div>
+            </div>
+            <p class="hint" style="margin-top:10px">كل لفة فيها عشرة أزواج قواعد. لو حسبت الروابط: <span class="m">(A–T × 2) + (G–C × 3)</span>. عشان كده نسبة <span class="m">A = T</span> ونسبة <span class="m">G = C</span> دايمًا متساوية.</p>
+          </section>
+
+
+        </div>
+
+        <div class="sub" data-panel="replication">
+          <section class="card">
+            <h3>التضاعف نصف المحافظ <small>اضغط التالي لتتابع الخطوات</small></h3>
+            <div class="stage">
+              <canvas id="replicationCanvas" aria-label="مراحل تضاعف الحمض النووي"></canvas>
+              <span class="stage-tag" id="replTag">الخطوة 1 من 4</span>
+            </div>
+            <div class="btn-row">
+              <button class="btn" type="button" id="replPrev">السابق</button>
+              <button class="btn primary" type="button" id="replNext">الخطوة التالية</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>الخطوة الحالية</h3>
+            <div class="grid2">
+              <div class="info-box"><h4 id="replName">فك اللولب</h4><p id="replText"></p></div>
+              <div class="info-box"><h4>الإنزيم أو العامل</h4><p id="replEnzyme"></p></div>
+            </div>
+            <div class="metrics" style="margin-top:12px">
+              <div class="reading"><small>عدد الجزيئات الناتجة</small><strong class="ltr" id="replMolecules">1</strong></div>
+              <div class="reading"><small>حالة الشريطين</small><strong id="replStrands">ملتفان</strong></div>
+              <div class="reading"><small>الشريط القديم في كل جزيء</small><strong id="replOld">—</strong></div>
+              <div class="reading ok"><small>نوع التضاعف</small><strong>نصف محافظ</strong></div>
+            </div>
+          </section>
+
+
+        </div>
+
+        <div class="sub" data-panel="mutation">
+          <section class="card">
+            <h3>جرّب طفرة <small>غيّر قاعدة وشوف النتيجة</small></h3>
+            <div class="stage">
+              <canvas id="mutationCanvas" aria-label="أثر الطفرة على التسلسل"></canvas>
+              <span class="stage-tag">الشريط المعبّر 5' → 3'</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>إعدادات الطفرة</h3>
+            <div class="ctrl">
+              <label for="mutPos">موضع القاعدة</label>
+              <input id="mutPos" type="range" min="1" max="12" step="1" value="4">
+              <output id="mutPosOut">4</output>
+            </div>
+            <div class="ctrl">
+              <label for="mutType">نوع الطفرة</label>
+              <select id="mutType">
+                <option value="sub">استبدال قاعدة</option>
+                <option value="del">حذف قاعدة</option>
+                <option value="ins">إضافة قاعدة</option>
+              </select>
+            </div>
+            <div class="ctrl">
+              <label for="mutBase">القاعدة الجديدة</label>
+              <select id="mutBase">
+                <option value="A">A</option>
+                <option value="T">T</option>
+                <option value="G">G</option>
+                <option value="C">C</option>
+              </select>
+            </div>
+            <div class="btn-row">
+              <button class="btn primary" type="button" id="mutApply">طبّق الطفرة</button>
+              <button class="btn" type="button" id="mutReset">↻ رجّع الأصل</button>
+            </div>
+            <div class="metrics" style="margin-top:14px">
+              <div class="reading"><small>نوع الطفرة</small><strong id="mutKind">استبدال</strong></div>
+              <div class="reading"><small>الكودون المتأثر</small><strong class="ltr" id="mutCodon">—</strong></div>
+              <div class="reading"><small>الحمض الأميني</small><strong id="mutAA">—</strong></div>
+              <div class="reading bad"><small>الأثر</small><strong id="mutEffect">—</strong></div>
+            </div>
+            <p class="hint" style="margin-top:10px">التسلسل الأصلي: <span class="m">ATG GCT TTC GGA</span> — بيدي <span class="m">Met · Ala · Phe · Gly</span>.</p>
+          </section>
+
+
+        </div>
+
+
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== الفصل السادس: تخليق البروتين ===================== -->
+<section class="bio-workspace" id="ws-protein" data-branch="protein">
+  <div class="workspace-nav">
+    <strong>⚙️ معمل تخليق البروتين</strong>
+    <button type="button" class="back-btn">↩ العودة إلى فصول المعمل</button>
+  </div>
+  <div class="bio-wrap">
+    <header class="bio-head">
+      <div>
+        <span class="kicker">الفصل السادس</span>
+        <h2>الأحماض النووية وتخليق البروتين</h2>
+        <p>اكتب تسلسل DNA بنفسك، وشوف الـ mRNA بيتنسخ منه، والكودونات بتتقسم، والريبوسوم بيجمع الأحماض الأمينية في سلسلة بوليببتيد. كل ده بالشفرة الوراثية الحقيقية.</p>
+      </div>
+      <span class="live">● محاكاة تفاعلية</span>
+    </header>
+
+    <div class="bio-layout">
+      <aside class="bio-side">
+        <h3>أجزاء الفصل</h3>
+        <button class="bio-tab active" type="button" data-tab="translation"><span>🧩</span> النسخ والترجمة</button>
+        <button class="bio-tab" type="button" data-tab="rnaTypes"><span>📋</span> أنواع RNA</button>
+        <button class="bio-tab" type="button" data-tab="eng"><span>🔬</span> الهندسة الوراثية</button>
+        <div class="side-tip"><strong>طريقة الاستخدام</strong> اكتب التسلسل أو اختار مثال جاهز، واضغط «ترجم». الحروف المقبولة: A و T و G و C.</div>
+      </aside>
+
+      <main class="bio-main">
+        <div class="sub active" data-panel="translation">
+          <section class="card">
+            <h3>من الجين إلى البوليببتيد</h3>
+            <div class="stage" style="height:420px">
+              <canvas id="proteinCanvas" aria-label="محاكاة النسخ والترجمة"></canvas>
+              <span class="stage-tag">DNA → mRNA → بوليببتيد</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>إعدادات التجربة</h3>
+            <div class="ctrl">
+              <label for="dnaInput">تسلسل الشريط المعبّر</label>
+              <input id="dnaInput" type="text" value="ATGGCTTTCGGA" maxlength="30" spellcheck="false" aria-label="تسلسل DNA">
+            </div>
+            <div class="btn-row">
+              <button class="btn primary" type="button" id="translateBtn">▶ ترجم التسلسل</button>
+              <button class="btn" type="button" data-dna-preset="ATGGCTTTCGGA">مثال 1</button>
+              <button class="btn" type="button" data-dna-preset="ATGAAATTTTAA">مثال بكودون توقف</button>
+              <button class="btn" type="button" data-dna-preset="ATGGTACATCCAGGT">مثال أطول</button>
+            </div>
+            <p class="hint" id="dnaError" style="margin-top:8px"></p>
+            <p class="hint" id="pChain" style="margin-top:10px"></p>
+            <div class="metrics" style="margin-top:12px">
+              <div class="reading"><small>عدد القواعد</small><strong class="ltr" id="pBases">12</strong></div>
+              <div class="reading"><small>عدد الكودونات</small><strong class="ltr" id="pCodons">4</strong></div>
+              <div class="reading"><small>عدد الأحماض الأمينية</small><strong class="ltr" id="pAmino">4</strong></div>
+              <div class="reading ok"><small>كودون البداية</small><strong class="ltr" id="pStart">AUG</strong></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>جدول الكودونات والأحماض الأمينية</h3>
+            <div class="table-wrap">
+              <table id="codonTable">
+                <thead><tr><th>الكودون</th><th>الحمض الأميني</th><th>الكودون</th><th>الحمض الأميني</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+
+        </div>
+
+        <div class="sub" data-panel="rnaTypes">
+          <section class="card">
+            <h3>أنواع الـ RNA الثلاثة</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>النوع</th><th>الوظيفة</th><th>المكان</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="m">mRNA</span> الحمض الرسول</td><td>بيحمل نسخة من شفرة الجين من النواة للريبوسوم</td><td>النواة ← السيتوبلازم</td></tr>
+                  <tr><td><span class="m">tRNA</span> الحمض الناقل</td><td>بيقرأ الكودون ويجيب الحمض الأميني المطابق</td><td>السيتوبلازم</td></tr>
+                  <tr><td><span class="m">rRNA</span> الحمض الريبوسومي</td><td>مكوّن أساسي للريبوسوم، وبيثبت الـ mRNA في مكانه</td><td>الريبوسوم</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </section>
+        </div>
+
+        <div class="sub" data-panel="eng">
+          <section class="card">
+            <h3>الهندسة الوراثية</h3>
+            <p class="hint" style="margin-bottom:10px">الهندسة الوراثية نقل جين من كائن لآخر باستخدام أدوات دقيقة، بهدف الحصول على صفة مرغوبة.</p>
+
+
+          </section>
+        </div>
+
+
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== الفصل السابع: الأحياء وعلوم الأرض ===================== -->
+<!-- ===================== جسم الإنسان ===================== -->
+<section class="bio-workspace" id="ws-body" data-branch="body">
+  <div class="workspace-nav">
+    <strong>🧍 جسم الإنسان</strong>
+    <button type="button" class="back-btn">↩ العودة إلى فصول المعمل</button>
+  </div>
+  <div class="bio-wrap">
+    <header class="bio-head">
+      <div>
+        <span class="kicker">مستكشف تشريحي</span>
+        <h2>جسم الإنسان بطبقاته</h2>
+        <p>مجسم ثلاثي الأبعاد حقيقي لجسم الإنسان، مش رسم. دوّره بإصبعك أو بالماوس، قرّب عليه بعجلة الماوس، واضغط على أي عظم أو عضلة أو عضو يطلعلك اسمه ووظيفته. شيل أي طبقة تشوف اللي تحتها، وخفّف شفافية العضلات عشان تشوف الأعضاء جوّه.</p>
+      </div>
+      <span class="live">● مستكشف تفاعلي</span>
+    </header>
+
+    <div class="bio-layout">
+      <aside class="bio-side">
+        <h3>الطبقات</h3>
+        <div class="layer-row" id="row-muscle">
+          <div class="lr-top"><label for="ly-muscle"><input type="checkbox" id="ly-muscle" checked> العضلات</label></div>
+          <input type="range" id="op-muscle" min="0" max="100" value="100" aria-label="شفافية العضلات">
+        </div>
+        <div class="layer-row" id="row-skeleton">
+          <div class="lr-top"><label for="ly-skeleton"><input type="checkbox" id="ly-skeleton" checked> الهيكل العظمي</label></div>
+          <input type="range" id="op-skeleton" min="0" max="100" value="100" aria-label="شفافية الهيكل">
+        </div>
+        <div class="layer-row" id="row-organ">
+          <div class="lr-top"><label for="ly-organ"><input type="checkbox" id="ly-organ" checked> الأعضاء الداخلية</label></div>
+          <input type="range" id="op-organ" min="0" max="100" value="100" aria-label="شفافية الأعضاء">
+        </div>
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn primary" type="button" id="bodyReset">↻ إظهار كل الطبقات</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="button" data-preset="muscle">العضلات</button>
+          <button class="btn" type="button" data-preset="skeleton">الهيكل</button>
+          <button class="btn" type="button" data-preset="organs">الأعضاء</button>
+        </div>
+        <div class="side-tip"><strong>طريقة الاستخدام</strong> اسحب المجسم للدوران، وعجلة الماوس للتقريب. اضغط على أي جزء يظهر اسمه ووظيفته. ولو عايز تشوف الأعضاء بوضوح، نزّل شفافية العضلات.</div>
+      </aside>
+
+      <main class="bio-main">
+        <section class="card">
+          <h3>المجسم التشريحي <small>اسحب للدوران · اضغط على أي جزء</small></h3>
+          <div class="stage stage-tall" id="bodyStage">
+            <canvas id="bodyCanvas" aria-label="جسم الإنسان بطبقاته"></canvas>
+            <div class="b3d-wrap" id="b3dWrap">
+              <div class="b3d-labels" id="b3dLabels"></div>
+            </div>
+            <div class="b3d-load" id="b3dLoad">بيتحمّل المجسم… <span id="b3dPct">0%</span></div>
+            <div class="b3d-fallback" id="b3dFallback">المجسم ثلاثي الأبعاد مش اتحمّل، فبنعرض الرسم ثنائي الأبعاد بدلًا منه. لو الملف مفتوح من جهازك مباشرة، ارفعه على الموقع أو افتحه من سيرفر محلي.</div>
+            <span class="stage-tag" id="bodyTag">أربع طبقات ظاهرة</span>
+            <span class="b3d-hint">اسحب للدوران · عجلة الماوس للتقريب · اضغط على أي جزء</span>
+          </div>
+          <div class="bone-bar" id="boneBar">اضغط على عظمة في المجسم</div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn" type="button" id="boneMode">وضع العظام</button>
+            <button class="btn" type="button" id="boneIsolate" disabled>اعرض العظمة لوحدها</button>
+            <button class="btn" type="button" id="boneHide" disabled>اخفي العظمة دي</button>
+            <button class="btn" type="button" id="boneRestore" disabled>رجّع كل العظام</button>
+          </div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn" type="button" id="b3dReset">↻ إعادة ضبط الزاوية</button>
+            <button class="btn" type="button" id="b3dLabelsBtn">الملصقات: تشغيل</button>
+          </div>
+          <p class="b3d-attrib">المجسم: BodyParts3D، أرشيف قاعدة بيانات BodyParts3D (Database Center for Life Science، اليابان) برخصة <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">CC BY 4.0</a>؛ الهيكل العظمي في هذه الصفحة متعاد بناؤه من الأرشيف: كل عظمة مجسم منفصل، وتم تحويل الإحداثيات وتبسيط الشبكات (decimation) وتقليل حجم الملف. الطبقات الأخرى من نموذج open-anatomy-3d برخصة CC BY 4.0، وتم تغيير الألوان وترتيب الطبقات. النموذج لجسم ذكر بالغ في وضع تشريحي أمامي.</p>
+        </section>
+
+        <section class="card">
+          <h3>الجزء المختار</h3>
+          <div class="grid2">
+            <div class="info-box"><h4 id="partName">اضغط على جزء</h4><p id="partFn">كل جزء في الجسم ليه وظيفة محددة، اضغط عليه في الرسم أو من القائمة تحت.</p></div>
+            <div class="info-box"><h4>الطبقة</h4><p id="partLayer">—</p></div>
+          </div>
+          <div class="pills" id="partPills" style="margin-top:12px"></div>
+          <div class="metrics" style="margin-top:12px">
+            <div class="reading"><small>عدد العظام في الهيكل</small><strong class="ltr">206</strong></div>
+            <div class="reading"><small>عدد العضلات في الجسم</small><strong class="ltr">600+</strong></div>
+            <div class="reading"><small>الطبقات الظاهرة</small><strong id="bodyVisible">4</strong></div>
+            <div class="reading ok"><small>الجزء المختار</small><strong id="partShort">—</strong></div>
+          </div>
+        </section>
+
+
+
+
+      </main>
+    </div>
+  </div>
+</section>
+
+<section class="bio-workspace" id="ws-earth" data-branch="earth">
+  <div class="workspace-nav">
+    <strong>🪨 معمل الأحياء وعلوم الأرض</strong>
+    <button type="button" class="back-btn">↩ العودة إلى فصول المعمل</button>
+  </div>
+  <div class="bio-wrap">
+    <header class="bio-head">
+      <div>
+        <span class="kicker">الباب الثالث · الفصل السابع</span>
+        <h2>الأحياء وعلوم الأرض</h2>
+        <p>الأرض اللي عشنا عليها بتتغير باستمرار، والصخور بتتحول من نوع لنوع في دورة مستمرة. هنا تضغط على أي نوع صخر وتشوف إزاي بيتكوّن، وتستكشف طبقات الأرض، وتمشي في الزمن الجيولوجي حقبة حقبة.</p>
+      </div>
+      <span class="live">● محاكاة تفاعلية</span>
+    </header>
+
+    <div class="bio-layout">
+      <aside class="bio-side">
+        <h3>تجارب الفصل</h3>
+        <button class="bio-tab active" type="button" data-tab="rocks"><span>🪨</span> دورة الصخور</button>
+        <button class="bio-tab" type="button" data-tab="layers"><span>🌍</span> طبقات الأرض</button>
+        <button class="bio-tab" type="button" data-tab="time"><span>⏳</span> الزمن الجيولوجي</button>
+        <div class="side-tip"><strong>طريقة الاستخدام</strong> اضغط على أي عنصر في الرسم أو من القائمة، واقرأ بياناته في اللوحة اللي تحته.</div>
+      </aside>
+
+      <main class="bio-main">
+        <div class="sub active" data-panel="rocks">
+          <section class="card">
+            <h3>دورة الصخور <small>اضغط على أي نوع</small></h3>
+            <div class="stage">
+              <canvas id="rockCanvas" aria-label="دورة الصخور"></canvas>
+              <span class="stage-tag">نارية ← رسوبية ← متحولة ← صهارة</span>
+            </div>
+            <div class="pills" id="rockPills" style="margin-top:12px">
+              <button class="pill on" type="button" data-rock="magma">الصهارة</button>
+              <button class="pill" type="button" data-rock="igneous">نارية</button>
+              <button class="pill" type="button" data-rock="sedimentary">رسوبية</button>
+              <button class="pill" type="button" data-rock="metamorphic">متحولة</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>بيانات النوع المختار</h3>
+            <div class="grid2">
+              <div class="info-box"><h4 id="rockName">الصهارة</h4><p id="rockHow"></p></div>
+              <div class="info-box"><h4>أمثلة</h4><p id="rockEx"></p></div>
+            </div>
+            <div class="metrics" style="margin-top:12px">
+              <div class="reading"><small>العملية المنتجة</small><strong id="rockProcess">التبريد</strong></div>
+              <div class="reading"><small>المكان</small><strong id="rockPlace">باطن الأرض</strong></div>
+              <div class="reading"><small>النسيج</small><strong id="rockTexture">—</strong></div>
+              <div class="reading ok"><small>الخطوة التالية</small><strong id="rockNext">نارية</strong></div>
+            </div>
+          </section>
+
+
+        </div>
+
+        <div class="sub" data-panel="layers">
+          <section class="card">
+            <h3>طبقات الأرض <small>اضغط على أي طبقة</small></h3>
+            <div class="stage">
+              <canvas id="layersCanvas" aria-label="مقطع في طبقات الأرض"></canvas>
+              <span class="stage-tag">مقطع عرضي في الأرض</span>
+            </div>
+            <div class="pills" id="layerPills" style="margin-top:12px">
+              <button class="pill on" type="button" data-layer="crust">القشرة</button>
+              <button class="pill" type="button" data-layer="mantle">الوشاح</button>
+              <button class="pill" type="button" data-layer="outerCore">اللب الخارجي</button>
+              <button class="pill" type="button" data-layer="innerCore">اللب الداخلي</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>بيانات الطبقة</h3>
+            <div class="grid2">
+              <div class="info-box"><h4 id="layerName">القشرة</h4><p id="layerText"></p></div>
+              <div class="info-box"><h4>المكونات الأساسية</h4><p id="layerComp"></p></div>
+            </div>
+            <div class="metrics" style="margin-top:12px">
+              <div class="reading"><small>العمق التقريبي</small><strong id="layerDepth">0 – 70 كم</strong></div>
+              <div class="reading"><small>الحالة</small><strong id="layerState">صلبة</strong></div>
+              <div class="reading"><small>درجة الحرارة</small><strong id="layerTemp">حتى 1000 °م</strong></div>
+              <div class="reading ok"><small>الكثافة</small><strong id="layerDensity">منخفضة</strong></div>
+            </div>
+          </section>
+
+
+        </div>
+
+        <div class="sub" data-panel="time">
+          <section class="card">
+            <h3>الزمن الجيولوجي <small>اضغط على أي حقبة</small></h3>
+            <div class="stage" style="height:220px">
+              <canvas id="timeCanvas" aria-label="شريط الزمن الجيولوجي"></canvas>
+              <span class="stage-tag">4.6 مليار سنة في شريط واحد</span>
+            </div>
+            <div class="pills" id="eraPills" style="margin-top:12px">
+              <button class="pill on" type="button" data-era="archean">الأركي</button>
+              <button class="pill" type="button" data-era="proterozoic">البروتيروزوي</button>
+              <button class="pill" type="button" data-era="paleozoic">الباليوزوي</button>
+              <button class="pill" type="button" data-era="mesozoic">الميزوزوي</button>
+              <button class="pill" type="button" data-era="cenozoic">السينوزوي</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>بيانات الحقبة</h3>
+            <div class="grid2">
+              <div class="info-box"><h4 id="eraName">الأركي</h4><p id="eraText"></p></div>
+              <div class="info-box"><h4>أهم الأحداث الحياتية</h4><p id="eraLife"></p></div>
+            </div>
+            <div class="metrics" style="margin-top:12px">
+              <div class="reading"><small>المدة</small><strong id="eraSpan">—</strong></div>
+              <div class="reading"><small>من</small><strong class="ltr" id="eraFrom">—</strong></div>
+              <div class="reading"><small>إلى</small><strong class="ltr" id="eraTo">—</strong></div>
+              <div class="reading ok"><small>الكائنات السائدة</small><strong id="eraDom">—</strong></div>
+            </div>
+          </section>
+
+
+        </div>
+
+
+      </main>
+    </div>
+  </div>
+</section>
+
+<script src="theme.js"></script>
+
+<script>
+/* صفحة اختبار مؤقتة: تحمّل ملفات الواجهة حسب ?only= */
+window.__errs=[];window.__alive=0;
+window.addEventListener("error",function(e){try{window.__errs.push(String(e.message)+" @"+(e.lineno||0)+" "+(e.filename||""));}catch(x){}});
+(function(){
+  var q=new URLSearchParams(location.search).get("only")||"both";
+  var files=[];
+  if(q==="both"||q==="ui1") files.push("biology-lab-ui.js?v=1");
+  if(q==="both"||q==="ui2") files.push("biology-lab-ui2.js?v=1");
+  for(var i=0;i<files.length;i++){document.write('<scr'+'ipt src="'+files[i]+'"></scr'+'ipt>');}
+})();
+</script>
+<script type="module" src="visitor-tracker.js"></script>
+    <script src="progress.js"></script>
+    <script src="site-analytics.js" defer></script>
+<script src="lab-bank-cta.js" defer></script>
+<script>window.__alive=Date.now();</script>
+</body>
+</html>
+
+
+
