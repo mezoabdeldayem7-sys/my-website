@@ -13,6 +13,24 @@
 (function () {
   "use strict";
 
+  /* ==========================================================
+     حماية العدّاد: مفيش أي إرسال إلا من دومين الموقع نفسه.
+     - أي صفحة بتتفتح من ملف محلي (localhost / file://) أو من أي دومين
+       تاني مش بتسجل ولا بتبعت حاجة، عشان صفحات المعاينة متتحسبش زوار.
+     - ?nolog=1 (أو العلم المحفوظ في المتصفح) = السكربت بيقف خالص.
+     لو الموقع اتنقل لدومين جديد، ضيفه في السطر اللي تحت.
+     ========================================================== */
+  var MZK_SITE_HOSTS = ["mezoabdeldayem7-sys.github.io"];
+  try {
+    var __mzkHost = String(location.hostname || "").toLowerCase();
+    var __mzkNolog = /[?&]nolog=1(?:&|$)/.test(location.search || "");
+    if (!__mzkNolog) { try { __mzkNolog = localStorage.getItem("mezo_nolog") === "1"; } catch (e2) {} }
+    if (MZK_SITE_HOSTS.indexOf(__mzkHost) === -1 || __mzkNolog) {
+      try { window.__mzkAnalyticsOff = 1; } catch (e3) {}
+      return;
+    }
+  } catch (e) {}
+
   // علّم الوسم نفسه عشان ads.js ميحقنش نسخة تانية من الملف على نفس الصفحة
   try {
     var self = document.currentScript;

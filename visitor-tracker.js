@@ -10,6 +10,26 @@
    المفتاح اللي هنا هو المفتاح العام (publishable) بس.
    ========================================================== */
 
+
+/* ==========================================================
+   حماية العدّاد: مفيش أي تسجيل إلا من دومين الموقع نفسه.
+   أي صفحة من ملف محلي (localhost / file://) أو من دومين تاني
+   مش بتسجل ولا بتبعت حاجة، عشان صفحات المعاينة متتحسبش زوار.
+   و?nolog=1 (أو العلم المحفوظ) = مفيش تسجيل خالص.
+   لو الموقع اتنقل لدومين جديد، ضيفه في MZK_SITE_HOSTS.
+   ========================================================== */
+var MZK_SITE_HOSTS = ["mezoabdeldayem7-sys.github.io"];
+
+function analyticsAllowed() {
+  try {
+    var host = String(location.hostname || "").toLowerCase();
+    if (MZK_SITE_HOSTS.indexOf(host) === -1) return false;
+    if (/[?&]nolog=1(?:&|$)/.test(location.search || "")) return false;
+    if (localStorage.getItem("mezo_nolog") === "1") return false;
+    return true;
+  } catch (e) { return false; }
+}
+
 const SUPABASE_URL = "https://zfxxvxoysxfmpyywtwpv.supabase.co";
 
 const SUPABASE_KEY = "sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
@@ -175,6 +195,7 @@ function hasAccount() {
 const ANON_DAY_KEY = "anon_visitor_day_cairo";
 
 async function recordAnonVisit() {
+  if (!analyticsAllowed()) return;
   try {
     if (hasAccount()) return;
     if (localStorage.getItem(ANON_DAY_KEY) === cairoToday()) return;
@@ -200,6 +221,7 @@ function markAdminBrowserToday() {
 }
 
 async function recordVisit() {
+  if (!analyticsAllowed()) return;
   // متصفح المالك أو الفحص: مفيش زيارة ولا مشاهدة ولا زائر
   if (isOwnerBrowser()) return;
 
