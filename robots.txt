@@ -1,13 +1,15 @@
+# robots.txt — مذكرة
+# الصفحات العامة (sitemap.xml، 404، صفحة الدخول) مسموح بيها،
+# وصفحات الإدارة والحساب ممنوعة عشان متتزحمش.
+
 User-agent: *
 Allow: /
+Allow: /404.html
+Allow: /sitemap.xml
+Allow: /auth.html
 
-# صفحات مش للفهرسة (حساب/إدارة/صيانة/تحويلات)
-Disallow: /my-website/admin.html
-Disallow: /my-website/auth.html
-Disallow: /my-website/logout.html
-Disallow: /my-website/account.html
-Disallow: /my-website/maintenance.html
-Disallow: /my-website/404.html
-Disallow: /my-website/biology-v2.html
+Disallow: /admin.html
+Disallow: /setting.html
+Disallow: /account.html
 
 Sitemap: https://mezoabdeldayem7-sys.github.io/my-website/sitemap.xml

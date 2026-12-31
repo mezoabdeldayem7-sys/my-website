@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script src="guard.js"></script>
+    <script src="mzk-guard.js?v=1" defer></script>
+    <script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b11">
+<title>خريطة الموقع — مذكرة</title>
+<meta name="description" content="كل صفحات موقع مذكرة في مكان واحد: المواد والدروس والمختصرات والتدريبات والامتحانات والبنوك، مرتبة بالصف والمادة.">
+<style>
+:root{--bg:#080b11;--panel:#111824;--panel2:#151e2b;--text:#f4f6fa;--muted:#aeb9c9;--gold:#e9c46a;--gold2:#c89b3c;--border:rgba(233,196,106,.20);--shadow:0 18px 50px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Tahoma,"Noto Sans Arabic",sans-serif;line-height:1.8;color:var(--text);
+ background:radial-gradient(ellipse at 80% -10%,rgba(185,139,39,.12),transparent 42%),var(--bg)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(980px,94%);margin:auto}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(8,11,17,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:var(--gold)}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#f1d58d,#9e762b);color:#111;font-size:17px;font-weight:800}
+.top-actions{display:flex;gap:8px}
+.top-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 13px;border:1px solid var(--border);border-radius:999px;background:var(--panel);font-size:14px;color:var(--muted)}
+.top-link:hover{background:var(--gold);color:#111}
+.hero{padding:26px 0 8px}
+.hero h1{margin:0 0 6px;font-size:26px}
+.hero h1 span{color:var(--gold)}
+.hero p{margin:0;color:var(--muted);font-size:14.5px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px;font-size:13px;color:var(--muted)}
+.legend b{color:var(--gold)}
+.grade{margin:26px 0 0;padding:18px 16px;background:var(--panel);border:1px solid var(--border);border-radius:20px}
+.grade-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding-inline-start:12px;border-inline-start:4px solid var(--gold)}
+.grade-head h2{margin:0;font-size:20px}
+.grade-head span{font-size:13px;color:var(--muted)}
+.subj-grid{display:grid;gap:10px;align-items:start}
+@media(min-width:900px){.subj-grid{grid-template-columns:1fr 1fr}.grade.tools{margin-top:26px}}
+details.subj{border:1px solid var(--border);border-radius:14px;background:var(--panel2);overflow:hidden}
+details.subj>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;cursor:pointer;font-weight:700;list-style:none}
+details.subj>summary::-webkit-details-marker{display:none}
+details.subj>summary::before{content:"＋";color:var(--gold);font-weight:800;margin-inline-end:8px}
+details.subj[open]>summary::before{content:"－"}
+.sname{flex:1}
+.scount{font-size:12.5px;color:var(--muted);font-weight:400}
+.kblock{padding:0 14px 10px}
+.kblock h4{margin:10px 0 6px;font-size:13.5px;color:var(--gold);display:flex;gap:8px;align-items:center}
+.kblock h4 span{color:var(--muted);font-size:12px;font-weight:400}
+.kblock ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.kblock li a{display:block;padding:6px 10px;border-radius:10px;font-size:14px;color:var(--muted);border:1px solid transparent}
+.kblock li a:hover{background:var(--panel);color:var(--text);border-color:var(--border)}
+.toollist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.toollist li a{display:block;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--panel2);font-size:14px}
+.toollist li a:hover{background:var(--gold);color:#111}
+.soon{color:var(--muted);font-size:14px;margin:6px 0}
+.foot{margin:34px 0 0;padding:18px 0 40px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.foot a{color:var(--gold)}
+@media(max-width:560px){.hero h1{font-size:22px}.grade{padding:14px 12px;border-radius:16px}.grade-head h2{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap topbar-inner">
+  <a class="brand" href="index.html"><span class="brand-mark">م</span> مذكرة</a>
+  <div class="top-actions">
+    <a class="top-link" href="search.html">بحث</a>
+    <a class="top-link" href="index.html">الرئيسية</a>
+  </div>
+</div></div>
+<main class="wrap">
+  <div class="hero">
+    <h1>خريطة <span>الموقع</span></h1>
+    <p>كل صفحات مذكرة مرتبة بالصف والمادة: الدروس والمختصرات والتدريبات والامتحانات وبنوك الأسئلة.</p>
+    <div class="legend"><span><b>1505</b> صفحة في الخريطة</span><span>·</span><span>اضغط على أي مادة تفتح قائمة صفحاتها</span></div>
+    <p id="gradeNote" style="display:none;color:var(--gold);font-size:13.5px;margin:8px 0 0"></p>
+  </div>
+  <section class="grade" data-grade="g3"><div class="grade-head"><h2>تالتة ثانوي</h2><span>1460 صفحة</span></div><div class="subj-grid"><details class="subj"><summary><span class="sname">الفيزياء</span><span class="scount">140 صفحة</span></summary>
+<div class="kblock"><h4>دروس <span>46</span></h4><ul>
+<li><a href="ch8-l1.html">أشباه الموصلات النقية | الباب الثامن</a></li>
+<li><a href="ch5-l1.html">إشعاع الجسم المتوهج ومنحنى بلانك | الباب الخامس</a></li>
+<li><a href="ch6-l4.html">الأشعة السينية وتوليدها | الباب السادس</a></li>
+<li><a href="ch8-l6.html">الإلكترونيات الرقمية والبوابات المنطقية | الباب الثامن</a></li>
+<li><a href="ch7-l1.html">الانبعاث التلقائي والمستحث | الباب السابع</a></li>
+<li><a href="ch2-l1.html">الباب الثاني · الدرس الأول | المجال المغناطيسي لسلك مستقيم</a></li>
+<li><a href="ch2-l3.html">الباب الثاني · الدرس الثالث | القوة المغناطيسية على سلك يمر به تيار</a></li>
+<li><a href="ch2-l2.html">الباب الثاني · الدرس الثاني | الملف الدائري والملف اللولبي</a></li>
+<li><a href="ch2-l5.html">الباب الثاني · الدرس الخامس | الجلفانومتر ذو الملف المتحرك</a></li>
+<li><a href="ch2-l4.html">الباب الثاني · الدرس الرابع | العزم المؤثر على ملف يمر به تيار</a></li>
+<li><a href="ch2-l6.html">الباب الثاني · الدرس السادس | الأميتر والفولتميتر والأوميتر ️</a></li>
+<li><a href="ch8-l5.html">الترانزستور | الباب الثامن</a></li>
+<li><a href="ch8-l3.html">التطعيم: أشباه الموصلات نوع n و p | الباب الثامن</a></li>
+<li><a href="ch4-l1.html">التيار المتردد والأميتر الحراري | الباب الرابع</a></li>
+<li><a href="ch3-l4.html">الحث الذاتي والتيارات الدوامية | الباب الثالث</a></li>
+<li><a href="ch3-l1.html">الحث الكهرومغناطيسي وقانون فاراداي | الباب الثالث</a></li>
+<li><a href="ch3-l3.html">الحث المتبادل بين ملفين | الباب الثالث</a></li>
+<li><a href="ch4-l6.html">الدائرة المهتزة ودائرة الرنين | الباب الرابع</a></li>
+<li><a href="electric-current.html">الدرس الأول | التيار الكهربي وقانون أوم</a></li>
+<li><a href="lesson2-explained.html">الدرس الثاني | توصيل المقاومات</a></li>
+<li><a href="ch5-l5.html">الطبيعة الموجية للجسيم وعلاقة دي بروي | الباب الخامس</a></li>
+<li><a href="ch5-l3.html">الظاهرة الكهروضوئية وتفسير أينشتاين | الباب الخامس</a></li>
+<li><a href="ch8-l2.html">الفجوة والاتزان الحراري | الباب الثامن</a></li>
+<li><a href="ch3-l5.html">القوة الدافعة المستحثة في سلك مستقيم متحرك | الباب الثالث</a></li>
+<li><a href="ch5-l6.html">المجهر الإلكتروني وقدرة التحليل | الباب الخامس</a></li>
+<li><a href="ch3-l7.html">المحول الكهربي وكفاءته | الباب الثالث</a></li>
+<li><a href="ch6-l3.html">المطياف وأنواع الأطياف | الباب السادس</a></li>
+<li><a href="ch4-l4.html">المعاوقة ودائرة R-L ودائرة R-C | الباب الرابع</a></li>
+<li><a href="ch4-l2.html">المقاومة الأومية والملف والمفاعلة الحثية | الباب الرابع</a></li>
+<li><a href="ch4-l3.html">المكثف والمفاعلة السعوية | الباب الرابع</a></li>
+<li><a href="ch8-l4.html">الوصلة الثنائية والدايود | الباب الثامن</a></li>
+<li><a href="ch7-l5.html">تطبيقات الليزر | الباب السابع</a></li>
+<li><a href="ch5-l2.html">تفسير بلانك والكم والفوتون | الباب الخامس</a></li>
+<li><a href="ch6-l5.html">حيود الأشعة السينية وتطبيقاتها | الباب السادس</a></li>
+<li><a href="ch7-l2.html">خصائص شعاع الليزر | الباب السابع</a></li>
+<li><a href="ch4-l5.html">دائرة R-L-C على التوالي والقدرة | الباب الرابع</a></li>
+<li><a href="ch3-l6.html">دينامو التيار المتردد والمولد الكهربي | الباب الثالث</a></li>
+<li><a href="ch6-l2.html">طيف ذرة الهيدروجين والمتسلسلات | الباب السادس</a></li>
+<li><a href="ch5-l4.html">ظاهرة كومتون وخواص الفوتون | الباب الخامس</a></li>
+<li><a href="ch1-l3.html">قانون أوم للدائرة المغلقة | الباب الأول</a></li>
+<li><a href="ch3-l2.html">قانون لنز وقاعدة اليد اليمنى لفلمنج | الباب الثالث</a></li>
+<li><a href="ch1-l4.html">قانونا كيرشوف | الباب الأول</a></li>
+<li><a href="ch7-l4.html">ليزر الهيليوم والنيون | الباب السابع</a></li>
+<li><a href="ch3-l8.html">محرك التيار الكهربي المستمر | الباب الثالث</a></li>
+<li><a href="ch7-l3.html">مكونات جهاز الليزر والإسكان المعكوس | الباب السابع</a></li>
+<li><a href="ch6-l1.html">نموذج بور لذرة الهيدروجين | الباب السادس</a></li>
+</ul></div>
+<div class="kblock"><h4>مختصرات <span>46</span></h4><ul>
+<li><a href="ch7-l1-summary.html">مختصر الانبعاث التلقائي والمستحث | الباب السابع</a></li>
+<li><a href="ch2-l1-summary.html">مختصر الدرس الأول (الباب الثاني) | المجال المغناطيسي لسلك مستقيم</a></li>
+<li><a href="lesson1-summary.html">مختصر الدرس الأول | التيار الكهربي وقانون أوم</a></li>
+<li><a href="ch5-l1-summary.html">مختصر الدرس الأول: إشعاع الجسم المتوهج ومنحنى بلانك</a></li>
+<li><a href="ch4-l1-summary.html">مختصر الدرس الأول: التيار المتردد والأميتر الحراري</a></li>
+<li><a href="ch3-l1-summary.html">مختصر الدرس الأول: الحث الكهرومغناطيسي وقانون فاراداي</a></li>
+<li><a href="ch6-l1-summary.html">مختصر الدرس الأول: نموذج بور لذرة الهيدروجين</a></li>
+<li><a href="ch2-l3-summary.html">مختصر الدرس الثالث (الباب الثاني) | القوة المغناطيسية على سلك</a></li>
+<li><a href="ch3-l3-summary.html">مختصر الدرس الثالث: الحث المتبادل بين ملفين</a></li>
+<li><a href="ch5-l3-summary.html">مختصر الدرس الثالث: الظاهرة الكهروضوئية</a></li>
+<li><a href="ch6-l3-summary.html">مختصر الدرس الثالث: المطياف وأنواع الأطياف</a></li>
+<li><a href="ch4-l3-summary.html">مختصر الدرس الثالث: المكثف والمفاعلة السعوية</a></li>
+<li><a href="ch3-l8-summary.html">مختصر الدرس الثامن: محرك التيار الكهربي المستمر</a></li>
+<li><a href="ch2-l2-summary.html">مختصر الدرس الثاني (الباب الثاني) | الملف الدائري والملف اللولبي</a></li>
+<li><a href="lesson2-summary.html">مختصر الدرس الثاني | توصيل المقاومات</a></li>
+<li><a href="ch4-l2-summary.html">مختصر الدرس الثاني: المقاومة والملف والمفاعلة الحثية</a></li>
+<li><a href="ch5-l2-summary.html">مختصر الدرس الثاني: تفسير بلانك والكم والفوتون</a></li>
+<li><a href="ch6-l2-summary.html">مختصر الدرس الثاني: طيف ذرة الهيدروجين</a></li>
+<li><a href="ch3-l2-summary.html">مختصر الدرس الثاني: قانون لنز وقاعدة فلمنج</a></li>
+<li><a href="ch2-l5-summary.html">مختصر الدرس الخامس (الباب الثاني) | الجلفانومتر ذو الملف المتحرك</a></li>
+<li><a href="ch3-l5-summary.html">مختصر الدرس الخامس: السلك المستقيم المتحرك</a></li>
+<li><a href="ch5-l5-summary.html">مختصر الدرس الخامس: الطبيعة الموجية للجسيم</a></li>
+<li><a href="ch6-l5-summary.html">مختصر الدرس الخامس: حيود الأشعة السينية وتطبيقاتها</a></li>
+<li><a href="ch4-l5-summary.html">مختصر الدرس الخامس: دائرة R-L-C على التوالي</a></li>
+<li><a href="ch2-l4-summary.html">مختصر الدرس الرابع (الباب الثاني) | العزم على ملف يمر به تيار</a></li>
+<li><a href="ch6-l4-summary.html">مختصر الدرس الرابع: الأشعة السينية</a></li>
+<li><a href="ch3-l4-summary.html">مختصر الدرس الرابع: الحث الذاتي والتيارات الدوامية</a></li>
+<li><a href="ch4-l4-summary.html">مختصر الدرس الرابع: المعاوقة ودائرة R-L ودائرة R-C</a></li>
+<li><a href="ch5-l4-summary.html">مختصر الدرس الرابع: ظاهرة كومتون وخواص الفوتون</a></li>
+<li><a href="ch3-l7-summary.html">مختصر الدرس السابع: المحول الكهربي</a></li>
+<li><a href="ch2-l6-summary.html">مختصر الدرس السادس (الباب الثاني) | الأميتر والفولتميتر والأوميتر</a></li>
+<li><a href="ch4-l6-summary.html">مختصر الدرس السادس: الدائرة المهتزة ودائرة الرنين</a></li>
+<li><a href="ch5-l6-summary.html">مختصر الدرس السادس: المجهر الإلكتروني</a></li>
+<li><a href="ch3-l6-summary.html">مختصر الدرس السادس: دينامو التيار المتردد</a></li>
+<li><a href="ch7-l5-summary.html">مختصر تطبيقات الليزر | الباب السابع</a></li>
+<li><a href="ch7-l2-summary.html">مختصر خصائص شعاع الليزر | الباب السابع</a></li>
+<li><a href="ch7-l4-summary.html">مختصر ليزر الهيليوم والنيون | الباب السابع</a></li>
+<li><a href="ch7-l3-summary.html">مختصر مكونات جهاز الليزر والإسكان المعكوس | الباب السابع</a></li>
+<li><a href="ch8-l1-summary.html">مختصر: أشباه الموصلات النقية | الباب الثامن</a></li>
+<li><a href="ch8-l6-summary.html">مختصر: الإلكترونيات الرقمية والبوابات المنطقية | الباب الثامن</a></li>
+<li><a href="ch8-l5-summary.html">مختصر: الترانزستور | الباب الثامن</a></li>
+<li><a href="ch8-l3-summary.html">مختصر: التطعيم: أشباه الموصلات نوع n و p | الباب الثامن</a></li>
+<li><a href="ch8-l2-summary.html">مختصر: الفجوة والاتزان الحراري | الباب الثامن</a></li>
+<li><a href="ch8-l4-summary.html">مختصر: الوصلة الثنائية والدايود | الباب الثامن</a></li>
+<li><a href="ch1-l3-summary.html">مختصر: قانون أوم للدائرة المغلقة | الباب الأول</a></li>
+<li><a href="ch1-l4-summary.html">مختصر: قانونا كيرشوف | الباب الأول</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>38</span></h4><ul>
+<li><a href="ch8-questions.html">أسئلة وتمارين الباب الثامن | الإلكترونيات الحديثة</a></li>
+<li><a href="ch3.html">الباب الثالث: الحث الكهرومغناطيسي</a></li>
+<li><a href="ch8.html">الباب الثامن: الإلكترونيات الحديثة</a></li>
+<li><a href="ch2.html">الباب الثاني | التأثير المغناطيسي والتيار الكهربي</a></li>
+<li><a href="ch5.html">الباب الخامس: ازدواجية الموجة والجسيم</a></li>
+<li><a href="ch4.html">الباب الرابع: دوائر التيار المتردد</a></li>
+<li><a href="ch7.html">الباب السابع: الليزر</a></li>
+<li><a href="ch6.html">الباب السادس: الأطياف الذرية</a></li>
+<li><a href="championship.html">البطولة اليومية</a></li>
+<li><a href="ch1-chapter.html">التيار الكهربي وقانون أوم وقانونا كيرشوف | الباب الأول</a></li>
+<li><a href="ch1-mindmap.html">الخريطة الذهنية | الباب الأول</a></li>
+<li><a href="ch8-mindmap.html">الخريطة الذهنية للباب الثامن | الإلكترونيات الحديثة</a></li>
+<li><a href="physics.html">الفيزياء ️</a></li>
+<li><a href="ch2-laws.html">القوانين والكميات | الباب الثاني</a></li>
+<li><a href="quantities.html">الكميات الفيزيائية ووحداتها لكل الأبواب</a></li>
+<li><a href="ch1-questions.html">بنك أسئلة | الباب الأول</a></li>
+<li><a href="ch3-questions.html">بنك أسئلة الباب الثالث</a></li>
+<li><a href="ch2-questions.html">بنك أسئلة الباب الثاني | التأثير المغناطيسي والتيار الكهربي</a></li>
+<li><a href="ch5-questions.html">بنك أسئلة الباب الخامس</a></li>
+<li><a href="ch4-questions.html">بنك أسئلة الباب الرابع</a></li>
+<li><a href="ch7-questions.html">بنك أسئلة الباب السابع</a></li>
+<li><a href="ch6-questions.html">بنك أسئلة الباب السادس</a></li>
+<li><a href="ch3-mindmap.html">خريطة الباب الثالث الذهنية</a></li>
+<li><a href="ch2-mindmap.html">خريطة الباب الثاني الذهنية</a></li>
+<li><a href="ch5-mindmap.html">خريطة الباب الخامس الذهنية</a></li>
+<li><a href="ch4-mindmap.html">خريطة الباب الرابع الذهنية</a></li>
+<li><a href="ch7-mindmap.html">خريطة الباب السابع الذهنية</a></li>
+<li><a href="ch6-mindmap.html">خريطة الباب السادس الذهنية</a></li>
+<li><a href="lessons.html">دروس الفيزياء ️</a></li>
+<li><a href="ch3-laws.html">قوانين الباب الثالث والكميات</a></li>
+<li><a href="ch8-laws.html">قوانين الباب الثامن | الإلكترونيات الحديثة</a></li>
+<li><a href="ch5-laws.html">قوانين الباب الخامس والكميات</a></li>
+<li><a href="ch4-laws.html">قوانين الباب الرابع والكميات</a></li>
+<li><a href="ch7-laws.html">قوانين الباب السابع والكميات</a></li>
+<li><a href="ch6-laws.html">قوانين الباب السادس والكميات</a></li>
+<li><a href="laws.html">قوانين الفيزياء لكل الأبواب | مراجعة شاملة</a></li>
+<li><a href="ch1-laws.html">قوانين وكميات الباب الأول | الباب الأول</a></li>
+<li><a href="summary.html">مختصر الدرس الأول: التيار الكهربي وقانون أوم</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>9</span></h4><ul>
+<li><a href="exam-ch1.html">اختبار الباب الأول</a></li>
+<li><a href="exam-ch3.html">اختبار الباب الثالث</a></li>
+<li><a href="exam-ch8.html">اختبار الباب الثامن</a></li>
+<li><a href="exam-ch2.html">اختبار الباب الثاني</a></li>
+<li><a href="exam-ch5.html">اختبار الباب الخامس</a></li>
+<li><a href="exam-ch4.html">اختبار الباب الرابع</a></li>
+<li><a href="exam-ch7.html">اختبار الباب السابع</a></li>
+<li><a href="exam-ch6.html">اختبار الباب السادس</a></li>
+<li><a href="exams.html">الاختبارات</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>1</span></h4><ul>
+<li><a href="question-bank.html">بنك أسئلة</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">الكيمياء</span><span class="scount">86 صفحة</span></summary>
+<div class="kblock"><h4>دروس <span>32</span></h4><ul>
+<li><a href="chemistry-ch5-l9.html">الأحماض الكربوكسيلية: التسمية والتحضير والخواص</a></li>
+<li><a href="chemistry-ch5-l2.html">الألكانات</a></li>
+<li><a href="chemistry-ch5-l4.html">الألكاينات: الرابطة الثلاثية</a></li>
+<li><a href="chemistry-ch5-l3.html">الألكينات والبلمرة</a></li>
+<li><a href="chemistry-ch2-l2.html">الأنيونات</a></li>
+<li><a href="chemistry-ch1-l2.html">الأهمية الاقتصادية للسلسلة الأولى</a></li>
+<li><a href="chemistry-ch5-l10.html">الإسترات: التكوين والخواص والاستخدامات</a></li>
+<li><a href="chemistry-ch3-l4.html">الاتزان الأيوني</a></li>
+<li><a href="chemistry-ch3-l1.html">الاتزان الكيميائي</a></li>
+<li><a href="chemistry-ch4-l4.html">التآكل والخلايا الإلكتروليتية</a></li>
+<li><a href="chemistry-ch3-l4b.html">التحلل المائي والمنظمات</a></li>
+<li><a href="chemistry-ch2-l4.html">التحليل الحجمي</a></li>
+<li><a href="chemistry-ch2-l5.html">التحليل الكتلي</a></li>
+<li><a href="chemistry-ch2-l1.html">التحليل الكيميائي: المفهوم والأنواع</a></li>
+<li><a href="chemistry-ch1-l4.html">الحديد: خاماته واستخلاصه وسبائكه</a></li>
+<li><a href="chemistry-ch4-l3.html">الخلايا الأولية والثانوية</a></li>
+<li><a href="chemistry-ch4-l1.html">الخلية الجلفانية</a></li>
+<li><a href="chemistry-ch1-l3.html">الخواص العامة للسلسلة الأولى</a></li>
+<li><a href="chemistry-ch1-l1.html">العناصر الانتقالية: الموقع والتوزيع الإلكتروني</a></li>
+<li><a href="chemistry-ch5-l8.html">الفينولات: التعريف والخواص والكشف</a></li>
+<li><a href="chemistry-ch2-l3.html">الكاتيونات</a></li>
+<li><a href="chemistry-ch5-l7.html">الكحولات: التسمية والتصنيف والتحضير والخواص</a></li>
+<li><a href="chemistry-ch5-l5.html">الهيدروكربونات الحلقية والأروماتية</a></li>
+<li><a href="chemistry-ch4-l6.html">تطبيقات التحليل الكهربي</a></li>
+<li><a href="chemistry-ch3-l5.html">حاصل الإذابة</a></li>
+<li><a href="chemistry-ch1-l5.html">خواص الحديد وأكاسيده</a></li>
+<li><a href="chemistry-ch3-l3.html">قاعدة لوشاتيليه</a></li>
+<li><a href="chemistry-ch3-l2.html">قانون فعل الكتلة</a></li>
+<li><a href="chemistry-ch4-l5.html">قوانين فاراداي</a></li>
+<li><a href="chemistry-ch4-l2.html">متسلسلة الجهود</a></li>
+<li><a href="chemistry-ch5-l6.html">مشتقات الهيدروكربونات والمجموعات الوظيفية</a></li>
+<li><a href="chemistry-ch5-l1.html">مقدمة الكيمياء العضوية</a></li>
+</ul></div>
+<div class="kblock"><h4>مختصرات <span>32</span></h4><ul>
+<li><a href="chemistry-ch5-l9-summary.html">مختصر: الأحماض الكربوكسيلية</a></li>
+<li><a href="chemistry-ch5-l2-summary.html">مختصر: الألكانات</a></li>
+<li><a href="chemistry-ch5-l4-summary.html">مختصر: الألكاينات</a></li>
+<li><a href="chemistry-ch5-l3-summary.html">مختصر: الألكينات</a></li>
+<li><a href="chemistry-ch2-l2-summary.html">مختصر: الأنيونات</a></li>
+<li><a href="chemistry-ch1-l2-summary.html">مختصر: الأهمية الاقتصادية</a></li>
+<li><a href="chemistry-ch5-l10-summary.html">مختصر: الإسترات</a></li>
+<li><a href="chemistry-ch3-l4-summary.html">مختصر: الاتزان الأيوني</a></li>
+<li><a href="chemistry-ch3-l1-summary.html">مختصر: الاتزان ومعدل التفاعل</a></li>
+<li><a href="chemistry-ch4-l4-summary.html">مختصر: التآكل والخلايا الإلكتروليتية</a></li>
+<li><a href="chemistry-ch2-l4-summary.html">مختصر: التحليل الحجمي</a></li>
+<li><a href="chemistry-ch2-l5-summary.html">مختصر: التحليل الكتلي</a></li>
+<li><a href="chemistry-ch2-l1-summary.html">مختصر: التحليل الكيميائي: المفهوم والأنواع</a></li>
+<li><a href="chemistry-ch1-l4-summary.html">مختصر: الحديد والسبائك</a></li>
+<li><a href="chemistry-ch4-l3-summary.html">مختصر: الخلايا الأولية والثانوية</a></li>
+<li><a href="chemistry-ch4-l1-summary.html">مختصر: الخلية الجلفانية</a></li>
+<li><a href="chemistry-ch1-l3-summary.html">مختصر: الخواص العامة</a></li>
+<li><a href="chemistry-ch1-l1-summary.html">مختصر: العناصر الانتقالية</a></li>
+<li><a href="chemistry-ch5-l8-summary.html">مختصر: الفينولات</a></li>
+<li><a href="chemistry-ch2-l3-summary.html">مختصر: الكاتيونات</a></li>
+<li><a href="chemistry-ch5-l7-summary.html">مختصر: الكحولات</a></li>
+<li><a href="chemistry-ch3-l4b-summary.html">مختصر: الماء و pH والمنظمات</a></li>
+<li><a href="chemistry-ch5-l5-summary.html">مختصر: الهيدروكربونات الحلقية والأروماتية</a></li>
+<li><a href="chemistry-ch4-l6-summary.html">مختصر: تطبيقات التحليل الكهربي</a></li>
+<li><a href="chemistry-ch3-l5-summary.html">مختصر: حاصل الإذابة</a></li>
+<li><a href="chemistry-ch1-l5-summary.html">مختصر: خواص الحديد وأكاسيده</a></li>
+<li><a href="chemistry-ch3-l3-summary.html">مختصر: قاعدة لوشاتيليه</a></li>
+<li><a href="chemistry-ch3-l2-summary.html">مختصر: قانون فعل الكتلة</a></li>
+<li><a href="chemistry-ch4-l5-summary.html">مختصر: قوانين فاراداي</a></li>
+<li><a href="chemistry-ch4-l2-summary.html">مختصر: متسلسلة الجهود</a></li>
+<li><a href="chemistry-ch5-l6-summary.html">مختصر: مشتقات الهيدروكربونات</a></li>
+<li><a href="chemistry-ch5-l1-summary.html">مختصر: مقدمة في الكيمياء العضوية</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>20</span></h4><ul>
+<li><a href="chemistry-exam-ch1.html">اختبار الباب الأول: العناصر الانتقالية</a></li>
+<li><a href="chemistry-exam-ch3.html">اختبار الباب الثالث: الاتزان الكيميائي</a></li>
+<li><a href="chemistry-exam-ch2.html">اختبار الباب الثاني: التحليل الكيميائي</a></li>
+<li><a href="chemistry-exam-ch5.html">اختبار الباب الخامس: الكيمياء العضوية</a></li>
+<li><a href="chemistry-exam-ch4.html">اختبار الباب الرابع: الكيمياء الكهربية</a></li>
+<li><a href="chemistry-ch1.html">الباب الأول: العناصر الانتقالية</a></li>
+<li><a href="chemistry-ch3.html">الباب الثالث: الاتزان الكيميائي</a></li>
+<li><a href="chemistry-ch2.html">الباب الثاني: التحليل الكيميائي</a></li>
+<li><a href="chemistry-ch5.html">الباب الخامس: الكيمياء العضوية</a></li>
+<li><a href="chemistry-ch4.html">الباب الرابع: الكيمياء الكهربية</a></li>
+<li><a href="chemistry-periodic-table.html">الجدول الدوري وخواص العناصر الانتقالية</a></li>
+<li><a href="chemistry-ch1-map.html">خريطة الباب الأول</a></li>
+<li><a href="chemistry-ch3-map.html">خريطة الباب الثالث</a></li>
+<li><a href="chemistry-ch2-map.html">خريطة الباب الثاني</a></li>
+<li><a href="chemistry-ch5-map.html">خريطة الباب الخامس</a></li>
+<li><a href="chemistry-ch4-map.html">خريطة الباب الرابع</a></li>
+<li><a href="chemistry-lessons.html">فهرس دروس الكيمياء</a></li>
+<li><a href="chemistry.html">قسم الكيمياء</a></li>
+<li><a href="chemistry-summaries.html">مختصرات الكيمياء</a></li>
+<li><a href="chemistry-equations.html">معادلات الكيمياء</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>1</span></h4><ul>
+<li><a href="chemistry-exams.html">اختبارات الكيمياء</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>1</span></h4><ul>
+<li><a href="chemistry-question-bank.html">بنك أسئلة الكيمياء</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">الأحياء</span><span class="scount">80 صفحة</span></summary>
+<div class="kblock"><h4>دروس <span>25</span></h4><ul>
+<li><a href="biology-v2-ch6-l1.html">RNA وتخليق البروتين</a></li>
+<li><a href="biology-v2-ch4-l3.html">آلية عمل الجهاز المناعي</a></li>
+<li><a href="biology-v2-ch3-l1.html">أنواع التكاثر</a></li>
+<li><a href="biology-v2-ch7-l3.html">التراكيب الجيولوجية والطيات</a></li>
+<li><a href="biology-v2-ch3-l5.html">التكاثر في الإنسان (الجزء الأول)</a></li>
+<li><a href="biology-v2-ch3-l6.html">التكاثر في الإنسان (الجزء الثاني)</a></li>
+<li><a href="biology-v2-ch3-l4.html">التكاثر في النباتات الزهرية</a></li>
+<li><a href="biology-v2-ch6-l2.html">التكنولوجيا الجزيئية والهندسة الوراثية</a></li>
+<li><a href="biology-v2-ch2-l2.html">التنسيق الهرموني في الإنسان</a></li>
+<li><a href="biology-v2-ch2-l1.html">التنسيق الهرموني في النبات</a></li>
+<li><a href="biology-v2-ch1-l2.html">الحركة في الكائنات الحية</a></li>
+<li><a href="biology-v2-ch5-l2.html">الحمض النووي DNA</a></li>
+<li><a href="biology-v2-ch1-l1.html">الدعامة في الكائنات الحية</a></li>
+<li><a href="biology-v2-ch7-l7.html">الصخور الرسوبية والمتحولة ودورة الصخور</a></li>
+<li><a href="biology-v2-ch7-l6.html">الصخور النارية</a></li>
+<li><a href="biology-v2-ch7-l4.html">الفوالق والفواصل وعدم التوافق</a></li>
+<li><a href="biology-v2-ch7-l5.html">المعادن وتركيبها البلوري وخواصها</a></li>
+<li><a href="biology-v2-ch4-l2.html">المناعة في الإنسان</a></li>
+<li><a href="biology-v2-ch4-l1.html">المناعة في النبات</a></li>
+<li><a href="biology-v2-ch5-l3.html">تضاعف الحمض النووي DNA</a></li>
+<li><a href="biology-v2-ch5-l1.html">جهود العلماء لمعرفة المادة الوراثية</a></li>
+<li><a href="biology-v2-ch3-l3.html">صور التكاثر الجنسي</a></li>
+<li><a href="biology-v2-ch3-l2.html">صور التكاثر اللاجنسي</a></li>
+<li><a href="biology-v2-ch7-l1.html">علم الجيولوجيا ومادة الأرض</a></li>
+<li><a href="biology-v2-ch7-l2.html">مكونات كوكب الأرض</a></li>
+</ul></div>
+<div class="kblock"><h4>مختصرات <span>25</span></h4><ul>
+<li><a href="biology-v2-ch6-l1-summary.html">مختصر: RNA وتخليق البروتين</a></li>
+<li><a href="biology-v2-ch4-l3-summary.html">مختصر: آلية عمل الجهاز المناعي</a></li>
+<li><a href="biology-v2-ch7-l3-summary.html">مختصر: التراكيب الجيولوجية والطيات</a></li>
+<li><a href="biology-v2-ch3-l5-summary.html">مختصر: التكاثر في الإنسان</a></li>
+<li><a href="biology-v2-ch3-l1-summary.html">مختصر: التكاثر في الكائنات الحية</a></li>
+<li><a href="biology-v2-ch3-l4-summary.html">مختصر: التكاثر في النباتات الزهرية</a></li>
+<li><a href="biology-v2-ch6-l2-summary.html">مختصر: التكنولوجيا الجزيئية</a></li>
+<li><a href="biology-v2-ch2-l2-summary.html">مختصر: التنسيق الهرموني في الإنسان</a></li>
+<li><a href="biology-v2-ch2-l1-summary.html">مختصر: التنسيق الهرموني في النبات</a></li>
+<li><a href="biology-v2-ch1-l2-summary.html">مختصر: الحركة في الكائنات الحية</a></li>
+<li><a href="biology-v2-ch5-l2-summary.html">مختصر: الحمض النووي DNA</a></li>
+<li><a href="biology-v2-ch3-l6-summary.html">مختصر: الحمل والولادة والتوائم</a></li>
+<li><a href="biology-v2-ch1-l1-summary.html">مختصر: الدعامة في النبات والإنسان</a></li>
+<li><a href="biology-v2-ch7-l7-summary.html">مختصر: الصخور الرسوبية والمتحولة ودورة الصخور</a></li>
+<li><a href="biology-v2-ch7-l6-summary.html">مختصر: الصخور النارية</a></li>
+<li><a href="biology-v2-ch7-l4-summary.html">مختصر: الفوالق والفواصل وعدم التوافق</a></li>
+<li><a href="biology-v2-ch7-l5-summary.html">مختصر: المعادن وتركيبها البلوري وخواصها</a></li>
+<li><a href="biology-v2-ch4-l2-summary.html">مختصر: المناعة في الإنسان</a></li>
+<li><a href="biology-v2-ch4-l1-summary.html">مختصر: المناعة في النبات</a></li>
+<li><a href="biology-v2-ch5-l3-summary.html">مختصر: تضاعف DNA</a></li>
+<li><a href="biology-v2-ch5-l1-summary.html">مختصر: جهود العلماء لمعرفة المادة الوراثية</a></li>
+<li><a href="biology-v2-ch3-l3-summary.html">مختصر: صور التكاثر الجنسي</a></li>
+<li><a href="biology-v2-ch3-l2-summary.html">مختصر: صور التكاثر اللاجنسي</a></li>
+<li><a href="biology-v2-ch7-l1-summary.html">مختصر: علم الجيولوجيا ومادة الأرض</a></li>
+<li><a href="biology-v2-ch7-l2-summary.html">مختصر: مكونات كوكب الأرض</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>28</span></h4><ul>
+<li><a href="biology-v2-hormones.html">أهم نقاط الهرمونات</a></li>
+<li><a href="biology-exam-ch1.html">اختبار الفصل الأول: الدعامة والحركة في الكائنات الحية</a></li>
+<li><a href="biology-exam-ch3.html">اختبار الفصل الثالث: التكاثر في الكائنات الحية</a></li>
+<li><a href="biology-exam-ch2.html">اختبار الفصل الثاني: التنسيق الهرموني</a></li>
+<li><a href="biology-exam-ch5.html">اختبار الفصل الخامس: المادة الوراثية</a></li>
+<li><a href="biology-exam-ch4.html">اختبار الفصل الرابع: المناعة</a></li>
+<li><a href="biology-exam-ch7.html">اختبار الفصل السابع: الأحياء وعلوم الأرض</a></li>
+<li><a href="biology-exam-ch6.html">اختبار الفصل السادس: RNA والتكنولوجيا الجزيئية</a></li>
+<li><a href="biology-v2.html">الأحياء — صفحة تحويل قديمة</a></li>
+<li><a href="biology-v2-ch1.html">الفصل الأول: الدعامة والحركة في الكائنات الحية</a></li>
+<li><a href="biology-v2-ch3.html">الفصل الثالث: التكاثر في الكائنات الحية</a></li>
+<li><a href="biology-v2-ch2.html">الفصل الثاني: التنسيق الهرموني في الكائنات الحية</a></li>
+<li><a href="biology-v2-ch5.html">الفصل الخامس: الحمض النووي DNA والمعلومات الوراثية</a></li>
+<li><a href="biology-v2-ch4.html">الفصل الرابع: المناعة في الكائنات الحية</a></li>
+<li><a href="biology-v2-ch7.html">الفصل السابع: الأحياء وعلوم الأرض</a></li>
+<li><a href="biology-v2-ch6.html">الفصل السادس: الحمض النووي DNA وتخليق البروتين</a></li>
+<li><a href="biology-lessons.html">الفهرس</a></li>
+<li><a href="biology-v2-ch7-map.html">خريطة ذهنية: الأحياء وعلوم الأرض</a></li>
+<li><a href="biology-v2-ch1-map.html">خريطة ذهنية: الفصل الأول (الدعامة والحركة)</a></li>
+<li><a href="biology-v2-ch3-map.html">خريطة ذهنية: الفصل الثالث (التكاثر)</a></li>
+<li><a href="biology-v2-ch2-map.html">خريطة ذهنية: الفصل الثاني (التنسيق الهرموني)</a></li>
+<li><a href="biology-v2-ch5-map.html">خريطة ذهنية: الفصل الخامس (DNA)</a></li>
+<li><a href="biology-v2-ch4-map.html">خريطة ذهنية: الفصل الرابع (المناعة)</a></li>
+<li><a href="biology-v2-ch6-map.html">خريطة ذهنية: الفصل السادس (تخليق البروتين)</a></li>
+<li><a href="biology.html">قسم الأحياء</a></li>
+<li><a href="biology-card-hormones.html">كارت النجاة: هرمونات وأرقام</a></li>
+<li><a href="biology-summaries.html">مختصرات الدروس</a></li>
+<li><a href="biology-terms.html">مصطلحات الأحياء</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>1</span></h4><ul>
+<li><a href="biology-exams.html">اختبارات الأحياء</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>1</span></h4><ul>
+<li><a href="biology-question-bank.html">بنك أسئلة الأحياء</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">الجيولوجيا</span><span class="scount">5 صفحة</span></summary>
+<div class="kblock"><h4>صفحات <span>1</span></h4><ul>
+<li><a href="geology.html">قسم الجيولوجيا</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>3</span></h4><ul>
+<li><a href="geology-exam-2023.html">اختبار الجيولوجيا ٢٠٢٣ — الدور الأول</a></li>
+<li><a href="geology-exam-2024.html">اختبار الجيولوجيا ٢٠٢٤ — الدور الأول</a></li>
+<li><a href="geology-exams.html">اختبارات الجيولوجيا</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>1</span></h4><ul>
+<li><a href="geology-question-bank.html">بنك أسئلة الجيولوجيا — الصف الثالث الثانوي</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">الرياضيات</span><span class="scount">139 صفحة</span></summary>
+<div class="kblock"><h4>دروس <span>35</span></h4><ul>
+<li><a href="math-statics-u2-l2.html">اتزان مجموعة من القوى المستوية · الاستاتيكا</a></li>
+<li><a href="math-statics-u3-l1.html">الازدواجات · الاستاتيكا</a></li>
+<li><a href="math-calculus-c1-l1.html">الاشتقاق الضمني والبارامتري · التفاضل والتكامل</a></li>
+<li><a href="math-calculus-c3-l3.html">التكامل المحدد · التفاضل والتكامل</a></li>
+<li><a href="math-algebra-ch2-l3.html">الجذور التكعيبية للواحد الصحيح · الجبر</a></li>
+<li><a href="math-algebra-ch1-l2.html">الحد المشتمل على س^ك · الجبر</a></li>
+<li><a href="math-dynamics-u2-l3.html">الدفع · الديناميكا</a></li>
+<li><a href="math-dynamics-u3-l1.html">الشغل · الديناميكا</a></li>
+<li><a href="math-algebra-ch2-l1.html">الصورة المثلثية للعدد المركب · الجبر</a></li>
+<li><a href="math-dynamics-u3-l2.html">الطاقة · الديناميكا</a></li>
+<li><a href="math-dynamics-u3-l3.html">القدرة · الديناميكا</a></li>
+<li><a href="math-calculus-c2-l2.html">القيم العظمى والصغرى · التفاضل والتكامل</a></li>
+<li><a href="math-geometry-ch3-l2.html">المتجهات في الفراغ · الهندسة الفراغية</a></li>
+<li><a href="math-statics-u3-l2.html">المحصل الازدواج · الاستاتيكا</a></li>
+<li><a href="math-calculus-c1-l2.html">المشتقات العليا للدالة · التفاضل والتكامل</a></li>
+<li><a href="math-calculus-c1-l4.html">المعدلات الزمنية المرتبطة · التفاضل والتكامل</a></li>
+<li><a href="math-algebra-ch1-l3.html">النسبة بين حدين متتاليين · الجبر</a></li>
+<li><a href="math-geometry-ch3-l1.html">النظام الإحداثي في ثلاثة أبعاد · الهندسة الفراغية</a></li>
+<li><a href="math-calculus-c2-l1.html">تزايد وتناقص الدوال · التفاضل والتكامل</a></li>
+<li><a href="math-calculus-c3-l4.html">تطبيقات على التكامل المحدد · التفاضل والتكامل</a></li>
+<li><a href="math-calculus-c2-l4.html">تطبيقات على القيم العظمى والصغرى · التفاضل والتكامل</a></li>
+<li><a href="math-dynamics-u2-l1.html">تطبيقات على قوانين نيوتن للحركة · الديناميكا</a></li>
+<li><a href="math-dynamics-u1-l1.html">تفاضل وتكامل الدوال المتجهة · الديناميكا</a></li>
+<li><a href="math-calculus-c3-l1.html">تكامل الدوال الأسية واللوغاريتمية · التفاضل والتكامل</a></li>
+<li><a href="math-dynamics-u2-l2.html">حركة الأجسام المتصلة · الديناميكا</a></li>
+<li><a href="math-calculus-c2-l3.html">دراسة المنحنيات · التفاضل والتكامل</a></li>
+<li><a href="math-geometry-ch3-l3.html">ضرب المتجهات · الهندسة الفراغية</a></li>
+<li><a href="math-calculus-c3-l2.html">طرق التكامل · التفاضل والتكامل</a></li>
+<li><a href="math-statics-u1-l1.html">عزم قوة بالنسبة لنقطة · الاستاتيكا</a></li>
+<li><a href="math-statics-u2-l1.html">محصلة القوى المتوازية المستوية · الاستاتيكا</a></li>
+<li><a href="math-calculus-c1-l3.html">مشتقات الدوال الأسية واللوغاريتمية · التفاضل والتكامل</a></li>
+<li><a href="math-geometry-ch4-l1.html">معادلة المستقيم في الفراغ · الهندسة الفراغية</a></li>
+<li><a href="math-geometry-ch4-l2.html">معادلة المستوى في الفراغ · الهندسة الفراغية</a></li>
+<li><a href="math-algebra-ch2-l2.html">نظرية ديموافر · الجبر</a></li>
+<li><a href="math-algebra-ch1-l1.html">نظرية ذات الحدين بأُس صحيح موجب · الجبر</a></li>
+</ul></div>
+<div class="kblock"><h4>مختصرات <span>35</span></h4><ul>
+<li><a href="math-statics-u2-l2-summary.html">مختصر اتزان مجموعة من القوى · الاستاتيكا</a></li>
+<li><a href="math-statics-u3-l1-summary.html">مختصر الازدواجات · الاستاتيكا</a></li>
+<li><a href="math-calculus-c1-l1-summary.html">مختصر الاشتقاق الضمني والبارامتري · التفاضل والتكامل</a></li>
+<li><a href="math-calculus-c3-l3-summary.html">مختصر التكامل المحدد · التفاضل والتكامل</a></li>
+<li><a href="math-algebra-ch2-l3-summary.html">مختصر الجذور التكعيبية للواحد الصحيح · الجبر</a></li>
+<li><a href="math-algebra-ch1-l2-summary.html">مختصر الحد المشتمل على س^ك · الجبر</a></li>
+<li><a href="math-dynamics-u2-l3-summary.html">مختصر الدفع · الديناميكا</a></li>
+<li><a href="math-dynamics-u3-l1-summary.html">مختصر الشغل · الديناميكا</a></li>
+<li><a href="math-algebra-ch2-l1-summary.html">مختصر الصورة المثلثية · الجبر</a></li>
+<li><a href="math-dynamics-u3-l2-summary.html">مختصر الطاقة · الديناميكا</a></li>
+<li><a href="math-dynamics-u3-l3-summary.html">مختصر القدرة · الديناميكا</a></li>
+<li><a href="math-calculus-c2-l2-summary.html">مختصر القيم العظمى والصغرى · التفاضل والتكامل</a></li>
+<li><a href="math-geometry-ch3-l2-summary.html">مختصر المتجهات في الفراغ · الهندسة الفراغية</a></li>
+<li><a href="math-statics-u3-l2-summary.html">مختصر المحصل الازدواج · الاستاتيكا</a></li>
+<li><a href="math-calculus-c1-l2-summary.html">مختصر المشتقات العليا للدالة · التفاضل والتكامل</a></li>
+<li><a href="math-calculus-c1-l4-summary.html">مختصر المعدلات الزمنية المرتبطة · التفاضل والتكامل</a></li>
+<li><a href="math-algebra-ch1-l3-summary.html">مختصر النسبة بين حدين متتاليين · الجبر</a></li>
+<li><a href="math-geometry-ch3-l1-summary.html">مختصر النظام الإحداثي في ثلاثة أبعاد · الهندسة الفراغية</a></li>
+<li><a href="math-calculus-c2-l1-summary.html">مختصر تزايد وتناقص الدوال · التفاضل والتكامل</a></li>
+<li><a href="math-calculus-c3-l4-summary.html">مختصر تطبيقات على التكامل المحدد · التفاضل والتكامل</a></li>
+<li><a href="math-calculus-c2-l4-summary.html">مختصر تطبيقات على القيم العظمى والصغرى · التفاضل والتكامل</a></li>
+<li><a href="math-dynamics-u2-l1-summary.html">مختصر تطبيقات على قوانين نيوتن · الديناميكا</a></li>
+<li><a href="math-dynamics-u1-l1-summary.html">مختصر تفاضل وتكامل الدوال المتجهة · الديناميكا</a></li>
+<li><a href="math-calculus-c3-l1-summary.html">مختصر تكامل الدوال الأسية واللوغاريتمية · التفاضل والتكامل</a></li>
+<li><a href="math-dynamics-u2-l2-summary.html">مختصر حركة الأجسام المتصلة · الديناميكا</a></li>
+<li><a href="math-calculus-c2-l3-summary.html">مختصر دراسة المنحنيات · التفاضل والتكامل</a></li>
+<li><a href="math-geometry-ch3-l3-summary.html">مختصر ضرب المتجهات · الهندسة الفراغية</a></li>
+<li><a href="math-calculus-c3-l2-summary.html">مختصر طرق التكامل · التفاضل والتكامل</a></li>
+<li><a href="math-statics-u1-l1-summary.html">مختصر عزم قوة بالنسبة لنقطة · الاستاتيكا</a></li>
+<li><a href="math-statics-u2-l1-summary.html">مختصر محصلة القوى المتوازية · الاستاتيكا</a></li>
+<li><a href="math-calculus-c1-l3-summary.html">مختصر مشتقات الدوال الأسية واللوغاريتمية · التفاضل والتكامل</a></li>
+<li><a href="math-geometry-ch4-l1-summary.html">مختصر معادلة المستقيم في الفراغ · الهندسة الفراغية</a></li>
+<li><a href="math-geometry-ch4-l2-summary.html">مختصر معادلة المستوى في الفراغ · الهندسة الفراغية</a></li>
+<li><a href="math-algebra-ch2-l2-summary.html">مختصر نظرية ديموافر · الجبر</a></li>
+<li><a href="math-algebra-ch1-l1-summary.html">مختصر نظرية ذات الحدين · الجبر</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>54</span></h4><ul>
+<li><a href="math-official-exam-statics.html">اختبار الاستاتيكا — أسئلة سابقة</a></li>
+<li><a href="math-official-exam-calculus.html">اختبار التفاضل والتكامل — أسئلة سابقة</a></li>
+<li><a href="math-official-exam-algebra.html">اختبار الجبر — أسئلة سابقة</a></li>
+<li><a href="math-official-exam-dynamics.html">اختبار الديناميكا — أسئلة سابقة</a></li>
+<li><a href="math-official-exam-geometry.html">اختبار الهندسة الفراغية — أسئلة سابقة</a></li>
+<li><a href="math-bank-exam-statics.html">اختبار من البنك — الاستاتيكا</a></li>
+<li><a href="math-bank-exam-calculus.html">اختبار من البنك — التفاضل والتكامل</a></li>
+<li><a href="math-bank-exam-algebra.html">اختبار من البنك — الجبر</a></li>
+<li><a href="math-bank-exam-dynamics.html">اختبار من البنك — الديناميكا</a></li>
+<li><a href="math-bank-exam-geometry.html">اختبار من البنك — الهندسة الفراغية</a></li>
+<li><a href="math-statics.html">الاستاتيكا</a></li>
+<li><a href="math-calculus.html">التفاضل والتكامل</a></li>
+<li><a href="math-algebra.html">الجبر</a></li>
+<li><a href="math-dynamics.html">الديناميكا</a></li>
+<li><a href="math-geometry.html">الهندسة الفراغية</a></li>
+<li><a href="math-calculus-c1.html">الوحدة الأولى: الاشتقاق وتطبيقاته · التفاضل والتكامل</a></li>
+<li><a href="math-dynamics-u1.html">الوحدة الأولى: الحركة في خط مستقيم · الديناميكا</a></li>
+<li><a href="math-statics-u1.html">الوحدة الأولى: العزوم · الاستاتيكا</a></li>
+<li><a href="math-algebra-ch1.html">الوحدة الأولى: نظرية ذات الحدين · الجبر</a></li>
+<li><a href="math-statics-u3.html">الوحدة الثالثة: الازدواجات · الاستاتيكا</a></li>
+<li><a href="math-calculus-c3.html">الوحدة الثالثة: التكامل المحدد وتطبيقاته · التفاضل والتكامل</a></li>
+<li><a href="math-dynamics-u3.html">الوحدة الثالثة: الشغل والطاقة والقدرة · الديناميكا</a></li>
+<li><a href="math-geometry-ch3.html">الوحدة الثالثة: الهندسة والقياس · الهندسة الفراغية</a></li>
+<li><a href="math-algebra-ch2.html">الوحدة الثانية: الأعداد المركبة · الجبر</a></li>
+<li><a href="math-statics-u2.html">الوحدة الثانية: القوى المستوية · الاستاتيكا</a></li>
+<li><a href="math-dynamics-u2.html">الوحدة الثانية: تطبيقات على قوانين نيوتن · الديناميكا</a></li>
+<li><a href="math-calculus-c2.html">الوحدة الثانية: سلوك الدالة ورسم المنحنيات · التفاضل والتكامل</a></li>
+<li><a href="math-geometry-ch4.html">الوحدة الرابعة: الخطوط والمستويات · الهندسة الفراغية</a></li>
+<li><a href="math-official-exam-all.html">امتحان شامل — أسئلة سابقة</a></li>
+<li><a href="math-bank-exam-all.html">امتحان شامل — من بنك الرياضيات</a></li>
+<li><a href="math-statics-questions.html">بنك أسئلة الاستاتيكا</a></li>
+<li><a href="math-calculus-questions.html">بنك أسئلة التفاضل والتكامل</a></li>
+<li><a href="math-algebra-questions.html">بنك أسئلة الجبر</a></li>
+<li><a href="math-dynamics-questions.html">بنك أسئلة الديناميكا</a></li>
+<li><a href="math-geometry-questions.html">بنك أسئلة الهندسة الفراغية</a></li>
+<li><a href="math-statics-u1-map.html">خريطة الوحدة الأولى · الاستاتيكا</a></li>
+<li><a href="math-calculus-c1-map.html">خريطة الوحدة الأولى · التفاضل والتكامل</a></li>
+<li><a href="math-algebra-ch1-map.html">خريطة الوحدة الأولى · الجبر</a></li>
+<li><a href="math-dynamics-u1-map.html">خريطة الوحدة الأولى · الديناميكا</a></li>
+<li><a href="math-statics-u3-map.html">خريطة الوحدة الثالثة · الاستاتيكا</a></li>
+<li><a href="math-calculus-c3-map.html">خريطة الوحدة الثالثة · التفاضل والتكامل</a></li>
+<li><a href="math-dynamics-u3-map.html">خريطة الوحدة الثالثة · الديناميكا</a></li>
+<li><a href="math-geometry-ch3-map.html">خريطة الوحدة الثالثة · الهندسة الفراغية</a></li>
+<li><a href="math-statics-u2-map.html">خريطة الوحدة الثانية · الاستاتيكا</a></li>
+<li><a href="math-calculus-c2-map.html">خريطة الوحدة الثانية · التفاضل والتكامل</a></li>
+<li><a href="math-algebra-ch2-map.html">خريطة الوحدة الثانية · الجبر</a></li>
+<li><a href="math-dynamics-u2-map.html">خريطة الوحدة الثانية · الديناميكا</a></li>
+<li><a href="math-geometry-ch4-map.html">خريطة الوحدة الرابعة · الهندسة الفراغية</a></li>
+<li><a href="math.html">قسم الرياضيات</a></li>
+<li><a href="math-statics-laws.html">قوانين الاستاتيكا</a></li>
+<li><a href="math-calculus-laws.html">قوانين التفاضل والتكامل</a></li>
+<li><a href="math-algebra-laws.html">قوانين الجبر</a></li>
+<li><a href="math-dynamics-laws.html">قوانين الديناميكا</a></li>
+<li><a href="math-geometry-laws.html">قوانين الهندسة الفراغية</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>14</span></h4><ul>
+<li><a href="math-algebra-exam-2.html">اختبار الأعداد المركبة</a></li>
+<li><a href="math-statics-exam-3.html">اختبار الازدواجات</a></li>
+<li><a href="math-calculus-exam-1.html">اختبار الاشتقاق وتطبيقاته</a></li>
+<li><a href="math-calculus-exam-3.html">اختبار التكامل المحدد وتطبيقاته</a></li>
+<li><a href="math-dynamics-exam-1.html">اختبار الحركة في خط مستقيم</a></li>
+<li><a href="math-geometry-exam-4.html">اختبار الخطوط والمستويات في الفراغ</a></li>
+<li><a href="math-dynamics-exam-3.html">اختبار الشغل والطاقة والقدرة</a></li>
+<li><a href="math-statics-exam-1.html">اختبار العزوم</a></li>
+<li><a href="math-statics-exam-2.html">اختبار القوى المستوية</a></li>
+<li><a href="math-geometry-exam-3.html">اختبار الهندسة والقياس في ثلاثة أبعاد</a></li>
+<li><a href="math-dynamics-exam-2.html">اختبار تطبيقات على قوانين نيوتن</a></li>
+<li><a href="math-calculus-exam-2.html">اختبار سلوك الدالة ورسم المنحنيات</a></li>
+<li><a href="math-algebra-exam-1.html">اختبار نظرية ذات الحدين</a></li>
+<li><a href="math-exams.html">اختبارات الرياضيات</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>1</span></h4><ul>
+<li><a href="math-question-bank.html">بنك أسئلة الرياضيات</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">الإحصاء</span><span class="scount">41 صفحة</span></summary>
+<div class="kblock"><h4>دروس <span>15</span></h4><ul>
+<li><a href="statistics-l8.html">الأحداث المستقلة</a></li>
+<li><a href="statistics-l7.html">الاحتمال الشرطي</a></li>
+<li><a href="statistics-l1.html">الارتباط</a></li>
+<li><a href="statistics-l2.html">الانحدار</a></li>
+<li><a href="statistics-l14.html">التطبيقات العملية للتوزيع الطبيعي</a></li>
+<li><a href="statistics-l15.html">التقدير الإحصائي وفترات الثقة</a></li>
+<li><a href="statistics-l13.html">التوزيع الطبيعي</a></li>
+<li><a href="statistics-l11.html">التوزيع الهندسي وتوزيع ذي الحدين</a></li>
+<li><a href="statistics-l10.html">التوقع والتباين للمتغير العشوائي المتقطع</a></li>
+<li><a href="statistics-l4.html">الرباعيات وتمثيلها بيانيًا</a></li>
+<li><a href="statistics-l9.html">المتغير العشوائي المتقطع</a></li>
+<li><a href="statistics-l6.html">حساب الاحتمال</a></li>
+<li><a href="statistics-l12.html">دالة كثافة الاحتمال للمتغير العشوائي المتصل</a></li>
+<li><a href="statistics-l3.html">عرض وتمثيل البيانات بطريقة الساق والأوراق</a></li>
+<li><a href="statistics-l5.html">نصف المدى الربيعي</a></li>
+</ul></div>
+<div class="kblock"><h4>مختصرات <span>15</span></h4><ul>
+<li><a href="statistics-l8-summary.html">مختصر: الأحداث المستقلة</a></li>
+<li><a href="statistics-l7-summary.html">مختصر: الاحتمال الشرطي</a></li>
+<li><a href="statistics-l1-summary.html">مختصر: الارتباط</a></li>
+<li><a href="statistics-l2-summary.html">مختصر: الانحدار</a></li>
+<li><a href="statistics-l14-summary.html">مختصر: التطبيقات العملية للتوزيع الطبيعي</a></li>
+<li><a href="statistics-l15-summary.html">مختصر: التقدير الإحصائي وفترات الثقة</a></li>
+<li><a href="statistics-l13-summary.html">مختصر: التوزيع الطبيعي</a></li>
+<li><a href="statistics-l11-summary.html">مختصر: التوزيع الهندسي وتوزيع ذي الحدين</a></li>
+<li><a href="statistics-l10-summary.html">مختصر: التوقع والتباين للمتغير العشوائي المتقطع</a></li>
+<li><a href="statistics-l4-summary.html">مختصر: الرباعيات وتمثيلها بيانيًا</a></li>
+<li><a href="statistics-l9-summary.html">مختصر: المتغير العشوائي المتقطع</a></li>
+<li><a href="statistics-l6-summary.html">مختصر: حساب الاحتمال</a></li>
+<li><a href="statistics-l12-summary.html">مختصر: دالة كثافة الاحتمال للمتغير العشوائي المتصل</a></li>
+<li><a href="statistics-l3-summary.html">مختصر: عرض وتمثيل البيانات بطريقة الساق والأوراق</a></li>
+<li><a href="statistics-l5-summary.html">مختصر: نصف المدى الربيعي</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>2</span></h4><ul>
+<li><a href="statistics.html">قسم الإحصاء — الصف الثالث الثانوي</a></li>
+<li><a href="statistics-summaries.html">مختصرات الإحصاء</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>8</span></h4><ul>
+<li><a href="statistics-exam-1.html">اختبار الإحصاء الجزء ١</a></li>
+<li><a href="statistics-exam-2.html">اختبار الإحصاء الجزء ٢</a></li>
+<li><a href="statistics-exam-3.html">اختبار الإحصاء الجزء ٣</a></li>
+<li><a href="statistics-exam-4.html">اختبار الإحصاء الجزء ٤</a></li>
+<li><a href="statistics-exam-5.html">اختبار الإحصاء الجزء ٥</a></li>
+<li><a href="statistics-exam-6.html">اختبار الإحصاء الجزء ٦</a></li>
+<li><a href="statistics-exam-7.html">اختبار الإحصاء الجزء ٧</a></li>
+<li><a href="statistics-exams.html">اختبارات الإحصاء</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>1</span></h4><ul>
+<li><a href="statistics-question-bank.html">بنك أسئلة الإحصاء — الصف الثالث الثانوي</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">الجغرافيا</span><span class="scount">35 صفحة</span></summary>
+<div class="kblock"><h4>دروس <span>14</span></h4><ul>
+<li><a href="geography-l7.html">أنواع الحدود السياسية — الجغرافيا السياسية</a></li>
+<li><a href="geography-l12.html">الأحلاف العسكرية — الجغرافيا السياسية</a></li>
+<li><a href="geography-l11.html">التكتلات الاقتصادية — الجغرافيا السياسية</a></li>
+<li><a href="geography-l6.html">الحدود السياسية — الجغرافيا السياسية</a></li>
+<li><a href="geography-l2.html">الدولة (تعريفها وأنواعها) — الجغرافيا السياسية</a></li>
+<li><a href="geography-l4.html">المقومات البشرية لقوة الدولة — الجغرافيا السياسية</a></li>
+<li><a href="geography-l3.html">المقومات الطبيعية لقوة الدولة — الجغرافيا السياسية</a></li>
+<li><a href="geography-l5.html">النظام السياسي والانتخابات — الجغرافيا السياسية</a></li>
+<li><a href="geography-l14.html">النظام العالمي الجديد — الجغرافيا السياسية</a></li>
+<li><a href="geography-l8.html">تطور خريطة العالم السياسية والمشكلات المرتبطة بها — الجغرافيا السياسية</a></li>
+<li><a href="geography-l13.html">ماهية العلاقات الدولية — الجغرافيا السياسية</a></li>
+<li><a href="geography-l1.html">مدخل لدراسة الجغرافيا السياسية — الجغرافيا السياسية</a></li>
+<li><a href="geography-l10.html">مشكلات اجتماعية ذات بعد سياسي — الجغرافيا السياسية</a></li>
+<li><a href="geography-l9.html">مشكلات اقتصادية ذات بعد سياسي — الجغرافيا السياسية</a></li>
+</ul></div>
+<div class="kblock"><h4>مختصرات <span>14</span></h4><ul>
+<li><a href="geography-l7-summary.html">مختصر: أنواع الحدود السياسية</a></li>
+<li><a href="geography-l12-summary.html">مختصر: الأحلاف العسكرية</a></li>
+<li><a href="geography-l11-summary.html">مختصر: التكتلات الاقتصادية</a></li>
+<li><a href="geography-l6-summary.html">مختصر: الحدود السياسية: مفهومها وأهميتها ووظائفها</a></li>
+<li><a href="geography-l2-summary.html">مختصر: الدولة (تعريفها وأنواعها)</a></li>
+<li><a href="geography-l4-summary.html">مختصر: المقومات البشرية لقوة الدولة</a></li>
+<li><a href="geography-l3-summary.html">مختصر: المقومات الطبيعية لقوة الدولة</a></li>
+<li><a href="geography-l5-summary.html">مختصر: النظام السياسي والانتخابات</a></li>
+<li><a href="geography-l14-summary.html">مختصر: النظام العالمي الجديد</a></li>
+<li><a href="geography-l8-summary.html">مختصر: تطور خريطة العالم السياسية والمشكلات المرتبطة بها</a></li>
+<li><a href="geography-l13-summary.html">مختصر: ماهية العلاقات الدولية</a></li>
+<li><a href="geography-l1-summary.html">مختصر: مدخل لدراسة الجغرافيا السياسية</a></li>
+<li><a href="geography-l10-summary.html">مختصر: مشكلات اجتماعية ذات بعد سياسي</a></li>
+<li><a href="geography-l9-summary.html">مختصر: مشكلات اقتصادية ذات بعد سياسي</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>2</span></h4><ul>
+<li><a href="geography.html">قسم الجغرافيا — الجغرافيا السياسية</a></li>
+<li><a href="geography-summaries.html">مختصرات الجغرافيا</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>4</span></h4><ul>
+<li><a href="geography-exam-1.html">اختبار الجغرافيا الجزء ١</a></li>
+<li><a href="geography-exam-2.html">اختبار الجغرافيا الجزء ٢</a></li>
+<li><a href="geography-exam-3.html">اختبار الجغرافيا الجزء ٣</a></li>
+<li><a href="geography-exams.html">اختبارات الجغرافيا</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>1</span></h4><ul>
+<li><a href="geography-question-bank.html">بنك أسئلة الجغرافيا — الصف الثالث الثانوي</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">التاريخ</span><span class="scount">36 صفحة</span></summary>
+<div class="kblock"><h4>مختصرات <span>8</span></h4><ul>
+<li><a href="history-chapter1-summary.html">مختصر الفصل 1 - الحملة الفرنسية على مصر والشام</a></li>
+<li><a href="history-chapter2-summary.html">مختصر الفصل 2 - بناء الدولة الحديثة في مصر</a></li>
+<li><a href="history-chapter3-summary.html">مختصر الفصل 3 - مصر منذ الثورة العرابية حتى الحرب العالمية الأولى</a></li>
+<li><a href="history-chapter4-summary.html">مختصر الفصل 4 - مصر بعد الحرب العالمية الأولى</a></li>
+<li><a href="history-chapter5-summary.html">مختصر الفصل 5 - التوسع الاستعماري في البلاد العربية</a></li>
+<li><a href="history-chapter6-summary.html">مختصر الفصل 6 - التوسع الاستعماري بعد الحرب العالمية الأولى</a></li>
+<li><a href="history-chapter7-summary.html">مختصر الفصل 7 - مصر وقضايا العالم العربي المعاصر</a></li>
+<li><a href="history-chapter8-summary.html">مختصر الفصل 8 - ثورتا ٢٥ يناير و٣٠ يونيو</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>18</span></h4><ul>
+<li><a href="history-chapter5.html">الباب الخامس | التوسع الاستعماري في البلاد العربية</a></li>
+<li><a href="history.html">التاريخ | الصف الثالث الثانوي</a></li>
+<li><a href="history-chapter1.html">الفصل الأول | الحملة الفرنسية على مصر والشام</a></li>
+<li><a href="history-chapter3.html">الفصل الثالث | مصر منذ الثورة العرابية حتى الحرب العالمية الأولى</a></li>
+<li><a href="history-chapter8.html">الفصل الثامن | ثورتا 25 يناير و30 يونيو</a></li>
+<li><a href="history-chapter2.html">الفصل الثاني | بناء الدولة الحديثة في مصر</a></li>
+<li><a href="history-chapter4.html">الفصل الرابع | مصر بعد الحرب العالمية الأولى</a></li>
+<li><a href="history-chapter7.html">الفصل السابع | مصر وقضايا العالم العربي المعاصر</a></li>
+<li><a href="history-chapter6.html">الفصل السادس | التوسع الاستعماري بعد الحرب العالمية الأولى</a></li>
+<li><a href="history-chapter1-map.html">خريطة الفصل 1 - الحملة الفرنسية على مصر والشام</a></li>
+<li><a href="history-chapter2-map.html">خريطة الفصل 2 - بناء الدولة الحديثة في مصر</a></li>
+<li><a href="history-chapter3-map.html">خريطة الفصل 3 - مصر منذ الثورة العرابية حتى الحرب العالمية الأولى</a></li>
+<li><a href="history-chapter4-map.html">خريطة الفصل 4 - مصر بعد الحرب العالمية الأولى</a></li>
+<li><a href="history-chapter5-map.html">خريطة الفصل 5 - التوسع الاستعماري في البلاد العربية</a></li>
+<li><a href="history-chapter6-map.html">خريطة الفصل 6 - التوسع الاستعماري بعد الحرب العالمية الأولى</a></li>
+<li><a href="history-chapter7-map.html">خريطة الفصل 7 - مصر وقضايا العالم العربي المعاصر</a></li>
+<li><a href="history-chapter8-map.html">خريطة الفصل 8 - ثورتا ٢٥ يناير و٣٠ يونيو</a></li>
+<li><a href="history-summaries.html">مختصرات التاريخ</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>9</span></h4><ul>
+<li><a href="history-exam-1.html">اختبار الفصل الأول الحملة الفرنسية على مصر والشام</a></li>
+<li><a href="history-exam-3.html">اختبار الفصل الثالث: مصر منذ الثورة العرابية حتى الحرب العالمية الأولى</a></li>
+<li><a href="history-exam-8.html">اختبار الفصل الثامن: ثورتا 25 يناير 2011 و30 يونيو 2013</a></li>
+<li><a href="history-exam-2.html">اختبار الفصل الثاني بناء الدولة الحديثة في مصر</a></li>
+<li><a href="history-exam-5.html">اختبار الفصل الخامس: التوسع الاستعماري في البلاد العربية</a></li>
+<li><a href="history-exam-4.html">اختبار الفصل الرابع: مصر بعد الحرب العالمية الأولى</a></li>
+<li><a href="history-exam-7.html">اختبار الفصل السابع: مصر وقضايا العالم العربي المعاصر</a></li>
+<li><a href="history-exam-6.html">اختبار الفصل السادس: التوسع الاستعماري في البلاد العربية</a></li>
+<li><a href="history-exams.html">اختبارات التاريخ</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>1</span></h4><ul>
+<li><a href="history-question-bank.html">بنك أسئلة التاريخ — الصف الثالث الثانوي</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">الإنجليزية</span><span class="scount">60 صفحة</span></summary>
+<div class="kblock"><h4>مختصرات <span>12</span></h4><ul>
+<li><a href="english-unit1-summary.html">مختصر: الوحدة الأولى — Inside the World of Care - اللغة الإنجليزية</a></li>
+<li><a href="english-unit9-summary.html">مختصر: الوحدة التاسعة — The Universe&#x27;s Mysteries - اللغة الإنجليزية</a></li>
+<li><a href="english-unit3-summary.html">مختصر: الوحدة الثالثة — Protect Nature, Protect Future - اللغة الإنجليزية</a></li>
+<li><a href="english-unit8-summary.html">مختصر: الوحدة الثامنة — A Journey Through Time - اللغة الإنجليزية</a></li>
+<li><a href="english-unit12-summary.html">مختصر: الوحدة الثانية عشرة — University Life - اللغة الإنجليزية</a></li>
+<li><a href="english-unit2-summary.html">مختصر: الوحدة الثانية — The Power of Machines - اللغة الإنجليزية</a></li>
+<li><a href="english-unit11-summary.html">مختصر: الوحدة الحادية عشرة — Literature - اللغة الإنجليزية</a></li>
+<li><a href="english-unit5-summary.html">مختصر: الوحدة الخامسة — From Muscles to Mindset - اللغة الإنجليزية</a></li>
+<li><a href="english-unit4-summary.html">مختصر: الوحدة الرابعة — Marine Life - اللغة الإنجليزية</a></li>
+<li><a href="english-unit7-summary.html">مختصر: الوحدة السابعة — At the Airport - اللغة الإنجليزية</a></li>
+<li><a href="english-unit6-summary.html">مختصر: الوحدة السادسة — Let&#x27;s Hang Out! - اللغة الإنجليزية</a></li>
+<li><a href="english-unit10-summary.html">مختصر: الوحدة العاشرة — Peoples&#x27; Hospitality and Kindness - اللغة الإنجليزية</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>33</span></h4><ul>
+<li><a href="english-unit1.html">Unit 1 — Inside the World of Care — اللغة الإنجليزية</a></li>
+<li><a href="english-unit10.html">Unit 10 — Peoples&#x27; Hospitality and Kindness — اللغة الإنجليزية</a></li>
+<li><a href="english-unit11.html">Unit 11 — Literature — اللغة الإنجليزية</a></li>
+<li><a href="english-unit12.html">Unit 12 — University Life — اللغة الإنجليزية</a></li>
+<li><a href="english-unit2.html">Unit 2 — The Power of Machines — اللغة الإنجليزية</a></li>
+<li><a href="english-unit3.html">Unit 3 — Protect Nature, Protect Future — اللغة الإنجليزية</a></li>
+<li><a href="english-unit4.html">Unit 4 — Marine Life — اللغة الإنجليزية</a></li>
+<li><a href="english-unit5.html">Unit 5 — From Muscles to Mindset — اللغة الإنجليزية</a></li>
+<li><a href="english-unit6.html">Unit 6 — Let&#x27;s Hang Out! — اللغة الإنجليزية</a></li>
+<li><a href="english-unit7.html">Unit 7 — At the Airport — اللغة الإنجليزية</a></li>
+<li><a href="english-unit8.html">Unit 8 — A Journey Through Time — اللغة الإنجليزية</a></li>
+<li><a href="english-unit9.html">Unit 9 — The Universe&#x27;s Mysteries — اللغة الإنجليزية</a></li>
+<li><a href="english-5.html">اختبار الأزهر — الوحدات الإسلامية ١–٣</a></li>
+<li><a href="english-6.html">اختبار الأزهر — الوحدات الإسلامية ٤–٦</a></li>
+<li><a href="english-1.html">اختبار الترم الأول — الوحدات ١–٣</a></li>
+<li><a href="english-2.html">اختبار الترم الأول — الوحدات ٤–٦</a></li>
+<li><a href="english-4.html">اختبار الترم الثاني — الوحدات ١٠–١٢</a></li>
+<li><a href="english-3.html">اختبار الترم الثاني — الوحدات ٧–٩</a></li>
+<li><a href="english-grammar-1.html">اختبار قواعد الإنجليزية ١</a></li>
+<li><a href="english-unit1-map.html">خريطة ذهنية: الوحدة الأولى — Inside the World of Care - اللغة الإنجليزية</a></li>
+<li><a href="english-unit9-map.html">خريطة ذهنية: الوحدة التاسعة — The Universe&#x27;s Mysteries - اللغة الإنجليزية</a></li>
+<li><a href="english-unit3-map.html">خريطة ذهنية: الوحدة الثالثة — Protect Nature, Protect Future - اللغة الإنجليزية</a></li>
+<li><a href="english-unit8-map.html">خريطة ذهنية: الوحدة الثامنة — A Journey Through Time - اللغة الإنجليزية</a></li>
+<li><a href="english-unit12-map.html">خريطة ذهنية: الوحدة الثانية عشرة — University Life - اللغة الإنجليزية</a></li>
+<li><a href="english-unit2-map.html">خريطة ذهنية: الوحدة الثانية — The Power of Machines - اللغة الإنجليزية</a></li>
+<li><a href="english-unit11-map.html">خريطة ذهنية: الوحدة الحادية عشرة — Literature - اللغة الإنجليزية</a></li>
+<li><a href="english-unit5-map.html">خريطة ذهنية: الوحدة الخامسة — From Muscles to Mindset - اللغة الإنجليزية</a></li>
+<li><a href="english-unit4-map.html">خريطة ذهنية: الوحدة الرابعة — Marine Life - اللغة الإنجليزية</a></li>
+<li><a href="english-unit7-map.html">خريطة ذهنية: الوحدة السابعة — At the Airport - اللغة الإنجليزية</a></li>
+<li><a href="english-unit6-map.html">خريطة ذهنية: الوحدة السادسة — Let&#x27;s Hang Out! - اللغة الإنجليزية</a></li>
+<li><a href="english-unit10-map.html">خريطة ذهنية: الوحدة العاشرة — Peoples&#x27; Hospitality and Kindness - اللغة الإنجليزية</a></li>
+<li><a href="english.html">قسم اللغة الإنجليزية — الصف الثالث الثانوي</a></li>
+<li><a href="english-summaries.html">مختصرات وخرايط اللغة الإنجليزية</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>13</span></h4><ul>
+<li><a href="english-unit1-exam.html">اختبار Unit 1 — Inside the World of Care</a></li>
+<li><a href="english-unit10-exam.html">اختبار Unit 10 — Kindness &amp;amp; Hospitality</a></li>
+<li><a href="english-unit11-exam.html">اختبار Unit 11 — Literature</a></li>
+<li><a href="english-unit12-exam.html">اختبار Unit 12 — After School</a></li>
+<li><a href="english-unit2-exam.html">اختبار Unit 2 — The Power of Machines</a></li>
+<li><a href="english-unit3-exam.html">اختبار Unit 3 — Protect Nature, Protect Future</a></li>
+<li><a href="english-unit4-exam.html">اختبار Unit 4 — Marine Life</a></li>
+<li><a href="english-unit5-exam.html">اختبار Unit 5 — From Muscles to Mindset</a></li>
+<li><a href="english-unit6-exam.html">اختبار Unit 6 — Let&amp;#x27;s Hang Out!</a></li>
+<li><a href="english-unit7-exam.html">اختبار Unit 7 — At the Airport</a></li>
+<li><a href="english-unit8-exam.html">اختبار Unit 8 — Civilizations</a></li>
+<li><a href="english-unit9-exam.html">اختبار Unit 9 — Universe &amp;amp; Black Holes</a></li>
+<li><a href="english-exams.html">اختبارات اللغة الإنجليزية</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>2</span></h4><ul>
+<li><a href="english-islamic-question-bank.html">بنك أسئلة إسلاميك — الصف الثالث الثانوي</a></li>
+<li><a href="english-question-bank.html">بنك أسئلة اللغة الإنجليزية — الصف الثالث الثانوي</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">الفرنساوي</span><span class="scount">18 صفحة</span></summary>
+<div class="kblock"><h4>مختصرات <span>4</span></h4><ul>
+<li><a href="french-unit1-summary.html">مختصر: الوحدة الأولى Le Club des sportifs</a></li>
+<li><a href="french-unit3-summary.html">مختصر: الوحدة الثالثة Le Club des explorateurs</a></li>
+<li><a href="french-unit2-summary.html">مختصر: الوحدة الثانية Le Club des gourmands</a></li>
+<li><a href="french-unit4-summary.html">مختصر: الوحدة الرابعة Le Club des voyageurs</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>12</span></h4><ul>
+<li><a href="french-1.html">اختبار الوحدة ١–٢</a></li>
+<li><a href="french-2.html">اختبار الوحدة ٣–٤</a></li>
+<li><a href="french-unit1.html">الوحدة ١ — Le Club des sportifs — اللغة الفرنسية</a></li>
+<li><a href="french-unit2.html">الوحدة ٢ — Le Club des gourmands — اللغة الفرنسية</a></li>
+<li><a href="french-unit3.html">الوحدة ٣ — Le Club des explorateurs — اللغة الفرنسية</a></li>
+<li><a href="french-unit4.html">الوحدة ٤ — Le Club des voyageurs — اللغة الفرنسية</a></li>
+<li><a href="french-unit1-map.html">خريطة ذهنية: الوحدة الأولى Le Club des sportifs</a></li>
+<li><a href="french-unit3-map.html">خريطة ذهنية: الوحدة الثالثة Le Club des explorateurs</a></li>
+<li><a href="french-unit2-map.html">خريطة ذهنية: الوحدة الثانية Le Club des gourmands</a></li>
+<li><a href="french-unit4-map.html">خريطة ذهنية: الوحدة الرابعة Le Club des voyageurs</a></li>
+<li><a href="french.html">قسم الفرنساوي — الصف الثالث الثانوي</a></li>
+<li><a href="french-summaries.html">مختصرات وخرايط الفرنساوي</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>1</span></h4><ul>
+<li><a href="french-exams.html">اختبارات الفرنساوي</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>1</span></h4><ul>
+<li><a href="french-question-bank.html">بنك أسئلة الفرنساوي — الصف الثالث الثانوي</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">اللغة العربية</span><span class="scount">340 صفحة</span></summary>
+<div class="kblock"><h4>دروس <span>94</span></h4><ul>
+<li><a href="mutalaa-s1-l9.html">آفات المناظرة — المطالعة</a></li>
+<li><a href="mutalaa-s1-l5.html">أثر الثقافة العربية في أوروبا — المطالعة</a></li>
+<li><a href="nahw-n1-l12.html">أسماء الأفعال والأصوات — النحو</a></li>
+<li><a href="nahw-n1-l2.html">أنواع النعت: المفرد والجملة وشبه الجملة — النحو</a></li>
+<li><a href="sarf-s1-l4.html">إبدال أحرف العلة همزة: الموضع الأول (التطرف الحقيقي والحكمي) — الصرف</a></li>
+<li><a href="sarf-s1-l5.html">إبدال أحرف العلة همزة: الموضع الثاني (بعد ألف مفاعل) — الصرف</a></li>
+<li><a href="sarf-s1-l7.html">إبدال أحرف العلة همزة: الموضع الخامس (اجتماع الواوين في صدر الكلمة) — الصرف</a></li>
+<li><a href="sarf-s1-l6.html">إبدال أحرف العلة همزة: الموضعان الثالث والرابع — الصرف</a></li>
+<li><a href="sarf-s1-l11.html">إبدال الألف ياءً أو واواً — الصرف</a></li>
+<li><a href="sarf-s1-l18.html">إبدال التاء طاءً ودالاً — الصرف</a></li>
+<li><a href="sarf-s1-l19.html">إبدال النون والواو ميماً وإبدال تاء التأنيث هاءً — الصرف</a></li>
+<li><a href="sarf-s1-l16.html">إبدال الواو أو الياء ألفاً وشروطه — الصرف</a></li>
+<li><a href="sarf-s1-l17.html">إبدال الواو أو الياء تاءً — الصرف</a></li>
+<li><a href="sarf-s1-l12.html">إبدال الواو ياءً: المواضع الأول والثاني والثالث — الصرف</a></li>
+<li><a href="sarf-s1-l13.html">إبدال الواو ياءً: المواضع الرابع والخامس والسادس — الصرف</a></li>
+<li><a href="sarf-s1-l15.html">إبدال الواو ياءً: الموضعان التاسع والعاشر — الصرف</a></li>
+<li><a href="sarf-s1-l14.html">إبدال الواو ياءً: الموضعان السابع والثامن — الصرف</a></li>
+<li><a href="nahw-n1-l15.html">إعراب الفعل: رفع المضارع ونصبه — النحو</a></li>
+<li><a href="nahw-n1-l18.html">اقتران جواب الشرط بالفاء وحذفه — النحو</a></li>
+<li><a href="adab-u1-l2.html">الأزهر الشريف ودوره في بناء النهضة الأدبية الحديثة — الأدب والنصوص</a></li>
+<li><a href="sarf-s1-l3.html">الإبدال والإعلال: تعريفهما وأنواعهما — الصرف</a></li>
+<li><a href="nahw-n1-l20.html">الإخبار بالذي والألف واللام — النحو</a></li>
+<li><a href="sarf-s1-l22.html">الإدغام — الصرف</a></li>
+<li><a href="sarf-s1-l21.html">الإعلال بالحذف — الصرف</a></li>
+<li><a href="sarf-s1-l20.html">الإعلال بالنقل — الصرف</a></li>
+<li><a href="inshaa-s1-l1.html">الإنشاء التحريري: معناه وما يراعى فيه والدلالات — الإنشاء</a></li>
+<li><a href="nahw-n1-l10.html">الاختصاص — النحو</a></li>
+<li><a href="balagha-u1-l4.html">الاستعارة التصريحية والمكنية — البلاغة</a></li>
+<li><a href="balagha-u1-l3.html">الاستعارة: تعريفها وأركانها وقرينتها — البلاغة</a></li>
+<li><a href="nahw-n1-l8.html">الاستغاثة والندبة — النحو</a></li>
+<li><a href="nahw-n1-l6.html">البدل — النحو</a></li>
+<li><a href="nahw-n1-l11.html">التحذير والإغراء — النحو</a></li>
+<li><a href="mutalaa-s1-l2.html">التراث الإنساني للحضارة الإسلامية — المطالعة</a></li>
+<li><a href="nahw-n1-l9.html">الترخيم — النحو</a></li>
+<li><a href="balagha-u1-l13.html">التورية — البلاغة</a></li>
+<li><a href="inshaa-s1-l9.html">التوقيع — الإنشاء</a></li>
+<li><a href="nahw-n1-l3.html">التوكيد — النحو</a></li>
+<li><a href="balagha-u1-l19.html">الجناس غير التام — البلاغة</a></li>
+<li><a href="balagha-u1-l18.html">الجناس — البلاغة</a></li>
+<li><a href="mutalaa-s1-l6.html">الحفاظ على مقدرات الوطن — المطالعة</a></li>
+<li><a href="balagha-u1-l1.html">الحقيقة والمجاز اللغويان — البلاغة</a></li>
+<li><a href="adab-u3-l1.html">الخطابة في العصر الحديث — الأدب والنصوص</a></li>
+<li><a href="balagha-u1-l20.html">السجع — البلاغة</a></li>
+<li><a href="mutalaa-s1-l10.html">الشائعات الكاذبة وأضرارها — المطالعة</a></li>
+<li><a href="balagha-u1-l10.html">الطباق — البلاغة</a></li>
+<li><a href="nahw-n1-l22.html">العدد المفرد والمعطوف وصياغة العدد على وزن فاعل — النحو</a></li>
+<li><a href="nahw-n1-l21.html">العدد: الأعداد من ثلاثة إلى تسعة عشر — النحو</a></li>
+<li><a href="adab-u3-l3.html">الفن القصصي في الأدب العربي — الأدب والنصوص</a></li>
+<li><a href="adab-u3-l2.html">الكتابة والمقالة في العصر الحديث — الأدب والنصوص</a></li>
+<li><a href="balagha-u1-l8.html">الكناية: تعريفها وأنواعها وبلاغتها — البلاغة</a></li>
+<li><a href="balagha-u1-l14.html">المبالغة — البلاغة</a></li>
+<li><a href="balagha-u1-l2.html">المجاز المرسل — البلاغة</a></li>
+<li><a href="mutalaa-s1-l4.html">المدارس النحوية والتعريف بأشهر رجالها — المطالعة</a></li>
+<li><a href="adab-u3-l4.html">المسرحية ونشأتها وتطورها — الأدب والنصوص</a></li>
+<li><a href="balagha-u1-l11.html">المقابلة — البلاغة</a></li>
+<li><a href="inshaa-s1-l3.html">المقال الأدبي: خصائصه ومجالاته — الإنشاء</a></li>
+<li><a href="inshaa-s1-l6.html">المقال الصحفي — الإنشاء</a></li>
+<li><a href="inshaa-s1-l5.html">المقال العلمي المتأدب — الإنشاء</a></li>
+<li><a href="inshaa-s1-l4.html">المقال العلمي: خصائصه ومجالاته — الإنشاء</a></li>
+<li><a href="inshaa-s1-l2.html">المقال: تعريفه وأقسامه وإعداده — الإنشاء</a></li>
+<li><a href="nahw-n1-l14.html">الممنوع من الصرف لعلتين — النحو</a></li>
+<li><a href="nahw-n1-l13.html">الممنوع من الصرف: تعريفه وعلامته وما يمنع لعلة واحدة — النحو</a></li>
+<li><a href="nahw-n1-l7.html">النداء — النحو</a></li>
+<li><a href="nahw-n1-l1.html">النعت: تعريفه وأغراضه ومطابقته — النحو</a></li>
+<li><a href="sarf-s1-l9.html">الهمزتان الملتقيتان في كلمة واحدة — الصرف</a></li>
+<li><a href="sarf-s1-l10.html">الهمزتان الملتقيتان في كلمتين — الصرف</a></li>
+<li><a href="balagha-u1-l17.html">تأكيد الذم بما يشبه المدح — البلاغة</a></li>
+<li><a href="balagha-u1-l16.html">تأكيد المدح بما يشبه الذم — البلاغة</a></li>
+<li><a href="balagha-u1-l5.html">تقسيم الاستعارة: الأصلية والتبعية — البلاغة</a></li>
+<li><a href="balagha-u1-l6.html">تقسيم الاستعارة: المرشحة والمجردة والمطلقة — البلاغة</a></li>
+<li><a href="balagha-u1-l7.html">تقسيم الاستعارة: المفردة والتمثيلية — البلاغة</a></li>
+<li><a href="nahw-n1-l16.html">جزم المضارع وجواب الطلب — النحو</a></li>
+<li><a href="mutalaa-s1-l3.html">جمع اللغة وعصور الاحتجاج — المطالعة</a></li>
+<li><a href="balagha-u1-l15.html">حسن التعليل — البلاغة</a></li>
+<li><a href="nahw-n1-l4.html">عطف البيان — النحو</a></li>
+<li><a href="nahw-n1-l5.html">عطف النسق وحروف العطف — النحو</a></li>
+<li><a href="balagha-u1-l9.html">علم البديع: مفهومه وأقسامه — البلاغة</a></li>
+<li><a href="nahw-n1-l17.html">عوامل الجزم: أدوات الشرط — النحو</a></li>
+<li><a href="adab-u1-l1.html">عوامل النهضة الأدبية في العصر الحديث — الأدب والنصوص</a></li>
+<li><a href="sarf-s1-l8.html">قلب همزة مفاعل العارضة ياءً أو واواً — الصرف</a></li>
+<li><a href="inshaa-s1-l7.html">كتابة التقرير — الإنشاء</a></li>
+<li><a href="inshaa-s1-l8.html">كتابة السيرة — الإنشاء</a></li>
+<li><a href="nahw-n1-l23.html">كنايات العدد: كم وكأيّن وكذا — النحو</a></li>
+<li><a href="mutalaa-s1-l8.html">لك أنت الولاء يا مصر — المطالعة</a></li>
+<li><a href="nahw-n1-l19.html">لو وأما ولولا ولوما — النحو</a></li>
+<li><a href="adab-u2-l4.html">مدرسة أبولو — الأدب والنصوص</a></li>
+<li><a href="adab-u2-l1.html">مدرسة الإحياء والبعث ومدرسة المحافظين — الأدب والنصوص</a></li>
+<li><a href="adab-u2-l2.html">مدرسة الديوان والاتجاه الوجداني — الأدب والنصوص</a></li>
+<li><a href="adab-u2-l3.html">مدرسة المهجر — الأدب والنصوص</a></li>
+<li><a href="balagha-u1-l12.html">مراعاة النظير — البلاغة</a></li>
+<li><a href="mutalaa-s1-l7.html">مصر رائدة الحضارة الإنسانية — المطالعة</a></li>
+<li><a href="mutalaa-s1-l1.html">مكانة السنة المطهرة — المطالعة</a></li>
+<li><a href="sarf-s1-l2.html">همزة القطع: تعريفها ومواضعها والفرق بينها وبين همزة الوصل — الصرف</a></li>
+<li><a href="sarf-s1-l1.html">همزة الوصل: تعريفها ومواضعها وأحكامها — الصرف</a></li>
+</ul></div>
+<div class="kblock"><h4>مختصرات <span>94</span></h4><ul>
+<li><a href="mutalaa-s1-l9-summary.html">مختصر: آفات المناظرة</a></li>
+<li><a href="mutalaa-s1-l5-summary.html">مختصر: أثر الثقافة العربية في أوروبا</a></li>
+<li><a href="nahw-n1-l12-summary.html">مختصر: أسماء الأفعال والأصوات</a></li>
+<li><a href="nahw-n1-l2-summary.html">مختصر: أنواع النعت</a></li>
+<li><a href="sarf-s1-l4-summary.html">مختصر: إبدال أحرف العلة همزة (الموضع الأول)</a></li>
+<li><a href="sarf-s1-l5-summary.html">مختصر: إبدال أحرف العلة همزة (الموضع الثاني)</a></li>
+<li><a href="sarf-s1-l6-summary.html">مختصر: إبدال أحرف العلة همزة (الموضعان الثالث والرابع)</a></li>
+<li><a href="sarf-s1-l11-summary.html">مختصر: إبدال الألف ياءً أو واواً</a></li>
+<li><a href="sarf-s1-l18-summary.html">مختصر: إبدال التاء طاءً ودالاً</a></li>
+<li><a href="sarf-s1-l19-summary.html">مختصر: إبدال النون والواو ميماً وتاء التأنيث هاءً</a></li>
+<li><a href="sarf-s1-l16-summary.html">مختصر: إبدال الواو أو الياء ألفاً</a></li>
+<li><a href="sarf-s1-l17-summary.html">مختصر: إبدال الواو أو الياء تاءً</a></li>
+<li><a href="sarf-s1-l12-summary.html">مختصر: إبدال الواو ياءً (المواضع ١-٣)</a></li>
+<li><a href="sarf-s1-l13-summary.html">مختصر: إبدال الواو ياءً (المواضع ٤-٦)</a></li>
+<li><a href="sarf-s1-l14-summary.html">مختصر: إبدال الواو ياءً (الموضعان ٧-٨)</a></li>
+<li><a href="sarf-s1-l15-summary.html">مختصر: إبدال الواو ياءً (الموضعان ٩-١٠)</a></li>
+<li><a href="adab-u1-l2-summary.html">مختصر: الأزهر الشريف ودوره في بناء النهضة الأدبية الحديثة</a></li>
+<li><a href="sarf-s1-l3-summary.html">مختصر: الإبدال والإعلال</a></li>
+<li><a href="nahw-n1-l20-summary.html">مختصر: الإخبار بالذي والألف واللام</a></li>
+<li><a href="sarf-s1-l22-summary.html">مختصر: الإدغام</a></li>
+<li><a href="sarf-s1-l21-summary.html">مختصر: الإعلال بالحذف</a></li>
+<li><a href="sarf-s1-l20-summary.html">مختصر: الإعلال بالنقل</a></li>
+<li><a href="inshaa-s1-l1-summary.html">مختصر: الإنشاء التحريري</a></li>
+<li><a href="nahw-n1-l10-summary.html">مختصر: الاختصاص</a></li>
+<li><a href="balagha-u1-l5-summary.html">مختصر: الاستعارة الأصلية والتبعية</a></li>
+<li><a href="balagha-u1-l4-summary.html">مختصر: الاستعارة التصريحية والمكنية</a></li>
+<li><a href="balagha-u1-l3-summary.html">مختصر: الاستعارة — تعريفها وأركانها</a></li>
+<li><a href="nahw-n1-l8-summary.html">مختصر: الاستغاثة والندبة</a></li>
+<li><a href="nahw-n1-l6-summary.html">مختصر: البدل</a></li>
+<li><a href="nahw-n1-l11-summary.html">مختصر: التحذير والإغراء</a></li>
+<li><a href="mutalaa-s1-l2-summary.html">مختصر: التراث الإنساني للحضارة الإسلامية</a></li>
+<li><a href="nahw-n1-l9-summary.html">مختصر: الترخيم</a></li>
+<li><a href="balagha-u1-l13-summary.html">مختصر: التورية</a></li>
+<li><a href="inshaa-s1-l9-summary.html">مختصر: التوقيع</a></li>
+<li><a href="nahw-n1-l3-summary.html">مختصر: التوكيد</a></li>
+<li><a href="balagha-u1-l18-summary.html">مختصر: الجناس</a></li>
+<li><a href="balagha-u1-l19-summary.html">مختصر: الجناس غير التام</a></li>
+<li><a href="mutalaa-s1-l6-summary.html">مختصر: الحفاظ على مقدرات الوطن</a></li>
+<li><a href="balagha-u1-l1-summary.html">مختصر: الحقيقة والمجاز اللغويان</a></li>
+<li><a href="adab-u3-l1-summary.html">مختصر: الخطابة في العصر الحديث</a></li>
+<li><a href="balagha-u1-l20-summary.html">مختصر: السجع</a></li>
+<li><a href="mutalaa-s1-l10-summary.html">مختصر: الشائعات الكاذبة وأضرارها</a></li>
+<li><a href="balagha-u1-l10-summary.html">مختصر: الطباق</a></li>
+<li><a href="nahw-n1-l22-summary.html">مختصر: العدد المفرد والمعطوف وصياغة فاعل</a></li>
+<li><a href="nahw-n1-l21-summary.html">مختصر: العدد من ثلاثة إلى تسعة عشر</a></li>
+<li><a href="adab-u3-l3-summary.html">مختصر: الفن القصصي في الأدب العربي</a></li>
+<li><a href="adab-u3-l2-summary.html">مختصر: الكتابة والمقالة في العصر الحديث</a></li>
+<li><a href="balagha-u1-l8-summary.html">مختصر: الكناية</a></li>
+<li><a href="balagha-u1-l14-summary.html">مختصر: المبالغة</a></li>
+<li><a href="balagha-u1-l2-summary.html">مختصر: المجاز المرسل</a></li>
+<li><a href="mutalaa-s1-l4-summary.html">مختصر: المدارس النحوية والتعريف بأشهر رجالها</a></li>
+<li><a href="balagha-u1-l6-summary.html">مختصر: المرشحة والمجردة والمطلقة</a></li>
+<li><a href="adab-u3-l4-summary.html">مختصر: المسرحية ونشأتها وتطورها</a></li>
+<li><a href="balagha-u1-l7-summary.html">مختصر: المفردة والتمثيلية</a></li>
+<li><a href="balagha-u1-l11-summary.html">مختصر: المقابلة</a></li>
+<li><a href="inshaa-s1-l2-summary.html">مختصر: المقال</a></li>
+<li><a href="inshaa-s1-l3-summary.html">مختصر: المقال الأدبي</a></li>
+<li><a href="inshaa-s1-l6-summary.html">مختصر: المقال الصحفي</a></li>
+<li><a href="inshaa-s1-l4-summary.html">مختصر: المقال العلمي</a></li>
+<li><a href="inshaa-s1-l5-summary.html">مختصر: المقال العلمي المتأدب</a></li>
+<li><a href="nahw-n1-l13-summary.html">مختصر: الممنوع من الصرف</a></li>
+<li><a href="nahw-n1-l14-summary.html">مختصر: الممنوع من الصرف لعلتين</a></li>
+<li><a href="sarf-s1-l7-summary.html">مختصر: الموضع الخامس (اجتماع الواوين)</a></li>
+<li><a href="nahw-n1-l7-summary.html">مختصر: النداء</a></li>
+<li><a href="nahw-n1-l1-summary.html">مختصر: النعت</a></li>
+<li><a href="sarf-s1-l9-summary.html">مختصر: الهمزتان الملتقيتان في كلمة</a></li>
+<li><a href="sarf-s1-l10-summary.html">مختصر: الهمزتان الملتقيتان في كلمتين</a></li>
+<li><a href="balagha-u1-l17-summary.html">مختصر: تأكيد الذم بما يشبه المدح</a></li>
+<li><a href="balagha-u1-l16-summary.html">مختصر: تأكيد المدح بما يشبه الذم</a></li>
+<li><a href="nahw-n1-l16-summary.html">مختصر: جزم المضارع</a></li>
+<li><a href="mutalaa-s1-l3-summary.html">مختصر: جمع اللغة وعصور الاحتجاج</a></li>
+<li><a href="nahw-n1-l18-summary.html">مختصر: جواب الشرط</a></li>
+<li><a href="balagha-u1-l15-summary.html">مختصر: حسن التعليل</a></li>
+<li><a href="nahw-n1-l15-summary.html">مختصر: رفع المضارع ونصبه</a></li>
+<li><a href="nahw-n1-l4-summary.html">مختصر: عطف البيان</a></li>
+<li><a href="nahw-n1-l5-summary.html">مختصر: عطف النسق</a></li>
+<li><a href="balagha-u1-l9-summary.html">مختصر: علم البديع — مفهومه وأقسامه</a></li>
+<li><a href="nahw-n1-l17-summary.html">مختصر: عوامل الجزم</a></li>
+<li><a href="adab-u1-l1-summary.html">مختصر: عوامل النهضة الأدبية في العصر الحديث</a></li>
+<li><a href="sarf-s1-l8-summary.html">مختصر: قلب همزة مفاعل العارضة</a></li>
+<li><a href="inshaa-s1-l7-summary.html">مختصر: كتابة التقرير</a></li>
+<li><a href="inshaa-s1-l8-summary.html">مختصر: كتابة السيرة</a></li>
+<li><a href="nahw-n1-l23-summary.html">مختصر: كنايات العدد</a></li>
+<li><a href="mutalaa-s1-l8-summary.html">مختصر: لك أنت الولاء يا مصر</a></li>
+<li><a href="nahw-n1-l19-summary.html">مختصر: لو وأما ولولا ولوما</a></li>
+<li><a href="adab-u2-l4-summary.html">مختصر: مدرسة أبولو</a></li>
+<li><a href="adab-u2-l1-summary.html">مختصر: مدرسة الإحياء والبعث ومدرسة المحافظين</a></li>
+<li><a href="adab-u2-l2-summary.html">مختصر: مدرسة الديوان والاتجاه الوجداني</a></li>
+<li><a href="adab-u2-l3-summary.html">مختصر: مدرسة المهجر</a></li>
+<li><a href="balagha-u1-l12-summary.html">مختصر: مراعاة النظير</a></li>
+<li><a href="mutalaa-s1-l7-summary.html">مختصر: مصر رائدة الحضارة الإنسانية</a></li>
+<li><a href="mutalaa-s1-l1-summary.html">مختصر: مكانة السنة المطهرة</a></li>
+<li><a href="sarf-s1-l2-summary.html">مختصر: همزة القطع</a></li>
+<li><a href="sarf-s1-l1-summary.html">مختصر: همزة الوصل</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>104</span></h4><ul>
+<li><a href="mutalaa-s1-l9-questions.html">أسئلة: آفات المناظرة</a></li>
+<li><a href="mutalaa-s1-l5-questions.html">أسئلة: أثر الثقافة العربية في أوروبا</a></li>
+<li><a href="nahw-n1-l12-questions.html">أسئلة: أسماء الأفعال والأصوات</a></li>
+<li><a href="nahw-n1-l2-questions.html">أسئلة: أنواع النعت</a></li>
+<li><a href="sarf-s1-l4-questions.html">أسئلة: إبدال أحرف العلة همزة (الموضع الأول)</a></li>
+<li><a href="sarf-s1-l5-questions.html">أسئلة: إبدال أحرف العلة همزة (الموضع الثاني)</a></li>
+<li><a href="sarf-s1-l6-questions.html">أسئلة: إبدال أحرف العلة همزة (الموضعان الثالث والرابع)</a></li>
+<li><a href="sarf-s1-l11-questions.html">أسئلة: إبدال الألف ياءً أو واواً</a></li>
+<li><a href="sarf-s1-l18-questions.html">أسئلة: إبدال التاء طاءً ودالاً</a></li>
+<li><a href="sarf-s1-l19-questions.html">أسئلة: إبدال النون والواو ميماً وتاء التأنيث هاءً</a></li>
+<li><a href="sarf-s1-l16-questions.html">أسئلة: إبدال الواو أو الياء ألفاً</a></li>
+<li><a href="sarf-s1-l17-questions.html">أسئلة: إبدال الواو أو الياء تاءً</a></li>
+<li><a href="sarf-s1-l12-questions.html">أسئلة: إبدال الواو ياءً (المواضع ١-٣)</a></li>
+<li><a href="sarf-s1-l13-questions.html">أسئلة: إبدال الواو ياءً (المواضع ٤-٦)</a></li>
+<li><a href="sarf-s1-l14-questions.html">أسئلة: إبدال الواو ياءً (الموضعان ٧-٨)</a></li>
+<li><a href="sarf-s1-l15-questions.html">أسئلة: إبدال الواو ياءً (الموضعان ٩-١٠)</a></li>
+<li><a href="adab-u1-l2-questions.html">أسئلة: الأزهر الشريف ودوره في بناء النهضة الأدبية الحديثة</a></li>
+<li><a href="sarf-s1-l3-questions.html">أسئلة: الإبدال والإعلال</a></li>
+<li><a href="nahw-n1-l20-questions.html">أسئلة: الإخبار بالذي والألف واللام</a></li>
+<li><a href="sarf-s1-l22-questions.html">أسئلة: الإدغام</a></li>
+<li><a href="sarf-s1-l21-questions.html">أسئلة: الإعلال بالحذف</a></li>
+<li><a href="sarf-s1-l20-questions.html">أسئلة: الإعلال بالنقل</a></li>
+<li><a href="inshaa-s1-l1-questions.html">أسئلة: الإنشاء التحريري</a></li>
+<li><a href="nahw-n1-l10-questions.html">أسئلة: الاختصاص</a></li>
+<li><a href="balagha-u1-l5-questions.html">أسئلة: الاستعارة الأصلية والتبعية</a></li>
+<li><a href="balagha-u1-l4-questions.html">أسئلة: الاستعارة التصريحية والمكنية</a></li>
+<li><a href="balagha-u1-l3-questions.html">أسئلة: الاستعارة — تعريفها وأركانها</a></li>
+<li><a href="nahw-n1-l8-questions.html">أسئلة: الاستغاثة والندبة</a></li>
+<li><a href="nahw-n1-l6-questions.html">أسئلة: البدل</a></li>
+<li><a href="nahw-n1-l11-questions.html">أسئلة: التحذير والإغراء</a></li>
+<li><a href="mutalaa-s1-l2-questions.html">أسئلة: التراث الإنساني للحضارة الإسلامية</a></li>
+<li><a href="nahw-n1-l9-questions.html">أسئلة: الترخيم</a></li>
+<li><a href="balagha-u1-l13-questions.html">أسئلة: التورية</a></li>
+<li><a href="inshaa-s1-l9-questions.html">أسئلة: التوقيع</a></li>
+<li><a href="nahw-n1-l3-questions.html">أسئلة: التوكيد</a></li>
+<li><a href="balagha-u1-l18-questions.html">أسئلة: الجناس</a></li>
+<li><a href="balagha-u1-l19-questions.html">أسئلة: الجناس غير التام</a></li>
+<li><a href="mutalaa-s1-l6-questions.html">أسئلة: الحفاظ على مقدرات الوطن</a></li>
+<li><a href="balagha-u1-l1-questions.html">أسئلة: الحقيقة والمجاز اللغويان</a></li>
+<li><a href="adab-u3-l1-questions.html">أسئلة: الخطابة في العصر الحديث</a></li>
+<li><a href="balagha-u1-l20-questions.html">أسئلة: السجع</a></li>
+<li><a href="mutalaa-s1-l10-questions.html">أسئلة: الشائعات الكاذبة وأضرارها</a></li>
+<li><a href="balagha-u1-l10-questions.html">أسئلة: الطباق</a></li>
+<li><a href="nahw-n1-l22-questions.html">أسئلة: العدد المفرد والمعطوف وصياغة فاعل</a></li>
+<li><a href="nahw-n1-l21-questions.html">أسئلة: العدد من ثلاثة إلى تسعة عشر</a></li>
+<li><a href="adab-u3-l3-questions.html">أسئلة: الفن القصصي في الأدب العربي</a></li>
+<li><a href="adab-u3-l2-questions.html">أسئلة: الكتابة والمقالة في العصر الحديث</a></li>
+<li><a href="balagha-u1-l8-questions.html">أسئلة: الكناية</a></li>
+<li><a href="balagha-u1-l14-questions.html">أسئلة: المبالغة</a></li>
+<li><a href="balagha-u1-l2-questions.html">أسئلة: المجاز المرسل</a></li>
+<li><a href="mutalaa-s1-l4-questions.html">أسئلة: المدارس النحوية والتعريف بأشهر رجالها</a></li>
+<li><a href="balagha-u1-l6-questions.html">أسئلة: المرشحة والمجردة والمطلقة</a></li>
+<li><a href="adab-u3-l4-questions.html">أسئلة: المسرحية ونشأتها وتطورها</a></li>
+<li><a href="balagha-u1-l7-questions.html">أسئلة: المفردة والتمثيلية</a></li>
+<li><a href="balagha-u1-l11-questions.html">أسئلة: المقابلة</a></li>
+<li><a href="inshaa-s1-l2-questions.html">أسئلة: المقال</a></li>
+<li><a href="inshaa-s1-l3-questions.html">أسئلة: المقال الأدبي</a></li>
+<li><a href="inshaa-s1-l6-questions.html">أسئلة: المقال الصحفي</a></li>
+<li><a href="inshaa-s1-l4-questions.html">أسئلة: المقال العلمي</a></li>
+<li><a href="inshaa-s1-l5-questions.html">أسئلة: المقال العلمي المتأدب</a></li>
+<li><a href="nahw-n1-l13-questions.html">أسئلة: الممنوع من الصرف</a></li>
+<li><a href="nahw-n1-l14-questions.html">أسئلة: الممنوع من الصرف لعلتين</a></li>
+<li><a href="sarf-s1-l7-questions.html">أسئلة: الموضع الخامس (اجتماع الواوين)</a></li>
+<li><a href="nahw-n1-l7-questions.html">أسئلة: النداء</a></li>
+<li><a href="nahw-n1-l1-questions.html">أسئلة: النعت</a></li>
+<li><a href="sarf-s1-l9-questions.html">أسئلة: الهمزتان الملتقيتان في كلمة</a></li>
+<li><a href="sarf-s1-l10-questions.html">أسئلة: الهمزتان الملتقيتان في كلمتين</a></li>
+<li><a href="balagha-u1-l17-questions.html">أسئلة: تأكيد الذم بما يشبه المدح</a></li>
+<li><a href="balagha-u1-l16-questions.html">أسئلة: تأكيد المدح بما يشبه الذم</a></li>
+<li><a href="nahw-n1-l16-questions.html">أسئلة: جزم المضارع</a></li>
+<li><a href="mutalaa-s1-l3-questions.html">أسئلة: جمع اللغة وعصور الاحتجاج</a></li>
+<li><a href="nahw-n1-l18-questions.html">أسئلة: جواب الشرط</a></li>
+<li><a href="balagha-u1-l15-questions.html">أسئلة: حسن التعليل</a></li>
+<li><a href="nahw-n1-l15-questions.html">أسئلة: رفع المضارع ونصبه</a></li>
+<li><a href="nahw-n1-l4-questions.html">أسئلة: عطف البيان</a></li>
+<li><a href="nahw-n1-l5-questions.html">أسئلة: عطف النسق</a></li>
+<li><a href="balagha-u1-l9-questions.html">أسئلة: علم البديع — مفهومه وأقسامه</a></li>
+<li><a href="nahw-n1-l17-questions.html">أسئلة: عوامل الجزم</a></li>
+<li><a href="adab-u1-l1-questions.html">أسئلة: عوامل النهضة الأدبية في العصر الحديث</a></li>
+<li><a href="sarf-s1-l8-questions.html">أسئلة: قلب همزة مفاعل العارضة</a></li>
+<li><a href="inshaa-s1-l7-questions.html">أسئلة: كتابة التقرير</a></li>
+<li><a href="inshaa-s1-l8-questions.html">أسئلة: كتابة السيرة</a></li>
+<li><a href="nahw-n1-l23-questions.html">أسئلة: كنايات العدد</a></li>
+<li><a href="mutalaa-s1-l8-questions.html">أسئلة: لك أنت الولاء يا مصر</a></li>
+<li><a href="nahw-n1-l19-questions.html">أسئلة: لو وأما ولولا ولوما</a></li>
+<li><a href="adab-u2-l4-questions.html">أسئلة: مدرسة أبولو</a></li>
+<li><a href="adab-u2-l1-questions.html">أسئلة: مدرسة الإحياء والبعث ومدرسة المحافظين</a></li>
+<li><a href="adab-u2-l2-questions.html">أسئلة: مدرسة الديوان والاتجاه الوجداني</a></li>
+<li><a href="adab-u2-l3-questions.html">أسئلة: مدرسة المهجر</a></li>
+<li><a href="balagha-u1-l12-questions.html">أسئلة: مراعاة النظير</a></li>
+<li><a href="mutalaa-s1-l7-questions.html">أسئلة: مصر رائدة الحضارة الإنسانية</a></li>
+<li><a href="mutalaa-s1-l1-questions.html">أسئلة: مكانة السنة المطهرة</a></li>
+<li><a href="sarf-s1-l2-questions.html">أسئلة: همزة القطع</a></li>
+<li><a href="sarf-s1-l1-questions.html">أسئلة: همزة الوصل</a></li>
+<li><a href="adab-dates.html">أهم التواريخ في منهج الأدب — الأدب والنصوص</a></li>
+<li><a href="adab.html">الأدب والنصوص — الصف الثالث الثانوي الأزهري</a></li>
+<li><a href="inshaa.html">الإنشاء — الصف الثالث الثانوي الأزهري</a></li>
+<li><a href="balagha.html">البلاغة العربية — الصف الثالث الثانوي الأزهري</a></li>
+<li><a href="sarf.html">الصرف — الصف الثالث الثانوي الأزهري</a></li>
+<li><a href="arabic.html">اللغة العربية — الصف الثالث الثانوي الأزهري</a></li>
+<li><a href="mutalaa.html">المطالعة — الصف الثالث الثانوي الأزهري</a></li>
+<li><a href="nahw.html">النحو العربي — الصف الثالث الثانوي الأزهري</a></li>
+<li><a href="nusus.html">النصوص — شرح ومختصر</a></li>
+<li><a href="nusus-appendix.html">ملحق تدريبات النصوص — الصف الثالث الثانوي الأزهري</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>41</span></h4><ul>
+<li><a href="adab-exam-3.html">اختبار الوحدة الأولى</a></li>
+<li><a href="nahw-exam-1.html">اختبار الوحدة الأولى: التوابع</a></li>
+<li><a href="balagha-exam-1.html">اختبار الوحدة الأولى: المجاز اللغوي</a></li>
+<li><a href="inshaa-exam-1.html">اختبار الوحدة الأولى: مدخل فن الإنشاء</a></li>
+<li><a href="mutalaa-exam-1.html">اختبار الوحدة الأولى: من هدي السنة — الجزء الأول</a></li>
+<li><a href="mutalaa-exam-3.html">اختبار الوحدة الأولى: من هدي السنة — الجزء الثالث</a></li>
+<li><a href="mutalaa-exam-2.html">اختبار الوحدة الأولى: من هدي السنة — الجزء الثاني</a></li>
+<li><a href="mutalaa-exam-5.html">اختبار الوحدة الأولى: من هدي السنة — الجزء الخامس</a></li>
+<li><a href="mutalaa-exam-4.html">اختبار الوحدة الأولى: من هدي السنة — الجزء الرابع</a></li>
+<li><a href="mutalaa-exam-7.html">اختبار الوحدة الأولى: من هدي السنة — الجزء السابع</a></li>
+<li><a href="mutalaa-exam-6.html">اختبار الوحدة الأولى: من هدي السنة — الجزء السادس</a></li>
+<li><a href="sarf-exam-1.html">اختبار الوحدة الأولى: همزتا الوصل والقطع</a></li>
+<li><a href="adab-exam-1.html">اختبار الوحدة الثالثة — الجزء الأول</a></li>
+<li><a href="adab-exam-2.html">اختبار الوحدة الثالثة — الجزء الثاني</a></li>
+<li><a href="balagha-exam-3.html">اختبار الوحدة الثالثة: علم البديع</a></li>
+<li><a href="balagha-exam-5.html">اختبار الوحدة الثالثة: علم البديع — المحسنات اللفظية</a></li>
+<li><a href="balagha-exam-4.html">اختبار الوحدة الثالثة: علم البديع — المحسنات المعنوية</a></li>
+<li><a href="nahw-exam-3.html">اختبار الوحدة الثالثة: ما لا ينصرف</a></li>
+<li><a href="inshaa-exam-3.html">اختبار الوحدة الثالثة: مهارات الكتابة</a></li>
+<li><a href="adab-exam-4.html">اختبار الوحدة الثانية — الجزء الأول</a></li>
+<li><a href="adab-exam-5.html">اختبار الوحدة الثانية — الجزء الثاني</a></li>
+<li><a href="nahw-exam-2.html">اختبار الوحدة الثانية: أساليب النداء</a></li>
+<li><a href="inshaa-exam-2.html">اختبار الوحدة الثانية: أنواع المقال</a></li>
+<li><a href="sarf-exam-2.html">اختبار الوحدة الثانية: الإبدال والإعلال — الجزء الأول</a></li>
+<li><a href="sarf-exam-4.html">اختبار الوحدة الثانية: الإبدال والإعلال — الجزء الثالث</a></li>
+<li><a href="sarf-exam-3.html">اختبار الوحدة الثانية: الإبدال والإعلال — الجزء الثاني</a></li>
+<li><a href="sarf-exam-6.html">اختبار الوحدة الثانية: الإبدال والإعلال — الجزء الخامس</a></li>
+<li><a href="sarf-exam-5.html">اختبار الوحدة الثانية: الإبدال والإعلال — الجزء الرابع</a></li>
+<li><a href="sarf-exam-8.html">اختبار الوحدة الثانية: الإبدال والإعلال — الجزء السابع</a></li>
+<li><a href="sarf-exam-7.html">اختبار الوحدة الثانية: الإبدال والإعلال — الجزء السادس</a></li>
+<li><a href="balagha-exam-2.html">اختبار الوحدة الثانية: الكناية</a></li>
+<li><a href="nahw-exam-5.html">اختبار الوحدة الخامسة: الإخبار والعدد</a></li>
+<li><a href="nahw-exam-4.html">اختبار الوحدة الرابعة: إعراب الفعل</a></li>
+<li><a href="arabic-exams.html">اختبارات اللغة العربية</a></li>
+<li><a href="nusus-exams.html">اختبارات النصوص</a></li>
+<li><a href="nusus-exam-3.html">النصوص — آه من التراب، وأنا، وصخرة الملتقى</a></li>
+<li><a href="nusus-exam-6.html">النصوص — اختبار شامل على نصوص المنهج</a></li>
+<li><a href="nusus-exam-4.html">النصوص — طيف سميرة، وأنا، ونهج البردة</a></li>
+<li><a href="nusus-exam-5.html">النصوص — طيف سميرة، ورحلة عابسة، وصخرة الملتقى</a></li>
+<li><a href="nusus-exam-1.html">النصوص — طيف سميرة، ورحلة عابسة، ونهج البردة</a></li>
+<li><a href="nusus-exam-2.html">النصوص — من مسرحية كليوباترا</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>7</span></h4><ul>
+<li><a href="adab-question-bank.html">بنك أسئلة الأدب والنصوص — الصف الثالث الثانوي الأزهري</a></li>
+<li><a href="inshaa-question-bank.html">بنك أسئلة الإنشاء — الصف الثالث الثانوي الأزهري</a></li>
+<li><a href="balagha-question-bank.html">بنك أسئلة البلاغة — الصف الثالث الثانوي الأزهري</a></li>
+<li><a href="sarf-question-bank.html">بنك أسئلة الصرف — الصف الثالث الثانوي الأزهري</a></li>
+<li><a href="mutalaa-question-bank.html">بنك أسئلة المطالعة — الصف الثالث الثانوي الأزهري</a></li>
+<li><a href="nahw-question-bank.html">بنك أسئلة النحو — الصف الثالث الثانوي الأزهري</a></li>
+<li><a href="arabic-question-bank.html">بنوك أسئلة اللغة العربية</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">العربي (عام)</span><span class="scount">85 صفحة</span></summary>
+<div class="kblock"><h4>دروس <span>52</span></h4><ul>
+<li><a href="arabic-aam-qiraa-l2.html">أبو الريحان البيروني — القراءة العربية (عام)</a></li>
+<li><a href="arabic-aam-qissa-j1-l3.html">أسرتي — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qiraa-l1.html">إرادة التغيير — القراءة العربية (عام)</a></li>
+<li><a href="arabic-aam-qissa-j2-l11.html">إقبال الصبي على الأدب — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa-j2-l5.html">الإمام محمد عبده والأزهر — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-sher-l2.html">الاتجاه الوجداني (المدارس الرومانتيكية) ونص «المساء» لخليل مطران — الشعر (عام)</a></li>
+<li><a href="arabic-aam-qissa-j1-l7.html">الاستعداد للأزهر — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-balagha-l1.html">التجربة الشعرية</a></li>
+<li><a href="arabic-aam-nahw-l8.html">التدريبات العامة — الجزء الأول</a></li>
+<li><a href="arabic-aam-nahw-l8-p2.html">التدريبات العامة — الجزء ٢</a></li>
+<li><a href="arabic-aam-nahw-l8-p3.html">التدريبات العامة — الجزء ٣</a></li>
+<li><a href="arabic-aam-nahw-l8-p4.html">التدريبات العامة — الجزء ٤</a></li>
+<li><a href="arabic-aam-nahw-l8-p5.html">التدريبات العامة — الجزء ٥</a></li>
+<li><a href="arabic-aam-nahw-l8-p6.html">التدريبات العامة — الجزء ٦</a></li>
+<li><a href="arabic-aam-qissa-j2-l4.html">الحاج علي وشباب الأزهر — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-nathr-l2.html">الرواية — النثر وفنونه (عام)</a></li>
+<li><a href="arabic-aam-qissa-j1-l5.html">الشيخ الصغير — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa-j1-l8.html">العلم بين مكانتين — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qiraa-l4.html">العلم في الإسلام — القراءة العربية (عام)</a></li>
+<li><a href="arabic-aam-qiraa-l3.html">القدس مدينة عربية إسلامية — القراءة العربية (عام)</a></li>
+<li><a href="arabic-aam-nathr-l3.html">القصة القصيرة: الكنيسة نورت — النثر وفنونه (عام)</a></li>
+<li><a href="arabic-aam-nathr-l4.html">المسرحية — النثر وفنونه (عام)</a></li>
+<li><a href="arabic-aam-nathr-l1.html">المقال: التكافل الاجتماعى فى الإسلام — النثر وفنونه (عام)</a></li>
+<li><a href="arabic-aam-sher-l6.html">الواقعية والشعر الجديد ونص «النسور» لمحمد إبراهيم أبو سنة — الشعر (عام)</a></li>
+<li><a href="arabic-aam-nahw-l1.html">الوحدة الأولى: النطق والإملاء</a></li>
+<li><a href="arabic-aam-nahw-l3.html">الوحدة الثالثة: النواسخ</a></li>
+<li><a href="arabic-aam-nahw-l2.html">الوحدة الثانية: الأبنية</a></li>
+<li><a href="arabic-aam-nahw-l5.html">الوحدة الخامسة: في إعراب الفعل</a></li>
+<li><a href="arabic-aam-nahw-l4.html">الوحدة الرابعة: في إعراب الاسم</a></li>
+<li><a href="arabic-aam-nahw-l7.html">الوحدة السابعة: الممنوع من الصرف</a></li>
+<li><a href="arabic-aam-nahw-l6.html">الوحدة السادسة: الأدوات</a></li>
+<li><a href="arabic-aam-balagha-l2.html">الوحدة الفنية</a></li>
+<li><a href="arabic-aam-qissa-j2-l6.html">انتساب الصبي للأزهر — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa-j1-l10.html">بشرى صادقة — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa-j1-l11.html">بين أب وابنته — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa-j2-l9.html">تغير حياة الصبي — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa-j2-l10.html">تمرد الصبي — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa-j2-l2.html">حب الصبي للأزهر — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa-j1-l1.html">خيالات الطفولة — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa-j1-l2.html">ذاكرة صبي — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa-j1-l6.html">سعادة لا تدوم — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa-j1-l9.html">سهام القدر — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa-j2-l8.html">فرحة الصبي — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa-j2-l7.html">قسوة الوحدة — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qiraa-l5.html">قيم إنسانية — القراءة العربية (عام)</a></li>
+<li><a href="arabic-aam-sher-l4.html">مدرسة أبولُّو ونص «أهواك يا وطني» لمحمود حسن إسماعيل — الشعر (عام)</a></li>
+<li><a href="arabic-aam-sher-l1.html">مدرسة الإحياء والبعث وجيل التطوير ونص «غربة وحنين» — الشعر (عام)</a></li>
+<li><a href="arabic-aam-sher-l3.html">مدرسة الديوان ونص «فى رثاء مى» للعقاد — الشعر (عام)</a></li>
+<li><a href="arabic-aam-sher-l5.html">مدرسة المُهاجَر ونص «من أنت يا نفسي؟» لميخائيل نعيمة — الشعر (عام)</a></li>
+<li><a href="arabic-aam-qissa-j1-l4.html">مرارة الفشل — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa-j2-l1.html">من البيت إلى الأزهر — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa-j2-l3.html">وحدة الصبي في غرفته — قصة الأيام (عام)</a></li>
+</ul></div>
+<div class="kblock"><h4>مختصرات <span>10</span></h4><ul>
+<li><a href="arabic-aam-sher-l2-summary.html">مختصر: الاتجاه الوجداني (المدارس الرومانتيكية) — الأدب والنصوص (عام)</a></li>
+<li><a href="arabic-aam-nathr-l1-summary.html">مختصر: التكافل الاجتماعى فى الإسلام — الأدب والنصوص (عام)</a></li>
+<li><a href="arabic-aam-nathr-l2-summary.html">مختصر: الرواية — الأدب والنصوص (عام)</a></li>
+<li><a href="arabic-aam-nathr-l3-summary.html">مختصر: الكنيسة نورت — الأدب والنصوص (عام)</a></li>
+<li><a href="arabic-aam-nathr-l4-summary.html">مختصر: المسرحية — الأدب والنصوص (عام)</a></li>
+<li><a href="arabic-aam-sher-l6-summary.html">مختصر: الواقعية والشعر الجديد — الأدب والنصوص (عام)</a></li>
+<li><a href="arabic-aam-sher-l4-summary.html">مختصر: مدرسة أبولُّو (ج) — الأدب والنصوص (عام)</a></li>
+<li><a href="arabic-aam-sher-l1-summary.html">مختصر: مدرسة الإحياء والبعث وجيل التطوير — الأدب والنصوص (عام)</a></li>
+<li><a href="arabic-aam-sher-l3-summary.html">مختصر: مدرسة الديوان (ب) — الأدب والنصوص (عام)</a></li>
+<li><a href="arabic-aam-sher-l5-summary.html">مختصر: مدرسة المُهاجَر (د) — الأدب والنصوص (عام)</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>13</span></h4><ul>
+<li><a href="arabic-aam-qissa-questions.html">أسئلة عامة على قصة الأيام — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-sher.html">الأدب والنصوص: الشعر ومدارسه (عام) — الصف الثالث الثانوي</a></li>
+<li><a href="arabic-aam-nathr.html">الأدب والنصوص: النثر وفنونه (عام) — الصف الثالث الثانوي</a></li>
+<li><a href="arabic-aam-qissa-m3.html">الأسس التربوية لتدريس الأيام — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-balagha.html">البلاغة: مفاهيم نقدية (عام) — الصف الثالث الثانوي</a></li>
+<li><a href="arabic-aam-qiraa.html">القراءة العربية (عام) — الصف الثالث الثانوي</a></li>
+<li><a href="arabic-aam.html">اللغة العربية (عام) — الصف الثالث الثانوي</a></li>
+<li><a href="arabic-aam-nahw.html">النحو: التدريبات اللغوية (عام) — الصف الثالث الثانوي</a></li>
+<li><a href="arabic-aam-adab-bank.html">بنك أسئلة الأدب والنصوص (عام)</a></li>
+<li><a href="arabic-aam-qissa-m2.html">طه حسين: خصائص أسلوبية — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa-m1.html">فن السيرة الذاتية — قصة الأيام (عام)</a></li>
+<li><a href="arabic-aam-qissa.html">قصة الأيام — طه حسين (عام) — الصف الثالث الثانوي</a></li>
+<li><a href="arabic-aam-qissa-m4.html">كلمة المؤلف — قصة الأيام (عام)</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>9</span></h4><ul>
+<li><a href="arabic-aam-exams.html">اختبارات العربي (عام)</a></li>
+<li><a href="aam-adab-exam-1.html">الأدب (عام) ١: الإحياء والبعث والاتجاه الوجداني</a></li>
+<li><a href="aam-adab-exam-2.html">الأدب (عام) ٢: مدرستا الديوان وأبولُّو</a></li>
+<li><a href="aam-adab-exam-3.html">الأدب (عام) ٣: مدرسة المهاجر والواقعية والشعر الجديد</a></li>
+<li><a href="aam-adab-exam-4.html">الأدب (عام) ٤: النثر وفنونه</a></li>
+<li><a href="aam-imla-exam-1.html">الإملاء (عام): الهمزات</a></li>
+<li><a href="aam-nahw-exam-1.html">النحو (عام) ١: الجملة والإعراب</a></li>
+<li><a href="aam-nahw-exam-2.html">النحو (عام) ٢: النواسخ والضمائر</a></li>
+<li><a href="aam-nusus-exam-1.html">النصوص (عام) — اختبار شامل على الشعر ومدارسه</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>1</span></h4><ul>
+<li><a href="arabic-aam-question-bank.html">بنك أسئلة العربي (عام)</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">التفسير</span><span class="scount">26 صفحة</span></summary>
+<div class="kblock"><h4>مختصرات <span>5</span></h4><ul>
+<li><a href="tafsir-dhariyat-summary.html">مختصر: سورة الذاريات</a></li>
+<li><a href="tafsir-rahman-summary.html">مختصر: سورة الرحمن</a></li>
+<li><a href="tafsir-tur-summary.html">مختصر: سورة الطور</a></li>
+<li><a href="tafsir-qamar-summary.html">مختصر: سورة القمر</a></li>
+<li><a href="tafsir-najm-summary.html">مختصر: سورة النجم</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>18</span></h4><ul>
+<li><a href="tafsir-exam-dhariyat.html">اختبار سورة الذاريات</a></li>
+<li><a href="tafsir-exam-rahman.html">اختبار سورة الرحمن</a></li>
+<li><a href="tafsir-exam-tur.html">اختبار سورة الطور</a></li>
+<li><a href="tafsir-exam-qamar.html">اختبار سورة القمر</a></li>
+<li><a href="tafsir-exam-najm.html">اختبار سورة النجم</a></li>
+<li><a href="tafsir-exam-bank.html">الاختبار الشامل</a></li>
+<li><a href="tafsir.html">التفسير | الصف الثالث الثانوي</a></li>
+<li><a href="tafsir-dhariyat-map.html">خريطة ذهنية: سورة الذاريات</a></li>
+<li><a href="tafsir-rahman-map.html">خريطة ذهنية: سورة الرحمن</a></li>
+<li><a href="tafsir-tur-map.html">خريطة ذهنية: سورة الطور</a></li>
+<li><a href="tafsir-qamar-map.html">خريطة ذهنية: سورة القمر</a></li>
+<li><a href="tafsir-najm-map.html">خريطة ذهنية: سورة النجم</a></li>
+<li><a href="tafsir-dhariyat.html">سورة الذاريات</a></li>
+<li><a href="tafsir-rahman.html">سورة الرحمن</a></li>
+<li><a href="tafsir-tur.html">سورة الطور</a></li>
+<li><a href="tafsir-qamar.html">سورة القمر</a></li>
+<li><a href="tafsir-najm.html">سورة النجم</a></li>
+<li><a href="tafsir-summaries.html">مختصرات وخرايط التفسير</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>2</span></h4><ul>
+<li><a href="tafsir-exams.html">اختبارات التفسير</a></li>
+<li><a href="tafsir-exam.html">امتحان تدريبي — التفسير والقرآن</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>1</span></h4><ul>
+<li><a href="tafsir-question-bank.html">بنك أسئلة التفسير — الصف الثالث الثانوي الأزهري</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">القرآن الكريم</span><span class="scount">20 صفحة</span></summary>
+<div class="kblock"><h4>صفحات <span>13</span></h4><ul>
+<li><a href="quran-exam-bank-1.html">اختبار من البنك — السؤال الأول</a></li>
+<li><a href="quran-exam-bank-3.html">اختبار من البنك — السؤال الثالث</a></li>
+<li><a href="quran-exam-bank-2.html">اختبار من البنك — السؤال الثاني</a></li>
+<li><a href="quran-exam-bank-5.html">اختبار من البنك — السؤال الخامس</a></li>
+<li><a href="quran-exam-bank-4.html">اختبار من البنك — السؤال الرابع</a></li>
+<li><a href="quran-exam-bank-all.html">الاختبار الشامل — من بنك القرآن</a></li>
+<li><a href="quran-memorization-1.html">البقرة من ١٠٦ إلى ١٥٧ | مقرر الحفظ</a></li>
+<li><a href="quran-memorization-2.html">البقرة من ١٥٨ إلى ١٨٨ | مقرر الحفظ</a></li>
+<li><a href="quran-memorization-3.html">البقرة من ١٨٩ إلى ٢١٨ | مقرر الحفظ</a></li>
+<li><a href="quran-memorization-4.html">البقرة من ٢١٩ إلى ٢٧١ | مقرر الحفظ</a></li>
+<li><a href="quran-memorization-5.html">البقرة من ٢٧٢ إلى ٢٨٦ | مقرر الحفظ</a></li>
+<li><a href="quran.html">القرآن الكريم | الصف الثالث الثانوي</a></li>
+<li><a href="quran-memorization.html">مقرر الحفظ</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>6</span></h4><ul>
+<li><a href="quran-exam-1.html">اختبار المقطع ١ من مقرر الحفظ</a></li>
+<li><a href="quran-exam-2.html">اختبار المقطع ٢ من مقرر الحفظ</a></li>
+<li><a href="quran-exam-3.html">اختبار المقطع ٣ من مقرر الحفظ</a></li>
+<li><a href="quran-exam-4.html">اختبار المقطع ٤ من مقرر الحفظ</a></li>
+<li><a href="quran-exam-5.html">اختبار المقطع ٥ من مقرر الحفظ</a></li>
+<li><a href="quran-exams.html">اختبارات القرآن الكريم</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>1</span></h4><ul>
+<li><a href="quran-question-bank.html">بنك أسئلة القرآن الكريم — الصف الثالث الثانوي</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">الفقه</span><span class="scount">99 صفحة</span></summary>
+<div class="kblock"><h4>مختصرات <span>30</span></h4><ul>
+<li><a href="fiqh-shafii-13-summary.html">مختصر: باب الأضحية</a></li>
+<li><a href="fiqh-shafii-4-summary.html">مختصر: باب الإيلاء</a></li>
+<li><a href="fiqh-shafii-8-summary.html">مختصر: باب الحضانة</a></li>
+<li><a href="fiqh-hanafi-5-summary.html">مختصر: باب الخلع - الفقه — الحنفي</a></li>
+<li><a href="fiqh-shafii-1-summary.html">مختصر: باب الخلع - الفقه — الشافعي</a></li>
+<li><a href="fiqh-hanafi-4-summary.html">مختصر: باب الرجعة - الفقه — الحنفي</a></li>
+<li><a href="fiqh-shafii-3-summary.html">مختصر: باب الرجعة - الفقه — الشافعي</a></li>
+<li><a href="fiqh-shafii-7-summary.html">مختصر: باب الرضاع</a></li>
+<li><a href="fiqh-hanafi-6-summary.html">مختصر: باب الظهار - الفقه — الحنفي</a></li>
+<li><a href="fiqh-shafii-5-summary.html">مختصر: باب الظهار - الفقه — الشافعي</a></li>
+<li><a href="fiqh-shafii-6-summary.html">مختصر: باب العدة</a></li>
+<li><a href="fiqh-hanafi-7-summary.html">مختصر: باب العدَّة</a></li>
+<li><a href="fiqh-shafii-14-summary.html">مختصر: باب العقيقة</a></li>
+<li><a href="fiqh-hanafi-8-summary.html">مختصر: باب النفقة</a></li>
+<li><a href="fiqh-hanafi-9-summary.html">مختصر: فصل في الحضانة</a></li>
+<li><a href="fiqh-shafii-16-summary.html">مختصر: كتاب الأقضية والشهادات</a></li>
+<li><a href="fiqh-hanafi-10-summary.html">مختصر: كتاب الأيمان</a></li>
+<li><a href="fiqh-shafii-15-summary.html">مختصر: كتاب الأيمان والنذور</a></li>
+<li><a href="fiqh-shafii-9-summary.html">مختصر: كتاب الجنايات</a></li>
+<li><a href="fiqh-shafii-11-summary.html">مختصر: كتاب الجهاد</a></li>
+<li><a href="fiqh-hanafi-11-summary.html">مختصر: كتاب الحدود - الفقه — الحنفي</a></li>
+<li><a href="fiqh-shafii-10-summary.html">مختصر: كتاب الحدود - الفقه — الشافعي</a></li>
+<li><a href="fiqh-hanafi-2-summary.html">مختصر: كتاب الرضاع</a></li>
+<li><a href="fiqh-hanafi-12-summary.html">مختصر: كتاب السرقة</a></li>
+<li><a href="fiqh-hanafi-13-summary.html">مختصر: كتاب السِّيَر</a></li>
+<li><a href="fiqh-shafii-12-summary.html">مختصر: كتاب الصيد والذبائح</a></li>
+<li><a href="fiqh-hanafi-3-summary.html">مختصر: كتاب الطلاق - الفقه — الحنفي</a></li>
+<li><a href="fiqh-shafii-2-summary.html">مختصر: كتاب الطلاق - الفقه — الشافعي</a></li>
+<li><a href="fiqh-hanafi-1-summary.html">مختصر: كتاب النكاح</a></li>
+<li><a href="fiqh-hanafi-14-summary.html">مختصر: كتاب الوصايا</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>62</span></h4><ul>
+<li><a href="fiqh-shafii-13.html">باب الأضحية — الفقه الشافعي</a></li>
+<li><a href="fiqh-shafii-4.html">باب الإيلاء — الفقه الشافعي</a></li>
+<li><a href="fiqh-shafii-8.html">باب الحضانة — الفقه الشافعي</a></li>
+<li><a href="fiqh-hanafi-5.html">باب الخلع — الفقه الحنفي</a></li>
+<li><a href="fiqh-shafii-1.html">باب الخلع — الفقه الشافعي</a></li>
+<li><a href="fiqh-hanafi-4.html">باب الرجعة — الفقه الحنفي</a></li>
+<li><a href="fiqh-shafii-3.html">باب الرجعة — الفقه الشافعي</a></li>
+<li><a href="fiqh-shafii-7.html">باب الرضاع — الفقه الشافعي</a></li>
+<li><a href="fiqh-hanafi-6.html">باب الظهار — الفقه الحنفي</a></li>
+<li><a href="fiqh-shafii-5.html">باب الظهار — الفقه الشافعي</a></li>
+<li><a href="fiqh-hanafi-7.html">باب العدة — الفقه الحنفي</a></li>
+<li><a href="fiqh-shafii-6.html">باب العدة — الفقه الشافعي</a></li>
+<li><a href="fiqh-shafii-14.html">باب العقيقة — الفقه الشافعي</a></li>
+<li><a href="fiqh-hanafi-8.html">باب النفقة — الفقه الحنفي</a></li>
+<li><a href="fiqh-shafii-13-map.html">خريطة ذهنية: باب الأضحية</a></li>
+<li><a href="fiqh-shafii-4-map.html">خريطة ذهنية: باب الإيلاء</a></li>
+<li><a href="fiqh-shafii-8-map.html">خريطة ذهنية: باب الحضانة</a></li>
+<li><a href="fiqh-hanafi-5-map.html">خريطة ذهنية: باب الخلع - الفقه — الحنفي</a></li>
+<li><a href="fiqh-shafii-1-map.html">خريطة ذهنية: باب الخلع - الفقه — الشافعي</a></li>
+<li><a href="fiqh-hanafi-4-map.html">خريطة ذهنية: باب الرجعة - الفقه — الحنفي</a></li>
+<li><a href="fiqh-shafii-3-map.html">خريطة ذهنية: باب الرجعة - الفقه — الشافعي</a></li>
+<li><a href="fiqh-shafii-7-map.html">خريطة ذهنية: باب الرضاع</a></li>
+<li><a href="fiqh-hanafi-6-map.html">خريطة ذهنية: باب الظهار - الفقه — الحنفي</a></li>
+<li><a href="fiqh-shafii-5-map.html">خريطة ذهنية: باب الظهار - الفقه — الشافعي</a></li>
+<li><a href="fiqh-shafii-6-map.html">خريطة ذهنية: باب العدة</a></li>
+<li><a href="fiqh-hanafi-7-map.html">خريطة ذهنية: باب العدَّة</a></li>
+<li><a href="fiqh-shafii-14-map.html">خريطة ذهنية: باب العقيقة</a></li>
+<li><a href="fiqh-hanafi-8-map.html">خريطة ذهنية: باب النفقة</a></li>
+<li><a href="fiqh-hanafi-9-map.html">خريطة ذهنية: فصل في الحضانة</a></li>
+<li><a href="fiqh-shafii-16-map.html">خريطة ذهنية: كتاب الأقضية والشهادات</a></li>
+<li><a href="fiqh-hanafi-10-map.html">خريطة ذهنية: كتاب الأيمان</a></li>
+<li><a href="fiqh-shafii-15-map.html">خريطة ذهنية: كتاب الأيمان والنذور</a></li>
+<li><a href="fiqh-shafii-9-map.html">خريطة ذهنية: كتاب الجنايات</a></li>
+<li><a href="fiqh-shafii-11-map.html">خريطة ذهنية: كتاب الجهاد</a></li>
+<li><a href="fiqh-hanafi-11-map.html">خريطة ذهنية: كتاب الحدود - الفقه — الحنفي</a></li>
+<li><a href="fiqh-shafii-10-map.html">خريطة ذهنية: كتاب الحدود - الفقه — الشافعي</a></li>
+<li><a href="fiqh-hanafi-2-map.html">خريطة ذهنية: كتاب الرضاع</a></li>
+<li><a href="fiqh-hanafi-12-map.html">خريطة ذهنية: كتاب السرقة</a></li>
+<li><a href="fiqh-hanafi-13-map.html">خريطة ذهنية: كتاب السِّيَر</a></li>
+<li><a href="fiqh-shafii-12-map.html">خريطة ذهنية: كتاب الصيد والذبائح</a></li>
+<li><a href="fiqh-hanafi-3-map.html">خريطة ذهنية: كتاب الطلاق - الفقه — الحنفي</a></li>
+<li><a href="fiqh-shafii-2-map.html">خريطة ذهنية: كتاب الطلاق - الفقه — الشافعي</a></li>
+<li><a href="fiqh-hanafi-1-map.html">خريطة ذهنية: كتاب النكاح</a></li>
+<li><a href="fiqh-hanafi-14-map.html">خريطة ذهنية: كتاب الوصايا</a></li>
+<li><a href="fiqh-hanafi-9.html">فصل في الحضانة — الفقه الحنفي</a></li>
+<li><a href="fiqh.html">قسم الفقه — الصف الثالث الثانوي الأزهري</a></li>
+<li><a href="fiqh-shafii-16.html">كتاب الأقضية والشهادات — الفقه الشافعي</a></li>
+<li><a href="fiqh-hanafi-10.html">كتاب الأيمان والنذر — الفقه الحنفي</a></li>
+<li><a href="fiqh-shafii-15.html">كتاب الأيمان والنذور — الفقه الشافعي</a></li>
+<li><a href="fiqh-shafii-9.html">كتاب الجنايات — الفقه الشافعي</a></li>
+<li><a href="fiqh-shafii-11.html">كتاب الجهاد — الفقه الشافعي</a></li>
+<li><a href="fiqh-hanafi-11.html">كتاب الحدود — الفقه الحنفي</a></li>
+<li><a href="fiqh-shafii-10.html">كتاب الحدود — الفقه الشافعي</a></li>
+<li><a href="fiqh-hanafi-2.html">كتاب الرضاع — الفقه الحنفي</a></li>
+<li><a href="fiqh-hanafi-12.html">كتاب السرقة — الفقه الحنفي</a></li>
+<li><a href="fiqh-hanafi-13.html">كتاب السِّيَر — الفقه الحنفي</a></li>
+<li><a href="fiqh-shafii-12.html">كتاب الصيد والذبائح — الفقه الشافعي</a></li>
+<li><a href="fiqh-hanafi-3.html">كتاب الطلاق — الفقه الحنفي</a></li>
+<li><a href="fiqh-shafii-2.html">كتاب الطلاق — الفقه الشافعي</a></li>
+<li><a href="fiqh-hanafi-1.html">كتاب النكاح — الفقه الحنفي</a></li>
+<li><a href="fiqh-hanafi-14.html">كتاب الوصايا — الفقه الحنفي</a></li>
+<li><a href="fiqh-summaries.html">مختصرات وخرايط الفقه</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>6</span></h4><ul>
+<li><a href="fiqh-exam-1.html">اختبار الفقه الجزء ١</a></li>
+<li><a href="fiqh-exam-2.html">اختبار الفقه الجزء ٢</a></li>
+<li><a href="fiqh-exam-3.html">اختبار الفقه الجزء ٣</a></li>
+<li><a href="fiqh-exam-4.html">اختبار الفقه الجزء ٤</a></li>
+<li><a href="fiqh-exam-5.html">اختبار الفقه الجزء ٥</a></li>
+<li><a href="fiqh-exams.html">اختبارات الفقه</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>1</span></h4><ul>
+<li><a href="fiqh-question-bank.html">بنك أسئلة الفقه — الصف الثالث الثانوي الأزهري</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">الحديث</span><span class="scount">100 صفحة</span></summary>
+<div class="kblock"><h4>دروس <span>30</span></h4><ul>
+<li><a href="hadith-l1.html">الحديث الأول: فضل إطعام الطعام وإفشاء السلام</a></li>
+<li><a href="hadith-l19.html">الحديث التاسع عشر: الرحمة بالصبيان</a></li>
+<li><a href="hadith-l29.html">الحديث التاسع والعشرون: دعاء تفريج الكرب</a></li>
+<li><a href="hadith-l9.html">الحديث التاسع: صفة الجنة ونعيمها</a></li>
+<li><a href="hadith-l13.html">الحديث الثالث عشر: فضل تلاوة القرآن وتعاهده</a></li>
+<li><a href="hadith-l23.html">الحديث الثالث والعشرون: بيان رحمة الله بعباده</a></li>
+<li><a href="hadith-l3.html">الحديث الثالث: حرمة تقاتل المسلمين</a></li>
+<li><a href="hadith-l18.html">الحديث الثامن عشر: سعة رحمة الله عز وجل</a></li>
+<li><a href="hadith-l28.html">الحديث الثامن والعشرون: فضل الصوم</a></li>
+<li><a href="hadith-l8.html">الحديث الثامن: لن يُدخل أحدًا عملُه الجنة</a></li>
+<li><a href="hadith-l12.html">الحديث الثاني عشر: البر بالآباء ولو كانوا مشركين</a></li>
+<li><a href="hadith-l22.html">الحديث الثاني والعشرون: حب الإنسان المال</a></li>
+<li><a href="hadith-l2.html">الحديث الثاني: حرمة المسلم</a></li>
+<li><a href="hadith-l30.html">الحديث الثلاثون: أحب الكلام إلى الرحمن</a></li>
+<li><a href="hadith-l11.html">الحديث الحادي عشر: بر الوالدين</a></li>
+<li><a href="hadith-l21.html">الحديث الحادي والعشرون: محبة لقاء الله تعالى</a></li>
+<li><a href="hadith-l15.html">الحديث الخامس عشر: من جوامع دعاء النبي ﷺ</a></li>
+<li><a href="hadith-l25.html">الحديث الخامس والعشرون: السكينة في الصلاة</a></li>
+<li><a href="hadith-l5.html">الحديث الخامس: فضل الشهادتين</a></li>
+<li><a href="hadith-l14.html">الحديث الرابع عشر: الزهد في الدنيا</a></li>
+<li><a href="hadith-l24.html">الحديث الرابع والعشرون: ذم المفتخر بما ليس عمله</a></li>
+<li><a href="hadith-l4.html">الحديث الرابع: تحريم قتال المسلمين والتشديد فيه</a></li>
+<li><a href="hadith-l17.html">الحديث السابع عشر: مراعاة شعور الغير</a></li>
+<li><a href="hadith-l27.html">الحديث السابع والعشرون: ثواب من صام يومًا في سبيل الله</a></li>
+<li><a href="hadith-l7.html">الحديث السابع: وجوب طاعة النبي ﷺ</a></li>
+<li><a href="hadith-l16.html">الحديث السادس عشر: الرضا بنعم الله تعالى</a></li>
+<li><a href="hadith-l26.html">الحديث السادس والعشرون: من وصايا الرسول ﷺ</a></li>
+<li><a href="hadith-l6.html">الحديث السادس: حرمة الدماء</a></li>
+<li><a href="hadith-l10.html">الحديث العاشر: حسن خُلقه ﷺ</a></li>
+<li><a href="hadith-l20.html">الحديث العشرون: حسن الظن بالله</a></li>
+</ul></div>
+<div class="kblock"><h4>مختصرات <span>30</span></h4><ul>
+<li><a href="hadith-l1-summary.html">مختصر: الحديث الأول: فضل إطعام الطعام وإفشاء السلام</a></li>
+<li><a href="hadith-l19-summary.html">مختصر: الحديث التاسع عشر: الرحمة بالصبيان</a></li>
+<li><a href="hadith-l29-summary.html">مختصر: الحديث التاسع والعشرون: دعاء تفريج الكرب</a></li>
+<li><a href="hadith-l9-summary.html">مختصر: الحديث التاسع: صفة الجنة ونعيمها</a></li>
+<li><a href="hadith-l13-summary.html">مختصر: الحديث الثالث عشر: فضل تلاوة القرآن وتعاهده</a></li>
+<li><a href="hadith-l23-summary.html">مختصر: الحديث الثالث والعشرون: بيان رحمة الله بعباده</a></li>
+<li><a href="hadith-l3-summary.html">مختصر: الحديث الثالث: حرمة تقاتل المسلمين</a></li>
+<li><a href="hadith-l18-summary.html">مختصر: الحديث الثامن عشر: سعة رحمة الله عز وجل</a></li>
+<li><a href="hadith-l28-summary.html">مختصر: الحديث الثامن والعشرون: فضل الصوم</a></li>
+<li><a href="hadith-l8-summary.html">مختصر: الحديث الثامن: لن يُدخل أحدًا عملُه الجنة</a></li>
+<li><a href="hadith-l12-summary.html">مختصر: الحديث الثاني عشر: البر بالآباء ولو كانوا مشركين</a></li>
+<li><a href="hadith-l22-summary.html">مختصر: الحديث الثاني والعشرون: حب الإنسان المال</a></li>
+<li><a href="hadith-l2-summary.html">مختصر: الحديث الثاني: حرمة المسلم</a></li>
+<li><a href="hadith-l30-summary.html">مختصر: الحديث الثلاثون: أحب الكلام إلى الرحمن</a></li>
+<li><a href="hadith-l11-summary.html">مختصر: الحديث الحادي عشر: بر الوالدين</a></li>
+<li><a href="hadith-l21-summary.html">مختصر: الحديث الحادي والعشرون: محبة لقاء الله تعالى</a></li>
+<li><a href="hadith-l15-summary.html">مختصر: الحديث الخامس عشر: من جوامع دعاء النبي ﷺ</a></li>
+<li><a href="hadith-l25-summary.html">مختصر: الحديث الخامس والعشرون: السكينة في الصلاة</a></li>
+<li><a href="hadith-l5-summary.html">مختصر: الحديث الخامس: فضل الشهادتين</a></li>
+<li><a href="hadith-l14-summary.html">مختصر: الحديث الرابع عشر: الزهد في الدنيا</a></li>
+<li><a href="hadith-l24-summary.html">مختصر: الحديث الرابع والعشرون: ذم المفتخر بما ليس عمله</a></li>
+<li><a href="hadith-l4-summary.html">مختصر: الحديث الرابع: تحريم قتال المسلمين والتشديد فيه</a></li>
+<li><a href="hadith-l17-summary.html">مختصر: الحديث السابع عشر: مراعاة شعور الغير</a></li>
+<li><a href="hadith-l27-summary.html">مختصر: الحديث السابع والعشرون: ثواب من صام يومًا في سبيل الله</a></li>
+<li><a href="hadith-l7-summary.html">مختصر: الحديث السابع: وجوب طاعة النبي ﷺ</a></li>
+<li><a href="hadith-l16-summary.html">مختصر: الحديث السادس عشر: الرضا بنعم الله تعالى</a></li>
+<li><a href="hadith-l26-summary.html">مختصر: الحديث السادس والعشرون: من وصايا الرسول ﷺ</a></li>
+<li><a href="hadith-l6-summary.html">مختصر: الحديث السادس: حرمة الدماء</a></li>
+<li><a href="hadith-l10-summary.html">مختصر: الحديث العاشر: حسن خُلقه ﷺ</a></li>
+<li><a href="hadith-l20-summary.html">مختصر: الحديث العشرون: حسن الظن بالله</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>32</span></h4><ul>
+<li><a href="hadith-l1-map.html">خريطة ذهنية: الحديث الأول: فضل إطعام الطعام وإفشاء السلام</a></li>
+<li><a href="hadith-l19-map.html">خريطة ذهنية: الحديث التاسع عشر: الرحمة بالصبيان</a></li>
+<li><a href="hadith-l29-map.html">خريطة ذهنية: الحديث التاسع والعشرون: دعاء تفريج الكرب</a></li>
+<li><a href="hadith-l9-map.html">خريطة ذهنية: الحديث التاسع: صفة الجنة ونعيمها</a></li>
+<li><a href="hadith-l13-map.html">خريطة ذهنية: الحديث الثالث عشر: فضل تلاوة القرآن وتعاهده</a></li>
+<li><a href="hadith-l23-map.html">خريطة ذهنية: الحديث الثالث والعشرون: بيان رحمة الله بعباده</a></li>
+<li><a href="hadith-l3-map.html">خريطة ذهنية: الحديث الثالث: حرمة تقاتل المسلمين</a></li>
+<li><a href="hadith-l18-map.html">خريطة ذهنية: الحديث الثامن عشر: سعة رحمة الله عز وجل</a></li>
+<li><a href="hadith-l28-map.html">خريطة ذهنية: الحديث الثامن والعشرون: فضل الصوم</a></li>
+<li><a href="hadith-l8-map.html">خريطة ذهنية: الحديث الثامن: لن يُدخل أحدًا عملُه الجنة</a></li>
+<li><a href="hadith-l12-map.html">خريطة ذهنية: الحديث الثاني عشر: البر بالآباء ولو كانوا مشركين</a></li>
+<li><a href="hadith-l22-map.html">خريطة ذهنية: الحديث الثاني والعشرون: حب الإنسان المال</a></li>
+<li><a href="hadith-l2-map.html">خريطة ذهنية: الحديث الثاني: حرمة المسلم</a></li>
+<li><a href="hadith-l30-map.html">خريطة ذهنية: الحديث الثلاثون: أحب الكلام إلى الرحمن</a></li>
+<li><a href="hadith-l11-map.html">خريطة ذهنية: الحديث الحادي عشر: بر الوالدين</a></li>
+<li><a href="hadith-l21-map.html">خريطة ذهنية: الحديث الحادي والعشرون: محبة لقاء الله تعالى</a></li>
+<li><a href="hadith-l15-map.html">خريطة ذهنية: الحديث الخامس عشر: من جوامع دعاء النبي ﷺ</a></li>
+<li><a href="hadith-l25-map.html">خريطة ذهنية: الحديث الخامس والعشرون: السكينة في الصلاة</a></li>
+<li><a href="hadith-l5-map.html">خريطة ذهنية: الحديث الخامس: فضل الشهادتين</a></li>
+<li><a href="hadith-l14-map.html">خريطة ذهنية: الحديث الرابع عشر: الزهد في الدنيا</a></li>
+<li><a href="hadith-l24-map.html">خريطة ذهنية: الحديث الرابع والعشرون: ذم المفتخر بما ليس عمله</a></li>
+<li><a href="hadith-l4-map.html">خريطة ذهنية: الحديث الرابع: تحريم قتال المسلمين والتشديد فيه</a></li>
+<li><a href="hadith-l17-map.html">خريطة ذهنية: الحديث السابع عشر: مراعاة شعور الغير</a></li>
+<li><a href="hadith-l27-map.html">خريطة ذهنية: الحديث السابع والعشرون: ثواب من صام يومًا في سبيل الله</a></li>
+<li><a href="hadith-l7-map.html">خريطة ذهنية: الحديث السابع: وجوب طاعة النبي ﷺ</a></li>
+<li><a href="hadith-l16-map.html">خريطة ذهنية: الحديث السادس عشر: الرضا بنعم الله تعالى</a></li>
+<li><a href="hadith-l26-map.html">خريطة ذهنية: الحديث السادس والعشرون: من وصايا الرسول ﷺ</a></li>
+<li><a href="hadith-l6-map.html">خريطة ذهنية: الحديث السادس: حرمة الدماء</a></li>
+<li><a href="hadith-l10-map.html">خريطة ذهنية: الحديث العاشر: حسن خُلقه ﷺ</a></li>
+<li><a href="hadith-l20-map.html">خريطة ذهنية: الحديث العشرون: حسن الظن بالله</a></li>
+<li><a href="hadith.html">قسم الحديث — الصف الثالث الثانوي الأزهري</a></li>
+<li><a href="hadith-summaries.html">مختصرات وخرايط الحديث</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>7</span></h4><ul>
+<li><a href="hadith-exam-1.html">اختبار الحديث الجزء ١</a></li>
+<li><a href="hadith-exam-2.html">اختبار الحديث الجزء ٢</a></li>
+<li><a href="hadith-exam-3.html">اختبار الحديث الجزء ٣</a></li>
+<li><a href="hadith-exam-4.html">اختبار الحديث الجزء ٤</a></li>
+<li><a href="hadith-exam-5.html">اختبار الحديث الجزء ٥</a></li>
+<li><a href="hadith-exam-6.html">اختبار الحديث الجزء ٦</a></li>
+<li><a href="hadith-exams.html">اختبارات الحديث</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>1</span></h4><ul>
+<li><a href="hadith-question-bank.html">بنك أسئلة الحديث — الصف الثالث الثانوي الأزهري</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">التوحيد</span><span class="scount">76 صفحة</span></summary>
+<div class="kblock"><h4>دروس <span>23</span></h4><ul>
+<li><a href="tawheed-l1.html">الموضوع الأول: الملائكة</a></li>
+<li><a href="tawheed-l19.html">الموضوع التاسع عشر: صحائف الأعمال</a></li>
+<li><a href="tawheed-l9.html">الموضوع التاسع: التوبة</a></li>
+<li><a href="tawheed-l13.html">الموضوع الثالث عشر: الكليات الخمس</a></li>
+<li><a href="tawheed-l3.html">الموضوع الثالث: الموت وأجل المقتول</a></li>
+<li><a href="tawheed-l18.html">الموضوع الثامن عشر: حكم مرتكب الكبيرة</a></li>
+<li><a href="tawheed-l8.html">الموضوع الثامن: الحسنات والسيئات</a></li>
+<li><a href="tawheed-l12.html">الموضوع الثاني عشر: الجنة والنار</a></li>
+<li><a href="tawheed-l22.html">الموضوع الثاني والعشرون: الآثار المترتبة على الإيمان بالسمعيات</a></li>
+<li><a href="tawheed-l2.html">الموضوع الثاني: الجن والشياطين</a></li>
+<li><a href="tawheed-l11.html">الموضوع الحادي عشر: الصراط والحوض</a></li>
+<li><a href="tawheed-l21.html">الموضوع الحادي والعشرون: العرش والكرسي والقلم واللوح المحفوظ</a></li>
+<li><a href="tawheed-l15.html">الموضوع الخامس عشر: الأمر بالمعروف والنهي عن المنكر</a></li>
+<li><a href="tawheed-l5.html">الموضوع الخامس: سؤال القبر ونعيمه وعذابه</a></li>
+<li><a href="tawheed-l14.html">الموضوع الرابع عشر: الإمامة</a></li>
+<li><a href="tawheed-l4.html">الموضوع الرابع: الروح</a></li>
+<li><a href="tawheed-l17.html">الموضوع السابع عشر: الذنوب كبائر وصغائر</a></li>
+<li><a href="tawheed-l7.html">الموضوع السابع: الشفاعة</a></li>
+<li><a href="tawheed-l16.html">الموضوع السادس عشر: اليوم الآخر</a></li>
+<li><a href="tawheed-l6.html">الموضوع السادس: البعث والحساب</a></li>
+<li><a href="tawheed-l10.html">الموضوع العاشر: الوزن والميزان</a></li>
+<li><a href="tawheed-l20.html">الموضوع العشرون: المعلوم من الدين بالضرورة</a></li>
+<li><a href="tawheed-l23.html">خاتمة المنظومة المباركة</a></li>
+</ul></div>
+<div class="kblock"><h4>مختصرات <span>23</span></h4><ul>
+<li><a href="tawheed-l1-summary.html">مختصر: الموضوع الأول: الملائكة</a></li>
+<li><a href="tawheed-l19-summary.html">مختصر: الموضوع التاسع عشر: صحائف الأعمال</a></li>
+<li><a href="tawheed-l9-summary.html">مختصر: الموضوع التاسع: التوبة</a></li>
+<li><a href="tawheed-l13-summary.html">مختصر: الموضوع الثالث عشر: الكليات الخمس</a></li>
+<li><a href="tawheed-l3-summary.html">مختصر: الموضوع الثالث: الموت وأجل المقتول</a></li>
+<li><a href="tawheed-l18-summary.html">مختصر: الموضوع الثامن عشر: حكم مرتكب الكبيرة</a></li>
+<li><a href="tawheed-l8-summary.html">مختصر: الموضوع الثامن: الحسنات والسيئات</a></li>
+<li><a href="tawheed-l12-summary.html">مختصر: الموضوع الثاني عشر: الجنة والنار</a></li>
+<li><a href="tawheed-l22-summary.html">مختصر: الموضوع الثاني والعشرون: الآثار المترتبة على الإيمان بالسمعيات</a></li>
+<li><a href="tawheed-l2-summary.html">مختصر: الموضوع الثاني: الجن والشياطين</a></li>
+<li><a href="tawheed-l11-summary.html">مختصر: الموضوع الحادي عشر: الصراط والحوض</a></li>
+<li><a href="tawheed-l21-summary.html">مختصر: الموضوع الحادي والعشرون: العرش والكرسي والقلم واللوح المحفوظ</a></li>
+<li><a href="tawheed-l15-summary.html">مختصر: الموضوع الخامس عشر: الأمر بالمعروف والنهي عن المنكر</a></li>
+<li><a href="tawheed-l5-summary.html">مختصر: الموضوع الخامس: سؤال القبر ونعيمه وعذابه</a></li>
+<li><a href="tawheed-l14-summary.html">مختصر: الموضوع الرابع عشر: الإمامة</a></li>
+<li><a href="tawheed-l4-summary.html">مختصر: الموضوع الرابع: الروح</a></li>
+<li><a href="tawheed-l17-summary.html">مختصر: الموضوع السابع عشر: الذنوب كبائر وصغائر</a></li>
+<li><a href="tawheed-l7-summary.html">مختصر: الموضوع السابع: الشفاعة</a></li>
+<li><a href="tawheed-l16-summary.html">مختصر: الموضوع السادس عشر: اليوم الآخر</a></li>
+<li><a href="tawheed-l6-summary.html">مختصر: الموضوع السادس: البعث والحساب</a></li>
+<li><a href="tawheed-l10-summary.html">مختصر: الموضوع العاشر: الوزن والميزان</a></li>
+<li><a href="tawheed-l20-summary.html">مختصر: الموضوع العشرون: المعلوم من الدين بالضرورة</a></li>
+<li><a href="tawheed-l23-summary.html">مختصر: خاتمة المنظومة المباركة</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>25</span></h4><ul>
+<li><a href="tawheed-l1-map.html">خريطة ذهنية: الموضوع الأول: الملائكة</a></li>
+<li><a href="tawheed-l19-map.html">خريطة ذهنية: الموضوع التاسع عشر: صحائف الأعمال</a></li>
+<li><a href="tawheed-l9-map.html">خريطة ذهنية: الموضوع التاسع: التوبة</a></li>
+<li><a href="tawheed-l13-map.html">خريطة ذهنية: الموضوع الثالث عشر: الكليات الخمس</a></li>
+<li><a href="tawheed-l3-map.html">خريطة ذهنية: الموضوع الثالث: الموت وأجل المقتول</a></li>
+<li><a href="tawheed-l18-map.html">خريطة ذهنية: الموضوع الثامن عشر: حكم مرتكب الكبيرة</a></li>
+<li><a href="tawheed-l8-map.html">خريطة ذهنية: الموضوع الثامن: الحسنات والسيئات</a></li>
+<li><a href="tawheed-l12-map.html">خريطة ذهنية: الموضوع الثاني عشر: الجنة والنار</a></li>
+<li><a href="tawheed-l22-map.html">خريطة ذهنية: الموضوع الثاني والعشرون: الآثار المترتبة على الإيمان بالسمعيات</a></li>
+<li><a href="tawheed-l2-map.html">خريطة ذهنية: الموضوع الثاني: الجن والشياطين</a></li>
+<li><a href="tawheed-l11-map.html">خريطة ذهنية: الموضوع الحادي عشر: الصراط والحوض</a></li>
+<li><a href="tawheed-l21-map.html">خريطة ذهنية: الموضوع الحادي والعشرون: العرش والكرسي والقلم واللوح المحفوظ</a></li>
+<li><a href="tawheed-l15-map.html">خريطة ذهنية: الموضوع الخامس عشر: الأمر بالمعروف والنهي عن المنكر</a></li>
+<li><a href="tawheed-l5-map.html">خريطة ذهنية: الموضوع الخامس: سؤال القبر ونعيمه وعذابه</a></li>
+<li><a href="tawheed-l14-map.html">خريطة ذهنية: الموضوع الرابع عشر: الإمامة</a></li>
+<li><a href="tawheed-l4-map.html">خريطة ذهنية: الموضوع الرابع: الروح</a></li>
+<li><a href="tawheed-l17-map.html">خريطة ذهنية: الموضوع السابع عشر: الذنوب كبائر وصغائر</a></li>
+<li><a href="tawheed-l7-map.html">خريطة ذهنية: الموضوع السابع: الشفاعة</a></li>
+<li><a href="tawheed-l16-map.html">خريطة ذهنية: الموضوع السادس عشر: اليوم الآخر</a></li>
+<li><a href="tawheed-l6-map.html">خريطة ذهنية: الموضوع السادس: البعث والحساب</a></li>
+<li><a href="tawheed-l10-map.html">خريطة ذهنية: الموضوع العاشر: الوزن والميزان</a></li>
+<li><a href="tawheed-l20-map.html">خريطة ذهنية: الموضوع العشرون: المعلوم من الدين بالضرورة</a></li>
+<li><a href="tawheed-l23-map.html">خريطة ذهنية: خاتمة المنظومة المباركة</a></li>
+<li><a href="tawheed.html">قسم التوحيد</a></li>
+<li><a href="tawheed-summaries.html">مختصرات وخرايط التوحيد</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>4</span></h4><ul>
+<li><a href="tawheed-exam-1.html">اختبار التوحيد الجزء ١</a></li>
+<li><a href="tawheed-exam-2.html">اختبار التوحيد الجزء ٢</a></li>
+<li><a href="tawheed-exam-3.html">اختبار التوحيد الجزء ٣</a></li>
+<li><a href="tawheed-exams.html">اختبارات التوحيد</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>1</span></h4><ul>
+<li><a href="tawheed-question-bank.html">بنك أسئلة التوحيد — الصف الثالث الثانوي الأزهري</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">الميراث</span><span class="scount">32 صفحة</span></summary>
+<div class="kblock"><h4>دروس <span>13</span></h4><ul>
+<li><a href="mirath-l1.html">الدرس ١: مدخل إلى علم الميراث</a></li>
+<li><a href="mirath-l10.html">الدرس ١٠: التخارج والرد</a></li>
+<li><a href="mirath-l11.html">الدرس ١١: مقاسمة الجد والمسألة الأكدرية</a></li>
+<li><a href="mirath-l12.html">الدرس ١٢: ميراث الحمل</a></li>
+<li><a href="mirath-l13.html">الدرس ١٣: الوصية الواجبة</a></li>
+<li><a href="mirath-l2.html">الدرس ٢: شروط الإرث وأسبابه والوارثون</a></li>
+<li><a href="mirath-l3.html">الدرس ٣: موانع الإرث والفروض المقدرة</a></li>
+<li><a href="mirath-l4.html">الدرس ٤: أحوال أصحاب الفروض</a></li>
+<li><a href="mirath-l5.html">الدرس ٥: أحوال النساء — الزوجة وبنات الصلب وبنات الابن</a></li>
+<li><a href="mirath-l6.html">الدرس ٦: الأخوات والمسألة الحجرية</a></li>
+<li><a href="mirath-l7.html">الدرس ٧: العصبات</a></li>
+<li><a href="mirath-l8.html">الدرس ٨: الحجب</a></li>
+<li><a href="mirath-l9.html">الدرس ٩: أصول المسائل والعول وتقسيم التركة</a></li>
+</ul></div>
+<div class="kblock"><h4>مختصرات <span>13</span></h4><ul>
+<li><a href="mirath-l1-summary.html">مختصر: الدرس ١: مدخل إلى علم الميراث - الميراث (الفرائض)</a></li>
+<li><a href="mirath-l10-summary.html">مختصر: الدرس ١٠: التخارج والرد - الميراث (الفرائض)</a></li>
+<li><a href="mirath-l11-summary.html">مختصر: الدرس ١١: مقاسمة الجد والمسألة الأكدرية - الميراث (الفرائض)</a></li>
+<li><a href="mirath-l12-summary.html">مختصر: الدرس ١٢: ميراث الحمل - الميراث (الفرائض)</a></li>
+<li><a href="mirath-l13-summary.html">مختصر: الدرس ١٣: الوصية الواجبة - الميراث (الفرائض)</a></li>
+<li><a href="mirath-l2-summary.html">مختصر: الدرس ٢: شروط الإرث وأسبابه والوارثون - الميراث (الفرائض)</a></li>
+<li><a href="mirath-l3-summary.html">مختصر: الدرس ٣: موانع الإرث والفروض المقدرة - الميراث (الفرائض)</a></li>
+<li><a href="mirath-l4-summary.html">مختصر: الدرس ٤: أحوال أصحاب الفروض - الميراث (الفرائض)</a></li>
+<li><a href="mirath-l5-summary.html">مختصر: الدرس ٥: أحوال النساء — الزوجة وبنات الصلب وبنات الابن - الميراث (الفرائض)</a></li>
+<li><a href="mirath-l6-summary.html">مختصر: الدرس ٦: الأخوات والمسألة الحجرية - الميراث (الفرائض)</a></li>
+<li><a href="mirath-l7-summary.html">مختصر: الدرس ٧: العصبات - الميراث (الفرائض)</a></li>
+<li><a href="mirath-l8-summary.html">مختصر: الدرس ٨: الحجب - الميراث (الفرائض)</a></li>
+<li><a href="mirath-l9-summary.html">مختصر: الدرس ٩: أصول المسائل والعول وتقسيم التركة - الميراث (الفرائض)</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>2</span></h4><ul>
+<li><a href="mirath.html">الميراث (الفرائض) — الصف الثالث الثانوي الأزهري</a></li>
+<li><a href="mirath-summaries.html">مختصرات الميراث (الفرائض)</a></li>
+</ul></div>
+<div class="kblock"><h4>امتحانات <span>3</span></h4><ul>
+<li><a href="mirath-exam-1.html">اختبار الميراث — الجزء ١</a></li>
+<li><a href="mirath-exam-2.html">اختبار الميراث — الجزء ٢</a></li>
+<li><a href="mirath-exams.html">اختبارات الميراث</a></li>
+</ul></div>
+<div class="kblock"><h4>بنوك أسئلة <span>1</span></h4><ul>
+<li><a href="mirath-question-bank.html">بنك أسئلة الميراث — الصف الثالث الثانوي الأزهري</a></li>
+</ul></div>
+</details><details class="subj"><summary><span class="sname">إسلاميك</span><span class="scount">18 صفحة</span></summary>
+<div class="kblock"><h4>مختصرات <span>6</span></h4><ul>
+<li><a href="islamic-unit1-summary.html">مختصر: Islamic — الوحدة الأولى The Rightly-Guided Caliphs - اللغة الإنجليزية</a></li>
+<li><a href="islamic-unit3-summary.html">مختصر: Islamic — الوحدة الثالثة Sufism - اللغة الإنجليزية</a></li>
+<li><a href="islamic-unit2-summary.html">مختصر: Islamic — الوحدة الثانية Transactions in Islam - اللغة الإنجليزية</a></li>
+<li><a href="islamic-unit5-summary.html">مختصر: Islamic — الوحدة الخامسة Islamic Values - اللغة الإنجليزية</a></li>
+<li><a href="islamic-unit4-summary.html">مختصر: Islamic — الوحدة الرابعة Qurʾān - اللغة الإنجليزية</a></li>
+<li><a href="islamic-unit6-summary.html">مختصر: Islamic — الوحدة السادسة Iconic Figures - اللغة الإنجليزية</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>12</span></h4><ul>
+<li><a href="islamic-unit1.html">Islamic — Unit 1: The Rightly-Guided Caliphs — اللغة الإنجليزية</a></li>
+<li><a href="islamic-unit2.html">Islamic — Unit 2: Transactions in Islam — اللغة الإنجليزية</a></li>
+<li><a href="islamic-unit3.html">Islamic — Unit 3: Sufism — اللغة الإنجليزية</a></li>
+<li><a href="islamic-unit4.html">Islamic — Unit 4: Qurʾān — اللغة الإنجليزية</a></li>
+<li><a href="islamic-unit5.html">Islamic — Unit 5: Islamic Values — اللغة الإنجليزية</a></li>
+<li><a href="islamic-unit6.html">Islamic — Unit 6: Iconic Figures — اللغة الإنجليزية</a></li>
+<li><a href="islamic-unit1-map.html">خريطة ذهنية: Islamic — الوحدة الأولى The Rightly-Guided Caliphs - اللغة الإنجليزية</a></li>
+<li><a href="islamic-unit3-map.html">خريطة ذهنية: Islamic — الوحدة الثالثة Sufism - اللغة الإنجليزية</a></li>
+<li><a href="islamic-unit2-map.html">خريطة ذهنية: Islamic — الوحدة الثانية Transactions in Islam - اللغة الإنجليزية</a></li>
+<li><a href="islamic-unit5-map.html">خريطة ذهنية: Islamic — الوحدة الخامسة Islamic Values - اللغة الإنجليزية</a></li>
+<li><a href="islamic-unit4-map.html">خريطة ذهنية: Islamic — الوحدة الرابعة Qurʾān - اللغة الإنجليزية</a></li>
+<li><a href="islamic-unit6-map.html">خريطة ذهنية: Islamic — الوحدة السادسة Iconic Figures - اللغة الإنجليزية</a></li>
+</ul></div>
+</details></div></section><section class="grade" data-grade="g2"><div class="grade-head"><h2>تانية ثانوي</h2><span>0 صفحة</span></div><p class="soon">مواد الصف ده هتنزل هنا قريب — بنجهّزها دلوقتي.</p></section><section class="grade" data-grade="g1"><div class="grade-head"><h2>أولى ثانوي</h2><span>30 صفحة</span></div><div class="subj-grid"><details class="subj"><summary><span class="sname">العلوم المتكاملة</span><span class="scount">30 صفحة</span></summary>
+<div class="kblock"><h4>دروس <span>14</span></h4><ul>
+<li><a href="sci1-l5.html">الأهمية البيولوجية للماء</a></li>
+<li><a href="sci1-l12.html">التفاعلات الكيميائية في الغلاف الجوي</a></li>
+<li><a href="sci1-l6.html">التكيفات البيولوجية للكائنات الحية في البيئة المائية</a></li>
+<li><a href="sci1-l10.html">التوازن البيئي ودور الإنسان في استدامة الحياة المائية</a></li>
+<li><a href="sci1-l3.html">الخواص الفيزيائية للماء</a></li>
+<li><a href="sci1-l2.html">الخواص الكيميائية للماء</a></li>
+<li><a href="sci1-l13.html">العوامل الفيزيائية وتأثيرها في الغلاف الجوي</a></li>
+<li><a href="sci1-l14.html">الغلاف الجوي ودور العلم في استدامته</a></li>
+<li><a href="sci1-l1.html">الغلاف المائي على كوكب الأرض</a></li>
+<li><a href="sci1-l4.html">المحاليل المائية وخواصها</a></li>
+<li><a href="sci1-l9.html">تأثير الضغط المائي على الكائنات الحية</a></li>
+<li><a href="sci1-l8.html">تأثير الضوء والإشعاع الشمسي على البيئات المائية</a></li>
+<li><a href="sci1-l7.html">تأثير غازات الهواء الجوي على البيئات المائية</a></li>
+<li><a href="sci1-l11.html">مكونات وطبقات الغلاف الجوى</a></li>
+</ul></div>
+<div class="kblock"><h4>مختصرات <span>14</span></h4><ul>
+<li><a href="sci1-l5-summary.html">مختصر: الأهمية البيولوجية للماء</a></li>
+<li><a href="sci1-l12-summary.html">مختصر: التفاعلات الكيميائية في الغلاف الجوي</a></li>
+<li><a href="sci1-l6-summary.html">مختصر: التكيفات البيولوجية للكائنات الحية في البيئة المائية</a></li>
+<li><a href="sci1-l10-summary.html">مختصر: التوازن البيئي ودور الإنسان في استدامة الحياة المائية</a></li>
+<li><a href="sci1-l3-summary.html">مختصر: الخواص الفيزيائية للماء</a></li>
+<li><a href="sci1-l2-summary.html">مختصر: الخواص الكيميائية للماء</a></li>
+<li><a href="sci1-l13-summary.html">مختصر: العوامل الفيزيائية وتأثيرها في الغلاف الجوي</a></li>
+<li><a href="sci1-l14-summary.html">مختصر: الغلاف الجوي ودور العلم في استدامته</a></li>
+<li><a href="sci1-l1-summary.html">مختصر: الغلاف المائي على كوكب الأرض</a></li>
+<li><a href="sci1-l4-summary.html">مختصر: المحاليل المائية وخواصها</a></li>
+<li><a href="sci1-l9-summary.html">مختصر: تأثير الضغط المائي على الكائنات الحية</a></li>
+<li><a href="sci1-l8-summary.html">مختصر: تأثير الضوء والإشعاع الشمسي على البيئات المائية</a></li>
+<li><a href="sci1-l7-summary.html">مختصر: تأثير غازات الهواء الجوي على البيئات المائية</a></li>
+<li><a href="sci1-l11-summary.html">مختصر: مكونات وطبقات الغلاف الجوى</a></li>
+</ul></div>
+<div class="kblock"><h4>صفحات <span>2</span></h4><ul>
+<li><a href="sci1.html">الوحدة الأولى: النظام البيئي المائي</a></li>
+<li><a href="sci1-u2.html">الوحدة الثانية: الغلاف الجوي</a></li>
+</ul></div>
+</details></div></section>
+  <section class="grade tools"><div class="grade-head"><h2>أدوات وصفحات الموقع</h2><span>15 صفحة</span></div><ul class="toollist"><li><a href="search.html">البحث في الموقع</a></li><li><a href="banks.html">بنوك الأسئلة</a></li><li><a href="booklets.html">الملازم</a></li><li><a href="booklets-all.html">كل الملازم — كل الصفوف</a></li><li><a href="lab.html">المعمل الافتراضي للفيزياء</a></li><li><a href="biology-lab.html">معمل الأحياء — جسم الإنسان</a></li><li><a href="translator.html">المترجم</a></li><li><a href="teachers.html">دليل المدرسين والسناتر</a></li><li><a href="mushaf.html">المصحف</a></li><li><a href="what-you-get.html">إيه اللي هتاخده</a></li><li><a href="account.html">حسابي</a></li><li><a href="setting.html">الإعدادات</a></li><li><a href="grade1.html">صفحة أولى ثانوي</a></li><li><a href="grade2.html">صفحة تانية ثانوي</a></li><li><a href="index.html">الصفحة الرئيسية</a></li></ul></section>
+  <div class="foot"><span>© 2026 مذكرة — كل الحقوق محفوظة</span><a href="sitemap.xml">sitemap.xml</a></div>
+</main>
+
+<script>
+(function(){
+  var SUPABASE_URL="https://zfxxvxoysxfmpyywtwpv.supabase.co";
+  var SUPABASE_KEY="sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp";
+  var sections=[].slice.call(document.querySelectorAll(".grade[data-grade]"));
+  function uidFromToken(t){try{var p=t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");var j=decodeURIComponent(atob(p).split("").map(function(c){return "%"+("00"+c.charCodeAt(0).toString(16)).slice(-2);}).join(""));return JSON.parse(j).sub||null;}catch(e){return null;}}
+  var s=null; try{ s=JSON.parse(localStorage.getItem("mzk.auth.v1")||"null"); }catch(e){}
+  if(!s||!s.access_token) return;
+  var uid=uidFromToken(s.access_token); if(!uid) return;
+  fetch(SUPABASE_URL+"/rest/v1/profiles?id=eq."+encodeURIComponent(uid)+"&select=grade",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+s.access_token}})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(rows){
+      if(!rows||!rows.length) return;
+      var g=rows[0].grade;
+      if(!g||g==="all") return;
+      sections.forEach(function(sec){ if(sec.getAttribute("data-grade")!==g) sec.style.display="none"; });
+      var note=document.getElementById("gradeNote");
+      if(note){ var lbl={g1:"أولى ثانوي",g2:"تانية ثانوي",g3:"تالتة ثانوي"}[g]||g; note.textContent="بتشوف صفحات "+lbl+" بس — زي صفحة المواد."; note.style.display="block"; }
+    }).catch(function(){});
+})();
+</script>
+</body>
+</html>
