@@ -360,4 +360,28 @@
   } else {
     start();
   }
+  /* ---------------- Google Analytics 4 (gtag) ---------------- */
+
+  /* بيبعت مشاهدة الصفحة لجوجل بنفس شروط عدّاد الموقع:
+     مفيش إرسال من متصفح المالك/الأدمن، ولا من متصفح ?nolog=1، ولا من admin.html. */
+  var GA4_ID = "G-G4YK9HLQJZ";
+
+  function startGA4() {
+    if (!GA4_ID) return;
+    try {
+      if (isNologBrowser() || isOwnerBrowser() || isAdminPage()) return;
+      if (window.__mzkGA4) return;
+      window.__mzkGA4 = 1;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", GA4_ID, { anonymize_ip: true });
+      var g = document.createElement("script");
+      g.async = true;
+      g.src = "https://www.googletagmanager.com/gtag/js?id=" + GA4_ID;
+      (document.head || document.documentElement).appendChild(g);
+    } catch (e) { /* أي خطأ = مفيش أي أثر على الصفحة */ }
+  }
+
+  startGA4();
 })();
