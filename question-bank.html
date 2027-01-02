@@ -550,6 +550,15 @@ document.addEventListener('bankItemsReady', initBank);
     try { if (window.MzkBankProgress && window.MzkBankProgress.render) window.MzkBankProgress.render(); } catch (e) {}
   }
 
+  /* أي إجابة على أي كارت تحدّث شريط التقدم (الكروت الثابتة مش بتنبّه الشريط لوحدها) */
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest || !t.closest(".qcard")) return;
+    setTimeout(function () {
+      try { if (window.MzkBankProgress && window.MzkBankProgress.render) window.MzkBankProgress.render(); } catch (err) {}
+    }, 150);
+  }, true);
+
   document.addEventListener("bankItemsReady", function () { setTimeout(number, 60); });
   window.addEventListener("load", function () { setTimeout(number, 120); });
   [400, 900, 1500, 2200, 3200, 4500, 6000].forEach(function (ms) { setTimeout(number, ms); });
