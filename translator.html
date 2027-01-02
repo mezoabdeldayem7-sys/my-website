@@ -4,7 +4,8 @@
 <head>
     <script src="guard.js"></script>
     <script src="mzk-guard.js?v=1" defer></script>
-    <script src="i18n.js"></script>
+    <script>(function(){try{var l=localStorage.getItem("site.lang")==="en"?"en":"ar";var d=document.documentElement;d.setAttribute("data-lang",l);d.lang=l;d.dir=l==="en"?"ltr":"rtl";}catch(e){}})();</script>
+<script src="i18n.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>المترجم | Translator</title>
@@ -248,7 +249,6 @@ body.light-mode .clear-btn{color:#33415c}
 body.light-mode .note{color:#5c6470}
 body.light-mode footer{color:#5c6470}
 </style>
-<link rel="stylesheet" href="print-watermark.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="المترجم | Translator">

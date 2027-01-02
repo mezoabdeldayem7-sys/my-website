@@ -20,7 +20,16 @@
         (document.head || document.documentElement).appendChild(link);
     }
 
-    loadPrintStyles();
+    /* ستايل الطباعة مش محتاجينه غير وقت الطباعة — بنحمّله عند beforeprint
+       بدل ما يتنزّل مع كل زيارة (وفيه صفحات بتحمّله في الـ head كمان) */
+    (function () {
+        var load = function () { try { loadPrintStyles(); } catch (e) {} };
+        window.addEventListener("beforeprint", load, { once: true });
+        try {
+            var mq = window.matchMedia && window.matchMedia("print");
+            if (mq && mq.addEventListener) mq.addEventListener("change", function (e) { if (e.matches) load(); });
+        } catch (e) {}
+    })();
 
     // تأجيل الملفات غير الحرجة لما بعد أول رسم الصفحة
     function deferAfterLoad(fn) {
@@ -450,10 +459,15 @@
     window.__mzkSearchLoader = 1;
     var f = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     if (f === "search.html" || f === "admin.html" || f === "auth.html" || f === "maintenance.html") return;
-    var s = document.createElement("script");
-    s.src = "site-search.js?v=1";
-    s.defer = true;
-    (document.head || document.documentElement).appendChild(s);
+    var inject = function () {
+      var s = document.createElement("script");
+      s.src = "site-search.js?v=1";
+      s.defer = true;
+      (document.head || document.documentElement).appendChild(s);
+    };
+    /* زرار البحث مش حرج: بيتحمّل بعد load مع باقي الملفات غير الحرجة */
+    if (document.readyState === "complete") { setTimeout(inject, 800); return; }
+    window.addEventListener("load", function () { setTimeout(inject, 800); }, { once: true });
   } catch (e) {}
 })();
 

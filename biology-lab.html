@@ -3,7 +3,8 @@
 <head>
     <script src="guard.js"></script>
     <script src="mzk-guard.js?v=1" defer></script>
-    <script src="i18n.js"></script>
+    <script>(function(){try{var l=localStorage.getItem("site.lang")==="en"?"en":"ar";var d=document.documentElement;d.setAttribute("data-lang",l);d.lang=l;d.dir=l==="en"?"ltr":"rtl";}catch(e){}})();</script>
+<script src="i18n.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090d15">
@@ -315,7 +316,6 @@ body.light-mode .bone-bar button{background:#fff;border-color:#cbd5e2;color:#334
  .bone-bar button{width:100%}
 }
 </style>
-<link rel="stylesheet" href="print-watermark.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="المعمل الافتراضي للأحياء | تالتة ثانوي">

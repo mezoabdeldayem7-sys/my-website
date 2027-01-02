@@ -3,7 +3,8 @@
 <head>
     <script src="guard.js"></script>
     <script src="mzk-guard.js?v=1" defer></script>
-    <script src="i18n.js"></script>
+    <script>(function(){try{var l=localStorage.getItem("site.lang")==="en"?"en":"ar";var d=document.documentElement;d.setAttribute("data-lang",l);d.lang=l;d.dir=l==="en"?"ltr":"rtl";}catch(e){}})();</script>
+<script src="i18n.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>المعمل الافتراضي للفيزياء</title>
@@ -346,7 +347,6 @@ body.light-mode .mag-equipment-item{background:#fff;color:#263449;border-color:#
 @media(max-width:600px){.mag-wrap{padding:0 10px 24px}.mag-heading{padding:17px;align-items:flex-start;flex-direction:column}.mag-entry-cards{grid-template-columns:1fr}.mag-entry-card{min-height:205px;padding:19px}.mag-launcher{padding:17px}.mag-workspace-toolbar{flex-wrap:wrap}.mag-workspace-toolbar span{order:-1;width:100%}.mag-guide-panel{padding:15px}.mag-guide-top{flex-direction:column}.mag-readings{grid-template-columns:1fr 1fr}.mag-equipment-list{grid-template-columns:repeat(2,minmax(0,1fr))}.mag-bench-viewport{min-height:280px}.mag-3d-head{align-items:flex-start;flex-direction:column}}
 
 </style>
-<link rel="stylesheet" href="print-watermark.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="المعمل الافتراضي للفيزياء">
