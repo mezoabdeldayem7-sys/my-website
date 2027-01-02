@@ -39,6 +39,18 @@
     }
 
     // ==========================================
+    // التحديث التلقائي: بيجيب آخر نسخة من غير ما الطالب يعمل حاجة
+    // ==========================================
+    (function () {
+        if (document.getElementById("mzk-live-update")) return;
+        var s = document.createElement("script");
+        s.id = "mzk-live-update";
+        s.src = "live-update.js?v=1";
+        s.defer = true;
+        (document.head || document.documentElement).appendChild(s);
+    })();
+
+    // ==========================================
     // نظام الحساب (auth.js): زرار الدخول في الهيدر
     // ملف واحد بيتحمّل مع المظهر على كل صفحات الموقع
     // ==========================================
