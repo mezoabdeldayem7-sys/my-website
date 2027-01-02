@@ -63,26 +63,46 @@
     return null;
   }
 
+  var placed = false;
+  var scheduled = false;
+
+  function inPlace(btn, host) {
+    return !!(btn && btn.parentNode === host && host.firstElementChild === btn);
+  }
+
   function place() {
     try {
+      if (placed) return true;
       var t = target();
       if (!t) return false;
       var btn = document.getElementById("mzk-search-btn") || make();
-      if (btn.parentNode !== t.host || t.host.firstElementChild !== btn) {
-        t.host.insertBefore(btn, t.before);
-      }
+      if (!inPlace(btn, t.host)) t.host.insertBefore(btn, t.before);
+      if (inPlace(btn, t.host)) placed = true;   /* خلصنا: مش محتاجين مراقبة تاني */
       return true;
     } catch (e) { return false; }
+  }
+
+  /* المراقبة بتتحول لطلب واحد في الفريم — من غير كده كل تغيير في الصفحة
+     كان بيعمل insert ويولّد تغيير جديد، والملف يفضل يلف ويجمّد الصفحة. */
+  function schedule() {
+    if (placed || scheduled) return;
+    scheduled = true;
+    var run = function () { scheduled = false; place(); };
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(run);
+    else setTimeout(run, 60);
   }
 
   function boot() {
     style();
     place();
     /* auth.js بيبني الهيدر بعدنا أحيانًا (☰ + صورة الحساب) → بننقل الزرار معاه */
-    [250, 600, 1200, 2200, 4000].forEach(function (ms) { setTimeout(place, ms); });
+    [250, 600, 1200, 2200, 4000].forEach(function (ms) { setTimeout(schedule, ms); });
     try {
       if (typeof MutationObserver === "function") {
-        var mo = new MutationObserver(function () { place(); });
+        var mo = new MutationObserver(function () {
+          if (placed) { mo.disconnect(); return; }
+          schedule();
+        });
         mo.observe(document.documentElement, { childList: true, subtree: true });
         setTimeout(function () { mo.disconnect(); }, 12000);
       }
