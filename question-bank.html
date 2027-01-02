@@ -497,6 +497,19 @@ document.addEventListener('bankItemsReady', initBank);
     var html = "";
     for (var i = 1; i <= n; i += 1) html += '<a href="#q' + i + '">' + i + "</a>";
     jump.innerHTML = html;
+    if (!jump.dataset.jumpBound) {
+      jump.dataset.jumpBound = "1";
+      /* التمرير الناعم على صفحة طويلة بيقف في النص — بننط للسؤال على طول */
+      jump.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href^="#q"]') : null;
+        if (!a) return;
+        var el = document.getElementById(a.getAttribute("href").slice(1));
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "auto", block: "start" });
+        try { history.replaceState(null, "", a.getAttribute("href")); } catch (err) {}
+      });
+    }
   }
 
   function counts(cards) {
