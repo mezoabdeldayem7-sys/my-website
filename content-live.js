@@ -1,6 +1,5 @@
 /* المواد اللي بتتضاف من لوحة الأدمن (جدول content_items) بتظهر في شبكة المواد بالصفحة الرئيسية.
    بتقرا بس اللي حالته «منشور»، ولو Supabase مش متاح الصفحة بتشتغل عادي من غيرها. */
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 import { safeContentLink } from "./safe-content-link.js";
 import { settingsReady, underMaintenance } from "./site-runtime-settings.js?v=1";
@@ -54,14 +53,13 @@ const branchOf = (tracks) => {
   const grid = document.querySelector("#subjects .subject-cards");
   if (!grid || underMaintenance(await settingsReady)) return;
   try {
-    const sb = createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
-    const { data, error } = await sb
-      .from("content_items")
-      .select("id,title,page_url,track,status,sort_order")
-      .eq("kind", "subject")
-      .eq("status", "published")
-      .order("sort_order", { ascending: true });
-    if (error || !data || !data.length) return;
+    /* نداء REST مباشر بدل مكتبة Supabase (مكتبة كاملة كانت بتتحمّل من CDN عشان استعلام واحد) */
+    const res = await fetch(SB_URL + "/rest/v1/content_items?select=id,title,page_url,track,status,sort_order&kind=eq.subject&status=eq.published&order=sort_order.asc", {
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY }
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || !data.length) return;
 
     const existing = new Set(
       Array.from(grid.querySelectorAll(".subject-card h3")).map(h => h.textContent.trim())

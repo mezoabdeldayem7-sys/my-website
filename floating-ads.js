@@ -1,10 +1,7 @@
 
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
 const SUPABASE_URL = 'https://zfxxvxoysxfmpyywtwpv.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_d9ZgOp940F-MWJPXR-10IQ_mY1ZdxUp';
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 function isAdValid(ad) {
     if (ad.active !== true || ad.status !== 'published') return false;
@@ -217,14 +214,12 @@ async function loadFloatingAd() {
     console.log('بدأ تحميل الإعلان العائم...');
 
     try {
-        const { data, error } = await supabase
-            .from('ads')
-            .select('id,title,description,image_url,link_url,placement,status,active,start_at,end_at')
-            .eq('placement', 'floating')
-            .eq('active', true)
-            .eq('status', 'published');
-
-        if (error) throw error;
+        /* نداء REST مباشر بدل مكتبة Supabase الكاملة */
+        const res = await fetch(SUPABASE_URL + '/rest/v1/ads?select=id,title,description,image_url,link_url,placement,status,active,start_at,end_at&placement=eq.floating&active=eq.true&status=eq.published', {
+            headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }
+        });
+        if (!res.ok) throw new Error('ads ' + res.status);
+        const data = await res.json();
 
         console.log('الإعلانات العائمة المسترجعة:', data);
 
