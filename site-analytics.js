@@ -65,6 +65,13 @@
 
   startGA4();
 
+  // تأجيل الملفات غير الحرجة (إعلانات/انترستيشن) لما بعد load
+  function deferAfterLoad(fn) {
+    var run = function () { try { fn(); } catch (e) {} };
+    if (document.readyState === "complete") { setTimeout(run, 900); return; }
+    window.addEventListener("load", function () { setTimeout(run, 900); }, { once: true });
+  }
+
   /* إعلان شاشة البداية (ملف مستقل): لازم يتحمّل حتى لو نسخة تانية من العدّاد
    * (المدمجة جوه ads.js) سبقت وعلّمت window.SiteAnalytics. */
   function loadInterstitial() {
@@ -79,7 +86,7 @@
     (document.head || document.documentElement).appendChild(tag);
   }
 
-  loadInterstitial();
+  deferAfterLoad(loadInterstitial);
 
   if (window.SiteAnalytics) return;
   window.SiteAnalytics = true;
@@ -375,7 +382,7 @@
   window.addEventListener("pagehide", flush);
 
   function start() {
-    const active = function () { pageview(); loadAdsEngine(); startPresence(); };
+    const active = function () { pageview(); deferAfterLoad(loadAdsEngine); startPresence(); };
     import("./site-runtime-settings.js?v=1").then(async runtime => {
       if (!runtime.underMaintenance(await runtime.settingsReady)) active();
     }).catch(active);

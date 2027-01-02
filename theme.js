@@ -22,6 +22,13 @@
 
     loadPrintStyles();
 
+    // تأجيل الملفات غير الحرجة لما بعد أول رسم الصفحة
+    function deferAfterLoad(fn) {
+        var run = function () { try { fn(); } catch (e) {} };
+        if (document.readyState === "complete") { setTimeout(run, 800); return; }
+        window.addEventListener("load", function () { setTimeout(run, 800); }, { once: true });
+    }
+
     // ==========================================
     // نظام الحساب (auth.js): زرار الدخول في الهيدر
     // ملف واحد بيتحمّل مع المظهر على كل صفحات الموقع
@@ -36,7 +43,7 @@
         (document.head || document.documentElement).appendChild(script);
     }
 
-    loadAuth();
+    deferAfterLoad(loadAuth);
 
     // ==========================================
     // شريط التواصل آخر كل صفحة (social-bar.js)
@@ -52,7 +59,7 @@
         (document.head || document.documentElement).appendChild(script);
     }
 
-    loadSocialBar();
+    deferAfterLoad(loadSocialBar);
 
     // استرجاع المظهر المحفوظ
     function storedTheme() {
@@ -413,7 +420,7 @@
                 window.addEventListener("site:lang", () => applyPublicCopy(settings));
             }
             // Ads.js also checks the setting if another existing script loads it.
-            loadAdsEngine();
+            deferAfterLoad(loadAdsEngine);
         };
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply, {once: true});
         else apply();

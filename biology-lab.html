@@ -1322,7 +1322,23 @@ body.light-mode .bone-bar button{background:#fff;border-color:#cbd5e2;color:#334
 
 <script src="theme.js"></script>
 
-<script src="biology-lab-ui.js?v=1"></script>
+<script>
+/* سكربتات المعمل بتتحمّل بعد ما الصفحة ترسم — الموديل بيفتح بضغطة فمش محتاجينها في الأول */
+(function () {
+  function add(src, next) {
+    var s = document.createElement("script");
+    s.src = src;
+    s.async = true;
+    if (next) s.onload = next;
+    (document.body || document.documentElement).appendChild(s);
+  }
+  function boot() {
+    add("biology-lab-ui.js?v=2", function () { add("biology-lab-ui2.js?v=2"); });
+  }
+  if (document.readyState === "complete") setTimeout(boot, 600);
+  else window.addEventListener("load", function () { setTimeout(boot, 600); }, { once: true });
+})();
+</script>
 <script type="module" src="visitor-tracker.js"></script>
     <script src="progress.js"></script>
     <script src="site-analytics.js" defer></script>
@@ -1330,5 +1346,4 @@ body.light-mode .bone-bar button{background:#fff;border-color:#cbd5e2;color:#334
 </body>
 </html>
 
-<script src="biology-lab-ui2.js?v=1"></script>
 
