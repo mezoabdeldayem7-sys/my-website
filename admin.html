@@ -647,6 +647,52 @@ body.light-mode .dash-dot{stroke:#fff}
           });
         })();
         </script>
+        <section class="card" style="margin-top:16px" id="examsFreeCard">
+          <h2>الاختبارات</h2>
+          <p class="smallmuted">لما «الاختبارات مجانية» مفتوحة، أي طالب مسجّل بيفتح أي اختبار ويحله من غير دفع. اقفلها ترجع الاختبارات مدفوعة (١٠ جنيه) زي الأول. البنوك مش بتتأثر بالإعداد ده.</p>
+          <label class="smallmuted" style="display:flex;align-items:center;gap:9px;margin-top:12px;font-size:14px">
+            <input type="checkbox" id="examsFreeSwitch" style="width:18px;height:18px">
+            <span>الاختبارات مجانية لكل الطلاب المسجّلين</span>
+          </label>
+          <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button class="btn" id="examsFreeSave" type="button">احفظ</button>
+            <span class="smallmuted" id="examsFreeState">—</span>
+          </div>
+          <div class="dash-hint" id="examsFreeMsg"></div>
+        </section>
+        <script>
+        (function(){
+          function SB(){ return window.__sb || (typeof supabase!=="undefined"?supabase:null); }
+          function el(id){ return document.getElementById(id); }
+          function msg(t,bad){ var m=el("examsFreeMsg"); if(!m) return; m.textContent=t||""; m.classList.toggle("show",!!t); m.style.color=bad?"#e2574c":""; }
+          function state(free){ var s=el("examsFreeState"); if(s) s.textContent = free ? "الحالة دلوقتي: مجانية" : "الحالة دلوقتي: مدفوعة"; }
+          function load(){
+            var s=SB(); if(!s||!s.rpc) return;
+            s.rpc("admin_exams_settings",{}).then(function(r){
+              if(r.error) throw r.error;
+              var d=r.data||{};
+              el("examsFreeSwitch").checked=!!d.free;
+              state(!!d.free);
+            }).catch(function(e){ msg("مقدرتش أقرا الإعداد: "+e.message,true); });
+          }
+          document.addEventListener("DOMContentLoaded",function(){
+            var btn=el("examsFreeSave");
+            if(btn) btn.addEventListener("click",function(){
+              var s=SB(); if(!s||!s.rpc) return;
+              var want=!!el("examsFreeSwitch").checked;
+              btn.disabled=true;
+              s.rpc("admin_set_exams_free",{p_free:want}).then(function(r){
+                btn.disabled=false;
+                if(r.error) throw r.error;
+                var free=!!(r.data&&r.data.free);
+                el("examsFreeSwitch").checked=free; state(free);
+                msg(free?"اتحفظت: الاختبارات مجانية دلوقتي.":"اتحفظت: الاختبارات رجعت مدفوعة.",false);
+              }).catch(function(e){ btn.disabled=false; msg("مقدرتش أحفظ: "+e.message,true); });
+            });
+            setTimeout(load,1200);
+          });
+        })();
+        </script>
         <section class="card" style="margin-top:16px">
           <h2>إعدادات عامة</h2>
           <p class="smallmuted">سيتم إضافة التحكم في اسم المنصة ومظهرها والروابط العامة ورسائل التنبيه والخصائص العامة في مرحلة لاحقة.</p>
