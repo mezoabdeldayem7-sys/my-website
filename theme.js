@@ -440,8 +440,20 @@
                 applyPublicCopy(settings);
                 window.addEventListener("site:lang", () => applyPublicCopy(settings));
             }
-            // Ads.js also checks the setting if another existing script loads it.
-            deferAfterLoad(loadAdsEngine);
+            // الإعلانات مش حرجة: بتتحمّل أول ما الصفحة تهدى أو عند أول تفاعل من الطالب
+            (function () {
+                var done = false;
+                var fire = function () { if (done) return; done = true; loadAdsEngine(); };
+                ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (ev) {
+                    window.addEventListener(ev, fire, { once: true, passive: true });
+                });
+                var later = function () {
+                    if (typeof requestIdleCallback === "function") requestIdleCallback(fire, { timeout: 6000 });
+                    else setTimeout(fire, 3000);
+                };
+                if (document.readyState === "complete") setTimeout(later, 400);
+                else window.addEventListener("load", function () { setTimeout(later, 400); }, { once: true });
+            })();
         };
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply, {once: true});
         else apply();
