@@ -256,7 +256,7 @@ document.querySelectorAll('[data-type="mcq"]').forEach(card => {
     else { verdict.textContent = "إجابة غير صحيحة ✗ — الصحيح: " + LET[right]; verdict.className = "verdict no"; }
     answered++;
     document.getElementById('scoreNum').textContent = score + " / " + answered;
-    const jump = document.querySelector('.jump a[href="#q' + n + '"]');
+    const jump = card.id ? document.querySelector('.jump a[href="#' + card.id + '"]') : null;
     if (jump) jump.classList.add('done');
     card.querySelector('.check').disabled = true;
   });
@@ -479,5 +479,81 @@ document.addEventListener('bankItemsReady', initBank);
 <script type="module" src="visitor-tracker.js"></script>
     <script src="progress.js"></script>
     <script src="site-analytics.js" defer></script>
+
+<script>
+/* ترقيم متصل لكل أسئلة البنك: كل كارت سؤال بياخد رقمه في ترتيب الصفحة،
+   وشبكة الأرقام اللي فوق بتتعمل من الأرقام دي — فآخر رقم في الشبكة = عدد الأسئلة. */
+(function () {
+  "use strict";
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR.charAt(+d); }); }
+  function allCards() { return [].slice.call(document.querySelectorAll(".qcard, .iq-card")); }
+
+  function buildGrid(n) {
+    var jump = document.querySelector(".jump");
+    if (!jump) return;
+    if (jump.getAttribute("data-total") === String(n)) return;
+    jump.setAttribute("data-total", String(n));
+    var html = "";
+    for (var i = 1; i <= n; i += 1) html += '<a href="#q' + i + '">' + i + "</a>";
+    jump.innerHTML = html;
+  }
+
+  function counts(cards) {
+    var essay = 0, iq = 0;
+    cards.forEach(function (c) {
+      if (c.classList.contains("iq-card")) iq += 1;
+      else if ((c.getAttribute("data-type") || "") === "essay") essay += 1;
+    });
+    return { total: cards.length, essay: essay, iq: iq, mcq: cards.length - essay - iq };
+  }
+
+  function setHeader(c) {
+    var text = ar(c.total) + " سؤال\u064Bا: " + ar(c.mcq) + " سؤال اختيار من متعدد وأسئلة قصيرة، و" +
+      ar(c.essay) + " سؤال\u064Bا مقالي\u064Bا، و" + ar(c.iq) + " سؤال\u064Bا تفاعلي\u064Bا في الدروس والنماذج";
+    var p = document.querySelector(".hero-content p");
+    if (p && p.textContent !== text) p.textContent = text;
+    var m = document.querySelector('meta[name="description"]');
+    if (m && m.getAttribute("content") !== text) m.setAttribute("content", text);
+  }
+
+  function number() {
+    if (document.getElementById("mzk-trial-banner")) return;   /* بنك مقفول: معاينة بس */
+    var cards = allCards();
+    if (cards.length < 2) return;
+    cards.forEach(function (card, i) {
+      var n = i + 1, id = "q" + n;
+      if (card.getAttribute("data-seq") !== String(n)) card.setAttribute("data-seq", String(n));
+      if (card.id !== id) card.id = id;
+      var num = card.querySelector(".qnum");
+      if (!num) {
+        var head = card.querySelector(".qhead");
+        if (!head) {
+          head = document.createElement("div");
+          head.className = "qhead";
+          var badge = document.createElement("span");
+          badge.className = "qnum";
+          head.appendChild(badge);
+          var tag = document.createElement("span");
+          tag.className = "qtag";
+          tag.textContent = "سؤال تفاعلي";
+          head.appendChild(tag);
+          card.insertBefore(head, card.firstChild);
+        }
+        num = card.querySelector(".qnum");
+      }
+      if (num && num.textContent !== ar(n)) num.textContent = ar(n);
+    });
+    buildGrid(cards.length);
+    setHeader(counts(cards));
+    window.__MZK_COUNT_ALL_CARDS = true;
+    try { if (window.MzkBankProgress && window.MzkBankProgress.render) window.MzkBankProgress.render(); } catch (e) {}
+  }
+
+  document.addEventListener("bankItemsReady", function () { setTimeout(number, 60); });
+  window.addEventListener("load", function () { setTimeout(number, 120); });
+  [400, 900, 1500, 2200, 3200, 4500, 6000].forEach(function (ms) { setTimeout(number, ms); });
+})();
+</script>
 </body>
 </html>

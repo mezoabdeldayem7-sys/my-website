@@ -153,6 +153,14 @@
       if (state[k] === 1) solvedCount += 1;
       else if (state[k] === 0) wrongKeys.push(k);
     }
+    /* بنك بيحسب كل أسئلته (مش أسئلة الاختيار التفاعلية بس) */
+    if (window.__MZK_COUNT_ALL_CARDS) {
+      var statics = document.querySelectorAll(".qcard");
+      for (var si = 0; si < statics.length; si += 1) {
+        total += 1;
+        if (statics[si].hasAttribute("data-locked")) solvedCount += 1;
+      }
+    }
     wrongKeys.sort(function (a, b) {
       var ia = indexOfKey(a), ib = indexOfKey(b);
       return ia - ib;
@@ -290,8 +298,10 @@
       : arNum(pct) + (lang() === "en" ? "%" : "٪");
 
     var note = panel.querySelector('[data-bp="note"]');
-    note.textContent = T("النسبة محسوبة على أسئلة الاختيار من متعدد في البنك ده.",
-      "The percentage counts this bank's multiple-choice questions.");
+    note.textContent = window.__MZK_COUNT_ALL_CARDS
+      ? T("النسبة محسوبة على كل أسئلة البنك.", "The percentage counts every question in this bank.")
+      : T("النسبة محسوبة على أسئلة الاختيار من متعدد في البنك ده.",
+          "The percentage counts this bank's multiple-choice questions.");
 
     var btn = panel.querySelector('[data-bp="mist"]');
     btn.className = "bp-btn bp-mist-btn" + (wrongKeys.length ? " has" : " none");
