@@ -156,10 +156,12 @@
     /* بنك بيحسب كل أسئلته (مش أسئلة الاختيار التفاعلية بس) */
     if (window.__MZK_COUNT_ALL_CARDS) {
       var statics = document.querySelectorAll(".qcard");
+      var locked = 0;
       for (var si = 0; si < statics.length; si += 1) {
-        total += 1;
-        if (statics[si].hasAttribute("data-locked")) solvedCount += 1;
+        if (statics[si].hasAttribute("data-locked")) locked += 1;
       }
+      total = document.querySelectorAll(".qcard, .iq-card").length;
+      solvedCount += locked;
     }
     wrongKeys.sort(function (a, b) {
       var ia = indexOfKey(a), ib = indexOfKey(b);
